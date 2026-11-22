@@ -1,6 +1,6 @@
 # SCHEDULED RUN INSTRUCTIONS
 
-Every scheduled run performs **one bounded development increment**, with separate operational telemetry.
+Every scheduled run performs **one bounded development work packet**, with separate operational telemetry. A work packet may contain multiple tightly related substeps against one primary objective; do not stop after a trivial micro-step when the same blocker can safely be advanced further in the same invocation.
 
 ## 0. Record the attempt before project work
 Follow `AUTOMATION_TELEMETRY.md` first.
@@ -19,7 +19,7 @@ If the previous attempt is still overlapping this attempt, record the overlap an
 4. If `PROJECT_STATE.json.bootstrap.full_seed_payload_in_github` is false, do **not** perform evidence-dependent development.
 5. Never rely on conversational memory over repository files.
 6. Apply `AUTONOMOUS_WATCHDOG_POLICY.md` and determine exactly one run mode using the precedence in `INDEPENDENT_AUDIT_POLICY.md`.
-7. Only if the selected mode is DEVELOPMENT, select the highest-priority safe task that can be completed as one coherent increment. If the named roadmap is exhausted or underspecified, first apply `AUTONOMOUS_ROADMAP_POLICY.md` so development continues toward `PRODUCT_GOAL.md` rather than stopping.
+7. Only if the selected mode is DEVELOPMENT, select one highest-priority primary objective and define a coherent work packet around it. The packet may include several tightly coupled substeps (for example: inspect evidence -> implement parser/adapter logic -> exercise it against pinned data -> analyze results -> add focused regressions -> update the machine-readable artifact). If the named roadmap is exhausted or underspecified, first apply `AUTONOMOUS_ROADMAP_POLICY.md` so development continues toward `PRODUCT_GOAL.md` rather than stopping.
 
 ## 2. Ownership and evidence
 - Campaign owns chronology/composition/reconciliation.
@@ -34,11 +34,18 @@ If the previous attempt is still overlapping this attempt, record the overlap an
 - Numerical agreement validates a model but cannot create its provenance.
 - Required unresolved dependencies fail closed.
 
-## 3. Development scope
-- One attempt = at most one coherent issue/task/increment.
-- Prefer completing or narrowing the current milestone's highest-value blocker.
+## 3. Development scope and capacity use
+- One attempt = one **primary objective/work packet**, not one tiny edit.
+- Prefer materially completing or narrowing the current milestone's highest-value blocker.
+- When safe work remains on the same primary objective, continue through multiple tightly related substeps instead of ending after the first helper, test, guard, summary, or lexical refinement.
+- Aim for a substantial invocation when the task supports it: roughly **25-40 minutes of useful analysis/development**, while reserving enough time for consistency checks, the atomic commit, receipt, and END telemetry. This is a utilization target, not permission to manufacture work.
+- Prefer one atomic project commit containing the completed packet. Do not create a chain of unrelated commits merely to consume time.
+- A packet may include implementation plus its directly necessary parser/reconstruction work, focused tests, deterministic generated artifacts, pinned-data execution/analysis, and machine-readable findings when all belong to the same blocker.
+- If a concrete defect is discovered **before the packet commit** and fixing it is necessary to complete the same objective, fix it inside the same packet rather than deferring a trivial repair to the next hour.
+- Prioritize blocker-closing/source-semantic work over marginal hardening. Add safety hardening when a concrete defect, exploit, false-positive/false-negative, or necessary evidence-boundary weakness is demonstrated; do not endlessly polish an already adequate interface.
+- Stop early when any hard boundary is reached: starting-HEAD CI is not PASS; concurrency/HEAD lease changes; evidence would have to be invented; audit state requires another invocation; a human blocker is established; the objective naturally broadens into a different owner/issue; or approximately 40 minutes of active work have elapsed and wrap-up time is needed.
 - Do not opportunistically refactor unrelated owners.
-- If the primary path is blocked, select the next safe static/source/evidence task from `OPEN_ISSUES.json` or `ROADMAP.md`.
+- If the primary path is blocked, use remaining safe capacity on another **closely supporting** static/source/evidence subtask only when it does not broaden the packet into a second independent objective.
 - No new gameplay/save harvesting while repository policy forbids it.
 
 ## 4. Testing
