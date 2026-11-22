@@ -1,17 +1,19 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "HOI4 autonomous run receipt",
+  "description": "The Git commit containing this receipt is the ending identity. The receipt therefore records the starting/pre-commit HEAD rather than its own circular commit SHA.",
   "type": "object",
   "required": [
     "schema_version",
     "run_started_at",
     "run_finished_at",
     "starting_commit",
-    "ending_commit",
+    "precommit_head",
     "topic",
     "status",
     "files_changed",
     "tests",
+    "ci_observation",
     "evidence_used",
     "issues_closed",
     "issues_opened",
@@ -19,11 +21,11 @@
     "next_action"
   ],
   "properties": {
-    "schema_version": {"const": 1},
+    "schema_version": {"const": 2},
     "run_started_at": {"type": "string"},
     "run_finished_at": {"type": "string"},
-    "starting_commit": {"type": "string"},
-    "ending_commit": {"type": "string"},
+    "starting_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "precommit_head": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
     "topic": {"type": "string"},
     "status": {
       "enum": [
@@ -34,12 +36,37 @@
       ]
     },
     "files_changed": {"type": "array", "items": {"type": "string"}},
-    "tests": {"type": "array", "items": {"type": "object"}},
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "status", "environment"],
+        "properties": {
+          "name": {"type": "string"},
+          "status": {"enum": ["PASS", "FAIL", "SKIP", "NOT_RUN"]},
+          "environment": {"type": "string"},
+          "details": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "ci_observation": {
+      "type": "object",
+      "required": ["checked_head", "status"],
+      "properties": {
+        "checked_head": {"type": "string"},
+        "status": {"enum": ["PASS", "FAIL", "PENDING", "NOT_AVAILABLE", "NOT_APPLICABLE"]},
+        "workflow_run_url": {"type": ["string", "null"]},
+        "details": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
     "evidence_used": {"type": "array", "items": {"type": "string"}},
     "issues_closed": {"type": "array", "items": {"type": "string"}},
     "issues_opened": {"type": "array", "items": {"type": "string"}},
     "blockers": {"type": "array", "items": {"type": "string"}},
     "next_action": {"type": "string"},
     "notes": {"type": "string"}
-  }
+  },
+  "additionalProperties": false
 }
