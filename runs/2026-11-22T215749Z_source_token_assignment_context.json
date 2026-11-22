@@ -1,0 +1,53 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-22T21:57:49Z",
+  "run_finished_at": "2026-11-22T21:59:00Z",
+  "starting_commit": "9a483c61f9e46e1f2fee899201f7e6406c226e4b",
+  "precommit_head": "9a483c61f9e46e1f2fee899201f7e6406c226e4b",
+  "topic": "Conservative token-aligned modifier assignment context",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/source_semantic_candidates.py",
+    "working/v090/source_provenance/test_source_semantic_candidates.py",
+    "working/v090/source_provenance/rebuild_source_lexical_census.py",
+    ".github/workflows/source-contract-v2.yml",
+    "runs/2026-11-22T215749Z_source_token_assignment_context.json"
+  ],
+  "tests": [
+    {
+      "name": "token assignment focused synthetic tests",
+      "status": "PASS",
+      "environment": "local Python 3 pytest, equivalent draft module"
+    },
+    {
+      "name": "complete source-contract workflow",
+      "status": "NOT_RUN",
+      "environment": "GitHub Actions pending new commit"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "9a483c61f9e46e1f2fee899201f7e6406c226e4b",
+    "status": "PASS",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/45070006054",
+    "details": "Both source-contract and repository validation workflows passed on exact starting HEAD."
+  },
+  "evidence_used": [
+    "Pinned HOI4 1.19.2 source ZIP contract and non-authoritative lexical census; no after-state observations"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "SEED-MISSING-CHAT3-SOURCE-UNIVERSE",
+    "V090-MODIFIER-PROVENANCE"
+  ],
+  "next_action": "Verify new commit CI, inspect real pinned-source token candidate distribution, then reconstruct semantic source applicability; do not authorize mechanics.",
+  "notes": "Token-level scalar and brace context is explicitly non-authoritative and fail-closed on malformed source. No baseline or release boundary changes.",
+  "automation_execution": {
+    "automation_id": "6b02613f21c08191b64c708d0b108b97",
+    "run_id": "fallback-2026-11-22T215749Z",
+    "scheduled_for": "2026-11-22T21:00:00Z",
+    "started_at": "2026-11-22T21:57:49Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-22/fallback-2026-11-22T215749Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-22/fallback-2026-11-22T215749Z.end.json"
+  }
+}

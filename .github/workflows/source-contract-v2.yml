@@ -28,7 +28,7 @@ jobs:
       - name: Verify deterministic Chat 1 to v2 mapping report
         run: python working/v090/source_provenance/reconcile_chat1_snapshot_to_source_contract_v2.py --check
       - name: Run source-contract regressions
-        run: pytest -q working/v090/source_provenance/test_chat1_source_contract_schema_v2.py working/v090/source_provenance/test_chat1_snapshot_contract_v2_mapping.py working/v090/source_provenance/test_chat1_source_contract_schema_v3.py working/v090/source_provenance/test_chat1_unresolved_v3_projection.py working/v090/source_provenance/test_source_universe_recovery.py working/v090/source_provenance/test_rebuild_source_lexical_census.py working/v090/source_provenance/test_source_scope_context.py working/v090/source_provenance/test_summarize_source_lexical_census.py
+        run: pytest -q working/v090/source_provenance/test_chat1_source_contract_schema_v2.py working/v090/source_provenance/test_chat1_snapshot_contract_v2_mapping.py working/v090/source_provenance/test_chat1_source_contract_schema_v3.py working/v090/source_provenance/test_chat1_unresolved_v3_projection.py working/v090/source_provenance/test_source_universe_recovery.py working/v090/source_provenance/test_rebuild_source_lexical_census.py working/v090/source_provenance/test_source_scope_context.py working/v090/source_provenance/test_source_semantic_candidates.py working/v090/source_provenance/test_summarize_source_lexical_census.py
       - name: Rebuild pinned-source lexical census (non-authoritative)
         run: |
           python working/v090/source_provenance/rebuild_source_lexical_census.py \

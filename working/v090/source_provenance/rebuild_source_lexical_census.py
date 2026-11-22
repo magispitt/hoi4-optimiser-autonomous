@@ -6,6 +6,7 @@ import sys
 import zipfile
 from pathlib import Path
 from source_scope_context import annotate_scope
+from source_semantic_candidates import candidates
 
 PINNED = "f5cda349e661ab608534f15723ecc591d890873d3221a35092412c8c52cdb845"
 KEYS = ("production_factory_max_efficiency_factor", "production_factory_efficiency_gain_factor", "production_factory_start_efficiency_factor")
@@ -67,6 +68,9 @@ def rebuild(path, expected=PINNED):
             filehash = hashlib.sha256(raw).hexdigest()
             lines = raw.decode("utf-8-sig", errors="replace").splitlines()
             contexts = {row["line"]: row for row in annotate_scope(lines, MATCH)}
+            semantic = {}
+            for candidate in candidates(lines, set(KEYS)):
+                semantic.setdefault(candidate["line"], []).append(candidate)
             for line_no, line in enumerate(lines, 1):
                 keys = sorted(set(MATCH.findall(line)))
                 if keys:
@@ -77,7 +81,8 @@ def rebuild(path, expected=PINNED):
                                      syntax_candidate_key=assignment.group(1) if assignment else None,
                                      inline_brace_candidate_key=inline.group(1) if inline else None,
                                      scope_hints=contexts[line_no]["scope_hints"],
-                                     scope_hint_status=contexts[line_no]["scope_hint_status"]))
+                                     scope_hint_status=contexts[line_no]["scope_hint_status"],
+                                     token_assignment_candidates=semantic.get(line_no, [])))
     return dict(classification="NON_AUTHORITATIVE_LEXICAL_CENSUS", source_sha256=digest,
                 files_scanned=count, matching_lines=len(rows), rows=rows,
                 ast_proven=False, source_applicability_proven=False,
