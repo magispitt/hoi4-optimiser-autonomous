@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-22T21:02:50Z",
+  "run_finished_at": "2026-11-22T21:10:00Z",
+  "starting_commit": "6385d2cb4fe4445d75fe5693d98166ef97507841",
+  "precommit_head": "6385d2cb4fe4445d75fe5693d98166ef97507841",
+  "topic": "Non-authoritative brace-scope context for pinned source modifier census",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/source_scope_context.py",
+    "working/v090/source_provenance/test_source_scope_context.py",
+    "working/v090/source_provenance/rebuild_source_lexical_census.py",
+    ".github/workflows/source-contract-v2.yml",
+    "runs/2026-11-22T210250Z_source_scope_hints.json"
+  ],
+  "tests": [
+    {
+      "name": "source_scope_context synthetic focused regressions",
+      "status": "PASS",
+      "environment": "local Python pytest, 4 tests"
+    },
+    {
+      "name": "full source-contract and pinned-source workflow",
+      "status": "NOT_RUN",
+      "environment": "GitHub Actions pending new commit"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "6385d2cb4fe4445d75fe5693d98166ef97507841",
+    "status": "PASS",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/45067375382",
+    "details": "Control-plane PASS on exact starting HEAD; source-contract path-filtered and not triggered for policy-only starting commit. Predecessor 7ce5b1c had both workflows PASS."
+  },
+  "evidence_used": [
+    "Pinned source identity f5cda349e661ab608534f15723ecc591d890873d3221a35092412c8c52cdb845; source bytes not executed locally",
+    "Existing non-authoritative lexical census and synthetic fixtures"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "SEED-MISSING-CHAT3-SOURCE-UNIVERSE",
+    "V090-MODIFIER-PROVENANCE"
+  ],
+  "next_action": "Verify CI; inspect actual pinned-source scope distributions and advance from brace hints to syntax-aware modifier container and conditional applicability without authorizing execution.",
+  "notes": "Scope hints remain non-authoritative, include null ambiguous labels, and flag malformed/unbalanced source; no baseline or mechanics changes.",
+  "automation_execution": {
+    "automation_id": "6b02613f21c08191b64c708d0b108b97",
+    "run_id": "fallback-2026-11-22T210250Z",
+    "scheduled_for": "2026-11-22T21:00:00Z",
+    "started_at": "2026-11-22T21:02:50Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-22/fallback-2026-11-22T210250Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-22/fallback-2026-11-22T210250Z.end.json"
+  }
+}

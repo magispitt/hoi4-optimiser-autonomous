@@ -5,6 +5,7 @@ import re
 import sys
 import zipfile
 from pathlib import Path
+from source_scope_context import annotate_scope
 
 PINNED = "f5cda349e661ab608534f15723ecc591d890873d3221a35092412c8c52cdb845"
 KEYS = ("production_factory_max_efficiency_factor", "production_factory_efficiency_gain_factor", "production_factory_start_efficiency_factor")
@@ -64,7 +65,9 @@ def rebuild(path, expected=PINNED):
             count += 1
             raw = z.read(item)
             filehash = hashlib.sha256(raw).hexdigest()
-            for line_no, line in enumerate(raw.decode("utf-8-sig", errors="replace").splitlines(), 1):
+            lines = raw.decode("utf-8-sig", errors="replace").splitlines()
+            contexts = {row["line"]: row for row in annotate_scope(lines, MATCH)}
+            for line_no, line in enumerate(lines, 1):
                 keys = sorted(set(MATCH.findall(line)))
                 if keys:
                     code_line = strip_comment(line)
@@ -72,7 +75,9 @@ def rebuild(path, expected=PINNED):
                     inline = INLINE_ASSIGNMENT.search(mask_quoted_strings(code_line))
                     rows.append(dict(path=name, sha256=filehash, line=line_no, keys=keys, text=line,
                                      syntax_candidate_key=assignment.group(1) if assignment else None,
-                                     inline_brace_candidate_key=inline.group(1) if inline else None))
+                                     inline_brace_candidate_key=inline.group(1) if inline else None,
+                                     scope_hints=contexts[line_no]["scope_hints"],
+                                     scope_hint_status=contexts[line_no]["scope_hint_status"]))
     return dict(classification="NON_AUTHORITATIVE_LEXICAL_CENSUS", source_sha256=digest,
                 files_scanned=count, matching_lines=len(rows), rows=rows,
                 ast_proven=False, source_applicability_proven=False,
