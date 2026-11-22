@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-22T17:57:49Z",
+  "run_finished_at": "2026-11-22T17:59:00Z",
+  "starting_commit": "06fa3ce9481c9e46d9ed557bb59a53ba79c2a69f",
+  "precommit_head": "06fa3ce9481c9e46d9ed557bb59a53ba79c2a69f",
+  "topic": "Add conservative inline-brace assignment candidates to pinned-source lexical census",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/rebuild_source_lexical_census.py",
+    "working/v090/source_provenance/test_rebuild_source_lexical_census.py",
+    "runs/2026-11-22T175900Z_inline_brace_candidates.json"
+  ],
+  "tests": [
+    {
+      "name": "Source lexical census synthetic regressions",
+      "status": "NOT_RUN",
+      "environment": "GitHub Actions pending"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "06fa3ce9481c9e46d9ed557bb59a53ba79c2a69f",
+    "status": "PASS",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/45047247914",
+    "details": "Both exact starting-HEAD push workflows succeeded."
+  },
+  "evidence_used": [
+    "Pinned HOI4 1.19.2 source lexical census script and existing synthetic fixtures"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "SEED-MISSING-CHAT3-SOURCE-UNIVERSE",
+    "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED"
+  ],
+  "next_action": "Verify CI, examine source-census candidate counts and begin conservative nested context reconstruction; do not authorize applicability.",
+  "notes": "Separate inline-brace field is a lexical candidate only; no AST or modifier applicability claims.",
+  "automation_execution": {
+    "automation_id": "6b02613f21c08191b64c708d0b108b97",
+    "run_id": "fallback-2026-11-22T175749Z",
+    "scheduled_for": "2026-11-22T18:00:00Z",
+    "started_at": "2026-11-22T17:57:49Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-22/fallback-2026-11-22T175749Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-22/fallback-2026-11-22T175749Z.end.json"
+  }
+}

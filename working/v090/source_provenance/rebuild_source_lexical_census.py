@@ -26,6 +26,26 @@ def strip_comment(line):
     return line
 
 
+def mask_quoted_strings(line):
+    """Mask double-quoted strings without altering brace positions."""
+    result, quoted, escaped = [], False, False
+    for char in line:
+        if escaped:
+            result.append(" ")
+            escaped = False
+        elif quoted and char == "\\\\":
+            result.append(" ")
+            escaped = True
+        elif char == '"':
+            result.append(" ")
+            quoted = not quoted
+        else:
+            result.append(" " if quoted else char)
+            if char == '"':
+                quoted = True
+    return "".join(result)
+
+
 def rebuild(path, expected=PINNED):
     data = Path(path).read_bytes()
     digest = hashlib.sha256(data).hexdigest()
@@ -47,9 +67,11 @@ def rebuild(path, expected=PINNED):
                 keys = sorted(set(MATCH.findall(line)))
                 if keys:
                     code_line = strip_comment(line)
-                    assignment = ASSIGNMENT.match(code_line)
+                    assignment = ASSIGNMENT.match(mask_quoted_strings(code_line))
+                    inline = INLINE_ASSIGNMENT.search(mask_quoted_strings(code_line))
                     rows.append(dict(path=name, sha256=filehash, line=line_no, keys=keys, text=line,
-                                     syntax_candidate_key=assignment.group(1) if assignment else None))
+                                     syntax_candidate_key=assignment.group(1) if assignment else None,
+                                     inline_brace_candidate_key=inline.group(1) if inline else None))
     return dict(classification="NON_AUTHORITATIVE_LEXICAL_CENSUS", source_sha256=digest,
                 files_scanned=count, matching_lines=len(rows), rows=rows,
                 ast_proven=False, source_applicability_proven=False,
