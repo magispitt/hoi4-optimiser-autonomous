@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "experiment_id": "hourly-cadence-2026-11-22",
+  "automation_id": "6b02613f21c08191b64c708d0b108b97",
+  "timezone": "America/Edmonton",
+  "schedule": "FREQ=HOURLY;INTERVAL=1",
+  "first_scheduled_slot": "2026-11-22T00:00:00-06:00",
+  "purpose": "Measure useful autonomous development throughput, duration, start delay, CI stalls, >1h runs, and overlap/disruption at the platform maximum hourly cadence.",
+  "project_branch": "autonomous-dev",
+  "telemetry_branch": "automation-telemetry",
+  "overrun_threshold_seconds": 3600,
+  "overlap_policy": "If a prior attempt is still active when a new attempt starts, log the new attempt and exit project work as CONCURRENCY_ABORT rather than race writers."
+}
