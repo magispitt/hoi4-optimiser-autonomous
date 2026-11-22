@@ -4,20 +4,21 @@ This branch is an append-only operational log for the scheduled HOI4 development
 
 Each scheduler attempt should create:
 
-- `telemetry/attempts/<run_id>.start.json` immediately after obtaining scheduler metadata.
-- `telemetry/attempts/<run_id>.end.json` when the attempt finishes.
+- `telemetry/attempts/YYYY-MM-DD/<run_id>.start.json` immediately after obtaining scheduler metadata.
+- `telemetry/attempts/YYYY-MM-DD/<run_id>.end.json` when the attempt finishes.
 
 A START without a corresponding END means the attempt did not complete its telemetry finalization; later analysis must not silently classify it as a normal completed run.
 
-The hourly experiment is intended to measure:
-- scheduler attempts launched;
-- actual start delay versus scheduled time;
+The hourly experiment measures:
+- scheduled slots;
+- attempts actually launched;
+- scheduler start delay;
 - completed attempts;
-- attempts that commit useful project progress;
-- attempts that make no safe progress;
+- useful project commits;
+- NO_SAFE_PROGRESS / CI-pending / concurrency-aborted attempts;
+- duration distribution;
 - attempts lasting more than 3,600 seconds;
-- overlap into the following hourly slot;
-- whether a previous attempt was still unfinished when a new attempt started;
-- CI-pending/CI-failure stalls.
+- overlap into the next scheduled hourly slot;
+- whether the previous attempt was still unfinished when a new attempt began.
 
 Do not store HOI4 evidence or project authority on this branch. The development source of truth remains `autonomous-dev`.
