@@ -28,4 +28,23 @@ def test_rejects_mismatched_or_incomplete_roots(mutation):
     elif mutation == "canonical": s["canonical_snapshot_sha256"] = "wrong"
     elif mutation == "domain": del s["mio_industrial_manufacturer_state"]
     else: m["coverage"]["blocked_fields"].remove("mio_instances")
-    with pytest.raises(AssertionError): project(s, m, v)
+    with pytest.raises(ValueError): project(s, m, v)
+
+
+def test_optimized_python_cannot_bypass_root_checks():
+    import subprocess
+    import sys
+    script = """import json, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+from project_chat1_unresolved_v3 import SNAPSHOT, MAPPING, SCHEMA, project
+s = json.loads(SNAPSHOT.read_text())
+s["identity"]["raw_save"]["sha256"] = "tampered"
+try:
+    project(s, json.loads(MAPPING.read_text()), json.loads(SCHEMA.read_text()))
+except ValueError:
+    sys.exit(0)
+sys.exit(1)
+"""
+    result = subprocess.run([sys.executable, "-O", "-c", script, str(SNAPSHOT.parent.parent / "source_provenance")], capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr

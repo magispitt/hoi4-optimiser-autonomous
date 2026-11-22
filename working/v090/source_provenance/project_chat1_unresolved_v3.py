@@ -16,28 +16,34 @@ DOMAINS = {
     "active_subjects": ["factory_country_supporting_state"],
 }
 
+def require(condition, message):
+    """Fail closed even when Python assertions are optimized away."""
+    if not condition:
+        raise ValueError(message)
+
+
 def project(snapshot, mapping, schema):
     identity = snapshot["identity"]
-    assert identity["current_reimport_receipt_fingerprint"] == mapping["snapshot"]["receipt_fingerprint"]
-    assert identity["raw_save"]["sha256"] == mapping["snapshot"]["raw_save_sha256"]
-    assert identity["certified_v089_root_fingerprint"] == mapping["snapshot"]["root_fingerprint"]
-    assert snapshot["canonical_snapshot_sha256"] == mapping["snapshot"]["canonical_snapshot_sha256"]
-    assert set(mapping["coverage"]["blocked_fields"]) == set(DOMAINS)
-    assert set(schema["required"]) == set(mapping["required_root_fields"])
-    assert schema["properties"]["schema_version"]["const"] == 3
+    require(identity["current_reimport_receipt_fingerprint"] == mapping["snapshot"]["receipt_fingerprint"], "v3 projection precondition 1 failed")
+    require(identity["raw_save"]["sha256"] == mapping["snapshot"]["raw_save_sha256"], "v3 projection precondition 2 failed")
+    require(identity["certified_v089_root_fingerprint"] == mapping["snapshot"]["root_fingerprint"], "v3 projection precondition 3 failed")
+    require(snapshot["canonical_snapshot_sha256"] == mapping["snapshot"]["canonical_snapshot_sha256"], "v3 projection precondition 4 failed")
+    require(set(mapping["coverage"]["blocked_fields"]) == set(DOMAINS), "v3 projection precondition 5 failed")
+    require(set(schema["required"]) == set(mapping["required_root_fields"]), "v3 projection precondition 6 failed")
+    require(schema["properties"]["schema_version"]["const"] == 3, "v3 projection precondition 7 failed")
     fields = {}
     for field, domains in DOMAINS.items():
-        assert not mapping["required_root_fields"][field]["safe_to_emit"]
-        assert all(domain in snapshot for domain in domains)
+        require(not mapping["required_root_fields"][field]["safe_to_emit"], "v3 projection precondition 8 failed")
+        require(all(domain in snapshot for domain in domains), "v3 projection precondition 9 failed")
         wrapper = schema["properties"][field]
-        assert "UNRESOLVED" in wrapper["properties"]["presence_state"]["enum"]
+        require("UNRESOLVED" in wrapper["properties"]["presence_state"]["enum"], "v3 projection precondition 10 failed")
         fields[field] = {
             "presence_state": "UNRESOLVED",
             "source_field_paths": domains,
             "unresolved_fields": [field],
             "root_receipt_fingerprint": identity["current_reimport_receipt_fingerprint"],
         }
-        assert set(fields[field]) == set(wrapper["required"])
+        require(set(fields[field]) == set(wrapper["required"]), "v3 projection precondition 11 failed")
     return {
         "classification": "NON_AUTHORITATIVE_PARTIAL_V3_PROJECTION",
         "source_snapshot_fingerprint": snapshot["snapshot_fingerprint"],

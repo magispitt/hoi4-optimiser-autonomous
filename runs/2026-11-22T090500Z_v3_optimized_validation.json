@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-22T09:00:45.836762Z",
+  "run_finished_at": "2026-11-22T09:05:00Z",
+  "starting_commit": "c57a22f645bd6a41ed8adacd62063407325aa719",
+  "precommit_head": "c57a22f645bd6a41ed8adacd62063407325aa719",
+  "topic": "Make partial v3 projection fail closed under optimized Python",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/project_chat1_unresolved_v3.py",
+    "working/v090/source_provenance/test_chat1_unresolved_v3_projection.py",
+    "runs/2026-11-22T090500Z_v3_optimized_validation.json"
+  ],
+  "tests": [
+    {
+      "name": "Focused v3 projection and optimized interpreter regression",
+      "status": "NOT_RUN",
+      "environment": "Connector-only; GitHub Actions pending"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "c57a22f645bd6a41ed8adacd62063407325aa719",
+    "status": "PASS",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions",
+    "details": "Both workflows passed at exact starting HEAD."
+  },
+  "evidence_used": [
+    "Committed Chat 1 snapshot and v3 projection",
+    "Existing fail-closed regression"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED"
+  ],
+  "next_action": "Verify new HEAD CI; then continue source-universe recovery and tri-state applicability.",
+  "automation_execution": {
+    "automation_id": "6b02613f21c08191b64c708d0b108b97",
+    "run_id": "d91bf486-d2f8-8322-8885-463a42da964b",
+    "scheduled_for": "2026-11-22T09:00:00Z",
+    "started_at": "2026-11-22T09:00:45.836762Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-22/d91bf486-d2f8-8322-8885-463a42da964b.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-22/d91bf486-d2f8-8322-8885-463a42da964b.end.json"
+  }
+}
