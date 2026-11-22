@@ -34,7 +34,7 @@ def mask_quoted_strings(line):
         if escaped:
             result.append(" ")
             escaped = False
-        elif quoted and char == "\\\\":
+        elif quoted and char == "\\":
             result.append(" ")
             escaped = True
         elif char == '"':

@@ -49,11 +49,12 @@ def test_inline_brace_candidate_is_separate_and_fail_closed(tmp_path):
         "other = 1 # { " + key + " = 0.7 }",
         "modifier = { other = 1 " + key + " = 0.8 }",
         "modifier = { " + key + " = 0.9 # comment",
+        'label = "escaped \\" { ' + key + ' = 0.10 }"',
     ]
     with zipfile.ZipFile(p, "w") as z:
         z.writestr("common/ideas/example.txt", "\n".join(lines) + "\n")
     r = rebuild(p, hashlib.sha256(p.read_bytes()).hexdigest())
-    assert [row["inline_brace_candidate_key"] for row in r["rows"]] == [key, None, None, None, None, key]
+    assert [row["inline_brace_candidate_key"] for row in r["rows"]] == [key, None, None, None, None, key, None]
     assert all(row["syntax_candidate_key"] is None for row in r["rows"])
     assert not r["ast_proven"] and not r["source_applicability_proven"]
     assert not r["factory_efficiency_execution_authorized"]

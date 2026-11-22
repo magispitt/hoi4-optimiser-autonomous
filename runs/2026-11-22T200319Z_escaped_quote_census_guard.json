@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-22T20:03:19Z",
+  "run_finished_at": "2026-11-22T20:04:18.510Z",
+  "starting_commit": "e7177580d567900a05b1c6ec9b9e1855a63544cf",
+  "precommit_head": "e7177580d567900a05b1c6ec9b9e1855a63544cf",
+  "topic": "Prevent escaped-quote strings from producing false inline source assignments",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/rebuild_source_lexical_census.py",
+    "working/v090/source_provenance/test_rebuild_source_lexical_census.py",
+    "runs/2026-11-22T200319Z_escaped_quote_census_guard.json"
+  ],
+  "tests": [
+    {
+      "name": "Both GitHub Actions workflows at starting HEAD",
+      "status": "PASS",
+      "environment": "GitHub Actions",
+      "details": "Runs 45058033864 and 45058033836 completed successfully."
+    },
+    {
+      "name": "Focused escaped-quote regression",
+      "status": "NOT_RUN",
+      "environment": "connector-only",
+      "details": "Added synthetic negative case; new HEAD CI must verify."
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "e7177580d567900a05b1c6ec9b9e1855a63544cf",
+    "status": "PASS",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/45058033836"
+  },
+  "evidence_used": [
+    "Exact starting HEAD lexical census parser and regression tests",
+    "GitHub Actions exact-HEAD completed runs"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "Missing Chat 3 source-universe AST catalogue and factory-efficiency modifier provenance remain fail-closed."
+  ],
+  "next_action": "Verify CI on this commit; inspect source census candidate counts and continue syntax-aware source-context reconstruction.",
+  "automation_execution": {
+    "automation_id": "6b02613f21c08191b64c708d0b108b97",
+    "run_id": "fallback-2026-11-22T200319Z",
+    "scheduled_for": "2026-11-22T20:00:00Z",
+    "started_at": "2026-11-22T20:03:19Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-22/fallback-2026-11-22T200319Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-22/fallback-2026-11-22T200319Z.end.json"
+  }
+}
