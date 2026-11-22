@@ -1,0 +1,42 @@
+
+
+{
+  "schema_version": 1,
+  "game_version": "1.19.2",
+  "orchestrator_version": "0.13.0",
+  "status": "CONTINUOUS_FORCE_LEDGER",
+  "portable_tests_expected": 59,
+  "project_source_tests_opt_in": 15,
+  "acceptance": {
+    "complete_portfolios": 24,
+    "pareto_survivors": 12,
+    "fieldable_divisions_min": 7,
+    "fieldable_divisions_max": 8,
+    "fingerprint": "forceledger-4b7d9bf1c54179f03c18"
+  },
+  "uk_baseline_correction": {
+    "active_law": "volunteer_only",
+    "law_conscription": 0.015,
+    "the_war_to_end_all_wars_conscription_factor": -0.3,
+    "effective_recruitable_fraction": 0.0105,
+    "gross_recruitable_manpower_1936_population": 488196.49851,
+    "starting_committed_manpower": 436020.0,
+    "baseline_available_manpower": 52176.49851,
+    "supersedes_v012_static_available_manpower": 261403.5693
+  },
+  "replacement_stress": {
+    "explicit_loss_date": "1939-03-01",
+    "no_loss_deployed": 8,
+    "loss_deployed": 7,
+    "historical_claim": false
+  },
+  "confidence": {
+    "baseline": "SOURCE_BACKED_POPULATION_OOB_ACTIVE_LAW_AND_TYPED_MANPOWER_MODIFIERS",
+    "population_growth": "SOURCE_DEFINE_DAILY_EQUIVALENT_EXECUTABLE_VALIDATION_PENDING",
+    "mobilization": "SOURCE_DEFINE_TARGET_POOL_INTERPRETATION_EXECUTABLE_VALIDATION_PENDING",
+    "training": "SOURCE_BASE_DEPLOYMENT_TRAINING_MIN_FILL_SCALING_EXECUTABLE_VALIDATION_PENDING",
+    "replacements": "EXPLICIT_DEMAND_EVENTS_REPLACEMENTS_FIRST",
+    "acceptance_production_timing": "LINEARIZED_FROM_EXACT_V011_1939_MACRO_WINDOW_TOTALS"
+  }
+}
+

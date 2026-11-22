@@ -1,0 +1,788 @@
+
+
+{
+  "base_plan": {
+    "actions": [
+      {
+        "action_id": "strategic-opening-state",
+        "date": "1936-01-01",
+        "kind": "strategic_state",
+        "payload": {
+          "add_leader_traits": [
+            "conservative_grandee"
+          ],
+          "set_government": "democratic"
+        },
+        "provenance": "historical-scenario fixture"
+      },
+      {
+        "action_id": "historical-rhineland-tension",
+        "date": "1936-03-11",
+        "kind": "strategic_state",
+        "payload": {
+          "set_world_tension": 0.06
+        },
+        "provenance": "historical-world-state fixture"
+      }
+    ],
+    "constraints": [],
+    "metadata": {
+      "search_scope": "bounded 3 focus x 3 research x 4 economy/force portfolios"
+    },
+    "objectives": [],
+    "plan_id": "uk-1936-multidomain-search-base",
+    "scenario": {
+      "country_request": {
+        "country_tag": "ENG",
+        "enabled_dlcs": [
+          "Arms Against Tyranny",
+          "By Blood Alone",
+          "G\u00f6tterd\u00e4mmerung",
+          "La R\u00e9sistance",
+          "Man the Guns",
+          "No Step Back",
+          "Trial of Allegiance",
+          "Waking the Tiger"
+        ],
+        "history_mode": "starting_only",
+        "scenario_start": "1936-01-01",
+        "target_date": "1936-01-01"
+      },
+      "country_tag": "ENG",
+      "end_date": "1936-12-31",
+      "scenario_id": "uk-1936-multidomain",
+      "snapshot_dates": [
+        "1936-12-31"
+      ],
+      "start_date": "1936-01-01"
+    },
+    "schema_version": 1
+  },
+  "metrics": [
+    {
+      "metric_id": "research_slots",
+      "path": "final.country.research_slots",
+      "sense": "maximize"
+    },
+    {
+      "metric_id": "political_power",
+      "path": "final.country.political_power",
+      "sense": "maximize"
+    },
+    {
+      "metric_id": "final_civ",
+      "partial_default": 0.0,
+      "path": "macro.final_civ",
+      "sense": "maximize"
+    },
+    {
+      "metric_id": "final_mil",
+      "partial_default": 0.0,
+      "path": "macro.final_mil",
+      "sense": "maximize"
+    },
+    {
+      "metric_id": "fighter_line_ic",
+      "partial_default": 0.0,
+      "path": "derived.line_ic_output_totals.fighter",
+      "sense": "maximize"
+    },
+    {
+      "metric_id": "infantry_line_ic",
+      "partial_default": 0.0,
+      "path": "derived.line_ic_output_totals.infantry",
+      "sense": "maximize"
+    },
+    {
+      "metric_id": "fighter_600km_exchange",
+      "partial_default": 0.0,
+      "path": "specialist.fighter-score.best_ic_exchange",
+      "sense": "maximize"
+    },
+    {
+      "metric_id": "research_completed",
+      "partial_default": 0.0,
+      "path": "derived.research_completion_count",
+      "sense": "maximize"
+    }
+  ],
+  "policy": {
+    "action_templates": [
+      {
+        "actions": [
+          {
+            "action_id": "focus-01",
+            "date": "1936-01-01",
+            "kind": "focus",
+            "payload": {
+              "expected_completion_date": "1936-02-05",
+              "focus_id": "ENG_a_change_in_course"
+            },
+            "provenance": "source-valid bounded focus-policy portfolio"
+          }
+        ],
+        "choice_group": "focus",
+        "kind": "action_bundle",
+        "template_id": "focus_change"
+      },
+      {
+        "actions": [
+          {
+            "action_id": "focus-01",
+            "date": "1936-01-01",
+            "kind": "focus",
+            "payload": {
+              "expected_completion_date": "1936-02-05",
+              "focus_id": "ENG_a_change_in_course"
+            },
+            "provenance": "source-valid bounded focus-policy portfolio"
+          },
+          {
+            "action_id": "focus-02",
+            "date": "1936-02-05",
+            "kind": "focus",
+            "payload": {
+              "expected_completion_date": "1936-04-15",
+              "focus_id": "limited_rearmament_focus"
+            },
+            "provenance": "source-valid bounded focus-policy portfolio"
+          }
+        ],
+        "choice_group": "focus",
+        "kind": "action_bundle",
+        "template_id": "focus_change_limited"
+      },
+      {
+        "actions": [
+          {
+            "action_id": "focus-01",
+            "date": "1936-01-01",
+            "kind": "focus",
+            "payload": {
+              "expected_completion_date": "1936-03-11",
+              "focus_id": "limited_rearmament_focus"
+            },
+            "provenance": "source-valid bounded focus-policy portfolio"
+          },
+          {
+            "action_id": "focus-02",
+            "date": "1936-03-11",
+            "kind": "focus",
+            "payload": {
+              "expected_completion_date": "1936-05-20",
+              "focus_id": "shadow_scheme_focus"
+            },
+            "provenance": "source-valid bounded focus-policy portfolio"
+          },
+          {
+            "action_id": "focus-03",
+            "date": "1936-05-20",
+            "kind": "focus",
+            "payload": {
+              "expected_completion_date": "1936-07-29",
+              "focus_id": "uk_industrial_focus"
+            },
+            "provenance": "source-valid bounded focus-policy portfolio"
+          },
+          {
+            "action_id": "focus-04",
+            "date": "1936-07-29",
+            "kind": "focus",
+            "payload": {
+              "expected_completion_date": "1936-10-07",
+              "focus_id": "uk_extra_tech_slot"
+            },
+            "provenance": "source-valid bounded focus-policy portfolio"
+          }
+        ],
+        "choice_group": "focus",
+        "kind": "action_bundle",
+        "template_id": "focus_fifth_slot"
+      },
+      {
+        "actions": [
+          {
+            "action_id": "research-policy",
+            "date": "1936-01-01",
+            "kind": "research_schedule",
+            "payload": {
+              "end_date": "1936-12-31",
+              "enforce_path_prerequisites": true,
+              "events": [],
+              "tasks": [
+                {
+                  "slot": 0,
+                  "technology_id": "mechanical_computing"
+                },
+                {
+                  "slot": 1,
+                  "technology_id": "improved_depth_charges"
+                },
+                {
+                  "slot": 2,
+                  "technology_id": "interwar_artillery"
+                },
+                {
+                  "slot": 3,
+                  "technology_id": "construction1"
+                }
+              ]
+            },
+            "provenance": "bounded research-priority portfolio"
+          }
+        ],
+        "choice_group": "research",
+        "kind": "action_bundle",
+        "requires_groups": [
+          "focus"
+        ],
+        "template_id": "research_construction"
+      },
+      {
+        "actions": [
+          {
+            "action_id": "research-policy",
+            "date": "1936-01-01",
+            "kind": "research_schedule",
+            "payload": {
+              "end_date": "1936-12-31",
+              "enforce_path_prerequisites": true,
+              "events": [],
+              "tasks": [
+                {
+                  "slot": 0,
+                  "technology_id": "mechanical_computing"
+                },
+                {
+                  "slot": 1,
+                  "technology_id": "improved_depth_charges"
+                },
+                {
+                  "slot": 2,
+                  "technology_id": "interwar_artillery"
+                },
+                {
+                  "slot": 3,
+                  "technology_id": "range_improvements"
+                }
+              ]
+            },
+            "provenance": "bounded research-priority portfolio"
+          }
+        ],
+        "choice_group": "research",
+        "kind": "action_bundle",
+        "requires_groups": [
+          "focus"
+        ],
+        "template_id": "research_range"
+      },
+      {
+        "actions": [
+          {
+            "action_id": "research-policy",
+            "date": "1936-01-01",
+            "kind": "research_schedule",
+            "payload": {
+              "end_date": "1936-12-31",
+              "enforce_path_prerequisites": true,
+              "events": [],
+              "tasks": [
+                {
+                  "slot": 0,
+                  "technology_id": "mechanical_computing"
+                },
+                {
+                  "slot": 1,
+                  "technology_id": "improved_depth_charges"
+                },
+                {
+                  "slot": 2,
+                  "technology_id": "interwar_artillery"
+                },
+                {
+                  "slot": 3,
+                  "technology_id": "basic_machine_tools"
+                }
+              ]
+            },
+            "provenance": "bounded research-priority portfolio"
+          }
+        ],
+        "choice_group": "research",
+        "kind": "action_bundle",
+        "requires_groups": [
+          "focus"
+        ],
+        "template_id": "research_production"
+      },
+      {
+        "actions": [
+          {
+            "action_id": "macro-policy",
+            "date": "1936-01-01",
+            "kind": "macro_strategy",
+            "payload": {
+              "construction": [
+                {
+                  "building_id": "industrial_complex",
+                  "infrastructure_level": 5,
+                  "order_id": "build-1",
+                  "quantity": 1
+                }
+              ],
+              "consumer_goods_ratio": 0.2,
+              "end_date": "1936-12-31",
+              "fuel_consumption_per_day": 0.0,
+              "oil_for_fuel": 0.0,
+              "production_lines": [
+                {
+                  "equipment_id": "fighter_reference",
+                  "factories": 8,
+                  "line_id": "fighter",
+                  "unit_ic": 19.2
+                },
+                {
+                  "equipment_id": "infantry_equipment_1",
+                  "factories": 4,
+                  "line_id": "infantry",
+                  "unit_ic": 0.5
+                },
+                {
+                  "equipment_id": "support_equipment_1",
+                  "factories": 2,
+                  "line_id": "support",
+                  "unit_ic": 4.0
+                }
+              ],
+              "start_date": "1936-01-01",
+              "stockpiles": {},
+              "trade_factory_cost": 0
+            },
+            "provenance": "bounded construction/production portfolio"
+          },
+          {
+            "action_id": "fighter-score",
+            "date": "1936-12-31",
+            "kind": "specialist_evaluation",
+            "payload": {
+              "domain": "air",
+              "operation": "optimize_equal_ic_vs_reference",
+              "request": {
+                "allow_infeasible_minimum_range": true,
+                "budget_per_side": 35000.0,
+                "common_detection": 0.8,
+                "generation_request": {
+                  "airframe_ids": [
+                    "small_plane_airframe_1"
+                  ],
+                  "include_empty_optional": true,
+                  "per_slot_allow": {
+                    "engine_type_slot": [
+                      "engine_1_1x",
+                      "engine_2_1x"
+                    ],
+                    "fixed_auxiliary_weapon_slot_1": [
+                      "light_mg_2x"
+                    ],
+                    "fixed_main_weapon_slot": [
+                      "light_mg_2x",
+                      "light_mg_4x"
+                    ],
+                    "special_type_slot_1": [
+                      "drop_tanks"
+                    ],
+                    "special_type_slot_2": [
+                      "armor_plate_small"
+                    ]
+                  },
+                  "roles": [
+                    "fighter"
+                  ]
+                },
+                "minimum_range_km": 600.0,
+                "mission_efficiency": 1.0,
+                "mission_type": "air_superiority",
+                "reference_aircraft": {
+                  "agility": 40.0,
+                  "air_attack": 10.0,
+                  "air_defence": 9.0,
+                  "air_superiority": 1.0,
+                  "design_id": "reference-basic-fighter",
+                  "fuel_use": 0.21,
+                  "ic_cost": 19.2,
+                  "max_speed": 425.0,
+                  "name": "Basic Fighter",
+                  "range_km": 550.0,
+                  "reliability": 0.775,
+                  "role": "fighter"
+                },
+                "top_n": 3
+              }
+            },
+            "provenance": "source-generated air design + Air Combat v2.4 bounded force score"
+          }
+        ],
+        "choice_group": "economy_force",
+        "kind": "action_bundle",
+        "requires_groups": [
+          "research"
+        ],
+        "template_id": "economy_civ_fighter"
+      },
+      {
+        "actions": [
+          {
+            "action_id": "macro-policy",
+            "date": "1936-01-01",
+            "kind": "macro_strategy",
+            "payload": {
+              "construction": [
+                {
+                  "building_id": "arms_factory",
+                  "infrastructure_level": 5,
+                  "order_id": "build-1",
+                  "quantity": 1
+                }
+              ],
+              "consumer_goods_ratio": 0.2,
+              "end_date": "1936-12-31",
+              "fuel_consumption_per_day": 0.0,
+              "oil_for_fuel": 0.0,
+              "production_lines": [
+                {
+                  "equipment_id": "fighter_reference",
+                  "factories": 8,
+                  "line_id": "fighter",
+                  "unit_ic": 19.2
+                },
+                {
+                  "equipment_id": "infantry_equipment_1",
+                  "factories": 4,
+                  "line_id": "infantry",
+                  "unit_ic": 0.5
+                },
+                {
+                  "equipment_id": "support_equipment_1",
+                  "factories": 2,
+                  "line_id": "support",
+                  "unit_ic": 4.0
+                }
+              ],
+              "start_date": "1936-01-01",
+              "stockpiles": {},
+              "trade_factory_cost": 0
+            },
+            "provenance": "bounded construction/production portfolio"
+          },
+          {
+            "action_id": "fighter-score",
+            "date": "1936-12-31",
+            "kind": "specialist_evaluation",
+            "payload": {
+              "domain": "air",
+              "operation": "optimize_equal_ic_vs_reference",
+              "request": {
+                "allow_infeasible_minimum_range": true,
+                "budget_per_side": 35000.0,
+                "common_detection": 0.8,
+                "generation_request": {
+                  "airframe_ids": [
+                    "small_plane_airframe_1"
+                  ],
+                  "include_empty_optional": true,
+                  "per_slot_allow": {
+                    "engine_type_slot": [
+                      "engine_1_1x",
+                      "engine_2_1x"
+                    ],
+                    "fixed_auxiliary_weapon_slot_1": [
+                      "light_mg_2x"
+                    ],
+                    "fixed_main_weapon_slot": [
+                      "light_mg_2x",
+                      "light_mg_4x"
+                    ],
+                    "special_type_slot_1": [
+                      "drop_tanks"
+                    ],
+                    "special_type_slot_2": [
+                      "armor_plate_small"
+                    ]
+                  },
+                  "roles": [
+                    "fighter"
+                  ]
+                },
+                "minimum_range_km": 600.0,
+                "mission_efficiency": 1.0,
+                "mission_type": "air_superiority",
+                "reference_aircraft": {
+                  "agility": 40.0,
+                  "air_attack": 10.0,
+                  "air_defence": 9.0,
+                  "air_superiority": 1.0,
+                  "design_id": "reference-basic-fighter",
+                  "fuel_use": 0.21,
+                  "ic_cost": 19.2,
+                  "max_speed": 425.0,
+                  "name": "Basic Fighter",
+                  "range_km": 550.0,
+                  "reliability": 0.775,
+                  "role": "fighter"
+                },
+                "top_n": 3
+              }
+            },
+            "provenance": "source-generated air design + Air Combat v2.4 bounded force score"
+          }
+        ],
+        "choice_group": "economy_force",
+        "kind": "action_bundle",
+        "requires_groups": [
+          "research"
+        ],
+        "template_id": "economy_mil_fighter"
+      },
+      {
+        "actions": [
+          {
+            "action_id": "macro-policy",
+            "date": "1936-01-01",
+            "kind": "macro_strategy",
+            "payload": {
+              "construction": [
+                {
+                  "building_id": "arms_factory",
+                  "infrastructure_level": 5,
+                  "order_id": "build-1",
+                  "quantity": 1
+                }
+              ],
+              "consumer_goods_ratio": 0.2,
+              "end_date": "1936-12-31",
+              "fuel_consumption_per_day": 0.0,
+              "oil_for_fuel": 0.0,
+              "production_lines": [
+                {
+                  "equipment_id": "fighter_reference",
+                  "factories": 2,
+                  "line_id": "fighter",
+                  "unit_ic": 19.2
+                },
+                {
+                  "equipment_id": "infantry_equipment_1",
+                  "factories": 10,
+                  "line_id": "infantry",
+                  "unit_ic": 0.5
+                },
+                {
+                  "equipment_id": "support_equipment_1",
+                  "factories": 2,
+                  "line_id": "support",
+                  "unit_ic": 4.0
+                }
+              ],
+              "start_date": "1936-01-01",
+              "stockpiles": {},
+              "trade_factory_cost": 0
+            },
+            "provenance": "bounded construction/production portfolio"
+          },
+          {
+            "action_id": "fighter-score",
+            "date": "1936-12-31",
+            "kind": "specialist_evaluation",
+            "payload": {
+              "domain": "air",
+              "operation": "optimize_equal_ic_vs_reference",
+              "request": {
+                "allow_infeasible_minimum_range": true,
+                "budget_per_side": 35000.0,
+                "common_detection": 0.8,
+                "generation_request": {
+                  "airframe_ids": [
+                    "small_plane_airframe_1"
+                  ],
+                  "include_empty_optional": true,
+                  "per_slot_allow": {
+                    "engine_type_slot": [
+                      "engine_1_1x",
+                      "engine_2_1x"
+                    ],
+                    "fixed_auxiliary_weapon_slot_1": [
+                      "light_mg_2x"
+                    ],
+                    "fixed_main_weapon_slot": [
+                      "light_mg_2x",
+                      "light_mg_4x"
+                    ],
+                    "special_type_slot_1": [
+                      "drop_tanks"
+                    ],
+                    "special_type_slot_2": [
+                      "armor_plate_small"
+                    ]
+                  },
+                  "roles": [
+                    "fighter"
+                  ]
+                },
+                "minimum_range_km": 600.0,
+                "mission_efficiency": 1.0,
+                "mission_type": "air_superiority",
+                "reference_aircraft": {
+                  "agility": 40.0,
+                  "air_attack": 10.0,
+                  "air_defence": 9.0,
+                  "air_superiority": 1.0,
+                  "design_id": "reference-basic-fighter",
+                  "fuel_use": 0.21,
+                  "ic_cost": 19.2,
+                  "max_speed": 425.0,
+                  "name": "Basic Fighter",
+                  "range_km": 550.0,
+                  "reliability": 0.775,
+                  "role": "fighter"
+                },
+                "top_n": 3
+              }
+            },
+            "provenance": "source-generated air design + Air Combat v2.4 bounded force score"
+          }
+        ],
+        "choice_group": "economy_force",
+        "kind": "action_bundle",
+        "requires_groups": [
+          "research"
+        ],
+        "template_id": "economy_mil_infantry"
+      },
+      {
+        "actions": [
+          {
+            "action_id": "macro-policy",
+            "date": "1936-01-01",
+            "kind": "macro_strategy",
+            "payload": {
+              "construction": [
+                {
+                  "building_id": "industrial_complex",
+                  "infrastructure_level": 5,
+                  "order_id": "build-1",
+                  "quantity": 1
+                }
+              ],
+              "consumer_goods_ratio": 0.2,
+              "end_date": "1936-12-31",
+              "fuel_consumption_per_day": 0.0,
+              "oil_for_fuel": 0.0,
+              "production_lines": [
+                {
+                  "equipment_id": "fighter_reference",
+                  "factories": 6,
+                  "line_id": "fighter",
+                  "unit_ic": 19.2
+                },
+                {
+                  "equipment_id": "infantry_equipment_1",
+                  "factories": 6,
+                  "line_id": "infantry",
+                  "unit_ic": 0.5
+                },
+                {
+                  "equipment_id": "support_equipment_1",
+                  "factories": 2,
+                  "line_id": "support",
+                  "unit_ic": 4.0
+                }
+              ],
+              "start_date": "1936-01-01",
+              "stockpiles": {},
+              "trade_factory_cost": 0
+            },
+            "provenance": "bounded construction/production portfolio"
+          },
+          {
+            "action_id": "fighter-score",
+            "date": "1936-12-31",
+            "kind": "specialist_evaluation",
+            "payload": {
+              "domain": "air",
+              "operation": "optimize_equal_ic_vs_reference",
+              "request": {
+                "allow_infeasible_minimum_range": true,
+                "budget_per_side": 35000.0,
+                "common_detection": 0.8,
+                "generation_request": {
+                  "airframe_ids": [
+                    "small_plane_airframe_1"
+                  ],
+                  "include_empty_optional": true,
+                  "per_slot_allow": {
+                    "engine_type_slot": [
+                      "engine_1_1x",
+                      "engine_2_1x"
+                    ],
+                    "fixed_auxiliary_weapon_slot_1": [
+                      "light_mg_2x"
+                    ],
+                    "fixed_main_weapon_slot": [
+                      "light_mg_2x",
+                      "light_mg_4x"
+                    ],
+                    "special_type_slot_1": [
+                      "drop_tanks"
+                    ],
+                    "special_type_slot_2": [
+                      "armor_plate_small"
+                    ]
+                  },
+                  "roles": [
+                    "fighter"
+                  ]
+                },
+                "minimum_range_km": 600.0,
+                "mission_efficiency": 1.0,
+                "mission_type": "air_superiority",
+                "reference_aircraft": {
+                  "agility": 40.0,
+                  "air_attack": 10.0,
+                  "air_defence": 9.0,
+                  "air_superiority": 1.0,
+                  "design_id": "reference-basic-fighter",
+                  "fuel_use": 0.21,
+                  "ic_cost": 19.2,
+                  "max_speed": 425.0,
+                  "name": "Basic Fighter",
+                  "range_km": 550.0,
+                  "reliability": 0.775,
+                  "role": "fighter"
+                },
+                "top_n": 3
+              }
+            },
+            "provenance": "source-generated air design + Air Combat v2.4 bounded force score"
+          }
+        ],
+        "choice_group": "economy_force",
+        "kind": "action_bundle",
+        "requires_groups": [
+          "research"
+        ],
+        "template_id": "economy_civ_balanced"
+      }
+    ],
+    "compact_evaluations": true,
+    "include_focus_actions": false,
+    "max_depth": 3,
+    "max_expansions": 100,
+    "required_choice_groups": [
+      "focus",
+      "research",
+      "economy_force"
+    ]
+  },
+  "search_id": "uk-1936-multidomain-v06"
+}
+

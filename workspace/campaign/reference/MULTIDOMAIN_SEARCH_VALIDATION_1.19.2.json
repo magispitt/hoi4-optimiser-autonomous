@@ -1,0 +1,107 @@
+
+
+{
+  "confidence": {
+    "fighter_combat": "AIR_COMBAT_V2.4_MODEL_PARITY",
+    "fighter_design": "AIRCRAFT_DESIGNER_V0.5_SOURCE_BACKED_WITH_DOCUMENTED_AVERAGE_STAT_BOUNDARY",
+    "macro_arithmetic": "SOURCE_INFERRED_EXECUTABLE_VALIDATION_PENDING",
+    "research_arithmetic": "SOURCE_INFERRED_EXECUTABLE_VALIDATION_PENDING",
+    "search_completeness": "COMPLETE_ONLY_WITHIN_DECLARED_3x3x4_PORTFOLIO_UNIVERSE"
+  },
+  "declared_universe": {
+    "complete_portfolios": 36,
+    "economy_force_policies": [
+      "economy_civ_fighter",
+      "economy_mil_fighter",
+      "economy_mil_infantry",
+      "economy_civ_balanced"
+    ],
+    "focus_policies": [
+      "focus_change",
+      "focus_change_limited",
+      "focus_fifth_slot"
+    ],
+    "research_policies": [
+      "research_construction",
+      "research_range",
+      "research_production"
+    ]
+  },
+  "dominated_research_policies": [
+    "research_construction"
+  ],
+  "factorized_execution": {
+    "air_frontier_evaluations": 9,
+    "full_rescores": 24,
+    "macro_continuations": 36,
+    "note": "All 36 declared portfolio vectors are evaluated exactly; repeated prefix and fighter-state work is memoized/factorized before full rescore of Pareto survivors.",
+    "prefix_evaluations": 9
+  },
+  "fingerprint": "multisearch-a218cd79947bafd9971d",
+  "frontier_research_policies": [
+    "research_production",
+    "research_range"
+  ],
+  "full_rescore_all_match": true,
+  "game_version": "1.19.2",
+  "metrics": [
+    "research_slots",
+    "political_power",
+    "final_civ",
+    "final_mil",
+    "fighter_line_ic",
+    "infantry_line_ic",
+    "fighter_600km_exchange",
+    "research_completed"
+  ],
+  "orchestrator_version": "0.6.0",
+  "pareto_count": 24,
+  "range_fighter": {
+    "best_aircraft_stats": {
+      "agility": 40.0,
+      "air_attack": 15.0,
+      "air_defence": 9.0,
+      "air_superiority": 1.0,
+      "design_id": "aircraft-9d10882155e4c275",
+      "fuel_use": 0.21000000000000002,
+      "ic_cost": 23.2,
+      "max_speed": 510.0,
+      "name": "aircraft-9d10882155e4c275",
+      "range_km": 687.5,
+      "reliability": 0.775,
+      "role": "fighter"
+    },
+    "best_design_id": "aircraft-9d10882155e4c275",
+    "best_ic_cost": 23.2,
+    "best_ic_exchange": 1.292008781558727,
+    "best_range_km": 687.5,
+    "budget_per_side": 35000.0,
+    "common_detection": 0.8,
+    "generated_count": 16,
+    "max_available_range_km": 687.5,
+    "minimum_range_feasible": true,
+    "minimum_range_km": 600.0,
+    "mission_type": "air_superiority",
+    "pareto_count": 12,
+    "scored_count": 6,
+    "top_results": [
+      {
+        "design_id": "aircraft-9d10882155e4c275",
+        "ic_cost": 23.2,
+        "ic_exchange": 1.292008781558727
+      },
+      {
+        "design_id": "aircraft-a21f64063aa775cf",
+        "ic_cost": 21.2,
+        "ic_exchange": 1.2302466706708366
+      },
+      {
+        "design_id": "aircraft-a93c7504f2026db3",
+        "ic_cost": 22.0,
+        "ic_exchange": 0.9577128031134616
+      }
+    ]
+  },
+  "status": "COMPLETE_WITHIN_DECLARED_MULTIDOMAIN_PORTFOLIO_BOUNDS"
+}
+

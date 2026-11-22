@@ -1,0 +1,37 @@
+HOI4 CAMPAIGN ORCHESTRATOR — v0.72 LIVE-ROOT PRODUCTION + ACTIVE-CONSTRUCTION DEVELOPMENT CHECKPOINT
+Date: 2026-08-23
+
+STATUS
+v0.72 removes the two explicit live-root fail-closed cases left by v0.71: one newly completed/unassigned MIL can now be searched at the checkpoint, and a checkpoint taken while the represented construction line is active can now enter the same multi-axis suffix search without restarting that build.
+
+IMPLEMENTED
+- CheckpointSuffixPortfolio now includes an optional production action.
+- If the v0.70 current-action universe exposes production choices for exactly one pending new MIL, the Cartesian root search includes that production axis rather than rejecting the checkpoint.
+- The allocation itself is not reimplemented: v0.58's exact one-new-MIL mutation is extracted as reusable `allocate_pending_mil_to_node()` and the checkpoint search calls that owner helper before suffix evaluation.
+- Existing factories keep their assignments; existing lines never switch equipment; the one new MIL either joins the same-equipment line or starts one new source-costed line, exactly as in the validated v0.58 boundary.
+- If the represented construction line is active, the search synthesizes exactly one internal `construction:continue:<order_id>` root action from `PlayalongOwnerState.current_construction` instead of presenting a new construction menu.
+- Unified suffix construction materialization recognizes that internal continuation marker, strips it before Macro execution, preserves the original order ID/start date, and therefore preserves Macro construction-progress identity.
+- If the captured active order lacks its owner identity/start date, continuation fails closed.
+- Idle construction checkpoints retain ordinary source-legal new-construction branching.
+- Production and active-construction continuation can coexist with current focus, free-slot Research and bounded political root choices.
+
+CURRENT BOUNDARY
+- Root production integration is exact only for the existing v0.58 boundary: exactly one explicitly pending new MIL and source-costed concrete equipment choices. Existing-factory reassignment, equipment-model switching, modular designer output allocation and multiple simultaneous pending MILs remain outside this tranche.
+- A later construction completion inside the generic v0.55 suffix owner is still governed by that suffix owner's existing bounded production behavior; v0.72 specifically closes the *current checkpoint root* allocation case.
+- Active construction can be continued exactly, but the existing suffix still does not recursively branch a fresh construction menu after every later completion.
+- Immediate Research is assigned rather than deliberately left idle; later focus/research policy remains the existing suffix policy.
+- Validated UK continuous-play horizon remains 1936-09-01.
+
+VALIDATION
+- Production-owner helper remains covered by the existing production-choice unit regressions.
+- Checkpoint root regression now proves a 32-leaf artificial joint universe (the prior 16 roots × two production choices), with every suffix node showing pending MIL = 0 and the selected production identity.
+- Active-construction checkpoint regression proves the root search uses only the captured continuation action and preserves its original order ID/start date in the branch node.
+- Direct Unified suffix materialization regressions prove continuation preserves owner identity/progress key and fails closed when the identity is incomplete.
+- Portable Campaign Orchestrator suite: 379 PASS / 37 source-gated SKIP / 0 FAIL.
+- A source-gated v0.58 production acceptance was attempted in this execution environment but exceeded the tool execution window; no new source-backed recommendation or horizon claim is inferred from that timeout.
+
+NEXT
+1. Turn later construction/production completions into first-class replanning boundaries rather than letting a generic long suffix pass through a new player decision deterministically/idle.
+2. Add exact state reuse/merging at checkpoint roots and future event boundaries, binding every future-relevant dependency.
+3. Add broader autonomous political candidate discovery while retaining Strategic-owner legality.
+4. Re-run a source-backed UK live checkpoint acceptance and then attack the Sep->Dec horizon again.

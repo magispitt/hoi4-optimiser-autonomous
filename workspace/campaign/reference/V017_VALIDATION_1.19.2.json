@@ -1,0 +1,36 @@
+
+
+{
+  "game_version": "1.19.2",
+  "orchestrator_version": "0.17.0",
+  "operational_version": "0.2.0",
+  "status": "PERSISTENT_MULTI_SEGMENT_THEATRE",
+  "portable_tests": "75 PASS",
+  "project_source_integration_cases": "15 OPT_IN",
+  "acceptance_fingerprint": "theatre-33fa2adfd1417d2810d7",
+  "acceptance": {
+    "runs_per_plan_scenario": 128,
+    "plans": 2,
+    "scenarios": 2,
+    "ample_supply": {
+      "infantry_junction_race_first_probability": 0.0,
+      "armour_junction_race_first_probability": 1.0,
+      "infantry_deep_by_500h_probability": 0.0,
+      "armour_deep_by_500h_probability": 1.0,
+      "infantry_mean_deep_capture_hour": 646.6484375,
+      "armour_mean_deep_capture_hour": 435.805264304758
+    },
+    "tight_supply": {
+      "infantry_move_deep_probability": 1.0,
+      "armour_move_deep_probability": 0.0
+    }
+  },
+  "boundaries": [
+    "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+    "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+    "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+    "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+    "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT"
+  ]
+}
+

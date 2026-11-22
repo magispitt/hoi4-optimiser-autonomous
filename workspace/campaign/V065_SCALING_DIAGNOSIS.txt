@@ -1,0 +1,24 @@
+
+HOI4 Campaign Orchestrator v0.65 DEVELOPMENT — LONG-SUFFIX SCALING DIAGNOSIS
+
+Status: development patch; NOT an authoritative merged release.
+Target authoritative working tree: Campaign Orchestrator v0.63.
+
+Finding 1 — HOI4-ISSUE-0029 remains real.
+The authoritative v0.62/v0.63 project records that the ten-leaf September-1 integrated UK tree is practical while full-year post-conscription suffixes scale poorly. This patch does not reclassify that result.
+
+Finding 2 — the existing issue wording likely over-localizes the cause to ContinuousForceLedger.
+A direct synthetic Force-Ledger stress harness over the locally mounted v0.61 implementation showed that a 24-unit full-year queue is intrinsically cheap. Even 500–1,000 synthetic queued units remain sub-second-scale in the isolated harness. A local hot-loop cleanup produced only modest ~5–20% gains depending on queue size. Therefore raw per-unit Force arithmetic alone is not a credible explanation for the complete integrated slowdown.
+
+Finding 3 — the expensive surface is the integrated suffix pipeline until measured otherwise.
+Current unified suffix execution repeatedly invokes Strategic chronology, rolling Research completion/prediction, rolling Macro construction prediction/continuation, conversion of Macro daily production history into Force flows, Force continuation, and canonical state hashing/serialization at dated boundaries. The next correct optimization is to instrument and exactly memoize these owner transitions using complete dependency payloads.
+
+Finding 4 — exact reuse has strong project precedent.
+Existing project layers already prove exact dependency caching/factorization and exact resumable Force-state equivalence. v0.65 generalizes that execution pattern to owner transitions and records per-owner request/evaluation/hit/timing audits.
+
+Non-result / rejected shortcut:
+Do NOT mark HOI4-ISSUE-0029 FIXED merely because the isolated Force hot loop can be made somewhat faster. The acceptance criterion must be end-to-end improvement on the authoritative integrated UK suffix while reproducing identical candidate/frontier/future-state identities.
+
+Finding 5 — source-backed spot checks narrow the hot path further.
+Repeated compile_country is expensive on the first source evaluation but Shared already carries its own country compilation cache, so v0.65 must not claim that duplicate as new savings. A real 31-day Macro call is millisecond-scale once its input state is prepared. Combined with the cheap isolated Force queue, the next profiler should focus on rolling next-completion prediction, state recompilation after Research/Strategic mutations, source-legal action regeneration, repeated owner orchestration, and canonical serialization/hashing across suffix branches.
+

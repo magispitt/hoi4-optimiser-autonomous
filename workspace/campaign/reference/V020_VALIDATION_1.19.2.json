@@ -1,0 +1,42 @@
+
+
+{
+  "boundaries": [
+    "Observation predicates and branch programs are declared; arbitrary condition/program synthesis is not implemented.",
+    "Opponent responses are bounded generated scenarios rather than an optimizing adversary.",
+    "All persistent-theatre and Land Combat v2.9 executable-validation boundaries remain.",
+    "Operational Air allocation is not yet connected; CAS/NAV effects remain unsupported by the current Air combat kernel."
+  ],
+  "clean_bundle": {
+    "fingerprint": "contingent-e13254e6b3763e12c6cf",
+    "manifest_tracked_files": "124/124 PASS",
+    "portable_tests": "87 PASS",
+    "real_source_acceptance_replay": "EXACT_JSON_MATCH"
+  },
+  "game_version": "1.19.2",
+  "new_capabilities": {
+    "action_applicable_probability": true,
+    "contingent_branch_search": true,
+    "project_bridge_operation": "operational.search_contingent",
+    "same_trajectory_conditional_actions": true,
+    "state_generated_opponent_hold_or_adjacent_counterattack": true,
+    "worst_case_opponent_variant_metrics": true
+  },
+  "orchestrator_version": "0.20.0",
+  "portable_tests": "87 PASS",
+  "project_source_integration_tests": "15 opt-in",
+  "status": "CONTINGENT_OPERATIONAL_POLICY_AND_OPPONENT_RESPONSE_SEARCH",
+  "uk_acceptance": {
+    "contingent_policies_generated": 4,
+    "fingerprint": "contingent-e13254e6b3763e12c6cf",
+    "generated_opponent_variants": [
+      "hold",
+      "opp-counter-reserve_def-indirect_front"
+    ],
+    "mission_unique_policy": "fast_breach=exploit|slow_breach=halt",
+    "opponent_responses_supplied": 0,
+    "worst_case_attacker_manpower_loss": 2266.3,
+    "worst_case_deep_by_600h": 0.344
+  }
+}
+

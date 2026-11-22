@@ -1,0 +1,1447 @@
+
+
+{
+  "by_force_package": {
+    "eight_infantry": {
+      "best_deep_by_500h": 0.0,
+      "deep_mission_frontier_policy_ids": [],
+      "lowest_manpower_loss": 1593.827904929578,
+      "pareto_policy_ids": [
+        "eight_infantry|direct|commit|junction",
+        "eight_infantry|direct|commit|deep"
+      ],
+      "policies_evaluated": 8
+    },
+    "five_infantry_three_light_armour": {
+      "best_deep_by_500h": 1.0,
+      "deep_mission_frontier_policy_ids": [
+        "five_infantry_three_light_armour|direct|hold|deep"
+      ],
+      "lowest_manpower_loss": 655.4119211312178,
+      "pareto_policy_ids": [
+        "five_infantry_three_light_armour|direct|hold|junction",
+        "five_infantry_three_light_armour|direct|hold|deep"
+      ],
+      "policies_evaluated": 8
+    }
+  },
+  "choice_effects": {
+    "eight_infantry": {
+      "commit_reserve_mean_manpower_loss": 2427.195422535212,
+      "direct_axis_mean_deep_by_500h": 0.0,
+      "hold_reserve_mean_manpower_loss": 2422.548855633803,
+      "indirect_axis_mean_deep_by_500h": 0.0
+    },
+    "five_infantry_three_light_armour": {
+      "commit_reserve_mean_manpower_loss": 1450.541948486807,
+      "direct_axis_mean_deep_by_500h": 0.4921875,
+      "hold_reserve_mean_manpower_loss": 1507.1180961958462,
+      "indirect_axis_mean_deep_by_500h": 0.0
+    }
+  },
+  "confidence": {
+    "local_combat": "LAND_COMBAT_V2.9_STOCHASTIC_PER_POLICY_TRAJECTORY",
+    "optimality": "COMPLETE_WITHIN_16_DECLARED_POLICIES_AND_METRICS",
+    "policy_generation": "CALLER_DECLARED_AXIS_RESERVE_CONTINUATION_OPTIONS_NOT_FREE_FORM_OPERATIONAL_AI",
+    "search": "EVERY_DECLARED_COMPLETE_POLICY_EVALUATED; PARETO_ONLY_NO_WEIGHTED_SCORE",
+    "theatre": "PERSISTENT_V017_SEGMENT_GRAPH_STATE_AND_BOUNDARIES"
+  },
+  "deep_objective_requirement": {
+    "feasible_policies": 2,
+    "frontier_policy_ids": [
+      "five_infantry_three_light_armour|direct|hold|deep"
+    ],
+    "minimum": 0.5,
+    "path": "objective_by_horizon_probability"
+  },
+  "fingerprint": "opsearch-08a4bba4ff89236cd08a",
+  "game_version": "1.19.2",
+  "orchestrator_version": "0.18.0",
+  "schema_version": 1,
+  "search": {
+    "boundaries": [
+      "Every declared complete policy is evaluated through PersistentTheatreEngine; no theatre arithmetic is approximated by the search layer.",
+      "Optimality/Pareto claims are conditional on the explicit policy universe, hard constraints, theatre abstraction, metric set, and Monte Carlo seeds.",
+      "The search does not yet generate arbitrary legal operational actions from state; candidate policies are caller-declared complete action sequences."
+    ],
+    "completeness": "COMPLETE_WITHIN_DECLARED_OPERATIONAL_POLICY_UNIVERSE",
+    "constraints": [],
+    "feasible_policies": 16,
+    "frontier_policy_ids": [
+      "five_infantry_three_light_armour|direct|hold|deep",
+      "five_infantry_three_light_armour|direct|hold|junction"
+    ],
+    "metrics": [
+      {
+        "metric_id": "deep_by_500h",
+        "null_value": null,
+        "path": "objective_by_horizon_probability",
+        "precision": 3,
+        "sense": "maximize"
+      },
+      {
+        "metric_id": "objective_value",
+        "null_value": null,
+        "path": "mean_objective_value_controlled",
+        "precision": 3,
+        "sense": "maximize"
+      },
+      {
+        "metric_id": "surviving_divisions",
+        "null_value": null,
+        "path": "mean_surviving_attacker_divisions",
+        "precision": 3,
+        "sense": "maximize"
+      },
+      {
+        "metric_id": "manpower_loss",
+        "null_value": null,
+        "path": "mean_attacker_manpower_loss",
+        "precision": 1,
+        "sense": "minimize"
+      },
+      {
+        "metric_id": "equipment_ic_loss",
+        "null_value": null,
+        "path": "mean_attacker_equipment_ic_loss",
+        "precision": 1,
+        "sense": "minimize"
+      }
+    ],
+    "policies_evaluated": 16,
+    "rows": [
+      {
+        "choices": {
+          "attack_axis": "direct",
+          "force_package": "eight_infantry",
+          "objective_priority": "junction",
+          "reserve_use": "hold"
+        },
+        "failed_constraints": [],
+        "feasible": true,
+        "metadata": {
+          "interpretation": "direct=shorter/easier front but longer junction leg; indirect=forest breach but shorter junction leg; commit puts exploitation reserve into breach; junction halts after hub, deep continues offensive"
+        },
+        "metrics": {
+          "deep_by_500h": 0.0,
+          "equipment_ic_loss": 72.8,
+          "manpower_loss": 1618.3,
+          "objective_value": 3.0,
+          "surviving_divisions": 8.0
+        },
+        "policy_id": "eight_infantry|direct|hold|junction",
+        "result": {
+          "action_success_probability": {
+            "breach": 1.0,
+            "race_junction": 1.0,
+            "reserve_forward": 1.0
+          },
+          "all_objectives_control_probability": 0.0,
+          "boundaries": [
+            "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+            "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+            "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+            "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+            "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+            "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+            "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+          ],
+          "mean_action_end_hour": {
+            "breach": 134.15625,
+            "race_junction": 391.640625,
+            "reserve_forward": 136.65625
+          },
+          "mean_attacker_equipment_ic_loss": 72.80595756767167,
+          "mean_attacker_manpower_loss": 1618.2847711267611,
+          "mean_attacker_org_fraction": 0.8621511628069196,
+          "mean_attacker_strength_fraction": 0.9789285837092863,
+          "mean_completion_hour_on_success": null,
+          "mean_defender_equipment_ic_loss": 137.43968748628183,
+          "mean_defender_manpower_loss": 2828.899212576822,
+          "mean_objective_value_controlled": 3.0,
+          "mean_surviving_attacker_divisions": 8.0,
+          "objective_by_horizon_probability": 0.0,
+          "objective_control_probability": 0.0,
+          "objective_segment": "deep",
+          "plan_id": "eight_infantry|direct|hold|junction",
+          "race_attacker_first_probability": {
+            "race_junction": 0.0
+          },
+          "race_defender_first_probability": {
+            "race_junction": 1.0
+          },
+          "replacement_demand_mean": {
+            "attacker_equipment_ic": 72.80595756767167,
+            "attacker_manpower": 1618.2847711267611,
+            "defender_equipment_ic": 137.43968748628183,
+            "defender_manpower": 2828.899212576822
+          },
+          "runs": 64,
+          "seed_start": 18000,
+          "segment_control_probability": {
+            "deep": 0.0,
+            "direct_front": 1.0,
+            "indirect_front": 0.0,
+            "junction": 1.0,
+            "reserve_base": 0.0,
+            "staging": 1.0
+          },
+          "status": "PERSISTENT_MULTI_SEGMENT_THEATRE_MONTE_CARLO",
+          "supply_hub_control_probability": {
+            "junction": 1.0
+          }
+        }
+      },
+      {
+        "choices": {
+          "attack_axis": "direct",
+          "force_package": "eight_infantry",
+          "objective_priority": "deep",
+          "reserve_use": "hold"
+        },
+        "failed_constraints": [],
+        "feasible": true,
+        "metadata": {
+          "interpretation": "direct=shorter/easier front but longer junction leg; indirect=forest breach but shorter junction leg; commit puts exploitation reserve into breach; junction halts after hub, deep continues offensive"
+        },
+        "metrics": {
+          "deep_by_500h": 0.0,
+          "equipment_ic_loss": 118.1,
+          "manpower_loss": 2626.1,
+          "objective_value": 8.0,
+          "surviving_divisions": 8.0
+        },
+        "policy_id": "eight_infantry|direct|hold|deep",
+        "result": {
+          "action_success_probability": {
+            "attack_deep": 1.0,
+            "breach": 1.0,
+            "move_deep": 1.0,
+            "race_junction": 1.0,
+            "reserve_forward": 1.0
+          },
+          "all_objectives_control_probability": 0.0,
+          "boundaries": [
+            "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+            "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+            "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+            "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+            "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+            "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+            "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+          ],
+          "mean_action_end_hour": {
+            "attack_deep": 642.140625,
+            "breach": 134.15625,
+            "move_deep": 411.640625,
+            "race_junction": 391.640625,
+            "reserve_forward": 136.65625
+          },
+          "mean_attacker_equipment_ic_loss": 118.14547748404493,
+          "mean_attacker_manpower_loss": 2626.062940140846,
+          "mean_attacker_org_fraction": 0.7760183621651786,
+          "mean_attacker_strength_fraction": 0.9658064721335815,
+          "mean_completion_hour_on_success": 642.140625,
+          "mean_defender_equipment_ic_loss": 206.2046659899034,
+          "mean_defender_manpower_loss": 4244.27782045654,
+          "mean_objective_value_controlled": 8.0,
+          "mean_surviving_attacker_divisions": 8.0,
+          "objective_by_horizon_probability": 0.0,
+          "objective_control_probability": 1.0,
+          "objective_segment": "deep",
+          "plan_id": "eight_infantry|direct|hold|deep",
+          "race_attacker_first_probability": {
+            "race_junction": 0.0
+          },
+          "race_defender_first_probability": {
+            "race_junction": 1.0
+          },
+          "replacement_demand_mean": {
+            "attacker_equipment_ic": 118.14547748404493,
+            "attacker_manpower": 2626.062940140846,
+            "defender_equipment_ic": 206.2046659899034,
+            "defender_manpower": 4244.27782045654
+          },
+          "runs": 64,
+          "seed_start": 18000,
+          "segment_control_probability": {
+            "deep": 1.0,
+            "direct_front": 1.0,
+            "indirect_front": 0.0,
+            "junction": 1.0,
+            "reserve_base": 0.0,
+            "staging": 1.0
+          },
+          "status": "PERSISTENT_MULTI_SEGMENT_THEATRE_MONTE_CARLO",
+          "supply_hub_control_probability": {
+            "junction": 1.0
+          }
+        }
+      },
+      {
+        "choices": {
+          "attack_axis": "direct",
+          "force_package": "eight_infantry",
+          "objective_priority": "junction",
+          "reserve_use": "commit"
+        },
+        "failed_constraints": [],
+        "feasible": true,
+        "metadata": {
+          "interpretation": "direct=shorter/easier front but longer junction leg; indirect=forest breach but shorter junction leg; commit puts exploitation reserve into breach; junction halts after hub, deep continues offensive"
+        },
+        "metrics": {
+          "deep_by_500h": 0.0,
+          "equipment_ic_loss": 71.7,
+          "manpower_loss": 1593.8,
+          "objective_value": 3.0,
+          "surviving_divisions": 8.0
+        },
+        "policy_id": "eight_infantry|direct|commit|junction",
+        "result": {
+          "action_success_probability": {
+            "breach": 1.0,
+            "race_junction": 1.0
+          },
+          "all_objectives_control_probability": 0.0,
+          "boundaries": [
+            "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+            "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+            "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+            "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+            "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+            "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+            "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+          ],
+          "mean_action_end_hour": {
+            "breach": 134.3125,
+            "race_junction": 387.75
+          },
+          "mean_attacker_equipment_ic_loss": 71.70565334782133,
+          "mean_attacker_manpower_loss": 1593.827904929578,
+          "mean_attacker_org_fraction": 0.8632995947265625,
+          "mean_attacker_strength_fraction": 0.9792470324878954,
+          "mean_completion_hour_on_success": null,
+          "mean_defender_equipment_ic_loss": 137.1886695566286,
+          "mean_defender_manpower_loss": 2823.7325504828796,
+          "mean_objective_value_controlled": 3.0,
+          "mean_surviving_attacker_divisions": 8.0,
+          "objective_by_horizon_probability": 0.0,
+          "objective_control_probability": 0.0,
+          "objective_segment": "deep",
+          "plan_id": "eight_infantry|direct|commit|junction",
+          "race_attacker_first_probability": {
+            "race_junction": 0.0
+          },
+          "race_defender_first_probability": {
+            "race_junction": 1.0
+          },
+          "replacement_demand_mean": {
+            "attacker_equipment_ic": 71.70565334782133,
+            "attacker_manpower": 1593.827904929578,
+            "defender_equipment_ic": 137.1886695566286,
+            "defender_manpower": 2823.7325504828796
+          },
+          "runs": 64,
+          "seed_start": 18000,
+          "segment_control_probability": {
+            "deep": 0.0,
+            "direct_front": 1.0,
+            "indirect_front": 0.0,
+            "junction": 1.0,
+            "reserve_base": 0.0,
+            "staging": 1.0
+          },
+          "status": "PERSISTENT_MULTI_SEGMENT_THEATRE_MONTE_CARLO",
+          "supply_hub_control_probability": {
+            "junction": 1.0
+          }
+        }
+      },
+      {
+        "choices": {
+          "attack_axis": "direct",
+          "force_package": "eight_infantry",
+          "objective_priority": "deep",
+          "reserve_use": "commit"
+        },
+        "failed_constraints": [],
+        "feasible": true,
+        "metadata": {
+          "interpretation": "direct=shorter/easier front but longer junction leg; indirect=forest breach but shorter junction leg; commit puts exploitation reserve into breach; junction halts after hub, deep continues offensive"
+        },
+        "metrics": {
+          "deep_by_500h": 0.0,
+          "equipment_ic_loss": 117.7,
+          "manpower_loss": 2616.6,
+          "objective_value": 8.0,
+          "surviving_divisions": 8.0
+        },
+        "policy_id": "eight_infantry|direct|commit|deep",
+        "result": {
+          "action_success_probability": {
+            "attack_deep": 1.0,
+            "breach": 1.0,
+            "move_deep": 1.0,
+            "race_junction": 1.0
+          },
+          "all_objectives_control_probability": 0.0,
+          "boundaries": [
+            "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+            "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+            "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+            "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+            "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+            "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+            "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+          ],
+          "mean_action_end_hour": {
+            "attack_deep": 639.4375,
+            "breach": 134.3125,
+            "move_deep": 407.75,
+            "race_junction": 387.75
+          },
+          "mean_attacker_equipment_ic_loss": 117.72025463523332,
+          "mean_attacker_manpower_loss": 2616.6113556338037,
+          "mean_attacker_org_fraction": 0.7757578909737723,
+          "mean_attacker_strength_fraction": 0.9659295396401837,
+          "mean_completion_hour_on_success": 639.4375,
+          "mean_defender_equipment_ic_loss": 205.47120088893763,
+          "mean_defender_manpower_loss": 4229.181025021949,
+          "mean_objective_value_controlled": 8.0,
+          "mean_surviving_attacker_divisions": 8.0,
+          "objective_by_horizon_probability": 0.0,
+          "objective_control_probability": 1.0,
+          "objective_segment": "deep",
+          "plan_id": "eight_infantry|direct|commit|deep",
+          "race_attacker_first_probability": {
+            "race_junction": 0.0
+          },
+          "race_defender_first_probability": {
+            "race_junction": 1.0
+          },
+          "replacement_demand_mean": {
+            "attacker_equipment_ic": 117.72025463523332,
+            "attacker_manpower": 2616.6113556338037,
+            "defender_equipment_ic": 205.47120088893763,
+            "defender_manpower": 4229.181025021949
+          },
+          "runs": 64,
+          "seed_start": 18000,
+          "segment_control_probability": {
+            "deep": 1.0,
+            "direct_front": 1.0,
+            "indirect_front": 0.0,
+            "junction": 1.0,
+            "reserve_base": 0.0,
+            "staging": 1.0
+          },
+          "status": "PERSISTENT_MULTI_SEGMENT_THEATRE_MONTE_CARLO",
+          "supply_hub_control_probability": {
+            "junction": 1.0
+          }
+        }
+      },
+      {
+        "choices": {
+          "attack_axis": "indirect",
+          "force_package": "eight_infantry",
+          "objective_priority": "junction",
+          "reserve_use": "hold"
+        },
+        "failed_constraints": [],
+        "feasible": true,
+        "metadata": {
+          "interpretation": "direct=shorter/easier front but longer junction leg; indirect=forest breach but shorter junction leg; commit puts exploitation reserve into breach; junction halts after hub, deep continues offensive"
+        },
+        "metrics": {
+          "deep_by_500h": 0.0,
+          "equipment_ic_loss": 99.8,
+          "manpower_loss": 2219.3,
+          "objective_value": 3.0,
+          "surviving_divisions": 8.0
+        },
+        "policy_id": "eight_infantry|indirect|hold|junction",
+        "result": {
+          "action_success_probability": {
+            "breach": 1.0,
+            "race_junction": 1.0,
+            "reserve_forward": 1.0
+          },
+          "all_objectives_control_probability": 0.0,
+          "boundaries": [
+            "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+            "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+            "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+            "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+            "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+            "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+            "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+          ],
+          "mean_action_end_hour": {
+            "breach": 251.40625,
+            "race_junction": 347.84375,
+            "reserve_forward": 253.90625
+          },
+          "mean_attacker_equipment_ic_loss": 99.84342983879841,
+          "mean_attacker_manpower_loss": 2219.2566021126763,
+          "mean_attacker_org_fraction": 0.8107751011439732,
+          "mean_attacker_strength_fraction": 0.9711034296599903,
+          "mean_completion_hour_on_success": null,
+          "mean_defender_equipment_ic_loss": 137.07113742866548,
+          "mean_defender_manpower_loss": 2821.313405399473,
+          "mean_objective_value_controlled": 3.0,
+          "mean_surviving_attacker_divisions": 8.0,
+          "objective_by_horizon_probability": 0.0,
+          "objective_control_probability": 0.0,
+          "objective_segment": "deep",
+          "plan_id": "eight_infantry|indirect|hold|junction",
+          "race_attacker_first_probability": {
+            "race_junction": 1.0
+          },
+          "race_defender_first_probability": {
+            "race_junction": 0.0
+          },
+          "replacement_demand_mean": {
+            "attacker_equipment_ic": 99.84342983879841,
+            "attacker_manpower": 2219.2566021126763,
+            "defender_equipment_ic": 137.07113742866548,
+            "defender_manpower": 2821.313405399473
+          },
+          "runs": 64,
+          "seed_start": 18000,
+          "segment_control_probability": {
+            "deep": 0.0,
+            "direct_front": 0.0,
+            "indirect_front": 1.0,
+            "junction": 1.0,
+            "reserve_base": 0.0,
+            "staging": 1.0
+          },
+          "status": "PERSISTENT_MULTI_SEGMENT_THEATRE_MONTE_CARLO",
+          "supply_hub_control_probability": {
+            "junction": 1.0
+          }
+        }
+      },
+      {
+        "choices": {
+          "attack_axis": "indirect",
+          "force_package": "eight_infantry",
+          "objective_priority": "deep",
+          "reserve_use": "hold"
+        },
+        "failed_constraints": [],
+        "feasible": true,
+        "metadata": {
+          "interpretation": "direct=shorter/easier front but longer junction leg; indirect=forest breach but shorter junction leg; commit puts exploitation reserve into breach; junction halts after hub, deep continues offensive"
+        },
+        "metrics": {
+          "deep_by_500h": 0.0,
+          "equipment_ic_loss": 145.2,
+          "manpower_loss": 3226.6,
+          "objective_value": 8.0,
+          "surviving_divisions": 8.0
+        },
+        "policy_id": "eight_infantry|indirect|hold|deep",
+        "result": {
+          "action_success_probability": {
+            "attack_deep": 1.0,
+            "breach": 1.0,
+            "move_deep": 1.0,
+            "race_junction": 1.0,
+            "reserve_forward": 1.0
+          },
+          "all_objectives_control_probability": 0.0,
+          "boundaries": [
+            "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+            "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+            "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+            "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+            "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+            "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+            "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+          ],
+          "mean_action_end_hour": {
+            "attack_deep": 598.25,
+            "breach": 251.40625,
+            "move_deep": 367.84375,
+            "race_junction": 347.84375,
+            "reserve_forward": 253.90625
+          },
+          "mean_attacker_equipment_ic_loss": 145.16298958791816,
+          "mean_attacker_manpower_loss": 3226.59110915493,
+          "mean_attacker_org_fraction": 0.7246878473772321,
+          "mean_attacker_strength_fraction": 0.9579870949328771,
+          "mean_completion_hour_on_success": 598.25,
+          "mean_defender_equipment_ic_loss": 205.82924979422737,
+          "mean_defender_manpower_loss": 4236.550688652326,
+          "mean_objective_value_controlled": 8.0,
+          "mean_surviving_attacker_divisions": 8.0,
+          "objective_by_horizon_probability": 0.0,
+          "objective_control_probability": 1.0,
+          "objective_segment": "deep",
+          "plan_id": "eight_infantry|indirect|hold|deep",
+          "race_attacker_first_probability": {
+            "race_junction": 1.0
+          },
+          "race_defender_first_probability": {
+            "race_junction": 0.0
+          },
+          "replacement_demand_mean": {
+            "attacker_equipment_ic": 145.16298958791816,
+            "attacker_manpower": 3226.59110915493,
+            "defender_equipment_ic": 205.82924979422737,
+            "defender_manpower": 4236.550688652326
+          },
+          "runs": 64,
+          "seed_start": 18000,
+          "segment_control_probability": {
+            "deep": 1.0,
+            "direct_front": 0.0,
+            "indirect_front": 1.0,
+            "junction": 1.0,
+            "reserve_base": 0.0,
+            "staging": 1.0
+          },
+          "status": "PERSISTENT_MULTI_SEGMENT_THEATRE_MONTE_CARLO",
+          "supply_hub_control_probability": {
+            "junction": 1.0
+          }
+        }
+      },
+      {
+        "choices": {
+          "attack_axis": "indirect",
+          "force_package": "eight_infantry",
+          "objective_priority": "junction",
+          "reserve_use": "commit"
+        },
+        "failed_constraints": [],
+        "feasible": true,
+        "metadata": {
+          "interpretation": "direct=shorter/easier front but longer junction leg; indirect=forest breach but shorter junction leg; commit puts exploitation reserve into breach; junction halts after hub, deep continues offensive"
+        },
+        "metrics": {
+          "deep_by_500h": 0.0,
+          "equipment_ic_loss": 100.7,
+          "manpower_loss": 2238.8,
+          "objective_value": 3.0,
+          "surviving_divisions": 8.0
+        },
+        "policy_id": "eight_infantry|indirect|commit|junction",
+        "result": {
+          "action_success_probability": {
+            "breach": 1.0,
+            "race_junction": 1.0
+          },
+          "all_objectives_control_probability": 0.0,
+          "boundaries": [
+            "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+            "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+            "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+            "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+            "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+            "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+            "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+          ],
+          "mean_action_end_hour": {
+            "breach": 252.703125,
+            "race_junction": 347.78125
+          },
+          "mean_attacker_equipment_ic_loss": 100.72239006106955,
+          "mean_attacker_manpower_loss": 2238.793573943662,
+          "mean_attacker_org_fraction": 0.8089457027762278,
+          "mean_attacker_strength_fraction": 0.970849042005941,
+          "mean_completion_hour_on_success": null,
+          "mean_defender_equipment_ic_loss": 137.66364475417032,
+          "mean_defender_manpower_loss": 2833.508889376646,
+          "mean_objective_value_controlled": 3.0,
+          "mean_surviving_attacker_divisions": 8.0,
+          "objective_by_horizon_probability": 0.0,
+          "objective_control_probability": 0.0,
+          "objective_segment": "deep",
+          "plan_id": "eight_infantry|indirect|commit|junction",
+          "race_attacker_first_probability": {
+            "race_junction": 1.0
+          },
+          "race_defender_first_probability": {
+            "race_junction": 0.0
+          },
+          "replacement_demand_mean": {
+            "attacker_equipment_ic": 100.72239006106955,
+            "attacker_manpower": 2238.793573943662,
+            "defender_equipment_ic": 137.66364475417032,
+            "defender_manpower": 2833.508889376646
+          },
+          "runs": 64,
+          "seed_start": 18000,
+          "segment_control_probability": {
+            "deep": 0.0,
+            "direct_front": 0.0,
+            "indirect_front": 1.0,
+            "junction": 1.0,
+            "reserve_base": 0.0,
+            "staging": 1.0
+          },
+          "status": "PERSISTENT_MULTI_SEGMENT_THEATRE_MONTE_CARLO",
+          "supply_hub_control_probability": {
+            "junction": 1.0
+          }
+        }
+      },
+      {
+        "choices": {
+          "attack_axis": "indirect",
+          "force_package": "eight_infantry",
+          "objective_priority": "deep",
+          "reserve_use": "commit"
+        },
+        "failed_constraints": [],
+        "feasible": true,
+        "metadata": {
+          "interpretation": "direct=shorter/easier front but longer junction leg; indirect=forest breach but shorter junction leg; commit puts exploitation reserve into breach; junction halts after hub, deep continues offensive"
+        },
+        "metrics": {
+          "deep_by_500h": 0.0,
+          "equipment_ic_loss": 146.6,
+          "manpower_loss": 3259.5,
+          "objective_value": 8.0,
+          "surviving_divisions": 8.0
+        },
+        "policy_id": "eight_infantry|indirect|commit|deep",
+        "result": {
+          "action_success_probability": {
+            "attack_deep": 1.0,
+            "breach": 1.0,
+            "move_deep": 1.0,
+            "race_junction": 1.0
+          },
+          "all_objectives_control_probability": 0.0,
+          "boundaries": [
+            "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+            "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+            "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+            "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+            "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+            "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+            "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+          ],
+          "mean_action_end_hour": {
+            "attack_deep": 599.0625,
+            "breach": 252.703125,
+            "move_deep": 367.78125,
+            "race_junction": 347.78125
+          },
+          "mean_attacker_equipment_ic_loss": 146.6457448696083,
+          "mean_attacker_manpower_loss": 3259.5488556338037,
+          "mean_attacker_org_fraction": 0.7215699197823662,
+          "mean_attacker_strength_fraction": 0.9575579576089336,
+          "mean_completion_hour_on_success": 599.0625,
+          "mean_defender_equipment_ic_loss": 205.95122471740558,
+          "mean_defender_manpower_loss": 4239.061279082528,
+          "mean_objective_value_controlled": 8.0,
+          "mean_surviving_attacker_divisions": 8.0,
+          "objective_by_horizon_probability": 0.0,
+          "objective_control_probability": 1.0,
+          "objective_segment": "deep",
+          "plan_id": "eight_infantry|indirect|commit|deep",
+          "race_attacker_first_probability": {
+            "race_junction": 1.0
+          },
+          "race_defender_first_probability": {
+            "race_junction": 0.0
+          },
+          "replacement_demand_mean": {
+            "attacker_equipment_ic": 146.6457448696083,
+            "attacker_manpower": 3259.5488556338037,
+            "defender_equipment_ic": 205.95122471740558,
+            "defender_manpower": 4239.061279082528
+          },
+          "runs": 64,
+          "seed_start": 18000,
+          "segment_control_probability": {
+            "deep": 1.0,
+            "direct_front": 0.0,
+            "indirect_front": 1.0,
+            "junction": 1.0,
+            "reserve_base": 0.0,
+            "staging": 1.0
+          },
+          "status": "PERSISTENT_MULTI_SEGMENT_THEATRE_MONTE_CARLO",
+          "supply_hub_control_probability": {
+            "junction": 1.0
+          }
+        }
+      },
+      {
+        "choices": {
+          "attack_axis": "direct",
+          "force_package": "five_infantry_three_light_armour",
+          "objective_priority": "junction",
+          "reserve_use": "hold"
+        },
+        "failed_constraints": [],
+        "feasible": true,
+        "metadata": {
+          "interpretation": "direct=shorter/easier front but longer junction leg; indirect=forest breach but shorter junction leg; commit puts exploitation reserve into breach; junction halts after hub, deep continues offensive"
+        },
+        "metrics": {
+          "deep_by_500h": 0.0,
+          "equipment_ic_loss": 36.0,
+          "manpower_loss": 655.4,
+          "objective_value": 3.0,
+          "surviving_divisions": 8.0
+        },
+        "policy_id": "five_infantry_three_light_armour|direct|hold|junction",
+        "result": {
+          "action_success_probability": {
+            "breach": 1.0,
+            "race_junction": 1.0,
+            "reserve_forward": 1.0
+          },
+          "all_objectives_control_probability": 0.0,
+          "boundaries": [
+            "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+            "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+            "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+            "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+            "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+            "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+            "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+          ],
+          "mean_action_end_hour": {
+            "breach": 134.15625,
+            "race_junction": 206.40631408941755,
+            "reserve_forward": 135.79693908941755
+          },
+          "mean_attacker_equipment_ic_loss": 36.013676003925056,
+          "mean_attacker_manpower_loss": 655.4119211312178,
+          "mean_attacker_org_fraction": 0.9406768535725122,
+          "mean_attacker_strength_fraction": 0.9905889266304345,
+          "mean_completion_hour_on_success": null,
+          "mean_defender_equipment_ic_loss": 117.88250294940737,
+          "mean_defender_manpower_loss": 2426.3567959833185,
+          "mean_objective_value_controlled": 3.0,
+          "mean_surviving_attacker_divisions": 8.0,
+          "objective_by_horizon_probability": 0.0,
+          "objective_control_probability": 0.0,
+          "objective_segment": "deep",
+          "plan_id": "five_infantry_three_light_armour|direct|hold|junction",
+          "race_attacker_first_probability": {
+            "race_junction": 1.0
+          },
+          "race_defender_first_probability": {
+            "race_junction": 0.0
+          },
+          "replacement_demand_mean": {
+            "attacker_equipment_ic": 36.013676003925056,
+            "attacker_manpower": 655.4119211312178,
+            "defender_equipment_ic": 117.88250294940737,
+            "defender_manpower": 2426.3567959833185
+          },
+          "runs": 64,
+          "seed_start": 18000,
+          "segment_control_probability": {
+            "deep": 0.0,
+            "direct_front": 1.0,
+            "indirect_front": 0.0,
+            "junction": 1.0,
+            "reserve_base": 0.0,
+            "staging": 1.0
+          },
+          "status": "PERSISTENT_MULTI_SEGMENT_THEATRE_MONTE_CARLO",
+          "supply_hub_control_probability": {
+            "junction": 1.0
+          }
+        }
+      },
+      {
+        "choices": {
+          "attack_axis": "direct",
+          "force_package": "five_infantry_three_light_armour",
+          "objective_priority": "deep",
+          "reserve_use": "hold"
+        },
+        "failed_constraints": [],
+        "feasible": true,
+        "metadata": {
+          "interpretation": "direct=shorter/easier front but longer junction leg; indirect=forest breach but shorter junction leg; commit puts exploitation reserve into breach; junction halts after hub, deep continues offensive"
+        },
+        "metrics": {
+          "deep_by_500h": 1.0,
+          "equipment_ic_loss": 78.4,
+          "manpower_loss": 915.6,
+          "objective_value": 8.0,
+          "surviving_divisions": 8.0
+        },
+        "policy_id": "five_infantry_three_light_armour|direct|hold|deep",
+        "result": {
+          "action_success_probability": {
+            "attack_deep": 1.0,
+            "breach": 1.0,
+            "move_deep": 1.0,
+            "race_junction": 1.0,
+            "reserve_forward": 1.0
+          },
+          "all_objectives_control_probability": 0.0,
+          "boundaries": [
+            "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+            "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+            "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+            "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+            "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+            "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+            "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+          ],
+          "mean_action_end_hour": {
+            "attack_deep": 437.063076804758,
+            "breach": 134.15625,
+            "move_deep": 219.531826804758,
+            "race_junction": 206.40631408941755,
+            "reserve_forward": 135.79693908941755
+          },
+          "mean_attacker_equipment_ic_loss": 78.3804292495738,
+          "mean_attacker_manpower_loss": 915.583954359066,
+          "mean_attacker_org_fraction": 0.9230973075318567,
+          "mean_attacker_strength_fraction": 0.9878136645962734,
+          "mean_completion_hour_on_success": 437.063076804758,
+          "mean_defender_equipment_ic_loss": 166.91884540989903,
+          "mean_defender_manpower_loss": 3435.6640282045655,
+          "mean_objective_value_controlled": 8.0,
+          "mean_surviving_attacker_divisions": 8.0,
+          "objective_by_horizon_probability": 1.0,
+          "objective_control_probability": 1.0,
+          "objective_segment": "deep",
+          "plan_id": "five_infantry_three_light_armour|direct|hold|deep",
+          "race_attacker_first_probability": {
+            "race_junction": 1.0
+          },
+          "race_defender_first_probability": {
+            "race_junction": 0.0
+          },
+          "replacement_demand_mean": {
+            "attacker_equipment_ic": 78.3804292495738,
+            "attacker_manpower": 915.583954359066,
+            "defender_equipment_ic": 166.91884540989903,
+            "defender_manpower": 3435.6640282045655
+          },
+          "runs": 64,
+          "seed_start": 18000,
+          "segment_control_probability": {
+            "deep": 1.0,
+            "direct_front": 1.0,
+            "indirect_front": 0.0,
+            "junction": 1.0,
+            "reserve_base": 0.0,
+            "staging": 1.0
+          },
+          "status": "PERSISTENT_MULTI_SEGMENT_THEATRE_MONTE_CARLO",
+          "supply_hub_control_probability": {
+            "junction": 1.0
+          }
+        }
+      },
+      {
+        "choices": {
+          "attack_axis": "direct",
+          "force_package": "five_infantry_three_light_armour",
+          "objective_priority": "junction",
+          "reserve_use": "commit"
+        },
+        "failed_constraints": [],
+        "feasible": true,
+        "metadata": {
+          "interpretation": "direct=shorter/easier front but longer junction leg; indirect=forest breach but shorter junction leg; commit puts exploitation reserve into breach; junction halts after hub, deep continues offensive"
+        },
+        "metrics": {
+          "deep_by_500h": 0.0,
+          "equipment_ic_loss": 46.2,
+          "manpower_loss": 716.5,
+          "objective_value": 3.0,
+          "surviving_divisions": 8.0
+        },
+        "policy_id": "five_infantry_three_light_armour|direct|commit|junction",
+        "result": {
+          "action_success_probability": {
+            "breach": 1.0,
+            "race_junction": 1.0
+          },
+          "all_objectives_control_probability": 0.0,
+          "boundaries": [
+            "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+            "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+            "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+            "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+            "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+            "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+            "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+          ],
+          "mean_action_end_hour": {
+            "breach": 169.15625,
+            "race_junction": 241.03125
+          },
+          "mean_attacker_equipment_ic_loss": 46.20873937917855,
+          "mean_attacker_manpower_loss": 716.4883763817081,
+          "mean_attacker_org_fraction": 0.9370197269417477,
+          "mean_attacker_strength_fraction": 0.9899459530279501,
+          "mean_completion_hour_on_success": null,
+          "mean_defender_equipment_ic_loss": 110.68779998902546,
+          "mean_defender_manpower_loss": 2278.2693700614577,
+          "mean_objective_value_controlled": 3.0,
+          "mean_surviving_attacker_divisions": 8.0,
+          "objective_by_horizon_probability": 0.0,
+          "objective_control_probability": 0.0,
+          "objective_segment": "deep",
+          "plan_id": "five_infantry_three_light_armour|direct|commit|junction",
+          "race_attacker_first_probability": {
+            "race_junction": 1.0
+          },
+          "race_defender_first_probability": {
+            "race_junction": 0.0
+          },
+          "replacement_demand_mean": {
+            "attacker_equipment_ic": 46.20873937917855,
+            "attacker_manpower": 716.4883763817081,
+            "defender_equipment_ic": 110.68779998902546,
+            "defender_manpower": 2278.2693700614577
+          },
+          "runs": 64,
+          "seed_start": 18000,
+          "segment_control_probability": {
+            "deep": 0.0,
+            "direct_front": 1.0,
+            "indirect_front": 0.0,
+            "junction": 1.0,
+            "reserve_base": 0.0,
+            "staging": 1.0
+          },
+          "status": "PERSISTENT_MULTI_SEGMENT_THEATRE_MONTE_CARLO",
+          "supply_hub_control_probability": {
+            "junction": 1.0
+          }
+        }
+      },
+      {
+        "choices": {
+          "attack_axis": "direct",
+          "force_package": "five_infantry_three_light_armour",
+          "objective_priority": "deep",
+          "reserve_use": "commit"
+        },
+        "failed_constraints": [],
+        "feasible": true,
+        "metadata": {
+          "interpretation": "direct=shorter/easier front but longer junction leg; indirect=forest breach but shorter junction leg; commit puts exploitation reserve into breach; junction halts after hub, deep continues offensive"
+        },
+        "metrics": {
+          "deep_by_500h": 0.969,
+          "equipment_ic_loss": 88.8,
+          "manpower_loss": 978.2,
+          "objective_value": 8.0,
+          "surviving_divisions": 8.0
+        },
+        "policy_id": "five_infantry_three_light_armour|direct|commit|deep",
+        "result": {
+          "action_success_probability": {
+            "attack_deep": 1.0,
+            "breach": 1.0,
+            "move_deep": 1.0,
+            "race_junction": 1.0
+          },
+          "all_objectives_control_probability": 0.0,
+          "boundaries": [
+            "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+            "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+            "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+            "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+            "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+            "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+            "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+          ],
+          "mean_action_end_hour": {
+            "attack_deep": 469.39113771534045,
+            "breach": 169.15625,
+            "move_deep": 254.15676271534045,
+            "race_junction": 241.03125
+          },
+          "mean_attacker_equipment_ic_loss": 88.82572585860893,
+          "mean_attacker_manpower_loss": 978.1970789133537,
+          "mean_attacker_org_fraction": 0.919402704224818,
+          "mean_attacker_strength_fraction": 0.9871542993012423,
+          "mean_completion_hour_on_success": 469.39113771534045,
+          "mean_defender_equipment_ic_loss": 159.72050743525023,
+          "mean_defender_manpower_loss": 3287.501783362599,
+          "mean_objective_value_controlled": 8.0,
+          "mean_surviving_attacker_divisions": 8.0,
+          "objective_by_horizon_probability": 0.96875,
+          "objective_control_probability": 1.0,
+          "objective_segment": "deep",
+          "plan_id": "five_infantry_three_light_armour|direct|commit|deep",
+          "race_attacker_first_probability": {
+            "race_junction": 1.0
+          },
+          "race_defender_first_probability": {
+            "race_junction": 0.0
+          },
+          "replacement_demand_mean": {
+            "attacker_equipment_ic": 88.82572585860893,
+            "attacker_manpower": 978.1970789133537,
+            "defender_equipment_ic": 159.72050743525023,
+            "defender_manpower": 3287.501783362599
+          },
+          "runs": 64,
+          "seed_start": 18000,
+          "segment_control_probability": {
+            "deep": 1.0,
+            "direct_front": 1.0,
+            "indirect_front": 0.0,
+            "junction": 1.0,
+            "reserve_base": 0.0,
+            "staging": 1.0
+          },
+          "status": "PERSISTENT_MULTI_SEGMENT_THEATRE_MONTE_CARLO",
+          "supply_hub_control_probability": {
+            "junction": 1.0
+          }
+        }
+      },
+      {
+        "choices": {
+          "attack_axis": "indirect",
+          "force_package": "five_infantry_three_light_armour",
+          "objective_priority": "junction",
+          "reserve_use": "hold"
+        },
+        "failed_constraints": [],
+        "feasible": true,
+        "metadata": {
+          "interpretation": "direct=shorter/easier front but longer junction leg; indirect=forest breach but shorter junction leg; commit puts exploitation reserve into breach; junction halts after hub, deep continues offensive"
+        },
+        "metrics": {
+          "deep_by_500h": 0.0,
+          "equipment_ic_loss": 100.9,
+          "manpower_loss": 2098.7,
+          "objective_value": 3.0,
+          "surviving_divisions": 8.0
+        },
+        "policy_id": "five_infantry_three_light_armour|indirect|hold|junction",
+        "result": {
+          "action_success_probability": {
+            "breach": 1.0,
+            "race_junction": 1.0,
+            "reserve_forward": 1.0
+          },
+          "all_objectives_control_probability": 0.0,
+          "boundaries": [
+            "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+            "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+            "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+            "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+            "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+            "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+            "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+          ],
+          "mean_action_end_hour": {
+            "breach": 251.40625,
+            "race_junction": 323.65631408941755,
+            "reserve_forward": 253.04693908941755
+          },
+          "mean_attacker_equipment_ic_loss": 100.94445651118738,
+          "mean_attacker_manpower_loss": 2098.6522380326264,
+          "mean_attacker_org_fraction": 0.8066085215033374,
+          "mean_attacker_strength_fraction": 0.9693735927795022,
+          "mean_completion_hour_on_success": null,
+          "mean_defender_equipment_ic_loss": 117.12965110568479,
+          "mean_defender_manpower_loss": 2410.8609663081647,
+          "mean_objective_value_controlled": 3.0,
+          "mean_surviving_attacker_divisions": 8.0,
+          "objective_by_horizon_probability": 0.0,
+          "objective_control_probability": 0.0,
+          "objective_segment": "deep",
+          "plan_id": "five_infantry_three_light_armour|indirect|hold|junction",
+          "race_attacker_first_probability": {
+            "race_junction": 1.0
+          },
+          "race_defender_first_probability": {
+            "race_junction": 0.0
+          },
+          "replacement_demand_mean": {
+            "attacker_equipment_ic": 100.94445651118738,
+            "attacker_manpower": 2098.6522380326264,
+            "defender_equipment_ic": 117.12965110568479,
+            "defender_manpower": 2410.8609663081647
+          },
+          "runs": 64,
+          "seed_start": 18000,
+          "segment_control_probability": {
+            "deep": 0.0,
+            "direct_front": 0.0,
+            "indirect_front": 1.0,
+            "junction": 1.0,
+            "reserve_base": 0.0,
+            "staging": 1.0
+          },
+          "status": "PERSISTENT_MULTI_SEGMENT_THEATRE_MONTE_CARLO",
+          "supply_hub_control_probability": {
+            "junction": 1.0
+          }
+        }
+      },
+      {
+        "choices": {
+          "attack_axis": "indirect",
+          "force_package": "five_infantry_three_light_armour",
+          "objective_priority": "deep",
+          "reserve_use": "hold"
+        },
+        "failed_constraints": [],
+        "feasible": true,
+        "metadata": {
+          "interpretation": "direct=shorter/easier front but longer junction leg; indirect=forest breach but shorter junction leg; commit puts exploitation reserve into breach; junction halts after hub, deep continues offensive"
+        },
+        "metrics": {
+          "deep_by_500h": 0.0,
+          "equipment_ic_loss": 143.3,
+          "manpower_loss": 2358.8,
+          "objective_value": 8.0,
+          "surviving_divisions": 8.0
+        },
+        "policy_id": "five_infantry_three_light_armour|indirect|hold|deep",
+        "result": {
+          "action_success_probability": {
+            "attack_deep": 1.0,
+            "breach": 1.0,
+            "move_deep": 1.0,
+            "race_junction": 1.0,
+            "reserve_forward": 1.0
+          },
+          "all_objectives_control_probability": 0.0,
+          "boundaries": [
+            "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+            "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+            "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+            "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+            "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+            "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+            "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+          ],
+          "mean_action_end_hour": {
+            "attack_deep": 554.313076804758,
+            "breach": 251.40625,
+            "move_deep": 336.781826804758,
+            "race_junction": 323.65631408941755,
+            "reserve_forward": 253.04693908941755
+          },
+          "mean_attacker_equipment_ic_loss": 143.31120975683612,
+          "mean_attacker_manpower_loss": 2358.8242712604747,
+          "mean_attacker_org_fraction": 0.789028975462682,
+          "mean_attacker_strength_fraction": 0.9665983307453411,
+          "mean_completion_hour_on_success": 554.313076804758,
+          "mean_defender_equipment_ic_loss": 166.16599356617644,
+          "mean_defender_manpower_loss": 3420.1681985294117,
+          "mean_objective_value_controlled": 8.0,
+          "mean_surviving_attacker_divisions": 8.0,
+          "objective_by_horizon_probability": 0.0,
+          "objective_control_probability": 1.0,
+          "objective_segment": "deep",
+          "plan_id": "five_infantry_three_light_armour|indirect|hold|deep",
+          "race_attacker_first_probability": {
+            "race_junction": 1.0
+          },
+          "race_defender_first_probability": {
+            "race_junction": 0.0
+          },
+          "replacement_demand_mean": {
+            "attacker_equipment_ic": 143.31120975683612,
+            "attacker_manpower": 2358.8242712604747,
+            "defender_equipment_ic": 166.16599356617644,
+            "defender_manpower": 3420.1681985294117
+          },
+          "runs": 64,
+          "seed_start": 18000,
+          "segment_control_probability": {
+            "deep": 1.0,
+            "direct_front": 0.0,
+            "indirect_front": 1.0,
+            "junction": 1.0,
+            "reserve_base": 0.0,
+            "staging": 1.0
+          },
+          "status": "PERSISTENT_MULTI_SEGMENT_THEATRE_MONTE_CARLO",
+          "supply_hub_control_probability": {
+            "junction": 1.0
+          }
+        }
+      },
+      {
+        "choices": {
+          "attack_axis": "indirect",
+          "force_package": "five_infantry_three_light_armour",
+          "objective_priority": "junction",
+          "reserve_use": "commit"
+        },
+        "failed_constraints": [],
+        "feasible": true,
+        "metadata": {
+          "interpretation": "direct=shorter/easier front but longer junction leg; indirect=forest breach but shorter junction leg; commit puts exploitation reserve into breach; junction halts after hub, deep continues offensive"
+        },
+        "metrics": {
+          "deep_by_500h": 0.0,
+          "equipment_ic_loss": 108.4,
+          "manpower_loss": 1922.9,
+          "objective_value": 3.0,
+          "surviving_divisions": 8.0
+        },
+        "policy_id": "five_infantry_three_light_armour|indirect|commit|junction",
+        "result": {
+          "action_success_probability": {
+            "breach": 1.0,
+            "race_junction": 1.0
+          },
+          "all_objectives_control_probability": 0.0,
+          "boundaries": [
+            "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+            "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+            "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+            "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+            "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+            "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+            "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+          ],
+          "mean_action_end_hour": {
+            "breach": 280.4375,
+            "race_junction": 352.3125
+          },
+          "mean_attacker_equipment_ic_loss": 108.42769553470845,
+          "mean_attacker_manpower_loss": 1922.8868180602603,
+          "mean_attacker_org_fraction": 0.8258474330628035,
+          "mean_attacker_strength_fraction": 0.9724839673913038,
+          "mean_completion_hour_on_success": null,
+          "mean_defender_equipment_ic_loss": 111.04342555147058,
+          "mean_defender_manpower_loss": 2285.5891544117644,
+          "mean_objective_value_controlled": 3.0,
+          "mean_surviving_attacker_divisions": 8.0,
+          "objective_by_horizon_probability": 0.0,
+          "objective_control_probability": 0.0,
+          "objective_segment": "deep",
+          "plan_id": "five_infantry_three_light_armour|indirect|commit|junction",
+          "race_attacker_first_probability": {
+            "race_junction": 1.0
+          },
+          "race_defender_first_probability": {
+            "race_junction": 0.0
+          },
+          "replacement_demand_mean": {
+            "attacker_equipment_ic": 108.42769553470845,
+            "attacker_manpower": 1922.8868180602603,
+            "defender_equipment_ic": 111.04342555147058,
+            "defender_manpower": 2285.5891544117644
+          },
+          "runs": 64,
+          "seed_start": 18000,
+          "segment_control_probability": {
+            "deep": 0.0,
+            "direct_front": 0.0,
+            "indirect_front": 1.0,
+            "junction": 1.0,
+            "reserve_base": 0.0,
+            "staging": 1.0
+          },
+          "status": "PERSISTENT_MULTI_SEGMENT_THEATRE_MONTE_CARLO",
+          "supply_hub_control_probability": {
+            "junction": 1.0
+          }
+        }
+      },
+      {
+        "choices": {
+          "attack_axis": "indirect",
+          "force_package": "five_infantry_three_light_armour",
+          "objective_priority": "deep",
+          "reserve_use": "commit"
+        },
+        "failed_constraints": [],
+        "feasible": true,
+        "metadata": {
+          "interpretation": "direct=shorter/easier front but longer junction leg; indirect=forest breach but shorter junction leg; commit puts exploitation reserve into breach; junction halts after hub, deep continues offensive"
+        },
+        "metrics": {
+          "deep_by_500h": 0.0,
+          "equipment_ic_loss": 151.0,
+          "manpower_loss": 2184.6,
+          "objective_value": 8.0,
+          "surviving_divisions": 8.0
+        },
+        "policy_id": "five_infantry_three_light_armour|indirect|commit|deep",
+        "result": {
+          "action_success_probability": {
+            "attack_deep": 1.0,
+            "breach": 1.0,
+            "move_deep": 1.0,
+            "race_junction": 1.0
+          },
+          "all_objectives_control_probability": 0.0,
+          "boundaries": [
+            "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+            "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+            "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+            "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+            "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+            "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+            "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+          ],
+          "mean_action_end_hour": {
+            "attack_deep": 580.6723877153404,
+            "breach": 280.4375,
+            "move_deep": 365.43801271534045,
+            "race_junction": 352.3125
+          },
+          "mean_attacker_equipment_ic_loss": 151.04468201413883,
+          "mean_attacker_manpower_loss": 2184.595520591906,
+          "mean_attacker_org_fraction": 0.808230410345874,
+          "mean_attacker_strength_fraction": 0.9696923136645961,
+          "mean_completion_hour_on_success": 580.6723877153404,
+          "mean_defender_equipment_ic_loss": 160.07613299769534,
+          "mean_defender_manpower_loss": 3294.821567712906,
+          "mean_objective_value_controlled": 8.0,
+          "mean_surviving_attacker_divisions": 8.0,
+          "objective_by_horizon_probability": 0.0,
+          "objective_control_probability": 1.0,
+          "objective_segment": "deep",
+          "plan_id": "five_infantry_three_light_armour|indirect|commit|deep",
+          "race_attacker_first_probability": {
+            "race_junction": 1.0
+          },
+          "race_defender_first_probability": {
+            "race_junction": 0.0
+          },
+          "replacement_demand_mean": {
+            "attacker_equipment_ic": 151.04468201413883,
+            "attacker_manpower": 2184.595520591906,
+            "defender_equipment_ic": 160.07613299769534,
+            "defender_manpower": 3294.821567712906
+          },
+          "runs": 64,
+          "seed_start": 18000,
+          "segment_control_probability": {
+            "deep": 1.0,
+            "direct_front": 0.0,
+            "indirect_front": 1.0,
+            "junction": 1.0,
+            "reserve_base": 0.0,
+            "staging": 1.0
+          },
+          "status": "PERSISTENT_MULTI_SEGMENT_THEATRE_MONTE_CARLO",
+          "supply_hub_control_probability": {
+            "junction": 1.0
+          }
+        }
+      }
+    ],
+    "search_id": "uk-1939-operational-policy",
+    "status": "BOUNDED_OPERATIONAL_POLICY_PARETO_SEARCH"
+  },
+  "status": "BOUNDED_OPERATIONAL_POLICY_SEARCH_ACCEPTANCE"
+}
+

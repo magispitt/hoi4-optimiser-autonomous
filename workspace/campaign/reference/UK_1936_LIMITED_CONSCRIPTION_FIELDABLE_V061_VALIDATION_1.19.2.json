@@ -1,0 +1,164 @@
+
+{
+  "audit": {
+    "candidate_count": 2,
+    "common_macro_flow_count": 1098,
+    "exact_force_policy_change_date_matches_law_click": true,
+    "fixed_production_models": true,
+    "no_existing_factory_reassignment": true,
+    "same_equipment_flows_both_law_choices": true,
+    "source_law_availability_proven": true,
+    "source_scripted_trigger_expansion_used": true,
+    "starting_allocation": {
+      "artillery_equipment_1": 2,
+      "infantry_equipment_1": 9,
+      "support_equipment_1": 3
+    },
+    "starting_mil_factory_budget": 14
+  },
+  "boundary": "EARLY UK LIMITED-CONSCRIPTION PROOF; SOURCE-GENERATED ROLLING FOCUS UNLOCK; NO FOCUS-IDLE PP FARMING; EXACT SOURCE LAW COST/AVAILABILITY AND FORCE-LEDGER MANPOWER POLICY CHANGE; FIXED DEMAND-AWARE 14-MIL GROUND-EQUIPMENT BASELINE; NO ROLLING RESEARCH/CONSTRUCTION/PRODUCTION REALLOCATION IN THIS LAW PROOF",
+  "candidates": [
+    {
+      "choice_id": "law:volunteer_only",
+      "fingerprint": "conscriptionlawcandidate-89fb3d9c6fa4872337ecec44",
+      "force_continuation_sha256": "ad7cd51e8871283d610957c01546d3320b1b046598dcbf99baa9e09466e32fc3",
+      "macro_continuation_sha256": "0345b074ced2b385063d1a4edf8b40fb6f396278343b7f1b659026edd50f542d",
+      "metrics": {
+        "deployed_forces": 1,
+        "effective_recruitable_fraction": 0.010499999999999999,
+        "final_free_manpower": 0.0,
+        "final_political_power": 175.0,
+        "final_training_manpower": 5424.857070710452,
+        "first_deployment_date": "1936-04-08",
+        "last_deployment_date": "1936-04-08",
+        "law_action_date": null,
+        "law_cost": 0.0,
+        "law_id": "volunteer_only",
+        "limiting_dimensions": [
+          "manpower"
+        ],
+        "next_unit_equipment_fill": 1.0,
+        "next_unit_manpower_fill": 0.5650892781990055,
+        "next_unit_training_fill": 1.0
+      },
+      "strategic_continuation_sha256": "269d818787534c6f110281322b6bdc210933f7bf74b24587b5c57220178655a0"
+    },
+    {
+      "choice_id": "law:limited_conscription",
+      "fingerprint": "conscriptionlawcandidate-83d14d8ebc72137addea543f",
+      "force_continuation_sha256": "62c152beb5f702cbb94653e549431089fa821c43b781da9bcdd5dd30917e4bb4",
+      "macro_continuation_sha256": "0345b074ced2b385063d1a4edf8b40fb6f396278343b7f1b659026edd50f542d",
+      "metrics": {
+        "deployed_forces": 16,
+        "effective_recruitable_fraction": 0.017499999999999998,
+        "final_free_manpower": 115021.42845118456,
+        "final_political_power": 25.0,
+        "final_training_manpower": 76800.0,
+        "first_deployment_date": "1936-04-08",
+        "last_deployment_date": "1936-12-15",
+        "law_action_date": "1936-05-30",
+        "law_cost": 150.0,
+        "law_id": "limited_conscription",
+        "limiting_dimensions": [
+          "training"
+        ],
+        "next_unit_equipment_fill": 1.0,
+        "next_unit_manpower_fill": 1.0,
+        "next_unit_training_fill": 0.8829619804558299
+      },
+      "strategic_continuation_sha256": "aca2035c8a0bacbdb9dff6e1a41a85a59d0a71355172d69dbde90b217588955a"
+    }
+  ],
+  "fieldability_winner_ids": [
+    "law:limited_conscription"
+  ],
+  "fingerprint": "conscriptionlawfieldablesearch-ea0939a8fd3dd0d8feca2631",
+  "force_profile": {
+    "deployment_training_fraction": 0.2,
+    "equipment_profile": {
+      "fingerprint": "forceequipmentdemand-02348254b6f5785224b35105",
+      "game_version": "1.19.2",
+      "profile_id": "UK_reference_infantry_24_fieldable_target",
+      "requirements": [
+        {
+          "equipment_id": "artillery_equipment_1",
+          "ic_per_force": 42.0,
+          "quantity_per_force": 12.0,
+          "resources_per_unit": {
+            "steel": 2.0,
+            "tungsten": 1.0
+          },
+          "unit_ic": 3.5
+        },
+        {
+          "equipment_id": "infantry_equipment_1",
+          "ic_per_force": 455.0,
+          "quantity_per_force": 910.0,
+          "resources_per_unit": {
+            "steel": 2.0
+          },
+          "unit_ic": 0.5
+        },
+        {
+          "equipment_id": "support_equipment_1",
+          "ic_per_force": 120.0,
+          "quantity_per_force": 30.0,
+          "resources_per_unit": {
+            "aluminium": 1.0,
+            "steel": 2.0
+          },
+          "unit_ic": 4.0
+        }
+      ],
+      "source": "reference/V016_INPUT_FORCE_STATS_1.19.2.json",
+      "source_set_sha256": "d4ca903ff9f9d655d3d78cce321fa5f072ce40c91269dac5ba91d9e8a852d150",
+      "target_force_count": 24,
+      "template_id": "division-05ad3dea9b0a33ee"
+    },
+    "fingerprint": "fieldableforcedemand-f1c092fd520f180fcc802079",
+    "manpower_per_force": 9600.0,
+    "minimum_deployment_training_days": 24.0,
+    "template_training_time_days": 120.0
+  },
+  "pp_fieldability_pareto_ids": [
+    "law:limited_conscription",
+    "law:volunteer_only"
+  ],
+  "recommended_for_fieldable_force": "law:limited_conscription",
+  "schema_version": 1,
+  "status": "SOURCE_BACKED_ROLLING_PP_CONSCRIPTION_FIELDABILITY_SEARCH",
+  "unlock_proof": {
+    "action_day_pp_after": 0.0,
+    "action_day_pp_before": 150.0,
+    "boundary": "EARLY UK LIMITED-CONSCRIPTION PROOF; SOURCE-GENERATED ROLLING FOCUS UNLOCK; NO FOCUS-IDLE PP FARMING; EXACT SOURCE LAW COST/AVAILABILITY AND FORCE-LEDGER MANPOWER POLICY CHANGE; FIXED DEMAND-AWARE 14-MIL GROUND-EQUIPMENT BASELINE; NO ROLLING RESEARCH/CONSTRUCTION/PRODUCTION REALLOCATION IN THIS LAW PROOF",
+    "continuation_focus_completion_date": "1936-06-24",
+    "continuation_focus_id": "ENG_prepare_for_the_inevitable",
+    "fingerprint": "conscriptionlawunlock-1bce369744f84f5c6c5880df",
+    "first_affordable_action_date": "1936-05-30",
+    "first_proven_legal_date": "1936-04-15",
+    "law_cost": 150.0,
+    "law_group": "mobilization_laws",
+    "law_id": "limited_conscription",
+    "legal_improving_law_menu_on_action_date": [
+      "limited_conscription"
+    ],
+    "may29_exactly_rejected_for_insufficient_pp": true,
+    "post_unlock_war_support": 0.15000000000000002,
+    "prior_day_pp_end": 150.0,
+    "source": "common/ideas/_manpower.txt",
+    "source_focus_path_count_depth2": 8,
+    "source_focus_path_count_depth3": 23,
+    "starting_war_support": 0.1,
+    "strategic_proof_end_date": "1936-06-24",
+    "unlock_focus_completion_dates": [
+      "1936-02-05",
+      "1936-04-15"
+    ],
+    "unlock_focus_path": [
+      "ENG_steady_as_she_goes",
+      "ENG_home_defence"
+    ]
+  },
+  "version": "0.1.0"
+}
+

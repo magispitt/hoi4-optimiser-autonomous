@@ -1,0 +1,150 @@
+HOI4 1.19.2 — PROJECT ENTRY AND RECOVERY GUIDE
+DOCUMENT ROLE: PROJECT ENTRY
+CURRENT SNAPSHOT: v0.89 BOUNDED PHASE-AWARE DATE-TURN EXECUTABLE SUBSET
+
+
+
+V0.89 BOUNDED DATE-TURN RELEASE
+The v0.88 Save & State Foundation remains the authoritative predecessor. v0.89 adds only the current-root phase slice proved by the four-save midnight series: raw 1940.3.8.24 -> 1940.3.9.1 executes four supported Research slots, Tizard Mission focus progress, three construction counters, fifteen MIL completion/remainder transitions, and bounded naval progress/nonprogress through owner APIs; 1940.3.9.1 -> 1940.3.9.2 executes only the proved Research transient-lock clear. Campaign owns chronology/composition/reconciliation and does not duplicate owner equations.
+Acceptance: v089dateturn-db55ea810ebe06c4e8ca1891452c71d142c9bb4a14e58841e2a121aca438167d.
+Only rows executed from the internally verified frozen accepted root may be BOUNDED_ROOT_EXACT; owner arithmetic remains BOUNDED_EXECUTABLE_CANDIDATE. The accepted root is bound to raw save SHA-256 9d98fb58837ce881ae5ec6d4e9c2ed86e85ff759edca0479cd4f88da56402bd3, recomputed fingerprint v089root-c4adae098e248ab9a4268427, and canonical root payload SHA-256 c4adae098e248ab9a4268427585caceb0dc183739243143df823459fa02e634e. Constructor validation rejects altered roots and the promotion path independently rechecks accepted-root eligibility, so a caller promotion flag cannot generalize root exactness. Radar, PP/XP, stock routing, production efficiency/speed-cache restoration, automatic dockyard/factory allocation, Force, Air, completion/refill, factory reassignment and model switching remain fail-closed. This is not a general daily engine and v0.90 has not begun.
+Direct/split/export-resume terminal: v089state-3de169e8108b67508e344dfd.
+HUB Shared-byte-preservation repair remains accepted and untouched: 49 inherited Shared payloads are byte-identical to authoritative v0.88, three inherited payloads are intentional semantic edits, and eight v0.89 owner artifacts are additive. pyproject.toml remains 308 bytes / SHA-256 b2efbdcbfdc30c88027a4986178b6839d44aa5a614875e57fe7e3318ae04d4ea. Shared complete-source SHA-256 remains 8ab6d98820456c7656bb33f437c5d0fce02cd258dfd1499cf68f550f139e9024. HOI4-ISSUE-0057 fixes only Campaign root identity and exactness promotion; Research/Strategic/Macro equations and scope are unchanged.
+
+V0.88 FOUNDATION RELEASE
+The verified v0.87 three-save/tick-aligned release remains the mechanics predecessor.
+v0.88 adds only Campaign-owned Save & State infrastructure: schema-2 serialized
+hour-1..24 clock identity, explicit schema-1 legacy adaptation, daily-XP presence
+states, observation-only phase evidence, and clock-bound import/root/slice/horizon
+export-resume envelopes. No Research, Strategic, Macro, Force or Air equation changed.
+Acceptance: v088savestate-39214d4a5c3fb3c5a35c8bae35382617c644fdb5e3bc351edd048346aa0eaca1.
+The predecessor v0.88 general exact prediction horizon remains one hour; v0.89 additionally validates only the bounded 24->1->2 phase slice described above.
+
+The supplied midnight raw micro-series is BYTE/DECODE/OBSERVED-EXACT for clock/import evidence under the separately pinned Rakaly 0.8.19 Linux-musl decoder. Decoded raw labels are 1940.3.8.23 → 1940.3.8.24 → 1940.3.9.1 → 1940.3.9.2; one-based source hour H normalizes to same-date conventional hour H-1, giving 22:00 → 23:00 → next-date 00:00 → 01:00 and serial hours 16998550→16998553. Exit code 1 contains only unresolved 0x0000/0x3f75/0x49d0. No v0.89 daily transition is inferred from them.
+
+PROJECT GOAL
+Build an auditable HOI4 1.19.2 optimizer that can accept a save, reconstruct
+authoritative current state, search legal continuations and emit a dated playbook.
+Specialist designers/simulators own their stats; Shared and Strategic own country
+effects; Campaign owns sequencing, observation, reconciliation and search.
+
+AUTHORITY AND PRECEDENCE
+Read 00_START_HERE_HOI4_OPTIMISATION_PROJECT.txt, CODEX_CURRENT_CHECKPOINT.txt,
+PROJECT_ISSUES_AND_REGRESSIONS.txt, PROJECT_SOURCE_MANIFEST.txt, then file 16.
+Current Project files override historical conversation and older embedded labels.
+Inside file 16 read V089_BOUNDED_DATE_TURN.md first for the current bounded release, then V088_SAVE_STATE_FOUNDATION.md and V087_SAME_CAMPAIGN_DIFFERENTIAL.md for predecessor evidence, followed by older milestone documents and CHECKPOINT_FRONTIER_WORKFLOW.md as needed.
+
+ACTIVE PROJECT FILES
+Exactly these sixteen files form the recovery set. Synced sources/ files are
+read-only references. External raw saves, preserved melts, screenshots and the
+pinned decoder are source-gated fixtures, not additional Project files.
+- 00_START_HERE_HOI4_OPTIMISATION_PROJECT.txt
+- 01_Land_Combat_Simulator_v2.9_SOURCE.txt
+- 02_Designer_Combat_Adapter_v1.0_SOURCE.txt
+- 03_Land_Designer_v0.14_COMPLETE_SOURCE.txt
+- 04_HOI4_1.19.2_Compiled_Game_Data_Compact_JSON.txt
+- 10_Air_Combat_Simulator_v2.7_SOURCE.txt
+- 11_Air_Designer_v0.8_COMPLETE_SOURCE.txt
+- 12_Shared_Context_CURRENT_WORKING_TREE_COMPLETE_SOURCE.txt
+- 14_Naval_Combat_Simulator_v2.2_SOURCE.txt
+- 15_Ship_Designer_v0.5_COMPLETE_SOURCE.txt
+- 16_Campaign_Orchestrator_CURRENT_WORKING_TREE_COMPLETE_SOURCE.txt
+- CODEX_CURRENT_CHECKPOINT.txt
+- HOI4 basic information.zip
+- HOI4_1.19.2_Complete_Strategy_Compendium_bundle.zip
+- PROJECT_ISSUES_AND_REGRESSIONS.txt
+- PROJECT_SOURCE_MANIFEST.txt
+
+CURRENT CAPABILITY
+v0.87 binds three real ENG Ironman observations from the same campaign at
+1940-03-07 14:00, 1940-03-07 15:00 and 1940-03-08 15:00. Every mapped leaf is
+compared across the one-hour and following 24-hour intervals. Campaign UUID, seed,
+build, player and DLC identity agree, sessions increase 48578→48705→48796 and both
+elapsed intervals are exact.
+
+The real +1-hour save disproves the frozen v0.86 assumption that serialized research,
+construction and production progress advances continuously inside an hour: all 33
+asserted counters are unchanged and 25 nonzero v0.86 predictions mismatch. v0.87
+preserves that predecessor result as a diagnostic and supplies a tick-aligned engine
+whose declared endpoint matches the +1 observation with zero mismatches.
+
+The legal menu contains exactly `continue:retain-observed-orders:one-hour`. It keeps
+the five research projects and all observed construction/production assignments
+from 14:00 to 15:00, then requires another observation. Direct execution and two
+resumed half-hours produce terminal
+`saverootedslice-3f940908f0acdf5c949eee0c`.
+
+This result is PARETO-EXACT over the declared BOUNDED one-action universe: one
+evaluation, one survivor, no score and no heuristic pruning. The maximum externally
+validated exact prediction horizon is one hour. The +1→+25 interval establishes a
+daily construction increment but also exposes unresolved research bonus/MIO,
+production efficiency/output, wartime Force and operational-air transitions, so it
+is evidence rather than a 24-hour prediction engine.
+
+REAL-SAVE IDENTITY AND OBSERVED STATE
+Baseline raw: 47,359,352 bytes, SHA-256
+`82af8d45b99e6074c682cb3a03dd1fc0c06c9966b354839b83fd78da7ee66948`.
++1-hour raw: 47,218,353 bytes, SHA-256
+`f3638b52ea731701e4f2175ff4410d80ada2e20133eaf80a713ca5d1f256b730`.
++25-hour raw: 47,558,317 bytes, SHA-256
+`bdb75ab917ffef47139ce908a6fbb38b04afd28b58f9aae9aadf4e84a85a27d0`.
+All are genuine `HOI4bin5`, ENG, `Operation Postern v1.19.2.0.a729 (d245)`.
+
+The canonical save-rooted Playalong owner remains complete for the dependencies of
+the declared slice. It imports current Strategic values; 122 completed technologies
+and five active research slots; 94 ENG state records; ten construction lines;
+fifteen military and three naval production lines; stockpiles and equipment models;
+80 divisions; seven referenced templates; two deployment conveyors/four lines;
+nine count-observed fleets; manpower; and operational air.
+
+Operational air at baseline is OBSERVED-EXACT: 12 referenced bases, 24 pools, 66
+wings, 3,336 deployed aircraft and 549 reserve aircraft. Seventeen wings switch
+their runtime `executing_mission` value off over the first hour and on over the next
+24 hours while assigned air-superiority orders remain unchanged. This field is now
+classified as automatic runtime activity. Across +1→+25 the deployed total changes
+from 3,336 to 3,337 with other numeric wartime changes. Future reinforcement,
+exercise/accident loss, XP/readiness, transfer and combat remain fail-closed.
+
+FACTORY CAPACITY
+The +1 save repeats 38 healthy state MIL, 43 healthy state CIV and 22 healthy
+dockyards, with no represented damage or controlled-but-not-owned factories. The
+two screenshot-bound observations show 37 Owned +8 Subject Relations = 45 explained
+MIL against 50 in use, leaving five unexplained. Civilian visible categories also
+leave five. Source-consistent non-core/compliance weighting explains why 38 raw MIL
+can display as 37 Owned, but runtime aggregation remains unproven. Factory
+reallocation is therefore illegal and its action menu is empty.
+
+UNRESOLVED TOKENS
+The names of `0x0000`, `0x3f75` and `0x49d0` remain unresolved and are never guessed.
+Their complete structures/values are retained in identity and unchanged across all
+three roots. Dependency tracing proves them immaterial only to the declared one-hour
+retain-orders action; later actions must prove irrelevance again or remain blocked.
+
+EXACTNESS VOCABULARY
+BYTE-EXACT and DECODE-EXACT bind raw saves, melts and the pinned decoder.
+OBSERVED-EXACT describes mapped state serialized at a real save boundary. EXACT
+covers serialization, identity validation, path-complete comparison, export/resume
+and the validated endpoint. PARETO-EXACT means complete nondominance over the
+declared vector. DERIVED-EXACT covers same-campaign proof and tick-aligned endpoint
+construction from bound observations. BOUNDED identifies the fixture, schema,
+dependency surface, action menu and one-hour horizon. HEURISTIC arithmetic is absent.
+
+RECOVERY INSTRUCTIONS
+Reconstruct file 16 with SNAPSHOT_MANIFEST.json byte counts and SHA-256 hashes;
+never infer payload endings from delimiter newlines. The Campaign complete-source bundle has
+572 internal payload files; Shared declares 60 non-manifest payload files and reconstructs each by exact byte count/hash. `tools/prepare_project_workspace.py` restores Shared and
+source dependencies and validates all Project roles and hashes.
+
+Current v0.88 portable coverage is 652 PASS / 66 source-gated SKIP / 0 FAIL across 718 normally completed nodes, plus the inherited v0.81 all-terminal node validated by its ten exact opening-index partitions (6,120 owner identity/roundtrip checks). The v0.88 Linux-musl decoder/source gate is 9/9 PASS and the focused Foundation/predecessor barrier is 57/57 PASS. Frozen v0.87 acceptance identities remain unchanged. Clean reconstruction and Project packaging results are recorded in CODEX_CURRENT_CHECKPOINT.txt.
+
+CURRENT BOUNDARIES
+HOI4-ISSUE-0053 is FIXED by the validated tick-aligned engine; the v0.86 identity is
+preserved. ISSUE-0054 is FIXED by classifying `executing_mission` as runtime activity.
+ISSUE-0052 is PARTIALLY_FIXED for one hour and OPEN beyond it. ISSUE-0051 remains
+OPEN_PARTIALLY_RECONCILED_FAIL_CLOSED. ISSUE-0049 is FIXED for observed current air
+and OPEN for future air transitions. ISSUE-0042 remains OPEN/NO_MODEL_SWITCH.
+ISSUE-0036 remains OPEN and the unsafe cache is disabled.
+
+NEXT DEVELOPMENT
+v0.88 stops at the corrected Save & State foundation. The decoded midnight micro-series is now authoritative clock/import evidence only. Daily research/construction/production/focus transition inference belongs to a separate v0.89 integration and must not be inferred merely from these observations. Separately bind the unexplained five usable factories to authoritative runtime aggregation evidence
+before exposing reassignment.

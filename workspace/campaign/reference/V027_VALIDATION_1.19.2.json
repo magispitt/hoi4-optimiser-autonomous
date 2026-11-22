@@ -1,0 +1,32 @@
+
+
+{
+  "game_version": "1.19.2",
+  "orchestrator_version": "0.27.0",
+  "status": "FIXED_PROCUREMENT_IC_ROBUST_CROSS_DOMAIN_PARETO",
+  "fixed_budget_engine_version": "0.1.0",
+  "acceptance_file": "examples/UK_1939_FIXED_BUDGET_CROSS_DOMAIN_ACCEPTANCE.json",
+  "fingerprint": "fixedbudget-552d11dd2f87b7d508f8",
+  "budget_ic": 10000.0,
+  "share_quanta": 4,
+  "allocation_count": 35,
+  "scenario_variants_per_package": 12,
+  "capability_pareto_count": 16,
+  "loss_aware_pareto_count": 35,
+  "balanced_mission": {
+    "feasible_count": 2,
+    "pareto_count": 2,
+    "feasible_with_nonzero_cas_count": 0,
+    "pareto_ids": [
+      "alloc-fighter:2|cas:0|infantry_division:1|light_armour_division:1",
+      "alloc-fighter:2|cas:0|infantry_division:2|light_armour_division:0"
+    ]
+  },
+  "boundaries": [
+    "Procurement IC is a static cap, not dated Macro v0.5 production.",
+    "Ground-package, CAS-supported infantry and fighter-superiority tests are alternative capability tests, not simultaneous use of the same assets.",
+    "CAS disruption normalization retains Air v2.7 executable-validation boundaries.",
+    "The scenario envelope is bounded to two enemy fighter levels, two divisional-AA levels and three disruption sensitivities."
+  ]
+}
+

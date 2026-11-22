@@ -1,0 +1,250 @@
+
+
+{
+  "bounded_uk_1936": {
+    "completeness": "COMPLETE_WITHIN_DECLARED_BOUNDS",
+    "evaluated_nodes": 45,
+    "expansions": 44,
+    "fingerprint": "searchres-696ca8455d1cdcb73c6f840a",
+    "focus_universe": [
+      "limited_rearmament_focus",
+      "ENG_steady_as_she_goes",
+      "ENG_a_change_in_course",
+      "shadow_scheme_focus",
+      "general_rearmament_focus",
+      "uk_industrial_focus",
+      "uk_extra_tech_slot",
+      "air_defense_focus",
+      "air_rearmament_focus"
+    ],
+    "frontier": [
+      {
+        "actions": [
+          "focus:ENG_a_change_in_course"
+        ],
+        "objectives": {
+          "civilian_factory_grants": 0.0,
+          "military_factory_grants": 0.0,
+          "political_power": 797.4999999999961,
+          "research_slots": 4.0
+        }
+      },
+      {
+        "actions": [
+          "focus:limited_rearmament_focus",
+          "focus:shadow_scheme_focus",
+          "focus:uk_industrial_focus",
+          "focus:uk_extra_tech_slot"
+        ],
+        "objectives": {
+          "civilian_factory_grants": 4.0,
+          "military_factory_grants": 0.0,
+          "political_power": 486.5000000000021,
+          "research_slots": 5.0
+        }
+      },
+      {
+        "actions": [
+          "focus:ENG_a_change_in_course",
+          "focus:limited_rearmament_focus"
+        ],
+        "objectives": {
+          "civilian_factory_grants": 4.0,
+          "military_factory_grants": 0.0,
+          "political_power": 727.4999999999975,
+          "research_slots": 4.0
+        }
+      }
+    ],
+    "frontier_count": 3,
+    "illegal": 0,
+    "max_depth": 4
+  },
+  "full_rescore": {
+    "candidates": [
+      {
+        "candidate_id": "searchcand-1fcabaeeec10306f8626",
+        "economic_event_log": [],
+        "final_economy": {
+          "civ": 32,
+          "dockyards": 19,
+          "mil": 15
+        },
+        "final_political_power": 797.4999999999961,
+        "final_research_slots": 4,
+        "full_fingerprint": "planeval-9015cc91bc901fb3dd700412",
+        "full_status": "EVALUATED",
+        "search_generators": [
+          "focus:ENG_a_change_in_course"
+        ],
+        "search_objectives": {
+          "civilian_factory_grants": 0.0,
+          "military_factory_grants": 0.0,
+          "political_power": 797.4999999999961,
+          "research_slots": 4.0
+        }
+      },
+      {
+        "candidate_id": "searchcand-fa26542bd7afed42532c",
+        "economic_event_log": [
+          {
+            "building_id": "industrial_complex",
+            "date": "1936-03-11",
+            "delta": 2,
+            "placement_status": "AGGREGATE_EXACT_LOCATION_RANDOM_OR_UNRESOLVED",
+            "source": "common/national_focus/uk.txt"
+          },
+          {
+            "building_id": "industrial_complex",
+            "date": "1936-03-11",
+            "delta": 2,
+            "placement_status": "AGGREGATE_EXACT_LOCATION_RANDOM_OR_UNRESOLVED",
+            "source": "common/national_focus/uk.txt"
+          }
+        ],
+        "final_economy": {
+          "civ": 36,
+          "dockyards": 19,
+          "mil": 15
+        },
+        "final_political_power": 486.5000000000021,
+        "final_research_slots": 5,
+        "full_fingerprint": "planeval-51c0c4322ed11d0037e39bb1",
+        "full_status": "EVALUATED",
+        "search_generators": [
+          "focus:limited_rearmament_focus",
+          "focus:shadow_scheme_focus",
+          "focus:uk_industrial_focus",
+          "focus:uk_extra_tech_slot"
+        ],
+        "search_objectives": {
+          "civilian_factory_grants": 4.0,
+          "military_factory_grants": 0.0,
+          "political_power": 486.5000000000021,
+          "research_slots": 5.0
+        }
+      },
+      {
+        "candidate_id": "searchcand-16d08b2637cce338b171",
+        "economic_event_log": [
+          {
+            "building_id": "industrial_complex",
+            "date": "1936-04-15",
+            "delta": 2,
+            "placement_status": "AGGREGATE_EXACT_LOCATION_RANDOM_OR_UNRESOLVED",
+            "source": "common/national_focus/uk.txt"
+          },
+          {
+            "building_id": "industrial_complex",
+            "date": "1936-04-15",
+            "delta": 2,
+            "placement_status": "AGGREGATE_EXACT_LOCATION_RANDOM_OR_UNRESOLVED",
+            "source": "common/national_focus/uk.txt"
+          }
+        ],
+        "final_economy": {
+          "civ": 36,
+          "dockyards": 19,
+          "mil": 15
+        },
+        "final_political_power": 727.4999999999975,
+        "final_research_slots": 4,
+        "full_fingerprint": "planeval-b6d99a96815b129d8d96df14",
+        "full_status": "EVALUATED",
+        "search_generators": [
+          "focus:ENG_a_change_in_course",
+          "focus:limited_rearmament_focus"
+        ],
+        "search_objectives": {
+          "civilian_factory_grants": 4.0,
+          "military_factory_grants": 0.0,
+          "political_power": 727.4999999999975,
+          "research_slots": 4.0
+        }
+      }
+    ],
+    "status": "PASS"
+  },
+  "game_version": "1.19.2",
+  "multidomain_uk_1936": {
+    "declared_universe": {
+      "complete_portfolios": 36,
+      "economy_force_policies": [
+        "economy_civ_fighter",
+        "economy_mil_fighter",
+        "economy_mil_infantry",
+        "economy_civ_balanced"
+      ],
+      "focus_policies": [
+        "focus_change",
+        "focus_change_limited",
+        "focus_fifth_slot"
+      ],
+      "research_policies": [
+        "research_construction",
+        "research_range",
+        "research_production"
+      ]
+    },
+    "dominated_research_policies": [
+      "research_construction"
+    ],
+    "factorized_execution": {
+      "air_frontier_evaluations": 9,
+      "full_rescores": 24,
+      "macro_continuations": 36,
+      "note": "All 36 declared portfolio vectors are evaluated exactly; repeated prefix and fighter-state work is memoized/factorized before full rescore of Pareto survivors.",
+      "prefix_evaluations": 9
+    },
+    "fingerprint": "multisearch-a218cd79947bafd9971d",
+    "frontier_research_policies": [
+      "research_production",
+      "research_range"
+    ],
+    "full_rescore_all_match": true,
+    "metrics": [
+      "research_slots",
+      "political_power",
+      "final_civ",
+      "final_mil",
+      "fighter_line_ic",
+      "infantry_line_ic",
+      "fighter_600km_exchange",
+      "research_completed"
+    ],
+    "pareto_count": 24,
+    "status": "COMPLETE_WITHIN_DECLARED_MULTIDOMAIN_PORTFOLIO_BOUNDS"
+  },
+  "orchestrator_version": "0.6.0",
+  "portable_tests": "34/34 PASS",
+  "project_integration_cases_frozen": 14,
+  "robust_tension": {
+    "completeness": "COMPLETE_WITHIN_DECLARED_BOUNDS",
+    "evaluated_variant_rows": 16,
+    "expansions": 9,
+    "fingerprint": "searchres-e71e678cc7d49ed95f3fd222",
+    "frontier_count": 2,
+    "illegal_children": 2,
+    "max_depth": 2,
+    "variants": [
+      "historical_6pct",
+      "low_4pct"
+    ]
+  },
+  "search_contracts": {
+    "all_variants_must_be_legal": true,
+    "atomic_action_bundles": true,
+    "cap_hit_marks_incomplete": true,
+    "choice_groups": true,
+    "factorized_metric_row_pareto": true,
+    "frontier_cap_silently_discards_nondominated": false,
+    "full_rescore_required_for_factorized_acceptance": true,
+    "intermediate_pruning_requires_future_opportunity_signature": true,
+    "required_choice_groups": true,
+    "robust_aggregation": "worst_case_by_objective_direction",
+    "staged_partial_metric_defaults": true,
+    "weighted_scalar_score": false
+  },
+  "search_status": "MULTIDOMAIN_BOUNDED_PORTFOLIO_PARETO_SEARCH"
+}
+

@@ -1,0 +1,99 @@
+{
+  "automated_tests": "65/65 PASS",
+  "cases": {
+    "italy_strengthened_airforce": {
+      "country_tag": "ITA",
+      "patches": [
+        {
+          "consumer": "land_oracle",
+          "family": "land_air_superiority",
+          "key": "army_bonus_air_superiority_factor",
+          "line": 1559,
+          "note": null,
+          "operation": "add",
+          "origin_id": "ITA_strengthened_the_airforce_lion_version",
+          "origin_kind": "idea",
+          "patch_id": "modpatch-5f8b32661309072b597d",
+          "scope": [
+            "modifier"
+          ],
+          "selector": null,
+          "source": "common/ideas/italy.txt",
+          "temporal_semantics": "while_source_active",
+          "value": 0.1
+        }
+      ]
+    },
+    "soviet_dispersed_operations": {
+      "country_tag": "SOV",
+      "patches": [
+        {
+          "consumer": "land_oracle",
+          "family": "land_air_superiority",
+          "key": "enemy_army_bonus_air_superiority_factor",
+          "line": null,
+          "note": null,
+          "operation": "add",
+          "origin_id": "dispersed_operations:camouflage_discipline",
+          "origin_kind": "doctrine_reward",
+          "patch_id": "modpatch-45c143546a427819e7f7",
+          "scope": [
+            "rewards",
+            "camouflage_discipline"
+          ],
+          "selector": null,
+          "source": "common/doctrines/subdoctrines/land/operations_subdoctrines.txt",
+          "temporal_semantics": "while_source_active",
+          "value": -0.15
+        },
+        {
+          "consumer": "land_oracle",
+          "family": "land_air_superiority",
+          "key": "enemy_army_bonus_air_superiority_factor",
+          "line": null,
+          "note": null,
+          "operation": "add",
+          "origin_id": "dispersed_operations",
+          "origin_kind": "subdoctrine",
+          "patch_id": "modpatch-f438b9c8153ab4f6a636",
+          "scope": [],
+          "selector": null,
+          "source": "common/doctrines/subdoctrines/land/operations_subdoctrines.txt",
+          "temporal_semantics": "while_source_active",
+          "value": -0.1
+        }
+      ]
+    },
+    "swiss_luftschutz": {
+      "country_tag": "SWI",
+      "patches": [
+        {
+          "consumer": "land_oracle",
+          "family": "land_air_superiority",
+          "key": "enemy_army_bonus_air_superiority_factor",
+          "line": 460,
+          "note": null,
+          "operation": "add",
+          "origin_id": "SWI_luftschutz",
+          "origin_kind": "idea",
+          "patch_id": "modpatch-0dd5eec95e439ea6bf78",
+          "scope": [
+            "modifier"
+          ],
+          "selector": null,
+          "source": "common/ideas/switzerland.txt",
+          "temporal_semantics": "while_source_active",
+          "value": -0.3
+        }
+      ]
+    }
+  },
+  "claims": {
+    "army_bonus_air_superiority_factor_consumer": "land_oracle",
+    "enemy_army_bonus_air_superiority_factor_consumer": "land_oracle",
+    "family": "land_air_superiority"
+  },
+  "game_version": "1.19.2",
+  "shared_context_version": "0.10.0",
+  "status": "SOURCE_TYPED_LAND_AIR_SUPERIORITY_MODIFIER_OWNERSHIP"
+}

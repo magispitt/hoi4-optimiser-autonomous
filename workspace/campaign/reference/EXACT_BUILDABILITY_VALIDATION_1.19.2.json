@@ -1,0 +1,55 @@
+
+
+{
+  "declared_policies": 3,
+  "fingerprint": "buildable-ce0e386d5fde0efe7c4f",
+  "game_version": "1.19.2",
+  "orchestrator_version": "0.10.0",
+  "rows": [
+    {
+      "budget_proxy_quantity": 13,
+      "exact_buildable_quantity": 5,
+      "limiting_equipment": [
+        "support_equipment_1"
+      ],
+      "policy_id": "rifle_heavy",
+      "proxy_overstatement": 8,
+      "requirements_per_division": {
+        "artillery_equipment_1": 12.0,
+        "infantry_equipment_1": 910.0,
+        "support_equipment_1": 30.0
+      }
+    },
+    {
+      "budget_proxy_quantity": 13,
+      "exact_buildable_quantity": 10,
+      "limiting_equipment": [
+        "infantry_equipment_1"
+      ],
+      "policy_id": "balanced",
+      "proxy_overstatement": 3,
+      "requirements_per_division": {
+        "artillery_equipment_1": 12.0,
+        "infantry_equipment_1": 910.0,
+        "support_equipment_1": 30.0
+      }
+    },
+    {
+      "budget_proxy_quantity": 13,
+      "exact_buildable_quantity": 9,
+      "limiting_equipment": [
+        "infantry_equipment_1"
+      ],
+      "policy_id": "support_heavy",
+      "proxy_overstatement": 4,
+      "requirements_per_division": {
+        "artillery_equipment_1": 12.0,
+        "infantry_equipment_1": 910.0,
+        "support_equipment_1": 30.0
+      }
+    }
+  ],
+  "status": "EXACT_EQUIPMENT_STOCKPILE_BUILDABILITY",
+  "validation_claim": "Designer exact equipment requirements are matched against Macro equipment stockpiles before force quantity enters Land Combat; aggregate IC remains reported only as an explicit proxy comparison."
+}
+

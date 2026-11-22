@@ -1,0 +1,103 @@
+
+
+{
+  "status": "PASS",
+  "schema": "hoi4_campaign_orchestrator.faction_policy_frontier",
+  "version": "0.3.0",
+  "frontier_status": "EXACT_ONE_BOUNDARY_TWO_COUNTRY_RESEARCH_POLICY_FRONTIER",
+  "boundary": "EVALUATION_OVERLAY_ONLY_NO_GENERAL_FACTION_CHRONOLOGY",
+  "game_version": "1.19.2",
+  "boundary_date": "1936-01-01",
+  "members": [
+    "CAN",
+    "ENG"
+  ],
+  "generated_choices": {
+    "CAN": [
+      "basic_fortification_tech",
+      "electronic_mechanical_engineering"
+    ],
+    "ENG": [
+      "basic_fortification_tech",
+      "basic_machine_tools"
+    ]
+  },
+  "generation_rule": "generic industry/electronics source records; source-prerequisite legal; same-year; free slot 0; first canonical local ENG pair; first canonical proven-zero and proven-positive CAN pair",
+  "policy_count": 4,
+  "candidate_metrics": [
+    {
+      "options": {
+        "CAN": "research:CAN:slot0:basic_fortification_tech",
+        "ENG": "research:ENG:slot0:basic_fortification_tech"
+      },
+      "metrics": {
+        "CAN_one_day_progress": 1.0,
+        "ENG_one_day_progress": 1.03
+      },
+      "sharing": "PROVEN_ZERO"
+    },
+    {
+      "options": {
+        "CAN": "research:CAN:slot0:basic_fortification_tech",
+        "ENG": "research:ENG:slot0:basic_machine_tools"
+      },
+      "metrics": {
+        "CAN_one_day_progress": 1.0,
+        "ENG_one_day_progress": 1.03
+      },
+      "sharing": "PROVEN_ZERO"
+    },
+    {
+      "options": {
+        "CAN": "research:CAN:slot0:electronic_mechanical_engineering",
+        "ENG": "research:ENG:slot0:basic_fortification_tech"
+      },
+      "metrics": {
+        "CAN_one_day_progress": 1.1,
+        "ENG_one_day_progress": 1.03
+      },
+      "sharing": "PROVEN_POSITIVE"
+    },
+    {
+      "options": {
+        "CAN": "research:CAN:slot0:electronic_mechanical_engineering",
+        "ENG": "research:ENG:slot0:basic_machine_tools"
+      },
+      "metrics": {
+        "CAN_one_day_progress": 1.1,
+        "ENG_one_day_progress": 1.03
+      },
+      "sharing": "PROVEN_POSITIVE"
+    }
+  ],
+  "frontier_policy_ids": [
+    "factionpolicy-1b85fce2a37045601303281e",
+    "factionpolicy-c14fa566193f06a1b749d689"
+  ],
+  "universe_sha256": "febc911117fb89d38abe9eafb7516e6c4fdcce5d1a963fe0a7e07443b0275d90",
+  "universe_fingerprint": "factionpolicyuniverse-6ddbe3d705b9695b7bfa3f49",
+  "halfway_checkpoint_fingerprint": "factionpolicycheckpoint-a00371399ff356e8af9dbdc5",
+  "frontier_fingerprint": "factionpolicyfrontier-e69e473cec33fad9b417e2c6",
+  "faction_state_v01_frozen_fingerprint": "factionstate-6151bdd7e977ef979e1bb86a",
+  "faction_research_sharing_v02_frozen_fingerprint": "factionstatev02-44185ad7a16dfe7f57a302e3",
+  "common_source_set_sha256": "d4ca903ff9f9d655d3d78cce321fa5f072ce40c91269dac5ba91d9e8a852d150",
+  "context_source_sha256": "79cb4d21843b38c234e9e4d1a4a62216adf8a09ff7e7723b33cf9c8df14170b7",
+  "technology_catalog_fingerprint": "techcatalog-96a09ed31a1c5f26d5f1fcfe",
+  "serialized_integrity_hardening": {
+    "status": "PASS",
+    "nested_research_fingerprint_recomputed_from_contents": true,
+    "candidate_bound_to_exact_universe_and_provenance": true,
+    "selected_task_and_speed_handoff_rederived": true,
+    "reported_metrics_rederived_from_research_results": true,
+    "no_sharing_counterfactual_and_causal_delta_rederived": true,
+    "frontier_exactly_covers_declared_universe": true,
+    "adversarial_regressions": [
+      "test_serialized_nested_research_contents_cannot_hide_behind_claimed_fingerprint",
+      "test_serialized_reported_metric_is_rederived_even_with_self_consistent_outer_fingerprints",
+      "test_serialized_candidate_provenance_is_bound_to_exact_universe_even_when_rehashed",
+      "test_serialized_counterfactual_delta_is_rederived_from_rehashed_research_contents"
+    ]
+  },
+  "portable_suite_after_hardening": "246 passed, 25 skipped (source-heavy tests skipped without HOI4_PROJECT_ROOT)"
+}
+

@@ -1,0 +1,389 @@
+
+
+{
+  "all_cases_pass": true,
+  "cases": {
+    "combats": {
+      "air_ic_exchange": 1.0,
+      "land_engine": "legacy_workbook_expected",
+      "land_hours": 237,
+      "naval_hour": 4,
+      "naval_model_status": "WORKBOOK_FULL_TIMELINE_PARITY"
+    },
+    "design_mio": {
+      "base": {
+        "agility": 40.0,
+        "range": 550.0,
+        "speed": 425.0
+      },
+      "counts": [
+        146,
+        146
+      ],
+      "mio": {
+        "agility": 44.0,
+        "range": 495.0,
+        "speed": 446.25
+      }
+    },
+    "designs": {
+      "air": [
+        8,
+        6
+      ],
+      "land": [
+        12,
+        12
+      ],
+      "naval": [
+        64,
+        64
+      ]
+    },
+    "macro": {
+      "arithmetic_status": "SOURCE_INFERRED_EXECUTABLE_VALIDATION_PENDING",
+      "final": [
+        32,
+        15,
+        19
+      ],
+      "initial": [
+        32,
+        14,
+        19
+      ]
+    },
+    "macro_reallocation": {
+      "continuity": "CONTINUOUS_CONSTRUCTION_PRODUCTION_AND_EXPLICIT_REALLOCATION_STATE",
+      "day5_production": 0.06652896931782923,
+      "day6_mio_ic": 2.8456793910355906,
+      "day6_production": 0.14228396955177952,
+      "mio_funds": 2.1101028331644156,
+      "production_income_events": 10,
+      "segments": 2
+    },
+    "multidomain_search": {
+      "fingerprint": "multisearch-a218cd79947bafd9971d",
+      "frontier_count": 24,
+      "full_rescore_all_match": true,
+      "full_rescore_count": 24,
+      "portfolio_count": 36,
+      "research_frontier": [
+        "research_production",
+        "research_range"
+      ],
+      "status": "COMPLETE_WITHIN_DECLARED_MULTIDOMAIN_PORTFOLIO_BOUNDS"
+    },
+    "progression": {
+      "boundary_statuses": [
+        "SOURCE_BACKED_DISCRETE_UNLOCKS_OR_EXPLICIT_MASTERY_ONLY",
+        "SOURCE_INFERRED_EXECUTABLE_VALIDATION_PENDING"
+      ],
+      "doctrine_active": true,
+      "doctrine_rewards": [
+        "low_echelon_fire_support",
+        "organic_battalion_fire_support"
+      ],
+      "mastery": 250.0,
+      "mio_funds": 1800.0,
+      "mio_research_bonus": 0.05,
+      "mio_research_funds": 500.0,
+      "mio_size": 1,
+      "mio_traits": [
+        "generic_mio_trait_bigger_engines"
+      ],
+      "project_bounds": {
+        "best_case_days": 180,
+        "best_case_iterations": 4,
+        "complexity_max": 25,
+        "complexity_min": 15,
+        "project_id": "sp_land_flamethrower_tank",
+        "prototype_days_per_iteration": 45,
+        "source": "common/special_projects/projects/land_projects.txt",
+        "timing_status": "SOURCE_BACKED_COMPLETION_INTERVAL_STOCHASTIC_ITERATIONS_UNRESOLVED",
+        "worst_case_days": 315,
+        "worst_case_iterations": 7
+      },
+      "project_complete": true,
+      "project_completion": "1936-11-11",
+      "reward_modifier_origins": [
+        "assault_infantry:low_echelon_fire_support",
+        "assault_infantry:organic_battalion_fire_support"
+      ]
+    },
+    "search": {
+      "completeness": "COMPLETE_WITHIN_DECLARED_BOUNDS",
+      "depth_audit": [
+        {
+          "constraint_failed_children": 0,
+          "depth": 1,
+          "evaluated_children": 3,
+          "generated_actions": 3,
+          "global_archive_size": 2,
+          "illegal_children": 0,
+          "input_frontier": 1,
+          "pareto_survivors": 3
+        },
+        {
+          "constraint_failed_children": 0,
+          "depth": 2,
+          "evaluated_children": 6,
+          "generated_actions": 6,
+          "global_archive_size": 2,
+          "illegal_children": 0,
+          "input_frontier": 3,
+          "pareto_survivors": 5
+        },
+        {
+          "constraint_failed_children": 0,
+          "depth": 3,
+          "evaluated_children": 13,
+          "generated_actions": 13,
+          "global_archive_size": 2,
+          "illegal_children": 0,
+          "input_frontier": 5,
+          "pareto_survivors": 11
+        },
+        {
+          "constraint_failed_children": 0,
+          "depth": 4,
+          "evaluated_children": 22,
+          "generated_actions": 22,
+          "global_archive_size": 3,
+          "illegal_children": 0,
+          "input_frontier": 11,
+          "pareto_survivors": 19
+        }
+      ],
+      "evaluated": 45,
+      "expansions": 44,
+      "fingerprint": "searchres-696ca8455d1cdcb73c6f840a",
+      "frontier": [
+        {
+          "actions": [
+            "focus:ENG_a_change_in_course"
+          ],
+          "objectives": {
+            "civilian_factory_grants": 0.0,
+            "military_factory_grants": 0.0,
+            "political_power": 797.4999999999961,
+            "research_slots": 4.0
+          }
+        },
+        {
+          "actions": [
+            "focus:limited_rearmament_focus",
+            "focus:shadow_scheme_focus",
+            "focus:uk_industrial_focus",
+            "focus:uk_extra_tech_slot"
+          ],
+          "objectives": {
+            "civilian_factory_grants": 4.0,
+            "military_factory_grants": 0.0,
+            "political_power": 486.5000000000021,
+            "research_slots": 5.0
+          }
+        },
+        {
+          "actions": [
+            "focus:ENG_a_change_in_course",
+            "focus:limited_rearmament_focus"
+          ],
+          "objectives": {
+            "civilian_factory_grants": 4.0,
+            "military_factory_grants": 0.0,
+            "political_power": 727.4999999999975,
+            "research_slots": 4.0
+          }
+        }
+      ],
+      "frontier_count": 3,
+      "illegal": 0,
+      "status": "CANDIDATE_SPECIFIC_PRODUCTION_PORTFOLIO_PARETO_SEARCH"
+    },
+    "search_robust": {
+      "completeness": "COMPLETE_WITHIN_DECLARED_BOUNDS",
+      "evaluated": 16,
+      "expansions": 9,
+      "fingerprint": "searchres-e71e678cc7d49ed95f3fd222",
+      "frontier": [
+        {
+          "actions": [
+            "focus:ENG_a_change_in_course"
+          ],
+          "objectives": {
+            "civilian_factory_grants": 0.0,
+            "political_power": 797.4999999999961,
+            "research_slots": 4.0
+          },
+          "variants": {
+            "historical_6pct": {
+              "civilian_factory_grants": 0.0,
+              "political_power": 797.4999999999961,
+              "research_slots": 4.0
+            },
+            "low_4pct": {
+              "civilian_factory_grants": 0.0,
+              "political_power": 797.4999999999961,
+              "research_slots": 4.0
+            }
+          }
+        },
+        {
+          "actions": [
+            "focus:ENG_a_change_in_course",
+            "focus:limited_rearmament_focus"
+          ],
+          "objectives": {
+            "civilian_factory_grants": 4.0,
+            "political_power": 727.4999999999975,
+            "research_slots": 4.0
+          },
+          "variants": {
+            "historical_6pct": {
+              "civilian_factory_grants": 4.0,
+              "political_power": 727.4999999999975,
+              "research_slots": 4.0
+            },
+            "low_4pct": {
+              "civilian_factory_grants": 4.0,
+              "political_power": 727.4999999999975,
+              "research_slots": 4.0
+            }
+          }
+        }
+      ],
+      "frontier_count": 2,
+      "illegal": 2,
+      "status": "CANDIDATE_SPECIFIC_PRODUCTION_PORTFOLIO_PARETO_SEARCH"
+    },
+    "shared": {
+      "construction1": "1936-08-01",
+      "eng_baseline": [
+        32,
+        14,
+        19
+      ],
+      "mechanical_computing": "1936-09-24",
+      "research_slots": 4
+    },
+    "strategic": {
+      "active_advisors": [
+        "ENG_philip_kerr"
+      ],
+      "active_laws": {
+        "economy": "low_economic_mobilisation",
+        "mobilization_laws": "volunteer_only",
+        "trade_laws": "export_focus"
+      },
+      "advisor_cost": 135.0,
+      "blitz_decision_cost": 50.0,
+      "blitz_decision_days": 35,
+      "final_pp": 215.0,
+      "law_cost": 150.0
+    },
+    "strategic_decision": {
+      "austerity_after": false,
+      "austerity_before": true,
+      "blitz_after": true,
+      "cost": 50.0,
+      "effect_boundary": false
+    },
+    "strategic_negative": {
+      "missing_prerequisite": true,
+      "overlap": true,
+      "unknown_tension_gate": true
+    },
+    "uk_vertical": {
+      "boundaries": 58,
+      "constraints": {
+        "country-is-eng": true,
+        "dockyards-preserved": true,
+        "fifth-slot-organic": true,
+        "kerr-active": true
+      },
+      "economy_events": [
+        {
+          "building_id": "industrial_complex",
+          "date": "1936-03-11",
+          "delta": 2,
+          "placement_status": "AGGREGATE_EXACT_LOCATION_RANDOM_OR_UNRESOLVED",
+          "source": "common/national_focus/uk.txt"
+        },
+        {
+          "building_id": "industrial_complex",
+          "date": "1936-03-11",
+          "delta": 2,
+          "placement_status": "AGGREGATE_EXACT_LOCATION_RANDOM_OR_UNRESOLVED",
+          "source": "common/national_focus/uk.txt"
+        }
+      ],
+      "fingerprint": "planeval-42aa08393aba16076a4c2db1",
+      "focus_completions": {
+        "limited_rearmament_focus": "1936-03-11",
+        "shadow_scheme_focus": "1936-05-20",
+        "uk_extra_tech_slot": "1936-10-07",
+        "uk_industrial_focus": "1936-07-29"
+      },
+      "kerr_cost": 135.0,
+      "macro_continuity": "CONTINUOUS_CONSTRUCTION_PRODUCTION_AND_EXPLICIT_REALLOCATION_STATE",
+      "macro_final": [
+        36,
+        15,
+        19
+      ],
+      "macro_modifier_change_dates": [
+        "1936-01-01",
+        "1936-03-11",
+        "1936-05-20",
+        "1936-07-22",
+        "1936-07-29",
+        "1936-09-11",
+        "1936-09-16",
+        "1936-10-07",
+        "1936-12-31"
+      ],
+      "objectives": {
+        "air-frontier-size": {
+          "passed": null,
+          "value": 6
+        },
+        "construction-one-date": {
+          "passed": true,
+          "value": "1936-07-22"
+        },
+        "dd-frontier-size": {
+          "passed": null,
+          "value": 64
+        },
+        "final-mils": {
+          "passed": true,
+          "value": 15
+        },
+        "mechanical-computing-date": {
+          "passed": true,
+          "value": "1936-09-11"
+        },
+        "slots-five": {
+          "passed": true,
+          "value": 5
+        }
+      },
+      "research_completions": {
+        "construction1": "1936-07-22",
+        "mechanical_computing": "1936-09-11"
+      },
+      "research_continuity": [
+        "EXACT_ACTIVE_TASK_PROGRESS_SAVED_DAYS_AND_BONUS_STATE",
+        "EXACT_ACTIVE_TASK_PROGRESS_SAVED_DAYS_AND_BONUS_STATE"
+      ],
+      "shadow_wartime_industry_active": true,
+      "snapshots": 11,
+      "stale_research_boundary_present": false,
+      "status": "EVALUATED"
+    }
+  },
+  "game_version": "1.19.2",
+  "orchestrator_version": "0.6.0"
+}
+

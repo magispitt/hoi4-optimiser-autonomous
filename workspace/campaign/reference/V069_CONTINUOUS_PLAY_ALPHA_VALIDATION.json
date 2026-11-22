@@ -1,0 +1,82 @@
+
+{
+  "acceptance_assertions": {
+    "all_10_declared_integrated_leaves_are_reevaluated": true,
+    "fieldability_winner_remains_mil_limited_conscription_infantry_equipment": true,
+    "fresh_advisor_binds_only_to_fresh_frontier": true,
+    "july16_construction_and_production_are_freshly_recertified": true,
+    "may31_law_is_source_applied_at_151_to_1_pp": true,
+    "missed_may30_is_replanned_on_may31": true,
+    "sep1_11th_division_aug27_is_freshly_recertified": true,
+    "six_pareto_survivors_retained": true,
+    "stale_future_instructions_suppressed_before_fresh_replan": true
+  },
+  "authoritative_base_version": "0.63.0",
+  "baseline_alignment": {
+    "authoritative_law_context": "integratedlawcontext-26ef11f29c4cf4c06da62bbc",
+    "authoritative_root": "unifiedbranchnode-1a6b80b0d127e69d73f110b9",
+    "authoritative_v062_frontier": "integratedplayalongsearch-7e9ac2d667c9c22bf8118f20",
+    "authoritative_winner": "construction:arms_factory:state120|law:limited_conscription|production:infantry_equipment_1",
+    "reconstruction_note": "Volunteer-Only branches reproduce authoritative v0.62 identities exactly. Limited-Conscription strategic hashes intentionally diverge after the v0.67 removed-starting-law tombstone correctness fix; Research/Macro/Force outcomes and winner remain aligned."
+  },
+  "boundaries": [
+    "Continuous-play alpha is validated only through 1936-09-01.",
+    "The declared force objective remains 24 copies of the reference infantry division; this is not yet a globally optimized UK force mix.",
+    "Later focus/research alternatives are not fully jointly branched.",
+    "The second post-April construction is fixed to a CIV inside this acceptance.",
+    "Existing-factory reassignment and equipment-model switching remain outside the validated production universe.",
+    "The May31 replan recomputes the complete declared ten-leaf frontier from the trusted early prefix; generic arbitrary-date suffix conditioning remains future work.",
+    "HOI4-ISSUE-0029 remains open for broader/full-year integrated scaling."
+  ],
+  "development_milestone": "v0.69 continuous-play alpha",
+  "game_version": "1.19.2",
+  "local_development_regression": "326 passed / 37 source-gated skipped",
+  "playable_window": {
+    "country": "ENG",
+    "start": "1936-01-01",
+    "validated_through": "1936-09-01"
+  },
+  "source_backed_may31_replan": {
+    "candidate_count": 10,
+    "cold_runtime_note": "environment-specific; includes source/catalog setup; not a semantic acceptance value",
+    "cold_source_run_seconds_observed": 35.8459967280005,
+    "fresh_advisor_fingerprint": "livealphaadvisor-8808353de1dc3a787af84a8c",
+    "fresh_frontier_fingerprint": "integratedplayalongsearch-b965328a907e7d219b784a6f",
+    "law_action_date": "1936-05-31",
+    "law_context_fingerprint": "integratedlawcontext-040457701ef90e4dee635c8f",
+    "pareto_count": 6,
+    "pp_after": 1.0,
+    "pp_before": 151.0,
+    "root_fingerprint": "unifiedbranchnode-1a6b80b0d127e69d73f110b9",
+    "winner": "construction:arms_factory:state120|law:limited_conscription|production:infantry_equipment_1",
+    "winner_cross_domain_metrics": {
+      "civ": 33.0,
+      "dock_ic": 0.0,
+      "mil_ic": 8773.274486105536,
+      "pp": 95.0
+    },
+    "winner_decision_dates": {
+      "construction_1": "1936-04-23",
+      "construction_2": "1936-07-16",
+      "law": "1936-05-31",
+      "production": "1936-07-16"
+    },
+    "winner_fieldable_metrics": {
+      "deployed_forces": 11,
+      "final_free_manpower": 110924.38033482738,
+      "final_training_manpower": 124800.0,
+      "first_deployment_date": "1936-04-08",
+      "last_deployment_date": "1936-08-27",
+      "limiting_dimensions": [
+        "training"
+      ],
+      "next_unit_equipment_fill": 1.0,
+      "next_unit_manpower_fill": 1.0,
+      "next_unit_training_fill": 0.6388838018331003,
+      "queued_forces": 13,
+      "unstarted_forces": 0
+    }
+  },
+  "status": "EARLY_UK_CONTINUOUS_PLAY_ALPHA_SOURCE_BACKED_LATE_CLICK_REPLAN"
+}
+

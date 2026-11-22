@@ -1,0 +1,692 @@
+
+
+{
+  "boundaries": [
+    "The v0.32 Limited Rearmament/research prefix and fixed balanced production continuation remain frozen; v0.38 isolates exact cached capital-search scaling.",
+    "National-edge memoization is exact only for actions whose parent national Macro/Force state, decision date, allocation, building type, infrastructure and immutable context match. Site legality and slot/building mutation remain separate and state-specific.",
+    "The depth-four two-state barrier must reproduce the frozen v0.37 war-entry diagnostics exactly; v0.38 changes computation reuse, not model semantics.",
+    "The widening barrier uses Scottish Lowlands (121), Yorkshire (130), North-west England (132), and Gloucestershire (338), all source-backed infrastructure-4 coastal British core states. It widens the heavy site universe from two to four states while retaining three exact completed-build decisions.",
+    "A four-state depth-four routine barrier remains deferred because exact site-state materialization/deduplication, not national Macro/Force chronology, becomes the next scaling bottleneck.",
+    "Later UK focus/law/world-state evolution remains frozen; this is not a complete optimal UK 1936-39 campaign."
+  ],
+  "depth4_parity_barrier": {
+    "cache_audit": {
+      "completed_construction_metadata_normalized": true,
+      "equivalent_children_merged": 792,
+      "evaluated_completed_children": 1032,
+      "force_chronology_in_signature": true,
+      "national_completion_edge_memoization": true,
+      "national_completion_reuses": 930,
+      "national_completion_simulations": 102,
+      "production_history_digest_in_signature": false,
+      "production_line_cumulative_produced_normalized": true,
+      "represented_completed_children": 1554,
+      "represented_terminal_paths": 1296,
+      "resumable_force_continuation_in_signature": true,
+      "signature_status": "RESUMABLE_FORCE_STATE_EXACT_EQUIVALENCE",
+      "signature_version": "0.2.0",
+      "signatures_computed": 1032,
+      "unique_completed_children": 762
+    },
+    "candidate_state_ids": [
+      130,
+      132
+    ],
+    "candidates": [
+      {
+        "building_caps": {
+          "arms_factory": {
+            "current_level": 2,
+            "only_coastal": false,
+            "shares_slots": true,
+            "state_max": 20
+          },
+          "dockyard": {
+            "current_level": 0,
+            "only_coastal": true,
+            "shares_slots": true,
+            "state_max": 20
+          },
+          "industrial_complex": {
+            "current_level": 3,
+            "only_coastal": false,
+            "shares_slots": true,
+            "state_max": 20
+          }
+        },
+        "building_levels": {
+          "air_base": 10,
+          "arms_factory": 2,
+          "industrial_complex": 3
+        },
+        "coastal": true,
+        "coastal_province_count": 2,
+        "coastal_source": "map/definition.csv province coastal flag",
+        "free_shared_slots": 5,
+        "infrastructure_level": 4,
+        "is_core": true,
+        "owner": "ENG",
+        "province_count": 9,
+        "shared_slots": 10,
+        "shared_slots_used": 5,
+        "slot_source": "state_category.local_building_slots + baseline add_extra_state_shared_building_slots",
+        "source_file": "130-Yorkshire.txt",
+        "state_category": "metropolis",
+        "state_id": 130
+      },
+      {
+        "building_caps": {
+          "arms_factory": {
+            "current_level": 1,
+            "only_coastal": false,
+            "shares_slots": true,
+            "state_max": 20
+          },
+          "dockyard": {
+            "current_level": 3,
+            "only_coastal": true,
+            "shares_slots": true,
+            "state_max": 20
+          },
+          "industrial_complex": {
+            "current_level": 1,
+            "only_coastal": false,
+            "shares_slots": true,
+            "state_max": 20
+          }
+        },
+        "building_levels": {
+          "air_base": 3,
+          "arms_factory": 1,
+          "dockyard": 3,
+          "industrial_complex": 1
+        },
+        "coastal": true,
+        "coastal_province_count": 3,
+        "coastal_source": "map/definition.csv province coastal flag",
+        "free_shared_slots": 5,
+        "infrastructure_level": 4,
+        "is_core": true,
+        "owner": "ENG",
+        "province_count": 4,
+        "shared_slots": 10,
+        "shared_slots_used": 5,
+        "slot_source": "state_category.local_building_slots + baseline add_extra_state_shared_building_slots",
+        "source_file": "132-North-west England.txt",
+        "state_category": "metropolis",
+        "state_id": 132
+      }
+    ],
+    "compressed_frontier_unique_states": 591,
+    "depth_audit": [
+      {
+        "completed_children": 6,
+        "depth": 1,
+        "generated_actions": 6,
+        "horizon_blocked": 0,
+        "merged_equivalent_children": 0,
+        "national_completion_reuses": 3,
+        "national_completion_simulations": 3,
+        "parents": 1,
+        "represented_children": 6,
+        "represented_paths": 6,
+        "unique_children": 6
+      },
+      {
+        "completed_children": 36,
+        "depth": 2,
+        "generated_actions": 36,
+        "horizon_blocked": 0,
+        "merged_equivalent_children": 7,
+        "national_completion_reuses": 27,
+        "national_completion_simulations": 9,
+        "parents": 6,
+        "represented_children": 36,
+        "represented_paths": 36,
+        "unique_children": 29
+      },
+      {
+        "completed_children": 174,
+        "depth": 3,
+        "generated_actions": 174,
+        "horizon_blocked": 0,
+        "merged_equivalent_children": 80,
+        "national_completion_reuses": 150,
+        "national_completion_simulations": 24,
+        "parents": 29,
+        "represented_children": 216,
+        "represented_paths": 216,
+        "unique_children": 136
+      },
+      {
+        "completed_children": 816,
+        "depth": 4,
+        "generated_actions": 816,
+        "horizon_blocked": 0,
+        "merged_equivalent_children": 705,
+        "national_completion_reuses": 750,
+        "national_completion_simulations": 66,
+        "parents": 136,
+        "represented_children": 1296,
+        "represented_paths": 1296,
+        "unique_children": 591
+      }
+    ],
+    "exact_within_1e_12": true,
+    "max_abs_delta": 0.0,
+    "national_simulation_avoidance_fraction": 0.9011627906976745,
+    "parity_fields": [
+      "fighters",
+      "cas",
+      "destroyers",
+      "infantry_deployed",
+      "armour_deployed",
+      "final_civ",
+      "final_mil",
+      "final_dockyards",
+      "resource_shortage_unit_days"
+    ],
+    "represented_terminal_paths": 1296,
+    "v037_artifact_fingerprint": "resumableforcecacheaccept-8bc8b1f4735307b819e1"
+  },
+  "fingerprint": "wideedgeaccept-d5ad4f8ec4d69569bd36",
+  "four_state_widening_barrier": {
+    "cache_audit": {
+      "completed_construction_metadata_normalized": true,
+      "equivalent_children_merged": 822,
+      "evaluated_completed_children": 1476,
+      "force_chronology_in_signature": true,
+      "national_completion_edge_memoization": true,
+      "national_completion_reuses": 1440,
+      "national_completion_simulations": 36,
+      "production_history_digest_in_signature": false,
+      "production_line_cumulative_produced_normalized": true,
+      "represented_completed_children": 1884,
+      "represented_terminal_paths": 1728,
+      "resumable_force_continuation_in_signature": true,
+      "signature_status": "RESUMABLE_FORCE_STATE_EXACT_EQUIVALENCE",
+      "signature_version": "0.2.0",
+      "signatures_computed": 1476,
+      "unique_completed_children": 1062
+    },
+    "candidate_state_ids": [
+      121,
+      130,
+      132,
+      338
+    ],
+    "candidates": [
+      {
+        "building_caps": {
+          "arms_factory": {
+            "current_level": 0,
+            "only_coastal": false,
+            "shares_slots": true,
+            "state_max": 20
+          },
+          "dockyard": {
+            "current_level": 1,
+            "only_coastal": true,
+            "shares_slots": true,
+            "state_max": 20
+          },
+          "industrial_complex": {
+            "current_level": 1,
+            "only_coastal": false,
+            "shares_slots": true,
+            "state_max": 20
+          }
+        },
+        "building_levels": {
+          "air_base": 3,
+          "dockyard": 1,
+          "industrial_complex": 1
+        },
+        "coastal": true,
+        "coastal_province_count": 4,
+        "coastal_source": "map/definition.csv province coastal flag",
+        "free_shared_slots": 4,
+        "infrastructure_level": 4,
+        "is_core": true,
+        "owner": "ENG",
+        "province_count": 6,
+        "shared_slots": 6,
+        "shared_slots_used": 2,
+        "slot_source": "state_category.local_building_slots + baseline add_extra_state_shared_building_slots",
+        "source_file": "121-Scottish Lowlands.txt",
+        "state_category": "city",
+        "state_id": 121
+      },
+      {
+        "building_caps": {
+          "arms_factory": {
+            "current_level": 2,
+            "only_coastal": false,
+            "shares_slots": true,
+            "state_max": 20
+          },
+          "dockyard": {
+            "current_level": 0,
+            "only_coastal": true,
+            "shares_slots": true,
+            "state_max": 20
+          },
+          "industrial_complex": {
+            "current_level": 3,
+            "only_coastal": false,
+            "shares_slots": true,
+            "state_max": 20
+          }
+        },
+        "building_levels": {
+          "air_base": 10,
+          "arms_factory": 2,
+          "industrial_complex": 3
+        },
+        "coastal": true,
+        "coastal_province_count": 2,
+        "coastal_source": "map/definition.csv province coastal flag",
+        "free_shared_slots": 5,
+        "infrastructure_level": 4,
+        "is_core": true,
+        "owner": "ENG",
+        "province_count": 9,
+        "shared_slots": 10,
+        "shared_slots_used": 5,
+        "slot_source": "state_category.local_building_slots + baseline add_extra_state_shared_building_slots",
+        "source_file": "130-Yorkshire.txt",
+        "state_category": "metropolis",
+        "state_id": 130
+      },
+      {
+        "building_caps": {
+          "arms_factory": {
+            "current_level": 1,
+            "only_coastal": false,
+            "shares_slots": true,
+            "state_max": 20
+          },
+          "dockyard": {
+            "current_level": 3,
+            "only_coastal": true,
+            "shares_slots": true,
+            "state_max": 20
+          },
+          "industrial_complex": {
+            "current_level": 1,
+            "only_coastal": false,
+            "shares_slots": true,
+            "state_max": 20
+          }
+        },
+        "building_levels": {
+          "air_base": 3,
+          "arms_factory": 1,
+          "dockyard": 3,
+          "industrial_complex": 1
+        },
+        "coastal": true,
+        "coastal_province_count": 3,
+        "coastal_source": "map/definition.csv province coastal flag",
+        "free_shared_slots": 5,
+        "infrastructure_level": 4,
+        "is_core": true,
+        "owner": "ENG",
+        "province_count": 4,
+        "shared_slots": 10,
+        "shared_slots_used": 5,
+        "slot_source": "state_category.local_building_slots + baseline add_extra_state_shared_building_slots",
+        "source_file": "132-North-west England.txt",
+        "state_category": "metropolis",
+        "state_id": 132
+      },
+      {
+        "building_caps": {
+          "arms_factory": {
+            "current_level": 1,
+            "only_coastal": false,
+            "shares_slots": true,
+            "state_max": 20
+          },
+          "dockyard": {
+            "current_level": 0,
+            "only_coastal": true,
+            "shares_slots": true,
+            "state_max": 20
+          },
+          "industrial_complex": {
+            "current_level": 1,
+            "only_coastal": false,
+            "shares_slots": true,
+            "state_max": 20
+          }
+        },
+        "building_levels": {
+          "air_base": 2,
+          "arms_factory": 1,
+          "industrial_complex": 1
+        },
+        "coastal": true,
+        "coastal_province_count": 3,
+        "coastal_source": "map/definition.csv province coastal flag",
+        "free_shared_slots": 4,
+        "infrastructure_level": 4,
+        "is_core": true,
+        "owner": "ENG",
+        "province_count": 6,
+        "shared_slots": 6,
+        "shared_slots_used": 2,
+        "slot_source": "state_category.local_building_slots + baseline add_extra_state_shared_building_slots",
+        "source_file": "338-Gloucestershire.txt",
+        "state_category": "city",
+        "state_id": 338
+      }
+    ],
+    "compressed_frontier_unique_states": 940,
+    "depth_audit": [
+      {
+        "completed_children": 12,
+        "depth": 1,
+        "generated_actions": 12,
+        "horizon_blocked": 0,
+        "merged_equivalent_children": 0,
+        "national_completion_reuses": 9,
+        "national_completion_simulations": 3,
+        "parents": 1,
+        "represented_children": 12,
+        "represented_paths": 12,
+        "unique_children": 12
+      },
+      {
+        "completed_children": 144,
+        "depth": 2,
+        "generated_actions": 144,
+        "horizon_blocked": 0,
+        "merged_equivalent_children": 34,
+        "national_completion_reuses": 135,
+        "national_completion_simulations": 9,
+        "parents": 12,
+        "represented_children": 144,
+        "represented_paths": 144,
+        "unique_children": 110
+      },
+      {
+        "completed_children": 1320,
+        "depth": 3,
+        "generated_actions": 1320,
+        "horizon_blocked": 0,
+        "merged_equivalent_children": 788,
+        "national_completion_reuses": 1296,
+        "national_completion_simulations": 24,
+        "parents": 110,
+        "represented_children": 1728,
+        "represented_paths": 1728,
+        "unique_children": 940
+      }
+    ],
+    "national_simulation_avoidance_fraction": 0.975609756097561,
+    "pareto_ids": [
+      "node-17b2d5ac5620befb",
+      "node-45357c4989aa8186",
+      "node-0ca350a4c60d1c64",
+      "node-1288200044dd74a7"
+    ],
+    "represented_terminal_paths": 1728,
+    "rows": [
+      {
+        "actions": [
+          {
+            "action_id": "d1-industrial_complex-s121-balanced",
+            "allocation_id": "balanced",
+            "building_id": "industrial_complex",
+            "infrastructure_level": 4,
+            "state_id": 121
+          },
+          {
+            "action_id": "d2-industrial_complex-s130-balanced",
+            "allocation_id": "balanced",
+            "building_id": "industrial_complex",
+            "infrastructure_level": 4,
+            "state_id": 130
+          },
+          {
+            "action_id": "d3-industrial_complex-s338-balanced",
+            "allocation_id": "balanced",
+            "building_id": "industrial_complex",
+            "infrastructure_level": 4,
+            "state_id": 338
+          }
+        ],
+        "allocation_id": "balanced",
+        "armour_deployed": 0,
+        "building_sequence": [
+          "industrial_complex",
+          "industrial_complex",
+          "industrial_complex"
+        ],
+        "cas": 201.77989990660205,
+        "completion_dates": [
+          "1936-04-09",
+          "1936-07-18",
+          "1936-10-26"
+        ],
+        "decision_date_after_last_completion": "1936-10-27",
+        "depth": 3,
+        "destroyers": 45.702787824652,
+        "equivalent_path_count": 6,
+        "fighters": 604.2887627411337,
+        "final_civ": 39,
+        "final_dockyards": 19,
+        "final_mil": 14,
+        "force_continuation_fingerprint": "forcecontinuation-0120c546d7154b9923e11698",
+        "future_state_signature": "capitalfuture-af235e25ac753155f05dcc0b",
+        "infantry_deployed": 3,
+        "node_id": "node-17b2d5ac5620befb",
+        "queue_completion_day": 299,
+        "resource_shortage_unit_days": 0.0,
+        "row_fingerprint": "rollingrow-373aa7124ece3705c5cb",
+        "state_sequence": [
+          121,
+          130,
+          338
+        ],
+        "trade_civ_days": 0.0
+      },
+      {
+        "actions": [
+          {
+            "action_id": "d1-arms_factory-s121-balanced",
+            "allocation_id": "balanced",
+            "building_id": "arms_factory",
+            "infrastructure_level": 4,
+            "state_id": 121
+          },
+          {
+            "action_id": "d2-arms_factory-s130-balanced",
+            "allocation_id": "balanced",
+            "building_id": "arms_factory",
+            "infrastructure_level": 4,
+            "state_id": 130
+          },
+          {
+            "action_id": "d3-arms_factory-s338-balanced",
+            "allocation_id": "balanced",
+            "building_id": "arms_factory",
+            "infrastructure_level": 4,
+            "state_id": 338
+          }
+        ],
+        "allocation_id": "balanced",
+        "armour_deployed": 1,
+        "building_sequence": [
+          "arms_factory",
+          "arms_factory",
+          "arms_factory"
+        ],
+        "cas": 201.77989990660205,
+        "completion_dates": [
+          "1936-03-07",
+          "1936-05-13",
+          "1936-07-19"
+        ],
+        "decision_date_after_last_completion": "1936-07-20",
+        "depth": 3,
+        "destroyers": 45.702787824652,
+        "equivalent_path_count": 6,
+        "fighters": 604.2887627411337,
+        "final_civ": 36,
+        "final_dockyards": 19,
+        "final_mil": 17,
+        "force_continuation_fingerprint": "forcecontinuation-7eeb9a3cb6034de00e9e397a",
+        "future_state_signature": "capitalfuture-a189e58234dc31fcab7b58ac",
+        "infantry_deployed": 3,
+        "node_id": "node-45357c4989aa8186",
+        "queue_completion_day": 200,
+        "resource_shortage_unit_days": 0.0,
+        "row_fingerprint": "rollingrow-8af7cb583cf1409eea08",
+        "state_sequence": [
+          121,
+          130,
+          338
+        ],
+        "trade_civ_days": 0.0
+      },
+      {
+        "actions": [
+          {
+            "action_id": "d1-dockyard-s130-balanced",
+            "allocation_id": "balanced",
+            "building_id": "dockyard",
+            "infrastructure_level": 4,
+            "state_id": 130
+          },
+          {
+            "action_id": "d2-dockyard-s132-balanced",
+            "allocation_id": "balanced",
+            "building_id": "dockyard",
+            "infrastructure_level": 4,
+            "state_id": 132
+          },
+          {
+            "action_id": "d3-dockyard-s338-balanced",
+            "allocation_id": "balanced",
+            "building_id": "dockyard",
+            "infrastructure_level": 4,
+            "state_id": 338
+          }
+        ],
+        "allocation_id": "balanced",
+        "armour_deployed": 0,
+        "building_sequence": [
+          "dockyard",
+          "dockyard",
+          "dockyard"
+        ],
+        "cas": 201.77989990660205,
+        "completion_dates": [
+          "1936-02-29",
+          "1936-04-29",
+          "1936-06-28"
+        ],
+        "decision_date_after_last_completion": "1936-06-29",
+        "depth": 3,
+        "destroyers": 48.030225466376336,
+        "equivalent_path_count": 6,
+        "fighters": 604.2887627411337,
+        "final_civ": 36,
+        "final_dockyards": 22,
+        "final_mil": 14,
+        "force_continuation_fingerprint": "forcecontinuation-0120c546d7154b9923e11698",
+        "future_state_signature": "capitalfuture-e2ddefe2026a2f3251f9295d",
+        "infantry_deployed": 3,
+        "node_id": "node-0ca350a4c60d1c64",
+        "queue_completion_day": 179,
+        "resource_shortage_unit_days": 0.0,
+        "row_fingerprint": "rollingrow-ad538adb52e4e529f67d",
+        "state_sequence": [
+          130,
+          132,
+          338
+        ],
+        "trade_civ_days": 0.0
+      },
+      {
+        "actions": [
+          {
+            "action_id": "d1-arms_factory-s338-balanced",
+            "allocation_id": "balanced",
+            "building_id": "arms_factory",
+            "infrastructure_level": 4,
+            "state_id": 338
+          },
+          {
+            "action_id": "d2-industrial_complex-s130-balanced",
+            "allocation_id": "balanced",
+            "building_id": "industrial_complex",
+            "infrastructure_level": 4,
+            "state_id": 130
+          },
+          {
+            "action_id": "d3-dockyard-s130-balanced",
+            "allocation_id": "balanced",
+            "building_id": "dockyard",
+            "infrastructure_level": 4,
+            "state_id": 130
+          }
+        ],
+        "allocation_id": "balanced",
+        "armour_deployed": 0,
+        "building_sequence": [
+          "arms_factory",
+          "industrial_complex",
+          "dockyard"
+        ],
+        "cas": 201.77989990660205,
+        "completion_dates": [
+          "1936-03-07",
+          "1936-06-15",
+          "1936-08-14"
+        ],
+        "decision_date_after_last_completion": "1936-08-15",
+        "depth": 3,
+        "destroyers": 47.72727762057131,
+        "equivalent_path_count": 2,
+        "fighters": 604.2887627411337,
+        "final_civ": 37,
+        "final_dockyards": 20,
+        "final_mil": 15,
+        "force_continuation_fingerprint": "forcecontinuation-4b4e85576804f9eb88d593ca",
+        "future_state_signature": "capitalfuture-c6814aa1695996632c1c6624",
+        "infantry_deployed": 3,
+        "node_id": "node-1288200044dd74a7",
+        "queue_completion_day": 226,
+        "resource_shortage_unit_days": 0.0,
+        "row_fingerprint": "rollingrow-dd4121f0183392e7ec19",
+        "state_sequence": [
+          338,
+          130,
+          130
+        ],
+        "trade_civ_days": 0.0
+      }
+    ],
+    "war_entry_rescore_count": 4
+  },
+  "frozen_prefix": {
+    "civilian_factory_reward": 4,
+    "improved_light_completion": "1936-07-22",
+    "improved_light_production_start": "1936-07-23",
+    "limited_rearmament_completion": "1936-03-11"
+  },
+  "game_version": "1.19.2",
+  "orchestrator_version": "0.38.0",
+  "owned_core_state_count": 19,
+  "schema_version": 1,
+  "status": "WIDENED_EXACT_CACHED_CAPITAL_SEARCH_ACCEPTANCE",
+  "window": {
+    "end": "1939-09-03",
+    "start": "1936-01-01",
+    "war_entry_checkpoint": true
+  }
+}
+

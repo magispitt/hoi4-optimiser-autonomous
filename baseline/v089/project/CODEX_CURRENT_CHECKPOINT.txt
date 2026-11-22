@@ -1,0 +1,158 @@
+HOI4 CODEX / PROJECT WORKING-TREE CHECKPOINT
+DOCUMENT ROLE: TECHNICAL CHECKPOINT
+CURRENT SNAPSHOT: v0.89 BOUNDED PHASE-AWARE DATE-TURN EXECUTABLE SUBSET — STABLE
+
+
+
+V0.89 RELEASE IDENTITY
+Release/version: v0.89.0 bounded phase-aware date-turn executable subset.
+Status: BOUNDED_PHASE_AWARE_DATE_TURN_EXECUTABLE_SUBSET
+Acceptance: v089dateturn-db55ea810ebe06c4e8ca1891452c71d142c9bb4a14e58841e2a121aca438167d
+Acceptance artifact SHA-256: 99d28da7c2f7c4a7c33e57eadacb17a844ce163f23fc1ff2751c4b7bea756ab1
+Terminal bounded state: v089state-3de169e8108b67508e344dfd
+Predecessor: v088savestate-39214d4a5c3fb3c5a35c8bae35382617c644fdb5e3bc351edd048346aa0eaca1
+24->1 implemented mismatch count: 0. 1->2 implemented mismatch count: 0.
+Campaign portable regression: 666 PASS / 68 source-gated SKIP / 1 inherited v0.81 monolithic node deselected / 0 FAIL.
+Shared v0.89 owner-focused tests: 38 PASS. Campaign v0.89 focused/root-tamper tests: 14 PASS. Combined owner/integration focused barrier: 52 PASS. v0.89 raw-save/evidence source gates: 2/2 PASS. Focused v0.85-v0.88 predecessor barrier: 62 PASS.
+No v0.90 production-efficiency/factory work is included.
+HUB Shared-byte-preservation repair remains PASS and byte-immutable in this Campaign-only repair: 49 inherited Shared payloads byte-identical to v0.88 / 3 intentional inherited edits / 8 added owner artifacts; pyproject.toml 308 bytes / b2efbdcbfdc30c88027a4986178b6839d44aa5a614875e57fe7e3318ae04d4ea; Shared SOURCE_MANIFEST SHA-256 2bf883c9646bf2c9262c00d00f0904c7625de867a8cc20ef474f1480af3fa2c1; Shared complete-source SHA-256 8ab6d98820456c7656bb33f437c5d0fce02cd258dfd1499cf68f550f139e9024. HOI4-ISSUE-0057 binds BOUNDED_ROOT_EXACT to raw SHA 9d98fb58837ce881ae5ec6d4e9c2ed86e85ff759edca0479cd4f88da56402bd3, root v089root-c4adae098e248ab9a4268427 and canonical root SHA-256 c4adae098e248ab9a4268427585caceb0dc183739243143df823459fa02e634e; exactness promotion independently rechecks eligibility. Campaign complete-source SHA-256 0163c3d025285698459e0a781e6b2aedfdec4ee4deb771bf579e0d827236e63d.
+
+V0.88 RELEASE IDENTITY
+Release/version: v0.88.0 Save & State Foundation clock/observation release.
+Status: SAVE_STATE_FOUNDATION_CLOCK_OBSERVATION_RELEASE
+Acceptance: v088savestate-39214d4a5c3fb3c5a35c8bae35382617c644fdb5e3bc351edd048346aa0eaca1
+Foundation search: foundationsearch-faf14fa43eaf0f416fd2ba34
+Foundation root: foundationroot-87d4b2ea41054d6cad01ef41
+Foundation import: foundationimport-4d2f5e63b0e44a554f3b9ab4
+Clock schema/version/mode: 2 / 0.2.0 / HOI4_1_19_2_SERIALIZED_ONE_BASED_HOUR_1_24
+Predecessor v0.87 acceptance remains frozen: v087threepointacceptance-34a59dfe009d603a0dc99e9b68acf446d26fb814e6cefcd496a6106ea77b3c59
+Exact future prediction horizon: one hour.
+
+V0.88 VALIDATION
+- 565/565 Campaign payload files reconstruct by exact byte count/SHA-256.
+- Corrected one-based clock maps raw H to conventional H-1 on the same serialized date: 1940.3.8.23→22:00, 1940.3.8.24→23:00, 1940.3.9.1→00:00, 1940.3.9.2→01:00; serial hours 16998550→16998553.
+- Linux-musl Rakaly 0.8.19 decoder/source gate: 9/9 PASS; exit code 1 is accepted only for unresolved 0x0000, 0x3f75, 0x49d0.
+- Foundation-focused/predecessor barrier: 57/57 PASS; frozen v0.85/v0.86/v0.87 schema-1 acceptances remain unchanged.
+- Portable regression coverage: 652 PASS / 66 source-gated SKIP / 0 FAIL across the 718 normally completed nodes; the one inherited v0.81 all-terminal node is validated separately by ten exact opening-index partitions covering all 6,120 owner identity/roundtrip checks.
+- Deterministic v0.88 acceptance regeneration is byte-identical (SHA-256 7e7fa7421b6bd944e575859f2b2d1b0879f68c047aaf5d7225f40260831454ce).
+- Complete-source reconstruction and final Project packaging/document-role validation pass.
+
+RELEASE IDENTITY
+Release/version: v0.87.0 same-campaign differential validation and tick-aligned executable slice.
+Status: OBSERVED_EXECUTABLE_DIFFERENTIAL_VALIDATED
+Acceptance: v087threepointacceptance-34a59dfe009d603a0dc99e9b68acf446d26fb814e6cefcd496a6106ea77b3c59
+Acceptance artifact: 1,259,817 bytes, SHA-256
+e60de61579bcfacf8297f63ae40e65fb9a762598b025be7996ea3ce6fb749e8b
+Campaign: campaign-e164d407503071857bb233c4
+Baseline owner: playalongownerstate-2fc6a040ffbb053bdf6e63cc
+Baseline save root: saverootedowner-063b335cca83d3d3d43e626a
++1 owner: playalongownerstate-ddaddc497ac7d049d22731ca
++1 save root: saverootedowner-3bfacb066c9a0209193eae34
++25 owner: playalongownerstate-7e7fb8f5d394803dd3b1e1e8
++25 save root: saverootedowner-cd5c9d741d914b661ea67de3
+Corrected search: observedtickalignedsearch-94c8452e50570cec6cb84bb8ccbd76d545a907d3e391d2b895d61c29ff1b48a4
+Corrected terminal: saverootedslice-3f940908f0acdf5c949eee0c
+
+VALIDATION BARRIER
+557/557 Campaign Orchestrator payload files reconstruct by manifest byte count and
+SHA-256 with zero mismatches. Portable suite: 626 PASS / 60 source-gated SKIP /
+0 FAIL. All 18 focused v0.87 portable regressions pass. Four currently available
+raw/melt source gates pass; the screenshot/source gate had already passed against
+the exact frozen PNG hashes and source-gates to skip when those files are absent.
+
+The real +1-hour gate independently decodes the SHA-bound raw twice, reparses the
+persisted melt, validates receipt/owner round trips and compares the represented
+endpoint. The v0.81 six-line benchmark remains accepted at 46,512 continuations.
+It was not rerun because v0.87 does not alter that predecessor surface. Final clean
+Project reconstruction, document-role validation and ZIP packaging pass are recorded
+in release_integrity.json.
+
+IMPLEMENTATION
+`mapped_save_differential` compares every mapped leaf and labels identical,
+continuous numeric, rate/factor, automatic discrete, completion, creation, deletion,
+ordering, apparent player-action, provenance-only and unresolved rows. It fails
+closed on incompatible campaign identity. `executing_mission` is automatic runtime
+state; assigned mission remains the player-sensitive order.
+
+The baseline→+1 comparison has 9,692 rows: 9,614 identical, 42 automatic, 29
+continuous, two rate/factor and five provenance-only. The +1→+25 comparison has
+9,696 rows: 9,454 identical, 142 continuous, 54 rate/factor, 29 automatic, eight
+creations, four deletions and five provenance-only. Both contain zero apparent
+player-action rows.
+
+The frozen v0.86 engine predicts 25 nonzero progress values incorrectly at +1 hour:
+five research, three construction and seventeen production. The new
+`ExactObservedTickAlignedSliceEngine` preserves all declared counters through the
+validated 14:00→15:00 endpoint, advances time and matches the real owner with zero
+mismatches. It completely enumerates the single retain-orders action; direct and
+split/resumed execution are byte-identical. The old engine and identities remain
+unchanged as historical evidence.
+
+PRACTICAL CAMPAIGN USE
+The baseline save produces a canonical full PlayalongOwnerState for the dependencies
+of this declared slice, not merely a partial/reconciled owner. It enters replanning
+and search. The only executable recommendation is to retain all observed research,
+construction and production orders for one hour, then import another save. Factory
+reassignment, model switching and future automatic Force/air/daily transitions are
+not legal actions.
+
+BOUNDARIES
+BYTE/DECODE/OBSERVED-EXACT bind the real observations. EXACT covers serialized
+identity, complete mapped comparison and the externally validated endpoint.
+PARETO-EXACT covers one evaluation and one survivor in the declared action universe.
+DERIVED-EXACT covers campaign continuity and tick alignment. BOUNDED covers only the
+specified ENG 1.19.2 fixtures, dependency surface and one-hour action. HEURISTIC:
+none. The 24-hour interval is diagnostic evidence and is not executable prediction.
+
+OPEN ISSUES
+HOI4-ISSUE-0051 remains OPEN_PARTIALLY_RECONCILED_FAIL_CLOSED: five GUI-observed
+usable MIL and five visible CIV remain unexplained; the reallocation menu is empty.
+ISSUE-0052 is PARTIALLY_FIXED for the validated hour and OPEN for daily/wartime
+transitions. ISSUE-0053 is FIXED by tick alignment. ISSUE-0054 is FIXED by the
+`executing_mission` comparator correction. ISSUE-0049 remains FIXED for current
+observed air and OPEN for future prediction. ISSUE-0042 remains NO_MODEL_SWITCH.
+ISSUE-0036 remains OPEN and its unsafe cache stays disabled.
+
+The three unresolved names `0x0000`, `0x3f75` and `0x49d0` remain identity-carried
+and fail-closed. Their unchanged structures are proven immaterial only to this
+bounded action dependency set.
+
+FROZEN IDENTITIES / PREDECESSORS
+- v0.86 acceptance: saverootedacceptance-8e68c3f99f2cfa8bcd551e42874a7805f60564fac2ec2f4efd8e3a484aebae6a
+- v0.86 owner: playalongownerstate-2fc6a040ffbb053bdf6e63cc
+- v0.86 search: saverootedsearch-d0a095ac8565b11ebe4ce7887ae0a2da2d0143a334f6d5979c43f2b53634330f
+- v0.86 terminal: saverootedslice-017cff9c82c4b9fb992161d5
+- v0.85 acceptance: ironmansaveacceptance-412e94ac27c5b7b9570d60624a58f750a71a3f934b12b043c037a59e13907ef4
+- v0.85 receipt: ironmansaveimport-ca295334da02de66a69ff014
+- v0.85 observed air: observedairowner-754f52a8bb34a803546ab524
+- v0.85 reconciliation: observedreconciliation-2159b102f9147afecc37371c
+- v0.84 acceptance: operationalairreadiness-fea59d4a6c87d8eb2ae6865c1d462ec8a00ebef0fdcc4a5ee161b5d18f4a71e9
+- v0.84 root: playalongownerstate-bea1884a2f27fbae47186867
+- v0.84 ready owner: playalongownerstate-7a90d8000af2e739f8d00591
+- v0.83 result: armytemplatecampaign-9495e8418db69e5230eebed3e39b3906152b411c87bbb796033efb8c67e03d3f
+- v0.83 owners: armytemplateowners-47cc31e610f675d5a8e57f9fd972cd884d04b884459d5f098996f620bf1025fe
+- v0.83 root: playalongownerstate-85cbf050798ff1ea50f2bb40
+- v0.83 factorized: templateeditfactorizedspace-dc4093f0a5f39d7b402c68cd75c3b9c1bbc21424f546b0c6576290fae96fd4e9
+- v0.82 root: playalongownerstate-5644dddba2066fceacc3bdca
+- v0.82 factorized: factorizedcheckpointspace-5c84d4e7f4bfeceba3437dc829ab1b3d4f24792e64e6b8c901c229c3e4008637
+- v0.82 force: trainingportfoliospace-afb593acf4d0c635bb8cf394a118ac23b19a471c802091778c4516ad9cc4a835
+- v0.82 result: ordinaryforcecampaign-aea0b55751028c146d8229c43fc533c1a9d55d8bcd8a2c3eff4398c007383133
+- v0.82 frontier: landairfrontier-b866f679e46e6ca8b7b34195d7fed7526460a83c4053f02d6b89e107f3306da4
+- v0.81 root: playalongownerstate-441f0f0fbac56a0b5a2327ad
+- v0.81 main: landairfieldability-6c45c95bef3b72779f4970ea52718244c4560517bf087f622124cf0daed33beb
+- v0.81 six-line: sixlineforce-e86220bcba98592e75a4df6b74082f84663643545ab06e46f9c177d749ee4bf6
+- v0.80 deferred: deferredmilhistory-ddb02ef7fce37b99f7fa79e5c561befd945fd20ed44b006d6136073edd2644ea
+- v0.80 stream: streamingmilallocation-136a6c8773f1b2490da0b0d7960751cbf85d9abd61e23a60e1fb89828031bd10
+- v0.79: existingmilreassignment-5144b9b68915dadf561904b0fdeb1dde189f1114db80f53333d511e38f4bd5c6
+- v0.78: checkpointfrontier-e67e3d0c566ae6e94c3698f7e9974bc1ca381ea36f225df5b3eadb1019445f47
+- v0.77: checkpointfrontier-92fdd3c17f65db67125bd678163e5765169c74a0c7ca9c21788807d0f0c5bdd6
+- v0.76: multirootcheckpointsearch-2d1e1b90954fc5de92d18e05
+- v0.75: recursivecheckpointsearch-6514918b6f9781b13dad6dff
+- v0.73/v0.74: recursivecheckpointsearch-61e587254c9fbfdb7a583e00
+- v0.76 six-root SHA-256: 4de1a2eed86deced66b163b1a478b1970ba5bd7563c1010b1c102d186b525672
+
+NEXT IMPLEMENTATION
+Use a controlled paused-save micro-series around a daily tick to settle research,
+production, strategic gain and automatic allocation ordering. Bind authoritative
+factory aggregation for the five-factory residual before enabling reassignment.
+Keep HOI4-ISSUE-0036 cache disabled and ISSUE-0042 NO_MODEL_SWITCH.

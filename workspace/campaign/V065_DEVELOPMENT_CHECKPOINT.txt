@@ -1,0 +1,56 @@
+
+HOI4 CODEX DEVELOPMENT CHECKPOINT — v0.65 EXACT OWNER-TRANSITION SCALING LAYER
+
+STATUS
+Development patch only. Target: authoritative Campaign Orchestrator v0.63 plus the separate v0.64 live-checkpoint recovery patch.
+No authoritative Project file has been overwritten from the stale locally mounted v0.61 repository.
+
+WHY THIS MILESTONE EXISTS
+HOI4-ISSUE-0029 records that the exact v0.62 integrated UK play-along tree is practical through 1936-09-01 but full-year suffixes scale poorly after Limited Conscription. The earlier issue wording emphasized ContinuousForceLedger queue work. New profiling shows that the raw 24-unit Force queue is intrinsically cheap in isolation, so the dominant cost must be measured across the complete Strategic + Research + Macro + Force suffix pipeline rather than assumed.
+
+WHAT v0.65 ADDS
+1. ExactOwnerTransitionCache
+   - exact complete-dependency canonical keys;
+   - per-owner namespaces;
+   - canonical serialized result storage;
+   - fresh JSON rematerialization on every hit;
+   - fail-closed unsupported dependency/result shapes;
+   - request/evaluation/cache-hit/distinct-dependency accounting;
+   - per-owner evaluation and cache-materialization wall time;
+   - timings excluded from semantic fingerprints.
+
+2. ExactOwnerCachedSharedProxy
+   Drop-in proxy for the expensive pure Shared boundaries already used by rolling country search:
+   - compile_country;
+   - compile_strategy_state;
+   - recompile_overlay_state;
+   - research_dynamic;
+   - macro_dynamic.
+
+3. Merge contract for authoritative v0.63
+   Extend the same exact cache to Strategic and Force transitions only when complete dependency payloads are bound. Compare cache-disabled vs cache-enabled runs canonically before extending the horizon.
+
+VALIDATION
+- New cache/proxy tests: 15 PASS.
+- Combined with existing exact-factorization and country-factorization regressions: 20 PASS.
+- Synthetic duplicate-owner stress test: 960 requests, 120 exact evaluations, 840 exact hits (87.5% reuse); ~7.68x wall-time improvement in the synthetic workload. This is NOT an HOI4 campaign-runtime claim.
+- Source-backed proxy smoke: repeated identical ENG compile_country request returned canonical-equal output; first proxy evaluation ~21.63 s and cache hit ~0.00017 s. Shared already has its own lower-level country compile cache, so this is a real-source exactness/proxy smoke, NOT evidence of incremental v0.65 speedup.
+- Source-backed 31-day Macro smoke: canonical base/proxy outputs match; direct Macro execution was only millisecond-scale after state preparation (~0.002 s base repeat in this environment). The process later exhibits the already-documented source-heavy interpreter teardown stall. This suggests raw Macro daily arithmetic is also unlikely to be the sole 0029 bottleneck.
+
+REJECTED / NOT CLAIMED
+- A local Force hot-loop cleanup was tested but gave only modest ~5–20% synthetic gains and is NOT included as the main fix.
+- HOI4-ISSUE-0029 is NOT marked FIXED.
+- No tolerance merge, approximate transposition, heuristic queue pruning, or weighted utility has been added in this milestone.
+- No 7.68x integrated-HOI4 speedup is claimed.
+
+NEXT ACCEPTANCE
+On the authoritative v0.63 tree:
+1. merge v0.64 checkpoint recovery;
+2. install ExactOwnerTransitionCache once per search worker;
+3. run the frozen Sep-1 integrated search cache-disabled and cache-enabled;
+4. require exact canonical equality of candidate/frontier/recommendation and every owner/future-state hash;
+5. inspect per-owner evaluation times and hit rates;
+6. progressively extend to Oct 1 and Dec 31;
+7. only then mark HOI4-ISSUE-0029 FIXED if the full-year tree becomes practical;
+8. if exact reuse is insufficient, begin the user-approved Stockfish-style search layer: branch-and-bound, iterative widening, diversified beam/value-guided ordering and scenario search, calibrated on smaller exact universes.
+

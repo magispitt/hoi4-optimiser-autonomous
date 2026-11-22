@@ -1,0 +1,42 @@
+HOI4 CAMPAIGN ORCHESTRATOR v0.76 — WIDENED YEAR-END CHECKPOINT FRONTIER CHECKPOINT
+
+STATUS
+- Stable Project release target; final delivery requires the package reconstruction/test barrier below.
+- Core capability: PARETO-EXACT_MULTIROOT_CHECKPOINT_CONTINUATION.
+
+SOURCE-BACKED ACCEPTANCE
+- Country: ENG.
+- Exact root checkpoint date: 1936-09-02.
+- Root count: 6 distinct complete PlayalongOwnerState checkpoints.
+- Root-set SHA256: 4de1a2eed86deced66b163b1a478b1970ba5bd7563c1010b1c102d186b525672.
+- Common horizon: 1936-12-31.
+- Boundary mode: player_decisions.
+- Observed max future menu breadth: focus 1; bounded Research schedules 2; construction 2; production 2; political 0.
+- Exact segment evaluations: 514.
+- Local Pareto-exact continuation candidates: 64.
+- Combined exact Pareto frontier: 24.
+- Full node serialization round-trip validation: PASS.
+- Action-preparation cache: 1058 requests = 936 hits + 122 misses.
+- Fingerprint: multirootcheckpointsearch-2d1e1b90954fc5de92d18e05.
+
+PREDECESSOR GUARDS
+- v0.75 player-decision acceptance retained: recursivecheckpointsearch-6514918b6f9781b13dad6dff.
+- v0.73/v0.74 construction-only Sep-1 artifact remains byte-for-byte exact: recursivecheckpointsearch-61e587254c9fbfdb7a583e00.
+
+SCALING DIAGNOSIS
+- April-root Research-width-2 year-end search: 1570 exact segments / 1019 expanded states / 552 complete futures / 24 Pareto survivors.
+- Direct Sep checkpoint-frontier continuation is materially smaller: 514 segments across all six exact roots.
+- Main remaining scaling problem is broad prefix-frontier growth and wider production/force action universes, not late-year calendar advancement itself.
+- Historical v0.65 generic owner-transition proxy is rejected for this broad workflow until a type-aware complete dependency identity is proven; broad cache-enabled A/B changed an exact fingerprint.
+
+USABILITY
+- Broad Jan-start UK continuous-play alpha remains formally validated through 1936-09-01.
+- New bounded year-end continuation alpha: any frozen exact 1936-09-02 root can be searched under the declared represented universe through 1936-12-31, and the six-root set merges Pareto-exactly.
+- This is NOT a globally exhaustive Jan→Dec UK optimum.
+
+RELEASE PACKAGING BARRIER
+- Final internal manifest target: 419 tracked files.
+- Reconstruct every tracked file by manifest byte count and verify SHA-256.
+- Reconstructed portable target: 406 PASS / 40 source-gated SKIP / 0 FAIL.
+- Reconstructed source-backed v0.76 acceptance target: 2 PASS.
+- Deliver only after all four conditions are met.

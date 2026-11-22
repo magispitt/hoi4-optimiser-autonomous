@@ -1,0 +1,38 @@
+
+HOI4 CODEX DEVELOPMENT CHECKPOINT — v0.67 STRATEGIC REMOVAL CONTINUITY HARDENING
+
+STATUS
+Development/merge patch only. Target: authoritative Campaign Orchestrator v0.63 plus v0.64 checkpoint recovery, v0.65 exact-owner cache, and v0.66 incremental strategic scaling.
+Do NOT replace the authoritative v0.63 complete bundle wholesale with the locally executable v0.61-derived development tree.
+
+WHY THIS MILESTONE EXISTS
+Strategic runtime correctly removed ideas/laws from its in-memory active_ideas set, but recompilation through Shared was given only the surviving active ideas. Starting-history ideas/laws therefore remained eligible to be restored on the next source-backed compile. This is a generic continuation correctness defect, not a UK-specific special case.
+
+REAL SOURCE REPRODUCTIONS
+1. ENG Military Training Act removes ENG_the_war_to_end_all_wars. Before tombstones, a later Shared recompile could restore the starting national spirit. Its source modifier is conscription_factor = -0.3, so resurrection is mechanically consequential.
+2. Switching ENG from Volunteer Only to Limited Conscription removes volunteer_only from Strategic active state. The corrected continuation now records volunteer_only as a removed idea/law so it cannot be restored from starting history.
+
+FIX
+- Strategic continuation carries a removed_ideas tombstone set.
+- Every recompilation passes both active ideas and removed-idea tombstones to Shared compile_strategy_state().
+- Tombstones are updated after timed idea expiry/removal, strategic_state mutations, focus completion rewards, law/advisor replacement, and supported immediate decision effects.
+- Re-adding an idea clears its tombstone.
+- removed_ideas is serialized only when non-empty, so histories with no removals retain their previous continuation shape.
+- Shared already supports remove_ideas in compile_strategy_state; no new Shared arithmetic is introduced.
+
+VALIDATION
+- New portable tombstone tests: PASS.
+- Full local portable Orchestrator barrier after v0.67 patch: 304 passed / 37 source-gated skipped.
+- Source-backed ENG Military Training Act regression: PASS; removed spirit absent after rebuild and no conscription_factor patch from ENG_the_war_to_end_all_wars remains.
+- Source-backed UK Limited Conscription full-year narrow acceptance: recommendation and every candidate metric remain unchanged; Volunteer candidate is byte-identical. Limited candidate continuation SHA/fingerprint and overall result fingerprint intentionally change because volunteer_only is now persistently tombstoned.
+- Corrected narrow full-year fingerprint: conscriptionlawfieldablesearch-dfc9f3876ef5052e51c55374.
+
+SEARCH QUALITY
+No heuristic pruning, weighting, tolerance merging, or branch deletion is introduced. This is continuity correctness hardening only.
+
+PLAYABILITY EFFECT
+The authoritative v0.63 dated UK adviser remains substantively unchanged through 1936-09-01: MIL in Scottish Highlands -> Limited Conscription -> new MIL to Infantry Equipment I remains the selected path. v0.67 is required before trusting later-focus/law checkpoint replay because stale starting laws/spirits must not reappear after resume.
+
+NEXT MILESTONE
+Merge v0.67 with v0.64 checkpoint emission/replay on the authoritative v0.63 tree. Emit exact owner checkpoints at the April-23, May-30, July-16 and later play-along boundaries, then prove a source-backed one-day-late May-31 Limited Conscription replay and revised downstream continuation.
+

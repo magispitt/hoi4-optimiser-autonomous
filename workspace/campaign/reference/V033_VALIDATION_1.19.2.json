@@ -1,0 +1,32 @@
+
+
+{
+  "game_version": "1.19.2",
+  "orchestrator_version": "0.33.0",
+  "status": "GENERATED_CAPITAL_ALLOCATION_AND_SEGMENTED_REALLOCATION_SEARCH",
+  "portable_tests": "137 PASS; 15 Project-source integrations opt-in",
+  "capital_allocation_version": "0.1.0",
+  "cross_domain_version": "0.2.0",
+  "acceptance_fixture": "examples/UK_1936_CAPITAL_ALLOCATION_ACCEPTANCE.json",
+  "acceptance_fingerprint": "capitalaccept-2821014ea41982b976f4",
+  "generated_plans": 9,
+  "pareto_plans": 8,
+  "construction_completions": {
+    "dockyard": "1936-04-16",
+    "military_factory": "1936-04-29",
+    "civilian_factory": "1936-06-28"
+  },
+  "continuation_contract": {
+    "stable_line_ids_across_factory_reallocation": true,
+    "surviving_line_efficiency_preserved": true,
+    "omitted_lines_pause": true,
+    "equipment_identity_change_fail_closed": true
+  },
+  "boundaries": [
+    "State placement/slot/coastal legality is not generated in v0.33.",
+    "The acceptance freezes the v0.32 Limited Rearmament / Improved-Light research prefix.",
+    "Macro arithmetic remains SOURCE_INFERRED_EXECUTABLE_VALIDATION_PENDING.",
+    "Line-switch efficiency retention between different equipment identities remains intentionally unimplemented."
+  ]
+}
+

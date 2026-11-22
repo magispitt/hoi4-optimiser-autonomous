@@ -1,0 +1,38 @@
+
+
+{
+  "game_version": "1.19.2",
+  "orchestrator_version": "0.37.0",
+  "status": "RESUMABLE_FORCE_LEDGER_CACHED_ROLLING_CAPITAL_SEARCH",
+  "portable_tests_expected": 161,
+  "project_source_tests_opt_in": 15,
+  "force_ledger": {
+    "version": "0.3.0",
+    "continuation_version": "0.1.0",
+    "continuation_status": "EXACT_NEXT_DAY_RESUMABLE_FORCE_STATE",
+    "arbitrary_split_exact_one_shot_parity": true,
+    "serialized_round_trip": true,
+    "baseline_engine_mismatch_fail_closed": true
+  },
+  "cache": {
+    "signature_version": "0.2.0",
+    "signature_status": "RESUMABLE_FORCE_STATE_EXACT_EQUIVALENCE",
+    "production_history_digest_required_when_force_configured": false,
+    "represented_depth_four_histories": 1296,
+    "unique_depth_four_states": 591,
+    "frontier_production_history_rows": 0
+  },
+  "acceptance": {
+    "fingerprint": "resumableforcecacheaccept-8bc8b1f4735307b819e1",
+    "window": "1936-01-01 -> 1939-09-03",
+    "war_entry_rescore_count": 6,
+    "v036_declared_metric_max_abs_delta": 0.0,
+    "v036_exact_within_1e_12": true
+  },
+  "boundaries": [
+    "The heavy acceptance still freezes later UK strategic/research/world-state evolution and uses two British core construction states.",
+    "Force Ledger population growth, mobilization and training arithmetic retain their existing executable-validation boundaries.",
+    "Legacy rolling-capital callers without force configuration retain the v0.36 production-history digest fallback."
+  ]
+}
+

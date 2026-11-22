@@ -1,0 +1,58 @@
+
+
+{
+  "boundaries": [
+    "Action generation is bounded by declared controlled groups, roles, target set, action families, support threshold and search depth.",
+    "The next action is common across the terminal-state ensemble; v0.19 does not yet choose a different contingent action per Monte Carlo trajectory.",
+    "Intermediate Pareto pruning is only allowed for identical quantized terminal-state-distribution future signatures.",
+    "Generated attack approach movement is an explicit declared-connection movement model, not province pathing.",
+    "Auto-retreat chooses the shortest declared adjacent defender-controlled edge; if none exists survivors are marked encircled and are not automatically destroyed.",
+    "Pursuit/overrun arithmetic remains unimplemented.",
+    "Local combat remains Land Combat v2.9 with its existing executable-validation boundaries."
+  ],
+  "clean_bundle": {
+    "fingerprint": "actionsearch-fa88c0fd6e31f4c1d20d",
+    "manifest_tracked_files": "119/119 PASS",
+    "portable_tests": "83 PASS",
+    "real_source_acceptance_replay": "EXACT_JSON_MATCH"
+  },
+  "game_version": "1.19.2",
+  "new_capabilities": {
+    "bounded_auto_retreat": true,
+    "bounded_encircled_state": true,
+    "future_opportunity_safe_pruning": true,
+    "history_filtered_action_retry": true,
+    "project_bridge_operation": "operational.search_actions",
+    "rolling_horizon_prefix_search": true,
+    "state_generated_actions": true,
+    "terminal_state_distribution": true
+  },
+  "orchestrator_version": "0.19.0",
+  "portable_tests": "83 PASS",
+  "project_source_integration_tests": "15 opt-in",
+  "status": "STATE_GENERATED_OPERATIONAL_ROLLING_HORIZON_SEARCH",
+  "uk_acceptance": {
+    "best_force_package": "five_infantry_three_light_armour",
+    "best_generated_sequence": [
+      "attack indirect_front with breach infantry",
+      "move exploit armour to indirect_front",
+      "race exploit armour to junction",
+      "attack deep with exploit armour"
+    ],
+    "complete_policies_supplied": 0,
+    "deep_by_600h_probability": 0.969,
+    "deep_mission_feasible": 1,
+    "deep_mission_frontier": 1,
+    "depth_counts_per_force_package": {
+      "1": 4,
+      "2": 8,
+      "3": 14,
+      "4": 14
+    },
+    "fingerprint": "actionsearch-fa88c0fd6e31f4c1d20d",
+    "force_packages": 2,
+    "global_frontier_nodes": 5,
+    "nodes_per_force_package": 40
+  }
+}
+

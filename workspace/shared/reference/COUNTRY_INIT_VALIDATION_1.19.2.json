@@ -1,0 +1,32 @@
+{
+  "game_version": "1.19.2",
+  "shared_context_version": "0.11.0",
+  "automated_tests": "77/77 PASS",
+  "regressions": {
+    "HOI4-ISSUE-0001": "BHU bare oob retained as set_oob=BHU_1936",
+    "HOI4-ISSUE-0002": "CZE all-DLC PFOT branch stability=0.56 and set_oob=CZE_1936_nsb_mun; root cause was stale snapshot DLC list",
+    "HOI4-ISSUE-0005": "PRC effect-form set_capital resolves state 622 while retaining PRC_1936_TSR",
+    "HOI4-ISSUE-0006": "PRC direct-key variables resolve starting country dynamic modifiers and state 1046 Yulin penalties"
+  },
+  "prc_frozen_values": {
+    "PRC_agrarian_society.production_speed_buildings_factor": -0.1,
+    "PRC_agrarian_society.research_speed_factor": -0.15,
+    "PRC_agrarian_society.industrial_capacity_factory": -0.1,
+    "PRC_central_committee.justify_war_goal_time": 0.5,
+    "PRC_the_chinese_red_army.training_time_factor": 0.1,
+    "PRC_the_chinese_red_army.army_org_factor": -0.1,
+    "PRC_the_chinese_red_army.experience_gain_army_factor": -0.15,
+    "PRC_the_chinese_red_army.army_attack_factor": -0.1,
+    "PRC_the_chinese_red_army.max_planning_factor": -0.05,
+    "PRC_the_chinese_red_army.attrition": -0.05,
+    "state_1046.PRC_the_yulin_garrison.state_production_speed_buildings_factor": -0.2,
+    "state_1046.PRC_the_yulin_garrison.local_manpower": -0.2,
+    "state_1046.PRC_the_yulin_garrison.local_supplies": -0.2,
+    "state_1046.PRC_the_yulin_garrison.local_resources_factor": -0.2
+  },
+  "remaining_country_readiness_blockers": [
+    "scheduled/recurring country-event runtime",
+    "complete commander/OOB materialization",
+    "other unsupported history/runtime effects remain auditable rather than silently assumed absent"
+  ]
+}

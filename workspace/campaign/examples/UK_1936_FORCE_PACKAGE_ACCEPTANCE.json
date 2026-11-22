@@ -1,0 +1,216 @@
+
+
+{
+  "confidence": {
+    "air": "Designer v0.5 -> Air Combat v2.4; bounded reference fighter campaign",
+    "campaign_budget_handoff": "Macro daily line IC -> cumulative snapshot audit total -> specialist design quantity",
+    "cross_domain_score": "NONE; objectives remain independent",
+    "important_boundary": "Current Macro resource demand uses representative production-line resource profiles rather than feeding each selected candidate design resource bill back into the campaign economy.",
+    "land": "Designer v0.14 -> Adapter v1.0 -> Combat v2.9; bounded reference battle",
+    "naval": "Ship Designer v0.5 -> Naval Combat v2.2 workbook parity; bounded reference fleet"
+  },
+  "declared_policies": 3,
+  "elapsed_seconds_observed": 24.076865196228027,
+  "fingerprint": "forcepkg-3e89bb25a40642ed4034",
+  "game_version": "1.19.2",
+  "metric_contract": {
+    "air_enemy_remaining": "minimize",
+    "air_own_remaining": "maximize",
+    "land_enemy_remaining_org_fraction": "minimize",
+    "land_own_remaining_org_fraction": "maximize",
+    "naval_enemy_total_hp": "minimize",
+    "naval_own_total_hp": "maximize"
+  },
+  "orchestrator_version": "0.9.0",
+  "pareto_count": 3,
+  "pareto_frontier": [
+    "fighter_heavy",
+    "balanced",
+    "army_heavy"
+  ],
+  "rows": [
+    {
+      "air": {
+        "budget_ic": 6124.6884892595035,
+        "design_ic_cost": 20.2,
+        "design_id": "aircraft-4a79770a85486872",
+        "enemy_ic_lost": 773.2139912681768,
+        "enemy_losses": 40.271562045217536,
+        "enemy_remaining": 309.72843795478235,
+        "own_ic_exchange_ratio": 1.2428495576956586,
+        "own_ic_lost": 622.12999673249,
+        "own_losses": 30.79851468972722,
+        "own_remaining": 272.20148531027274,
+        "own_starting_planes": 303,
+        "range_km": 550.0,
+        "reference_starting_planes": 350
+      },
+      "boundary_count": 48,
+      "evaluation_fingerprint": "planeval-64ae63b11f9eef893a43db8f",
+      "fighter_factories": 10,
+      "infantry_factories": 5,
+      "land": {
+        "budget_ic": 2449.8753957038016,
+        "design_ic_cost": 450.0,
+        "enemy_destroyed_divisions": 0.0,
+        "enemy_equipment_ic_lost": 81.21818643581072,
+        "enemy_manpower_lost": 1671.701004690622,
+        "enemy_remaining_org_fraction": 0.801753153877555,
+        "enemy_routed": 0.0,
+        "hours": 168.0,
+        "own_destroyed_divisions": 0.0,
+        "own_equipment_ic_lost": 47.339228159993375,
+        "own_force_quantity": 5,
+        "own_manpower_lost": 1352.5493759998105,
+        "own_remaining_org_fraction": 0.8340622293333297,
+        "own_routed": 0.0,
+        "own_wins": false,
+        "reference_quantity": 6,
+        "template_id": "division-29fbb38bfc7f342a"
+      },
+      "line_ic_output_cumulative": {
+        "destroyer": 2099.893196317544,
+        "fighter": 6124.6884892595035,
+        "infantry": 2449.8753957038016
+      },
+      "naval": {
+        "budget_ic": 2099.893196317544,
+        "design_ic_cost": 551.25,
+        "design_id": "ship-041b34a2f4d48839",
+        "enemy_full_hp_ship_equivalents": 1.9806538487984273,
+        "enemy_ic_damage_taken": 17.89518986145481,
+        "enemy_total_hp": 79.22615395193709,
+        "hours": 24,
+        "own_full_hp_ship_equivalents": 2.9423536535476464,
+        "own_ic_damage_taken": 31.777548481860094,
+        "own_ship_quantity": 3,
+        "own_total_hp": 73.55884133869115,
+        "ship_class": "DD"
+      },
+      "policy_id": "fighter_heavy"
+    },
+    {
+      "air": {
+        "budget_ic": 4287.281942481653,
+        "design_ic_cost": 20.2,
+        "design_id": "aircraft-4a79770a85486872",
+        "enemy_ic_lost": 528.1104636602514,
+        "enemy_losses": 27.505753315638103,
+        "enemy_remaining": 322.4942466843618,
+        "own_ic_exchange_ratio": 0.8331593151930308,
+        "own_ic_lost": 633.8649211860471,
+        "own_losses": 31.37945154386373,
+        "own_remaining": 180.62054845613625,
+        "own_starting_planes": 212,
+        "range_km": 550.0,
+        "reference_starting_planes": 350
+      },
+      "boundary_count": 48,
+      "evaluation_fingerprint": "planeval-a357dd0929368203d5acb2af",
+      "fighter_factories": 7,
+      "infantry_factories": 8,
+      "land": {
+        "budget_ic": 4287.281942481653,
+        "design_ic_cost": 450.0,
+        "enemy_destroyed_divisions": 0.0,
+        "enemy_equipment_ic_lost": 81.21818643581072,
+        "enemy_manpower_lost": 1671.701004690622,
+        "enemy_remaining_org_fraction": 0.801753153877555,
+        "enemy_routed": 0.0,
+        "hours": 168.0,
+        "own_destroyed_divisions": 0.0,
+        "own_equipment_ic_lost": 47.339228159993375,
+        "own_force_quantity": 9,
+        "own_manpower_lost": 1352.5493759998105,
+        "own_remaining_org_fraction": 0.9078123496296276,
+        "own_routed": 0.0,
+        "own_wins": false,
+        "reference_quantity": 6,
+        "template_id": "division-29fbb38bfc7f342a"
+      },
+      "line_ic_output_cumulative": {
+        "destroyer": 2099.893196317544,
+        "fighter": 4287.281942481653,
+        "infantry": 4287.281942481653
+      },
+      "naval": {
+        "budget_ic": 2099.893196317544,
+        "design_ic_cost": 551.25,
+        "design_id": "ship-041b34a2f4d48839",
+        "enemy_full_hp_ship_equivalents": 1.9806538487984273,
+        "enemy_ic_damage_taken": 17.89518986145481,
+        "enemy_total_hp": 79.22615395193709,
+        "hours": 24,
+        "own_full_hp_ship_equivalents": 2.9423536535476464,
+        "own_ic_damage_taken": 31.777548481860094,
+        "own_ship_quantity": 3,
+        "own_total_hp": 73.55884133869115,
+        "ship_class": "DD"
+      },
+      "policy_id": "balanced"
+    },
+    {
+      "air": {
+        "budget_ic": 2449.8753957038016,
+        "design_ic_cost": 20.2,
+        "design_id": "aircraft-4a79770a85486872",
+        "enemy_ic_lost": 292.0899596534677,
+        "enemy_losses": 15.213018731951443,
+        "enemy_remaining": 334.7869812680485,
+        "own_ic_exchange_ratio": 0.5940594059405941,
+        "own_ic_lost": 491.68476541667053,
+        "own_losses": 24.340829971122307,
+        "own_remaining": 96.65917002887768,
+        "own_starting_planes": 121,
+        "range_km": 550.0,
+        "reference_starting_planes": 350
+      },
+      "boundary_count": 48,
+      "evaluation_fingerprint": "planeval-154c39750856a1f1a07253b3",
+      "fighter_factories": 4,
+      "infantry_factories": 11,
+      "land": {
+        "budget_ic": 6124.6884892595035,
+        "design_ic_cost": 450.0,
+        "enemy_destroyed_divisions": 0.0,
+        "enemy_equipment_ic_lost": 81.21818643581072,
+        "enemy_manpower_lost": 1671.701004690622,
+        "enemy_remaining_org_fraction": 0.801753153877555,
+        "enemy_routed": 0.0,
+        "hours": 168.0,
+        "own_destroyed_divisions": 0.0,
+        "own_equipment_ic_lost": 47.339228159993375,
+        "own_force_quantity": 13,
+        "own_manpower_lost": 1352.5493759998105,
+        "own_remaining_org_fraction": 0.9361777805128191,
+        "own_routed": 0.0,
+        "own_wins": false,
+        "reference_quantity": 6,
+        "template_id": "division-29fbb38bfc7f342a"
+      },
+      "line_ic_output_cumulative": {
+        "destroyer": 2099.893196317544,
+        "fighter": 2449.8753957038016,
+        "infantry": 6124.6884892595035
+      },
+      "naval": {
+        "budget_ic": 2099.893196317544,
+        "design_ic_cost": 551.25,
+        "design_id": "ship-041b34a2f4d48839",
+        "enemy_full_hp_ship_equivalents": 1.9806538487984273,
+        "enemy_ic_damage_taken": 17.89518986145481,
+        "enemy_total_hp": 79.22615395193709,
+        "hours": 24,
+        "own_full_hp_ship_equivalents": 2.9423536535476464,
+        "own_ic_damage_taken": 31.777548481860094,
+        "own_ship_quantity": 3,
+        "own_total_hp": 73.55884133869115,
+        "ship_class": "DD"
+      },
+      "policy_id": "army_heavy"
+    }
+  ],
+  "schema_version": 1,
+  "status": "BOUNDED_CAMPAIGN_FORCE_PACKAGE_VALUATION"
+}
+

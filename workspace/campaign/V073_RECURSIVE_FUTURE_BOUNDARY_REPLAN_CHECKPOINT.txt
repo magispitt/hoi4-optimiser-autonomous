@@ -1,0 +1,64 @@
+HOI4 CAMPAIGN ORCHESTRATOR — v0.73 RECURSIVE FUTURE-BOUNDARY REPLAN DEVELOPMENT CHECKPOINT
+Date: 2026-08-23
+
+STATUS
+v0.73 promotes later represented construction completions from hidden suffix events into exact next-day fresh-replan boundaries. The existing Strategic/Research/Macro/Force suffix owner advances only to the boundary, captures a self-contained PlayalongOwnerState, and the checkpoint-conditioned optimiser regenerates current actions from that state before continuing.
+
+IMPLEMENTED
+- ExactUnifiedCountryBranchSearchEngine.evaluate_construction_suffix now has an opt-in stop-at-next-construction-completion mode.
+- At a captured boundary, Strategic/Research/Force clocks are anchored to the next day, Macro remains end-of-day anchored, the completed site's building state is retained, current_construction is explicitly idle, and the static force baseline is preserved.
+- A same-day Research completion is retained as completed research with the research slot free for the next-day fresh menu; the legacy suffix no longer auto-commits its first Research choice when a fresh construction-boundary replan is requested.
+- A simultaneous start-of-day focus completion fails closed because that focus choice is an earlier player boundary on the same date and must not be skipped by an end-of-day construction capture.
+- ExactRecursiveCheckpointReplanSearchEngine recursively composes v0.70 action regeneration, v0.72 root portfolios, and the existing exact suffix owner.
+- Every future represented construction completion can become a new root for focus/free-slot Research/construction/political and, for the existing v0.58 boundary, one pending new MIL production choice.
+- Complete PlayalongOwnerState fingerprints are exact subtree-cache keys. When different histories reach the same fully future-relevant owner state, the remaining subtree is evaluated once and reused without deleting path provenance.
+- Explicit caps on per-boundary portfolios, segment evaluations and replan depth fail closed rather than silently truncating exact search.
+
+SOURCE-BACKED ACCEPTANCE
+A real HOI4 1.19.2 ENG source run was performed from the source-backed first-construction checkpoint (1936-04-23).
+
+NARROW TWO-CONSTRUCTION-CHOICE ACCEPTANCE THROUGH 1936-09-01
+- source/root preparation: ~30.18 s in this execution environment;
+- recursive search after preparation: ~2.15 s;
+- portfolios enumerated: 8;
+- segment evaluations: 8;
+- future fresh-replan boundaries captured: 2;
+- unique expanded exact owner states: 3;
+- final exact future states: 6;
+- final candidates: 6;
+- Pareto survivors under the deliberately narrow MIL/CIV/PP objectives: 6;
+- fingerprint: recursivecheckpointsearch-61e587254c9fbfdb7a583e00;
+- frozen artifact: reference/V073_RECURSIVE_CHECKPOINT_SOURCE_ACCEPTANCE_1.19.2.json.
+
+SINGLE-POLICY YEAR-END CHRONOLOGY ACCEPTANCE
+With the action universe explicitly bounded to one focus/research/construction/production choice at each boundary, the same source-backed engine reaches 1936-12-31 exactly:
+- recursive search after preparation: ~2.61 s;
+- portfolios/segments: 3;
+- fresh future replan boundaries: 2;
+- maximum recursive depth: 2;
+- final exact future states: 1;
+- fingerprint: recursivecheckpointsearch-79fefbba6cea22326840e1e9;
+- frozen artifact: reference/V073_RECURSIVE_SINGLE_POLICY_YEAR_END_ACCEPTANCE_1.19.2.json.
+This is a chronology/scaling acceptance for one explicitly bounded policy path, NOT a globally optimized year-end UK campaign.
+
+EXACT STATE-REUSE PROOF
+A portable synthetic regression creates 16 different root portfolios that all converge to the same exact future owner state, followed by a 16-way child menu. The complete 256 path histories are retained, but the suffix owner performs only 32 segment evaluations rather than 272 because the child subtree is expanded once. Cache audit: 15 exact state hits / 2 misses / 2 unique expanded owner states.
+
+VALIDATION
+- focused v0.70-v0.73 checkpoint/unified tranche: 18/18 PASS;
+- full portable Campaign Orchestrator suite: 383 PASS / 37 source-gated SKIP / 0 FAIL;
+- source-backed Sep-1 recursive acceptance and single-policy Dec-31 chronology acceptance frozen above.
+
+CURRENT BOUNDARY
+- Search remains exact only within explicitly regenerated/bounded action menus.
+- Generic future fresh-replan boundaries are currently triggered by represented construction completion. Focus-only and other non-construction player boundaries are not yet recursively promoted by this module.
+- One pending new MIL uses the validated v0.58 owner. Multiple simultaneously pending MILs, existing-factory reassignment and equipment-model switching remain outside this tranche.
+- Dockyard allocation retains the existing production-aware owner boundary rather than a new generic dockyard production menu.
+- The broad two-construction-choice source tree slows materially after September/October; a diagnostic localized the issue to widened future action/state preparation rather than year-end calendar advancement itself. HOI4-ISSUE-0029 therefore remains OPEN, but its diagnosis is narrowed further.
+- The formally broad validated continuous-play recommendation horizon remains 1936-09-01. The Dec-31 artifact proves exact recurrent chronology for a single bounded policy path, not broad optimal play.
+
+NEXT
+1. Profile and cache/factorize future checkpoint action-universe preparation, especially production-option generation and branch-specific source state.
+2. Promote focus/research/political player boundaries into the same generic recursive boundary protocol rather than only construction completions.
+3. Add safe exact state-key decomposition / transition memoization where complete future-state identity proves equivalence.
+4. Retry a widened source-backed Sep->Dec frontier before considering heuristic beam/value-guided search.

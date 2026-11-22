@@ -1,0 +1,44 @@
+# Campaign Orchestrator current Project snapshot — v0.77 exact frontier artifacts
+
+Complete `CheckpointFrontierPlan` artifacts bind the full sorted checkpoint roots,
+request/objectives/bounds, search settings, prefix provenance and content identities
+of compact/raw game data and Orchestrator/Shared Python code. The production worker
+uses the direct Shared bridge with full node round-trip validation. ISSUE-0036 stays
+disabled. Worker placement and timing are outside semantic identity.
+
+Completed roots are atomically committed and reused. A root interrupted mid-search
+is retried; recursive-stack/subtree persistence is not claimed. Shard snapshots may
+be partial, but final merge requires complete nonoverlapping root coverage and checks
+nested identity, root/horizon/objective bindings and exact terminal Pareto sets.
+
+EXACT persistence/coverage; PARETO-EXACT terminal reduction; BOUNDED supplied prefix
+and action/objective universe; no HEURISTIC pruning. This does not widen gameplay
+mechanics or infer a global campaign optimum.
+
+Source-backed acceptance: six roots on 1936-09-02 -> 1936-12-31; three independent
+shards; one partial shard resumed in a fresh process; completed rerun evaluates zero
+roots; 514 segments / 64 local candidates / 24 survivors, canonically byte-identical
+to v0.76. Semantic fingerprint: `checkpointfrontier-92fdd3c17f65db67125bd678163e5765169c74a0c7ca9c21788807d0f0c5bdd6`.
+
+Shipped `reference/v077_artifacts/` contains the accepted plan, three complete shards
+and merged result for source-free merge verification. Workflow and commands are in
+`CHECKPOINT_FRONTIER_WORKFLOW.md`. `tools/prepare_project_workspace.py` bootstraps a
+fresh workspace from all 16 Project files; Orchestrator reconstruction uses exact
+SNAPSHOT_MANIFEST byte counts and hashes.
+
+Validation: 438 tracked internal files reconstruct exactly; portable
+suite 431 PASS / 41 source-gated SKIP / 0 FAIL; reconstructed source-backed v0.76 tests 2 PASS and
+v0.77 test 1 PASS; v0.75 + v0.73/v0.74 predecessor guard PASS with frozen fingerprints.
+HOI4-ISSUE-0038 fixes four v0.69 tests' hard-coded /mnt/data fixture path.
+HOI4-ISSUE-0039 normalizes the legacy Shared bundle's Windows path separators in
+the fresh-workspace helper before applying traversal checks.
+
+Observed diagnostics: fresh workers 57–66 seconds each, completed-shard rerun 1.65
+seconds, merge 0.83 seconds. Source setup dominates small shards. These are local
+measurements, not portable speed guarantees or a measured parallel speedup.
+
+UK usability remains continuous-play alpha through September 1 and bounded
+year-end continuation from the represented September 2 roots. Multiple pending MILs,
+existing-factory reassignment, model switching, broad politics, force-portfolio
+optimisation and wartime feedback remain subsequent work.
+

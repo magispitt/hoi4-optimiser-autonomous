@@ -1,0 +1,28 @@
+V090 ENG PRE-TURN MODIFIER-STATE EXTRACTION VALIDATION
+
+Fresh pinned-decoder reproduction: PASS
+- raw: UK midnight tick.hoi4
+- raw SHA-256: 9d98fb58837ce881ae5ec6d4e9c2ed86e85ff759edca0479cd4f88da56402bd3
+- melt bytes: 71,105,580
+- melt SHA-256: e28f46d6c834c07d8ab664c72b70dfc7d522d7627097d89e518ca0c9f6eb4b7b
+- decoder executable SHA-256: ac5c51bbca8881fef47c37b0c98407329ea5d08dbf5b1f6f3d6d9cd1aa167a5e
+- decoder archive SHA-256: 76920b5bfd149bf2a202101ad6c04b1eb4bd4445ee5190eb47156fd1254c3651
+
+Pytest: 10 passed / 0 failed
+Covered regressions:
+1. root/raw/decoder binding
+2. deterministic repeat extraction
+3. complete technology set
+4. exact active idea/law serialized set
+5. dynamic-modifier preservation
+6. MIO numeric-ID preservation
+7. line -> MIO binding
+8. equipment-registry completeness
+9. unknown fields preserved rather than dropped
+10. stale-root rejection
+
+Python compilation: PASS
+Certified Project files modified: NONE
+Macro equations modified: NONE
+Campaign transitions modified: NONE
+New gameplay save requested: NONE

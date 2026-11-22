@@ -1,0 +1,44 @@
+
+
+{
+  "game_version": "1.19.2",
+  "orchestrator_version": "0.12.0",
+  "status": "FIELDABLE_FORCE_STATE",
+  "portable_tests": "53 PASS / 15 project-source integration opt-in",
+  "uk_source_baseline": {
+    "fingerprint": "forcebaseline-a37bd9c75d4868f0efbbda93",
+    "army_divisions": 36,
+    "air_equipment_count": 916,
+    "naval_ship_count": 239,
+    "army_fielded_manpower": 264600.0,
+    "air_fielded_manpower": 23120.0,
+    "naval_fielded_manpower": 148300.0,
+    "total_starting_committed_manpower": 436020.0,
+    "conscription_law": "volunteer_only",
+    "conscription_factor": 0.015,
+    "baseline_available_manpower": 261403.5693,
+    "training_capacity_manpower": 198450.0
+  },
+  "uk_1939_fieldability_acceptance": {
+    "complete_portfolios": 24,
+    "unique_land_fieldability_evaluations": 6,
+    "pareto_survivors": 10,
+    "all_frozen_portfolios_equipment_limited": true,
+    "fingerprint": "fieldable-ad90d43ffbc8f9ffbed6"
+  },
+  "binding_stress_regression": {
+    "candidate_manpower_per_division": 9600.0,
+    "equipment_buildable_divisions": 30,
+    "manpower_capacity_divisions": 27,
+    "full_training_capacity_divisions": 40,
+    "fieldable_divisions": 27,
+    "limiting_dimension": "manpower"
+  },
+  "boundaries": [
+    "Dynamic population growth, mobilisation delay/speed, casualties and runtime manpower modifiers are not yet a continuous dated pool.",
+    "Template training time uses the maximum source sub-unit training_time; exact executable aggregation/queue timing remains unvalidated.",
+    "Starting Army equipment commitments are audited but not yet deducted from fresh candidate-production stockpiles by exact design/equipment allocation.",
+    "Replacement, upgrade and attrition demand plus Air/Naval candidate commissioning remain outside v0.12."
+  ]
+}
+

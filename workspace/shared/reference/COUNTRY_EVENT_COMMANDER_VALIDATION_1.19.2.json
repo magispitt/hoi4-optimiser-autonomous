@@ -1,0 +1,129 @@
+{
+  "automated_tests": "86/86 PASS",
+  "commander_materialization": {
+    "ENG_alan_brooke": {
+      "attack_skill": 3,
+      "character_id": "ENG_alan_brooke",
+      "defense_skill": 5,
+      "legacy_id": 997,
+      "logistics_skill": 3,
+      "planning_skill": 5,
+      "role": "field_marshal",
+      "skill": 5,
+      "source": "common/characters/ENG.txt",
+      "source_line": 254,
+      "traits": [
+        "career_officer",
+        "defensive_doctrine",
+        "trait_cautious"
+      ]
+    },
+    "ENG_andrew_cunningham": {
+      "attack_skill": 5,
+      "character_id": "ENG_andrew_cunningham",
+      "coordination_skill": 4,
+      "defense_skill": 4,
+      "legacy_id": 985,
+      "maneuvering_skill": 3,
+      "role": "navy_leader",
+      "skill": 5,
+      "source": "common/characters/ENG.txt",
+      "source_line": 926,
+      "traits": [
+        "blockade_runner",
+        "bold",
+        "gunnery_expert",
+        "navy_career_officer",
+        "superior_tactician"
+      ]
+    },
+    "ENG_role_counts": {
+      "corps_commander": 23,
+      "field_marshal": 2,
+      "navy_leader": 10
+    },
+    "IRE": {
+      "commanders": [
+        {
+          "attack_skill": 2,
+          "character_id": "IRE_michael_costello",
+          "defense_skill": 2,
+          "legacy_id": -1,
+          "logistics_skill": 2,
+          "planning_skill": 1,
+          "role": "corps_commander",
+          "skill": 2,
+          "source": "common/characters/IRE.txt",
+          "source_line": 62,
+          "traits": []
+        }
+      ],
+      "country_tag": "IRE",
+      "fingerprint": "commanders-21a6f7577d8e4096d2484537",
+      "game_version": "1.19.2",
+      "oob_refs": {
+        "set_oob": "IRE_1936"
+      },
+      "schema_version": 5,
+      "source_set_sha256": "79cb4d21843b38c234e9e4d1a4a62216adf8a09ff7e7723b33cf9c8df14170b7"
+    },
+    "PAK_legacy_created_count": 3
+  },
+  "context_source_sha256": "79cb4d21843b38c234e9e4d1a4a62216adf8a09ff7e7723b33cf9c8df14170b7",
+  "country_event_runtime_version": "0.1.0",
+  "fail_closed_boundaries": [
+    "unsupported country_event schedule units/shapes are unresolved rather than misdated",
+    "unprovable event triggers/effect conditions raise CountryEventError",
+    "ambiguous military character role instances are not materialized and emit an unresolved effect"
+  ],
+  "game_version": "1.19.2",
+  "generic_non_rom_schedule": {
+    "USA": [
+      [
+        "usa.50",
+        2,
+        0
+      ],
+      [
+        "usa.51",
+        2,
+        0
+      ]
+    ]
+  },
+  "romania_carol_chain": {
+    "consumer_penalty_branch": {
+      "dispatcher_scheduled": true,
+      "option": "DOD_romania.81.a",
+      "timed_idea_expiry": "1936-04-16"
+    },
+    "dispatcher_seed": 1,
+    "next_days": 160,
+    "next_earliest": "1936-06-25",
+    "next_event_id": "DOD_romania.81",
+    "next_latest": "1936-07-25",
+    "next_random_days": 30,
+    "pp_branch": {
+      "option": "DOD_romania.81.b",
+      "political_power_delta": -90.0,
+      "timed_idea_expiry": "1936-04-16"
+    },
+    "sampled_start_date": "1936-01-17",
+    "scenario_seed": 7,
+    "starting_event": {
+      "base_date": "1936-01-01",
+      "days": 2,
+      "earliest_date": "1936-01-03",
+      "event_id": "DOD_romania.81",
+      "latest_date": "1936-01-23",
+      "line": 160,
+      "origin": "history:history/countries/ROM - Romania.txt:baseline:if:scope:ROM:random_list@L160",
+      "random_days": 20,
+      "schedule_id": "countryschedule-fdb5e4ccc0fd326543ba",
+      "source": "history:history/countries/ROM - Romania.txt:baseline:if:scope:ROM:random_list@L160",
+      "status": "SOURCE_WINDOW_PRESERVED"
+    },
+    "trigger_guard": "removing ROM_king_carol_ii_hedonist yields TRIGGER_FALSE with no event effects"
+  },
+  "shared_context_version": "0.12.0"
+}

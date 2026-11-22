@@ -1,0 +1,811 @@
+
+
+{
+  "archive": [
+    {
+      "candidate_id": "searchcand-1fcabaeeec10306f8626",
+      "decision_date": "1936-02-05",
+      "depth": 1,
+      "evaluation_fingerprints": {
+        "base": "planeval-813fd840138d4cedcba5c521"
+      },
+      "evaluation_statuses": {
+        "base": "EVALUATED_STRATEGIC_SCREEN"
+      },
+      "feasible": true,
+      "future_signature": "future-9b30e29f3978b3a06fc467ab",
+      "per_variant_objectives": {
+        "base": {
+          "civilian_factory_grants": 0.0,
+          "military_factory_grants": 0.0,
+          "political_power": 797.4999999999961,
+          "research_slots": 4.0
+        }
+      },
+      "plan": {
+        "actions": [
+          {
+            "action_id": "search-d01-focus-ENG_a_change_in_course",
+            "date": "1936-01-01",
+            "kind": "focus",
+            "note": "source-generated focus candidate",
+            "payload": {
+              "expected_completion_date": "1936-02-05",
+              "focus_id": "ENG_a_change_in_course"
+            },
+            "provenance": "source_generated_search"
+          },
+          {
+            "action_id": "strategic-opening-state",
+            "date": "1936-01-01",
+            "kind": "strategic_state",
+            "note": null,
+            "payload": {
+              "add_leader_traits": [
+                "conservative_grandee"
+              ],
+              "set_government": "democratic"
+            },
+            "provenance": "historical-scenario fixture"
+          },
+          {
+            "action_id": "historical-rhineland-tension",
+            "date": "1936-03-11",
+            "kind": "strategic_state",
+            "note": null,
+            "payload": {
+              "set_world_tension": 0.06
+            },
+            "provenance": "historical-world-state fixture"
+          }
+        ],
+        "constraints": [],
+        "fingerprint": "plan-1a579a3c40e6e8cb6d03ac0d",
+        "metadata": {},
+        "objectives": [],
+        "plan_id": "uk-1936-search-base__01-focus-ENG_a_change_in_course",
+        "scenario": {
+          "assumptions": [],
+          "country_request": {
+            "country_tag": "ENG",
+            "enabled_dlcs": [
+              "Arms Against Tyranny",
+              "By Blood Alone",
+              "G\u00f6tterd\u00e4mmerung",
+              "La R\u00e9sistance",
+              "Man the Guns",
+              "No Step Back",
+              "Trial of Allegiance",
+              "Waking the Tiger"
+            ],
+            "history_mode": "starting_only",
+            "scenario_start": "1936-01-01",
+            "target_date": "1936-01-01"
+          },
+          "country_tag": "ENG",
+          "end_date": "1936-12-31",
+          "scenario_id": "uk-1936-search",
+          "snapshot_dates": [
+            "1936-12-31"
+          ],
+          "start_date": "1936-01-01"
+        },
+        "schema_version": 1
+      },
+      "plan_fingerprint": "plan-1a579a3c40e6e8cb6d03ac0d",
+      "plan_id": "uk-1936-search-base__01-focus-ENG_a_change_in_course",
+      "robust_objectives": {
+        "civilian_factory_grants": 0.0,
+        "military_factory_grants": 0.0,
+        "political_power": 797.4999999999961,
+        "research_slots": 4.0
+      },
+      "search_action_ids": [
+        "search-d01-focus-ENG_a_change_in_course"
+      ],
+      "search_generator_ids": [
+        "focus:ENG_a_change_in_course"
+      ]
+    },
+    {
+      "candidate_id": "searchcand-fa26542bd7afed42532c",
+      "decision_date": "1936-10-07",
+      "depth": 4,
+      "evaluation_fingerprints": {
+        "base": "planeval-b653dc4716053f38bd709401"
+      },
+      "evaluation_statuses": {
+        "base": "EVALUATED_STRATEGIC_SCREEN"
+      },
+      "feasible": true,
+      "future_signature": "future-a10f4646293eb5bd34c367af",
+      "per_variant_objectives": {
+        "base": {
+          "civilian_factory_grants": 4.0,
+          "military_factory_grants": 0.0,
+          "political_power": 486.5000000000021,
+          "research_slots": 5.0
+        }
+      },
+      "plan": {
+        "actions": [
+          {
+            "action_id": "search-d01-focus-limited_rearmament_focus",
+            "date": "1936-01-01",
+            "kind": "focus",
+            "note": "source-generated focus candidate",
+            "payload": {
+              "expected_completion_date": "1936-03-11",
+              "focus_id": "limited_rearmament_focus"
+            },
+            "provenance": "source_generated_search"
+          },
+          {
+            "action_id": "strategic-opening-state",
+            "date": "1936-01-01",
+            "kind": "strategic_state",
+            "note": null,
+            "payload": {
+              "add_leader_traits": [
+                "conservative_grandee"
+              ],
+              "set_government": "democratic"
+            },
+            "provenance": "historical-scenario fixture"
+          },
+          {
+            "action_id": "historical-rhineland-tension",
+            "date": "1936-03-11",
+            "kind": "strategic_state",
+            "note": null,
+            "payload": {
+              "set_world_tension": 0.06
+            },
+            "provenance": "historical-world-state fixture"
+          },
+          {
+            "action_id": "search-d02-focus-shadow_scheme_focus",
+            "date": "1936-03-11",
+            "kind": "focus",
+            "note": "source-generated focus candidate",
+            "payload": {
+              "expected_completion_date": "1936-05-20",
+              "focus_id": "shadow_scheme_focus"
+            },
+            "provenance": "source_generated_search"
+          },
+          {
+            "action_id": "search-d03-focus-uk_industrial_focus",
+            "date": "1936-05-20",
+            "kind": "focus",
+            "note": "source-generated focus candidate",
+            "payload": {
+              "expected_completion_date": "1936-07-29",
+              "focus_id": "uk_industrial_focus"
+            },
+            "provenance": "source_generated_search"
+          },
+          {
+            "action_id": "search-d04-focus-uk_extra_tech_slot",
+            "date": "1936-07-29",
+            "kind": "focus",
+            "note": "source-generated focus candidate",
+            "payload": {
+              "expected_completion_date": "1936-10-07",
+              "focus_id": "uk_extra_tech_slot"
+            },
+            "provenance": "source_generated_search"
+          }
+        ],
+        "constraints": [],
+        "fingerprint": "plan-ed9266bb1d70b362ba600f67",
+        "metadata": {},
+        "objectives": [],
+        "plan_id": "uk-1936-search-base__01-focus-limited_rearmament_focus__02-focus-shadow_scheme_focus__03-focus-uk_industrial_focus__04-focus-uk_extra_tech_slot",
+        "scenario": {
+          "assumptions": [],
+          "country_request": {
+            "country_tag": "ENG",
+            "enabled_dlcs": [
+              "Arms Against Tyranny",
+              "By Blood Alone",
+              "G\u00f6tterd\u00e4mmerung",
+              "La R\u00e9sistance",
+              "Man the Guns",
+              "No Step Back",
+              "Trial of Allegiance",
+              "Waking the Tiger"
+            ],
+            "history_mode": "starting_only",
+            "scenario_start": "1936-01-01",
+            "target_date": "1936-01-01"
+          },
+          "country_tag": "ENG",
+          "end_date": "1936-12-31",
+          "scenario_id": "uk-1936-search",
+          "snapshot_dates": [
+            "1936-12-31"
+          ],
+          "start_date": "1936-01-01"
+        },
+        "schema_version": 1
+      },
+      "plan_fingerprint": "plan-ed9266bb1d70b362ba600f67",
+      "plan_id": "uk-1936-search-base__01-focus-limited_rearmament_focus__02-focus-shadow_scheme_focus__03-focus-uk_industrial_focus__04-focus-uk_extra_tech_slot",
+      "robust_objectives": {
+        "civilian_factory_grants": 4.0,
+        "military_factory_grants": 0.0,
+        "political_power": 486.5000000000021,
+        "research_slots": 5.0
+      },
+      "search_action_ids": [
+        "search-d01-focus-limited_rearmament_focus",
+        "search-d02-focus-shadow_scheme_focus",
+        "search-d03-focus-uk_industrial_focus",
+        "search-d04-focus-uk_extra_tech_slot"
+      ],
+      "search_generator_ids": [
+        "focus:limited_rearmament_focus",
+        "focus:shadow_scheme_focus",
+        "focus:uk_industrial_focus",
+        "focus:uk_extra_tech_slot"
+      ]
+    },
+    {
+      "candidate_id": "searchcand-16d08b2637cce338b171",
+      "decision_date": "1936-04-15",
+      "depth": 2,
+      "evaluation_fingerprints": {
+        "base": "planeval-d0692b2436c8b0d1eb813d80"
+      },
+      "evaluation_statuses": {
+        "base": "EVALUATED_STRATEGIC_SCREEN"
+      },
+      "feasible": true,
+      "future_signature": "future-61229ed6435c9761c7798a67",
+      "per_variant_objectives": {
+        "base": {
+          "civilian_factory_grants": 4.0,
+          "military_factory_grants": 0.0,
+          "political_power": 727.4999999999975,
+          "research_slots": 4.0
+        }
+      },
+      "plan": {
+        "actions": [
+          {
+            "action_id": "search-d01-focus-ENG_a_change_in_course",
+            "date": "1936-01-01",
+            "kind": "focus",
+            "note": "source-generated focus candidate",
+            "payload": {
+              "expected_completion_date": "1936-02-05",
+              "focus_id": "ENG_a_change_in_course"
+            },
+            "provenance": "source_generated_search"
+          },
+          {
+            "action_id": "strategic-opening-state",
+            "date": "1936-01-01",
+            "kind": "strategic_state",
+            "note": null,
+            "payload": {
+              "add_leader_traits": [
+                "conservative_grandee"
+              ],
+              "set_government": "democratic"
+            },
+            "provenance": "historical-scenario fixture"
+          },
+          {
+            "action_id": "search-d02-focus-limited_rearmament_focus",
+            "date": "1936-02-05",
+            "kind": "focus",
+            "note": "source-generated focus candidate",
+            "payload": {
+              "expected_completion_date": "1936-04-15",
+              "focus_id": "limited_rearmament_focus"
+            },
+            "provenance": "source_generated_search"
+          },
+          {
+            "action_id": "historical-rhineland-tension",
+            "date": "1936-03-11",
+            "kind": "strategic_state",
+            "note": null,
+            "payload": {
+              "set_world_tension": 0.06
+            },
+            "provenance": "historical-world-state fixture"
+          }
+        ],
+        "constraints": [],
+        "fingerprint": "plan-629950b36fc18fd75d0a784a",
+        "metadata": {},
+        "objectives": [],
+        "plan_id": "uk-1936-search-base__01-focus-ENG_a_change_in_course__02-focus-limited_rearmament_focus",
+        "scenario": {
+          "assumptions": [],
+          "country_request": {
+            "country_tag": "ENG",
+            "enabled_dlcs": [
+              "Arms Against Tyranny",
+              "By Blood Alone",
+              "G\u00f6tterd\u00e4mmerung",
+              "La R\u00e9sistance",
+              "Man the Guns",
+              "No Step Back",
+              "Trial of Allegiance",
+              "Waking the Tiger"
+            ],
+            "history_mode": "starting_only",
+            "scenario_start": "1936-01-01",
+            "target_date": "1936-01-01"
+          },
+          "country_tag": "ENG",
+          "end_date": "1936-12-31",
+          "scenario_id": "uk-1936-search",
+          "snapshot_dates": [
+            "1936-12-31"
+          ],
+          "start_date": "1936-01-01"
+        },
+        "schema_version": 1
+      },
+      "plan_fingerprint": "plan-629950b36fc18fd75d0a784a",
+      "plan_id": "uk-1936-search-base__01-focus-ENG_a_change_in_course__02-focus-limited_rearmament_focus",
+      "robust_objectives": {
+        "civilian_factory_grants": 4.0,
+        "military_factory_grants": 0.0,
+        "political_power": 727.4999999999975,
+        "research_slots": 4.0
+      },
+      "search_action_ids": [
+        "search-d01-focus-ENG_a_change_in_course",
+        "search-d02-focus-limited_rearmament_focus"
+      ],
+      "search_generator_ids": [
+        "focus:ENG_a_change_in_course",
+        "focus:limited_rearmament_focus"
+      ]
+    }
+  ],
+  "boundaries": [
+    "SEARCH_OPTIMALITY_IS_CONDITIONAL_ON_DECLARED_ACTION_GENERATORS_DEPTH_HORIZON_AND_SCENARIO_VARIANTS",
+    "NO_WEIGHTED_SCALAR_SCORE_PARETO_DOMINANCE_ONLY",
+    "ROBUST_OBJECTIVES_USE_WORST_CASE_ACROSS_DECLARED_VARIANTS",
+    "SEARCH_DEPTH_COMPLETED=4",
+    "SEARCH_EXPANSIONS_ATTEMPTED=44"
+  ],
+  "cache_hits": 0,
+  "completeness": "COMPLETE_WITHIN_DECLARED_BOUNDS",
+  "constraint_failed_candidates": 0,
+  "depth_audit": [
+    {
+      "constraint_failed_children": 0,
+      "depth": 1,
+      "evaluated_children": 3,
+      "generated_actions": 3,
+      "global_archive_size": 2,
+      "illegal_children": 0,
+      "input_frontier": 1,
+      "pareto_survivors": 3
+    },
+    {
+      "constraint_failed_children": 0,
+      "depth": 2,
+      "evaluated_children": 6,
+      "generated_actions": 6,
+      "global_archive_size": 2,
+      "illegal_children": 0,
+      "input_frontier": 3,
+      "pareto_survivors": 5
+    },
+    {
+      "constraint_failed_children": 0,
+      "depth": 3,
+      "evaluated_children": 13,
+      "generated_actions": 13,
+      "global_archive_size": 2,
+      "illegal_children": 0,
+      "input_frontier": 5,
+      "pareto_survivors": 11
+    },
+    {
+      "constraint_failed_children": 0,
+      "depth": 4,
+      "evaluated_children": 22,
+      "generated_actions": 22,
+      "global_archive_size": 3,
+      "illegal_children": 0,
+      "input_frontier": 11,
+      "pareto_survivors": 19
+    }
+  ],
+  "evaluated_candidates": 45,
+  "expansions_attempted": 44,
+  "fingerprint": "searchres-696ca8455d1cdcb73c6f840a",
+  "frontier": [
+    {
+      "candidate_id": "searchcand-1fcabaeeec10306f8626",
+      "decision_date": "1936-02-05",
+      "depth": 1,
+      "evaluation_fingerprints": {
+        "base": "planeval-813fd840138d4cedcba5c521"
+      },
+      "evaluation_statuses": {
+        "base": "EVALUATED_STRATEGIC_SCREEN"
+      },
+      "feasible": true,
+      "future_signature": "future-9b30e29f3978b3a06fc467ab",
+      "per_variant_objectives": {
+        "base": {
+          "civilian_factory_grants": 0.0,
+          "military_factory_grants": 0.0,
+          "political_power": 797.4999999999961,
+          "research_slots": 4.0
+        }
+      },
+      "plan": {
+        "actions": [
+          {
+            "action_id": "search-d01-focus-ENG_a_change_in_course",
+            "date": "1936-01-01",
+            "kind": "focus",
+            "note": "source-generated focus candidate",
+            "payload": {
+              "expected_completion_date": "1936-02-05",
+              "focus_id": "ENG_a_change_in_course"
+            },
+            "provenance": "source_generated_search"
+          },
+          {
+            "action_id": "strategic-opening-state",
+            "date": "1936-01-01",
+            "kind": "strategic_state",
+            "note": null,
+            "payload": {
+              "add_leader_traits": [
+                "conservative_grandee"
+              ],
+              "set_government": "democratic"
+            },
+            "provenance": "historical-scenario fixture"
+          },
+          {
+            "action_id": "historical-rhineland-tension",
+            "date": "1936-03-11",
+            "kind": "strategic_state",
+            "note": null,
+            "payload": {
+              "set_world_tension": 0.06
+            },
+            "provenance": "historical-world-state fixture"
+          }
+        ],
+        "constraints": [],
+        "fingerprint": "plan-1a579a3c40e6e8cb6d03ac0d",
+        "metadata": {},
+        "objectives": [],
+        "plan_id": "uk-1936-search-base__01-focus-ENG_a_change_in_course",
+        "scenario": {
+          "assumptions": [],
+          "country_request": {
+            "country_tag": "ENG",
+            "enabled_dlcs": [
+              "Arms Against Tyranny",
+              "By Blood Alone",
+              "G\u00f6tterd\u00e4mmerung",
+              "La R\u00e9sistance",
+              "Man the Guns",
+              "No Step Back",
+              "Trial of Allegiance",
+              "Waking the Tiger"
+            ],
+            "history_mode": "starting_only",
+            "scenario_start": "1936-01-01",
+            "target_date": "1936-01-01"
+          },
+          "country_tag": "ENG",
+          "end_date": "1936-12-31",
+          "scenario_id": "uk-1936-search",
+          "snapshot_dates": [
+            "1936-12-31"
+          ],
+          "start_date": "1936-01-01"
+        },
+        "schema_version": 1
+      },
+      "plan_fingerprint": "plan-1a579a3c40e6e8cb6d03ac0d",
+      "plan_id": "uk-1936-search-base__01-focus-ENG_a_change_in_course",
+      "robust_objectives": {
+        "civilian_factory_grants": 0.0,
+        "military_factory_grants": 0.0,
+        "political_power": 797.4999999999961,
+        "research_slots": 4.0
+      },
+      "search_action_ids": [
+        "search-d01-focus-ENG_a_change_in_course"
+      ],
+      "search_generator_ids": [
+        "focus:ENG_a_change_in_course"
+      ]
+    },
+    {
+      "candidate_id": "searchcand-fa26542bd7afed42532c",
+      "decision_date": "1936-10-07",
+      "depth": 4,
+      "evaluation_fingerprints": {
+        "base": "planeval-b653dc4716053f38bd709401"
+      },
+      "evaluation_statuses": {
+        "base": "EVALUATED_STRATEGIC_SCREEN"
+      },
+      "feasible": true,
+      "future_signature": "future-a10f4646293eb5bd34c367af",
+      "per_variant_objectives": {
+        "base": {
+          "civilian_factory_grants": 4.0,
+          "military_factory_grants": 0.0,
+          "political_power": 486.5000000000021,
+          "research_slots": 5.0
+        }
+      },
+      "plan": {
+        "actions": [
+          {
+            "action_id": "search-d01-focus-limited_rearmament_focus",
+            "date": "1936-01-01",
+            "kind": "focus",
+            "note": "source-generated focus candidate",
+            "payload": {
+              "expected_completion_date": "1936-03-11",
+              "focus_id": "limited_rearmament_focus"
+            },
+            "provenance": "source_generated_search"
+          },
+          {
+            "action_id": "strategic-opening-state",
+            "date": "1936-01-01",
+            "kind": "strategic_state",
+            "note": null,
+            "payload": {
+              "add_leader_traits": [
+                "conservative_grandee"
+              ],
+              "set_government": "democratic"
+            },
+            "provenance": "historical-scenario fixture"
+          },
+          {
+            "action_id": "historical-rhineland-tension",
+            "date": "1936-03-11",
+            "kind": "strategic_state",
+            "note": null,
+            "payload": {
+              "set_world_tension": 0.06
+            },
+            "provenance": "historical-world-state fixture"
+          },
+          {
+            "action_id": "search-d02-focus-shadow_scheme_focus",
+            "date": "1936-03-11",
+            "kind": "focus",
+            "note": "source-generated focus candidate",
+            "payload": {
+              "expected_completion_date": "1936-05-20",
+              "focus_id": "shadow_scheme_focus"
+            },
+            "provenance": "source_generated_search"
+          },
+          {
+            "action_id": "search-d03-focus-uk_industrial_focus",
+            "date": "1936-05-20",
+            "kind": "focus",
+            "note": "source-generated focus candidate",
+            "payload": {
+              "expected_completion_date": "1936-07-29",
+              "focus_id": "uk_industrial_focus"
+            },
+            "provenance": "source_generated_search"
+          },
+          {
+            "action_id": "search-d04-focus-uk_extra_tech_slot",
+            "date": "1936-07-29",
+            "kind": "focus",
+            "note": "source-generated focus candidate",
+            "payload": {
+              "expected_completion_date": "1936-10-07",
+              "focus_id": "uk_extra_tech_slot"
+            },
+            "provenance": "source_generated_search"
+          }
+        ],
+        "constraints": [],
+        "fingerprint": "plan-ed9266bb1d70b362ba600f67",
+        "metadata": {},
+        "objectives": [],
+        "plan_id": "uk-1936-search-base__01-focus-limited_rearmament_focus__02-focus-shadow_scheme_focus__03-focus-uk_industrial_focus__04-focus-uk_extra_tech_slot",
+        "scenario": {
+          "assumptions": [],
+          "country_request": {
+            "country_tag": "ENG",
+            "enabled_dlcs": [
+              "Arms Against Tyranny",
+              "By Blood Alone",
+              "G\u00f6tterd\u00e4mmerung",
+              "La R\u00e9sistance",
+              "Man the Guns",
+              "No Step Back",
+              "Trial of Allegiance",
+              "Waking the Tiger"
+            ],
+            "history_mode": "starting_only",
+            "scenario_start": "1936-01-01",
+            "target_date": "1936-01-01"
+          },
+          "country_tag": "ENG",
+          "end_date": "1936-12-31",
+          "scenario_id": "uk-1936-search",
+          "snapshot_dates": [
+            "1936-12-31"
+          ],
+          "start_date": "1936-01-01"
+        },
+        "schema_version": 1
+      },
+      "plan_fingerprint": "plan-ed9266bb1d70b362ba600f67",
+      "plan_id": "uk-1936-search-base__01-focus-limited_rearmament_focus__02-focus-shadow_scheme_focus__03-focus-uk_industrial_focus__04-focus-uk_extra_tech_slot",
+      "robust_objectives": {
+        "civilian_factory_grants": 4.0,
+        "military_factory_grants": 0.0,
+        "political_power": 486.5000000000021,
+        "research_slots": 5.0
+      },
+      "search_action_ids": [
+        "search-d01-focus-limited_rearmament_focus",
+        "search-d02-focus-shadow_scheme_focus",
+        "search-d03-focus-uk_industrial_focus",
+        "search-d04-focus-uk_extra_tech_slot"
+      ],
+      "search_generator_ids": [
+        "focus:limited_rearmament_focus",
+        "focus:shadow_scheme_focus",
+        "focus:uk_industrial_focus",
+        "focus:uk_extra_tech_slot"
+      ]
+    },
+    {
+      "candidate_id": "searchcand-16d08b2637cce338b171",
+      "decision_date": "1936-04-15",
+      "depth": 2,
+      "evaluation_fingerprints": {
+        "base": "planeval-d0692b2436c8b0d1eb813d80"
+      },
+      "evaluation_statuses": {
+        "base": "EVALUATED_STRATEGIC_SCREEN"
+      },
+      "feasible": true,
+      "future_signature": "future-61229ed6435c9761c7798a67",
+      "per_variant_objectives": {
+        "base": {
+          "civilian_factory_grants": 4.0,
+          "military_factory_grants": 0.0,
+          "political_power": 727.4999999999975,
+          "research_slots": 4.0
+        }
+      },
+      "plan": {
+        "actions": [
+          {
+            "action_id": "search-d01-focus-ENG_a_change_in_course",
+            "date": "1936-01-01",
+            "kind": "focus",
+            "note": "source-generated focus candidate",
+            "payload": {
+              "expected_completion_date": "1936-02-05",
+              "focus_id": "ENG_a_change_in_course"
+            },
+            "provenance": "source_generated_search"
+          },
+          {
+            "action_id": "strategic-opening-state",
+            "date": "1936-01-01",
+            "kind": "strategic_state",
+            "note": null,
+            "payload": {
+              "add_leader_traits": [
+                "conservative_grandee"
+              ],
+              "set_government": "democratic"
+            },
+            "provenance": "historical-scenario fixture"
+          },
+          {
+            "action_id": "search-d02-focus-limited_rearmament_focus",
+            "date": "1936-02-05",
+            "kind": "focus",
+            "note": "source-generated focus candidate",
+            "payload": {
+              "expected_completion_date": "1936-04-15",
+              "focus_id": "limited_rearmament_focus"
+            },
+            "provenance": "source_generated_search"
+          },
+          {
+            "action_id": "historical-rhineland-tension",
+            "date": "1936-03-11",
+            "kind": "strategic_state",
+            "note": null,
+            "payload": {
+              "set_world_tension": 0.06
+            },
+            "provenance": "historical-world-state fixture"
+          }
+        ],
+        "constraints": [],
+        "fingerprint": "plan-629950b36fc18fd75d0a784a",
+        "metadata": {},
+        "objectives": [],
+        "plan_id": "uk-1936-search-base__01-focus-ENG_a_change_in_course__02-focus-limited_rearmament_focus",
+        "scenario": {
+          "assumptions": [],
+          "country_request": {
+            "country_tag": "ENG",
+            "enabled_dlcs": [
+              "Arms Against Tyranny",
+              "By Blood Alone",
+              "G\u00f6tterd\u00e4mmerung",
+              "La R\u00e9sistance",
+              "Man the Guns",
+              "No Step Back",
+              "Trial of Allegiance",
+              "Waking the Tiger"
+            ],
+            "history_mode": "starting_only",
+            "scenario_start": "1936-01-01",
+            "target_date": "1936-01-01"
+          },
+          "country_tag": "ENG",
+          "end_date": "1936-12-31",
+          "scenario_id": "uk-1936-search",
+          "snapshot_dates": [
+            "1936-12-31"
+          ],
+          "start_date": "1936-01-01"
+        },
+        "schema_version": 1
+      },
+      "plan_fingerprint": "plan-629950b36fc18fd75d0a784a",
+      "plan_id": "uk-1936-search-base__01-focus-ENG_a_change_in_course__02-focus-limited_rearmament_focus",
+      "robust_objectives": {
+        "civilian_factory_grants": 4.0,
+        "military_factory_grants": 0.0,
+        "political_power": 727.4999999999975,
+        "research_slots": 4.0
+      },
+      "search_action_ids": [
+        "search-d01-focus-ENG_a_change_in_course",
+        "search-d02-focus-limited_rearmament_focus"
+      ],
+      "search_generator_ids": [
+        "focus:ENG_a_change_in_course",
+        "focus:limited_rearmament_focus"
+      ]
+    }
+  ],
+  "illegal_candidates": 0,
+  "objective_senses": {
+    "civilian_factory_grants": "maximize",
+    "military_factory_grants": "maximize",
+    "political_power": "maximize",
+    "research_slots": "maximize"
+  },
+  "search_id": "uk-1936-source-focus-search-v05",
+  "status": "CANDIDATE_SPECIFIC_PRODUCTION_PORTFOLIO_PARETO_SEARCH",
+  "variants": [
+    "base"
+  ],
+  "version": "0.6.0"
+}
+

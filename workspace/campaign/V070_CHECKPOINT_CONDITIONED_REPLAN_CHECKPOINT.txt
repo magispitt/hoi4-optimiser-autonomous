@@ -1,0 +1,65 @@
+
+HOI4 CAMPAIGN ORCHESTRATOR — v0.70 CHECKPOINT-CONDITIONED REPLAN FOUNDATION
+Assembled 2026-08-23
+
+STATUS
+CHECKPOINT_CONDITIONED_REPLAN_ROOT_FOUNDATION_VALIDATED
+
+PURPOSE
+Generalize the v0.69 special May-31 late-law replay toward arbitrary player-relevant
+live checkpoints without replaying impossible historical branches.
+
+COMPLETED IN THIS TRANCHE
+1. PlayalongOwnerState v0.2 can optionally preserve the static StartingForceBaseline
+   payload required by ContinuousForceLedger resume.
+2. It can preserve represented current construction state. Semantics are explicit:
+   - absent/None = legacy checkpoint did not capture it;
+   - empty mapping = captured and idle;
+   - non-empty mapping = captured active represented construction.
+3. Legacy v0.69 owner-state serialization/fingerprints remain stable when the new
+   dependencies are absent.
+4. Generic event-boundary capture can carry both exact-replan dependencies.
+5. CheckpointConditionedActionGenerator regenerates the CURRENT action universe from
+   exact owner state rather than replaying old branches:
+   - source-legal focus choices when no focus is active;
+   - source-prerequisite/year legal research choices for currently free slots;
+   - source-legal construction choices only when represented construction is captured idle;
+   - source-unlocked production choices only for explicitly pending unassigned new MILs;
+   - caller-bounded political candidates are accepted only if the authoritative
+     StrategicTransitionEngine accepts them at the checkpoint date.
+6. Completed/active historical focus/research/law/advisor/construction actions are not
+   blindly re-offered.
+7. Legacy incomplete checkpoints fail closed as generic exact-replan roots.
+
+VALIDATION
+- New/focused checkpoint-conditioned regression set: 33/33 PASS.
+- Full reconstructed portable Orchestrator suite with expected Project fixture aliases:
+  373 PASS / 37 source-gated SKIP / 0 FAIL.
+- Initial full-year exact integrated May-31 -> Dec-31 trial did not complete within the
+  current execution window. HOI4-ISSUE-0029 therefore remains OPEN; no December
+  playability claim is made.
+
+CORRECTNESS ISSUE CLOSED
+HOI4-ISSUE-0032: v0.69 generic owner checkpoints omitted the static force baseline and
+captured active/idle construction state required for arbitrary exact resume. Fixed in this
+v0.70 development snapshot with backward-compatible optional fields and regressions.
+
+CURRENT PLAYABILITY
+UNCHANGED VALIDATED HORIZON: ENG 1936-01-01 through 1936-09-01 inside the declared
+bounded integrated action/force universe.
+- v0.69 tested missed-May-30 Limited Conscription -> May-31 replay/fresh replan remains valid.
+- v0.70 makes future arbitrary checkpoints materially more self-contained and can regenerate
+  current menus, but the generic multi-axis suffix executor/frontier is not yet connected.
+- Beyond 1936-09-01 remains unvalidated.
+
+NEXT DEVELOPMENT PRIORITY
+1. Connect CheckpointConditionedActionUniverse to a generic suffix executor/frontier from
+   the exact recovered node, preserving Pareto diversity/future option value.
+2. Add autonomous bounded political candidate discovery (especially UK advisors/decisions)
+   without scanning/executing the entire global catalog naively.
+3. Re-run an exact warmed September->December / May->December integrated acceptance using
+   owner-state specialization/reuse; only then extend the playable horizon.
+4. Widen later focus/research/construction/production branches.
+5. Integrate optimized land/air/naval force portfolios beyond the fixed reference-infantry
+   acceptance objective.
+

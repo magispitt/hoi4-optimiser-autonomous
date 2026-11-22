@@ -1,0 +1,2756 @@
+
+
+{
+  "confidence": {
+    "branch_execution": "SAME_TRAJECTORY_CONDITIONAL_NOT_AVERAGE_STATE",
+    "combat": "LAND_COMBAT_V2.9_STOCHASTIC",
+    "opponent_response": "BOUNDED_STATE_GENERATED_HOLD_OR_ADJACENT_COUNTERATTACK_NOT_OPTIMIZING_ADVERSARY",
+    "optimality": "COMPLETE_WITHIN_2x2_DECLARED_BRANCH_PROGRAM_UNIVERSE_AND_GENERATED_OPPONENT_VARIANTS"
+  },
+  "declared_input": {
+    "branch_programs": [
+      "halt",
+      "exploit_to_junction_then_deep"
+    ],
+    "complete_contingent_policies_supplied": 0,
+    "contingent_policy_universe": "2 branch choices x 2 branch choices = 4 policies generated from declared programs",
+    "force_package": "five_infantry_three_basic_light_armour",
+    "horizon_hours": 600.0,
+    "initial_breach": "five infantry attack indirect Forest front; three light-armour divisions held as exploitation reserve",
+    "observation": "breach completion <=255h is fast; >255h is slow",
+    "opponent_response_generation": "hold plus supported adjacent counterattack by reserve_def into captured indirect_front",
+    "opponent_responses_supplied": 0,
+    "runs_per_variant": 32
+  },
+  "findings": {
+    "generated_opponent_variants": [
+      "hold",
+      "opp-counter-reserve_def-indirect_front"
+    ],
+    "risk_bounded_contingent_policy": "fast_breach=exploit|slow_breach=halt",
+    "unconditional_exploit_policy": "fast_breach=exploit|slow_breach=exploit",
+    "unconditional_halt_policy": "fast_breach=halt|slow_breach=halt"
+  },
+  "fingerprint": "contingent-e13254e6b3763e12c6cf",
+  "game_version": "1.19.2",
+  "mission_requirement": {
+    "feasible_policy_ids": [
+      "fast_breach=exploit|slow_breach=halt"
+    ],
+    "frontier": [
+      {
+        "branch_choices": {
+          "fast_breach": "exploit",
+          "slow_breach": "halt"
+        },
+        "conditional_actions": [
+          {
+            "action_id": "move_exploit|fast_breach:exploit:0",
+            "from": "staging",
+            "group_ids": [
+              "exploit"
+            ],
+            "kind": "move",
+            "stop_on_failure": false,
+            "to": "indirect_front",
+            "when": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "action_id": "breach",
+                      "kind": "action_success",
+                      "operator": "eq",
+                      "value": true
+                    },
+                    {
+                      "action_id": "breach",
+                      "kind": "action_end_hour",
+                      "operator": "le",
+                      "value": 255.0
+                    }
+                  ]
+                },
+                {
+                  "kind": "segment_controller",
+                  "operator": "eq",
+                  "segment_id": "indirect_front",
+                  "value": "attacker"
+                }
+              ]
+            }
+          },
+          {
+            "action_id": "race_junction|fast_breach:exploit:1",
+            "attacker_from": "indirect_front",
+            "attacker_group_ids": [
+              "exploit"
+            ],
+            "defender_group_ids": [
+              "reserve_def"
+            ],
+            "defender_response_delay_hours": 10.0,
+            "kind": "race",
+            "max_battle_hours": 480,
+            "stop_on_failure": false,
+            "target_segment": "junction",
+            "when": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "action_id": "breach",
+                      "kind": "action_success",
+                      "operator": "eq",
+                      "value": true
+                    },
+                    {
+                      "action_id": "breach",
+                      "kind": "action_end_hour",
+                      "operator": "le",
+                      "value": 255.0
+                    }
+                  ]
+                },
+                {
+                  "kind": "segment_controller",
+                  "operator": "eq",
+                  "segment_id": "indirect_front",
+                  "value": "attacker"
+                }
+              ]
+            }
+          },
+          {
+            "action_id": "attack_deep|fast_breach:exploit:2",
+            "attacker_group_ids": [
+              "exploit"
+            ],
+            "auto_retreat": true,
+            "include_approach_movement": true,
+            "kind": "attack",
+            "max_battle_hours": 480,
+            "stop_on_failure": false,
+            "target_segment": "deep",
+            "when": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "action_id": "breach",
+                      "kind": "action_success",
+                      "operator": "eq",
+                      "value": true
+                    },
+                    {
+                      "action_id": "breach",
+                      "kind": "action_end_hour",
+                      "operator": "le",
+                      "value": 255.0
+                    }
+                  ]
+                },
+                {
+                  "kind": "segment_controller",
+                  "operator": "eq",
+                  "segment_id": "junction",
+                  "value": "attacker"
+                }
+              ]
+            }
+          }
+        ],
+        "failed_constraints": [],
+        "feasible": true,
+        "policy_id": "fast_breach=exploit|slow_breach=halt",
+        "robust_metrics": {
+          "deep_by_600h": 0.344,
+          "equipment_ic_loss": 114.0,
+          "manpower_loss": 2266.3,
+          "objective_value": 3.625
+        },
+        "variants": [
+          {
+            "failed_constraints": [],
+            "metrics": {
+              "deep_by_600h": 0.375,
+              "equipment_ic_loss": 111.7,
+              "manpower_loss": 2184.3,
+              "objective_value": 3.625
+            },
+            "result": {
+              "action_applicable_probability": {
+                "attack_deep|fast_breach:exploit:2": 0.375,
+                "breach": 1.0,
+                "move_exploit|fast_breach:exploit:0": 0.375,
+                "race_junction|fast_breach:exploit:1": 0.375
+              },
+              "action_success_probability": {
+                "attack_deep|fast_breach:exploit:2": 0.375,
+                "breach": 1.0,
+                "move_exploit|fast_breach:exploit:0": 0.375,
+                "race_junction|fast_breach:exploit:1": 0.375
+              },
+              "all_objectives_control_probability": 0.375,
+              "boundaries": [
+                "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+                "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+                "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+                "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+                "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+                "CONDITIONAL_ACTIONS_USE_OBSERVED_SAME_TRAJECTORY_STATE_WITH_FAIL_CLOSED_PREDICATES",
+                "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+                "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+              ],
+              "mean_action_end_hour": {
+                "attack_deep|fast_breach:exploit:2": 545.766201804758,
+                "breach": 255.625,
+                "move_exploit|fast_breach:exploit:0": 239.7240224227509,
+                "race_junction|fast_breach:exploit:1": 310.80735575608423
+              },
+              "mean_attacker_equipment_ic_loss": 111.69072731794047,
+              "mean_attacker_manpower_loss": 2184.3283472989838,
+              "mean_attacker_org_fraction": 0.8002459989381069,
+              "mean_attacker_strength_fraction": 0.9683499999999992,
+              "mean_completion_hour_on_success": 545.766201804758,
+              "mean_defender_equipment_ic_loss": 104.86329546202808,
+              "mean_defender_manpower_loss": 2158.3845204126424,
+              "mean_objective_value_controlled": 3.625,
+              "mean_surviving_attacker_divisions": 8.0,
+              "objective_by_horizon_probability": 0.375,
+              "objective_control_probability": 0.375,
+              "objective_segment": "deep",
+              "plan_id": "uk-1939-contingent-operational|fast_breach=exploit|slow_breach=halt|hold",
+              "race_attacker_first_probability": {
+                "race_junction|fast_breach:exploit:1": 0.375
+              },
+              "race_defender_first_probability": {
+                "race_junction|fast_breach:exploit:1": 0.0
+              },
+              "replacement_demand_mean": {
+                "attacker_equipment_ic": 111.69072731794047,
+                "attacker_manpower": 2184.3283472989838,
+                "defender_equipment_ic": 104.86329546202808,
+                "defender_manpower": 2158.3845204126424
+              },
+              "runs": 32,
+              "seed_start": 20000,
+              "segment_control_probability": {
+                "deep": 0.375,
+                "indirect_front": 1.0,
+                "junction": 0.375,
+                "reserve_base": 0.0,
+                "staging": 1.0
+              },
+              "status": "PERSISTENT_MULTI_SEGMENT_CONTINGENT_THEATRE_MONTE_CARLO",
+              "supply_hub_control_probability": {
+                "junction": 0.375
+              }
+            },
+            "variant_id": "hold"
+          },
+          {
+            "failed_constraints": [],
+            "metrics": {
+              "deep_by_600h": 0.344,
+              "equipment_ic_loss": 114.0,
+              "manpower_loss": 2266.3,
+              "objective_value": 3.625
+            },
+            "result": {
+              "action_applicable_probability": {
+                "attack_deep|fast_breach:exploit:2": 0.375,
+                "breach": 1.0,
+                "move_exploit|fast_breach:exploit:0": 0.375,
+                "opp-counter-reserve_def-indirect_front": 1.0,
+                "race_junction|fast_breach:exploit:1": 0.375
+              },
+              "action_success_probability": {
+                "attack_deep|fast_breach:exploit:2": 0.375,
+                "breach": 1.0,
+                "move_exploit|fast_breach:exploit:0": 0.375,
+                "opp-counter-reserve_def-indirect_front": 0.0,
+                "race_junction|fast_breach:exploit:1": 0.375
+              },
+              "all_objectives_control_probability": 0.375,
+              "boundaries": [
+                "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+                "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+                "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+                "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+                "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+                "CONDITIONAL_ACTIONS_USE_OBSERVED_SAME_TRAJECTORY_STATE_WITH_FAIL_CLOSED_PREDICATES",
+                "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+                "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+              ],
+              "mean_action_end_hour": {
+                "attack_deep|fast_breach:exploit:2": 565.016201804758,
+                "breach": 255.625,
+                "move_exploit|fast_breach:exploit:0": 307.05735575608423,
+                "opp-counter-reserve_def-indirect_front": 321.59375,
+                "race_junction|fast_breach:exploit:1": 336.05735575608423
+              },
+              "mean_attacker_equipment_ic_loss": 113.95047299631452,
+              "mean_attacker_manpower_loss": 2266.3447082813336,
+              "mean_attacker_org_fraction": 0.792580194554005,
+              "mean_attacker_strength_fraction": 0.9670954386645954,
+              "mean_completion_hour_on_success": 565.016201804758,
+              "mean_defender_equipment_ic_loss": 155.42553613366985,
+              "mean_defender_manpower_loss": 3199.0990726514483,
+              "mean_objective_value_controlled": 3.625,
+              "mean_surviving_attacker_divisions": 8.0,
+              "objective_by_horizon_probability": 0.34375,
+              "objective_control_probability": 0.375,
+              "objective_segment": "deep",
+              "plan_id": "uk-1939-contingent-operational|fast_breach=exploit|slow_breach=halt|opp-counter-reserve_def-indirect_front",
+              "race_attacker_first_probability": {
+                "race_junction|fast_breach:exploit:1": 0.375
+              },
+              "race_defender_first_probability": {
+                "race_junction|fast_breach:exploit:1": 0.0
+              },
+              "replacement_demand_mean": {
+                "attacker_equipment_ic": 113.95047299631452,
+                "attacker_manpower": 2266.3447082813336,
+                "defender_equipment_ic": 155.42553613366985,
+                "defender_manpower": 3199.0990726514483
+              },
+              "runs": 32,
+              "seed_start": 20000,
+              "segment_control_probability": {
+                "deep": 0.375,
+                "indirect_front": 1.0,
+                "junction": 0.375,
+                "reserve_base": 0.0,
+                "staging": 1.0
+              },
+              "status": "PERSISTENT_MULTI_SEGMENT_CONTINGENT_THEATRE_MONTE_CARLO",
+              "supply_hub_control_probability": {
+                "junction": 0.375
+              }
+            },
+            "variant_id": "opp-counter-reserve_def-indirect_front"
+          }
+        ]
+      }
+    ],
+    "maximum_worst_case_attacker_manpower_loss": 2300.0,
+    "minimum_worst_case_deep_by_600h": 0.3,
+    "pareto_policy_ids": [
+      "fast_breach=exploit|slow_breach=halt"
+    ]
+  },
+  "orchestrator_version": "0.20.0",
+  "schema_version": 1,
+  "search": {
+    "all_policies": [
+      {
+        "branch_choices": {
+          "fast_breach": "halt",
+          "slow_breach": "halt"
+        },
+        "conditional_actions": [],
+        "failed_constraints": [],
+        "feasible": true,
+        "policy_id": "fast_breach=halt|slow_breach=halt",
+        "robust_metrics": {
+          "deep_by_600h": 0.0,
+          "equipment_ic_loss": 97.4,
+          "manpower_loss": 2164.6,
+          "objective_value": 1.0
+        },
+        "variants": [
+          {
+            "failed_constraints": [],
+            "metrics": {
+              "deep_by_600h": 0.0,
+              "equipment_ic_loss": 93.1,
+              "manpower_loss": 2070.5,
+              "objective_value": 1.0
+            },
+            "result": {
+              "action_applicable_probability": {
+                "breach": 1.0
+              },
+              "action_success_probability": {
+                "breach": 1.0
+              },
+              "all_objectives_control_probability": 0.0,
+              "boundaries": [
+                "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+                "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+                "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+                "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+                "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+                "CONDITIONAL_ACTIONS_USE_OBSERVED_SAME_TRAJECTORY_STATE_WITH_FAIL_CLOSED_PREDICATES",
+                "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+                "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+              ],
+              "mean_action_end_hour": {
+                "breach": 255.625
+              },
+              "mean_attacker_equipment_ic_loss": 93.14946696192781,
+              "mean_attacker_manpower_loss": 2070.467429577465,
+              "mean_attacker_org_fraction": 0.8080438008191748,
+              "mean_attacker_strength_fraction": 0.9695645574534152,
+              "mean_completion_hour_on_success": null,
+              "mean_defender_equipment_ic_loss": 68.23487225636522,
+              "mean_defender_manpower_loss": 1404.4675153643545,
+              "mean_objective_value_controlled": 1.0,
+              "mean_surviving_attacker_divisions": 8.0,
+              "objective_by_horizon_probability": 0.0,
+              "objective_control_probability": 0.0,
+              "objective_segment": "deep",
+              "plan_id": "uk-1939-contingent-operational|fast_breach=halt|slow_breach=halt|hold",
+              "race_attacker_first_probability": {},
+              "race_defender_first_probability": {},
+              "replacement_demand_mean": {
+                "attacker_equipment_ic": 93.14946696192781,
+                "attacker_manpower": 2070.467429577465,
+                "defender_equipment_ic": 68.23487225636522,
+                "defender_manpower": 1404.4675153643545
+              },
+              "runs": 32,
+              "seed_start": 20000,
+              "segment_control_probability": {
+                "deep": 0.0,
+                "indirect_front": 1.0,
+                "junction": 0.0,
+                "reserve_base": 0.0,
+                "staging": 1.0
+              },
+              "status": "PERSISTENT_MULTI_SEGMENT_CONTINGENT_THEATRE_MONTE_CARLO",
+              "supply_hub_control_probability": {
+                "junction": 0.0
+              }
+            },
+            "variant_id": "hold"
+          },
+          {
+            "failed_constraints": [],
+            "metrics": {
+              "deep_by_600h": 0.0,
+              "equipment_ic_loss": 97.4,
+              "manpower_loss": 2164.6,
+              "objective_value": 1.0
+            },
+            "result": {
+              "action_applicable_probability": {
+                "breach": 1.0,
+                "opp-counter-reserve_def-indirect_front": 1.0
+              },
+              "action_success_probability": {
+                "breach": 1.0,
+                "opp-counter-reserve_def-indirect_front": 0.0
+              },
+              "all_objectives_control_probability": 0.0,
+              "boundaries": [
+                "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+                "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+                "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+                "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+                "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+                "CONDITIONAL_ACTIONS_USE_OBSERVED_SAME_TRAJECTORY_STATE_WITH_FAIL_CLOSED_PREDICATES",
+                "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+                "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+              ],
+              "mean_action_end_hour": {
+                "breach": 255.625,
+                "opp-counter-reserve_def-indirect_front": 321.59375
+              },
+              "mean_attacker_equipment_ic_loss": 97.38529959837147,
+              "mean_attacker_manpower_loss": 2164.618838028169,
+              "mean_attacker_org_fraction": 0.7994575515776701,
+              "mean_attacker_strength_fraction": 0.968180551242235,
+              "mean_completion_hour_on_success": null,
+              "mean_defender_equipment_ic_loss": 136.89302172958733,
+              "mean_defender_manpower_loss": 2817.647278314311,
+              "mean_objective_value_controlled": 1.0,
+              "mean_surviving_attacker_divisions": 8.0,
+              "objective_by_horizon_probability": 0.0,
+              "objective_control_probability": 0.0,
+              "objective_segment": "deep",
+              "plan_id": "uk-1939-contingent-operational|fast_breach=halt|slow_breach=halt|opp-counter-reserve_def-indirect_front",
+              "race_attacker_first_probability": {},
+              "race_defender_first_probability": {},
+              "replacement_demand_mean": {
+                "attacker_equipment_ic": 97.38529959837147,
+                "attacker_manpower": 2164.618838028169,
+                "defender_equipment_ic": 136.89302172958733,
+                "defender_manpower": 2817.647278314311
+              },
+              "runs": 32,
+              "seed_start": 20000,
+              "segment_control_probability": {
+                "deep": 0.0,
+                "indirect_front": 1.0,
+                "junction": 0.0,
+                "reserve_base": 0.0,
+                "staging": 1.0
+              },
+              "status": "PERSISTENT_MULTI_SEGMENT_CONTINGENT_THEATRE_MONTE_CARLO",
+              "supply_hub_control_probability": {
+                "junction": 0.0
+              }
+            },
+            "variant_id": "opp-counter-reserve_def-indirect_front"
+          }
+        ]
+      },
+      {
+        "branch_choices": {
+          "fast_breach": "halt",
+          "slow_breach": "exploit"
+        },
+        "conditional_actions": [
+          {
+            "action_id": "move_exploit|slow_breach:exploit:0",
+            "from": "staging",
+            "group_ids": [
+              "exploit"
+            ],
+            "kind": "move",
+            "stop_on_failure": false,
+            "to": "indirect_front",
+            "when": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "action_id": "breach",
+                      "kind": "action_success",
+                      "operator": "eq",
+                      "value": true
+                    },
+                    {
+                      "action_id": "breach",
+                      "kind": "action_end_hour",
+                      "operator": "gt",
+                      "value": 255.0
+                    }
+                  ]
+                },
+                {
+                  "kind": "segment_controller",
+                  "operator": "eq",
+                  "segment_id": "indirect_front",
+                  "value": "attacker"
+                }
+              ]
+            }
+          },
+          {
+            "action_id": "race_junction|slow_breach:exploit:1",
+            "attacker_from": "indirect_front",
+            "attacker_group_ids": [
+              "exploit"
+            ],
+            "defender_group_ids": [
+              "reserve_def"
+            ],
+            "defender_response_delay_hours": 10.0,
+            "kind": "race",
+            "max_battle_hours": 480,
+            "stop_on_failure": false,
+            "target_segment": "junction",
+            "when": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "action_id": "breach",
+                      "kind": "action_success",
+                      "operator": "eq",
+                      "value": true
+                    },
+                    {
+                      "action_id": "breach",
+                      "kind": "action_end_hour",
+                      "operator": "gt",
+                      "value": 255.0
+                    }
+                  ]
+                },
+                {
+                  "kind": "segment_controller",
+                  "operator": "eq",
+                  "segment_id": "indirect_front",
+                  "value": "attacker"
+                }
+              ]
+            }
+          },
+          {
+            "action_id": "attack_deep|slow_breach:exploit:2",
+            "attacker_group_ids": [
+              "exploit"
+            ],
+            "auto_retreat": true,
+            "include_approach_movement": true,
+            "kind": "attack",
+            "max_battle_hours": 480,
+            "stop_on_failure": false,
+            "target_segment": "deep",
+            "when": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "action_id": "breach",
+                      "kind": "action_success",
+                      "operator": "eq",
+                      "value": true
+                    },
+                    {
+                      "action_id": "breach",
+                      "kind": "action_end_hour",
+                      "operator": "gt",
+                      "value": 255.0
+                    }
+                  ]
+                },
+                {
+                  "kind": "segment_controller",
+                  "operator": "eq",
+                  "segment_id": "junction",
+                  "value": "attacker"
+                }
+              ]
+            }
+          }
+        ],
+        "failed_constraints": [],
+        "feasible": true,
+        "policy_id": "fast_breach=halt|slow_breach=exploit",
+        "robust_metrics": {
+          "deep_by_600h": 0.344,
+          "equipment_ic_loss": 124.9,
+          "manpower_loss": 2333.6,
+          "objective_value": 5.375
+        },
+        "variants": [
+          {
+            "failed_constraints": [],
+            "metrics": {
+              "deep_by_600h": 0.625,
+              "equipment_ic_loss": 124.8,
+              "manpower_loss": 2264.7,
+              "objective_value": 5.375
+            },
+            "result": {
+              "action_applicable_probability": {
+                "attack_deep|slow_breach:exploit:2": 0.625,
+                "breach": 1.0,
+                "move_exploit|slow_breach:exploit:0": 0.625,
+                "race_junction|slow_breach:exploit:1": 0.625
+              },
+              "action_success_probability": {
+                "attack_deep|slow_breach:exploit:2": 0.625,
+                "breach": 1.0,
+                "move_exploit|slow_breach:exploit:0": 0.625,
+                "race_junction|slow_breach:exploit:1": 0.625
+              },
+              "all_objectives_control_probability": 0.625,
+              "boundaries": [
+                "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+                "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+                "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+                "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+                "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+                "CONDITIONAL_ACTIONS_USE_OBSERVED_SAME_TRAJECTORY_STATE_WITH_FAIL_CLOSED_PREDICATES",
+                "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+                "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+              ],
+              "mean_action_end_hour": {
+                "attack_deep|slow_breach:exploit:2": 564.3162018047581,
+                "breach": 255.625,
+                "move_exploit|slow_breach:exploit:0": 267.7906890894175,
+                "race_junction|slow_breach:exploit:1": 339.94068908941756
+              },
+              "mean_attacker_equipment_ic_loss": 124.7713029310734,
+              "mean_attacker_manpower_loss": 2264.6554833749333,
+              "mean_attacker_org_fraction": 0.7952064362105583,
+              "mean_attacker_strength_fraction": 0.9674931482919248,
+              "mean_completion_hour_on_success": 564.3162018047581,
+              "mean_defender_equipment_ic_loss": 130.01920975087796,
+              "mean_defender_manpower_loss": 2676.1647003950834,
+              "mean_objective_value_controlled": 5.375,
+              "mean_surviving_attacker_divisions": 8.0,
+              "objective_by_horizon_probability": 0.625,
+              "objective_control_probability": 0.625,
+              "objective_segment": "deep",
+              "plan_id": "uk-1939-contingent-operational|fast_breach=halt|slow_breach=exploit|hold",
+              "race_attacker_first_probability": {
+                "race_junction|slow_breach:exploit:1": 0.625
+              },
+              "race_defender_first_probability": {
+                "race_junction|slow_breach:exploit:1": 0.0
+              },
+              "replacement_demand_mean": {
+                "attacker_equipment_ic": 124.7713029310734,
+                "attacker_manpower": 2264.6554833749333,
+                "defender_equipment_ic": 130.01920975087796,
+                "defender_manpower": 2676.1647003950834
+              },
+              "runs": 32,
+              "seed_start": 20000,
+              "segment_control_probability": {
+                "deep": 0.625,
+                "indirect_front": 1.0,
+                "junction": 0.625,
+                "reserve_base": 0.0,
+                "staging": 1.0
+              },
+              "status": "PERSISTENT_MULTI_SEGMENT_CONTINGENT_THEATRE_MONTE_CARLO",
+              "supply_hub_control_probability": {
+                "junction": 0.625
+              }
+            },
+            "variant_id": "hold"
+          },
+          {
+            "failed_constraints": [],
+            "metrics": {
+              "deep_by_600h": 0.344,
+              "equipment_ic_loss": 124.9,
+              "manpower_loss": 2333.6,
+              "objective_value": 5.375
+            },
+            "result": {
+              "action_applicable_probability": {
+                "attack_deep|slow_breach:exploit:2": 0.625,
+                "breach": 1.0,
+                "move_exploit|slow_breach:exploit:0": 0.625,
+                "opp-counter-reserve_def-indirect_front": 1.0,
+                "race_junction|slow_breach:exploit:1": 0.625
+              },
+              "action_success_probability": {
+                "attack_deep|slow_breach:exploit:2": 0.625,
+                "breach": 1.0,
+                "move_exploit|slow_breach:exploit:0": 0.625,
+                "opp-counter-reserve_def-indirect_front": 0.0,
+                "race_junction|slow_breach:exploit:1": 0.625
+              },
+              "all_objectives_control_probability": 0.625,
+              "boundaries": [
+                "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+                "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+                "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+                "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+                "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+                "CONDITIONAL_ACTIONS_USE_OBSERVED_SAME_TRAJECTORY_STATE_WITH_FAIL_CLOSED_PREDICATES",
+                "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+                "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+              ],
+              "mean_action_end_hour": {
+                "attack_deep|slow_breach:exploit:2": 595.666201804758,
+                "breach": 255.625,
+                "move_exploit|slow_breach:exploit:0": 332.94068908941756,
+                "opp-counter-reserve_def-indirect_front": 321.59375,
+                "race_junction|slow_breach:exploit:1": 361.94068908941756
+              },
+              "mean_attacker_equipment_ic_loss": 124.89851032226389,
+              "mean_attacker_manpower_loss": 2333.576037395258,
+              "mean_attacker_org_fraction": 0.7881488815989078,
+              "mean_attacker_strength_fraction": 0.9663782802795022,
+              "mean_completion_hour_on_success": 595.666201804758,
+              "mean_defender_equipment_ic_loss": 167.65897470368742,
+              "mean_defender_manpower_loss": 3450.8979916593503,
+              "mean_objective_value_controlled": 5.375,
+              "mean_surviving_attacker_divisions": 8.0,
+              "objective_by_horizon_probability": 0.34375,
+              "objective_control_probability": 0.625,
+              "objective_segment": "deep",
+              "plan_id": "uk-1939-contingent-operational|fast_breach=halt|slow_breach=exploit|opp-counter-reserve_def-indirect_front",
+              "race_attacker_first_probability": {
+                "race_junction|slow_breach:exploit:1": 0.625
+              },
+              "race_defender_first_probability": {
+                "race_junction|slow_breach:exploit:1": 0.0
+              },
+              "replacement_demand_mean": {
+                "attacker_equipment_ic": 124.89851032226389,
+                "attacker_manpower": 2333.576037395258,
+                "defender_equipment_ic": 167.65897470368742,
+                "defender_manpower": 3450.8979916593503
+              },
+              "runs": 32,
+              "seed_start": 20000,
+              "segment_control_probability": {
+                "deep": 0.625,
+                "indirect_front": 1.0,
+                "junction": 0.625,
+                "reserve_base": 0.0,
+                "staging": 1.0
+              },
+              "status": "PERSISTENT_MULTI_SEGMENT_CONTINGENT_THEATRE_MONTE_CARLO",
+              "supply_hub_control_probability": {
+                "junction": 0.625
+              }
+            },
+            "variant_id": "opp-counter-reserve_def-indirect_front"
+          }
+        ]
+      },
+      {
+        "branch_choices": {
+          "fast_breach": "exploit",
+          "slow_breach": "halt"
+        },
+        "conditional_actions": [
+          {
+            "action_id": "move_exploit|fast_breach:exploit:0",
+            "from": "staging",
+            "group_ids": [
+              "exploit"
+            ],
+            "kind": "move",
+            "stop_on_failure": false,
+            "to": "indirect_front",
+            "when": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "action_id": "breach",
+                      "kind": "action_success",
+                      "operator": "eq",
+                      "value": true
+                    },
+                    {
+                      "action_id": "breach",
+                      "kind": "action_end_hour",
+                      "operator": "le",
+                      "value": 255.0
+                    }
+                  ]
+                },
+                {
+                  "kind": "segment_controller",
+                  "operator": "eq",
+                  "segment_id": "indirect_front",
+                  "value": "attacker"
+                }
+              ]
+            }
+          },
+          {
+            "action_id": "race_junction|fast_breach:exploit:1",
+            "attacker_from": "indirect_front",
+            "attacker_group_ids": [
+              "exploit"
+            ],
+            "defender_group_ids": [
+              "reserve_def"
+            ],
+            "defender_response_delay_hours": 10.0,
+            "kind": "race",
+            "max_battle_hours": 480,
+            "stop_on_failure": false,
+            "target_segment": "junction",
+            "when": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "action_id": "breach",
+                      "kind": "action_success",
+                      "operator": "eq",
+                      "value": true
+                    },
+                    {
+                      "action_id": "breach",
+                      "kind": "action_end_hour",
+                      "operator": "le",
+                      "value": 255.0
+                    }
+                  ]
+                },
+                {
+                  "kind": "segment_controller",
+                  "operator": "eq",
+                  "segment_id": "indirect_front",
+                  "value": "attacker"
+                }
+              ]
+            }
+          },
+          {
+            "action_id": "attack_deep|fast_breach:exploit:2",
+            "attacker_group_ids": [
+              "exploit"
+            ],
+            "auto_retreat": true,
+            "include_approach_movement": true,
+            "kind": "attack",
+            "max_battle_hours": 480,
+            "stop_on_failure": false,
+            "target_segment": "deep",
+            "when": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "action_id": "breach",
+                      "kind": "action_success",
+                      "operator": "eq",
+                      "value": true
+                    },
+                    {
+                      "action_id": "breach",
+                      "kind": "action_end_hour",
+                      "operator": "le",
+                      "value": 255.0
+                    }
+                  ]
+                },
+                {
+                  "kind": "segment_controller",
+                  "operator": "eq",
+                  "segment_id": "junction",
+                  "value": "attacker"
+                }
+              ]
+            }
+          }
+        ],
+        "failed_constraints": [],
+        "feasible": true,
+        "policy_id": "fast_breach=exploit|slow_breach=halt",
+        "robust_metrics": {
+          "deep_by_600h": 0.344,
+          "equipment_ic_loss": 114.0,
+          "manpower_loss": 2266.3,
+          "objective_value": 3.625
+        },
+        "variants": [
+          {
+            "failed_constraints": [],
+            "metrics": {
+              "deep_by_600h": 0.375,
+              "equipment_ic_loss": 111.7,
+              "manpower_loss": 2184.3,
+              "objective_value": 3.625
+            },
+            "result": {
+              "action_applicable_probability": {
+                "attack_deep|fast_breach:exploit:2": 0.375,
+                "breach": 1.0,
+                "move_exploit|fast_breach:exploit:0": 0.375,
+                "race_junction|fast_breach:exploit:1": 0.375
+              },
+              "action_success_probability": {
+                "attack_deep|fast_breach:exploit:2": 0.375,
+                "breach": 1.0,
+                "move_exploit|fast_breach:exploit:0": 0.375,
+                "race_junction|fast_breach:exploit:1": 0.375
+              },
+              "all_objectives_control_probability": 0.375,
+              "boundaries": [
+                "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+                "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+                "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+                "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+                "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+                "CONDITIONAL_ACTIONS_USE_OBSERVED_SAME_TRAJECTORY_STATE_WITH_FAIL_CLOSED_PREDICATES",
+                "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+                "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+              ],
+              "mean_action_end_hour": {
+                "attack_deep|fast_breach:exploit:2": 545.766201804758,
+                "breach": 255.625,
+                "move_exploit|fast_breach:exploit:0": 239.7240224227509,
+                "race_junction|fast_breach:exploit:1": 310.80735575608423
+              },
+              "mean_attacker_equipment_ic_loss": 111.69072731794047,
+              "mean_attacker_manpower_loss": 2184.3283472989838,
+              "mean_attacker_org_fraction": 0.8002459989381069,
+              "mean_attacker_strength_fraction": 0.9683499999999992,
+              "mean_completion_hour_on_success": 545.766201804758,
+              "mean_defender_equipment_ic_loss": 104.86329546202808,
+              "mean_defender_manpower_loss": 2158.3845204126424,
+              "mean_objective_value_controlled": 3.625,
+              "mean_surviving_attacker_divisions": 8.0,
+              "objective_by_horizon_probability": 0.375,
+              "objective_control_probability": 0.375,
+              "objective_segment": "deep",
+              "plan_id": "uk-1939-contingent-operational|fast_breach=exploit|slow_breach=halt|hold",
+              "race_attacker_first_probability": {
+                "race_junction|fast_breach:exploit:1": 0.375
+              },
+              "race_defender_first_probability": {
+                "race_junction|fast_breach:exploit:1": 0.0
+              },
+              "replacement_demand_mean": {
+                "attacker_equipment_ic": 111.69072731794047,
+                "attacker_manpower": 2184.3283472989838,
+                "defender_equipment_ic": 104.86329546202808,
+                "defender_manpower": 2158.3845204126424
+              },
+              "runs": 32,
+              "seed_start": 20000,
+              "segment_control_probability": {
+                "deep": 0.375,
+                "indirect_front": 1.0,
+                "junction": 0.375,
+                "reserve_base": 0.0,
+                "staging": 1.0
+              },
+              "status": "PERSISTENT_MULTI_SEGMENT_CONTINGENT_THEATRE_MONTE_CARLO",
+              "supply_hub_control_probability": {
+                "junction": 0.375
+              }
+            },
+            "variant_id": "hold"
+          },
+          {
+            "failed_constraints": [],
+            "metrics": {
+              "deep_by_600h": 0.344,
+              "equipment_ic_loss": 114.0,
+              "manpower_loss": 2266.3,
+              "objective_value": 3.625
+            },
+            "result": {
+              "action_applicable_probability": {
+                "attack_deep|fast_breach:exploit:2": 0.375,
+                "breach": 1.0,
+                "move_exploit|fast_breach:exploit:0": 0.375,
+                "opp-counter-reserve_def-indirect_front": 1.0,
+                "race_junction|fast_breach:exploit:1": 0.375
+              },
+              "action_success_probability": {
+                "attack_deep|fast_breach:exploit:2": 0.375,
+                "breach": 1.0,
+                "move_exploit|fast_breach:exploit:0": 0.375,
+                "opp-counter-reserve_def-indirect_front": 0.0,
+                "race_junction|fast_breach:exploit:1": 0.375
+              },
+              "all_objectives_control_probability": 0.375,
+              "boundaries": [
+                "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+                "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+                "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+                "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+                "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+                "CONDITIONAL_ACTIONS_USE_OBSERVED_SAME_TRAJECTORY_STATE_WITH_FAIL_CLOSED_PREDICATES",
+                "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+                "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+              ],
+              "mean_action_end_hour": {
+                "attack_deep|fast_breach:exploit:2": 565.016201804758,
+                "breach": 255.625,
+                "move_exploit|fast_breach:exploit:0": 307.05735575608423,
+                "opp-counter-reserve_def-indirect_front": 321.59375,
+                "race_junction|fast_breach:exploit:1": 336.05735575608423
+              },
+              "mean_attacker_equipment_ic_loss": 113.95047299631452,
+              "mean_attacker_manpower_loss": 2266.3447082813336,
+              "mean_attacker_org_fraction": 0.792580194554005,
+              "mean_attacker_strength_fraction": 0.9670954386645954,
+              "mean_completion_hour_on_success": 565.016201804758,
+              "mean_defender_equipment_ic_loss": 155.42553613366985,
+              "mean_defender_manpower_loss": 3199.0990726514483,
+              "mean_objective_value_controlled": 3.625,
+              "mean_surviving_attacker_divisions": 8.0,
+              "objective_by_horizon_probability": 0.34375,
+              "objective_control_probability": 0.375,
+              "objective_segment": "deep",
+              "plan_id": "uk-1939-contingent-operational|fast_breach=exploit|slow_breach=halt|opp-counter-reserve_def-indirect_front",
+              "race_attacker_first_probability": {
+                "race_junction|fast_breach:exploit:1": 0.375
+              },
+              "race_defender_first_probability": {
+                "race_junction|fast_breach:exploit:1": 0.0
+              },
+              "replacement_demand_mean": {
+                "attacker_equipment_ic": 113.95047299631452,
+                "attacker_manpower": 2266.3447082813336,
+                "defender_equipment_ic": 155.42553613366985,
+                "defender_manpower": 3199.0990726514483
+              },
+              "runs": 32,
+              "seed_start": 20000,
+              "segment_control_probability": {
+                "deep": 0.375,
+                "indirect_front": 1.0,
+                "junction": 0.375,
+                "reserve_base": 0.0,
+                "staging": 1.0
+              },
+              "status": "PERSISTENT_MULTI_SEGMENT_CONTINGENT_THEATRE_MONTE_CARLO",
+              "supply_hub_control_probability": {
+                "junction": 0.375
+              }
+            },
+            "variant_id": "opp-counter-reserve_def-indirect_front"
+          }
+        ]
+      },
+      {
+        "branch_choices": {
+          "fast_breach": "exploit",
+          "slow_breach": "exploit"
+        },
+        "conditional_actions": [
+          {
+            "action_id": "move_exploit|fast_breach:exploit:0",
+            "from": "staging",
+            "group_ids": [
+              "exploit"
+            ],
+            "kind": "move",
+            "stop_on_failure": false,
+            "to": "indirect_front",
+            "when": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "action_id": "breach",
+                      "kind": "action_success",
+                      "operator": "eq",
+                      "value": true
+                    },
+                    {
+                      "action_id": "breach",
+                      "kind": "action_end_hour",
+                      "operator": "le",
+                      "value": 255.0
+                    }
+                  ]
+                },
+                {
+                  "kind": "segment_controller",
+                  "operator": "eq",
+                  "segment_id": "indirect_front",
+                  "value": "attacker"
+                }
+              ]
+            }
+          },
+          {
+            "action_id": "race_junction|fast_breach:exploit:1",
+            "attacker_from": "indirect_front",
+            "attacker_group_ids": [
+              "exploit"
+            ],
+            "defender_group_ids": [
+              "reserve_def"
+            ],
+            "defender_response_delay_hours": 10.0,
+            "kind": "race",
+            "max_battle_hours": 480,
+            "stop_on_failure": false,
+            "target_segment": "junction",
+            "when": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "action_id": "breach",
+                      "kind": "action_success",
+                      "operator": "eq",
+                      "value": true
+                    },
+                    {
+                      "action_id": "breach",
+                      "kind": "action_end_hour",
+                      "operator": "le",
+                      "value": 255.0
+                    }
+                  ]
+                },
+                {
+                  "kind": "segment_controller",
+                  "operator": "eq",
+                  "segment_id": "indirect_front",
+                  "value": "attacker"
+                }
+              ]
+            }
+          },
+          {
+            "action_id": "attack_deep|fast_breach:exploit:2",
+            "attacker_group_ids": [
+              "exploit"
+            ],
+            "auto_retreat": true,
+            "include_approach_movement": true,
+            "kind": "attack",
+            "max_battle_hours": 480,
+            "stop_on_failure": false,
+            "target_segment": "deep",
+            "when": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "action_id": "breach",
+                      "kind": "action_success",
+                      "operator": "eq",
+                      "value": true
+                    },
+                    {
+                      "action_id": "breach",
+                      "kind": "action_end_hour",
+                      "operator": "le",
+                      "value": 255.0
+                    }
+                  ]
+                },
+                {
+                  "kind": "segment_controller",
+                  "operator": "eq",
+                  "segment_id": "junction",
+                  "value": "attacker"
+                }
+              ]
+            }
+          },
+          {
+            "action_id": "move_exploit|slow_breach:exploit:0",
+            "from": "staging",
+            "group_ids": [
+              "exploit"
+            ],
+            "kind": "move",
+            "stop_on_failure": false,
+            "to": "indirect_front",
+            "when": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "action_id": "breach",
+                      "kind": "action_success",
+                      "operator": "eq",
+                      "value": true
+                    },
+                    {
+                      "action_id": "breach",
+                      "kind": "action_end_hour",
+                      "operator": "gt",
+                      "value": 255.0
+                    }
+                  ]
+                },
+                {
+                  "kind": "segment_controller",
+                  "operator": "eq",
+                  "segment_id": "indirect_front",
+                  "value": "attacker"
+                }
+              ]
+            }
+          },
+          {
+            "action_id": "race_junction|slow_breach:exploit:1",
+            "attacker_from": "indirect_front",
+            "attacker_group_ids": [
+              "exploit"
+            ],
+            "defender_group_ids": [
+              "reserve_def"
+            ],
+            "defender_response_delay_hours": 10.0,
+            "kind": "race",
+            "max_battle_hours": 480,
+            "stop_on_failure": false,
+            "target_segment": "junction",
+            "when": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "action_id": "breach",
+                      "kind": "action_success",
+                      "operator": "eq",
+                      "value": true
+                    },
+                    {
+                      "action_id": "breach",
+                      "kind": "action_end_hour",
+                      "operator": "gt",
+                      "value": 255.0
+                    }
+                  ]
+                },
+                {
+                  "kind": "segment_controller",
+                  "operator": "eq",
+                  "segment_id": "indirect_front",
+                  "value": "attacker"
+                }
+              ]
+            }
+          },
+          {
+            "action_id": "attack_deep|slow_breach:exploit:2",
+            "attacker_group_ids": [
+              "exploit"
+            ],
+            "auto_retreat": true,
+            "include_approach_movement": true,
+            "kind": "attack",
+            "max_battle_hours": 480,
+            "stop_on_failure": false,
+            "target_segment": "deep",
+            "when": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "action_id": "breach",
+                      "kind": "action_success",
+                      "operator": "eq",
+                      "value": true
+                    },
+                    {
+                      "action_id": "breach",
+                      "kind": "action_end_hour",
+                      "operator": "gt",
+                      "value": 255.0
+                    }
+                  ]
+                },
+                {
+                  "kind": "segment_controller",
+                  "operator": "eq",
+                  "segment_id": "junction",
+                  "value": "attacker"
+                }
+              ]
+            }
+          }
+        ],
+        "failed_constraints": [],
+        "feasible": true,
+        "policy_id": "fast_breach=exploit|slow_breach=exploit",
+        "robust_metrics": {
+          "deep_by_600h": 0.844,
+          "equipment_ic_loss": 144.9,
+          "manpower_loss": 2421.0,
+          "objective_value": 8.0
+        },
+        "variants": [
+          {
+            "failed_constraints": [],
+            "metrics": {
+              "deep_by_600h": 0.969,
+              "equipment_ic_loss": 144.9,
+              "manpower_loss": 2388.1,
+              "objective_value": 8.0
+            },
+            "result": {
+              "action_applicable_probability": {
+                "attack_deep|fast_breach:exploit:2": 0.375,
+                "attack_deep|slow_breach:exploit:2": 0.625,
+                "breach": 1.0,
+                "move_exploit|fast_breach:exploit:0": 0.375,
+                "move_exploit|slow_breach:exploit:0": 0.625,
+                "race_junction|fast_breach:exploit:1": 0.375,
+                "race_junction|slow_breach:exploit:1": 0.625
+              },
+              "action_success_probability": {
+                "attack_deep|fast_breach:exploit:2": 0.375,
+                "attack_deep|slow_breach:exploit:2": 0.625,
+                "breach": 1.0,
+                "move_exploit|fast_breach:exploit:0": 0.375,
+                "move_exploit|slow_breach:exploit:0": 0.625,
+                "race_junction|fast_breach:exploit:1": 0.375,
+                "race_junction|slow_breach:exploit:1": 0.625
+              },
+              "all_objectives_control_probability": 1.0,
+              "boundaries": [
+                "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+                "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+                "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+                "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+                "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+                "CONDITIONAL_ACTIONS_USE_OBSERVED_SAME_TRAJECTORY_STATE_WITH_FAIL_CLOSED_PREDICATES",
+                "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+                "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+              ],
+              "mean_action_end_hour": {
+                "attack_deep|fast_breach:exploit:2": 545.766201804758,
+                "attack_deep|slow_breach:exploit:2": 569.366201804758,
+                "breach": 255.625,
+                "move_exploit|fast_breach:exploit:0": 239.7240224227509,
+                "move_exploit|slow_breach:exploit:0": 267.7906890894175,
+                "race_junction|fast_breach:exploit:1": 310.80735575608423,
+                "race_junction|slow_breach:exploit:1": 338.39068908941755
+              },
+              "mean_attacker_equipment_ic_loss": 144.86996515417465,
+              "mean_attacker_manpower_loss": 2388.080325147085,
+              "mean_attacker_org_fraction": 0.7864665215412621,
+              "mean_attacker_strength_fraction": 0.9661765722049684,
+              "mean_completion_hour_on_success": 560.516201804758,
+              "mean_defender_equipment_ic_loss": 166.1694266352063,
+              "mean_defender_manpower_loss": 3420.2388608428446,
+              "mean_objective_value_controlled": 8.0,
+              "mean_surviving_attacker_divisions": 8.0,
+              "objective_by_horizon_probability": 0.96875,
+              "objective_control_probability": 1.0,
+              "objective_segment": "deep",
+              "plan_id": "uk-1939-contingent-operational|fast_breach=exploit|slow_breach=exploit|hold",
+              "race_attacker_first_probability": {
+                "race_junction|fast_breach:exploit:1": 0.375,
+                "race_junction|slow_breach:exploit:1": 0.625
+              },
+              "race_defender_first_probability": {
+                "race_junction|fast_breach:exploit:1": 0.0,
+                "race_junction|slow_breach:exploit:1": 0.0
+              },
+              "replacement_demand_mean": {
+                "attacker_equipment_ic": 144.86996515417465,
+                "attacker_manpower": 2388.080325147085,
+                "defender_equipment_ic": 166.1694266352063,
+                "defender_manpower": 3420.2388608428446
+              },
+              "runs": 32,
+              "seed_start": 20000,
+              "segment_control_probability": {
+                "deep": 1.0,
+                "indirect_front": 1.0,
+                "junction": 1.0,
+                "reserve_base": 0.0,
+                "staging": 1.0
+              },
+              "status": "PERSISTENT_MULTI_SEGMENT_CONTINGENT_THEATRE_MONTE_CARLO",
+              "supply_hub_control_probability": {
+                "junction": 1.0
+              }
+            },
+            "variant_id": "hold"
+          },
+          {
+            "failed_constraints": [],
+            "metrics": {
+              "deep_by_600h": 0.844,
+              "equipment_ic_loss": 139.1,
+              "manpower_loss": 2421.0,
+              "objective_value": 8.0
+            },
+            "result": {
+              "action_applicable_probability": {
+                "attack_deep|fast_breach:exploit:2": 0.375,
+                "attack_deep|slow_breach:exploit:2": 0.625,
+                "breach": 1.0,
+                "move_exploit|fast_breach:exploit:0": 0.375,
+                "move_exploit|slow_breach:exploit:0": 0.625,
+                "opp-counter-reserve_def-indirect_front": 1.0,
+                "race_junction|fast_breach:exploit:1": 0.375,
+                "race_junction|slow_breach:exploit:1": 0.625
+              },
+              "action_success_probability": {
+                "attack_deep|fast_breach:exploit:2": 0.375,
+                "attack_deep|slow_breach:exploit:2": 0.625,
+                "breach": 1.0,
+                "move_exploit|fast_breach:exploit:0": 0.375,
+                "move_exploit|slow_breach:exploit:0": 0.625,
+                "opp-counter-reserve_def-indirect_front": 0.0,
+                "race_junction|fast_breach:exploit:1": 0.375,
+                "race_junction|slow_breach:exploit:1": 0.625
+              },
+              "all_objectives_control_probability": 1.0,
+              "boundaries": [
+                "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+                "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+                "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+                "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+                "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+                "CONDITIONAL_ACTIONS_USE_OBSERVED_SAME_TRAJECTORY_STATE_WITH_FAIL_CLOSED_PREDICATES",
+                "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+                "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+              ],
+              "mean_action_end_hour": {
+                "attack_deep|fast_breach:exploit:2": 565.016201804758,
+                "attack_deep|slow_breach:exploit:2": 587.516201804758,
+                "breach": 255.625,
+                "move_exploit|fast_breach:exploit:0": 307.05735575608423,
+                "move_exploit|slow_breach:exploit:0": 332.94068908941756,
+                "opp-counter-reserve_def-indirect_front": 321.59375,
+                "race_junction|fast_breach:exploit:1": 336.05735575608423,
+                "race_junction|slow_breach:exploit:1": 361.94068908941756
+              },
+              "mean_attacker_equipment_ic_loss": 139.1400259116626,
+              "mean_attacker_manpower_loss": 2421.032445623106,
+              "mean_attacker_org_fraction": 0.7817623695388349,
+              "mean_attacker_strength_fraction": 0.9654453804347819,
+              "mean_completion_hour_on_success": 579.078701804758,
+              "mean_defender_equipment_ic_loss": 186.11151879389814,
+              "mean_defender_manpower_loss": 3830.70376975417,
+              "mean_objective_value_controlled": 8.0,
+              "mean_surviving_attacker_divisions": 8.0,
+              "objective_by_horizon_probability": 0.84375,
+              "objective_control_probability": 1.0,
+              "objective_segment": "deep",
+              "plan_id": "uk-1939-contingent-operational|fast_breach=exploit|slow_breach=exploit|opp-counter-reserve_def-indirect_front",
+              "race_attacker_first_probability": {
+                "race_junction|fast_breach:exploit:1": 0.375,
+                "race_junction|slow_breach:exploit:1": 0.625
+              },
+              "race_defender_first_probability": {
+                "race_junction|fast_breach:exploit:1": 0.0,
+                "race_junction|slow_breach:exploit:1": 0.0
+              },
+              "replacement_demand_mean": {
+                "attacker_equipment_ic": 139.1400259116626,
+                "attacker_manpower": 2421.032445623106,
+                "defender_equipment_ic": 186.11151879389814,
+                "defender_manpower": 3830.70376975417
+              },
+              "runs": 32,
+              "seed_start": 20000,
+              "segment_control_probability": {
+                "deep": 1.0,
+                "indirect_front": 1.0,
+                "junction": 1.0,
+                "reserve_base": 0.0,
+                "staging": 1.0
+              },
+              "status": "PERSISTENT_MULTI_SEGMENT_CONTINGENT_THEATRE_MONTE_CARLO",
+              "supply_hub_control_probability": {
+                "junction": 1.0
+              }
+            },
+            "variant_id": "opp-counter-reserve_def-indirect_front"
+          }
+        ]
+      }
+    ],
+    "boundaries": [
+      "SAME_TRAJECTORY_OBSERVATION_GUARDED_OPERATIONAL_ACTIONS",
+      "BOUNDED_DECLARED_OPPONENT_RESPONSE_VARIANTS_WORST_CASE_AGGREGATION",
+      "Observation branches and their candidate programs are declared; the search exhaustively evaluates their Cartesian product but does not yet synthesize arbitrary condition predicates or branch programs.",
+      "Opponent responses are bounded declared variants, not an optimizing adversary; robust metrics use the worst variant for each metric independently.",
+      "Conditional actions are evaluated inside each stochastic trajectory by PersistentTheatreEngine; no average terminal state is substituted for branch selection."
+    ],
+    "completeness": "COMPLETE_WITHIN_DECLARED_OBSERVATIONS_BRANCH_PROGRAMS_OPPONENT_VARIANTS_AND_METRICS",
+    "constraints": [],
+    "feasible_policies": 4,
+    "frontier": [
+      {
+        "branch_choices": {
+          "fast_breach": "exploit",
+          "slow_breach": "exploit"
+        },
+        "conditional_actions": [
+          {
+            "action_id": "move_exploit|fast_breach:exploit:0",
+            "from": "staging",
+            "group_ids": [
+              "exploit"
+            ],
+            "kind": "move",
+            "stop_on_failure": false,
+            "to": "indirect_front",
+            "when": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "action_id": "breach",
+                      "kind": "action_success",
+                      "operator": "eq",
+                      "value": true
+                    },
+                    {
+                      "action_id": "breach",
+                      "kind": "action_end_hour",
+                      "operator": "le",
+                      "value": 255.0
+                    }
+                  ]
+                },
+                {
+                  "kind": "segment_controller",
+                  "operator": "eq",
+                  "segment_id": "indirect_front",
+                  "value": "attacker"
+                }
+              ]
+            }
+          },
+          {
+            "action_id": "race_junction|fast_breach:exploit:1",
+            "attacker_from": "indirect_front",
+            "attacker_group_ids": [
+              "exploit"
+            ],
+            "defender_group_ids": [
+              "reserve_def"
+            ],
+            "defender_response_delay_hours": 10.0,
+            "kind": "race",
+            "max_battle_hours": 480,
+            "stop_on_failure": false,
+            "target_segment": "junction",
+            "when": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "action_id": "breach",
+                      "kind": "action_success",
+                      "operator": "eq",
+                      "value": true
+                    },
+                    {
+                      "action_id": "breach",
+                      "kind": "action_end_hour",
+                      "operator": "le",
+                      "value": 255.0
+                    }
+                  ]
+                },
+                {
+                  "kind": "segment_controller",
+                  "operator": "eq",
+                  "segment_id": "indirect_front",
+                  "value": "attacker"
+                }
+              ]
+            }
+          },
+          {
+            "action_id": "attack_deep|fast_breach:exploit:2",
+            "attacker_group_ids": [
+              "exploit"
+            ],
+            "auto_retreat": true,
+            "include_approach_movement": true,
+            "kind": "attack",
+            "max_battle_hours": 480,
+            "stop_on_failure": false,
+            "target_segment": "deep",
+            "when": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "action_id": "breach",
+                      "kind": "action_success",
+                      "operator": "eq",
+                      "value": true
+                    },
+                    {
+                      "action_id": "breach",
+                      "kind": "action_end_hour",
+                      "operator": "le",
+                      "value": 255.0
+                    }
+                  ]
+                },
+                {
+                  "kind": "segment_controller",
+                  "operator": "eq",
+                  "segment_id": "junction",
+                  "value": "attacker"
+                }
+              ]
+            }
+          },
+          {
+            "action_id": "move_exploit|slow_breach:exploit:0",
+            "from": "staging",
+            "group_ids": [
+              "exploit"
+            ],
+            "kind": "move",
+            "stop_on_failure": false,
+            "to": "indirect_front",
+            "when": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "action_id": "breach",
+                      "kind": "action_success",
+                      "operator": "eq",
+                      "value": true
+                    },
+                    {
+                      "action_id": "breach",
+                      "kind": "action_end_hour",
+                      "operator": "gt",
+                      "value": 255.0
+                    }
+                  ]
+                },
+                {
+                  "kind": "segment_controller",
+                  "operator": "eq",
+                  "segment_id": "indirect_front",
+                  "value": "attacker"
+                }
+              ]
+            }
+          },
+          {
+            "action_id": "race_junction|slow_breach:exploit:1",
+            "attacker_from": "indirect_front",
+            "attacker_group_ids": [
+              "exploit"
+            ],
+            "defender_group_ids": [
+              "reserve_def"
+            ],
+            "defender_response_delay_hours": 10.0,
+            "kind": "race",
+            "max_battle_hours": 480,
+            "stop_on_failure": false,
+            "target_segment": "junction",
+            "when": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "action_id": "breach",
+                      "kind": "action_success",
+                      "operator": "eq",
+                      "value": true
+                    },
+                    {
+                      "action_id": "breach",
+                      "kind": "action_end_hour",
+                      "operator": "gt",
+                      "value": 255.0
+                    }
+                  ]
+                },
+                {
+                  "kind": "segment_controller",
+                  "operator": "eq",
+                  "segment_id": "indirect_front",
+                  "value": "attacker"
+                }
+              ]
+            }
+          },
+          {
+            "action_id": "attack_deep|slow_breach:exploit:2",
+            "attacker_group_ids": [
+              "exploit"
+            ],
+            "auto_retreat": true,
+            "include_approach_movement": true,
+            "kind": "attack",
+            "max_battle_hours": 480,
+            "stop_on_failure": false,
+            "target_segment": "deep",
+            "when": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "action_id": "breach",
+                      "kind": "action_success",
+                      "operator": "eq",
+                      "value": true
+                    },
+                    {
+                      "action_id": "breach",
+                      "kind": "action_end_hour",
+                      "operator": "gt",
+                      "value": 255.0
+                    }
+                  ]
+                },
+                {
+                  "kind": "segment_controller",
+                  "operator": "eq",
+                  "segment_id": "junction",
+                  "value": "attacker"
+                }
+              ]
+            }
+          }
+        ],
+        "failed_constraints": [],
+        "feasible": true,
+        "policy_id": "fast_breach=exploit|slow_breach=exploit",
+        "robust_metrics": {
+          "deep_by_600h": 0.844,
+          "equipment_ic_loss": 144.9,
+          "manpower_loss": 2421.0,
+          "objective_value": 8.0
+        },
+        "variants": [
+          {
+            "failed_constraints": [],
+            "metrics": {
+              "deep_by_600h": 0.969,
+              "equipment_ic_loss": 144.9,
+              "manpower_loss": 2388.1,
+              "objective_value": 8.0
+            },
+            "result": {
+              "action_applicable_probability": {
+                "attack_deep|fast_breach:exploit:2": 0.375,
+                "attack_deep|slow_breach:exploit:2": 0.625,
+                "breach": 1.0,
+                "move_exploit|fast_breach:exploit:0": 0.375,
+                "move_exploit|slow_breach:exploit:0": 0.625,
+                "race_junction|fast_breach:exploit:1": 0.375,
+                "race_junction|slow_breach:exploit:1": 0.625
+              },
+              "action_success_probability": {
+                "attack_deep|fast_breach:exploit:2": 0.375,
+                "attack_deep|slow_breach:exploit:2": 0.625,
+                "breach": 1.0,
+                "move_exploit|fast_breach:exploit:0": 0.375,
+                "move_exploit|slow_breach:exploit:0": 0.625,
+                "race_junction|fast_breach:exploit:1": 0.375,
+                "race_junction|slow_breach:exploit:1": 0.625
+              },
+              "all_objectives_control_probability": 1.0,
+              "boundaries": [
+                "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+                "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+                "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+                "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+                "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+                "CONDITIONAL_ACTIONS_USE_OBSERVED_SAME_TRAJECTORY_STATE_WITH_FAIL_CLOSED_PREDICATES",
+                "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+                "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+              ],
+              "mean_action_end_hour": {
+                "attack_deep|fast_breach:exploit:2": 545.766201804758,
+                "attack_deep|slow_breach:exploit:2": 569.366201804758,
+                "breach": 255.625,
+                "move_exploit|fast_breach:exploit:0": 239.7240224227509,
+                "move_exploit|slow_breach:exploit:0": 267.7906890894175,
+                "race_junction|fast_breach:exploit:1": 310.80735575608423,
+                "race_junction|slow_breach:exploit:1": 338.39068908941755
+              },
+              "mean_attacker_equipment_ic_loss": 144.86996515417465,
+              "mean_attacker_manpower_loss": 2388.080325147085,
+              "mean_attacker_org_fraction": 0.7864665215412621,
+              "mean_attacker_strength_fraction": 0.9661765722049684,
+              "mean_completion_hour_on_success": 560.516201804758,
+              "mean_defender_equipment_ic_loss": 166.1694266352063,
+              "mean_defender_manpower_loss": 3420.2388608428446,
+              "mean_objective_value_controlled": 8.0,
+              "mean_surviving_attacker_divisions": 8.0,
+              "objective_by_horizon_probability": 0.96875,
+              "objective_control_probability": 1.0,
+              "objective_segment": "deep",
+              "plan_id": "uk-1939-contingent-operational|fast_breach=exploit|slow_breach=exploit|hold",
+              "race_attacker_first_probability": {
+                "race_junction|fast_breach:exploit:1": 0.375,
+                "race_junction|slow_breach:exploit:1": 0.625
+              },
+              "race_defender_first_probability": {
+                "race_junction|fast_breach:exploit:1": 0.0,
+                "race_junction|slow_breach:exploit:1": 0.0
+              },
+              "replacement_demand_mean": {
+                "attacker_equipment_ic": 144.86996515417465,
+                "attacker_manpower": 2388.080325147085,
+                "defender_equipment_ic": 166.1694266352063,
+                "defender_manpower": 3420.2388608428446
+              },
+              "runs": 32,
+              "seed_start": 20000,
+              "segment_control_probability": {
+                "deep": 1.0,
+                "indirect_front": 1.0,
+                "junction": 1.0,
+                "reserve_base": 0.0,
+                "staging": 1.0
+              },
+              "status": "PERSISTENT_MULTI_SEGMENT_CONTINGENT_THEATRE_MONTE_CARLO",
+              "supply_hub_control_probability": {
+                "junction": 1.0
+              }
+            },
+            "variant_id": "hold"
+          },
+          {
+            "failed_constraints": [],
+            "metrics": {
+              "deep_by_600h": 0.844,
+              "equipment_ic_loss": 139.1,
+              "manpower_loss": 2421.0,
+              "objective_value": 8.0
+            },
+            "result": {
+              "action_applicable_probability": {
+                "attack_deep|fast_breach:exploit:2": 0.375,
+                "attack_deep|slow_breach:exploit:2": 0.625,
+                "breach": 1.0,
+                "move_exploit|fast_breach:exploit:0": 0.375,
+                "move_exploit|slow_breach:exploit:0": 0.625,
+                "opp-counter-reserve_def-indirect_front": 1.0,
+                "race_junction|fast_breach:exploit:1": 0.375,
+                "race_junction|slow_breach:exploit:1": 0.625
+              },
+              "action_success_probability": {
+                "attack_deep|fast_breach:exploit:2": 0.375,
+                "attack_deep|slow_breach:exploit:2": 0.625,
+                "breach": 1.0,
+                "move_exploit|fast_breach:exploit:0": 0.375,
+                "move_exploit|slow_breach:exploit:0": 0.625,
+                "opp-counter-reserve_def-indirect_front": 0.0,
+                "race_junction|fast_breach:exploit:1": 0.375,
+                "race_junction|slow_breach:exploit:1": 0.625
+              },
+              "all_objectives_control_probability": 1.0,
+              "boundaries": [
+                "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+                "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+                "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+                "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+                "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+                "CONDITIONAL_ACTIONS_USE_OBSERVED_SAME_TRAJECTORY_STATE_WITH_FAIL_CLOSED_PREDICATES",
+                "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+                "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+              ],
+              "mean_action_end_hour": {
+                "attack_deep|fast_breach:exploit:2": 565.016201804758,
+                "attack_deep|slow_breach:exploit:2": 587.516201804758,
+                "breach": 255.625,
+                "move_exploit|fast_breach:exploit:0": 307.05735575608423,
+                "move_exploit|slow_breach:exploit:0": 332.94068908941756,
+                "opp-counter-reserve_def-indirect_front": 321.59375,
+                "race_junction|fast_breach:exploit:1": 336.05735575608423,
+                "race_junction|slow_breach:exploit:1": 361.94068908941756
+              },
+              "mean_attacker_equipment_ic_loss": 139.1400259116626,
+              "mean_attacker_manpower_loss": 2421.032445623106,
+              "mean_attacker_org_fraction": 0.7817623695388349,
+              "mean_attacker_strength_fraction": 0.9654453804347819,
+              "mean_completion_hour_on_success": 579.078701804758,
+              "mean_defender_equipment_ic_loss": 186.11151879389814,
+              "mean_defender_manpower_loss": 3830.70376975417,
+              "mean_objective_value_controlled": 8.0,
+              "mean_surviving_attacker_divisions": 8.0,
+              "objective_by_horizon_probability": 0.84375,
+              "objective_control_probability": 1.0,
+              "objective_segment": "deep",
+              "plan_id": "uk-1939-contingent-operational|fast_breach=exploit|slow_breach=exploit|opp-counter-reserve_def-indirect_front",
+              "race_attacker_first_probability": {
+                "race_junction|fast_breach:exploit:1": 0.375,
+                "race_junction|slow_breach:exploit:1": 0.625
+              },
+              "race_defender_first_probability": {
+                "race_junction|fast_breach:exploit:1": 0.0,
+                "race_junction|slow_breach:exploit:1": 0.0
+              },
+              "replacement_demand_mean": {
+                "attacker_equipment_ic": 139.1400259116626,
+                "attacker_manpower": 2421.032445623106,
+                "defender_equipment_ic": 186.11151879389814,
+                "defender_manpower": 3830.70376975417
+              },
+              "runs": 32,
+              "seed_start": 20000,
+              "segment_control_probability": {
+                "deep": 1.0,
+                "indirect_front": 1.0,
+                "junction": 1.0,
+                "reserve_base": 0.0,
+                "staging": 1.0
+              },
+              "status": "PERSISTENT_MULTI_SEGMENT_CONTINGENT_THEATRE_MONTE_CARLO",
+              "supply_hub_control_probability": {
+                "junction": 1.0
+              }
+            },
+            "variant_id": "opp-counter-reserve_def-indirect_front"
+          }
+        ]
+      },
+      {
+        "branch_choices": {
+          "fast_breach": "exploit",
+          "slow_breach": "halt"
+        },
+        "conditional_actions": [
+          {
+            "action_id": "move_exploit|fast_breach:exploit:0",
+            "from": "staging",
+            "group_ids": [
+              "exploit"
+            ],
+            "kind": "move",
+            "stop_on_failure": false,
+            "to": "indirect_front",
+            "when": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "action_id": "breach",
+                      "kind": "action_success",
+                      "operator": "eq",
+                      "value": true
+                    },
+                    {
+                      "action_id": "breach",
+                      "kind": "action_end_hour",
+                      "operator": "le",
+                      "value": 255.0
+                    }
+                  ]
+                },
+                {
+                  "kind": "segment_controller",
+                  "operator": "eq",
+                  "segment_id": "indirect_front",
+                  "value": "attacker"
+                }
+              ]
+            }
+          },
+          {
+            "action_id": "race_junction|fast_breach:exploit:1",
+            "attacker_from": "indirect_front",
+            "attacker_group_ids": [
+              "exploit"
+            ],
+            "defender_group_ids": [
+              "reserve_def"
+            ],
+            "defender_response_delay_hours": 10.0,
+            "kind": "race",
+            "max_battle_hours": 480,
+            "stop_on_failure": false,
+            "target_segment": "junction",
+            "when": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "action_id": "breach",
+                      "kind": "action_success",
+                      "operator": "eq",
+                      "value": true
+                    },
+                    {
+                      "action_id": "breach",
+                      "kind": "action_end_hour",
+                      "operator": "le",
+                      "value": 255.0
+                    }
+                  ]
+                },
+                {
+                  "kind": "segment_controller",
+                  "operator": "eq",
+                  "segment_id": "indirect_front",
+                  "value": "attacker"
+                }
+              ]
+            }
+          },
+          {
+            "action_id": "attack_deep|fast_breach:exploit:2",
+            "attacker_group_ids": [
+              "exploit"
+            ],
+            "auto_retreat": true,
+            "include_approach_movement": true,
+            "kind": "attack",
+            "max_battle_hours": 480,
+            "stop_on_failure": false,
+            "target_segment": "deep",
+            "when": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "action_id": "breach",
+                      "kind": "action_success",
+                      "operator": "eq",
+                      "value": true
+                    },
+                    {
+                      "action_id": "breach",
+                      "kind": "action_end_hour",
+                      "operator": "le",
+                      "value": 255.0
+                    }
+                  ]
+                },
+                {
+                  "kind": "segment_controller",
+                  "operator": "eq",
+                  "segment_id": "junction",
+                  "value": "attacker"
+                }
+              ]
+            }
+          }
+        ],
+        "failed_constraints": [],
+        "feasible": true,
+        "policy_id": "fast_breach=exploit|slow_breach=halt",
+        "robust_metrics": {
+          "deep_by_600h": 0.344,
+          "equipment_ic_loss": 114.0,
+          "manpower_loss": 2266.3,
+          "objective_value": 3.625
+        },
+        "variants": [
+          {
+            "failed_constraints": [],
+            "metrics": {
+              "deep_by_600h": 0.375,
+              "equipment_ic_loss": 111.7,
+              "manpower_loss": 2184.3,
+              "objective_value": 3.625
+            },
+            "result": {
+              "action_applicable_probability": {
+                "attack_deep|fast_breach:exploit:2": 0.375,
+                "breach": 1.0,
+                "move_exploit|fast_breach:exploit:0": 0.375,
+                "race_junction|fast_breach:exploit:1": 0.375
+              },
+              "action_success_probability": {
+                "attack_deep|fast_breach:exploit:2": 0.375,
+                "breach": 1.0,
+                "move_exploit|fast_breach:exploit:0": 0.375,
+                "race_junction|fast_breach:exploit:1": 0.375
+              },
+              "all_objectives_control_probability": 0.375,
+              "boundaries": [
+                "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+                "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+                "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+                "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+                "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+                "CONDITIONAL_ACTIONS_USE_OBSERVED_SAME_TRAJECTORY_STATE_WITH_FAIL_CLOSED_PREDICATES",
+                "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+                "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+              ],
+              "mean_action_end_hour": {
+                "attack_deep|fast_breach:exploit:2": 545.766201804758,
+                "breach": 255.625,
+                "move_exploit|fast_breach:exploit:0": 239.7240224227509,
+                "race_junction|fast_breach:exploit:1": 310.80735575608423
+              },
+              "mean_attacker_equipment_ic_loss": 111.69072731794047,
+              "mean_attacker_manpower_loss": 2184.3283472989838,
+              "mean_attacker_org_fraction": 0.8002459989381069,
+              "mean_attacker_strength_fraction": 0.9683499999999992,
+              "mean_completion_hour_on_success": 545.766201804758,
+              "mean_defender_equipment_ic_loss": 104.86329546202808,
+              "mean_defender_manpower_loss": 2158.3845204126424,
+              "mean_objective_value_controlled": 3.625,
+              "mean_surviving_attacker_divisions": 8.0,
+              "objective_by_horizon_probability": 0.375,
+              "objective_control_probability": 0.375,
+              "objective_segment": "deep",
+              "plan_id": "uk-1939-contingent-operational|fast_breach=exploit|slow_breach=halt|hold",
+              "race_attacker_first_probability": {
+                "race_junction|fast_breach:exploit:1": 0.375
+              },
+              "race_defender_first_probability": {
+                "race_junction|fast_breach:exploit:1": 0.0
+              },
+              "replacement_demand_mean": {
+                "attacker_equipment_ic": 111.69072731794047,
+                "attacker_manpower": 2184.3283472989838,
+                "defender_equipment_ic": 104.86329546202808,
+                "defender_manpower": 2158.3845204126424
+              },
+              "runs": 32,
+              "seed_start": 20000,
+              "segment_control_probability": {
+                "deep": 0.375,
+                "indirect_front": 1.0,
+                "junction": 0.375,
+                "reserve_base": 0.0,
+                "staging": 1.0
+              },
+              "status": "PERSISTENT_MULTI_SEGMENT_CONTINGENT_THEATRE_MONTE_CARLO",
+              "supply_hub_control_probability": {
+                "junction": 0.375
+              }
+            },
+            "variant_id": "hold"
+          },
+          {
+            "failed_constraints": [],
+            "metrics": {
+              "deep_by_600h": 0.344,
+              "equipment_ic_loss": 114.0,
+              "manpower_loss": 2266.3,
+              "objective_value": 3.625
+            },
+            "result": {
+              "action_applicable_probability": {
+                "attack_deep|fast_breach:exploit:2": 0.375,
+                "breach": 1.0,
+                "move_exploit|fast_breach:exploit:0": 0.375,
+                "opp-counter-reserve_def-indirect_front": 1.0,
+                "race_junction|fast_breach:exploit:1": 0.375
+              },
+              "action_success_probability": {
+                "attack_deep|fast_breach:exploit:2": 0.375,
+                "breach": 1.0,
+                "move_exploit|fast_breach:exploit:0": 0.375,
+                "opp-counter-reserve_def-indirect_front": 0.0,
+                "race_junction|fast_breach:exploit:1": 0.375
+              },
+              "all_objectives_control_probability": 0.375,
+              "boundaries": [
+                "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+                "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+                "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+                "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+                "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+                "CONDITIONAL_ACTIONS_USE_OBSERVED_SAME_TRAJECTORY_STATE_WITH_FAIL_CLOSED_PREDICATES",
+                "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+                "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+              ],
+              "mean_action_end_hour": {
+                "attack_deep|fast_breach:exploit:2": 565.016201804758,
+                "breach": 255.625,
+                "move_exploit|fast_breach:exploit:0": 307.05735575608423,
+                "opp-counter-reserve_def-indirect_front": 321.59375,
+                "race_junction|fast_breach:exploit:1": 336.05735575608423
+              },
+              "mean_attacker_equipment_ic_loss": 113.95047299631452,
+              "mean_attacker_manpower_loss": 2266.3447082813336,
+              "mean_attacker_org_fraction": 0.792580194554005,
+              "mean_attacker_strength_fraction": 0.9670954386645954,
+              "mean_completion_hour_on_success": 565.016201804758,
+              "mean_defender_equipment_ic_loss": 155.42553613366985,
+              "mean_defender_manpower_loss": 3199.0990726514483,
+              "mean_objective_value_controlled": 3.625,
+              "mean_surviving_attacker_divisions": 8.0,
+              "objective_by_horizon_probability": 0.34375,
+              "objective_control_probability": 0.375,
+              "objective_segment": "deep",
+              "plan_id": "uk-1939-contingent-operational|fast_breach=exploit|slow_breach=halt|opp-counter-reserve_def-indirect_front",
+              "race_attacker_first_probability": {
+                "race_junction|fast_breach:exploit:1": 0.375
+              },
+              "race_defender_first_probability": {
+                "race_junction|fast_breach:exploit:1": 0.0
+              },
+              "replacement_demand_mean": {
+                "attacker_equipment_ic": 113.95047299631452,
+                "attacker_manpower": 2266.3447082813336,
+                "defender_equipment_ic": 155.42553613366985,
+                "defender_manpower": 3199.0990726514483
+              },
+              "runs": 32,
+              "seed_start": 20000,
+              "segment_control_probability": {
+                "deep": 0.375,
+                "indirect_front": 1.0,
+                "junction": 0.375,
+                "reserve_base": 0.0,
+                "staging": 1.0
+              },
+              "status": "PERSISTENT_MULTI_SEGMENT_CONTINGENT_THEATRE_MONTE_CARLO",
+              "supply_hub_control_probability": {
+                "junction": 0.375
+              }
+            },
+            "variant_id": "opp-counter-reserve_def-indirect_front"
+          }
+        ]
+      },
+      {
+        "branch_choices": {
+          "fast_breach": "halt",
+          "slow_breach": "exploit"
+        },
+        "conditional_actions": [
+          {
+            "action_id": "move_exploit|slow_breach:exploit:0",
+            "from": "staging",
+            "group_ids": [
+              "exploit"
+            ],
+            "kind": "move",
+            "stop_on_failure": false,
+            "to": "indirect_front",
+            "when": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "action_id": "breach",
+                      "kind": "action_success",
+                      "operator": "eq",
+                      "value": true
+                    },
+                    {
+                      "action_id": "breach",
+                      "kind": "action_end_hour",
+                      "operator": "gt",
+                      "value": 255.0
+                    }
+                  ]
+                },
+                {
+                  "kind": "segment_controller",
+                  "operator": "eq",
+                  "segment_id": "indirect_front",
+                  "value": "attacker"
+                }
+              ]
+            }
+          },
+          {
+            "action_id": "race_junction|slow_breach:exploit:1",
+            "attacker_from": "indirect_front",
+            "attacker_group_ids": [
+              "exploit"
+            ],
+            "defender_group_ids": [
+              "reserve_def"
+            ],
+            "defender_response_delay_hours": 10.0,
+            "kind": "race",
+            "max_battle_hours": 480,
+            "stop_on_failure": false,
+            "target_segment": "junction",
+            "when": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "action_id": "breach",
+                      "kind": "action_success",
+                      "operator": "eq",
+                      "value": true
+                    },
+                    {
+                      "action_id": "breach",
+                      "kind": "action_end_hour",
+                      "operator": "gt",
+                      "value": 255.0
+                    }
+                  ]
+                },
+                {
+                  "kind": "segment_controller",
+                  "operator": "eq",
+                  "segment_id": "indirect_front",
+                  "value": "attacker"
+                }
+              ]
+            }
+          },
+          {
+            "action_id": "attack_deep|slow_breach:exploit:2",
+            "attacker_group_ids": [
+              "exploit"
+            ],
+            "auto_retreat": true,
+            "include_approach_movement": true,
+            "kind": "attack",
+            "max_battle_hours": 480,
+            "stop_on_failure": false,
+            "target_segment": "deep",
+            "when": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "action_id": "breach",
+                      "kind": "action_success",
+                      "operator": "eq",
+                      "value": true
+                    },
+                    {
+                      "action_id": "breach",
+                      "kind": "action_end_hour",
+                      "operator": "gt",
+                      "value": 255.0
+                    }
+                  ]
+                },
+                {
+                  "kind": "segment_controller",
+                  "operator": "eq",
+                  "segment_id": "junction",
+                  "value": "attacker"
+                }
+              ]
+            }
+          }
+        ],
+        "failed_constraints": [],
+        "feasible": true,
+        "policy_id": "fast_breach=halt|slow_breach=exploit",
+        "robust_metrics": {
+          "deep_by_600h": 0.344,
+          "equipment_ic_loss": 124.9,
+          "manpower_loss": 2333.6,
+          "objective_value": 5.375
+        },
+        "variants": [
+          {
+            "failed_constraints": [],
+            "metrics": {
+              "deep_by_600h": 0.625,
+              "equipment_ic_loss": 124.8,
+              "manpower_loss": 2264.7,
+              "objective_value": 5.375
+            },
+            "result": {
+              "action_applicable_probability": {
+                "attack_deep|slow_breach:exploit:2": 0.625,
+                "breach": 1.0,
+                "move_exploit|slow_breach:exploit:0": 0.625,
+                "race_junction|slow_breach:exploit:1": 0.625
+              },
+              "action_success_probability": {
+                "attack_deep|slow_breach:exploit:2": 0.625,
+                "breach": 1.0,
+                "move_exploit|slow_breach:exploit:0": 0.625,
+                "race_junction|slow_breach:exploit:1": 0.625
+              },
+              "all_objectives_control_probability": 0.625,
+              "boundaries": [
+                "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+                "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+                "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+                "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+                "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+                "CONDITIONAL_ACTIONS_USE_OBSERVED_SAME_TRAJECTORY_STATE_WITH_FAIL_CLOSED_PREDICATES",
+                "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+                "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+              ],
+              "mean_action_end_hour": {
+                "attack_deep|slow_breach:exploit:2": 564.3162018047581,
+                "breach": 255.625,
+                "move_exploit|slow_breach:exploit:0": 267.7906890894175,
+                "race_junction|slow_breach:exploit:1": 339.94068908941756
+              },
+              "mean_attacker_equipment_ic_loss": 124.7713029310734,
+              "mean_attacker_manpower_loss": 2264.6554833749333,
+              "mean_attacker_org_fraction": 0.7952064362105583,
+              "mean_attacker_strength_fraction": 0.9674931482919248,
+              "mean_completion_hour_on_success": 564.3162018047581,
+              "mean_defender_equipment_ic_loss": 130.01920975087796,
+              "mean_defender_manpower_loss": 2676.1647003950834,
+              "mean_objective_value_controlled": 5.375,
+              "mean_surviving_attacker_divisions": 8.0,
+              "objective_by_horizon_probability": 0.625,
+              "objective_control_probability": 0.625,
+              "objective_segment": "deep",
+              "plan_id": "uk-1939-contingent-operational|fast_breach=halt|slow_breach=exploit|hold",
+              "race_attacker_first_probability": {
+                "race_junction|slow_breach:exploit:1": 0.625
+              },
+              "race_defender_first_probability": {
+                "race_junction|slow_breach:exploit:1": 0.0
+              },
+              "replacement_demand_mean": {
+                "attacker_equipment_ic": 124.7713029310734,
+                "attacker_manpower": 2264.6554833749333,
+                "defender_equipment_ic": 130.01920975087796,
+                "defender_manpower": 2676.1647003950834
+              },
+              "runs": 32,
+              "seed_start": 20000,
+              "segment_control_probability": {
+                "deep": 0.625,
+                "indirect_front": 1.0,
+                "junction": 0.625,
+                "reserve_base": 0.0,
+                "staging": 1.0
+              },
+              "status": "PERSISTENT_MULTI_SEGMENT_CONTINGENT_THEATRE_MONTE_CARLO",
+              "supply_hub_control_probability": {
+                "junction": 0.625
+              }
+            },
+            "variant_id": "hold"
+          },
+          {
+            "failed_constraints": [],
+            "metrics": {
+              "deep_by_600h": 0.344,
+              "equipment_ic_loss": 124.9,
+              "manpower_loss": 2333.6,
+              "objective_value": 5.375
+            },
+            "result": {
+              "action_applicable_probability": {
+                "attack_deep|slow_breach:exploit:2": 0.625,
+                "breach": 1.0,
+                "move_exploit|slow_breach:exploit:0": 0.625,
+                "opp-counter-reserve_def-indirect_front": 1.0,
+                "race_junction|slow_breach:exploit:1": 0.625
+              },
+              "action_success_probability": {
+                "attack_deep|slow_breach:exploit:2": 0.625,
+                "breach": 1.0,
+                "move_exploit|slow_breach:exploit:0": 0.625,
+                "opp-counter-reserve_def-indirect_front": 0.0,
+                "race_junction|slow_breach:exploit:1": 0.625
+              },
+              "all_objectives_control_probability": 0.625,
+              "boundaries": [
+                "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+                "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+                "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+                "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+                "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+                "CONDITIONAL_ACTIONS_USE_OBSERVED_SAME_TRAJECTORY_STATE_WITH_FAIL_CLOSED_PREDICATES",
+                "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+                "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+              ],
+              "mean_action_end_hour": {
+                "attack_deep|slow_breach:exploit:2": 595.666201804758,
+                "breach": 255.625,
+                "move_exploit|slow_breach:exploit:0": 332.94068908941756,
+                "opp-counter-reserve_def-indirect_front": 321.59375,
+                "race_junction|slow_breach:exploit:1": 361.94068908941756
+              },
+              "mean_attacker_equipment_ic_loss": 124.89851032226389,
+              "mean_attacker_manpower_loss": 2333.576037395258,
+              "mean_attacker_org_fraction": 0.7881488815989078,
+              "mean_attacker_strength_fraction": 0.9663782802795022,
+              "mean_completion_hour_on_success": 595.666201804758,
+              "mean_defender_equipment_ic_loss": 167.65897470368742,
+              "mean_defender_manpower_loss": 3450.8979916593503,
+              "mean_objective_value_controlled": 5.375,
+              "mean_surviving_attacker_divisions": 8.0,
+              "objective_by_horizon_probability": 0.34375,
+              "objective_control_probability": 0.625,
+              "objective_segment": "deep",
+              "plan_id": "uk-1939-contingent-operational|fast_breach=halt|slow_breach=exploit|opp-counter-reserve_def-indirect_front",
+              "race_attacker_first_probability": {
+                "race_junction|slow_breach:exploit:1": 0.625
+              },
+              "race_defender_first_probability": {
+                "race_junction|slow_breach:exploit:1": 0.0
+              },
+              "replacement_demand_mean": {
+                "attacker_equipment_ic": 124.89851032226389,
+                "attacker_manpower": 2333.576037395258,
+                "defender_equipment_ic": 167.65897470368742,
+                "defender_manpower": 3450.8979916593503
+              },
+              "runs": 32,
+              "seed_start": 20000,
+              "segment_control_probability": {
+                "deep": 0.625,
+                "indirect_front": 1.0,
+                "junction": 0.625,
+                "reserve_base": 0.0,
+                "staging": 1.0
+              },
+              "status": "PERSISTENT_MULTI_SEGMENT_CONTINGENT_THEATRE_MONTE_CARLO",
+              "supply_hub_control_probability": {
+                "junction": 0.625
+              }
+            },
+            "variant_id": "opp-counter-reserve_def-indirect_front"
+          }
+        ]
+      },
+      {
+        "branch_choices": {
+          "fast_breach": "halt",
+          "slow_breach": "halt"
+        },
+        "conditional_actions": [],
+        "failed_constraints": [],
+        "feasible": true,
+        "policy_id": "fast_breach=halt|slow_breach=halt",
+        "robust_metrics": {
+          "deep_by_600h": 0.0,
+          "equipment_ic_loss": 97.4,
+          "manpower_loss": 2164.6,
+          "objective_value": 1.0
+        },
+        "variants": [
+          {
+            "failed_constraints": [],
+            "metrics": {
+              "deep_by_600h": 0.0,
+              "equipment_ic_loss": 93.1,
+              "manpower_loss": 2070.5,
+              "objective_value": 1.0
+            },
+            "result": {
+              "action_applicable_probability": {
+                "breach": 1.0
+              },
+              "action_success_probability": {
+                "breach": 1.0
+              },
+              "all_objectives_control_probability": 0.0,
+              "boundaries": [
+                "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+                "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+                "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+                "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+                "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+                "CONDITIONAL_ACTIONS_USE_OBSERVED_SAME_TRAJECTORY_STATE_WITH_FAIL_CLOSED_PREDICATES",
+                "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+                "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+              ],
+              "mean_action_end_hour": {
+                "breach": 255.625
+              },
+              "mean_attacker_equipment_ic_loss": 93.14946696192781,
+              "mean_attacker_manpower_loss": 2070.467429577465,
+              "mean_attacker_org_fraction": 0.8080438008191748,
+              "mean_attacker_strength_fraction": 0.9695645574534152,
+              "mean_completion_hour_on_success": null,
+              "mean_defender_equipment_ic_loss": 68.23487225636522,
+              "mean_defender_manpower_loss": 1404.4675153643545,
+              "mean_objective_value_controlled": 1.0,
+              "mean_surviving_attacker_divisions": 8.0,
+              "objective_by_horizon_probability": 0.0,
+              "objective_control_probability": 0.0,
+              "objective_segment": "deep",
+              "plan_id": "uk-1939-contingent-operational|fast_breach=halt|slow_breach=halt|hold",
+              "race_attacker_first_probability": {},
+              "race_defender_first_probability": {},
+              "replacement_demand_mean": {
+                "attacker_equipment_ic": 93.14946696192781,
+                "attacker_manpower": 2070.467429577465,
+                "defender_equipment_ic": 68.23487225636522,
+                "defender_manpower": 1404.4675153643545
+              },
+              "runs": 32,
+              "seed_start": 20000,
+              "segment_control_probability": {
+                "deep": 0.0,
+                "indirect_front": 1.0,
+                "junction": 0.0,
+                "reserve_base": 0.0,
+                "staging": 1.0
+              },
+              "status": "PERSISTENT_MULTI_SEGMENT_CONTINGENT_THEATRE_MONTE_CARLO",
+              "supply_hub_control_probability": {
+                "junction": 0.0
+              }
+            },
+            "variant_id": "hold"
+          },
+          {
+            "failed_constraints": [],
+            "metrics": {
+              "deep_by_600h": 0.0,
+              "equipment_ic_loss": 97.4,
+              "manpower_loss": 2164.6,
+              "objective_value": 1.0
+            },
+            "result": {
+              "action_applicable_probability": {
+                "breach": 1.0,
+                "opp-counter-reserve_def-indirect_front": 1.0
+              },
+              "action_success_probability": {
+                "breach": 1.0,
+                "opp-counter-reserve_def-indirect_front": 0.0
+              },
+              "all_objectives_control_probability": 0.0,
+              "boundaries": [
+                "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+                "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+                "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+                "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+                "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+                "CONDITIONAL_ACTIONS_USE_OBSERVED_SAME_TRAJECTORY_STATE_WITH_FAIL_CLOSED_PREDICATES",
+                "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+                "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+              ],
+              "mean_action_end_hour": {
+                "breach": 255.625,
+                "opp-counter-reserve_def-indirect_front": 321.59375
+              },
+              "mean_attacker_equipment_ic_loss": 97.38529959837147,
+              "mean_attacker_manpower_loss": 2164.618838028169,
+              "mean_attacker_org_fraction": 0.7994575515776701,
+              "mean_attacker_strength_fraction": 0.968180551242235,
+              "mean_completion_hour_on_success": null,
+              "mean_defender_equipment_ic_loss": 136.89302172958733,
+              "mean_defender_manpower_loss": 2817.647278314311,
+              "mean_objective_value_controlled": 1.0,
+              "mean_surviving_attacker_divisions": 8.0,
+              "objective_by_horizon_probability": 0.0,
+              "objective_control_probability": 0.0,
+              "objective_segment": "deep",
+              "plan_id": "uk-1939-contingent-operational|fast_breach=halt|slow_breach=halt|opp-counter-reserve_def-indirect_front",
+              "race_attacker_first_probability": {},
+              "race_defender_first_probability": {},
+              "replacement_demand_mean": {
+                "attacker_equipment_ic": 97.38529959837147,
+                "attacker_manpower": 2164.618838028169,
+                "defender_equipment_ic": 136.89302172958733,
+                "defender_manpower": 2817.647278314311
+              },
+              "runs": 32,
+              "seed_start": 20000,
+              "segment_control_probability": {
+                "deep": 0.0,
+                "indirect_front": 1.0,
+                "junction": 0.0,
+                "reserve_base": 0.0,
+                "staging": 1.0
+              },
+              "status": "PERSISTENT_MULTI_SEGMENT_CONTINGENT_THEATRE_MONTE_CARLO",
+              "supply_hub_control_probability": {
+                "junction": 0.0
+              }
+            },
+            "variant_id": "opp-counter-reserve_def-indirect_front"
+          }
+        ]
+      }
+    ],
+    "frontier_policy_ids": [
+      "fast_breach=exploit|slow_breach=exploit",
+      "fast_breach=exploit|slow_breach=halt",
+      "fast_breach=halt|slow_breach=exploit",
+      "fast_breach=halt|slow_breach=halt"
+    ],
+    "metrics": [
+      {
+        "metric_id": "deep_by_600h",
+        "null_value": null,
+        "path": "objective_by_horizon_probability",
+        "precision": 3,
+        "sense": "maximize"
+      },
+      {
+        "metric_id": "objective_value",
+        "null_value": null,
+        "path": "mean_objective_value_controlled",
+        "precision": 3,
+        "sense": "maximize"
+      },
+      {
+        "metric_id": "manpower_loss",
+        "null_value": null,
+        "path": "mean_attacker_manpower_loss",
+        "precision": 1,
+        "sense": "minimize"
+      },
+      {
+        "metric_id": "equipment_ic_loss",
+        "null_value": null,
+        "path": "mean_attacker_equipment_ic_loss",
+        "precision": 1,
+        "sense": "minimize"
+      }
+    ],
+    "opponent_variants": [
+      "hold",
+      "opp-counter-reserve_def-indirect_front"
+    ],
+    "policies_evaluated": 4,
+    "search_id": "uk-1939-contingent-operational",
+    "status": "CONTINGENT_OPERATIONAL_POLICY_ROBUST_PARETO_SEARCH"
+  },
+  "status": "CONTINGENT_OPERATIONAL_AND_OPPONENT_RESPONSE_ACCEPTANCE"
+}
+

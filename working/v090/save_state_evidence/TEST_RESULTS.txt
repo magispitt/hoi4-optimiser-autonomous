@@ -1,0 +1,51 @@
+HOI4 v0.90 Save & State Existing-Evidence Release — validation results
+
+Certified baseline:
+  v089dateturn-db55ea810ebe06c4e8ca1891452c71d142c9bb4a14e58841e2a121aca438167d
+
+Fresh four-save decoder reproduction:
+  pinned Rakaly executable SHA-256:
+    ac5c51bbca8881fef47c37b0c98407329ea5d08dbf5b1f6f3d6d9cd1aa167a5e
+  pre-midnight melt:
+    a783c3bfa9abd68037b67c70f4850c221290d588b254f9649a81d3d4ff3e8c88
+  midnight melt:
+    e28f46d6c834c07d8ab664c72b70dfc7d522d7627097d89e518ca0c9f6eb4b7b
+  post +1h melt:
+    d35122b560525f63206ff2cb0655e4bb701db28438d2969454fad2afa395cabf
+  post +2h melt:
+    4409cf0455f9fad509b9d05977e95f19089e3eddc3c8571951febdd5c2e083db
+  each decoder exit 1 contained only the certified unresolved token IDs:
+    0x0000, 0x3f75, 0x49d0
+  RESULT: PASS
+
+Deterministic evidence-release tests:
+  python -m pytest -q test_v090_evidence_release.py
+  9 passed in 0.07s
+  RESULT: PASS
+
+Python compilation:
+  v090_save_evidence_extract.py
+  v090_evidence_diff.py
+  test_v090_evidence_release.py
+  RESULT: PASS
+
+Generic extractor smoke test on certified UK midnight save:
+  Campaign complete-source payload files reconstructed/hash-verified: 572
+  military lines extracted: 15
+  efficiency slots extracted: 2250
+  raw save SHA-256 reproduced:
+    9d98fb58837ce881ae5ec6d4e9c2ed86e85ff759edca0479cd4f88da56402bd3
+  melt SHA-256 reproduced:
+    e28f46d6c834c07d8ab664c72b70dfc7d522d7627097d89e518ca0c9f6eb4b7b
+  RESULT: PASS
+
+Generic differential smoke test, midnight -> post +1h:
+  changed paths: 2323
+  changed MIL efficiency slots: 2243
+  MIL progress lines changed: 15
+  MIL saved-speed lines changed: 0
+  RESULT: PASS
+
+No gameplay save was newly captured.
+No certified Project file was modified.
+No Macro equation or Campaign transition was changed.

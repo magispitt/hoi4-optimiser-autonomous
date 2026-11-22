@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "schema_version": 1,
+  "version": "0.1.0",
+  "game_version": "1.19.2",
+  "effective_date": "1936-01-01",
+  "enabled_dlcs": [
+    "Together for Victory"
+  ],
+  "countries": [
+    "CAN",
+    "ENG"
+  ],
+  "technology_sharing_group": "commonwealth_research",
+  "common_source_set_sha256": "d4ca903ff9f9d655d3d78cce321fa5f072ce40c91269dac5ba91d9e8a852d150",
+  "context_source_sha256": "79cb4d21843b38c234e9e4d1a4a62216adf8a09ff7e7723b33cf9c8df14170b7",
+  "relationship_source_sha256": "1efa84360678ee269a45f27c736da891e823e2ae8303906293e1e89948c4ecc5",
+  "fingerprint": "startingrelationships-62c7ce2f7f70de60ada381de",
+  "eligibility": {
+    "country_tag": "CAN",
+    "group_id": "commonwealth_research",
+    "eligible": true,
+    "proven_conditions": [
+      "explicit_source_membership",
+      "is_in_faction_with:ENG",
+      "compare_autonomy_state:>:autonomy_puppet"
+    ]
+  },
+  "source_locations": {
+    "faction_template": "common/factions/templates/allies.txt:2",
+    "faction_creation": "history/countries/ENG - Britain.txt:605",
+    "eng_faction_membership": "history/countries/ENG - Britain.txt:615",
+    "can_faction_membership": "history/countries/ENG - Britain.txt:617",
+    "can_subject_autonomy": "history/countries/ENG - Britain.txt:269",
+    "eng_group_membership": "history/countries/ENG - Britain.txt:330",
+    "can_group_membership": "history/countries/CAN - Canada.txt:170",
+    "group_definition": "common/technology_sharing/00_tech_sharing_groups.txt:2",
+    "faction_condition": "common/technology_sharing/00_tech_sharing_groups.txt:12",
+    "autonomy_condition": "common/technology_sharing/00_tech_sharing_groups.txt:13",
+    "dominion_definition": "common/autonomous_states/dominion.txt:1",
+    "puppet_definition": "common/autonomous_states/puppet.txt:1"
+  },
+  "boundary": "RELATIONSHIP_PROVENANCE_ONLY_NO_RESEARCH_SHARING_ARITHMETIC_OR_DYNAMIC_RELATIONSHIP_TRANSITIONS"
+}

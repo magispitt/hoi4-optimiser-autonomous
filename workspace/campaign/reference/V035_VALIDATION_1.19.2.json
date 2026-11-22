@@ -1,0 +1,27 @@
+
+
+{
+  "game_version": "1.19.2",
+  "orchestrator_version": "0.35.0",
+  "status": "ROLLING_STATE_AWARE_CAPITAL_AND_PRODUCTION_REALLOCATION_SEARCH",
+  "portable_tests_expected": 148,
+  "project_source_tests_opt_in": 15,
+  "acceptance": {
+    "fingerprint": "rollingcapitalaccept-556911cbae0f8db186d4",
+    "window": "1936-01-01 -> 1937-12-31",
+    "candidate_states": [126],
+    "completed_building_depth": 3,
+    "depth_children": [3, 18, 54],
+    "terminal_rows": 54,
+    "pareto_rows": 40,
+    "production_reallocation_after_first_completion": true
+  },
+  "boundaries": [
+    "Limited Rearmament and Improved-Light research chronology are frozen from the validated v0.32 prefix.",
+    "Greater London is the only site in the v0.35 heavy acceptance; v0.34 retains multi-state placement validation.",
+    "One construction order is active at a time and Macro v0.5 determines each exact completion date.",
+    "Production reallocation is generated only after the first building completion in the frozen acceptance.",
+    "Macro/research/specialist executable-validation boundaries remain unchanged."
+  ]
+}
+

@@ -1,0 +1,472 @@
+{
+  "audit": {
+    "all_nodes_roundtrip": true,
+    "exact_boundary_state_count": 2,
+    "exact_state_cache_hits": 0,
+    "exact_state_cache_misses": 3,
+    "final_future_state_count": 1,
+    "final_horizon": "1936-12-31",
+    "final_merge_groups": {
+      "3134ecbe3b52640b4e49003f9f6fcd6db0e3341b803e7bb3298b67f647b5449f": [
+        "recursivecheckpointpath-9ab5fa44c7a83c04779bc8f0"
+      ]
+    },
+    "fresh_replan_boundaries": 2,
+    "maximum_replan_depth_reached": 2,
+    "portfolios_enumerated": 3,
+    "root_checkpoint_date": "1936-04-23",
+    "segment_evaluations": 3,
+    "unique_expanded_owner_states": 3
+  },
+  "boundary": "EXACT WITHIN EACH REGENERATED CHECKPOINT ACTION UNIVERSE; FUTURE REPRESENTED CONSTRUCTION COMPLETIONS BECOME NEXT-DAY FRESH-REPLAN BOUNDARIES; EXACTLY ONE PENDING NEW MIL MAY BRANCH THROUGH THE EXISTING V0.58 OWNER; COMPLETE PLAYALONGOWNERSTATE FINGERPRINTS ARE REUSED AS EXACT SUBTREE CACHE KEYS; SIMULTANEOUS EARLIER START-OF-DAY FOCUS DECISIONS FAIL CLOSED; DOCKYARD ALLOCATION RETAINS THE EXISTING PRODUCTION-AWARE OWNER BOUNDARY",
+  "candidates": [
+    {
+      "fingerprint": "recursivecheckpointcandidate-075118b7124eefa79df6708f",
+      "leaf": {
+        "branch_node_fingerprint": "unifiedbranchnode-78a53b2272562321a2e1d8a3",
+        "choice_id": "construction:industrial_complex:state121",
+        "choice_payload": {
+          "building_id": "industrial_complex",
+          "infrastructure_level": 4,
+          "order_id": "autonomous-industrial_complex-state121",
+          "quantity": 1,
+          "start_date": "1936-11-23",
+          "state_id": 121
+        },
+        "construction_history": [
+          {
+            "building_id": "industrial_complex",
+            "order_id": "unified-construction-01-industrial_complex-state119",
+            "start_date": "1936-01-01",
+            "state_id": 119
+          },
+          {
+            "building_id": "industrial_complex",
+            "order_id": "unified-construction-02-industrial_complex-state120",
+            "start_date": "1936-04-23",
+            "state_id": 120
+          },
+          {
+            "building_id": "industrial_complex",
+            "order_id": "unified-construction-03-industrial_complex-state121",
+            "start_date": "1936-08-26",
+            "state_id": 121
+          },
+          {
+            "building_id": "industrial_complex",
+            "order_id": "unified-construction-04-industrial_complex-state121",
+            "start_date": "1936-11-23",
+            "state_id": 121
+          }
+        ],
+        "end_date": "1936-12-31",
+        "fingerprint": "unifiedbranchcandidate-547d5d1c702a98193eef38c2",
+        "focus_history": [
+          "ENG_a_change_in_course",
+          "limited_rearmament_focus",
+          "ENG_expand_the_secret_intelligence_service_focus",
+          "ENG_motorized_focus",
+          "ENG_tank_focus"
+        ],
+        "force_continuation_sha256": "e29ff155bf9726cb2cf925a1feaecdc0124d2748ff74035874165917f226b723",
+        "future_state_sha256": "3134ecbe3b52640b4e49003f9f6fcd6db0e3341b803e7bb3298b67f647b5449f",
+        "macro_continuation_sha256": "71901e8f610f0c04814a38f07da56fdb7ca250f5dfa76f11b83f58b346f3c6fa",
+        "metrics": {
+          "civ": 35.0,
+          "mil": 14.0,
+          "pp": 483.1999999999974
+        },
+        "research_continuation_sha256": "a5e174838e7d40bec3ee2c1c41aaac5e9a8b5fcad9f7597ad16e3220d6668352",
+        "research_history": [
+          {
+            "not_before": "1936-01-01",
+            "slot": 0,
+            "technology_id": "basic_fortification_tech"
+          },
+          {
+            "not_before": "1936-01-01",
+            "slot": 1,
+            "technology_id": "basic_machine_tools"
+          },
+          {
+            "not_before": "1936-01-01",
+            "slot": 2,
+            "technology_id": "construction1"
+          },
+          {
+            "not_before": "1936-01-01",
+            "slot": 3,
+            "technology_id": "mechanical_computing"
+          },
+          {
+            "not_before": "1936-06-02",
+            "slot": 0,
+            "technology_id": "coastal_fort_tech_1"
+          },
+          {
+            "not_before": "1936-06-02",
+            "slot": 1,
+            "technology_id": "concentrated_industry"
+          },
+          {
+            "not_before": "1936-07-23",
+            "slot": 2,
+            "technology_id": "dispersed_industry"
+          },
+          {
+            "not_before": "1936-09-12",
+            "slot": 3,
+            "technology_id": "basic_fire_control_system"
+          },
+          {
+            "not_before": "1936-10-31",
+            "slot": 0,
+            "technology_id": "excavation1"
+          },
+          {
+            "not_before": "1936-12-20",
+            "slot": 1,
+            "technology_id": "synth_oil_experiments"
+          }
+        ],
+        "strategic_continuation_sha256": "533e04fd359aa37191b437aa91533c5bf2cea113132274d8c2a783ef55b2a6b8",
+        "suffix_batches": [
+          {
+            "batch_index": 1,
+            "construction_completed": false,
+            "event_date": "1936-12-19",
+            "event_kinds": [
+              "research"
+            ],
+            "phase": "end_of_day",
+            "research_menus": {
+              "1": [
+                "synth_oil_experiments"
+              ],
+              "3": []
+            },
+            "selected_research": {
+              "1": "synth_oil_experiments"
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "civ": 35.0,
+        "mil": 14.0,
+        "pp": 483.1999999999974
+      },
+      "path_id": "recursivecheckpointpath-9ab5fa44c7a83c04779bc8f0",
+      "steps": [
+        {
+          "action_universe_fingerprint": "checkpointactionuniverse-5238ec262b9687d6ec145fdd",
+          "boundary_after": "1936-08-26",
+          "checkpoint_date": "1936-04-23",
+          "owner_state_fingerprint": "playalongownerstate-afbb606e002611a8cf081006",
+          "portfolio": {
+            "construction_action": {
+              "axis": "construction",
+              "legality": "ownership/core/coastal/state-cap/shared-slot legality proven from source site catalog",
+              "option_id": "construction:industrial_complex:state120",
+              "payload": {
+                "building_id": "industrial_complex",
+                "infrastructure_level": 2,
+                "order_id": "autonomous-industrial_complex-state120",
+                "quantity": 1,
+                "start_date": "1936-04-23",
+                "state_id": 120
+              },
+              "source": "120-Scottish Highlands.txt"
+            },
+            "focus_action": null,
+            "political_action": null,
+            "portfolio_id": "checkpointportfolio-39c5e9411463b23e30e12de5",
+            "production_action": null,
+            "research_actions": []
+          }
+        },
+        {
+          "action_universe_fingerprint": "checkpointactionuniverse-4ae364776ba8254137041847",
+          "boundary_after": "1936-11-23",
+          "checkpoint_date": "1936-08-26",
+          "owner_state_fingerprint": "playalongownerstate-46604b8340a87af6f70a3faf",
+          "portfolio": {
+            "construction_action": {
+              "axis": "construction",
+              "legality": "ownership/core/coastal/state-cap/shared-slot legality proven from source site catalog",
+              "option_id": "construction:industrial_complex:state121",
+              "payload": {
+                "building_id": "industrial_complex",
+                "infrastructure_level": 4,
+                "order_id": "autonomous-industrial_complex-state121",
+                "quantity": 1,
+                "start_date": "1936-08-26",
+                "state_id": 121
+              },
+              "source": "121-Scottish Lowlands.txt"
+            },
+            "focus_action": null,
+            "political_action": null,
+            "portfolio_id": "checkpointportfolio-9e03e83e82ffadb939ea6a66",
+            "production_action": null,
+            "research_actions": []
+          }
+        },
+        {
+          "action_universe_fingerprint": "checkpointactionuniverse-2f8f5bf5acc66884504451b8",
+          "boundary_after": null,
+          "checkpoint_date": "1936-11-23",
+          "owner_state_fingerprint": "playalongownerstate-69c5ee63b0d4750ea552eaf1",
+          "portfolio": {
+            "construction_action": {
+              "axis": "construction",
+              "legality": "ownership/core/coastal/state-cap/shared-slot legality proven from source site catalog",
+              "option_id": "construction:industrial_complex:state121",
+              "payload": {
+                "building_id": "industrial_complex",
+                "infrastructure_level": 4,
+                "order_id": "autonomous-industrial_complex-state121",
+                "quantity": 1,
+                "start_date": "1936-11-23",
+                "state_id": 121
+              },
+              "source": "121-Scottish Lowlands.txt"
+            },
+            "focus_action": null,
+            "political_action": null,
+            "portfolio_id": "checkpointportfolio-42b5eec32134866e80376f5f",
+            "production_action": null,
+            "research_actions": []
+          }
+        }
+      ]
+    }
+  ],
+  "fingerprint": "recursivecheckpointsearch-79fefbba6cea22326840e1e9",
+  "frontier": [
+    {
+      "fingerprint": "recursivecheckpointcandidate-075118b7124eefa79df6708f",
+      "leaf": {
+        "branch_node_fingerprint": "unifiedbranchnode-78a53b2272562321a2e1d8a3",
+        "choice_id": "construction:industrial_complex:state121",
+        "choice_payload": {
+          "building_id": "industrial_complex",
+          "infrastructure_level": 4,
+          "order_id": "autonomous-industrial_complex-state121",
+          "quantity": 1,
+          "start_date": "1936-11-23",
+          "state_id": 121
+        },
+        "construction_history": [
+          {
+            "building_id": "industrial_complex",
+            "order_id": "unified-construction-01-industrial_complex-state119",
+            "start_date": "1936-01-01",
+            "state_id": 119
+          },
+          {
+            "building_id": "industrial_complex",
+            "order_id": "unified-construction-02-industrial_complex-state120",
+            "start_date": "1936-04-23",
+            "state_id": 120
+          },
+          {
+            "building_id": "industrial_complex",
+            "order_id": "unified-construction-03-industrial_complex-state121",
+            "start_date": "1936-08-26",
+            "state_id": 121
+          },
+          {
+            "building_id": "industrial_complex",
+            "order_id": "unified-construction-04-industrial_complex-state121",
+            "start_date": "1936-11-23",
+            "state_id": 121
+          }
+        ],
+        "end_date": "1936-12-31",
+        "fingerprint": "unifiedbranchcandidate-547d5d1c702a98193eef38c2",
+        "focus_history": [
+          "ENG_a_change_in_course",
+          "limited_rearmament_focus",
+          "ENG_expand_the_secret_intelligence_service_focus",
+          "ENG_motorized_focus",
+          "ENG_tank_focus"
+        ],
+        "force_continuation_sha256": "e29ff155bf9726cb2cf925a1feaecdc0124d2748ff74035874165917f226b723",
+        "future_state_sha256": "3134ecbe3b52640b4e49003f9f6fcd6db0e3341b803e7bb3298b67f647b5449f",
+        "macro_continuation_sha256": "71901e8f610f0c04814a38f07da56fdb7ca250f5dfa76f11b83f58b346f3c6fa",
+        "metrics": {
+          "civ": 35.0,
+          "mil": 14.0,
+          "pp": 483.1999999999974
+        },
+        "research_continuation_sha256": "a5e174838e7d40bec3ee2c1c41aaac5e9a8b5fcad9f7597ad16e3220d6668352",
+        "research_history": [
+          {
+            "not_before": "1936-01-01",
+            "slot": 0,
+            "technology_id": "basic_fortification_tech"
+          },
+          {
+            "not_before": "1936-01-01",
+            "slot": 1,
+            "technology_id": "basic_machine_tools"
+          },
+          {
+            "not_before": "1936-01-01",
+            "slot": 2,
+            "technology_id": "construction1"
+          },
+          {
+            "not_before": "1936-01-01",
+            "slot": 3,
+            "technology_id": "mechanical_computing"
+          },
+          {
+            "not_before": "1936-06-02",
+            "slot": 0,
+            "technology_id": "coastal_fort_tech_1"
+          },
+          {
+            "not_before": "1936-06-02",
+            "slot": 1,
+            "technology_id": "concentrated_industry"
+          },
+          {
+            "not_before": "1936-07-23",
+            "slot": 2,
+            "technology_id": "dispersed_industry"
+          },
+          {
+            "not_before": "1936-09-12",
+            "slot": 3,
+            "technology_id": "basic_fire_control_system"
+          },
+          {
+            "not_before": "1936-10-31",
+            "slot": 0,
+            "technology_id": "excavation1"
+          },
+          {
+            "not_before": "1936-12-20",
+            "slot": 1,
+            "technology_id": "synth_oil_experiments"
+          }
+        ],
+        "strategic_continuation_sha256": "533e04fd359aa37191b437aa91533c5bf2cea113132274d8c2a783ef55b2a6b8",
+        "suffix_batches": [
+          {
+            "batch_index": 1,
+            "construction_completed": false,
+            "event_date": "1936-12-19",
+            "event_kinds": [
+              "research"
+            ],
+            "phase": "end_of_day",
+            "research_menus": {
+              "1": [
+                "synth_oil_experiments"
+              ],
+              "3": []
+            },
+            "selected_research": {
+              "1": "synth_oil_experiments"
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "civ": 35.0,
+        "mil": 14.0,
+        "pp": 483.1999999999974
+      },
+      "path_id": "recursivecheckpointpath-9ab5fa44c7a83c04779bc8f0",
+      "steps": [
+        {
+          "action_universe_fingerprint": "checkpointactionuniverse-5238ec262b9687d6ec145fdd",
+          "boundary_after": "1936-08-26",
+          "checkpoint_date": "1936-04-23",
+          "owner_state_fingerprint": "playalongownerstate-afbb606e002611a8cf081006",
+          "portfolio": {
+            "construction_action": {
+              "axis": "construction",
+              "legality": "ownership/core/coastal/state-cap/shared-slot legality proven from source site catalog",
+              "option_id": "construction:industrial_complex:state120",
+              "payload": {
+                "building_id": "industrial_complex",
+                "infrastructure_level": 2,
+                "order_id": "autonomous-industrial_complex-state120",
+                "quantity": 1,
+                "start_date": "1936-04-23",
+                "state_id": 120
+              },
+              "source": "120-Scottish Highlands.txt"
+            },
+            "focus_action": null,
+            "political_action": null,
+            "portfolio_id": "checkpointportfolio-39c5e9411463b23e30e12de5",
+            "production_action": null,
+            "research_actions": []
+          }
+        },
+        {
+          "action_universe_fingerprint": "checkpointactionuniverse-4ae364776ba8254137041847",
+          "boundary_after": "1936-11-23",
+          "checkpoint_date": "1936-08-26",
+          "owner_state_fingerprint": "playalongownerstate-46604b8340a87af6f70a3faf",
+          "portfolio": {
+            "construction_action": {
+              "axis": "construction",
+              "legality": "ownership/core/coastal/state-cap/shared-slot legality proven from source site catalog",
+              "option_id": "construction:industrial_complex:state121",
+              "payload": {
+                "building_id": "industrial_complex",
+                "infrastructure_level": 4,
+                "order_id": "autonomous-industrial_complex-state121",
+                "quantity": 1,
+                "start_date": "1936-08-26",
+                "state_id": 121
+              },
+              "source": "121-Scottish Lowlands.txt"
+            },
+            "focus_action": null,
+            "political_action": null,
+            "portfolio_id": "checkpointportfolio-9e03e83e82ffadb939ea6a66",
+            "production_action": null,
+            "research_actions": []
+          }
+        },
+        {
+          "action_universe_fingerprint": "checkpointactionuniverse-2f8f5bf5acc66884504451b8",
+          "boundary_after": null,
+          "checkpoint_date": "1936-11-23",
+          "owner_state_fingerprint": "playalongownerstate-69c5ee63b0d4750ea552eaf1",
+          "portfolio": {
+            "construction_action": {
+              "axis": "construction",
+              "legality": "ownership/core/coastal/state-cap/shared-slot legality proven from source site catalog",
+              "option_id": "construction:industrial_complex:state121",
+              "payload": {
+                "building_id": "industrial_complex",
+                "infrastructure_level": 4,
+                "order_id": "autonomous-industrial_complex-state121",
+                "quantity": 1,
+                "start_date": "1936-11-23",
+                "state_id": 121
+              },
+              "source": "121-Scottish Lowlands.txt"
+            },
+            "focus_action": null,
+            "political_action": null,
+            "portfolio_id": "checkpointportfolio-42b5eec32134866e80376f5f",
+            "production_action": null,
+            "research_actions": []
+          }
+        }
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "status": "EXACT_RECURSIVE_CHECKPOINT_REPLAN_WITH_STATE_REUSE",
+  "version": "0.1.0"
+}

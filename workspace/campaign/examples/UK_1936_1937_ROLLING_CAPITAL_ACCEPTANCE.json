@@ -1,0 +1,3256 @@
+
+
+{
+  "boundaries": [
+    "The v0.32 Limited Rearmament/research prefix is frozen so the acceptance isolates rolling capital and reallocation chronology.",
+    "The frozen site universe contains Greater London only; v0.34 already validates multi-state placement/coastal/slot legality. This is not a claim that London is globally optimal over the full 1936-39 horizon.",
+    "Exactly one construction project is active at a time. After Macro reports its exact completion date, the site state is updated and the legal action menu is regenerated.",
+    "The production allocation may switch only after the first construction completion in this acceptance; line identity/efficiency continuity remains owned by Macro v0.5.",
+    "Research, Macro, CAS and naval executable-boundary caveats from their owning components remain unchanged."
+  ],
+  "depth_audit": [
+    {
+      "completed_children": 3,
+      "depth": 1,
+      "generated_actions": 3,
+      "horizon_blocked": 0,
+      "parents": 1
+    },
+    {
+      "completed_children": 18,
+      "depth": 2,
+      "generated_actions": 18,
+      "horizon_blocked": 0,
+      "parents": 3
+    },
+    {
+      "completed_children": 54,
+      "depth": 3,
+      "generated_actions": 54,
+      "horizon_blocked": 0,
+      "parents": 18
+    }
+  ],
+  "engine_result_fingerprint": "rollingcapital-cad8e9a0000985410307",
+  "fingerprint": "rollingcapitalaccept-556911cbae0f8db186d4",
+  "frozen_prefix": {
+    "civilian_factory_reward": 4,
+    "improved_light_completion": "1936-07-22",
+    "improved_light_production_start": "1936-07-23",
+    "limited_rearmament_completion": "1936-03-11"
+  },
+  "game_version": "1.19.2",
+  "metrics": [
+    {
+      "direction": "maximize",
+      "metric_id": "fighters",
+      "precision": 3
+    },
+    {
+      "direction": "maximize",
+      "metric_id": "cas",
+      "precision": 3
+    },
+    {
+      "direction": "maximize",
+      "metric_id": "destroyers",
+      "precision": 3
+    },
+    {
+      "direction": "maximize",
+      "metric_id": "infantry_deployed",
+      "precision": null
+    },
+    {
+      "direction": "maximize",
+      "metric_id": "armour_deployed",
+      "precision": null
+    },
+    {
+      "direction": "maximize",
+      "metric_id": "final_civ",
+      "precision": null
+    },
+    {
+      "direction": "maximize",
+      "metric_id": "final_mil",
+      "precision": null
+    },
+    {
+      "direction": "maximize",
+      "metric_id": "final_dockyards",
+      "precision": null
+    },
+    {
+      "direction": "minimize",
+      "metric_id": "resource_shortage_unit_days",
+      "precision": 3
+    },
+    {
+      "direction": "minimize",
+      "metric_id": "queue_completion_day",
+      "precision": null
+    }
+  ],
+  "orchestrator_version": "0.35.0",
+  "pareto_ids": [
+    "node-d1cf0423de92616e",
+    "node-6abfe5b9952666a6",
+    "node-a047502467e9fb04",
+    "node-76120fbbe74c722c",
+    "node-3846e281ec4758e2",
+    "node-5be99901c3fe0ff7",
+    "node-23419f22d3dfc844",
+    "node-78f0cbae7699aa3b",
+    "node-2c6ca123d81cc5ff",
+    "node-67f6f2130a7e8a0d",
+    "node-1ac770b0fe9f174c",
+    "node-3410a5efd543376d",
+    "node-db7f874fde0a3b75",
+    "node-990cacfeb40f55fd",
+    "node-7d783cf4a3880997",
+    "node-8159bacd3b862411",
+    "node-3e609fa6d8e9896b",
+    "node-092d85960f372d8c",
+    "node-c04288768f0d3378",
+    "node-f8a614166aa75f5a",
+    "node-18d9c0ff46074ee5",
+    "node-c871fbb2a38cbe8b",
+    "node-bfc512d37233ebc7",
+    "node-e5b6279041f13870",
+    "node-28290a7e80e36998",
+    "node-2a3eaf4fb42813d8",
+    "node-e7b160b0f1aa0962",
+    "node-a3508d146a217e24",
+    "node-2a5d7a8317d63887",
+    "node-6bba44910bcab01a",
+    "node-7f4b0db0eabb4366",
+    "node-5faff088122c893f",
+    "node-7b58ab3a5989f058",
+    "node-c643387c2b2f34b9",
+    "node-fe41b02b2f90fa2f",
+    "node-3b699acdd7b1eab4",
+    "node-d2615ef04fa33877",
+    "node-5198f1d1909479c4",
+    "node-8335d007850a6b29",
+    "node-b69db85bc467ae52"
+  ],
+  "policy": {
+    "allocation_choices": [
+      {
+        "allocation_id": "air_heavy",
+        "allocations": {
+          "destroyer_a": 10,
+          "destroyer_b": 10,
+          "fighter": 10,
+          "infantry": 6
+        }
+      },
+      {
+        "allocation_id": "balanced",
+        "allocations": {
+          "armour": 3,
+          "cas": 2,
+          "destroyer_a": 10,
+          "destroyer_b": 10,
+          "fighter": 5,
+          "infantry": 6
+        }
+      }
+    ],
+    "building_ids": [
+      "industrial_complex",
+      "arms_factory",
+      "dockyard"
+    ],
+    "completeness": "COMPLETE_WITHIN_DECLARED_ROLLING_BOUNDS",
+    "initial_allocation_id": "air_heavy",
+    "max_completed_buildings": 3,
+    "reallocation_depths": [
+      1
+    ]
+  },
+  "rows": [
+    {
+      "actions": [
+        {
+          "action_id": "d1-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "air_heavy",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "industrial_complex",
+        "industrial_complex",
+        "industrial_complex"
+      ],
+      "cas": 0.0,
+      "completion_dates": [
+        "1936-03-30",
+        "1936-06-28",
+        "1936-09-26"
+      ],
+      "decision_date_after_last_completion": "1936-09-27",
+      "depth": 3,
+      "destroyers": 24.643377393811484,
+      "fighters": 651.6764838156007,
+      "final_civ": 39,
+      "final_dockyards": 19,
+      "final_mil": 14,
+      "infantry_deployed": 0,
+      "node_id": "node-d1cf0423de92616e",
+      "queue_completion_day": 269,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-6f698d099bd00f37cee5",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "air_heavy",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "industrial_complex",
+        "industrial_complex",
+        "arms_factory"
+      ],
+      "cas": 0.0,
+      "completion_dates": [
+        "1936-03-30",
+        "1936-06-28",
+        "1936-08-27"
+      ],
+      "decision_date_after_last_completion": "1936-08-28",
+      "depth": 3,
+      "destroyers": 24.643377393811484,
+      "fighters": 651.6764838156007,
+      "final_civ": 38,
+      "final_dockyards": 19,
+      "final_mil": 15,
+      "infantry_deployed": 2,
+      "node_id": "node-6abfe5b9952666a6",
+      "queue_completion_day": 239,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-ecbb29e200170dc1fc11",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "air_heavy",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "industrial_complex",
+        "industrial_complex",
+        "dockyard"
+      ],
+      "cas": 0.0,
+      "completion_dates": [
+        "1936-03-30",
+        "1936-06-28",
+        "1936-08-21"
+      ],
+      "decision_date_after_last_completion": "1936-08-22",
+      "depth": 3,
+      "destroyers": 25.546778754355778,
+      "fighters": 651.6764838156007,
+      "final_civ": 38,
+      "final_dockyards": 20,
+      "final_mil": 14,
+      "infantry_deployed": 0,
+      "node_id": "node-a7c6016c0b8ce8aa",
+      "queue_completion_day": 233,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-170c6ba48a7640d9924d",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-industrial_complex-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-industrial_complex-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "balanced",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "industrial_complex",
+        "industrial_complex",
+        "industrial_complex"
+      ],
+      "cas": 95.10598686312679,
+      "completion_dates": [
+        "1936-03-30",
+        "1936-06-28",
+        "1936-09-26"
+      ],
+      "decision_date_after_last_completion": "1936-09-27",
+      "depth": 3,
+      "destroyers": 24.643377393811484,
+      "fighters": 359.55408798226813,
+      "final_civ": 39,
+      "final_dockyards": 19,
+      "final_mil": 14,
+      "infantry_deployed": 2,
+      "node_id": "node-092d85960f372d8c",
+      "queue_completion_day": 269,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-6071f3be7233b0824b61",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-industrial_complex-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-arms_factory-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "balanced",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "industrial_complex",
+        "industrial_complex",
+        "arms_factory"
+      ],
+      "cas": 95.10598686312679,
+      "completion_dates": [
+        "1936-03-30",
+        "1936-06-28",
+        "1936-08-27"
+      ],
+      "decision_date_after_last_completion": "1936-08-28",
+      "depth": 3,
+      "destroyers": 24.643377393811484,
+      "fighters": 359.55408798226813,
+      "final_civ": 38,
+      "final_dockyards": 19,
+      "final_mil": 15,
+      "infantry_deployed": 2,
+      "node_id": "node-c04288768f0d3378",
+      "queue_completion_day": 239,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-f373fc1b66d86bac0c6e",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-industrial_complex-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-dockyard-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "balanced",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "industrial_complex",
+        "industrial_complex",
+        "dockyard"
+      ],
+      "cas": 95.10598686312679,
+      "completion_dates": [
+        "1936-03-30",
+        "1936-06-28",
+        "1936-08-21"
+      ],
+      "decision_date_after_last_completion": "1936-08-22",
+      "depth": 3,
+      "destroyers": 25.546778754355778,
+      "fighters": 359.55408798226813,
+      "final_civ": 38,
+      "final_dockyards": 20,
+      "final_mil": 14,
+      "infantry_deployed": 2,
+      "node_id": "node-5594c1db0777ab01",
+      "queue_completion_day": 233,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-da0b6523197921e498fc",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "air_heavy",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "industrial_complex",
+        "arms_factory",
+        "industrial_complex"
+      ],
+      "cas": 0.0,
+      "completion_dates": [
+        "1936-03-30",
+        "1936-05-29",
+        "1936-08-27"
+      ],
+      "decision_date_after_last_completion": "1936-08-28",
+      "depth": 3,
+      "destroyers": 24.643377393811484,
+      "fighters": 651.6764838156007,
+      "final_civ": 38,
+      "final_dockyards": 19,
+      "final_mil": 15,
+      "infantry_deployed": 2,
+      "node_id": "node-a047502467e9fb04",
+      "queue_completion_day": 239,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-d533d1665ce622fa2c1d",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "air_heavy",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "industrial_complex",
+        "arms_factory",
+        "arms_factory"
+      ],
+      "cas": 0.0,
+      "completion_dates": [
+        "1936-03-30",
+        "1936-05-29",
+        "1936-07-28"
+      ],
+      "decision_date_after_last_completion": "1936-07-29",
+      "depth": 3,
+      "destroyers": 24.643377393811484,
+      "fighters": 651.6764838156007,
+      "final_civ": 37,
+      "final_dockyards": 19,
+      "final_mil": 16,
+      "infantry_deployed": 2,
+      "node_id": "node-76120fbbe74c722c",
+      "queue_completion_day": 209,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-92ff3468329ced33ac52",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "air_heavy",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "industrial_complex",
+        "arms_factory",
+        "dockyard"
+      ],
+      "cas": 0.0,
+      "completion_dates": [
+        "1936-03-30",
+        "1936-05-29",
+        "1936-07-22"
+      ],
+      "decision_date_after_last_completion": "1936-07-23",
+      "depth": 3,
+      "destroyers": 25.60120052306326,
+      "fighters": 651.6764838156007,
+      "final_civ": 37,
+      "final_dockyards": 20,
+      "final_mil": 15,
+      "infantry_deployed": 2,
+      "node_id": "node-b8465b69e510aa9b",
+      "queue_completion_day": 203,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-7d2cb3ec0857670146a5",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-arms_factory-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-industrial_complex-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "balanced",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "industrial_complex",
+        "arms_factory",
+        "industrial_complex"
+      ],
+      "cas": 95.10598686312679,
+      "completion_dates": [
+        "1936-03-30",
+        "1936-05-29",
+        "1936-08-27"
+      ],
+      "decision_date_after_last_completion": "1936-08-28",
+      "depth": 3,
+      "destroyers": 24.643377393811484,
+      "fighters": 359.55408798226813,
+      "final_civ": 38,
+      "final_dockyards": 19,
+      "final_mil": 15,
+      "infantry_deployed": 2,
+      "node_id": "node-f8a614166aa75f5a",
+      "queue_completion_day": 239,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-e2fe76d834dd91e91f58",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-arms_factory-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-arms_factory-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "balanced",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "industrial_complex",
+        "arms_factory",
+        "arms_factory"
+      ],
+      "cas": 95.10598686312679,
+      "completion_dates": [
+        "1936-03-30",
+        "1936-05-29",
+        "1936-07-28"
+      ],
+      "decision_date_after_last_completion": "1936-07-29",
+      "depth": 3,
+      "destroyers": 24.643377393811484,
+      "fighters": 359.55408798226813,
+      "final_civ": 37,
+      "final_dockyards": 19,
+      "final_mil": 16,
+      "infantry_deployed": 2,
+      "node_id": "node-18d9c0ff46074ee5",
+      "queue_completion_day": 209,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-2956ececf70ceb3453d0",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-arms_factory-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-dockyard-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "balanced",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "industrial_complex",
+        "arms_factory",
+        "dockyard"
+      ],
+      "cas": 95.10598686312679,
+      "completion_dates": [
+        "1936-03-30",
+        "1936-05-29",
+        "1936-07-22"
+      ],
+      "decision_date_after_last_completion": "1936-07-23",
+      "depth": 3,
+      "destroyers": 25.60120052306326,
+      "fighters": 359.55408798226813,
+      "final_civ": 37,
+      "final_dockyards": 20,
+      "final_mil": 15,
+      "infantry_deployed": 2,
+      "node_id": "node-e0c5d8349ce6b5cb",
+      "queue_completion_day": 203,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-eb1784f6c8c3e9a31380",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "air_heavy",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "industrial_complex",
+        "dockyard",
+        "industrial_complex"
+      ],
+      "cas": 0.0,
+      "completion_dates": [
+        "1936-03-30",
+        "1936-05-23",
+        "1936-08-21"
+      ],
+      "decision_date_after_last_completion": "1936-08-22",
+      "depth": 3,
+      "destroyers": 25.71004406047823,
+      "fighters": 651.6764838156007,
+      "final_civ": 38,
+      "final_dockyards": 20,
+      "final_mil": 14,
+      "infantry_deployed": 0,
+      "node_id": "node-40b71e9a7cf4ba9e",
+      "queue_completion_day": 233,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-985c463c0d7256216370",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "air_heavy",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "industrial_complex",
+        "dockyard",
+        "arms_factory"
+      ],
+      "cas": 0.0,
+      "completion_dates": [
+        "1936-03-30",
+        "1936-05-23",
+        "1936-07-22"
+      ],
+      "decision_date_after_last_completion": "1936-07-23",
+      "depth": 3,
+      "destroyers": 25.71004406047823,
+      "fighters": 651.6764838156007,
+      "final_civ": 37,
+      "final_dockyards": 20,
+      "final_mil": 15,
+      "infantry_deployed": 2,
+      "node_id": "node-a1c15cb76dfed8f2",
+      "queue_completion_day": 203,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-e73e540ab405e0ca5b57",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "air_heavy",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "industrial_complex",
+        "dockyard",
+        "dockyard"
+      ],
+      "cas": 0.0,
+      "completion_dates": [
+        "1936-03-30",
+        "1936-05-23",
+        "1936-07-16"
+      ],
+      "decision_date_after_last_completion": "1936-07-17",
+      "depth": 3,
+      "destroyers": 25.71004406047823,
+      "fighters": 651.6764838156007,
+      "final_civ": 37,
+      "final_dockyards": 21,
+      "final_mil": 14,
+      "infantry_deployed": 0,
+      "node_id": "node-e99803b24d40f821",
+      "queue_completion_day": 197,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-8e4bf78a7d7f1724510b",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-dockyard-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-industrial_complex-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "balanced",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "industrial_complex",
+        "dockyard",
+        "industrial_complex"
+      ],
+      "cas": 95.10598686312679,
+      "completion_dates": [
+        "1936-03-30",
+        "1936-05-23",
+        "1936-08-21"
+      ],
+      "decision_date_after_last_completion": "1936-08-22",
+      "depth": 3,
+      "destroyers": 25.71004406047823,
+      "fighters": 359.55408798226813,
+      "final_civ": 38,
+      "final_dockyards": 20,
+      "final_mil": 14,
+      "infantry_deployed": 2,
+      "node_id": "node-c871fbb2a38cbe8b",
+      "queue_completion_day": 233,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-3574c0a7d76fca11a582",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-dockyard-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-arms_factory-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "balanced",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "industrial_complex",
+        "dockyard",
+        "arms_factory"
+      ],
+      "cas": 95.10598686312679,
+      "completion_dates": [
+        "1936-03-30",
+        "1936-05-23",
+        "1936-07-22"
+      ],
+      "decision_date_after_last_completion": "1936-07-23",
+      "depth": 3,
+      "destroyers": 25.71004406047823,
+      "fighters": 359.55408798226813,
+      "final_civ": 37,
+      "final_dockyards": 20,
+      "final_mil": 15,
+      "infantry_deployed": 2,
+      "node_id": "node-bfc512d37233ebc7",
+      "queue_completion_day": 203,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-3055398299e64d86d0c8",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-dockyard-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-dockyard-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "balanced",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "industrial_complex",
+        "dockyard",
+        "dockyard"
+      ],
+      "cas": 95.10598686312679,
+      "completion_dates": [
+        "1936-03-30",
+        "1936-05-23",
+        "1936-07-16"
+      ],
+      "decision_date_after_last_completion": "1936-07-17",
+      "depth": 3,
+      "destroyers": 25.71004406047823,
+      "fighters": 359.55408798226813,
+      "final_civ": 37,
+      "final_dockyards": 21,
+      "final_mil": 14,
+      "infantry_deployed": 2,
+      "node_id": "node-e5b6279041f13870",
+      "queue_completion_day": 197,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-d5bae6d7d4744085ba89",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "air_heavy",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "arms_factory",
+        "industrial_complex",
+        "industrial_complex"
+      ],
+      "cas": 0.0,
+      "completion_dates": [
+        "1936-02-29",
+        "1936-05-29",
+        "1936-08-27"
+      ],
+      "decision_date_after_last_completion": "1936-08-28",
+      "depth": 3,
+      "destroyers": 24.643377393811484,
+      "fighters": 651.6764838156007,
+      "final_civ": 38,
+      "final_dockyards": 19,
+      "final_mil": 15,
+      "infantry_deployed": 2,
+      "node_id": "node-3846e281ec4758e2",
+      "queue_completion_day": 239,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-2b1e8b6887d8537685f8",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "air_heavy",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "arms_factory",
+        "industrial_complex",
+        "arms_factory"
+      ],
+      "cas": 0.0,
+      "completion_dates": [
+        "1936-02-29",
+        "1936-05-29",
+        "1936-07-28"
+      ],
+      "decision_date_after_last_completion": "1936-07-29",
+      "depth": 3,
+      "destroyers": 24.643377393811484,
+      "fighters": 651.6764838156007,
+      "final_civ": 37,
+      "final_dockyards": 19,
+      "final_mil": 16,
+      "infantry_deployed": 2,
+      "node_id": "node-5be99901c3fe0ff7",
+      "queue_completion_day": 209,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-253b16588e510b60de2d",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "air_heavy",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "arms_factory",
+        "industrial_complex",
+        "dockyard"
+      ],
+      "cas": 0.0,
+      "completion_dates": [
+        "1936-02-29",
+        "1936-05-29",
+        "1936-07-22"
+      ],
+      "decision_date_after_last_completion": "1936-07-23",
+      "depth": 3,
+      "destroyers": 25.60120052306326,
+      "fighters": 651.6764838156007,
+      "final_civ": 37,
+      "final_dockyards": 20,
+      "final_mil": 15,
+      "infantry_deployed": 2,
+      "node_id": "node-3eba26472eee4882",
+      "queue_completion_day": 203,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-13e20da775f3692cfecc",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-industrial_complex-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-industrial_complex-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "balanced",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "arms_factory",
+        "industrial_complex",
+        "industrial_complex"
+      ],
+      "cas": 99.6712042544313,
+      "completion_dates": [
+        "1936-02-29",
+        "1936-05-29",
+        "1936-08-27"
+      ],
+      "decision_date_after_last_completion": "1936-08-28",
+      "depth": 3,
+      "destroyers": 24.643377393811484,
+      "fighters": 345.88221298226745,
+      "final_civ": 38,
+      "final_dockyards": 19,
+      "final_mil": 15,
+      "infantry_deployed": 2,
+      "node_id": "node-28290a7e80e36998",
+      "queue_completion_day": 239,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-c40f79331732f3f9f7e5",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-industrial_complex-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-arms_factory-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "balanced",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "arms_factory",
+        "industrial_complex",
+        "arms_factory"
+      ],
+      "cas": 99.6712042544313,
+      "completion_dates": [
+        "1936-02-29",
+        "1936-05-29",
+        "1936-07-28"
+      ],
+      "decision_date_after_last_completion": "1936-07-29",
+      "depth": 3,
+      "destroyers": 24.643377393811484,
+      "fighters": 345.88221298226745,
+      "final_civ": 37,
+      "final_dockyards": 19,
+      "final_mil": 16,
+      "infantry_deployed": 2,
+      "node_id": "node-2a3eaf4fb42813d8",
+      "queue_completion_day": 209,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-620589637344791f6c8c",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-industrial_complex-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-dockyard-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "balanced",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "arms_factory",
+        "industrial_complex",
+        "dockyard"
+      ],
+      "cas": 99.6712042544313,
+      "completion_dates": [
+        "1936-02-29",
+        "1936-05-29",
+        "1936-07-22"
+      ],
+      "decision_date_after_last_completion": "1936-07-23",
+      "depth": 3,
+      "destroyers": 25.60120052306326,
+      "fighters": 345.88221298226745,
+      "final_civ": 37,
+      "final_dockyards": 20,
+      "final_mil": 15,
+      "infantry_deployed": 2,
+      "node_id": "node-05c6830d536df4d5",
+      "queue_completion_day": 203,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-9262e9233fc6761c2cc7",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "air_heavy",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "arms_factory",
+        "arms_factory",
+        "industrial_complex"
+      ],
+      "cas": 0.0,
+      "completion_dates": [
+        "1936-02-29",
+        "1936-04-29",
+        "1936-07-28"
+      ],
+      "decision_date_after_last_completion": "1936-07-29",
+      "depth": 3,
+      "destroyers": 24.643377393811484,
+      "fighters": 651.6764838156007,
+      "final_civ": 37,
+      "final_dockyards": 19,
+      "final_mil": 16,
+      "infantry_deployed": 2,
+      "node_id": "node-23419f22d3dfc844",
+      "queue_completion_day": 209,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-d26237fd7b05d2c1c7ed",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "air_heavy",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "arms_factory",
+        "arms_factory",
+        "arms_factory"
+      ],
+      "cas": 0.0,
+      "completion_dates": [
+        "1936-02-29",
+        "1936-04-29",
+        "1936-06-28"
+      ],
+      "decision_date_after_last_completion": "1936-06-29",
+      "depth": 3,
+      "destroyers": 24.643377393811484,
+      "fighters": 651.6764838156007,
+      "final_civ": 36,
+      "final_dockyards": 19,
+      "final_mil": 17,
+      "infantry_deployed": 2,
+      "node_id": "node-78f0cbae7699aa3b",
+      "queue_completion_day": 179,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-62855e3bb1733bbb96f0",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "air_heavy",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "arms_factory",
+        "arms_factory",
+        "dockyard"
+      ],
+      "cas": 0.0,
+      "completion_dates": [
+        "1936-02-29",
+        "1936-04-29",
+        "1936-06-22"
+      ],
+      "decision_date_after_last_completion": "1936-06-23",
+      "depth": 3,
+      "destroyers": 25.655622291770744,
+      "fighters": 651.6764838156007,
+      "final_civ": 36,
+      "final_dockyards": 20,
+      "final_mil": 16,
+      "infantry_deployed": 2,
+      "node_id": "node-d1893ed02667661a",
+      "queue_completion_day": 173,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-c417d5c415d8e2d496a7",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-arms_factory-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-industrial_complex-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "balanced",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "arms_factory",
+        "arms_factory",
+        "industrial_complex"
+      ],
+      "cas": 99.6712042544313,
+      "completion_dates": [
+        "1936-02-29",
+        "1936-04-29",
+        "1936-07-28"
+      ],
+      "decision_date_after_last_completion": "1936-07-29",
+      "depth": 3,
+      "destroyers": 24.643377393811484,
+      "fighters": 345.88221298226745,
+      "final_civ": 37,
+      "final_dockyards": 19,
+      "final_mil": 16,
+      "infantry_deployed": 2,
+      "node_id": "node-e7b160b0f1aa0962",
+      "queue_completion_day": 209,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-6c730bb43239d072963d",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-arms_factory-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-arms_factory-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "balanced",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "arms_factory",
+        "arms_factory",
+        "arms_factory"
+      ],
+      "cas": 99.6712042544313,
+      "completion_dates": [
+        "1936-02-29",
+        "1936-04-29",
+        "1936-06-28"
+      ],
+      "decision_date_after_last_completion": "1936-06-29",
+      "depth": 3,
+      "destroyers": 24.643377393811484,
+      "fighters": 345.88221298226745,
+      "final_civ": 36,
+      "final_dockyards": 19,
+      "final_mil": 17,
+      "infantry_deployed": 2,
+      "node_id": "node-a3508d146a217e24",
+      "queue_completion_day": 179,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-ab180100d9337de8917e",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-arms_factory-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-dockyard-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "balanced",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "arms_factory",
+        "arms_factory",
+        "dockyard"
+      ],
+      "cas": 99.6712042544313,
+      "completion_dates": [
+        "1936-02-29",
+        "1936-04-29",
+        "1936-06-22"
+      ],
+      "decision_date_after_last_completion": "1936-06-23",
+      "depth": 3,
+      "destroyers": 25.655622291770744,
+      "fighters": 345.88221298226745,
+      "final_civ": 36,
+      "final_dockyards": 20,
+      "final_mil": 16,
+      "infantry_deployed": 2,
+      "node_id": "node-b3fd0151a27f59e8",
+      "queue_completion_day": 173,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-f8eb4768c4a16ac3b14e",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "air_heavy",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "arms_factory",
+        "dockyard",
+        "industrial_complex"
+      ],
+      "cas": 0.0,
+      "completion_dates": [
+        "1936-02-29",
+        "1936-04-23",
+        "1936-07-22"
+      ],
+      "decision_date_after_last_completion": "1936-07-23",
+      "depth": 3,
+      "destroyers": 25.764465829185703,
+      "fighters": 651.6764838156007,
+      "final_civ": 37,
+      "final_dockyards": 20,
+      "final_mil": 15,
+      "infantry_deployed": 2,
+      "node_id": "node-263ccfe8854fa6ec",
+      "queue_completion_day": 203,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-7536ff38459b75fe6803",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "air_heavy",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "arms_factory",
+        "dockyard",
+        "arms_factory"
+      ],
+      "cas": 0.0,
+      "completion_dates": [
+        "1936-02-29",
+        "1936-04-23",
+        "1936-06-22"
+      ],
+      "decision_date_after_last_completion": "1936-06-23",
+      "depth": 3,
+      "destroyers": 25.764465829185703,
+      "fighters": 651.6764838156007,
+      "final_civ": 36,
+      "final_dockyards": 20,
+      "final_mil": 16,
+      "infantry_deployed": 2,
+      "node_id": "node-9129421359e8a632",
+      "queue_completion_day": 173,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-c57fec7e6cf3336f26ae",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "air_heavy",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "arms_factory",
+        "dockyard",
+        "dockyard"
+      ],
+      "cas": 0.0,
+      "completion_dates": [
+        "1936-02-29",
+        "1936-04-23",
+        "1936-06-16"
+      ],
+      "decision_date_after_last_completion": "1936-06-17",
+      "depth": 3,
+      "destroyers": 25.764465829185703,
+      "fighters": 651.6764838156007,
+      "final_civ": 36,
+      "final_dockyards": 21,
+      "final_mil": 15,
+      "infantry_deployed": 2,
+      "node_id": "node-19afe23ac60f879b",
+      "queue_completion_day": 167,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-bdba8582a1201af0abc4",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-dockyard-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-industrial_complex-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "balanced",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "arms_factory",
+        "dockyard",
+        "industrial_complex"
+      ],
+      "cas": 99.6712042544313,
+      "completion_dates": [
+        "1936-02-29",
+        "1936-04-23",
+        "1936-07-22"
+      ],
+      "decision_date_after_last_completion": "1936-07-23",
+      "depth": 3,
+      "destroyers": 25.764465829185703,
+      "fighters": 345.88221298226745,
+      "final_civ": 37,
+      "final_dockyards": 20,
+      "final_mil": 15,
+      "infantry_deployed": 2,
+      "node_id": "node-2a5d7a8317d63887",
+      "queue_completion_day": 203,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-48d41e2dcf14893d5707",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-dockyard-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-arms_factory-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "balanced",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "arms_factory",
+        "dockyard",
+        "arms_factory"
+      ],
+      "cas": 99.6712042544313,
+      "completion_dates": [
+        "1936-02-29",
+        "1936-04-23",
+        "1936-06-22"
+      ],
+      "decision_date_after_last_completion": "1936-06-23",
+      "depth": 3,
+      "destroyers": 25.764465829185703,
+      "fighters": 345.88221298226745,
+      "final_civ": 36,
+      "final_dockyards": 20,
+      "final_mil": 16,
+      "infantry_deployed": 2,
+      "node_id": "node-6bba44910bcab01a",
+      "queue_completion_day": 173,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-069fbde1a469e1a4de9b",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-dockyard-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-dockyard-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "balanced",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "arms_factory",
+        "dockyard",
+        "dockyard"
+      ],
+      "cas": 99.6712042544313,
+      "completion_dates": [
+        "1936-02-29",
+        "1936-04-23",
+        "1936-06-16"
+      ],
+      "decision_date_after_last_completion": "1936-06-17",
+      "depth": 3,
+      "destroyers": 25.764465829185703,
+      "fighters": 345.88221298226745,
+      "final_civ": 36,
+      "final_dockyards": 21,
+      "final_mil": 15,
+      "infantry_deployed": 2,
+      "node_id": "node-7f4b0db0eabb4366",
+      "queue_completion_day": 167,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-b660a23bfafd3f29edf3",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "air_heavy",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "dockyard",
+        "industrial_complex",
+        "industrial_complex"
+      ],
+      "cas": 0.0,
+      "completion_dates": [
+        "1936-02-23",
+        "1936-05-23",
+        "1936-08-21"
+      ],
+      "decision_date_after_last_completion": "1936-08-22",
+      "depth": 3,
+      "destroyers": 25.8732759412356,
+      "fighters": 651.6764838156007,
+      "final_civ": 38,
+      "final_dockyards": 20,
+      "final_mil": 14,
+      "infantry_deployed": 0,
+      "node_id": "node-2c6ca123d81cc5ff",
+      "queue_completion_day": 233,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-f09693e7485134dbf7ba",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "air_heavy",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "dockyard",
+        "industrial_complex",
+        "arms_factory"
+      ],
+      "cas": 0.0,
+      "completion_dates": [
+        "1936-02-23",
+        "1936-05-23",
+        "1936-07-22"
+      ],
+      "decision_date_after_last_completion": "1936-07-23",
+      "depth": 3,
+      "destroyers": 25.8732759412356,
+      "fighters": 651.6764838156007,
+      "final_civ": 37,
+      "final_dockyards": 20,
+      "final_mil": 15,
+      "infantry_deployed": 2,
+      "node_id": "node-67f6f2130a7e8a0d",
+      "queue_completion_day": 203,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-9705f1ca65fe88c96743",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "air_heavy",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "dockyard",
+        "industrial_complex",
+        "dockyard"
+      ],
+      "cas": 0.0,
+      "completion_dates": [
+        "1936-02-23",
+        "1936-05-23",
+        "1936-07-16"
+      ],
+      "decision_date_after_last_completion": "1936-07-17",
+      "depth": 3,
+      "destroyers": 25.8732759412356,
+      "fighters": 651.6764838156007,
+      "final_civ": 37,
+      "final_dockyards": 21,
+      "final_mil": 14,
+      "infantry_deployed": 0,
+      "node_id": "node-1ac770b0fe9f174c",
+      "queue_completion_day": 197,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-da91aebcd704055e15a8",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-industrial_complex-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-industrial_complex-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "balanced",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "dockyard",
+        "industrial_complex",
+        "industrial_complex"
+      ],
+      "cas": 100.5842477326922,
+      "completion_dates": [
+        "1936-02-23",
+        "1936-05-23",
+        "1936-08-21"
+      ],
+      "decision_date_after_last_completion": "1936-08-22",
+      "depth": 3,
+      "destroyers": 25.8732759412356,
+      "fighters": 343.1501890455879,
+      "final_civ": 38,
+      "final_dockyards": 20,
+      "final_mil": 14,
+      "infantry_deployed": 2,
+      "node_id": "node-5faff088122c893f",
+      "queue_completion_day": 233,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-fd99bf7a206d4eb6d943",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-industrial_complex-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-arms_factory-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "balanced",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "dockyard",
+        "industrial_complex",
+        "arms_factory"
+      ],
+      "cas": 100.5842477326922,
+      "completion_dates": [
+        "1936-02-23",
+        "1936-05-23",
+        "1936-07-22"
+      ],
+      "decision_date_after_last_completion": "1936-07-23",
+      "depth": 3,
+      "destroyers": 25.8732759412356,
+      "fighters": 343.1501890455879,
+      "final_civ": 37,
+      "final_dockyards": 20,
+      "final_mil": 15,
+      "infantry_deployed": 2,
+      "node_id": "node-7b58ab3a5989f058",
+      "queue_completion_day": 203,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-20aca4bf2847288da61d",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-industrial_complex-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-dockyard-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "balanced",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "dockyard",
+        "industrial_complex",
+        "dockyard"
+      ],
+      "cas": 100.5842477326922,
+      "completion_dates": [
+        "1936-02-23",
+        "1936-05-23",
+        "1936-07-16"
+      ],
+      "decision_date_after_last_completion": "1936-07-17",
+      "depth": 3,
+      "destroyers": 25.8732759412356,
+      "fighters": 343.1501890455879,
+      "final_civ": 37,
+      "final_dockyards": 21,
+      "final_mil": 14,
+      "infantry_deployed": 2,
+      "node_id": "node-c643387c2b2f34b9",
+      "queue_completion_day": 197,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-5c7c686c7d6af1e7d050",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "air_heavy",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "dockyard",
+        "arms_factory",
+        "industrial_complex"
+      ],
+      "cas": 0.0,
+      "completion_dates": [
+        "1936-02-23",
+        "1936-04-23",
+        "1936-07-22"
+      ],
+      "decision_date_after_last_completion": "1936-07-23",
+      "depth": 3,
+      "destroyers": 25.8732759412356,
+      "fighters": 651.6764838156007,
+      "final_civ": 37,
+      "final_dockyards": 20,
+      "final_mil": 15,
+      "infantry_deployed": 2,
+      "node_id": "node-3410a5efd543376d",
+      "queue_completion_day": 203,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-b3ecd0d014133a00369e",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "air_heavy",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "dockyard",
+        "arms_factory",
+        "arms_factory"
+      ],
+      "cas": 0.0,
+      "completion_dates": [
+        "1936-02-23",
+        "1936-04-23",
+        "1936-06-22"
+      ],
+      "decision_date_after_last_completion": "1936-06-23",
+      "depth": 3,
+      "destroyers": 25.8732759412356,
+      "fighters": 651.6764838156007,
+      "final_civ": 36,
+      "final_dockyards": 20,
+      "final_mil": 16,
+      "infantry_deployed": 2,
+      "node_id": "node-db7f874fde0a3b75",
+      "queue_completion_day": 173,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-918b681ba76c90ac45ec",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "air_heavy",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "dockyard",
+        "arms_factory",
+        "dockyard"
+      ],
+      "cas": 0.0,
+      "completion_dates": [
+        "1936-02-23",
+        "1936-04-23",
+        "1936-06-16"
+      ],
+      "decision_date_after_last_completion": "1936-06-17",
+      "depth": 3,
+      "destroyers": 25.8732759412356,
+      "fighters": 651.6764838156007,
+      "final_civ": 36,
+      "final_dockyards": 21,
+      "final_mil": 15,
+      "infantry_deployed": 2,
+      "node_id": "node-990cacfeb40f55fd",
+      "queue_completion_day": 167,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-5752f9f36c9332c6a0fc",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-arms_factory-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-industrial_complex-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "balanced",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "dockyard",
+        "arms_factory",
+        "industrial_complex"
+      ],
+      "cas": 100.5842477326922,
+      "completion_dates": [
+        "1936-02-23",
+        "1936-04-23",
+        "1936-07-22"
+      ],
+      "decision_date_after_last_completion": "1936-07-23",
+      "depth": 3,
+      "destroyers": 25.8732759412356,
+      "fighters": 343.1501890455879,
+      "final_civ": 37,
+      "final_dockyards": 20,
+      "final_mil": 15,
+      "infantry_deployed": 2,
+      "node_id": "node-fe41b02b2f90fa2f",
+      "queue_completion_day": 203,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-f5eaae1bc9fe6b5a6c48",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-arms_factory-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-arms_factory-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "balanced",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "dockyard",
+        "arms_factory",
+        "arms_factory"
+      ],
+      "cas": 100.5842477326922,
+      "completion_dates": [
+        "1936-02-23",
+        "1936-04-23",
+        "1936-06-22"
+      ],
+      "decision_date_after_last_completion": "1936-06-23",
+      "depth": 3,
+      "destroyers": 25.8732759412356,
+      "fighters": 343.1501890455879,
+      "final_civ": 36,
+      "final_dockyards": 20,
+      "final_mil": 16,
+      "infantry_deployed": 2,
+      "node_id": "node-3b699acdd7b1eab4",
+      "queue_completion_day": 173,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-2991ce45028d4c3b6de4",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-arms_factory-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-dockyard-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "balanced",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "dockyard",
+        "arms_factory",
+        "dockyard"
+      ],
+      "cas": 100.5842477326922,
+      "completion_dates": [
+        "1936-02-23",
+        "1936-04-23",
+        "1936-06-16"
+      ],
+      "decision_date_after_last_completion": "1936-06-17",
+      "depth": 3,
+      "destroyers": 25.8732759412356,
+      "fighters": 343.1501890455879,
+      "final_civ": 36,
+      "final_dockyards": 21,
+      "final_mil": 15,
+      "infantry_deployed": 2,
+      "node_id": "node-d2615ef04fa33877",
+      "queue_completion_day": 167,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-04556a7e01228eb9e7e0",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-industrial_complex-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "air_heavy",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "dockyard",
+        "dockyard",
+        "industrial_complex"
+      ],
+      "cas": 0.0,
+      "completion_dates": [
+        "1936-02-23",
+        "1936-04-17",
+        "1936-07-16"
+      ],
+      "decision_date_after_last_completion": "1936-07-17",
+      "depth": 3,
+      "destroyers": 25.8732759412356,
+      "fighters": 651.6764838156007,
+      "final_civ": 37,
+      "final_dockyards": 21,
+      "final_mil": 14,
+      "infantry_deployed": 0,
+      "node_id": "node-7d783cf4a3880997",
+      "queue_completion_day": 197,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-509dd8fd6ab600d32012",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-arms_factory-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "air_heavy",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "dockyard",
+        "dockyard",
+        "arms_factory"
+      ],
+      "cas": 0.0,
+      "completion_dates": [
+        "1936-02-23",
+        "1936-04-17",
+        "1936-06-16"
+      ],
+      "decision_date_after_last_completion": "1936-06-17",
+      "depth": 3,
+      "destroyers": 25.8732759412356,
+      "fighters": 651.6764838156007,
+      "final_civ": 36,
+      "final_dockyards": 21,
+      "final_mil": 15,
+      "infantry_deployed": 2,
+      "node_id": "node-8159bacd3b862411",
+      "queue_completion_day": 167,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-ba670a9e0e356e1bb2d5",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "air_heavy",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "dockyard",
+        "dockyard",
+        "dockyard"
+      ],
+      "cas": 0.0,
+      "completion_dates": [
+        "1936-02-23",
+        "1936-04-17",
+        "1936-06-10"
+      ],
+      "decision_date_after_last_completion": "1936-06-11",
+      "depth": 3,
+      "destroyers": 25.8732759412356,
+      "fighters": 651.6764838156007,
+      "final_civ": 36,
+      "final_dockyards": 22,
+      "final_mil": 14,
+      "infantry_deployed": 0,
+      "node_id": "node-3e609fa6d8e9896b",
+      "queue_completion_day": 161,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-9f3adbec91df382d3ea6",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-dockyard-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-industrial_complex-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "industrial_complex",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "balanced",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "dockyard",
+        "dockyard",
+        "industrial_complex"
+      ],
+      "cas": 100.5842477326922,
+      "completion_dates": [
+        "1936-02-23",
+        "1936-04-17",
+        "1936-07-16"
+      ],
+      "decision_date_after_last_completion": "1936-07-17",
+      "depth": 3,
+      "destroyers": 25.8732759412356,
+      "fighters": 343.1501890455879,
+      "final_civ": 37,
+      "final_dockyards": 21,
+      "final_mil": 14,
+      "infantry_deployed": 2,
+      "node_id": "node-5198f1d1909479c4",
+      "queue_completion_day": 197,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-4b4cb4f0e5369459b682",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-dockyard-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-arms_factory-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "arms_factory",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "balanced",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "dockyard",
+        "dockyard",
+        "arms_factory"
+      ],
+      "cas": 100.5842477326922,
+      "completion_dates": [
+        "1936-02-23",
+        "1936-04-17",
+        "1936-06-16"
+      ],
+      "decision_date_after_last_completion": "1936-06-17",
+      "depth": 3,
+      "destroyers": 25.8732759412356,
+      "fighters": 343.1501890455879,
+      "final_civ": 36,
+      "final_dockyards": 21,
+      "final_mil": 15,
+      "infantry_deployed": 2,
+      "node_id": "node-8335d007850a6b29",
+      "queue_completion_day": 167,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-b906758d75e102f48f65",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    },
+    {
+      "actions": [
+        {
+          "action_id": "d1-dockyard-s126-air_heavy",
+          "allocation_id": "air_heavy",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d2-dockyard-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        },
+        {
+          "action_id": "d3-dockyard-s126-balanced",
+          "allocation_id": "balanced",
+          "building_id": "dockyard",
+          "infrastructure_level": 5,
+          "state_id": 126
+        }
+      ],
+      "allocation_id": "balanced",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "dockyard",
+        "dockyard",
+        "dockyard"
+      ],
+      "cas": 100.5842477326922,
+      "completion_dates": [
+        "1936-02-23",
+        "1936-04-17",
+        "1936-06-10"
+      ],
+      "decision_date_after_last_completion": "1936-06-11",
+      "depth": 3,
+      "destroyers": 25.8732759412356,
+      "fighters": 343.1501890455879,
+      "final_civ": 36,
+      "final_dockyards": 22,
+      "final_mil": 14,
+      "infantry_deployed": 2,
+      "node_id": "node-b69db85bc467ae52",
+      "queue_completion_day": 161,
+      "resource_shortage_unit_days": 0.0,
+      "row_fingerprint": "rollingrow-6d57902693218cceb96a",
+      "state_sequence": [
+        126,
+        126,
+        126
+      ],
+      "trade_civ_days": 0.0
+    }
+  ],
+  "schema_version": 1,
+  "site_universe": {
+    "candidate": {
+      "building_caps": {
+        "arms_factory": {
+          "current_level": 3,
+          "only_coastal": false,
+          "shares_slots": true,
+          "state_max": 20
+        },
+        "dockyard": {
+          "current_level": 1,
+          "only_coastal": true,
+          "shares_slots": true,
+          "state_max": 20
+        },
+        "industrial_complex": {
+          "current_level": 3,
+          "only_coastal": false,
+          "shares_slots": true,
+          "state_max": 20
+        }
+      },
+      "building_levels": {
+        "air_base": 10,
+        "anti_air_building": 2,
+        "arms_factory": 3,
+        "dockyard": 1,
+        "industrial_complex": 3,
+        "radar_station": 1
+      },
+      "coastal": true,
+      "coastal_province_count": 1,
+      "coastal_source": "map/definition.csv province coastal flag",
+      "free_shared_slots": 5,
+      "infrastructure_level": 5,
+      "is_core": true,
+      "owner": "ENG",
+      "province_count": 4,
+      "shared_slots": 12,
+      "shared_slots_used": 7,
+      "slot_source": "state_category.local_building_slots + baseline add_extra_state_shared_building_slots",
+      "source_file": "126-Greater London Area.txt",
+      "state_category": "megalopolis",
+      "state_id": 126
+    },
+    "candidate_state_ids": [
+      126
+    ],
+    "owned_core_state_count": 19
+  },
+  "status": "ROLLING_CAPITAL_ACCEPTANCE",
+  "window": {
+    "end": "1937-12-31",
+    "start": "1936-01-01"
+  }
+}
+

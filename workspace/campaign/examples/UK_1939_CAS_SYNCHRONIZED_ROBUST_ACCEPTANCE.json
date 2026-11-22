@@ -1,0 +1,333 @@
+
+
+{
+  "acceptance_assertions": {
+    "dynamic_state_depletes_air_wings": true,
+    "more_escorts_do_not_worsen_worst_case_time": true,
+    "selected_exists": true,
+    "selected_is_minimum_feasible": true
+  },
+  "air_combat_version": "2.7.0",
+  "air_designer_version": "0.8.0",
+  "boundaries": [
+    "Air v2.7 disruption normalization remains executable-validation pending; scales 0.5/1.0/1.5 are sensitivity assumptions, not claims about the executable.",
+    "Synchronization order is one air sortie followed by one 8-hour Land interval; exact intra-day executable ordering remains validation-pending.",
+    "Land continuation carries side-average ORG/strength between intervals and is exact for this homogeneous 5-vs-5 acceptance, not heterogeneous formations.",
+    "No CAS replenishment or aircraft production occurs during this single battle."
+  ],
+  "fingerprint": "cassync-6a607acf3f57c43ecccd",
+  "game_version": "1.19.2",
+  "land_combat_version": "2.9.0",
+  "orchestrator_version": "0.26.0",
+  "purpose": "Synchronized sortie-by-sortie opposed CAS to Land sensitivity across disruption-normalization uncertainty.",
+  "rows": [
+    {
+      "all_resolve": false,
+      "starting_escorts": 0.0,
+      "variants": [
+        {
+          "attacker_manpower_lost": 3911.648834108628,
+          "average_disrupted_fraction": 0.3270047188446654,
+          "average_effective_cas": 104.13609569457033,
+          "cas_losses_to_fighters": 15.838943999999996,
+          "defender_manpower_lost": 5953.896482364712,
+          "disruption_scale": 0.5,
+          "ending_cas": 164.161056,
+          "ending_escorts": 0.0,
+          "ending_interceptors": 239.96699999999984,
+          "escort_losses": 0.0,
+          "hours": 262.0,
+          "interceptor_losses": 0.03300000000000002,
+          "intervals": 33,
+          "outcome": "Attacker wins"
+        },
+        {
+          "attacker_manpower_lost": 5326.854064908438,
+          "average_disrupted_fraction": 0.658382736058172,
+          "average_effective_cas": 52.22829430875531,
+          "cas_losses_to_fighters": 20.158277999999992,
+          "defender_manpower_lost": 5081.462466244351,
+          "disruption_scale": 1.0,
+          "ending_cas": 159.84172200000003,
+          "ending_escorts": 0.0,
+          "ending_interceptors": 239.9579999999998,
+          "escort_losses": 0.0,
+          "hours": 336.0,
+          "interceptor_losses": 0.04200000000000003,
+          "intervals": 42,
+          "outcome": "Time limit"
+        },
+        {
+          "attacker_manpower_lost": 5581.643390715126,
+          "average_disrupted_fraction": 0.9850658983459878,
+          "average_effective_cas": 2.350771822101782,
+          "cas_losses_to_fighters": 20.158277999999992,
+          "defender_manpower_lost": 2648.9227649159493,
+          "disruption_scale": 1.5,
+          "ending_cas": 159.84172200000003,
+          "ending_escorts": 0.0,
+          "ending_interceptors": 239.9579999999998,
+          "escort_losses": 0.0,
+          "hours": 336.0,
+          "interceptor_losses": 0.04200000000000003,
+          "intervals": 42,
+          "outcome": "Time limit"
+        }
+      ],
+      "worst_case_attacker_manpower_lost": 5581.643390715126,
+      "worst_case_hours": 336.0,
+      "worst_variant": {
+        "attacker_manpower_lost": 5581.643390715126,
+        "average_disrupted_fraction": 0.9850658983459878,
+        "average_effective_cas": 2.350771822101782,
+        "cas_losses_to_fighters": 20.158277999999992,
+        "defender_manpower_lost": 2648.9227649159493,
+        "disruption_scale": 1.5,
+        "ending_cas": 159.84172200000003,
+        "ending_escorts": 0.0,
+        "ending_interceptors": 239.9579999999998,
+        "escort_losses": 0.0,
+        "hours": 336.0,
+        "interceptor_losses": 0.04200000000000003,
+        "intervals": 42,
+        "outcome": "Time limit"
+      }
+    },
+    {
+      "all_resolve": false,
+      "starting_escorts": 90.0,
+      "variants": [
+        {
+          "attacker_manpower_lost": 3634.4523954564997,
+          "average_disrupted_fraction": 0.26678718064784285,
+          "average_effective_cas": 113.85847577911908,
+          "cas_losses_to_fighters": 14.557880218898452,
+          "defender_manpower_lost": 5912.144781721635,
+          "disruption_scale": 0.5,
+          "ending_cas": 165.4421197811016,
+          "ending_escorts": 77.52894910235527,
+          "ending_interceptors": 230.16753343513213,
+          "escort_losses": 12.471050897644744,
+          "hours": 245.0,
+          "interceptor_losses": 9.832466564867667,
+          "intervals": 31,
+          "outcome": "Attacker wins"
+        },
+        {
+          "attacker_manpower_lost": 5160.267635697161,
+          "average_disrupted_fraction": 0.5381939460449926,
+          "average_effective_cas": 70.65803818702324,
+          "cas_losses_to_fighters": 19.583459956784004,
+          "defender_manpower_lost": 5984.695375264204,
+          "disruption_scale": 1.0,
+          "ending_cas": 160.41654004321603,
+          "ending_escorts": 73.53226404111454,
+          "ending_interceptors": 227.01538876981317,
+          "escort_losses": 16.467735958885452,
+          "hours": 336.0,
+          "interceptor_losses": 12.984611230186538,
+          "intervals": 42,
+          "outcome": "Time limit"
+        },
+        {
+          "attacker_manpower_lost": 5463.149892929849,
+          "average_disrupted_fraction": 0.8072909190674886,
+          "average_effective_cas": 29.538999898857508,
+          "cas_losses_to_fighters": 19.583459956784004,
+          "defender_manpower_lost": 3974.465988920226,
+          "disruption_scale": 1.5,
+          "ending_cas": 160.41654004321603,
+          "ending_escorts": 73.53226404111454,
+          "ending_interceptors": 227.01538876981317,
+          "escort_losses": 16.467735958885452,
+          "hours": 336.0,
+          "interceptor_losses": 12.984611230186538,
+          "intervals": 42,
+          "outcome": "Time limit"
+        }
+      ],
+      "worst_case_attacker_manpower_lost": 5463.149892929849,
+      "worst_case_hours": 336.0,
+      "worst_variant": {
+        "attacker_manpower_lost": 5463.149892929849,
+        "average_disrupted_fraction": 0.8072909190674886,
+        "average_effective_cas": 29.538999898857508,
+        "cas_losses_to_fighters": 19.583459956784004,
+        "defender_manpower_lost": 3974.465988920226,
+        "disruption_scale": 1.5,
+        "ending_cas": 160.41654004321603,
+        "ending_escorts": 73.53226404111454,
+        "ending_interceptors": 227.01538876981317,
+        "escort_losses": 16.467735958885452,
+        "hours": 336.0,
+        "interceptor_losses": 12.984611230186538,
+        "intervals": 42,
+        "outcome": "Time limit"
+      }
+    },
+    {
+      "all_resolve": false,
+      "starting_escorts": 180.0,
+      "variants": [
+        {
+          "attacker_manpower_lost": 3314.941240838269,
+          "average_disrupted_fraction": 0.1828981265072276,
+          "average_effective_cas": 127.30833591735197,
+          "cas_losses_to_fighters": 13.342840815551819,
+          "defender_manpower_lost": 5894.697764152259,
+          "disruption_scale": 0.5,
+          "ending_cas": 166.6571591844482,
+          "ending_escorts": 166.6192077967641,
+          "ending_interceptors": 220.99530615795862,
+          "escort_losses": 13.380792203235897,
+          "hours": 228.0,
+          "interceptor_losses": 19.00469384204122,
+          "intervals": 29,
+          "outcome": "Attacker wins"
+        },
+        {
+          "attacker_manpower_lost": 4083.5952450441196,
+          "average_disrupted_fraction": 0.36550469198567503,
+          "average_effective_cas": 98.1469130750004,
+          "cas_losses_to_fighters": 15.533983302319916,
+          "defender_manpower_lost": 5945.495266056133,
+          "disruption_scale": 1.0,
+          "ending_cas": 164.4660166976801,
+          "ending_escorts": 164.42181285369702,
+          "ending_interceptors": 217.86407800847994,
+          "escort_losses": 15.57818714630295,
+          "hours": 272.0,
+          "interceptor_losses": 22.135921991519915,
+          "intervals": 34,
+          "outcome": "Attacker wins"
+        },
+        {
+          "attacker_manpower_lost": 5173.988584975003,
+          "average_disrupted_fraction": 0.5476032556826426,
+          "average_effective_cas": 69.24684772042399,
+          "cas_losses_to_fighters": 18.975367275291486,
+          "defender_manpower_lost": 5915.403641227507,
+          "disruption_scale": 1.5,
+          "ending_cas": 161.0246327247085,
+          "ending_escorts": 160.97059590875674,
+          "ending_interceptors": 212.93959202409198,
+          "escort_losses": 19.029404091243297,
+          "hours": 336.0,
+          "interceptor_losses": 27.060407975907854,
+          "intervals": 42,
+          "outcome": "Time limit"
+        }
+      ],
+      "worst_case_attacker_manpower_lost": 5173.988584975003,
+      "worst_case_hours": 336.0,
+      "worst_variant": {
+        "attacker_manpower_lost": 5173.988584975003,
+        "average_disrupted_fraction": 0.5476032556826426,
+        "average_effective_cas": 69.24684772042399,
+        "cas_losses_to_fighters": 18.975367275291486,
+        "defender_manpower_lost": 5915.403641227507,
+        "disruption_scale": 1.5,
+        "ending_cas": 161.0246327247085,
+        "ending_escorts": 160.97059590875674,
+        "ending_interceptors": 212.93959202409198,
+        "escort_losses": 19.029404091243297,
+        "hours": 336.0,
+        "interceptor_losses": 27.060407975907854,
+        "intervals": 42,
+        "outcome": "Time limit"
+      }
+    },
+    {
+      "all_resolve": true,
+      "starting_escorts": 270.0,
+      "variants": [
+        {
+          "attacker_manpower_lost": 2729.400913433231,
+          "average_disrupted_fraction": 0.0,
+          "average_effective_cas": 156.8209988300051,
+          "cas_losses_to_fighters": 10.91643948617328,
+          "defender_manpower_lost": 5796.09594492289,
+          "disruption_scale": 0.5,
+          "ending_cas": 169.08356051382677,
+          "ending_escorts": 259.0356376208526,
+          "ending_interceptors": 216.01455351291827,
+          "escort_losses": 10.964362379147442,
+          "hours": 191.0,
+          "interceptor_losses": 23.985446487081596,
+          "intervals": 24,
+          "outcome": "Attacker wins"
+        },
+        {
+          "attacker_manpower_lost": 2729.400913433231,
+          "average_disrupted_fraction": 0.0,
+          "average_effective_cas": 156.8209988300051,
+          "cas_losses_to_fighters": 10.91643948617328,
+          "defender_manpower_lost": 5796.09594492289,
+          "disruption_scale": 1.0,
+          "ending_cas": 169.08356051382677,
+          "ending_escorts": 259.0356376208526,
+          "ending_interceptors": 216.01455351291827,
+          "escort_losses": 10.964362379147442,
+          "hours": 191.0,
+          "interceptor_losses": 23.985446487081596,
+          "intervals": 24,
+          "outcome": "Attacker wins"
+        },
+        {
+          "attacker_manpower_lost": 2729.400913433231,
+          "average_disrupted_fraction": 0.0,
+          "average_effective_cas": 156.8209988300051,
+          "cas_losses_to_fighters": 10.91643948617328,
+          "defender_manpower_lost": 5796.09594492289,
+          "disruption_scale": 1.5,
+          "ending_cas": 169.08356051382677,
+          "ending_escorts": 259.0356376208526,
+          "ending_interceptors": 216.01455351291827,
+          "escort_losses": 10.964362379147442,
+          "hours": 191.0,
+          "interceptor_losses": 23.985446487081596,
+          "intervals": 24,
+          "outcome": "Attacker wins"
+        }
+      ],
+      "worst_case_attacker_manpower_lost": 2729.400913433231,
+      "worst_case_hours": 191.0,
+      "worst_variant": {
+        "attacker_manpower_lost": 2729.400913433231,
+        "average_disrupted_fraction": 0.0,
+        "average_effective_cas": 156.8209988300051,
+        "cas_losses_to_fighters": 10.91643948617328,
+        "defender_manpower_lost": 5796.09594492289,
+        "disruption_scale": 0.5,
+        "ending_cas": 169.08356051382677,
+        "ending_escorts": 259.0356376208526,
+        "ending_interceptors": 216.01455351291827,
+        "escort_losses": 10.964362379147442,
+        "hours": 191.0,
+        "interceptor_losses": 23.985446487081596,
+        "intervals": 24,
+        "outcome": "Attacker wins"
+      }
+    }
+  ],
+  "scenario": {
+    "disruption_scales": [
+      0.5,
+      1.0,
+      1.5
+    ],
+    "escort_options": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "ground_max_hours": 336,
+    "interval_hours": 8,
+    "mission_max_hours": 336,
+    "starting_cas": 180,
+    "starting_interceptors": 240
+  },
+  "selected_minimum_robust_escort": 270.0
+}
+

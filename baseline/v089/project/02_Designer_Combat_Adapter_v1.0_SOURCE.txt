@@ -1,0 +1,672 @@
+#!/usr/bin/env python3
+"""HOI4 1.19.2 Land Designer -> Land Combat Simulator adapter.
+
+Adapter schema v1.0.0
+
+The Land Designer remains the source of truth for full-strength/pre-combat
+legal division statistics.  The combat simulator remains the source of truth
+for transient battle state.  This module maps between those two boundaries
+without recomputing tank, battalion, or division formulas.
+
+Supported input:
+  * a ``DivisionStatResult``-like object exposing ``to_dict()``; or
+  * the JSON/dict form emitted by ``DivisionStatResult.to_dict()``.
+
+The adapter intentionally does NOT automatically apply:
+  * active entrenchment;
+  * planning;
+  * experience;
+  * current supply/fuel state;
+  * current strength/organization;
+  * commander/country modifiers.
+Those are battle-state/scenario concerns owned by the combat simulator.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field, asdict, replace
+from importlib.util import module_from_spec, spec_from_file_location
+from pathlib import Path
+from types import MappingProxyType, ModuleType
+from typing import Any, Mapping, Sequence
+import argparse
+import json
+import math
+import sys
+
+ADAPTER_VERSION = "1.0.0"
+ADAPTER_SCHEMA_VERSION = 1
+EXPECTED_DESIGNER_SCHEMA_VERSION = 1
+EXPECTED_GAME_VERSION = "1.19.2"
+
+# HOI4 1.19.2 terrain names used by the combat simulator.
+REGULAR_TERRAIN_KEY_MAP = {
+    "plains": "Plains",
+    "hills": "Hills",
+    "forest": "Forest",
+    "jungle": "Jungle",
+    "mountain": "Mountain",
+    "marsh": "Marsh",
+    "urban": "Urban",
+    "desert": "Desert",
+}
+SPECIAL_TERRAIN_KEYS = frozenset({"river", "fort", "amphibious"})
+
+# combat_tactics.txt has_unit_type checks in HOI4 1.19.2.
+ENGINEER_TACTIC_UNIT_TYPES = frozenset({"engineer", "pioneer_support"})
+FLAME_TACTIC_UNIT_TYPES = frozenset(
+    {"light_flame_tank", "medium_flame_tank", "heavy_flame_tank"}
+)
+
+
+class AdapterError(ValueError):
+    """Raised when a designer result cannot be safely adapted."""
+
+
+def _finite_number(value: Any, field_name: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise AdapterError(f"{field_name} must be numeric")
+    out = float(value)
+    if not math.isfinite(out):
+        raise AdapterError(f"{field_name} must be finite")
+    return out
+
+
+def _nonblank(value: Any, field_name: str) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise AdapterError(f"{field_name} must be a non-empty string")
+    return value.strip()
+
+
+def _mapping(value: Any, field_name: str) -> Mapping[str, Any]:
+    if not isinstance(value, Mapping):
+        raise AdapterError(f"{field_name} must be an object/mapping")
+    return value
+
+
+def _sequence(value: Any, field_name: str) -> Sequence[Any]:
+    if isinstance(value, (str, bytes)) or not isinstance(value, Sequence):
+        raise AdapterError(f"{field_name} must be an array/sequence")
+    return value
+
+
+def _normalize_input(result: Any) -> dict[str, Any]:
+    if hasattr(result, "to_dict") and callable(result.to_dict):
+        result = result.to_dict(include_trace=False)
+    if not isinstance(result, Mapping):
+        raise AdapterError(
+            "designer result must be a DivisionStatResult-like object or its JSON mapping"
+        )
+    # Deep JSON-compatible copy is deliberate: adapter output must not retain a
+    # mutable alias to caller-owned designer structures.
+    try:
+        return json.loads(json.dumps(result))
+    except (TypeError, ValueError) as exc:
+        raise AdapterError(f"designer result is not JSON-serializable: {exc}") from exc
+
+
+def _fatal_issues(issues: Sequence[Any]) -> list[Mapping[str, Any]]:
+    fatal: list[Mapping[str, Any]] = []
+    for index, raw in enumerate(issues):
+        issue = _mapping(raw, f"issues[{index}]")
+        severity = str(issue.get("severity", "")).strip().lower()
+        if severity in {"error", "fatal"}:
+            fatal.append(issue)
+    return fatal
+
+
+def _terrain_maps(raw: Mapping[str, Any]) -> tuple[
+    dict[str, float], dict[str, float], dict[str, float], dict[str, dict[str, float]]
+]:
+    attack: dict[str, float] = {}
+    defense: dict[str, float] = {}
+    movement: dict[str, float] = {}
+    normalized: dict[str, dict[str, float]] = {}
+
+    unknown: list[str] = []
+    for raw_name, raw_values in raw.items():
+        name = str(raw_name).strip().lower()
+        values = _mapping(raw_values, f"terrain_modifiers[{raw_name!r}]")
+        parsed: dict[str, float] = {}
+        for key, value in values.items():
+            parsed[str(key)] = _finite_number(
+                value, f"terrain_modifiers[{raw_name!r}][{key!r}]"
+            )
+        normalized[name] = parsed
+
+        if name in REGULAR_TERRAIN_KEY_MAP:
+            sim_name = REGULAR_TERRAIN_KEY_MAP[name]
+            if "attack" in parsed:
+                attack[sim_name] = parsed["attack"]
+            if "defense" in parsed:
+                defense[sim_name] = parsed["defense"]
+            if "movement" in parsed:
+                movement[sim_name] = parsed["movement"]
+        elif name not in SPECIAL_TERRAIN_KEYS:
+            unknown.append(name)
+
+    if unknown:
+        raise AdapterError(
+            "designer result contains terrain keys the adapter does not understand: "
+            + ", ".join(sorted(set(unknown)))
+        )
+    return attack, defense, movement, normalized
+
+
+def _unit_metadata(units: Sequence[Any]) -> tuple[tuple[str, ...], float, bool, bool]:
+    """Derive tactic-facing unit metadata.
+
+    HOI4 1.19.2 considers support units for ``has_unit_type`` and
+    ``has_artillery_ratio``.  For a homogeneous force the side artillery ratio
+    therefore equals the fraction of template unit entries (line + support)
+    carrying ``category_artillery``.  The combat simulator aggregates this
+    further when heterogeneous divisions share a battle.
+    """
+
+    unit_ids: list[str] = []
+    artillery = 0
+    total = 0
+    for index, raw in enumerate(units):
+        unit = _mapping(raw, f"units[{index}]")
+        battalion_id = _nonblank(unit.get("battalion_id"), f"units[{index}].battalion_id")
+        categories_raw = unit.get("categories", [])
+        categories = {
+            str(x).strip() for x in _sequence(categories_raw, f"units[{index}].categories")
+        }
+        unit_ids.append(battalion_id)
+        total += 1
+        if "category_artillery" in categories:
+            artillery += 1
+
+    unit_types = tuple(sorted(set(unit_ids)))
+    artillery_ratio = artillery / total if total else 0.0
+    engineer_tactics = any(x in ENGINEER_TACTIC_UNIT_TYPES for x in unit_types)
+    flame_tactics = any(x in FLAME_TACTIC_UNIT_TYPES for x in unit_types)
+    return unit_types, artillery_ratio, engineer_tactics, flame_tactics
+
+
+@dataclass(frozen=True, slots=True)
+class CombatantProvenance:
+    source_template_id: str
+    source_template_fingerprint: str
+    source_context_fingerprint: str
+    game_version: str
+    source_set_sha256: str
+    designer_schema_version: int
+    adapter_schema_version: int = ADAPTER_SCHEMA_VERSION
+    adapter_version: str = ADAPTER_VERSION
+    legality_verified: bool = False
+    legality_context_fingerprint: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class EquipmentRequirement:
+    equipment_id: str
+    equipment_archetype: str
+    source_kind: str
+    quantity: float
+    unit_ic: float
+    total_ic: float
+    base_reliability: float
+    effective_reliability: float
+    resources_per_unit: tuple[tuple[str, float], ...] = ()
+    requirement_ids: tuple[str, ...] = ()
+
+    @classmethod
+    def from_mapping(cls, raw: Mapping[str, Any], index: int) -> "EquipmentRequirement":
+        resources = _mapping(raw.get("resources_per_unit", {}), f"equipment_requirements[{index}].resources_per_unit")
+        req_ids = _sequence(raw.get("requirement_ids", []), f"equipment_requirements[{index}].requirement_ids")
+        return cls(
+            equipment_id=_nonblank(raw.get("equipment_id"), f"equipment_requirements[{index}].equipment_id"),
+            equipment_archetype=str(raw.get("equipment_archetype", "")),
+            source_kind=str(raw.get("source_kind", "")),
+            quantity=_finite_number(raw.get("quantity", 0.0), f"equipment_requirements[{index}].quantity"),
+            unit_ic=_finite_number(raw.get("unit_ic", 0.0), f"equipment_requirements[{index}].unit_ic"),
+            total_ic=_finite_number(raw.get("total_ic", 0.0), f"equipment_requirements[{index}].total_ic"),
+            base_reliability=_finite_number(raw.get("base_reliability", 0.0), f"equipment_requirements[{index}].base_reliability"),
+            effective_reliability=_finite_number(raw.get("effective_reliability", 0.0), f"equipment_requirements[{index}].effective_reliability"),
+            resources_per_unit=tuple(sorted((str(k), _finite_number(v, f"equipment_requirements[{index}].resources_per_unit[{k!r}]")) for k, v in resources.items())),
+            requirement_ids=tuple(str(x) for x in req_ids),
+        )
+
+    def to_dict(self) -> dict[str, Any]:
+        out = asdict(self)
+        out["resources_per_unit"] = dict(self.resources_per_unit)
+        out["requirement_ids"] = list(self.requirement_ids)
+        return out
+
+
+@dataclass(frozen=True, slots=True)
+class CombatantSpec:
+    """Immutable adapter-side combatant specification.
+
+    ``division_stats_kwargs`` is exactly the payload destined for the combat
+    simulator's ``DivisionStats`` type.  Remaining fields are preserved design
+    metadata useful to scenario construction, loss accounting, or later
+    operational scoring, but are deliberately not force-applied to combat.
+    """
+
+    provenance: CombatantProvenance
+    name: str
+    division_stats_kwargs: tuple[tuple[str, Any], ...]
+    max_entrenchment: float
+    air_attack: float
+    fuel_capacity: float
+    recovery_rate: float
+    reliability: float
+    equipment_capture_factor: float
+    experience_loss_factor: float
+    terrain_movement: tuple[tuple[str, float], ...]
+    equipment_requirements: tuple[EquipmentRequirement, ...]
+    warnings: tuple[dict[str, Any], ...] = ()
+
+    @property
+    def division_stats_map(self) -> Mapping[str, Any]:
+        return MappingProxyType(dict(self.division_stats_kwargs))
+
+    def to_simulator_division_stats(self, simulator: ModuleType):
+        if not hasattr(simulator, "DivisionStats"):
+            raise AdapterError("simulator module does not expose DivisionStats")
+        stats = simulator.DivisionStats(**dict(self.division_stats_kwargs))
+        stats.validate()
+        return stats
+
+    def to_dict(self) -> dict[str, Any]:
+        stats = dict(self.division_stats_kwargs)
+        # Convert immutable tuple fields back to JSON arrays/maps.
+        stats["unit_types"] = list(stats.get("unit_types", ()))
+        stats["terrain_attack"] = dict(stats.get("terrain_attack", {}))
+        stats["terrain_defense"] = dict(stats.get("terrain_defense", {}))
+        return {
+            "schema_version": ADAPTER_SCHEMA_VERSION,
+            "adapter_version": ADAPTER_VERSION,
+            "provenance": asdict(self.provenance),
+            "name": self.name,
+            "division_stats": stats,
+            "design_metadata": {
+                "max_entrenchment": self.max_entrenchment,
+                "air_attack": self.air_attack,
+                "fuel_capacity": self.fuel_capacity,
+                "recovery_rate": self.recovery_rate,
+                "reliability": self.reliability,
+                "equipment_capture_factor": self.equipment_capture_factor,
+                "experience_loss_factor": self.experience_loss_factor,
+                "terrain_movement": dict(self.terrain_movement),
+                "equipment_requirements": [x.to_dict() for x in self.equipment_requirements],
+            },
+            "warnings": list(self.warnings),
+        }
+
+
+def adapt_division_stat_result(
+    result: Any,
+    *,
+    name: str | None = None,
+    expected_game_version: str = EXPECTED_GAME_VERSION,
+    allow_game_version_mismatch: bool = False,
+) -> CombatantSpec:
+    data = _normalize_input(result)
+
+    schema_version = data.get("schema_version")
+    if schema_version != EXPECTED_DESIGNER_SCHEMA_VERSION:
+        raise AdapterError(
+            f"unsupported DivisionStatResult schema_version={schema_version!r}; "
+            f"expected {EXPECTED_DESIGNER_SCHEMA_VERSION}"
+        )
+
+    game_version = _nonblank(data.get("game_version"), "game_version")
+    if not allow_game_version_mismatch and game_version != expected_game_version:
+        raise AdapterError(
+            f"game version mismatch: designer result is {game_version}, "
+            f"adapter expects {expected_game_version}"
+        )
+
+    issues = _sequence(data.get("issues", []), "issues")
+    fatals = _fatal_issues(issues)
+    if fatals:
+        summary = "; ".join(
+            f"{x.get('code', 'unknown')}: {x.get('message', '')}" for x in fatals
+        )
+        raise AdapterError(f"designer result contains fatal issues: {summary}")
+    warnings = tuple(
+        dict(_mapping(x, f"issues[{i}]"))
+        for i, x in enumerate(issues)
+        if str(_mapping(x, f"issues[{i}]").get("severity", "")).lower() not in {"error", "fatal"}
+    )
+
+    stats = _mapping(data.get("stats"), "stats")
+    terrain_raw = _mapping(data.get("terrain_modifiers", {}), "terrain_modifiers")
+    terrain_attack, terrain_defense, terrain_movement, terrain_all = _terrain_maps(terrain_raw)
+
+    units = _sequence(data.get("units", []), "units")
+    unit_types, artillery_ratio, engineer_tactics, flame_tactics = _unit_metadata(units)
+
+    def stat(key: str, default: float = 0.0) -> float:
+        return _finite_number(stats.get(key, default), f"stats.{key}")
+
+    # Explicit mapping.  Do not use aliases or positional assumptions here.
+    # The designer's terrain_modifiers are already the full compiled division
+    # modifiers, including support-company contributions, so support_* fields
+    # in the simulator MUST remain zero to prevent double counting.
+    sim_kwargs: dict[str, Any] = {
+        "name": name or _nonblank(data.get("template_id"), "template_id"),
+        "soft_attack": stat("soft_attack"),
+        "hard_attack": stat("hard_attack"),
+        "defense": stat("defense"),
+        "breakthrough": stat("breakthrough"),
+        "armor": stat("armor_value"),
+        "piercing": stat("ap_attack"),
+        "hardness": stat("hardness"),
+        "organization": stat("max_organisation"),
+        "hp": stat("max_strength"),
+        "width": stat("combat_width"),
+        "manpower": stat("manpower"),
+        "supply": stat("supply_consumption"),
+        "fuel": stat("fuel_consumption"),
+        "speed": stat("maximum_speed"),
+        "ic_cost": stat("equipment_ic"),
+        "initiative": stat("initiative"),
+        "recon": stat("recon"),
+        "artillery_ratio": artillery_ratio,
+        "unit_types": unit_types,
+        "engineer_tactics": engineer_tactics,
+        "flame_tactics": flame_tactics,
+        "casualty_trickleback": stat("casualty_trickleback"),
+        # Designer's equipment_capture_factor is NOT the same mechanic as the
+        # simulator's post-combat recovery fraction. Preserve it below instead.
+        "post_combat_equipment_recovery": 0.0,
+        "terrain_attack": terrain_attack,
+        "terrain_defense": terrain_defense,
+        "river_attack": terrain_all.get("river", {}).get("attack", 0.0),
+        "river_defense": terrain_all.get("river", {}).get("defense", 0.0),
+        "fort_attack": terrain_all.get("fort", {}).get("attack", 0.0),
+        "fort_defense": terrain_all.get("fort", {}).get("defense", 0.0),
+        "amphibious_attack": terrain_all.get("amphibious", {}).get("attack", 0.0),
+        "amphibious_defense": terrain_all.get("amphibious", {}).get("defense", 0.0),
+        "support_regular_attack": 0.0,
+        "support_regular_defense": 0.0,
+        "support_river_attack": 0.0,
+        "support_river_defense": 0.0,
+        "support_fort_attack": 0.0,
+        "support_fort_defense": 0.0,
+        "experience_attack": 0.0,
+        "experience_defense": 0.0,
+        "multiple_combat_penalty": 0.0,
+        "paradrop_penalty": 0.0,
+    }
+
+    equipment_raw = _sequence(data.get("equipment_requirements", []), "equipment_requirements")
+    equipment = tuple(
+        EquipmentRequirement.from_mapping(
+            _mapping(x, f"equipment_requirements[{i}]"), i
+        )
+        for i, x in enumerate(equipment_raw)
+    )
+
+    provenance = CombatantProvenance(
+        source_template_id=_nonblank(data.get("template_id"), "template_id"),
+        source_template_fingerprint=_nonblank(
+            data.get("template_fingerprint"), "template_fingerprint"
+        ),
+        source_context_fingerprint=_nonblank(
+            data.get("context_fingerprint"), "context_fingerprint"
+        ),
+        game_version=game_version,
+        source_set_sha256=_nonblank(data.get("source_set_sha256"), "source_set_sha256"),
+        designer_schema_version=int(schema_version),
+    )
+
+    return CombatantSpec(
+        provenance=provenance,
+        name=str(sim_kwargs["name"]),
+        division_stats_kwargs=tuple(sim_kwargs.items()),
+        max_entrenchment=stat("entrenchment"),
+        air_attack=stat("air_attack"),
+        fuel_capacity=stat("fuel_capacity"),
+        recovery_rate=stat("recovery_rate"),
+        reliability=stat("reliability"),
+        equipment_capture_factor=stat("equipment_capture_factor"),
+        experience_loss_factor=stat("experience_loss_factor"),
+        terrain_movement=tuple(sorted(terrain_movement.items())),
+        equipment_requirements=equipment,
+        warnings=warnings,
+    )
+
+
+
+def _normalize_legality(value: Any) -> dict[str, Any]:
+    if hasattr(value, "to_dict") and callable(value.to_dict):
+        value = value.to_dict()
+    if not isinstance(value, Mapping):
+        raise AdapterError("legality proof must be a DivisionLegalityResult-like object or mapping")
+    return json.loads(json.dumps(value))
+
+
+def adapt_generated_division(
+    generated: Any,
+    *,
+    name: str | None = None,
+    expected_game_version: str = EXPECTED_GAME_VERSION,
+) -> CombatantSpec:
+    """Safest optimizer boundary: adapt a designer ``GeneratedDivision``.
+
+    Unlike a bare DivisionStatResult, GeneratedDivision carries an explicit
+    legality proof.  This function rejects illegal designs and verifies that
+    legality/stat provenance refer to the same template, game version and
+    compiled source set before producing simulator input.
+    """
+
+    if hasattr(generated, "to_dict") and callable(generated.to_dict):
+        generated = generated.to_dict(include_trace=False)
+    if not isinstance(generated, Mapping):
+        raise AdapterError("generated division must be a GeneratedDivision-like object or mapping")
+    stats_raw = generated.get("stats")
+    legality_raw = generated.get("legality")
+    if stats_raw is None or legality_raw is None:
+        raise AdapterError("generated division must contain both stats and legality")
+    legality = _normalize_legality(legality_raw)
+    if not bool(legality.get("is_legal", False)):
+        issues = legality.get("issues", [])
+        codes = [str(x.get("code", "unknown")) for x in issues if isinstance(x, Mapping)]
+        detail = ", ".join(codes) if codes else "unspecified legality failure"
+        raise AdapterError(f"designer rejected division as illegal: {detail}")
+
+    spec = adapt_division_stat_result(
+        stats_raw,
+        name=name,
+        expected_game_version=expected_game_version,
+    )
+    prov = spec.provenance
+    legality_template = _nonblank(legality.get("template_id"), "legality.template_id")
+    legality_version = _nonblank(legality.get("game_version"), "legality.game_version")
+    legality_hash = _nonblank(legality.get("source_set_sha256"), "legality.source_set_sha256")
+    legality_context = _nonblank(legality.get("context_fingerprint"), "legality.context_fingerprint")
+    if legality_template != prov.source_template_id:
+        raise AdapterError("legality proof and stat result refer to different template IDs")
+    if legality_version != prov.game_version:
+        raise AdapterError("legality proof and stat result use different game versions")
+    if legality_hash != prov.source_set_sha256:
+        raise AdapterError("legality proof and stat result use different source-set hashes")
+
+    return replace(
+        spec,
+        provenance=replace(
+            prov,
+            legality_verified=True,
+            legality_context_fingerprint=legality_context,
+        ),
+    )
+
+def load_simulator(path: str | Path) -> ModuleType:
+    path = Path(path)
+    if not path.is_file():
+        raise AdapterError(f"simulator path does not exist: {path}")
+    spec = spec_from_file_location("hoi4_land_combat_simulator_adapter_target", path)
+    if spec is None or spec.loader is None:
+        raise AdapterError(f"could not load simulator module: {path}")
+    module = module_from_spec(spec)
+    # dataclasses may resolve annotations/modules through sys.modules.
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def _make_smoke_battle(sim: ModuleType, stats: Any):
+    """Neutral homogeneous battle used only to prove end-to-end compatibility."""
+    return sim.Battle(
+        attacker=sim.Army(
+            name="Adapter smoke attacker",
+            groups=[sim.DivisionGroup(stats=stats, quantity=4)],
+            modifiers=sim.SideModifiers(),
+        ),
+        defender=sim.Army(
+            name="Adapter smoke defender",
+            groups=[sim.DivisionGroup(stats=stats, quantity=4)],
+            modifiers=sim.SideModifiers(),
+        ),
+        terrain="Plains",
+        tactics="disabled",
+        targeting="width",
+        max_hours=96,
+    )
+
+
+def run_self_tests(example_json: Path, simulator_path: Path) -> None:
+    sim = load_simulator(simulator_path)
+    data = json.loads(example_json.read_text(encoding="utf-8"))
+    spec = adapt_division_stat_result(data, name="9/1 reference")
+    ds = spec.to_simulator_division_stats(sim)
+
+    # Exact field mapping from the bundled designer golden example.
+    assert math.isclose(ds.soft_attack, 97.0)
+    assert math.isclose(ds.hard_attack, 13.2)
+    assert math.isclose(ds.defense, 238.2)
+    assert math.isclose(ds.breakthrough, 41.1)
+    assert math.isclose(ds.organization, 46.666666666666664)
+    assert math.isclose(ds.hp, 227.8)
+    assert math.isclose(ds.width, 21.0)
+    assert math.isclose(ds.manpower, 10100.0)
+    assert math.isclose(ds.ic_cost, 701.0)
+    assert math.isclose(ds.supply, 0.93)
+    assert math.isclose(spec.max_entrenchment, 3.8)
+
+    # 9 infantry + 1 line artillery + engineer + support artillery = 12 unit
+    # entries total, 2 artillery-tagged.  Support units count in HOI4 1.19.2.
+    assert math.isclose(ds.artillery_ratio, 2.0 / 12.0)
+    assert "engineer" in ds.unit_types
+    assert "artillery" in ds.unit_types
+    assert ds.engineer_tactics is True
+    assert ds.flame_tactics is False
+
+    # Terrain/special modifiers must be passed exactly once.
+    assert math.isclose(ds.terrain_attack["Forest"], -0.02)
+    assert math.isclose(ds.terrain_defense["Forest"], 0.25)
+    assert math.isclose(ds.river_attack, -0.02)
+    assert math.isclose(ds.river_defense, 0.25)
+    assert math.isclose(ds.fort_attack, 0.11)
+    assert math.isclose(ds.fort_defense, 0.25)
+    assert math.isclose(ds.amphibious_attack, 0.11)
+    assert ds.support_regular_attack == 0.0
+    assert ds.support_river_attack == 0.0
+    assert ds.support_fort_attack == 0.0
+
+    # Provenance survives the handoff.
+    assert spec.provenance.source_template_id == data["template_id"]
+    assert spec.provenance.source_template_fingerprint == data["template_fingerprint"]
+    assert spec.provenance.source_context_fingerprint == data["context_fingerprint"]
+    assert spec.provenance.game_version == data["game_version"]
+    assert spec.provenance.source_set_sha256 == data["source_set_sha256"]
+
+    # JSON representation remains round-trippable as an adapter artifact.
+    json.loads(json.dumps(spec.to_dict()))
+
+    # Fatal source issues must stop the handoff.
+    broken = json.loads(json.dumps(data))
+    broken["issues"] = [{"severity": "error", "code": "bad", "message": "test"}]
+    try:
+        adapt_division_stat_result(broken)
+    except AdapterError:
+        pass
+    else:
+        raise AssertionError("fatal designer issue was not rejected")
+
+    # Game-version mismatch must stop the handoff by default.
+    wrong_version = json.loads(json.dumps(data))
+    wrong_version["game_version"] = "9.9.9"
+    try:
+        adapt_division_stat_result(wrong_version)
+    except AdapterError:
+        pass
+    else:
+        raise AssertionError("game-version mismatch was not rejected")
+
+    # GeneratedDivision is the safer optimizer boundary because it carries an
+    # explicit legality proof. Verify both legal acceptance and illegal rejection.
+    legality = {
+        "template_id": data["template_id"],
+        "is_legal": True,
+        "issues": [],
+        "context_fingerprint": "legality-test-context",
+        "source_set_sha256": data["source_set_sha256"],
+        "game_version": data["game_version"],
+    }
+    generated = {"stats": data, "legality": legality}
+    generated_spec = adapt_generated_division(generated, name="9/1 generated reference")
+    assert generated_spec.provenance.legality_verified is True
+    assert generated_spec.provenance.legality_context_fingerprint == "legality-test-context"
+    illegal_generated = json.loads(json.dumps(generated))
+    illegal_generated["legality"]["is_legal"] = False
+    illegal_generated["legality"]["issues"] = [
+        {"severity": "error", "code": "test_illegal", "message": "test"}
+    ]
+    try:
+        adapt_generated_division(illegal_generated)
+    except AdapterError:
+        pass
+    else:
+        raise AssertionError("illegal GeneratedDivision was not rejected")
+
+    # End-to-end simulator smoke realization.  This is compatibility validation,
+    # not a claim that this symmetric battle is itself an optimization result.
+    battle = _make_smoke_battle(sim, ds)
+    result = sim.simulate_stochastic(battle, seed=20260817, include_history=False)
+    assert result.hours >= 4
+    assert result.outcome in {"Attacker victory", "Defender victory", "Draw", "Time limit"}
+    print("Adapter self-tests: PASS")
+    print(
+        f"Smoke battle: outcome={result.outcome}, hours={result.hours}, "
+        f"attacker casualties={result.attacker_manpower_lost:.1f}, "
+        f"defender casualties={result.defender_manpower_lost:.1f}"
+    )
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--division-json", type=Path, help="DivisionStatResult JSON")
+    parser.add_argument("--simulator-path", type=Path, help="combat simulator .py path")
+    parser.add_argument("--name", help="optional friendly division name")
+    parser.add_argument("--output", type=Path, help="write adapted CombatantSpec JSON")
+    parser.add_argument("--self-test", action="store_true", help="run adapter integration tests")
+    parser.add_argument("--example-json", type=Path, help="designer 9/1 example JSON for --self-test")
+    args = parser.parse_args(argv)
+
+    if args.self_test:
+        if not args.example_json or not args.simulator_path:
+            parser.error("--self-test requires --example-json and --simulator-path")
+        run_self_tests(args.example_json, args.simulator_path)
+        return 0
+
+    if not args.division_json:
+        parser.error("--division-json is required unless --self-test is used")
+    data = json.loads(args.division_json.read_text(encoding="utf-8"))
+    spec = adapt_division_stat_result(data, name=args.name)
+    payload = json.dumps(spec.to_dict(), indent=2, sort_keys=True)
+    if args.output:
+        args.output.write_text(payload + "\n", encoding="utf-8")
+    else:
+        print(payload)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

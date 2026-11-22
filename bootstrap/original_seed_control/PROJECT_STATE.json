@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "project": "HOI4 1.19.2 optimizer",
+  "generated_at": "2026-11-21",
+  "authoritative_release": {
+    "version": "v0.89",
+    "identity": "v089dateturn-db55ea810ebe06c4e8ca1891452c71d142c9bb4a14e58841e2a121aca438167d",
+    "root_fingerprint": "v089root-c4adae098e248ab9a4268427",
+    "root_raw_save_sha256": "9d98fb58837ce881ae5ec6d4e9c2ed86e85ff759edca0479cd4f88da56402bd3",
+    "status": "CERTIFIED_INSTALLED_BASELINE"
+  },
+  "current_milestone": "v0.90",
+  "v090": {
+    "save_state_existing_evidence": "ACCEPTED",
+    "preturn_modifier_state_snapshot": "ACCEPTED_OBSERVATION",
+    "shared_factory_owner": "ACCEPTED_CANDIDATE",
+    "campaign_integration": "ACCEPTED_CANDIDATE",
+    "direct_source_modifier_universe": "HANDOFF_PRESENT_FULL_DIAGNOSTIC_ARTIFACTS_MISSING_FROM_SEED",
+    "real_root_factory_efficiency_execution": "UNRESOLVED_FAIL_CLOSED",
+    "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
+    "capacity_reassignment": "UNRESOLVED_FAIL_CLOSED",
+    "speed_cache_absolute": "UNRESOLVED_FAIL_CLOSED",
+    "new_factory_activation": "UNRESOLVED_FAIL_CLOSED",
+    "automatic_mil_allocation": "UNRESOLVED_FAIL_CLOSED",
+    "model_switching": "NO_MODEL_SWITCH",
+    "stock_routing": "UNRESOLVED_FAIL_CLOSED"
+  },
+  "policy": {
+    "new_gameplay_capture_allowed": false,
+    "modify_certified_v089_in_place": false,
+    "self_certification_allowed": false,
+    "planning_approximation_may_be_promoted_to_exact_without_independent_evidence": false,
+    "frozen_specialist_designers_may_be_modified_without_concrete_defect": false
+  },
+  "next_priority": [
+    "Reconcile Chat 1 preturn snapshot against Chat 3 source-universe schema and source definitions.",
+    "Rebuild or recover the missing Chat 3 source-universe diagnostic artifacts and verify them against SOURCE_UNIVERSE_FILES_CHANGED_AND_SHA256.json.",
+    "Complete tri-state conditional/source applicability and MIO selector resolution without using .1/.2 endpoints as inputs.",
+    "Attempt authoritative pre-turn modifier ledger; if complete, validate all 2250 .24->.1 slots and post-turn .1->.2 housekeeping.",
+    "If v0.90 remains empirically blocked after static exhaustion, preserve fail-closed boundary and advance safe v0.91/v0.92 preparation rather than requesting ad-hoc saves."
+  ],
+  "audit_gate": "When a v0.90 release candidate is assembled, stop development and mark READY_FOR_INDEPENDENT_AUDIT; a separate auditor must certify it."
+}

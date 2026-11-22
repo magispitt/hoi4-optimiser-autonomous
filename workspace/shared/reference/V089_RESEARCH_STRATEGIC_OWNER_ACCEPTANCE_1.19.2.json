@@ -1,0 +1,44 @@
+{
+  "status": "CANDIDATE_NOT_A_PROJECT_RELEASE",
+  "game_version": "1.19.2",
+  "exactness_class": "BOUNDED_EXECUTABLE_CANDIDATE",
+  "promotion_gate": "authoritative v0.89 real-save 24->1 / 1->2 zero-mismatch integration before BOUNDED_ROOT_EXACT",
+  "transition_result_contract": {
+    "required_fields": ["status", "exactness_class", "mutations", "events", "blocker_reason"],
+    "typed_reasons": [
+      "UNSUPPORTED_RESEARCH_PROFILE",
+      "RADAR_BASIC_RESEARCH_BINDING_UNRESOLVED",
+      "LIMITED_USE_BONUS_SEMANTICS_UNRESOLVED",
+      "NONZERO_IDLE_RESEARCH_CARRY_UNSUPPORTED",
+      "RESEARCH_COMPLETION_BOUNDARY",
+      "FOCUS_COMPLETION_BOUNDARY",
+      "PAUSED_FOCUS_UNSUPPORTED",
+      "POLITICAL_POWER_TRANSITION_UNRESOLVED",
+      "COUNTRY_XP_TRANSITION_UNRESOLVED"
+    ]
+  },
+  "phase": "DATE_TURN_BATCH",
+  "research": {
+    "bounded_candidate_slots": [
+      {"slot": 0, "technology": "fire_control_methods_3", "saved_effective_daily_points": 1.34, "mio_addition": 0.10, "xp_addition": 1.50, "expected_delta": 2.94},
+      {"slot": 1, "technology": "tech_logistics_company2", "saved_effective_daily_points": 1.84, "mio_addition": 0.10, "xp_addition": 0.00, "expected_delta": 1.94},
+      {"slot": 2, "technology": "magnetic_detonator", "saved_effective_daily_points": 1.34, "mio_addition": 0.10, "xp_addition": 1.50, "expected_delta": 2.94},
+      {"slot": 3, "technology": "mechanised_infantry", "saved_effective_daily_points": 1.83, "mio_addition": 0.10, "xp_addition": 0.00, "expected_delta": 1.93}
+    ],
+    "fail_closed": [
+      {"slot": 4, "technology": "centimetric_radar", "reason": "RADAR_BASIC_RESEARCH_BINDING_UNRESOLVED", "source_supported_hypothesis": "research_cost 1.25 * scientist/Basic-Research factor 0.02 = 0.025; save-root facility/scientist assignment and aggregation not yet authoritatively bound"}
+    ],
+    "post_turn": "clear transient MIO locked_design_team only; no research progress",
+    "completion_crossing": "BOUNDARY event with slot, technology_id, pre_progress, applied_delta and completion_threshold; no authoritative completion mutation yet"
+  },
+  "focus": {
+    "focus_id": "tizard_mission_focus",
+    "progress_before": 57,
+    "progress_delta": 1,
+    "progress_after": 58,
+    "completion": "not crossed",
+    "exactness_class": "BOUNDED_EXECUTABLE_CANDIDATE"
+  },
+  "political_power": {"status": "BLOCKED", "exactness_class": "FAIL_CLOSED_UNRESOLVED", "blocker_reason": "POLITICAL_POWER_TRANSITION_UNRESOLVED"},
+  "country_xp": {"status": "BLOCKED", "exactness_class": "FAIL_CLOSED_UNRESOLVED", "blocker_reason": "COUNTRY_XP_TRANSITION_UNRESOLVED"}
+}

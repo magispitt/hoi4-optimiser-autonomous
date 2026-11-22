@@ -1,0 +1,73 @@
+
+
+{
+  "assertions": {
+    "all_branches_reach_war_entry": true,
+    "later_focus_order_changes_research_completion": true,
+    "later_research_family_changes_war_entry_force": true,
+    "machine_tools_dominates_declared_war_entry_metrics": true,
+    "multi_state_construction_present": true
+  },
+  "event_driven_branch_end": "1936-12-16",
+  "fingerprint": "eventwarentryaccept-0c1a80ae4577ed0c4271",
+  "game_version": "1.19.2",
+  "key_rows": {
+    "royal_first__construction": {
+      "armour_deployed": 0,
+      "cas": 340.48628700979265,
+      "destroyers": 61.20402657074874,
+      "fighters": 1114.8351855188564,
+      "final_civ": 40,
+      "final_dockyards": 19,
+      "final_mil": 24,
+      "infantry_deployed": 29,
+      "resource_shortage_unit_days": 10174.459999999772,
+      "slot4_first_completion": "1937-06-22",
+      "slot4_second_completion": "1938-10-11",
+      "tank_equipment": 563.7067997035671
+    },
+    "slot_first__construction": {
+      "armour_deployed": 0,
+      "cas": 335.79331200979277,
+      "destroyers": 61.20402657074874,
+      "fighters": 1097.2258105188541,
+      "final_civ": 40,
+      "final_dockyards": 19,
+      "final_mil": 24,
+      "infantry_deployed": 28,
+      "resource_shortage_unit_days": 9544.45999999977,
+      "slot4_first_completion": "1937-04-28",
+      "slot4_second_completion": "1938-09-22",
+      "tank_equipment": 596.4099247035657
+    },
+    "slot_first__machine_tools": {
+      "armour_deployed": 0,
+      "cas": 393.2500107933841,
+      "destroyers": 71.06860106829478,
+      "fighters": 1279.8289409306433,
+      "final_civ": 40,
+      "final_dockyards": 19,
+      "final_mil": 24,
+      "infantry_deployed": 31,
+      "resource_shortage_unit_days": 9544.45999999977,
+      "slot4_first_completion": "1937-03-12",
+      "slot4_second_completion": "1938-09-05",
+      "tank_equipment": 720.3362726010174
+    }
+  },
+  "orchestrator_version": "0.42.0",
+  "pareto_policy_ids": [
+    "slot_first__machine_tools"
+  ],
+  "policy_count": 3,
+  "policy_search_fingerprint": "eventpolicy-aa280ad0d5d0c32b27eb",
+  "source_backed_choice_effects": {
+    "advanced_machine_tools": "production_factory_max_efficiency_factor +0.10",
+    "construction2": "production_speed_buildings_factor +0.10",
+    "construction3": "production_speed_buildings_factor +0.10",
+    "improved_machine_tools": "production_factory_max_efficiency_factor +0.10"
+  },
+  "status": "WAR_ENTRY_EVENT_DRIVEN_STRATEGIC_RESEARCH_CAPITAL_POLICY_SEARCH",
+  "war_entry": "1939-09-03"
+}
+

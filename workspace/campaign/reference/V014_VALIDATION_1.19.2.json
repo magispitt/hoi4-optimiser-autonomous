@@ -1,0 +1,35 @@
+
+
+{
+  "schema_version": 1,
+  "game_version": "1.19.2",
+  "orchestrator_version": "0.14.0",
+  "status": "EXACT_DAILY_FORCE_FLOW_AND_BOUNDED_ARMOUR_PORTFOLIO",
+  "portable_tests_expected": 64,
+  "project_source_tests_opt_in": 15,
+  "exact_daily_acceptance": {
+    "complete_portfolios": 24,
+    "pareto_survivors": 12,
+    "deployed_divisions_min": 6,
+    "deployed_divisions_max": 8,
+    "timelines_changed_vs_linearized": 24,
+    "quantity_changes_7_to_6": 4,
+    "fingerprint": "dailyforce-c6e0208b7af741a84493"
+  },
+  "light_armour_acceptance": {
+    "complete_portfolios": 6,
+    "pareto_survivors": 5,
+    "tank_design_id": "tank-aa52755f020ac42e",
+    "division_template_id": "division-7e4f0f2a86f61588",
+    "armour_deployed_divisions": 1,
+    "infantry_deployed_range": [6, 8],
+    "fingerprint": "armourforce-714ea6c03532ce83a9a9"
+  },
+  "confidence": {
+    "macro_force_handoff": "EXACT_TRANSLATION_OF_MACRO_V0.5_DAILY_PRODUCTION",
+    "tank_legality": "RAW_SOURCE_LOSS_AWARE_FAIL_CLOSED",
+    "tank_selection": "BOUNDED_ACCEPTANCE_HEURISTIC_NOT_GLOBAL_OPTIMUM",
+    "operational_fuel_supply": "NOT_YET_CAMPAIGN_CONSTRAINED"
+  }
+}
+

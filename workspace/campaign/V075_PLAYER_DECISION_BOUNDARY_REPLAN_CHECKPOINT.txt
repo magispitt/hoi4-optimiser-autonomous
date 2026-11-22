@@ -1,0 +1,51 @@
+HOI4 CAMPAIGN ORCHESTRATOR — v0.75 PLAYER-DECISION BOUNDARY REPLAN CHECKPOINT
+Date: 2026-08-31
+
+STATUS
+v0.75 generalizes recursive fresh replanning from construction-completion-first to the earliest represented player-decision boundary while retaining v0.73/v0.74 construction-only compatibility.
+
+IMPLEMENTED
+- `boundary_mode="player_decisions"` in `ExactRecursiveCheckpointReplanSearchEngine`.
+- Focus completion: start-of-day boundary after authoritative focus completion application.
+- Research-only completion: end-of-day completion, next-day free-slot checkpoint.
+- Same-day Research + construction: one next-day coalesced checkpoint.
+- Caller-bounded political candidates: first date authoritative Strategic accepts the action, start-of-day boundary; unknown availability remains fail-closed.
+- v0.74 exact preparation caches reused at all fresh checkpoints.
+- `boundary_mode` included in exact subtree-cache key.
+- Construction-only mode retains legacy result serialization.
+- Duplicate technology selections across simultaneous free Research slots are filtered; materialization also rejects duplicate/already-active techs.
+
+SOURCE-BACKED ACCEPTANCE
+ENG exact checkpoint 1936-04-23 -> 1936-07-01, player-decision mode:
+- portfolios / segment evaluations: 25;
+- fresh boundary occurrences: 15;
+- unique exact owner states expanded: 16;
+- exact boundary states: 15;
+- final exact futures: 10;
+- maximum depth: 3;
+- observed boundary kinds: focus, research, construction;
+- fingerprint: recursivecheckpointsearch-6514918b6f9781b13dad6dff.
+
+PREDECESSOR GATE
+The same source session reruns the exact historical v0.73 construction-only Sep-1 acceptance and compares the complete serialized artifact byte-for-byte. Result retained:
+recursivecheckpointsearch-61e587254c9fbfdb7a583e00.
+
+STABLE RELEASE VALIDATION
+395 PASS / 38 source-gated SKIP / 0 FAIL.
+Complete-source reconstruction: 409/409 manifest-tracked files, zero byte/hash mismatches.
+Reconstructed portable suite: 395 PASS / 38 source-gated SKIP / 0 FAIL.
+Reconstructed source-backed player-decision acceptance: PASS, including byte-exact v0.73/v0.74 predecessor guard.
+
+BOUNDARIES
+- Formal broad live-game horizon remains 1936-09-01.
+- Generic political future boundaries require caller-supplied candidates and authoritative Strategic proof; autonomous political discovery is not complete.
+- Political no-op currently declines the first-availability opportunity for the remainder of the modeled horizon rather than re-offering daily.
+- Existing-factory reassignment, equipment-model switching and multiple simultaneously pending MILs remain outside the generic root.
+- Fixed 24-reference-infantry objective remains an acceptance target, not an optimized British force mix.
+- Full wartime operational optimization remains incomplete.
+
+NEXT
+1. Retry a widened source-backed Sep->Dec exact UK frontier in player-decision mode.
+2. Add further exact transition/state decomposition reuse where dependencies prove equivalence.
+3. Introduce explicitly labelled heuristic search only if exact specialization/reuse still fails to scale.
+4. Move toward optimized multi-domain force portfolios.

@@ -1,0 +1,2661 @@
+
+
+{
+  "air_search": {
+    "all_policies": [
+      {
+        "branch_choices": {
+          "fast_breach": "balanced",
+          "slow_breach": "balanced"
+        },
+        "policy_id": "fast_breach=balanced|slow_breach=balanced",
+        "robust_metrics": {
+          "enemy_air_ic_lost": 1400.8170912450773,
+          "enemy_air_losses": 72.95922350234778,
+          "friendly_air_ic_lost": 903.9974626253061,
+          "friendly_air_losses": 38.96540787178044,
+          "priority_air_balance": -22.99668078690793,
+          "priority_enemy_air_superiority": 241.19921027395043,
+          "priority_friendly_air_superiority": 218.2025294870425
+        },
+        "variants": [
+          {
+            "branches": [
+              {
+                "allocation_id": "balanced",
+                "branch_id": "fast_breach",
+                "friendly_allocations": {
+                  "breakthrough": 240,
+                  "home": 240
+                },
+                "priority_zone": "breakthrough",
+                "weight": 0.375,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 686.6750140929876,
+                    "enemy_losses": 35.76432365067643,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 324.2356763493235,
+                    "friendly_ic_exchange": 1.02979255281948,
+                    "friendly_ic_lost": 666.8090696644997,
+                    "friendly_losses": 28.74177024415948,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 211.25822975584057,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 714.1420771520899,
+                    "enemy_losses": 37.194899851671344,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 102.80510014832865,
+                    "friendly_ic_exchange": 3.010864352329823,
+                    "friendly_ic_lost": 237.1883929608064,
+                    "friendly_losses": 10.223637627620965,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 229.77636237237905,
+                    "zone_id": "home"
+                  }
+                ]
+              },
+              {
+                "allocation_id": "balanced",
+                "branch_id": "slow_breach",
+                "friendly_allocations": {
+                  "breakthrough": 240,
+                  "home": 240
+                },
+                "priority_zone": "home",
+                "weight": 0.625,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 686.6750140929876,
+                    "enemy_losses": 35.76432365067643,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 324.2356763493235,
+                    "friendly_ic_exchange": 1.02979255281948,
+                    "friendly_ic_lost": 666.8090696644997,
+                    "friendly_losses": 28.74177024415948,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 211.25822975584057,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 714.1420771520899,
+                    "enemy_losses": 37.194899851671344,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 102.80510014832865,
+                    "friendly_ic_exchange": 3.010864352329823,
+                    "friendly_ic_lost": 237.1883929608064,
+                    "friendly_losses": 10.223637627620965,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 229.77636237237905,
+                    "zone_id": "home"
+                  }
+                ]
+              }
+            ],
+            "metrics": {
+              "enemy_air_ic_lost": 1400.8170912450773,
+              "enemy_air_losses": 72.95922350234778,
+              "friendly_air_ic_lost": 903.9974626253061,
+              "friendly_air_losses": 38.96540787178044,
+              "priority_air_balance": 36.9904964174754,
+              "priority_enemy_air_superiority": 185.8415662237017,
+              "priority_friendly_air_superiority": 222.83206264117712
+            },
+            "variant_id": "enemy_focus_breakthrough"
+          },
+          {
+            "branches": [
+              {
+                "allocation_id": "balanced",
+                "branch_id": "fast_breach",
+                "friendly_allocations": {
+                  "breakthrough": 240,
+                  "home": 240
+                },
+                "priority_zone": "breakthrough",
+                "weight": 0.375,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 714.1420771520899,
+                    "enemy_losses": 37.194899851671344,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 102.80510014832865,
+                    "friendly_ic_exchange": 3.010864352329823,
+                    "friendly_ic_lost": 237.1883929608064,
+                    "friendly_losses": 10.223637627620965,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 229.77636237237905,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 686.6750140929876,
+                    "enemy_losses": 35.76432365067643,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 324.2356763493235,
+                    "friendly_ic_exchange": 1.02979255281948,
+                    "friendly_ic_lost": 666.8090696644997,
+                    "friendly_losses": 28.74177024415948,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 211.25822975584057,
+                    "zone_id": "home"
+                  }
+                ]
+              },
+              {
+                "allocation_id": "balanced",
+                "branch_id": "slow_breach",
+                "friendly_allocations": {
+                  "breakthrough": 240,
+                  "home": 240
+                },
+                "priority_zone": "home",
+                "weight": 0.625,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 714.1420771520899,
+                    "enemy_losses": 37.194899851671344,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 102.80510014832865,
+                    "friendly_ic_exchange": 3.010864352329823,
+                    "friendly_ic_lost": 237.1883929608064,
+                    "friendly_losses": 10.223637627620965,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 229.77636237237905,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 686.6750140929876,
+                    "enemy_losses": 35.76432365067643,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 324.2356763493235,
+                    "friendly_ic_exchange": 1.02979255281948,
+                    "friendly_ic_lost": 666.8090696644997,
+                    "friendly_losses": 28.74177024415948,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 211.25822975584057,
+                    "zone_id": "home"
+                  }
+                ]
+              }
+            ],
+            "metrics": {
+              "enemy_air_ic_lost": 1400.8170912450773,
+              "enemy_air_losses": 72.95922350234778,
+              "friendly_air_ic_lost": 903.9974626253061,
+              "friendly_air_losses": 38.96540787178044,
+              "priority_air_balance": -22.99668078690793,
+              "priority_enemy_air_superiority": 241.19921027395043,
+              "priority_friendly_air_superiority": 218.2025294870425
+            },
+            "variant_id": "enemy_focus_home"
+          }
+        ]
+      },
+      {
+        "branch_choices": {
+          "fast_breach": "balanced",
+          "slow_breach": "focus_breakthrough"
+        },
+        "policy_id": "fast_breach=balanced|slow_breach=focus_breakthrough",
+        "robust_metrics": {
+          "enemy_air_ic_lost": 1265.7964251265103,
+          "enemy_air_losses": 65.92689714200574,
+          "friendly_air_ic_lost": 903.9974626253063,
+          "friendly_air_losses": 38.96540787178044,
+          "priority_air_balance": -105.32338060656355,
+          "priority_enemy_air_superiority": 252.76640319713448,
+          "priority_friendly_air_superiority": 147.34436620901977
+        },
+        "variants": [
+          {
+            "branches": [
+              {
+                "allocation_id": "balanced",
+                "branch_id": "fast_breach",
+                "friendly_allocations": {
+                  "breakthrough": 240,
+                  "home": 240
+                },
+                "priority_zone": "breakthrough",
+                "weight": 0.375,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 686.6750140929876,
+                    "enemy_losses": 35.76432365067643,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 324.2356763493235,
+                    "friendly_ic_exchange": 1.02979255281948,
+                    "friendly_ic_lost": 666.8090696644997,
+                    "friendly_losses": 28.74177024415948,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 211.25822975584057,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 714.1420771520899,
+                    "enemy_losses": 37.194899851671344,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 102.80510014832865,
+                    "friendly_ic_exchange": 3.010864352329823,
+                    "friendly_ic_lost": 237.1883929608064,
+                    "friendly_losses": 10.223637627620965,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 229.77636237237905,
+                    "zone_id": "home"
+                  }
+                ]
+              },
+              {
+                "allocation_id": "focus_breakthrough",
+                "branch_id": "slow_breach",
+                "friendly_allocations": {
+                  "breakthrough": 360,
+                  "home": 120
+                },
+                "priority_zone": "home",
+                "weight": 0.625,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 1052.4855727332922,
+                    "enemy_losses": 54.816956913192314,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 305.1830430868076,
+                    "friendly_ic_exchange": 1.6224390290022588,
+                    "friendly_ic_lost": 648.7057781028188,
+                    "friendly_losses": 27.961455952707702,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 332.03854404729225,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 348.3315185117852,
+                    "enemy_losses": 18.14226658915548,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 121.85773341084456,
+                    "friendly_ic_exchange": 1.36444521944898,
+                    "friendly_ic_lost": 255.2916845224875,
+                    "friendly_losses": 11.00395191907274,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 108.99604808092728,
+                    "zone_id": "home"
+                  }
+                ]
+              }
+            ],
+            "metrics": {
+              "enemy_air_ic_lost": 1400.8170912450776,
+              "enemy_air_losses": 72.95922350234778,
+              "friendly_air_ic_lost": 903.9974626253063,
+              "friendly_air_losses": 38.96540787178044,
+              "priority_air_balance": -50.405095803754406,
+              "priority_enemy_air_superiority": 197.74946201277416,
+              "priority_friendly_air_superiority": 147.34436620901977
+            },
+            "variant_id": "enemy_focus_breakthrough"
+          },
+          {
+            "branches": [
+              {
+                "allocation_id": "balanced",
+                "branch_id": "fast_breach",
+                "friendly_allocations": {
+                  "breakthrough": 240,
+                  "home": 240
+                },
+                "priority_zone": "breakthrough",
+                "weight": 0.375,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 714.1420771520899,
+                    "enemy_losses": 37.194899851671344,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 102.80510014832865,
+                    "friendly_ic_exchange": 3.010864352329823,
+                    "friendly_ic_lost": 237.1883929608064,
+                    "friendly_losses": 10.223637627620965,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 229.77636237237905,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 686.6750140929876,
+                    "enemy_losses": 35.76432365067643,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 324.2356763493235,
+                    "friendly_ic_exchange": 1.02979255281948,
+                    "friendly_ic_lost": 666.8090696644997,
+                    "friendly_losses": 28.74177024415948,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 211.25822975584057,
+                    "zone_id": "home"
+                  }
+                ]
+              },
+              {
+                "allocation_id": "focus_breakthrough",
+                "branch_id": "slow_breach",
+                "friendly_allocations": {
+                  "breakthrough": 360,
+                  "home": 120
+                },
+                "priority_zone": "home",
+                "weight": 0.625,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 853.4531779625944,
+                    "enemy_losses": 44.45068635221846,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 95.54931364778155,
+                    "friendly_ic_exchange": 3.7464827586206897,
+                    "friendly_ic_lost": 227.80117591594174,
+                    "friendly_losses": 9.81901620327335,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 350.1809837967267,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 331.3308474927753,
+                    "enemy_losses": 17.256814973582053,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 342.743185026418,
+                    "friendly_ic_exchange": 0.6504310344827586,
+                    "friendly_ic_lost": 509.4019656615234,
+                    "friendly_losses": 21.956981278513936,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 98.04301872148606,
+                    "zone_id": "home"
+                  }
+                ]
+              }
+            ],
+            "metrics": {
+              "enemy_air_ic_lost": 1265.7964251265103,
+              "enemy_air_losses": 65.92689714200574,
+              "friendly_air_ic_lost": 799.7510119704054,
+              "friendly_air_losses": 34.47202637803472,
+              "priority_air_balance": -105.32338060656355,
+              "priority_enemy_air_superiority": 252.76640319713448,
+              "priority_friendly_air_superiority": 147.44302259057093
+            },
+            "variant_id": "enemy_focus_home"
+          }
+        ]
+      },
+      {
+        "branch_choices": {
+          "fast_breach": "balanced",
+          "slow_breach": "focus_home"
+        },
+        "policy_id": "fast_breach=balanced|slow_breach=focus_home",
+        "robust_metrics": {
+          "enemy_air_ic_lost": 1265.7964251265103,
+          "enemy_air_losses": 65.92689714200574,
+          "friendly_air_ic_lost": 903.9974626253063,
+          "friendly_air_losses": 38.96540787178044,
+          "priority_air_balance": 64.39891143432183,
+          "priority_enemy_air_superiority": 229.291314484878,
+          "priority_friendly_air_superiority": 293.6902259191998
+        },
+        "variants": [
+          {
+            "branches": [
+              {
+                "allocation_id": "balanced",
+                "branch_id": "fast_breach",
+                "friendly_allocations": {
+                  "breakthrough": 240,
+                  "home": 240
+                },
+                "priority_zone": "breakthrough",
+                "weight": 0.375,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 686.6750140929876,
+                    "enemy_losses": 35.76432365067643,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 324.2356763493235,
+                    "friendly_ic_exchange": 1.02979255281948,
+                    "friendly_ic_lost": 666.8090696644997,
+                    "friendly_losses": 28.74177024415948,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 211.25822975584057,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 714.1420771520899,
+                    "enemy_losses": 37.194899851671344,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 102.80510014832865,
+                    "friendly_ic_exchange": 3.010864352329823,
+                    "friendly_ic_lost": 237.1883929608064,
+                    "friendly_losses": 10.223637627620965,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 229.77636237237905,
+                    "zone_id": "home"
+                  }
+                ]
+              },
+              {
+                "allocation_id": "focus_home",
+                "branch_id": "slow_breach",
+                "friendly_allocations": {
+                  "breakthrough": 120,
+                  "home": 360
+                },
+                "priority_zone": "home",
+                "weight": 0.625,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 331.3308474927753,
+                    "enemy_losses": 17.256814973582053,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 342.743185026418,
+                    "friendly_ic_exchange": 0.6504310344827586,
+                    "friendly_ic_lost": 509.4019656615234,
+                    "friendly_losses": 21.956981278513936,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 98.04301872148606,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 853.4531779625944,
+                    "enemy_losses": 44.45068635221846,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 95.54931364778155,
+                    "friendly_ic_exchange": 3.7464827586206897,
+                    "friendly_ic_lost": 227.80117591594174,
+                    "friendly_losses": 9.81901620327335,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 350.1809837967267,
+                    "zone_id": "home"
+                  }
+                ]
+              }
+            ],
+            "metrics": {
+              "enemy_air_ic_lost": 1265.7964251265103,
+              "enemy_air_losses": 65.92689714200574,
+              "friendly_air_ic_lost": 799.7510119704054,
+              "friendly_air_losses": 34.47202637803472,
+              "priority_air_balance": 116.77825137053462,
+              "priority_enemy_air_superiority": 181.30669966085978,
+              "priority_friendly_air_superiority": 298.0849510313944
+            },
+            "variant_id": "enemy_focus_breakthrough"
+          },
+          {
+            "branches": [
+              {
+                "allocation_id": "balanced",
+                "branch_id": "fast_breach",
+                "friendly_allocations": {
+                  "breakthrough": 240,
+                  "home": 240
+                },
+                "priority_zone": "breakthrough",
+                "weight": 0.375,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 714.1420771520899,
+                    "enemy_losses": 37.194899851671344,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 102.80510014832865,
+                    "friendly_ic_exchange": 3.010864352329823,
+                    "friendly_ic_lost": 237.1883929608064,
+                    "friendly_losses": 10.223637627620965,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 229.77636237237905,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 686.6750140929876,
+                    "enemy_losses": 35.76432365067643,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 324.2356763493235,
+                    "friendly_ic_exchange": 1.02979255281948,
+                    "friendly_ic_lost": 666.8090696644997,
+                    "friendly_losses": 28.74177024415948,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 211.25822975584057,
+                    "zone_id": "home"
+                  }
+                ]
+              },
+              {
+                "allocation_id": "focus_home",
+                "branch_id": "slow_breach",
+                "friendly_allocations": {
+                  "breakthrough": 120,
+                  "home": 360
+                },
+                "priority_zone": "home",
+                "weight": 0.625,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 348.3315185117852,
+                    "enemy_losses": 18.14226658915548,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 121.85773341084456,
+                    "friendly_ic_exchange": 1.36444521944898,
+                    "friendly_ic_lost": 255.2916845224875,
+                    "friendly_losses": 11.00395191907274,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 108.99604808092728,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 1052.4855727332922,
+                    "enemy_losses": 54.816956913192314,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 305.1830430868076,
+                    "friendly_ic_exchange": 1.6224390290022588,
+                    "friendly_ic_lost": 648.7057781028188,
+                    "friendly_losses": 27.961455952707702,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 332.03854404729225,
+                    "zone_id": "home"
+                  }
+                ]
+              }
+            ],
+            "metrics": {
+              "enemy_air_ic_lost": 1400.8170912450773,
+              "enemy_air_losses": 72.95922350234778,
+              "friendly_air_ic_lost": 903.9974626253063,
+              "friendly_air_losses": 38.96540787178044,
+              "priority_air_balance": 64.39891143432183,
+              "priority_enemy_air_superiority": 229.291314484878,
+              "priority_friendly_air_superiority": 293.6902259191998
+            },
+            "variant_id": "enemy_focus_home"
+          }
+        ]
+      },
+      {
+        "branch_choices": {
+          "fast_breach": "focus_breakthrough",
+          "slow_breach": "balanced"
+        },
+        "policy_id": "fast_breach=focus_breakthrough|slow_breach=balanced",
+        "robust_metrics": {
+          "enemy_air_ic_lost": 1319.804691573937,
+          "enemy_air_losses": 68.73982768614255,
+          "friendly_air_ic_lost": 903.9974626253062,
+          "friendly_air_losses": 38.96540787178044,
+          "priority_air_balance": 24.87597218492759,
+          "priority_enemy_air_superiority": 238.47829033624527,
+          "priority_friendly_air_superiority": 263.35426252117287
+        },
+        "variants": [
+          {
+            "branches": [
+              {
+                "allocation_id": "focus_breakthrough",
+                "branch_id": "fast_breach",
+                "friendly_allocations": {
+                  "breakthrough": 360,
+                  "home": 120
+                },
+                "priority_zone": "breakthrough",
+                "weight": 0.375,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 1052.4855727332922,
+                    "enemy_losses": 54.816956913192314,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 305.1830430868076,
+                    "friendly_ic_exchange": 1.6224390290022588,
+                    "friendly_ic_lost": 648.7057781028188,
+                    "friendly_losses": 27.961455952707702,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 332.03854404729225,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 348.3315185117852,
+                    "enemy_losses": 18.14226658915548,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 121.85773341084456,
+                    "friendly_ic_exchange": 1.36444521944898,
+                    "friendly_ic_lost": 255.2916845224875,
+                    "friendly_losses": 11.00395191907274,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 108.99604808092728,
+                    "zone_id": "home"
+                  }
+                ]
+              },
+              {
+                "allocation_id": "balanced",
+                "branch_id": "slow_breach",
+                "friendly_allocations": {
+                  "breakthrough": 240,
+                  "home": 240
+                },
+                "priority_zone": "home",
+                "weight": 0.625,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 686.6750140929876,
+                    "enemy_losses": 35.76432365067643,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 324.2356763493235,
+                    "friendly_ic_exchange": 1.02979255281948,
+                    "friendly_ic_lost": 666.8090696644997,
+                    "friendly_losses": 28.74177024415948,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 211.25822975584057,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 714.1420771520899,
+                    "enemy_losses": 37.194899851671344,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 102.80510014832865,
+                    "friendly_ic_exchange": 3.010864352329823,
+                    "friendly_ic_lost": 237.1883929608064,
+                    "friendly_losses": 10.223637627620965,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 229.77636237237905,
+                    "zone_id": "home"
+                  }
+                ]
+              }
+            ],
+            "metrics": {
+              "enemy_air_ic_lost": 1400.8170912450773,
+              "enemy_air_losses": 72.95922350234778,
+              "friendly_air_ic_lost": 903.9974626253062,
+              "friendly_air_losses": 38.96540787178044,
+              "priority_air_balance": 89.42785175021325,
+              "priority_enemy_air_superiority": 178.69682875025825,
+              "priority_friendly_air_superiority": 268.1246805004715
+            },
+            "variant_id": "enemy_focus_breakthrough"
+          },
+          {
+            "branches": [
+              {
+                "allocation_id": "focus_breakthrough",
+                "branch_id": "fast_breach",
+                "friendly_allocations": {
+                  "breakthrough": 360,
+                  "home": 120
+                },
+                "priority_zone": "breakthrough",
+                "weight": 0.375,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 853.4531779625944,
+                    "enemy_losses": 44.45068635221846,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 95.54931364778155,
+                    "friendly_ic_exchange": 3.7464827586206897,
+                    "friendly_ic_lost": 227.80117591594174,
+                    "friendly_losses": 9.81901620327335,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 350.1809837967267,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 331.3308474927753,
+                    "enemy_losses": 17.256814973582053,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 342.743185026418,
+                    "friendly_ic_exchange": 0.6504310344827586,
+                    "friendly_ic_lost": 509.4019656615234,
+                    "friendly_losses": 21.956981278513936,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 98.04301872148606,
+                    "zone_id": "home"
+                  }
+                ]
+              },
+              {
+                "allocation_id": "balanced",
+                "branch_id": "slow_breach",
+                "friendly_allocations": {
+                  "breakthrough": 240,
+                  "home": 240
+                },
+                "priority_zone": "home",
+                "weight": 0.625,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 714.1420771520899,
+                    "enemy_losses": 37.194899851671344,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 102.80510014832865,
+                    "friendly_ic_exchange": 3.010864352329823,
+                    "friendly_ic_lost": 237.1883929608064,
+                    "friendly_losses": 10.223637627620965,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 229.77636237237905,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 686.6750140929876,
+                    "enemy_losses": 35.76432365067643,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 324.2356763493235,
+                    "friendly_ic_exchange": 1.02979255281948,
+                    "friendly_ic_lost": 666.8090696644997,
+                    "friendly_losses": 28.74177024415948,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 211.25822975584057,
+                    "zone_id": "home"
+                  }
+                ]
+              }
+            ],
+            "metrics": {
+              "enemy_air_ic_lost": 1319.804691573937,
+              "enemy_air_losses": 68.73982768614255,
+              "friendly_air_ic_lost": 841.4495922323657,
+              "friendly_air_losses": 36.26937897553301,
+              "priority_air_balance": 24.87597218492759,
+              "priority_enemy_air_superiority": 238.47829033624527,
+              "priority_friendly_air_superiority": 263.35426252117287
+            },
+            "variant_id": "enemy_focus_home"
+          }
+        ]
+      },
+      {
+        "branch_choices": {
+          "fast_breach": "focus_breakthrough",
+          "slow_breach": "focus_breakthrough"
+        },
+        "policy_id": "fast_breach=focus_breakthrough|slow_breach=focus_breakthrough",
+        "robust_metrics": {
+          "enemy_air_ic_lost": 1184.7840254553698,
+          "enemy_air_losses": 61.707501325800514,
+          "friendly_air_ic_lost": 903.9974626253063,
+          "friendly_air_losses": 38.96540787178045,
+          "priority_air_balance": -57.450727634728025,
+          "priority_enemy_air_superiority": 250.04548325942932,
+          "priority_friendly_air_superiority": 192.59475562470132
+        },
+        "variants": [
+          {
+            "branches": [
+              {
+                "allocation_id": "focus_breakthrough",
+                "branch_id": "fast_breach",
+                "friendly_allocations": {
+                  "breakthrough": 360,
+                  "home": 120
+                },
+                "priority_zone": "breakthrough",
+                "weight": 0.375,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 1052.4855727332922,
+                    "enemy_losses": 54.816956913192314,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 305.1830430868076,
+                    "friendly_ic_exchange": 1.6224390290022588,
+                    "friendly_ic_lost": 648.7057781028188,
+                    "friendly_losses": 27.961455952707702,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 332.03854404729225,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 348.3315185117852,
+                    "enemy_losses": 18.14226658915548,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 121.85773341084456,
+                    "friendly_ic_exchange": 1.36444521944898,
+                    "friendly_ic_lost": 255.2916845224875,
+                    "friendly_losses": 11.00395191907274,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 108.99604808092728,
+                    "zone_id": "home"
+                  }
+                ]
+              },
+              {
+                "allocation_id": "focus_breakthrough",
+                "branch_id": "slow_breach",
+                "friendly_allocations": {
+                  "breakthrough": 360,
+                  "home": 120
+                },
+                "priority_zone": "home",
+                "weight": 0.625,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 1052.4855727332922,
+                    "enemy_losses": 54.816956913192314,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 305.1830430868076,
+                    "friendly_ic_exchange": 1.6224390290022588,
+                    "friendly_ic_lost": 648.7057781028188,
+                    "friendly_losses": 27.961455952707702,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 332.03854404729225,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 348.3315185117852,
+                    "enemy_losses": 18.14226658915548,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 121.85773341084456,
+                    "friendly_ic_exchange": 1.36444521944898,
+                    "friendly_ic_lost": 255.2916845224875,
+                    "friendly_losses": 11.00395191907274,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 108.99604808092728,
+                    "zone_id": "home"
+                  }
+                ]
+              }
+            ],
+            "metrics": {
+              "enemy_air_ic_lost": 1400.8170912450776,
+              "enemy_air_losses": 72.9592235023478,
+              "friendly_air_ic_lost": 903.9974626253063,
+              "friendly_air_losses": 38.96540787178045,
+              "priority_air_balance": 2.032259528983454,
+              "priority_enemy_air_superiority": 190.60472453933068,
+              "priority_friendly_air_superiority": 192.63698406831415
+            },
+            "variant_id": "enemy_focus_breakthrough"
+          },
+          {
+            "branches": [
+              {
+                "allocation_id": "focus_breakthrough",
+                "branch_id": "fast_breach",
+                "friendly_allocations": {
+                  "breakthrough": 360,
+                  "home": 120
+                },
+                "priority_zone": "breakthrough",
+                "weight": 0.375,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 853.4531779625944,
+                    "enemy_losses": 44.45068635221846,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 95.54931364778155,
+                    "friendly_ic_exchange": 3.7464827586206897,
+                    "friendly_ic_lost": 227.80117591594174,
+                    "friendly_losses": 9.81901620327335,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 350.1809837967267,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 331.3308474927753,
+                    "enemy_losses": 17.256814973582053,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 342.743185026418,
+                    "friendly_ic_exchange": 0.6504310344827586,
+                    "friendly_ic_lost": 509.4019656615234,
+                    "friendly_losses": 21.956981278513936,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 98.04301872148606,
+                    "zone_id": "home"
+                  }
+                ]
+              },
+              {
+                "allocation_id": "focus_breakthrough",
+                "branch_id": "slow_breach",
+                "friendly_allocations": {
+                  "breakthrough": 360,
+                  "home": 120
+                },
+                "priority_zone": "home",
+                "weight": 0.625,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 853.4531779625944,
+                    "enemy_losses": 44.45068635221846,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 95.54931364778155,
+                    "friendly_ic_exchange": 3.7464827586206897,
+                    "friendly_ic_lost": 227.80117591594174,
+                    "friendly_losses": 9.81901620327335,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 350.1809837967267,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 331.3308474927753,
+                    "enemy_losses": 17.256814973582053,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 342.743185026418,
+                    "friendly_ic_exchange": 0.6504310344827586,
+                    "friendly_ic_lost": 509.4019656615234,
+                    "friendly_losses": 21.956981278513936,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 98.04301872148606,
+                    "zone_id": "home"
+                  }
+                ]
+              }
+            ],
+            "metrics": {
+              "enemy_air_ic_lost": 1184.7840254553698,
+              "enemy_air_losses": 61.707501325800514,
+              "friendly_air_ic_lost": 737.2031415774651,
+              "friendly_air_losses": 31.775997481787286,
+              "priority_air_balance": -57.450727634728025,
+              "priority_enemy_air_superiority": 250.04548325942932,
+              "priority_friendly_air_superiority": 192.59475562470132
+            },
+            "variant_id": "enemy_focus_home"
+          }
+        ]
+      },
+      {
+        "branch_choices": {
+          "fast_breach": "focus_breakthrough",
+          "slow_breach": "focus_home"
+        },
+        "policy_id": "fast_breach=focus_breakthrough|slow_breach=focus_home",
+        "robust_metrics": {
+          "enemy_air_ic_lost": 1265.7964251265103,
+          "enemy_air_losses": 65.92689714200574,
+          "friendly_air_ic_lost": 841.4495922323658,
+          "friendly_air_losses": 36.26937897553301,
+          "priority_air_balance": 112.27156440615735,
+          "priority_enemy_air_superiority": 226.5703945471728,
+          "priority_friendly_air_superiority": 338.84195895333016
+        },
+        "variants": [
+          {
+            "branches": [
+              {
+                "allocation_id": "focus_breakthrough",
+                "branch_id": "fast_breach",
+                "friendly_allocations": {
+                  "breakthrough": 360,
+                  "home": 120
+                },
+                "priority_zone": "breakthrough",
+                "weight": 0.375,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 1052.4855727332922,
+                    "enemy_losses": 54.816956913192314,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 305.1830430868076,
+                    "friendly_ic_exchange": 1.6224390290022588,
+                    "friendly_ic_lost": 648.7057781028188,
+                    "friendly_losses": 27.961455952707702,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 332.03854404729225,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 348.3315185117852,
+                    "enemy_losses": 18.14226658915548,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 121.85773341084456,
+                    "friendly_ic_exchange": 1.36444521944898,
+                    "friendly_ic_lost": 255.2916845224875,
+                    "friendly_losses": 11.00395191907274,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 108.99604808092728,
+                    "zone_id": "home"
+                  }
+                ]
+              },
+              {
+                "allocation_id": "focus_home",
+                "branch_id": "slow_breach",
+                "friendly_allocations": {
+                  "breakthrough": 120,
+                  "home": 360
+                },
+                "priority_zone": "home",
+                "weight": 0.625,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 331.3308474927753,
+                    "enemy_losses": 17.256814973582053,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 342.743185026418,
+                    "friendly_ic_exchange": 0.6504310344827586,
+                    "friendly_ic_lost": 509.4019656615234,
+                    "friendly_losses": 21.956981278513936,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 98.04301872148606,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 853.4531779625944,
+                    "enemy_losses": 44.45068635221846,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 95.54931364778155,
+                    "friendly_ic_exchange": 3.7464827586206897,
+                    "friendly_ic_lost": 227.80117591594174,
+                    "friendly_losses": 9.81901620327335,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 350.1809837967267,
+                    "zone_id": "home"
+                  }
+                ]
+              }
+            ],
+            "metrics": {
+              "enemy_air_ic_lost": 1265.7964251265103,
+              "enemy_air_losses": 65.92689714200574,
+              "friendly_air_ic_lost": 799.7510119704056,
+              "friendly_air_losses": 34.47202637803472,
+              "priority_air_balance": 169.21560670327247,
+              "priority_enemy_air_superiority": 174.1619621874163,
+              "priority_friendly_air_superiority": 343.3775688906888
+            },
+            "variant_id": "enemy_focus_breakthrough"
+          },
+          {
+            "branches": [
+              {
+                "allocation_id": "focus_breakthrough",
+                "branch_id": "fast_breach",
+                "friendly_allocations": {
+                  "breakthrough": 360,
+                  "home": 120
+                },
+                "priority_zone": "breakthrough",
+                "weight": 0.375,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 853.4531779625944,
+                    "enemy_losses": 44.45068635221846,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 95.54931364778155,
+                    "friendly_ic_exchange": 3.7464827586206897,
+                    "friendly_ic_lost": 227.80117591594174,
+                    "friendly_losses": 9.81901620327335,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 350.1809837967267,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 331.3308474927753,
+                    "enemy_losses": 17.256814973582053,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 342.743185026418,
+                    "friendly_ic_exchange": 0.6504310344827586,
+                    "friendly_ic_lost": 509.4019656615234,
+                    "friendly_losses": 21.956981278513936,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 98.04301872148606,
+                    "zone_id": "home"
+                  }
+                ]
+              },
+              {
+                "allocation_id": "focus_home",
+                "branch_id": "slow_breach",
+                "friendly_allocations": {
+                  "breakthrough": 120,
+                  "home": 360
+                },
+                "priority_zone": "home",
+                "weight": 0.625,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 348.3315185117852,
+                    "enemy_losses": 18.14226658915548,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 121.85773341084456,
+                    "friendly_ic_exchange": 1.36444521944898,
+                    "friendly_ic_lost": 255.2916845224875,
+                    "friendly_losses": 11.00395191907274,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 108.99604808092728,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 1052.4855727332922,
+                    "enemy_losses": 54.816956913192314,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 305.1830430868076,
+                    "friendly_ic_exchange": 1.6224390290022588,
+                    "friendly_ic_lost": 648.7057781028188,
+                    "friendly_losses": 27.961455952707702,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 332.03854404729225,
+                    "zone_id": "home"
+                  }
+                ]
+              }
+            ],
+            "metrics": {
+              "enemy_air_ic_lost": 1319.804691573937,
+              "enemy_air_losses": 68.73982768614258,
+              "friendly_air_ic_lost": 841.4495922323658,
+              "friendly_air_losses": 36.26937897553301,
+              "priority_air_balance": 112.27156440615735,
+              "priority_enemy_air_superiority": 226.5703945471728,
+              "priority_friendly_air_superiority": 338.84195895333016
+            },
+            "variant_id": "enemy_focus_home"
+          }
+        ]
+      },
+      {
+        "branch_choices": {
+          "fast_breach": "focus_home",
+          "slow_breach": "balanced"
+        },
+        "policy_id": "fast_breach=focus_home|slow_breach=balanced",
+        "robust_metrics": {
+          "enemy_air_ic_lost": 1319.804691573937,
+          "enemy_air_losses": 68.73982768614255,
+          "friendly_air_ic_lost": 903.9974626253062,
+          "friendly_air_losses": 38.96540787178044,
+          "priority_air_balance": -75.43403611964581,
+          "priority_enemy_air_superiority": 248.3439477473939,
+          "priority_friendly_air_superiority": 172.90991162774807
+        },
+        "variants": [
+          {
+            "branches": [
+              {
+                "allocation_id": "focus_home",
+                "branch_id": "fast_breach",
+                "friendly_allocations": {
+                  "breakthrough": 120,
+                  "home": 360
+                },
+                "priority_zone": "breakthrough",
+                "weight": 0.375,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 331.3308474927753,
+                    "enemy_losses": 17.256814973582053,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 342.743185026418,
+                    "friendly_ic_exchange": 0.6504310344827586,
+                    "friendly_ic_lost": 509.4019656615234,
+                    "friendly_losses": 21.956981278513936,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 98.04301872148606,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 853.4531779625944,
+                    "enemy_losses": 44.45068635221846,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 95.54931364778155,
+                    "friendly_ic_exchange": 3.7464827586206897,
+                    "friendly_ic_lost": 227.80117591594174,
+                    "friendly_losses": 9.81901620327335,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 350.1809837967267,
+                    "zone_id": "home"
+                  }
+                ]
+              },
+              {
+                "allocation_id": "balanced",
+                "branch_id": "slow_breach",
+                "friendly_allocations": {
+                  "breakthrough": 240,
+                  "home": 240
+                },
+                "priority_zone": "home",
+                "weight": 0.625,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 686.6750140929876,
+                    "enemy_losses": 35.76432365067643,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 324.2356763493235,
+                    "friendly_ic_exchange": 1.02979255281948,
+                    "friendly_ic_lost": 666.8090696644997,
+                    "friendly_losses": 28.74177024415948,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 211.25822975584057,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 714.1420771520899,
+                    "enemy_losses": 37.194899851671344,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 102.80510014832865,
+                    "friendly_ic_exchange": 3.010864352329823,
+                    "friendly_ic_lost": 237.1883929608064,
+                    "friendly_losses": 10.223637627620965,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 229.77636237237905,
+                    "zone_id": "home"
+                  }
+                ]
+              }
+            ],
+            "metrics": {
+              "enemy_air_ic_lost": 1319.804691573937,
+              "enemy_air_losses": 68.73982768614255,
+              "friendly_air_ic_lost": 841.4495922323657,
+              "friendly_air_losses": 36.26937897553301,
+              "priority_air_balance": -12.405523474317974,
+              "priority_enemy_air_superiority": 192.78188197761216,
+              "priority_friendly_air_superiority": 180.3763585032942
+            },
+            "variant_id": "enemy_focus_breakthrough"
+          },
+          {
+            "branches": [
+              {
+                "allocation_id": "focus_home",
+                "branch_id": "fast_breach",
+                "friendly_allocations": {
+                  "breakthrough": 120,
+                  "home": 360
+                },
+                "priority_zone": "breakthrough",
+                "weight": 0.375,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 348.3315185117852,
+                    "enemy_losses": 18.14226658915548,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 121.85773341084456,
+                    "friendly_ic_exchange": 1.36444521944898,
+                    "friendly_ic_lost": 255.2916845224875,
+                    "friendly_losses": 11.00395191907274,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 108.99604808092728,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 1052.4855727332922,
+                    "enemy_losses": 54.816956913192314,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 305.1830430868076,
+                    "friendly_ic_exchange": 1.6224390290022588,
+                    "friendly_ic_lost": 648.7057781028188,
+                    "friendly_losses": 27.961455952707702,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 332.03854404729225,
+                    "zone_id": "home"
+                  }
+                ]
+              },
+              {
+                "allocation_id": "balanced",
+                "branch_id": "slow_breach",
+                "friendly_allocations": {
+                  "breakthrough": 240,
+                  "home": 240
+                },
+                "priority_zone": "home",
+                "weight": 0.625,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 714.1420771520899,
+                    "enemy_losses": 37.194899851671344,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 102.80510014832865,
+                    "friendly_ic_exchange": 3.010864352329823,
+                    "friendly_ic_lost": 237.1883929608064,
+                    "friendly_losses": 10.223637627620965,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 229.77636237237905,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 686.6750140929876,
+                    "enemy_losses": 35.76432365067643,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 324.2356763493235,
+                    "friendly_ic_exchange": 1.02979255281948,
+                    "friendly_ic_lost": 666.8090696644997,
+                    "friendly_losses": 28.74177024415948,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 211.25822975584057,
+                    "zone_id": "home"
+                  }
+                ]
+              }
+            ],
+            "metrics": {
+              "enemy_air_ic_lost": 1400.8170912450773,
+              "enemy_air_losses": 72.95922350234778,
+              "friendly_air_ic_lost": 903.9974626253062,
+              "friendly_air_losses": 38.96540787178044,
+              "priority_air_balance": -75.43403611964581,
+              "priority_enemy_air_superiority": 248.3439477473939,
+              "priority_friendly_air_superiority": 172.90991162774807
+            },
+            "variant_id": "enemy_focus_home"
+          }
+        ]
+      },
+      {
+        "branch_choices": {
+          "fast_breach": "focus_home",
+          "slow_breach": "focus_breakthrough"
+        },
+        "policy_id": "fast_breach=focus_home|slow_breach=focus_breakthrough",
+        "robust_metrics": {
+          "enemy_air_ic_lost": 1265.7964251265103,
+          "enemy_air_losses": 65.92689714200574,
+          "friendly_air_ic_lost": 841.4495922323658,
+          "friendly_air_losses": 36.26937897553301,
+          "priority_air_balance": -157.76073593930144,
+          "priority_enemy_air_superiority": 259.91114067057794,
+          "priority_friendly_air_superiority": 102.15040473127652
+        },
+        "variants": [
+          {
+            "branches": [
+              {
+                "allocation_id": "focus_home",
+                "branch_id": "fast_breach",
+                "friendly_allocations": {
+                  "breakthrough": 120,
+                  "home": 360
+                },
+                "priority_zone": "breakthrough",
+                "weight": 0.375,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 331.3308474927753,
+                    "enemy_losses": 17.256814973582053,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 342.743185026418,
+                    "friendly_ic_exchange": 0.6504310344827586,
+                    "friendly_ic_lost": 509.4019656615234,
+                    "friendly_losses": 21.956981278513936,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 98.04301872148606,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 853.4531779625944,
+                    "enemy_losses": 44.45068635221846,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 95.54931364778155,
+                    "friendly_ic_exchange": 3.7464827586206897,
+                    "friendly_ic_lost": 227.80117591594174,
+                    "friendly_losses": 9.81901620327335,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 350.1809837967267,
+                    "zone_id": "home"
+                  }
+                ]
+              },
+              {
+                "allocation_id": "focus_breakthrough",
+                "branch_id": "slow_breach",
+                "friendly_allocations": {
+                  "breakthrough": 360,
+                  "home": 120
+                },
+                "priority_zone": "home",
+                "weight": 0.625,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 1052.4855727332922,
+                    "enemy_losses": 54.816956913192314,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 305.1830430868076,
+                    "friendly_ic_exchange": 1.6224390290022588,
+                    "friendly_ic_lost": 648.7057781028188,
+                    "friendly_losses": 27.961455952707702,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 332.03854404729225,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 348.3315185117852,
+                    "enemy_losses": 18.14226658915548,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 121.85773341084456,
+                    "friendly_ic_exchange": 1.36444521944898,
+                    "friendly_ic_lost": 255.2916845224875,
+                    "friendly_losses": 11.00395191907274,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 108.99604808092728,
+                    "zone_id": "home"
+                  }
+                ]
+              }
+            ],
+            "metrics": {
+              "enemy_air_ic_lost": 1319.8046915739371,
+              "enemy_air_losses": 68.73982768614256,
+              "friendly_air_ic_lost": 841.4495922323658,
+              "friendly_air_losses": 36.26937897553301,
+              "priority_air_balance": -99.80111569554778,
+              "priority_enemy_air_superiority": 204.6897777666846,
+              "priority_friendly_air_superiority": 104.88866207113682
+            },
+            "variant_id": "enemy_focus_breakthrough"
+          },
+          {
+            "branches": [
+              {
+                "allocation_id": "focus_home",
+                "branch_id": "fast_breach",
+                "friendly_allocations": {
+                  "breakthrough": 120,
+                  "home": 360
+                },
+                "priority_zone": "breakthrough",
+                "weight": 0.375,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 348.3315185117852,
+                    "enemy_losses": 18.14226658915548,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 121.85773341084456,
+                    "friendly_ic_exchange": 1.36444521944898,
+                    "friendly_ic_lost": 255.2916845224875,
+                    "friendly_losses": 11.00395191907274,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 108.99604808092728,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 1052.4855727332922,
+                    "enemy_losses": 54.816956913192314,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 305.1830430868076,
+                    "friendly_ic_exchange": 1.6224390290022588,
+                    "friendly_ic_lost": 648.7057781028188,
+                    "friendly_losses": 27.961455952707702,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 332.03854404729225,
+                    "zone_id": "home"
+                  }
+                ]
+              },
+              {
+                "allocation_id": "focus_breakthrough",
+                "branch_id": "slow_breach",
+                "friendly_allocations": {
+                  "breakthrough": 360,
+                  "home": 120
+                },
+                "priority_zone": "home",
+                "weight": 0.625,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 853.4531779625944,
+                    "enemy_losses": 44.45068635221846,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 95.54931364778155,
+                    "friendly_ic_exchange": 3.7464827586206897,
+                    "friendly_ic_lost": 227.80117591594174,
+                    "friendly_losses": 9.81901620327335,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 350.1809837967267,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 331.3308474927753,
+                    "enemy_losses": 17.256814973582053,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 342.743185026418,
+                    "friendly_ic_exchange": 0.6504310344827586,
+                    "friendly_ic_lost": 509.4019656615234,
+                    "friendly_losses": 21.956981278513936,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 98.04301872148606,
+                    "zone_id": "home"
+                  }
+                ]
+              }
+            ],
+            "metrics": {
+              "enemy_air_ic_lost": 1265.7964251265103,
+              "enemy_air_losses": 65.92689714200574,
+              "friendly_air_ic_lost": 799.7510119704056,
+              "friendly_air_losses": 34.47202637803472,
+              "priority_air_balance": -157.76073593930144,
+              "priority_enemy_air_superiority": 259.91114067057794,
+              "priority_friendly_air_superiority": 102.15040473127652
+            },
+            "variant_id": "enemy_focus_home"
+          }
+        ]
+      },
+      {
+        "branch_choices": {
+          "fast_breach": "focus_home",
+          "slow_breach": "focus_home"
+        },
+        "policy_id": "fast_breach=focus_home|slow_breach=focus_home",
+        "robust_metrics": {
+          "enemy_air_ic_lost": 1184.7840254553698,
+          "enemy_air_losses": 61.707501325800514,
+          "friendly_air_ic_lost": 903.9974626253063,
+          "friendly_air_losses": 38.96540787178044,
+          "priority_air_balance": 11.961556101583943,
+          "priority_enemy_air_superiority": 236.43605195832146,
+          "priority_friendly_air_superiority": 248.3976080599054
+        },
+        "variants": [
+          {
+            "branches": [
+              {
+                "allocation_id": "focus_home",
+                "branch_id": "fast_breach",
+                "friendly_allocations": {
+                  "breakthrough": 120,
+                  "home": 360
+                },
+                "priority_zone": "breakthrough",
+                "weight": 0.375,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 331.3308474927753,
+                    "enemy_losses": 17.256814973582053,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 342.743185026418,
+                    "friendly_ic_exchange": 0.6504310344827586,
+                    "friendly_ic_lost": 509.4019656615234,
+                    "friendly_losses": 21.956981278513936,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 98.04301872148606,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 853.4531779625944,
+                    "enemy_losses": 44.45068635221846,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 95.54931364778155,
+                    "friendly_ic_exchange": 3.7464827586206897,
+                    "friendly_ic_lost": 227.80117591594174,
+                    "friendly_losses": 9.81901620327335,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 350.1809837967267,
+                    "zone_id": "home"
+                  }
+                ]
+              },
+              {
+                "allocation_id": "focus_home",
+                "branch_id": "slow_breach",
+                "friendly_allocations": {
+                  "breakthrough": 120,
+                  "home": 360
+                },
+                "priority_zone": "home",
+                "weight": 0.625,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 331.3308474927753,
+                    "enemy_losses": 17.256814973582053,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 342.743185026418,
+                    "friendly_ic_exchange": 0.6504310344827586,
+                    "friendly_ic_lost": 509.4019656615234,
+                    "friendly_losses": 21.956981278513936,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 98.04301872148606,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 853.4531779625944,
+                    "enemy_losses": 44.45068635221846,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 95.54931364778155,
+                    "friendly_ic_exchange": 3.7464827586206897,
+                    "friendly_ic_lost": 227.80117591594174,
+                    "friendly_losses": 9.81901620327335,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 350.1809837967267,
+                    "zone_id": "home"
+                  }
+                ]
+              }
+            ],
+            "metrics": {
+              "enemy_air_ic_lost": 1184.7840254553698,
+              "enemy_air_losses": 61.707501325800514,
+              "friendly_air_ic_lost": 737.2031415774651,
+              "friendly_air_losses": 31.775997481787286,
+              "priority_air_balance": 67.38223147874125,
+              "priority_enemy_air_superiority": 188.24701541477023,
+              "priority_friendly_air_superiority": 255.62924689351146
+            },
+            "variant_id": "enemy_focus_breakthrough"
+          },
+          {
+            "branches": [
+              {
+                "allocation_id": "focus_home",
+                "branch_id": "fast_breach",
+                "friendly_allocations": {
+                  "breakthrough": 120,
+                  "home": 360
+                },
+                "priority_zone": "breakthrough",
+                "weight": 0.375,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 348.3315185117852,
+                    "enemy_losses": 18.14226658915548,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 121.85773341084456,
+                    "friendly_ic_exchange": 1.36444521944898,
+                    "friendly_ic_lost": 255.2916845224875,
+                    "friendly_losses": 11.00395191907274,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 108.99604808092728,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 1052.4855727332922,
+                    "enemy_losses": 54.816956913192314,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 305.1830430868076,
+                    "friendly_ic_exchange": 1.6224390290022588,
+                    "friendly_ic_lost": 648.7057781028188,
+                    "friendly_losses": 27.961455952707702,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 332.03854404729225,
+                    "zone_id": "home"
+                  }
+                ]
+              },
+              {
+                "allocation_id": "focus_home",
+                "branch_id": "slow_breach",
+                "friendly_allocations": {
+                  "breakthrough": 120,
+                  "home": 360
+                },
+                "priority_zone": "home",
+                "weight": 0.625,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 348.3315185117852,
+                    "enemy_losses": 18.14226658915548,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 121.85773341084456,
+                    "friendly_ic_exchange": 1.36444521944898,
+                    "friendly_ic_lost": 255.2916845224875,
+                    "friendly_losses": 11.00395191907274,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 108.99604808092728,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 1052.4855727332922,
+                    "enemy_losses": 54.816956913192314,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 305.1830430868076,
+                    "friendly_ic_exchange": 1.6224390290022588,
+                    "friendly_ic_lost": 648.7057781028188,
+                    "friendly_losses": 27.961455952707702,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 332.03854404729225,
+                    "zone_id": "home"
+                  }
+                ]
+              }
+            ],
+            "metrics": {
+              "enemy_air_ic_lost": 1400.8170912450773,
+              "enemy_air_losses": 72.95922350234778,
+              "friendly_air_ic_lost": 903.9974626253063,
+              "friendly_air_losses": 38.96540787178044,
+              "priority_air_balance": 11.961556101583943,
+              "priority_enemy_air_superiority": 236.43605195832146,
+              "priority_friendly_air_superiority": 248.3976080599054
+            },
+            "variant_id": "enemy_focus_home"
+          }
+        ]
+      }
+    ],
+    "allocation_options": [
+      "balanced",
+      "focus_breakthrough",
+      "focus_home"
+    ],
+    "boundaries": [
+      "AIR_COMBAT_V2_4_ONLY_NO_LAND_AIR_EFFECT_COUPLING",
+      "BOUNDED_ZONE_FOCUS_RESPONSE_GENERATOR_NOT_OPTIMIZING_ADVERSARY",
+      "GROUND_OBSERVATION_BRANCH_WEIGHTS_AS_EXPLICIT_INPUTS"
+    ],
+    "opponent_variants": [
+      "enemy_focus_breakthrough",
+      "enemy_focus_home"
+    ],
+    "pareto_frontier": [
+      {
+        "branch_choices": {
+          "fast_breach": "balanced",
+          "slow_breach": "balanced"
+        },
+        "policy_id": "fast_breach=balanced|slow_breach=balanced",
+        "robust_metrics": {
+          "enemy_air_ic_lost": 1400.8170912450773,
+          "enemy_air_losses": 72.95922350234778,
+          "friendly_air_ic_lost": 903.9974626253061,
+          "friendly_air_losses": 38.96540787178044,
+          "priority_air_balance": -22.99668078690793,
+          "priority_enemy_air_superiority": 241.19921027395043,
+          "priority_friendly_air_superiority": 218.2025294870425
+        },
+        "variants": [
+          {
+            "branches": [
+              {
+                "allocation_id": "balanced",
+                "branch_id": "fast_breach",
+                "friendly_allocations": {
+                  "breakthrough": 240,
+                  "home": 240
+                },
+                "priority_zone": "breakthrough",
+                "weight": 0.375,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 686.6750140929876,
+                    "enemy_losses": 35.76432365067643,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 324.2356763493235,
+                    "friendly_ic_exchange": 1.02979255281948,
+                    "friendly_ic_lost": 666.8090696644997,
+                    "friendly_losses": 28.74177024415948,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 211.25822975584057,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 714.1420771520899,
+                    "enemy_losses": 37.194899851671344,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 102.80510014832865,
+                    "friendly_ic_exchange": 3.010864352329823,
+                    "friendly_ic_lost": 237.1883929608064,
+                    "friendly_losses": 10.223637627620965,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 229.77636237237905,
+                    "zone_id": "home"
+                  }
+                ]
+              },
+              {
+                "allocation_id": "balanced",
+                "branch_id": "slow_breach",
+                "friendly_allocations": {
+                  "breakthrough": 240,
+                  "home": 240
+                },
+                "priority_zone": "home",
+                "weight": 0.625,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 686.6750140929876,
+                    "enemy_losses": 35.76432365067643,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 324.2356763493235,
+                    "friendly_ic_exchange": 1.02979255281948,
+                    "friendly_ic_lost": 666.8090696644997,
+                    "friendly_losses": 28.74177024415948,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 211.25822975584057,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 714.1420771520899,
+                    "enemy_losses": 37.194899851671344,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 102.80510014832865,
+                    "friendly_ic_exchange": 3.010864352329823,
+                    "friendly_ic_lost": 237.1883929608064,
+                    "friendly_losses": 10.223637627620965,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 229.77636237237905,
+                    "zone_id": "home"
+                  }
+                ]
+              }
+            ],
+            "metrics": {
+              "enemy_air_ic_lost": 1400.8170912450773,
+              "enemy_air_losses": 72.95922350234778,
+              "friendly_air_ic_lost": 903.9974626253061,
+              "friendly_air_losses": 38.96540787178044,
+              "priority_air_balance": 36.9904964174754,
+              "priority_enemy_air_superiority": 185.8415662237017,
+              "priority_friendly_air_superiority": 222.83206264117712
+            },
+            "variant_id": "enemy_focus_breakthrough"
+          },
+          {
+            "branches": [
+              {
+                "allocation_id": "balanced",
+                "branch_id": "fast_breach",
+                "friendly_allocations": {
+                  "breakthrough": 240,
+                  "home": 240
+                },
+                "priority_zone": "breakthrough",
+                "weight": 0.375,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 714.1420771520899,
+                    "enemy_losses": 37.194899851671344,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 102.80510014832865,
+                    "friendly_ic_exchange": 3.010864352329823,
+                    "friendly_ic_lost": 237.1883929608064,
+                    "friendly_losses": 10.223637627620965,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 229.77636237237905,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 686.6750140929876,
+                    "enemy_losses": 35.76432365067643,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 324.2356763493235,
+                    "friendly_ic_exchange": 1.02979255281948,
+                    "friendly_ic_lost": 666.8090696644997,
+                    "friendly_losses": 28.74177024415948,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 211.25822975584057,
+                    "zone_id": "home"
+                  }
+                ]
+              },
+              {
+                "allocation_id": "balanced",
+                "branch_id": "slow_breach",
+                "friendly_allocations": {
+                  "breakthrough": 240,
+                  "home": 240
+                },
+                "priority_zone": "home",
+                "weight": 0.625,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 714.1420771520899,
+                    "enemy_losses": 37.194899851671344,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 102.80510014832865,
+                    "friendly_ic_exchange": 3.010864352329823,
+                    "friendly_ic_lost": 237.1883929608064,
+                    "friendly_losses": 10.223637627620965,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 229.77636237237905,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 686.6750140929876,
+                    "enemy_losses": 35.76432365067643,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 324.2356763493235,
+                    "friendly_ic_exchange": 1.02979255281948,
+                    "friendly_ic_lost": 666.8090696644997,
+                    "friendly_losses": 28.74177024415948,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 211.25822975584057,
+                    "zone_id": "home"
+                  }
+                ]
+              }
+            ],
+            "metrics": {
+              "enemy_air_ic_lost": 1400.8170912450773,
+              "enemy_air_losses": 72.95922350234778,
+              "friendly_air_ic_lost": 903.9974626253061,
+              "friendly_air_losses": 38.96540787178044,
+              "priority_air_balance": -22.99668078690793,
+              "priority_enemy_air_superiority": 241.19921027395043,
+              "priority_friendly_air_superiority": 218.2025294870425
+            },
+            "variant_id": "enemy_focus_home"
+          }
+        ]
+      },
+      {
+        "branch_choices": {
+          "fast_breach": "focus_breakthrough",
+          "slow_breach": "balanced"
+        },
+        "policy_id": "fast_breach=focus_breakthrough|slow_breach=balanced",
+        "robust_metrics": {
+          "enemy_air_ic_lost": 1319.804691573937,
+          "enemy_air_losses": 68.73982768614255,
+          "friendly_air_ic_lost": 903.9974626253062,
+          "friendly_air_losses": 38.96540787178044,
+          "priority_air_balance": 24.87597218492759,
+          "priority_enemy_air_superiority": 238.47829033624527,
+          "priority_friendly_air_superiority": 263.35426252117287
+        },
+        "variants": [
+          {
+            "branches": [
+              {
+                "allocation_id": "focus_breakthrough",
+                "branch_id": "fast_breach",
+                "friendly_allocations": {
+                  "breakthrough": 360,
+                  "home": 120
+                },
+                "priority_zone": "breakthrough",
+                "weight": 0.375,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 1052.4855727332922,
+                    "enemy_losses": 54.816956913192314,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 305.1830430868076,
+                    "friendly_ic_exchange": 1.6224390290022588,
+                    "friendly_ic_lost": 648.7057781028188,
+                    "friendly_losses": 27.961455952707702,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 332.03854404729225,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 348.3315185117852,
+                    "enemy_losses": 18.14226658915548,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 121.85773341084456,
+                    "friendly_ic_exchange": 1.36444521944898,
+                    "friendly_ic_lost": 255.2916845224875,
+                    "friendly_losses": 11.00395191907274,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 108.99604808092728,
+                    "zone_id": "home"
+                  }
+                ]
+              },
+              {
+                "allocation_id": "balanced",
+                "branch_id": "slow_breach",
+                "friendly_allocations": {
+                  "breakthrough": 240,
+                  "home": 240
+                },
+                "priority_zone": "home",
+                "weight": 0.625,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 686.6750140929876,
+                    "enemy_losses": 35.76432365067643,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 324.2356763493235,
+                    "friendly_ic_exchange": 1.02979255281948,
+                    "friendly_ic_lost": 666.8090696644997,
+                    "friendly_losses": 28.74177024415948,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 211.25822975584057,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 714.1420771520899,
+                    "enemy_losses": 37.194899851671344,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 102.80510014832865,
+                    "friendly_ic_exchange": 3.010864352329823,
+                    "friendly_ic_lost": 237.1883929608064,
+                    "friendly_losses": 10.223637627620965,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 229.77636237237905,
+                    "zone_id": "home"
+                  }
+                ]
+              }
+            ],
+            "metrics": {
+              "enemy_air_ic_lost": 1400.8170912450773,
+              "enemy_air_losses": 72.95922350234778,
+              "friendly_air_ic_lost": 903.9974626253062,
+              "friendly_air_losses": 38.96540787178044,
+              "priority_air_balance": 89.42785175021325,
+              "priority_enemy_air_superiority": 178.69682875025825,
+              "priority_friendly_air_superiority": 268.1246805004715
+            },
+            "variant_id": "enemy_focus_breakthrough"
+          },
+          {
+            "branches": [
+              {
+                "allocation_id": "focus_breakthrough",
+                "branch_id": "fast_breach",
+                "friendly_allocations": {
+                  "breakthrough": 360,
+                  "home": 120
+                },
+                "priority_zone": "breakthrough",
+                "weight": 0.375,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 853.4531779625944,
+                    "enemy_losses": 44.45068635221846,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 95.54931364778155,
+                    "friendly_ic_exchange": 3.7464827586206897,
+                    "friendly_ic_lost": 227.80117591594174,
+                    "friendly_losses": 9.81901620327335,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 350.1809837967267,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 331.3308474927753,
+                    "enemy_losses": 17.256814973582053,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 342.743185026418,
+                    "friendly_ic_exchange": 0.6504310344827586,
+                    "friendly_ic_lost": 509.4019656615234,
+                    "friendly_losses": 21.956981278513936,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 98.04301872148606,
+                    "zone_id": "home"
+                  }
+                ]
+              },
+              {
+                "allocation_id": "balanced",
+                "branch_id": "slow_breach",
+                "friendly_allocations": {
+                  "breakthrough": 240,
+                  "home": 240
+                },
+                "priority_zone": "home",
+                "weight": 0.625,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 714.1420771520899,
+                    "enemy_losses": 37.194899851671344,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 102.80510014832865,
+                    "friendly_ic_exchange": 3.010864352329823,
+                    "friendly_ic_lost": 237.1883929608064,
+                    "friendly_losses": 10.223637627620965,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 229.77636237237905,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 686.6750140929876,
+                    "enemy_losses": 35.76432365067643,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 324.2356763493235,
+                    "friendly_ic_exchange": 1.02979255281948,
+                    "friendly_ic_lost": 666.8090696644997,
+                    "friendly_losses": 28.74177024415948,
+                    "friendly_planes": 240,
+                    "friendly_remaining": 211.25822975584057,
+                    "zone_id": "home"
+                  }
+                ]
+              }
+            ],
+            "metrics": {
+              "enemy_air_ic_lost": 1319.804691573937,
+              "enemy_air_losses": 68.73982768614255,
+              "friendly_air_ic_lost": 841.4495922323657,
+              "friendly_air_losses": 36.26937897553301,
+              "priority_air_balance": 24.87597218492759,
+              "priority_enemy_air_superiority": 238.47829033624527,
+              "priority_friendly_air_superiority": 263.35426252117287
+            },
+            "variant_id": "enemy_focus_home"
+          }
+        ]
+      },
+      {
+        "branch_choices": {
+          "fast_breach": "focus_breakthrough",
+          "slow_breach": "focus_home"
+        },
+        "policy_id": "fast_breach=focus_breakthrough|slow_breach=focus_home",
+        "robust_metrics": {
+          "enemy_air_ic_lost": 1265.7964251265103,
+          "enemy_air_losses": 65.92689714200574,
+          "friendly_air_ic_lost": 841.4495922323658,
+          "friendly_air_losses": 36.26937897553301,
+          "priority_air_balance": 112.27156440615735,
+          "priority_enemy_air_superiority": 226.5703945471728,
+          "priority_friendly_air_superiority": 338.84195895333016
+        },
+        "variants": [
+          {
+            "branches": [
+              {
+                "allocation_id": "focus_breakthrough",
+                "branch_id": "fast_breach",
+                "friendly_allocations": {
+                  "breakthrough": 360,
+                  "home": 120
+                },
+                "priority_zone": "breakthrough",
+                "weight": 0.375,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 1052.4855727332922,
+                    "enemy_losses": 54.816956913192314,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 305.1830430868076,
+                    "friendly_ic_exchange": 1.6224390290022588,
+                    "friendly_ic_lost": 648.7057781028188,
+                    "friendly_losses": 27.961455952707702,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 332.03854404729225,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 348.3315185117852,
+                    "enemy_losses": 18.14226658915548,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 121.85773341084456,
+                    "friendly_ic_exchange": 1.36444521944898,
+                    "friendly_ic_lost": 255.2916845224875,
+                    "friendly_losses": 11.00395191907274,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 108.99604808092728,
+                    "zone_id": "home"
+                  }
+                ]
+              },
+              {
+                "allocation_id": "focus_home",
+                "branch_id": "slow_breach",
+                "friendly_allocations": {
+                  "breakthrough": 120,
+                  "home": 360
+                },
+                "priority_zone": "home",
+                "weight": 0.625,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 331.3308474927753,
+                    "enemy_losses": 17.256814973582053,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 342.743185026418,
+                    "friendly_ic_exchange": 0.6504310344827586,
+                    "friendly_ic_lost": 509.4019656615234,
+                    "friendly_losses": 21.956981278513936,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 98.04301872148606,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 853.4531779625944,
+                    "enemy_losses": 44.45068635221846,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 95.54931364778155,
+                    "friendly_ic_exchange": 3.7464827586206897,
+                    "friendly_ic_lost": 227.80117591594174,
+                    "friendly_losses": 9.81901620327335,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 350.1809837967267,
+                    "zone_id": "home"
+                  }
+                ]
+              }
+            ],
+            "metrics": {
+              "enemy_air_ic_lost": 1265.7964251265103,
+              "enemy_air_losses": 65.92689714200574,
+              "friendly_air_ic_lost": 799.7510119704056,
+              "friendly_air_losses": 34.47202637803472,
+              "priority_air_balance": 169.21560670327247,
+              "priority_enemy_air_superiority": 174.1619621874163,
+              "priority_friendly_air_superiority": 343.3775688906888
+            },
+            "variant_id": "enemy_focus_breakthrough"
+          },
+          {
+            "branches": [
+              {
+                "allocation_id": "focus_breakthrough",
+                "branch_id": "fast_breach",
+                "friendly_allocations": {
+                  "breakthrough": 360,
+                  "home": 120
+                },
+                "priority_zone": "breakthrough",
+                "weight": 0.375,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 853.4531779625944,
+                    "enemy_losses": 44.45068635221846,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 95.54931364778155,
+                    "friendly_ic_exchange": 3.7464827586206897,
+                    "friendly_ic_lost": 227.80117591594174,
+                    "friendly_losses": 9.81901620327335,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 350.1809837967267,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 331.3308474927753,
+                    "enemy_losses": 17.256814973582053,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 342.743185026418,
+                    "friendly_ic_exchange": 0.6504310344827586,
+                    "friendly_ic_lost": 509.4019656615234,
+                    "friendly_losses": 21.956981278513936,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 98.04301872148606,
+                    "zone_id": "home"
+                  }
+                ]
+              },
+              {
+                "allocation_id": "focus_home",
+                "branch_id": "slow_breach",
+                "friendly_allocations": {
+                  "breakthrough": 120,
+                  "home": 360
+                },
+                "priority_zone": "home",
+                "weight": 0.625,
+                "zones": [
+                  {
+                    "enemy_ic_lost": 348.3315185117852,
+                    "enemy_losses": 18.14226658915548,
+                    "enemy_planes": 140,
+                    "enemy_remaining": 121.85773341084456,
+                    "friendly_ic_exchange": 1.36444521944898,
+                    "friendly_ic_lost": 255.2916845224875,
+                    "friendly_losses": 11.00395191907274,
+                    "friendly_planes": 120,
+                    "friendly_remaining": 108.99604808092728,
+                    "zone_id": "breakthrough"
+                  },
+                  {
+                    "enemy_ic_lost": 1052.4855727332922,
+                    "enemy_losses": 54.816956913192314,
+                    "enemy_planes": 360,
+                    "enemy_remaining": 305.1830430868076,
+                    "friendly_ic_exchange": 1.6224390290022588,
+                    "friendly_ic_lost": 648.7057781028188,
+                    "friendly_losses": 27.961455952707702,
+                    "friendly_planes": 360,
+                    "friendly_remaining": 332.03854404729225,
+                    "zone_id": "home"
+                  }
+                ]
+              }
+            ],
+            "metrics": {
+              "enemy_air_ic_lost": 1319.804691573937,
+              "enemy_air_losses": 68.73982768614258,
+              "friendly_air_ic_lost": 841.4495922323658,
+              "friendly_air_losses": 36.26937897553301,
+              "priority_air_balance": 112.27156440615735,
+              "priority_enemy_air_superiority": 226.5703945471728,
+              "priority_friendly_air_superiority": 338.84195895333016
+            },
+            "variant_id": "enemy_focus_home"
+          }
+        ]
+      }
+    ],
+    "policies_evaluated": 9,
+    "search_id": "uk-1939-contingent-fighter-allocation",
+    "status": "CONTINGENT_MULTI_ZONE_FIGHTER_ALLOCATION_EXPECTED_VALUE"
+  },
+  "combined_pareto_count": 12,
+  "combined_pareto_frontier": [
+    {
+      "air_branch_choices": {
+        "fast_breach": "balanced",
+        "slow_breach": "balanced"
+      },
+      "air_policy_id": "fast_breach=balanced|slow_breach=balanced",
+      "ground_branch_choices": {
+        "fast_breach": "halt",
+        "slow_breach": "halt"
+      },
+      "ground_policy_id": "fast_breach=halt|slow_breach=halt",
+      "metrics": {
+        "deep_by_600h": 0.0,
+        "enemy_air_ic_lost": 1400.8170912450773,
+        "friendly_air_ic_lost": 903.9974626253061,
+        "ground_equipment_ic_loss": 97.4,
+        "ground_manpower_loss": 2164.6,
+        "objective_value": 1.0,
+        "priority_air_balance": -22.99668078690793
+      },
+      "policy_id": "ground[fast_breach=halt|slow_breach=halt]|air[fast_breach=balanced|slow_breach=balanced]"
+    },
+    {
+      "air_branch_choices": {
+        "fast_breach": "focus_breakthrough",
+        "slow_breach": "balanced"
+      },
+      "air_policy_id": "fast_breach=focus_breakthrough|slow_breach=balanced",
+      "ground_branch_choices": {
+        "fast_breach": "halt",
+        "slow_breach": "halt"
+      },
+      "ground_policy_id": "fast_breach=halt|slow_breach=halt",
+      "metrics": {
+        "deep_by_600h": 0.0,
+        "enemy_air_ic_lost": 1319.804691573937,
+        "friendly_air_ic_lost": 903.9974626253062,
+        "ground_equipment_ic_loss": 97.4,
+        "ground_manpower_loss": 2164.6,
+        "objective_value": 1.0,
+        "priority_air_balance": 24.87597218492759
+      },
+      "policy_id": "ground[fast_breach=halt|slow_breach=halt]|air[fast_breach=focus_breakthrough|slow_breach=balanced]"
+    },
+    {
+      "air_branch_choices": {
+        "fast_breach": "focus_breakthrough",
+        "slow_breach": "focus_home"
+      },
+      "air_policy_id": "fast_breach=focus_breakthrough|slow_breach=focus_home",
+      "ground_branch_choices": {
+        "fast_breach": "halt",
+        "slow_breach": "halt"
+      },
+      "ground_policy_id": "fast_breach=halt|slow_breach=halt",
+      "metrics": {
+        "deep_by_600h": 0.0,
+        "enemy_air_ic_lost": 1265.7964251265103,
+        "friendly_air_ic_lost": 841.4495922323658,
+        "ground_equipment_ic_loss": 97.4,
+        "ground_manpower_loss": 2164.6,
+        "objective_value": 1.0,
+        "priority_air_balance": 112.27156440615735
+      },
+      "policy_id": "ground[fast_breach=halt|slow_breach=halt]|air[fast_breach=focus_breakthrough|slow_breach=focus_home]"
+    },
+    {
+      "air_branch_choices": {
+        "fast_breach": "balanced",
+        "slow_breach": "balanced"
+      },
+      "air_policy_id": "fast_breach=balanced|slow_breach=balanced",
+      "ground_branch_choices": {
+        "fast_breach": "halt",
+        "slow_breach": "exploit"
+      },
+      "ground_policy_id": "fast_breach=halt|slow_breach=exploit",
+      "metrics": {
+        "deep_by_600h": 0.344,
+        "enemy_air_ic_lost": 1400.8170912450773,
+        "friendly_air_ic_lost": 903.9974626253061,
+        "ground_equipment_ic_loss": 124.9,
+        "ground_manpower_loss": 2333.6,
+        "objective_value": 5.375,
+        "priority_air_balance": -22.99668078690793
+      },
+      "policy_id": "ground[fast_breach=halt|slow_breach=exploit]|air[fast_breach=balanced|slow_breach=balanced]"
+    },
+    {
+      "air_branch_choices": {
+        "fast_breach": "focus_breakthrough",
+        "slow_breach": "balanced"
+      },
+      "air_policy_id": "fast_breach=focus_breakthrough|slow_breach=balanced",
+      "ground_branch_choices": {
+        "fast_breach": "halt",
+        "slow_breach": "exploit"
+      },
+      "ground_policy_id": "fast_breach=halt|slow_breach=exploit",
+      "metrics": {
+        "deep_by_600h": 0.344,
+        "enemy_air_ic_lost": 1319.804691573937,
+        "friendly_air_ic_lost": 903.9974626253062,
+        "ground_equipment_ic_loss": 124.9,
+        "ground_manpower_loss": 2333.6,
+        "objective_value": 5.375,
+        "priority_air_balance": 24.87597218492759
+      },
+      "policy_id": "ground[fast_breach=halt|slow_breach=exploit]|air[fast_breach=focus_breakthrough|slow_breach=balanced]"
+    },
+    {
+      "air_branch_choices": {
+        "fast_breach": "focus_breakthrough",
+        "slow_breach": "focus_home"
+      },
+      "air_policy_id": "fast_breach=focus_breakthrough|slow_breach=focus_home",
+      "ground_branch_choices": {
+        "fast_breach": "halt",
+        "slow_breach": "exploit"
+      },
+      "ground_policy_id": "fast_breach=halt|slow_breach=exploit",
+      "metrics": {
+        "deep_by_600h": 0.344,
+        "enemy_air_ic_lost": 1265.7964251265103,
+        "friendly_air_ic_lost": 841.4495922323658,
+        "ground_equipment_ic_loss": 124.9,
+        "ground_manpower_loss": 2333.6,
+        "objective_value": 5.375,
+        "priority_air_balance": 112.27156440615735
+      },
+      "policy_id": "ground[fast_breach=halt|slow_breach=exploit]|air[fast_breach=focus_breakthrough|slow_breach=focus_home]"
+    },
+    {
+      "air_branch_choices": {
+        "fast_breach": "balanced",
+        "slow_breach": "balanced"
+      },
+      "air_policy_id": "fast_breach=balanced|slow_breach=balanced",
+      "ground_branch_choices": {
+        "fast_breach": "exploit",
+        "slow_breach": "halt"
+      },
+      "ground_policy_id": "fast_breach=exploit|slow_breach=halt",
+      "metrics": {
+        "deep_by_600h": 0.344,
+        "enemy_air_ic_lost": 1400.8170912450773,
+        "friendly_air_ic_lost": 903.9974626253061,
+        "ground_equipment_ic_loss": 114.0,
+        "ground_manpower_loss": 2266.3,
+        "objective_value": 3.625,
+        "priority_air_balance": -22.99668078690793
+      },
+      "policy_id": "ground[fast_breach=exploit|slow_breach=halt]|air[fast_breach=balanced|slow_breach=balanced]"
+    },
+    {
+      "air_branch_choices": {
+        "fast_breach": "focus_breakthrough",
+        "slow_breach": "balanced"
+      },
+      "air_policy_id": "fast_breach=focus_breakthrough|slow_breach=balanced",
+      "ground_branch_choices": {
+        "fast_breach": "exploit",
+        "slow_breach": "halt"
+      },
+      "ground_policy_id": "fast_breach=exploit|slow_breach=halt",
+      "metrics": {
+        "deep_by_600h": 0.344,
+        "enemy_air_ic_lost": 1319.804691573937,
+        "friendly_air_ic_lost": 903.9974626253062,
+        "ground_equipment_ic_loss": 114.0,
+        "ground_manpower_loss": 2266.3,
+        "objective_value": 3.625,
+        "priority_air_balance": 24.87597218492759
+      },
+      "policy_id": "ground[fast_breach=exploit|slow_breach=halt]|air[fast_breach=focus_breakthrough|slow_breach=balanced]"
+    },
+    {
+      "air_branch_choices": {
+        "fast_breach": "focus_breakthrough",
+        "slow_breach": "focus_home"
+      },
+      "air_policy_id": "fast_breach=focus_breakthrough|slow_breach=focus_home",
+      "ground_branch_choices": {
+        "fast_breach": "exploit",
+        "slow_breach": "halt"
+      },
+      "ground_policy_id": "fast_breach=exploit|slow_breach=halt",
+      "metrics": {
+        "deep_by_600h": 0.344,
+        "enemy_air_ic_lost": 1265.7964251265103,
+        "friendly_air_ic_lost": 841.4495922323658,
+        "ground_equipment_ic_loss": 114.0,
+        "ground_manpower_loss": 2266.3,
+        "objective_value": 3.625,
+        "priority_air_balance": 112.27156440615735
+      },
+      "policy_id": "ground[fast_breach=exploit|slow_breach=halt]|air[fast_breach=focus_breakthrough|slow_breach=focus_home]"
+    },
+    {
+      "air_branch_choices": {
+        "fast_breach": "balanced",
+        "slow_breach": "balanced"
+      },
+      "air_policy_id": "fast_breach=balanced|slow_breach=balanced",
+      "ground_branch_choices": {
+        "fast_breach": "exploit",
+        "slow_breach": "exploit"
+      },
+      "ground_policy_id": "fast_breach=exploit|slow_breach=exploit",
+      "metrics": {
+        "deep_by_600h": 0.844,
+        "enemy_air_ic_lost": 1400.8170912450773,
+        "friendly_air_ic_lost": 903.9974626253061,
+        "ground_equipment_ic_loss": 144.9,
+        "ground_manpower_loss": 2421.0,
+        "objective_value": 8.0,
+        "priority_air_balance": -22.99668078690793
+      },
+      "policy_id": "ground[fast_breach=exploit|slow_breach=exploit]|air[fast_breach=balanced|slow_breach=balanced]"
+    },
+    {
+      "air_branch_choices": {
+        "fast_breach": "focus_breakthrough",
+        "slow_breach": "balanced"
+      },
+      "air_policy_id": "fast_breach=focus_breakthrough|slow_breach=balanced",
+      "ground_branch_choices": {
+        "fast_breach": "exploit",
+        "slow_breach": "exploit"
+      },
+      "ground_policy_id": "fast_breach=exploit|slow_breach=exploit",
+      "metrics": {
+        "deep_by_600h": 0.844,
+        "enemy_air_ic_lost": 1319.804691573937,
+        "friendly_air_ic_lost": 903.9974626253062,
+        "ground_equipment_ic_loss": 144.9,
+        "ground_manpower_loss": 2421.0,
+        "objective_value": 8.0,
+        "priority_air_balance": 24.87597218492759
+      },
+      "policy_id": "ground[fast_breach=exploit|slow_breach=exploit]|air[fast_breach=focus_breakthrough|slow_breach=balanced]"
+    },
+    {
+      "air_branch_choices": {
+        "fast_breach": "focus_breakthrough",
+        "slow_breach": "focus_home"
+      },
+      "air_policy_id": "fast_breach=focus_breakthrough|slow_breach=focus_home",
+      "ground_branch_choices": {
+        "fast_breach": "exploit",
+        "slow_breach": "exploit"
+      },
+      "ground_policy_id": "fast_breach=exploit|slow_breach=exploit",
+      "metrics": {
+        "deep_by_600h": 0.844,
+        "enemy_air_ic_lost": 1265.7964251265103,
+        "friendly_air_ic_lost": 841.4495922323658,
+        "ground_equipment_ic_loss": 144.9,
+        "ground_manpower_loss": 2421.0,
+        "objective_value": 8.0,
+        "priority_air_balance": 112.27156440615735
+      },
+      "policy_id": "ground[fast_breach=exploit|slow_breach=exploit]|air[fast_breach=focus_breakthrough|slow_breach=focus_home]"
+    }
+  ],
+  "combined_policy_count": 36,
+  "confidence": {
+    "air_combat": "AIR_COMBAT_V2.4_EXPECTED_VALUE_FIGHTER_CAMPAIGN",
+    "enemy_response": "BOUNDED_GENERATED_ZONE_FOCUS_RESPONSES_NOT_OPTIMIZING_ADVERSARY",
+    "friendly_design": "SOURCE_GENERATED_AIR_DESIGNER_V0.5_RESULT_REUSED",
+    "ground_air_coupling": "NOT_IMPLEMENTED_NO_CAS_NO_AIR_SUPERIORITY_LAND_MODIFIER",
+    "optimality": "COMPLETE_WITHIN_4_GROUND_X_9_AIR_DECLARED_CROSS_PRODUCT_AND_GENERATED_RESPONSE_VARIANTS"
+  },
+  "declared_input": {
+    "air_allocation_universe": "3 generated allocations per fast/slow branch = 9 contingent air policies",
+    "air_campaign_window_days": 14,
+    "air_zones": [
+      "breakthrough",
+      "home"
+    ],
+    "branch_priority": {
+      "fast_breach": "breakthrough",
+      "slow_breach": "home"
+    },
+    "branch_weights": {
+      "fast_breach": 0.375,
+      "slow_breach": 0.625
+    },
+    "combined_complete_policies": 36,
+    "enemy_fighter_source": "frozen Basic Fighter reference used by prior Air acceptance",
+    "enemy_total_planes": 500,
+    "fighter_allocation_options": [
+      "balanced",
+      "focus_breakthrough",
+      "focus_home"
+    ],
+    "friendly_fighter_source": "v0.15 source-generated >=600 km UK fighter",
+    "friendly_total_planes": 480,
+    "generated_enemy_air_variants": [
+      "enemy_focus_breakthrough",
+      "enemy_focus_home"
+    ],
+    "ground_air_coupling": "NONE_IN_V021; AIR IS AN INDEPENDENT THEATRE OBJECTIVE",
+    "ground_policy_universe": 4
+  },
+  "findings": {
+    "expected_air_contingent_policy": "fast_breach=focus_breakthrough|slow_breach=focus_home",
+    "ground_risk_policy": "fast_breach=exploit|slow_breach=halt",
+    "interpretation": "When the breach is fast and exploitation continues, concentrate fighters over the breakthrough zone; when the breach is slow and the ground policy halts, shift fighter priority to home defence."
+  },
+  "fingerprint": "airalloc-5d8f82fa8bdbe244b636",
+  "game_version": "1.19.2",
+  "mission_requirement": {
+    "feasible_policy_ids": [
+      "ground[fast_breach=exploit|slow_breach=halt]|air[fast_breach=focus_breakthrough|slow_breach=focus_home]"
+    ],
+    "frontier": [
+      {
+        "air_branch_choices": {
+          "fast_breach": "focus_breakthrough",
+          "slow_breach": "focus_home"
+        },
+        "air_policy_id": "fast_breach=focus_breakthrough|slow_breach=focus_home",
+        "ground_branch_choices": {
+          "fast_breach": "exploit",
+          "slow_breach": "halt"
+        },
+        "ground_policy_id": "fast_breach=exploit|slow_breach=halt",
+        "metrics": {
+          "deep_by_600h": 0.344,
+          "enemy_air_ic_lost": 1265.7964251265103,
+          "friendly_air_ic_lost": 841.4495922323658,
+          "ground_equipment_ic_loss": 114.0,
+          "ground_manpower_loss": 2266.3,
+          "objective_value": 3.625,
+          "priority_air_balance": 112.27156440615735
+        },
+        "policy_id": "ground[fast_breach=exploit|slow_breach=halt]|air[fast_breach=focus_breakthrough|slow_breach=focus_home]"
+      }
+    ],
+    "maximum_ground_manpower_loss": 2300.0,
+    "maximum_worst_case_friendly_air_ic_lost": 850.0,
+    "minimum_ground_deep_by_600h": 0.3,
+    "minimum_worst_case_priority_air_balance": 60.0,
+    "pareto_policy_ids": [
+      "ground[fast_breach=exploit|slow_breach=halt]|air[fast_breach=focus_breakthrough|slow_breach=focus_home]"
+    ]
+  },
+  "orchestrator_version": "0.21.0",
+  "schema_version": 1,
+  "status": "CONTINGENT_OPERATIONAL_FIGHTER_ALLOCATION_ACCEPTANCE"
+}
+

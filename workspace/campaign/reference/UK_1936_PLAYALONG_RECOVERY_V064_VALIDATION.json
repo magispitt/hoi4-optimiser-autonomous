@@ -1,0 +1,129 @@
+
+{
+  "acceptance_assertions": {
+    "beyond_horizon_requires_replay": true,
+    "civ_divergence_reoptimizes_within_represented_branch": true,
+    "decision_day_can_recommend_unperformed_action": true,
+    "exact_horizon_checkpoint_is_recognized": true,
+    "mil_prefix_recovers_limited_conscription_and_infantry_equipment_winner": true,
+    "numeric_divergence_fails_closed_to_owner_replay": true,
+    "pre_branch_recovers_original_fieldability_winner": true,
+    "unsupported_branch_fails_closed": true,
+    "volunteer_mil_branch_retains_three_way_tie_without_hidden_tiebreak": true
+  },
+  "base_orchestrator_version": "0.63.0",
+  "boundary": "EXACT_ONLY_WITHIN_THE_ALREADY_EVALUATED_INTEGRATED_FRONTIER; NO_LATE_CLICK_REPLAY_OR_NEW_HOI4_ARITHMETIC; NUMERIC_DIVERGENCE_FAILS_CLOSED_TO_OWNER_REPLAY",
+  "cases": {
+    "beyond_horizon": {
+      "classification": "REPLAY_REQUIRED_BEYOND_VALIDATED_HORIZON",
+      "compatible_path_count": 0,
+      "fieldability_best_path_ids": [],
+      "fingerprint": "playalongrecovery-7e0f8c235bb2f11a5f5f468e",
+      "recommended_path_id": null,
+      "replay_required": true
+    },
+    "civ_divergence": {
+      "classification": "REPRESENTED_BRANCH_REOPTIMISATION",
+      "compatible_path_count": 2,
+      "fieldability_best_path_ids": [
+        "construction:industrial_complex:state120|law:limited_conscription|production:auto"
+      ],
+      "fingerprint": "playalongrecovery-99a64b421064f8e973ad2aec",
+      "recommended_path_id": "construction:industrial_complex:state120|law:limited_conscription|production:auto",
+      "replay_required": false
+    },
+    "exact_horizon_match": {
+      "classification": "EXACT_REPRESENTED_HORIZON_MATCH",
+      "compatible_path_count": 1,
+      "fieldability_best_path_ids": [
+        "construction:arms_factory:state120|law:limited_conscription|production:infantry_equipment_1"
+      ],
+      "fingerprint": "playalongrecovery-701674d0882cea2ef05f356d",
+      "recommended_path_id": "construction:arms_factory:state120|law:limited_conscription|production:infantry_equipment_1",
+      "replay_required": false
+    },
+    "forced_support_branch": {
+      "classification": "REPRESENTED_BRANCH_REOPTIMISATION",
+      "compatible_path_count": 1,
+      "fieldability_best_path_ids": [
+        "construction:arms_factory:state120|law:limited_conscription|production:support_equipment_1"
+      ],
+      "fingerprint": "playalongrecovery-a7bef6f9e4e091911122172a",
+      "recommended_path_id": "construction:arms_factory:state120|law:limited_conscription|production:support_equipment_1",
+      "replay_required": false
+    },
+    "mil_observed_before_law": {
+      "classification": "REPRESENTED_BRANCH_REOPTIMISATION",
+      "compatible_path_count": 6,
+      "fieldability_best_path_ids": [
+        "construction:arms_factory:state120|law:limited_conscription|production:infantry_equipment_1"
+      ],
+      "fingerprint": "playalongrecovery-cdd139e19e7e64e135a2f243",
+      "recommended_path_id": "construction:arms_factory:state120|law:limited_conscription|production:infantry_equipment_1",
+      "replay_required": false
+    },
+    "numeric_horizon_divergence": {
+      "classification": "REPLAY_REQUIRED_NUMERIC_DIVERGENCE",
+      "compatible_path_count": 1,
+      "fieldability_best_path_ids": [],
+      "fingerprint": "playalongrecovery-3796d104c597db6a5020c181",
+      "recommended_path_id": null,
+      "replay_required": true
+    },
+    "pre_branch_reoptimization": {
+      "classification": "REPRESENTED_BRANCH_REOPTIMISATION",
+      "compatible_path_count": 10,
+      "fieldability_best_path_ids": [
+        "construction:arms_factory:state120|law:limited_conscription|production:infantry_equipment_1"
+      ],
+      "fingerprint": "playalongrecovery-d11b768ace71dc3967f0f631",
+      "recommended_path_id": "construction:arms_factory:state120|law:limited_conscription|production:infantry_equipment_1",
+      "replay_required": false
+    },
+    "same_day_first_branch_recommendation": {
+      "classification": "REPRESENTED_BRANCH_REOPTIMISATION",
+      "compatible_path_count": 10,
+      "fieldability_best_path_ids": [
+        "construction:arms_factory:state120|law:limited_conscription|production:infantry_equipment_1"
+      ],
+      "fingerprint": "playalongrecovery-37e046021a75a3c4303c456a",
+      "recommended_path_id": "construction:arms_factory:state120|law:limited_conscription|production:infantry_equipment_1",
+      "replay_required": false
+    },
+    "unsupported_branch": {
+      "classification": "FAIL_CLOSED_UNSUPPORTED_DIVERGENCE",
+      "compatible_path_count": 0,
+      "fieldability_best_path_ids": [],
+      "fingerprint": "playalongrecovery-f3249965221a511e05fd4495",
+      "recommended_path_id": null,
+      "replay_required": true
+    },
+    "volunteer_mil_tie": {
+      "classification": "REPRESENTED_BRANCH_TIE_NO_HIDDEN_TIEBREAK",
+      "compatible_path_count": 3,
+      "fieldability_best_path_ids": [
+        "construction:arms_factory:state120|law:volunteer_only|production:artillery_equipment_1",
+        "construction:arms_factory:state120|law:volunteer_only|production:infantry_equipment_1",
+        "construction:arms_factory:state120|law:volunteer_only|production:support_equipment_1"
+      ],
+      "fingerprint": "playalongrecovery-9e9c8ec8cbfb59fc134c432c",
+      "recommended_path_id": null,
+      "replay_required": false
+    }
+  },
+  "development_milestone": "v0.64 observed checkpoint recovery",
+  "game_version": "1.19.2",
+  "notes": [
+    "This patch does not claim arbitrary live-state rehydration. It reoptimizes exactly only by conditioning the already-evaluated v0.62 ten-leaf frontier on observed irreversible branch choices.",
+    "Intermediate numeric state and late-click timing divergence require Strategic/Research/Macro/Force owner-state replay and therefore fail closed; the companion owner-checkpoint contract now identifies the last trusted machine checkpoint when one is supplied.",
+    "HOI4-ISSUE-0029 remains open; no long-suffix scaling change is included."
+  ],
+  "recovery_module_version": "0.1.0",
+  "schema_version": 1,
+  "source_advisor_fingerprint": "playalongadvisor-a4f88bff55d69208b837c3e8",
+  "source_frontier_fingerprint": "integratedplayalongsearch-7e9ac2d667c9c22bf8118f20",
+  "source_selected_path_id": "construction:arms_factory:state120|law:limited_conscription|production:infantry_equipment_1",
+  "status": "BRANCH_AWARE_OBSERVED_CHECKPOINT_RECOVERY_OVER_FROZEN_FRONTIER",
+  "tests": "17/17 recovery tests PASS; 26/26 combined recovery/checkpoint tests PASS"
+}
+

@@ -1,0 +1,145 @@
+{
+  "captures": [
+    {
+      "id": "V090-CAPACITY-UI",
+      "mechanic": "runtime factory-capacity category reconciliation",
+      "milestone": "v0.90",
+      "milestones_consuming": "v0.90",
+      "minimal_branch_action": "No save harvesting initially: load pristine root paused and record full MIL/CIV tooltips; optionally free exactly one MIL without changing capacity and record the same tooltip.",
+      "preferred_root": "R0_CURRENT_UK_MIDNIGHT",
+      "priority": "P2",
+      "required_fields": "GUI Owned/Subject/From Trade/consumer goods/trade/repair/unused categories; total/in-use; raw save hash; military line counts",
+      "share_root_or_capture": "Can share pristine R0 with reassignment setup screenshots.",
+      "why_existing_evidence_cannot_settle_it": "Existing save+GUI evidence leaves +5 MIL and +5 CIV after visible categories; static source audit cannot identify the runtime aggregator."
+    },
+    {
+      "id": "V090-REASSIGN",
+      "mechanic": "existing-line MIL reassignment cohort/timing",
+      "milestone": "v0.90",
+      "milestones_consuming": "v0.90",
+      "minimal_branch_action": "Branch from pristine .24: move exactly one factory from line A to existing line B; no model switch; save same-clock post-action, .1, .2; compare with existing no-action control.",
+      "preferred_root": "R0_CURRENT_UK_MIDNIGHT",
+      "priority": "P1",
+      "required_fields": "A/B active/requested/queued counts; all 150 efficiency slots; speed/cost/progress; line/equipment IDs; capacity evidence",
+      "share_root_or_capture": "Shares R0 no-action control and capacity screenshot.",
+      "why_existing_evidence_cannot_settle_it": "No current branch changes active factory counts, so source-line transfer, destination historical slot, and pre/post-tick active-count timing are causally unidentifiable."
+    },
+    {
+      "id": "V090-IDLE-ACTIVATE",
+      "mechanic": "new/previously-idle MIL activation",
+      "milestone": "v0.90",
+      "milestones_consuming": "v0.90",
+      "minimal_branch_action": "Create exactly one idle MIL by clearing queued demand and removing one active assignment; branch control vs assigning that same idle MIL to an existing model; save same-clock, .1, .2.",
+      "preferred_root": "R0_CURRENT_UK_MIDNIGHT",
+      "priority": "P1",
+      "required_fields": "active/requested/queued; all slot efficiencies; speed/progress; unused MIL GUI; capacity",
+      "share_root_or_capture": "Shares R0 and can reuse the same A/B lines as V090-REASSIGN.",
+      "why_existing_evidence_cannot_settle_it": "Current root has 50/50 MIL active and no controlled single idle activation; initial slot efficiency and same-turn gain timing are unknown."
+    },
+    {
+      "id": "V090-MODEL-SWITCH",
+      "mechanic": "production-line model-switch retention",
+      "milestone": "v0.90/v0.91",
+      "milestones_consuming": "v0.90",
+      "minimal_branch_action": "Separate branch only after reassignment work: switch one mature line to a legally related model with counts/resources fixed; include unchanged control line; save same-clock, .1, .2.",
+      "preferred_root": "R0_CURRENT_UK_MIDNIGHT",
+      "priority": "P3",
+      "required_fields": "line ID; equipment identity/parent/archetype/modules; 150 slots; speed/progress/cost; MIO; stockpile",
+      "share_root_or_capture": "Must NOT share action branch with reassignment/idle activation, but may reuse pristine R0.",
+      "why_existing_evidence_cannot_settle_it": "No model switch occurs in the four-save series and HOI4-ISSUE-0042 remains fail-closed."
+    },
+    {
+      "id": "V091-CONSERVATION",
+      "mechanic": "equipment conservation and sink ordering",
+      "milestone": "v0.91",
+      "milestones_consuming": "v0.91,v0.92",
+      "minimal_branch_action": "No-action D.24 -> D+1.1 -> D+1.2 with separated production-only, reinforcement-only, training-only and one competing-sink equipment model.",
+      "preferred_root": "R1_ISOLATED_CONSERVATION_ROOT",
+      "priority": "P1",
+      "required_fields": "gross production/remainders; stockpile by equipment ID; division equipment/manpower; deployment queue equipment/training; air reserve/wings; manpower",
+      "share_root_or_capture": "Primary shared control for Force work; can also validate v0.90 no-action behavior on a second root.",
+      "why_existing_evidence_cannot_settle_it": "Existing wartime midnight root has simultaneous production, deployment, division, air and possible field consumption, so gross completions cannot be uniquely routed from endpoint stock changes."
+    },
+    {
+      "id": "V092-REINFORCEMENT",
+      "mechanic": "understrength division reinforcement priority/timing",
+      "milestone": "v0.92",
+      "milestones_consuming": "v0.92",
+      "minimal_branch_action": "Branch/control around one understrength division with no combat and a known stockpile injection/production completion.",
+      "preferred_root": "R1_ISOLATED_CONSERVATION_ROOT",
+      "priority": "P2",
+      "required_fields": "division equipment by model; strength/manpower; stockpile; reinforcement priority; deployment queues; clocks",
+      "share_root_or_capture": "Reuse V091-CONSERVATION root/control.",
+      "why_existing_evidence_cannot_settle_it": "Existing divisions change equipment and supply but combat/exercise/other sinks confound causal routing."
+    },
+    {
+      "id": "V092-TRAINING",
+      "mechanic": "training queue equipment/manpower/training threshold ordering",
+      "milestone": "v0.92",
+      "milestones_consuming": "v0.92",
+      "minimal_branch_action": "Use one queue line near a threshold; no-action control plus one branch that changes only available equipment or manpower, not both.",
+      "preferred_root": "R1_ISOLATED_CONSERVATION_ROOT",
+      "priority": "P2",
+      "required_fields": "queue training/max_training/halting_reason; equipment; manpower; country manpower; stockpile",
+      "share_root_or_capture": "Reuse R1 and the same queue already tracked by V091-CONSERVATION.",
+      "why_existing_evidence_cannot_settle_it": "Current deployment queues gain training and equipment but multiple inputs move simultaneously."
+    },
+    {
+      "id": "V092-FORCE-HOURLY",
+      "mechanic": "hourly supply/exercise/manpower state",
+      "milestone": "v0.92",
+      "milestones_consuming": "v0.92",
+      "minimal_branch_action": "Quiet no-combat hourly series around the shared date turn; no player action.",
+      "preferred_root": "R1_ISOLATED_CONSERVATION_ROOT",
+      "priority": "P3",
+      "required_fields": "division supply ratio; exercise state; experience; manpower; equipment; modifiers",
+      "share_root_or_capture": "Free if R1 captures .23/.24/.1/.2 instead of only .24/.1/.2.",
+      "why_existing_evidence_cannot_settle_it": "Current 23->24 and 1->2 division supply changes prove hourly activity but do not expose exact inputs/rounding."
+    },
+    {
+      "id": "V093-AIR-REINFORCE",
+      "mechanic": "automatic air-wing reinforcement/upgrade replacement",
+      "milestone": "v0.93 anticipated",
+      "milestones_consuming": "v0.93",
+      "minimal_branch_action": "Stable region/mission; one wing short by exactly one aircraft and reserve contains controlled old/new models; no other air changes.",
+      "preferred_root": "R2_AIR_CONTROL_ROOT",
+      "priority": "P2",
+      "required_fields": "wing composition by equipment ID; reserve stockpile; manpower; reinforcement setting; mission/region; experience",
+      "share_root_or_capture": "Can share R1 if air theatre is isolated enough.",
+      "why_existing_evidence_cannot_settle_it": "Existing wing 371 grows 89->90 and multiple wings swap models, but production/routing/mission state confound the allocator."
+    },
+    {
+      "id": "V093-AIR-SCHEDULER",
+      "mechanic": "executing_mission scheduling/toggle timing",
+      "milestone": "v0.93 anticipated",
+      "milestones_consuming": "v0.93",
+      "minimal_branch_action": "No-action hourly sequence with stable weather/region/mission and no redeployments.",
+      "preferred_root": "R2_AIR_CONTROL_ROOT",
+      "priority": "P2",
+      "required_fields": "executing_mission; assigned mission; region; readiness; fuel; weather if serialized; clock",
+      "share_root_or_capture": "Same captures as V093-AIR-REINFORCE if preconditions hold.",
+      "why_existing_evidence_cannot_settle_it": "17 wings toggle before rollover and 14 after housekeeping while assigned mission persists; endpoint saves do not explain scheduler conditions."
+    },
+    {
+      "id": "V093-AIR-PENALTY",
+      "mechanic": "region-change penalty decay",
+      "milestone": "v0.93 anticipated",
+      "milestones_consuming": "v0.93",
+      "minimal_branch_action": "Controlled one-region move at same clock, then hourly saves until penalty clears; unchanged wing control.",
+      "preferred_root": "R2_AIR_CONTROL_ROOT",
+      "priority": "P3",
+      "required_fields": "region_change_penalty; wing region; executing mission; speed/clock; airfield/mission state",
+      "share_root_or_capture": "Separate action branch from same R2 pristine root.",
+      "why_existing_evidence_cannot_settle_it": "Observed penalties appear and decay but one short sequence does not establish creation/decay formula or exact phase."
+    }
+  ],
+  "policy": "Collect only in a future single desktop evidence-harvesting session after source/static exhaustion; protect a pristine root and branch from it. No experiment below is requested now.",
+  "schema_version": 1,
+  "share_groups": {
+    "R0_CURRENT_UK_MIDNIGHT": "Existing certified UK raw 1940.3.8.24 can seed v0.90 factory branches; its no-action .1/.2 control already exists.",
+    "R1_ISOLATED_CONSERVATION_ROOT": "Future quiet/peace or isolated root around a date turn with no combat losses, one known understrength division, one training queue, and carefully separated equipment models; shared by v0.91/v0.92.",
+    "R2_AIR_CONTROL_ROOT": "Future root with stable air region/mission/resources and reserve aircraft; can share with R1 if practical."
+  },
+  "status": "DEFERRED_NO_USER_CAPTURE_REQUESTED",
+  "version": "0.90.0-future-capture-backlog"
+}

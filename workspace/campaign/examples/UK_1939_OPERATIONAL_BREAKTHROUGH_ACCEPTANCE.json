@@ -1,0 +1,711 @@
+
+
+{
+  "breach_force_identity_verified": true,
+  "confidence": {
+    "breach_combat": "LAND_COMBAT_V2.9_STOCHASTIC_MONTE_CARLO",
+    "logistics": "EXPLICIT_CORRIDOR_CAPACITY_GATE_NOT_FULL_HOI4_LOGISTICS",
+    "movement": "EXPLICIT_ROUTE_DISTANCE_OVER_DIVISION_SPEED_MODEL_EXECUTABLE_VALIDATION_PENDING",
+    "optimality": "ACCEPTANCE_COMPARISON_OF_TWO_V015_SURVIVING_FORCE_PACKAGES_ONLY",
+    "state_carryover": "BREACH_FORCE_LOSSES_REPORTED; EXPLOITATION_RESERVE_UNWORN; NO_FOLLOW_ON_COMBAT_STATE_CARRYOVER"
+  },
+  "findings": {
+    "deep_supply_constrained": {
+      "armour_logistics_feasible": false,
+      "armour_success_probability": 0.0,
+      "infantry_logistics_feasible": true,
+      "infantry_success_probability": 1.0
+    },
+    "deep_time_critical": {
+      "armour_success_probability": 0.8828125,
+      "infantry_success_probability": 0.0078125
+    },
+    "shallow": {
+      "armour_mean_success_arrival_hours": 144.76600953650532,
+      "armour_success_probability": 1.0,
+      "infantry_mean_success_arrival_hours": 149.921875,
+      "infantry_success_probability": 1.0
+    }
+  },
+  "fingerprint": "operational-0ae6752cd0a426192299",
+  "game_version": "1.19.2",
+  "orchestrator_version": "0.16.0",
+  "rows": [
+    {
+      "boundaries": [
+        {
+          "action_id": "v016-shallow_60km_180h-eight_infantry",
+          "boundary_id": "operational-movement",
+          "category": "model_boundary",
+          "detail": "Operational movement is a declared route-distance / division-speed abstraction; province pathing, infrastructure and exact movement ticks are not yet reproduced.",
+          "source": null,
+          "status": "EXPLICIT_ROUTE_DISTANCE_OVER_DIVISION_SPEED_MODEL_EXECUTABLE_VALIDATION_PENDING"
+        },
+        {
+          "action_id": "v016-shallow_60km_180h-eight_infantry",
+          "boundary_id": "operational-logistics",
+          "category": "model_boundary",
+          "detail": "Supply/fuel are reported and may be hard-gated by explicit corridor capacities; this is not yet the full HOI4 logistics network.",
+          "source": null,
+          "status": "EXPLICIT_CORRIDOR_CAPACITY_GATE_NOT_FULL_HOI4_LOGISTICS"
+        },
+        {
+          "action_id": "v016-shallow_60km_180h-eight_infantry",
+          "boundary_id": "operational-state-carryover",
+          "category": "model_boundary",
+          "detail": "The breach force incurs real Land Combat losses, while the declared exploitation reserve is held out of the breach and begins movement unworn; enemy operational reserves and follow-on battles are not yet simulated.",
+          "source": null,
+          "status": "BREACH_LOSSES_REPORTED_EXPLOITATION_RESERVE_UNWORN_NO_MULTI_BATTLE_CARRYOVER"
+        }
+      ],
+      "force_package": {
+        "infantry": 8,
+        "light_armour": 0
+      },
+      "plan_id": "eight_infantry",
+      "result": {
+        "arrival_hours_mean_on_success": 149.921875,
+        "arrival_hours_median_on_success": 149.0,
+        "arrival_hours_p05_on_success": 142.0,
+        "arrival_hours_p95_on_success": 165.29999999999998,
+        "attacker_equipment_ic_loss_mean": 27.265142928862243,
+        "attacker_manpower_loss_mean": 606.0323503521129,
+        "boundaries": [
+          "EXPLICIT_ROUTE_DISTANCE_OVER_DIVISION_SPEED_MODEL_EXECUTABLE_VALIDATION_PENDING",
+          "EXPLICIT_CORRIDOR_CAPACITY_GATE_NOT_FULL_HOI4_LOGISTICS",
+          "BREACH_LOSSES_REPORTED_EXPLOITATION_RESERVE_UNWORN_NO_MULTI_BATTLE_CARRYOVER",
+          "ONE_DEFENDED_FRONT_SEGMENT_PLUS_ONE_EXPLOITATION_CORRIDOR",
+          "NO_ENEMY_OPERATIONAL_RESERVE_REACTION_OR_TERRITORIAL_CONTROL_SIMULATION"
+        ],
+        "breach_hours_mean": 134.921875,
+        "breach_hours_median": 134.0,
+        "breach_hours_p05": 127.0,
+        "breach_hours_p95": 150.29999999999998,
+        "breach_win_probability": 1.0,
+        "defender_equipment_ic_loss_mean": 68.58171320099868,
+        "defender_manpower_loss_mean": 1411.6064873244075,
+        "exploitation_fuel_for_movement": 0.0,
+        "exploitation_fuel_per_day": 0.0,
+        "exploitation_movement_hours": 15.0,
+        "exploitation_speed_kph": 4.0,
+        "exploitation_supply_demand": 2.16,
+        "horizon_hours": 180.0,
+        "logistics_feasible": true,
+        "objective_depth_km": 60.0,
+        "objective_success_probability": 1.0,
+        "plan_id": "eight_infantry",
+        "runs": 128,
+        "seed_start": 16000,
+        "status": "BOUNDED_BREAKTHROUGH_CORRIDOR_MONTE_CARLO"
+      },
+      "scenario_id": "shallow_60km_180h",
+      "scenario_interpretation": "Shallow objective with ample corridor capacity; both reserves should normally arrive, so arrival time and logistical burden are the relevant differences."
+    },
+    {
+      "boundaries": [
+        {
+          "action_id": "v016-shallow_60km_180h-five_infantry_three_light_armour",
+          "boundary_id": "operational-movement",
+          "category": "model_boundary",
+          "detail": "Operational movement is a declared route-distance / division-speed abstraction; province pathing, infrastructure and exact movement ticks are not yet reproduced.",
+          "source": null,
+          "status": "EXPLICIT_ROUTE_DISTANCE_OVER_DIVISION_SPEED_MODEL_EXECUTABLE_VALIDATION_PENDING"
+        },
+        {
+          "action_id": "v016-shallow_60km_180h-five_infantry_three_light_armour",
+          "boundary_id": "operational-logistics",
+          "category": "model_boundary",
+          "detail": "Supply/fuel are reported and may be hard-gated by explicit corridor capacities; this is not yet the full HOI4 logistics network.",
+          "source": null,
+          "status": "EXPLICIT_CORRIDOR_CAPACITY_GATE_NOT_FULL_HOI4_LOGISTICS"
+        },
+        {
+          "action_id": "v016-shallow_60km_180h-five_infantry_three_light_armour",
+          "boundary_id": "operational-state-carryover",
+          "category": "model_boundary",
+          "detail": "The breach force incurs real Land Combat losses, while the declared exploitation reserve is held out of the breach and begins movement unworn; enemy operational reserves and follow-on battles are not yet simulated.",
+          "source": null,
+          "status": "BREACH_LOSSES_REPORTED_EXPLOITATION_RESERVE_UNWORN_NO_MULTI_BATTLE_CARRYOVER"
+        }
+      ],
+      "force_package": {
+        "infantry": 5,
+        "light_armour": 3
+      },
+      "plan_id": "five_infantry_three_light_armour",
+      "result": {
+        "arrival_hours_mean_on_success": 144.76600953650532,
+        "arrival_hours_median_on_success": 143.84413453650532,
+        "arrival_hours_p05_on_success": 136.84413453650532,
+        "arrival_hours_p95_on_success": 160.1441345365053,
+        "attacker_equipment_ic_loss_mean": 27.265142928862243,
+        "attacker_manpower_loss_mean": 606.0323503521129,
+        "boundaries": [
+          "EXPLICIT_ROUTE_DISTANCE_OVER_DIVISION_SPEED_MODEL_EXECUTABLE_VALIDATION_PENDING",
+          "EXPLICIT_CORRIDOR_CAPACITY_GATE_NOT_FULL_HOI4_LOGISTICS",
+          "BREACH_LOSSES_REPORTED_EXPLOITATION_RESERVE_UNWORN_NO_MULTI_BATTLE_CARRYOVER",
+          "ONE_DEFENDED_FRONT_SEGMENT_PLUS_ONE_EXPLOITATION_CORRIDOR",
+          "NO_ENEMY_OPERATIONAL_RESERVE_REACTION_OR_TERRITORIAL_CONTROL_SIMULATION"
+        ],
+        "breach_hours_mean": 134.921875,
+        "breach_hours_median": 134.0,
+        "breach_hours_p05": 127.0,
+        "breach_hours_p95": 150.29999999999998,
+        "breach_win_probability": 1.0,
+        "defender_equipment_ic_loss_mean": 68.58171320099868,
+        "defender_manpower_loss_mean": 1411.6064873244075,
+        "exploitation_fuel_for_movement": 18.703855619360127,
+        "exploitation_fuel_per_day": 45.599999999999994,
+        "exploitation_movement_hours": 9.844134536505331,
+        "exploitation_speed_kph": 6.095000000000001,
+        "exploitation_supply_demand": 3.81,
+        "horizon_hours": 180.0,
+        "logistics_feasible": true,
+        "objective_depth_km": 60.0,
+        "objective_success_probability": 1.0,
+        "plan_id": "five_infantry_three_light_armour",
+        "runs": 128,
+        "seed_start": 16000,
+        "status": "BOUNDED_BREAKTHROUGH_CORRIDOR_MONTE_CARLO"
+      },
+      "scenario_id": "shallow_60km_180h",
+      "scenario_interpretation": "Shallow objective with ample corridor capacity; both reserves should normally arrive, so arrival time and logistical burden are the relevant differences."
+    },
+    {
+      "boundaries": [
+        {
+          "action_id": "v016-deep_240km_rapid_180h-eight_infantry",
+          "boundary_id": "operational-movement",
+          "category": "model_boundary",
+          "detail": "Operational movement is a declared route-distance / division-speed abstraction; province pathing, infrastructure and exact movement ticks are not yet reproduced.",
+          "source": null,
+          "status": "EXPLICIT_ROUTE_DISTANCE_OVER_DIVISION_SPEED_MODEL_EXECUTABLE_VALIDATION_PENDING"
+        },
+        {
+          "action_id": "v016-deep_240km_rapid_180h-eight_infantry",
+          "boundary_id": "operational-logistics",
+          "category": "model_boundary",
+          "detail": "Supply/fuel are reported and may be hard-gated by explicit corridor capacities; this is not yet the full HOI4 logistics network.",
+          "source": null,
+          "status": "EXPLICIT_CORRIDOR_CAPACITY_GATE_NOT_FULL_HOI4_LOGISTICS"
+        },
+        {
+          "action_id": "v016-deep_240km_rapid_180h-eight_infantry",
+          "boundary_id": "operational-state-carryover",
+          "category": "model_boundary",
+          "detail": "The breach force incurs real Land Combat losses, while the declared exploitation reserve is held out of the breach and begins movement unworn; enemy operational reserves and follow-on battles are not yet simulated.",
+          "source": null,
+          "status": "BREACH_LOSSES_REPORTED_EXPLOITATION_RESERVE_UNWORN_NO_MULTI_BATTLE_CARRYOVER"
+        }
+      ],
+      "force_package": {
+        "infantry": 8,
+        "light_armour": 0
+      },
+      "plan_id": "eight_infantry",
+      "result": {
+        "arrival_hours_mean_on_success": 175.0,
+        "arrival_hours_median_on_success": 175.0,
+        "arrival_hours_p05_on_success": 175.0,
+        "arrival_hours_p95_on_success": 175.0,
+        "attacker_equipment_ic_loss_mean": 27.265142928862243,
+        "attacker_manpower_loss_mean": 606.0323503521129,
+        "boundaries": [
+          "EXPLICIT_ROUTE_DISTANCE_OVER_DIVISION_SPEED_MODEL_EXECUTABLE_VALIDATION_PENDING",
+          "EXPLICIT_CORRIDOR_CAPACITY_GATE_NOT_FULL_HOI4_LOGISTICS",
+          "BREACH_LOSSES_REPORTED_EXPLOITATION_RESERVE_UNWORN_NO_MULTI_BATTLE_CARRYOVER",
+          "ONE_DEFENDED_FRONT_SEGMENT_PLUS_ONE_EXPLOITATION_CORRIDOR",
+          "NO_ENEMY_OPERATIONAL_RESERVE_REACTION_OR_TERRITORIAL_CONTROL_SIMULATION"
+        ],
+        "breach_hours_mean": 134.921875,
+        "breach_hours_median": 134.0,
+        "breach_hours_p05": 127.0,
+        "breach_hours_p95": 150.29999999999998,
+        "breach_win_probability": 1.0,
+        "defender_equipment_ic_loss_mean": 68.58171320099868,
+        "defender_manpower_loss_mean": 1411.6064873244075,
+        "exploitation_fuel_for_movement": 0.0,
+        "exploitation_fuel_per_day": 0.0,
+        "exploitation_movement_hours": 60.0,
+        "exploitation_speed_kph": 4.0,
+        "exploitation_supply_demand": 2.16,
+        "horizon_hours": 180.0,
+        "logistics_feasible": true,
+        "objective_depth_km": 240.0,
+        "objective_success_probability": 0.0078125,
+        "plan_id": "eight_infantry",
+        "runs": 128,
+        "seed_start": 16000,
+        "status": "BOUNDED_BREAKTHROUGH_CORRIDOR_MONTE_CARLO"
+      },
+      "scenario_id": "deep_240km_rapid_180h",
+      "scenario_interpretation": "Deep time-critical exploitation with ample corridor capacity; mobility can determine whether the objective is reached before the horizon."
+    },
+    {
+      "boundaries": [
+        {
+          "action_id": "v016-deep_240km_rapid_180h-five_infantry_three_light_armour",
+          "boundary_id": "operational-movement",
+          "category": "model_boundary",
+          "detail": "Operational movement is a declared route-distance / division-speed abstraction; province pathing, infrastructure and exact movement ticks are not yet reproduced.",
+          "source": null,
+          "status": "EXPLICIT_ROUTE_DISTANCE_OVER_DIVISION_SPEED_MODEL_EXECUTABLE_VALIDATION_PENDING"
+        },
+        {
+          "action_id": "v016-deep_240km_rapid_180h-five_infantry_three_light_armour",
+          "boundary_id": "operational-logistics",
+          "category": "model_boundary",
+          "detail": "Supply/fuel are reported and may be hard-gated by explicit corridor capacities; this is not yet the full HOI4 logistics network.",
+          "source": null,
+          "status": "EXPLICIT_CORRIDOR_CAPACITY_GATE_NOT_FULL_HOI4_LOGISTICS"
+        },
+        {
+          "action_id": "v016-deep_240km_rapid_180h-five_infantry_three_light_armour",
+          "boundary_id": "operational-state-carryover",
+          "category": "model_boundary",
+          "detail": "The breach force incurs real Land Combat losses, while the declared exploitation reserve is held out of the breach and begins movement unworn; enemy operational reserves and follow-on battles are not yet simulated.",
+          "source": null,
+          "status": "BREACH_LOSSES_REPORTED_EXPLOITATION_RESERVE_UNWORN_NO_MULTI_BATTLE_CARRYOVER"
+        }
+      ],
+      "force_package": {
+        "infantry": 5,
+        "light_armour": 3
+      },
+      "plan_id": "five_infantry_three_light_armour",
+      "result": {
+        "arrival_hours_mean_on_success": 172.58007796903016,
+        "arrival_hours_median_on_success": 173.37653814602132,
+        "arrival_hours_p05_on_success": 165.9765381460213,
+        "arrival_hours_p95_on_success": 178.77653814602132,
+        "attacker_equipment_ic_loss_mean": 27.265142928862243,
+        "attacker_manpower_loss_mean": 606.0323503521129,
+        "boundaries": [
+          "EXPLICIT_ROUTE_DISTANCE_OVER_DIVISION_SPEED_MODEL_EXECUTABLE_VALIDATION_PENDING",
+          "EXPLICIT_CORRIDOR_CAPACITY_GATE_NOT_FULL_HOI4_LOGISTICS",
+          "BREACH_LOSSES_REPORTED_EXPLOITATION_RESERVE_UNWORN_NO_MULTI_BATTLE_CARRYOVER",
+          "ONE_DEFENDED_FRONT_SEGMENT_PLUS_ONE_EXPLOITATION_CORRIDOR",
+          "NO_ENEMY_OPERATIONAL_RESERVE_REACTION_OR_TERRITORIAL_CONTROL_SIMULATION"
+        ],
+        "breach_hours_mean": 134.921875,
+        "breach_hours_median": 134.0,
+        "breach_hours_p05": 127.0,
+        "breach_hours_p95": 150.29999999999998,
+        "breach_win_probability": 1.0,
+        "defender_equipment_ic_loss_mean": 68.58171320099868,
+        "defender_manpower_loss_mean": 1411.6064873244075,
+        "exploitation_fuel_for_movement": 74.8154224774405,
+        "exploitation_fuel_per_day": 45.599999999999994,
+        "exploitation_movement_hours": 39.376538146021325,
+        "exploitation_speed_kph": 6.095000000000001,
+        "exploitation_supply_demand": 3.81,
+        "horizon_hours": 180.0,
+        "logistics_feasible": true,
+        "objective_depth_km": 240.0,
+        "objective_success_probability": 0.8828125,
+        "plan_id": "five_infantry_three_light_armour",
+        "runs": 128,
+        "seed_start": 16000,
+        "status": "BOUNDED_BREAKTHROUGH_CORRIDOR_MONTE_CARLO"
+      },
+      "scenario_id": "deep_240km_rapid_180h",
+      "scenario_interpretation": "Deep time-critical exploitation with ample corridor capacity; mobility can determine whether the objective is reached before the horizon."
+    },
+    {
+      "boundaries": [
+        {
+          "action_id": "v016-deep_240km_supply3_220h-eight_infantry",
+          "boundary_id": "operational-movement",
+          "category": "model_boundary",
+          "detail": "Operational movement is a declared route-distance / division-speed abstraction; province pathing, infrastructure and exact movement ticks are not yet reproduced.",
+          "source": null,
+          "status": "EXPLICIT_ROUTE_DISTANCE_OVER_DIVISION_SPEED_MODEL_EXECUTABLE_VALIDATION_PENDING"
+        },
+        {
+          "action_id": "v016-deep_240km_supply3_220h-eight_infantry",
+          "boundary_id": "operational-logistics",
+          "category": "model_boundary",
+          "detail": "Supply/fuel are reported and may be hard-gated by explicit corridor capacities; this is not yet the full HOI4 logistics network.",
+          "source": null,
+          "status": "EXPLICIT_CORRIDOR_CAPACITY_GATE_NOT_FULL_HOI4_LOGISTICS"
+        },
+        {
+          "action_id": "v016-deep_240km_supply3_220h-eight_infantry",
+          "boundary_id": "operational-state-carryover",
+          "category": "model_boundary",
+          "detail": "The breach force incurs real Land Combat losses, while the declared exploitation reserve is held out of the breach and begins movement unworn; enemy operational reserves and follow-on battles are not yet simulated.",
+          "source": null,
+          "status": "BREACH_LOSSES_REPORTED_EXPLOITATION_RESERVE_UNWORN_NO_MULTI_BATTLE_CARRYOVER"
+        }
+      ],
+      "force_package": {
+        "infantry": 8,
+        "light_armour": 0
+      },
+      "plan_id": "eight_infantry",
+      "result": {
+        "arrival_hours_mean_on_success": 194.921875,
+        "arrival_hours_median_on_success": 194.0,
+        "arrival_hours_p05_on_success": 187.0,
+        "arrival_hours_p95_on_success": 210.3,
+        "attacker_equipment_ic_loss_mean": 27.265142928862243,
+        "attacker_manpower_loss_mean": 606.0323503521129,
+        "boundaries": [
+          "EXPLICIT_ROUTE_DISTANCE_OVER_DIVISION_SPEED_MODEL_EXECUTABLE_VALIDATION_PENDING",
+          "EXPLICIT_CORRIDOR_CAPACITY_GATE_NOT_FULL_HOI4_LOGISTICS",
+          "BREACH_LOSSES_REPORTED_EXPLOITATION_RESERVE_UNWORN_NO_MULTI_BATTLE_CARRYOVER",
+          "ONE_DEFENDED_FRONT_SEGMENT_PLUS_ONE_EXPLOITATION_CORRIDOR",
+          "NO_ENEMY_OPERATIONAL_RESERVE_REACTION_OR_TERRITORIAL_CONTROL_SIMULATION"
+        ],
+        "breach_hours_mean": 134.921875,
+        "breach_hours_median": 134.0,
+        "breach_hours_p05": 127.0,
+        "breach_hours_p95": 150.29999999999998,
+        "breach_win_probability": 1.0,
+        "defender_equipment_ic_loss_mean": 68.58171320099868,
+        "defender_manpower_loss_mean": 1411.6064873244075,
+        "exploitation_fuel_for_movement": 0.0,
+        "exploitation_fuel_per_day": 0.0,
+        "exploitation_movement_hours": 60.0,
+        "exploitation_speed_kph": 4.0,
+        "exploitation_supply_demand": 2.16,
+        "horizon_hours": 220.0,
+        "logistics_feasible": true,
+        "objective_depth_km": 240.0,
+        "objective_success_probability": 1.0,
+        "plan_id": "eight_infantry",
+        "runs": 128,
+        "seed_start": 16000,
+        "status": "BOUNDED_BREAKTHROUGH_CORRIDOR_MONTE_CARLO"
+      },
+      "scenario_id": "deep_240km_supply3_220h",
+      "scenario_interpretation": "Deep but less time-critical exploitation under an explicit hard corridor supply-capacity gate; the three-light-armour reserve exceeds the declared capacity."
+    },
+    {
+      "boundaries": [
+        {
+          "action_id": "v016-deep_240km_supply3_220h-five_infantry_three_light_armour",
+          "boundary_id": "operational-movement",
+          "category": "model_boundary",
+          "detail": "Operational movement is a declared route-distance / division-speed abstraction; province pathing, infrastructure and exact movement ticks are not yet reproduced.",
+          "source": null,
+          "status": "EXPLICIT_ROUTE_DISTANCE_OVER_DIVISION_SPEED_MODEL_EXECUTABLE_VALIDATION_PENDING"
+        },
+        {
+          "action_id": "v016-deep_240km_supply3_220h-five_infantry_three_light_armour",
+          "boundary_id": "operational-logistics",
+          "category": "model_boundary",
+          "detail": "Supply/fuel are reported and may be hard-gated by explicit corridor capacities; this is not yet the full HOI4 logistics network.",
+          "source": null,
+          "status": "EXPLICIT_CORRIDOR_CAPACITY_GATE_NOT_FULL_HOI4_LOGISTICS"
+        },
+        {
+          "action_id": "v016-deep_240km_supply3_220h-five_infantry_three_light_armour",
+          "boundary_id": "operational-state-carryover",
+          "category": "model_boundary",
+          "detail": "The breach force incurs real Land Combat losses, while the declared exploitation reserve is held out of the breach and begins movement unworn; enemy operational reserves and follow-on battles are not yet simulated.",
+          "source": null,
+          "status": "BREACH_LOSSES_REPORTED_EXPLOITATION_RESERVE_UNWORN_NO_MULTI_BATTLE_CARRYOVER"
+        }
+      ],
+      "force_package": {
+        "infantry": 5,
+        "light_armour": 3
+      },
+      "plan_id": "five_infantry_three_light_armour",
+      "result": {
+        "arrival_hours_mean_on_success": null,
+        "arrival_hours_median_on_success": null,
+        "arrival_hours_p05_on_success": null,
+        "arrival_hours_p95_on_success": null,
+        "attacker_equipment_ic_loss_mean": 27.265142928862243,
+        "attacker_manpower_loss_mean": 606.0323503521129,
+        "boundaries": [
+          "EXPLICIT_ROUTE_DISTANCE_OVER_DIVISION_SPEED_MODEL_EXECUTABLE_VALIDATION_PENDING",
+          "EXPLICIT_CORRIDOR_CAPACITY_GATE_NOT_FULL_HOI4_LOGISTICS",
+          "BREACH_LOSSES_REPORTED_EXPLOITATION_RESERVE_UNWORN_NO_MULTI_BATTLE_CARRYOVER",
+          "ONE_DEFENDED_FRONT_SEGMENT_PLUS_ONE_EXPLOITATION_CORRIDOR",
+          "NO_ENEMY_OPERATIONAL_RESERVE_REACTION_OR_TERRITORIAL_CONTROL_SIMULATION"
+        ],
+        "breach_hours_mean": 134.921875,
+        "breach_hours_median": 134.0,
+        "breach_hours_p05": 127.0,
+        "breach_hours_p95": 150.29999999999998,
+        "breach_win_probability": 1.0,
+        "defender_equipment_ic_loss_mean": 68.58171320099868,
+        "defender_manpower_loss_mean": 1411.6064873244075,
+        "exploitation_fuel_for_movement": 74.8154224774405,
+        "exploitation_fuel_per_day": 45.599999999999994,
+        "exploitation_movement_hours": 39.376538146021325,
+        "exploitation_speed_kph": 6.095000000000001,
+        "exploitation_supply_demand": 3.81,
+        "horizon_hours": 220.0,
+        "logistics_feasible": false,
+        "objective_depth_km": 240.0,
+        "objective_success_probability": 0.0,
+        "plan_id": "five_infantry_three_light_armour",
+        "runs": 128,
+        "seed_start": 16000,
+        "status": "BOUNDED_BREAKTHROUGH_CORRIDOR_MONTE_CARLO"
+      },
+      "scenario_id": "deep_240km_supply3_220h",
+      "scenario_interpretation": "Deep but less time-critical exploitation under an explicit hard corridor supply-capacity gate; the three-light-armour reserve exceeds the declared capacity."
+    }
+  ],
+  "scenario_scope": {
+    "common_seed_start": 16000,
+    "defender": "one frozen 9/1 reference division",
+    "enemy_operational_reserves": "not modelled",
+    "front_segments": 1,
+    "route_movement_factor": 1.0,
+    "runs_per_plan_scenario": 128,
+    "supply_semantics": "explicit hard corridor-capacity gate, not full HOI4 logistics",
+    "terrain": "Plains",
+    "territorial_control": "objective-arrival proxy only"
+  },
+  "scenarios": {
+    "deep_240km_rapid_180h": {
+      "exploitation_supply_capacity": 5.0,
+      "horizon_hours": 180.0,
+      "objective_depth_km": 240.0,
+      "plans": {
+        "eight_infantry": {
+          "arrival_hours_mean_on_success": 175.0,
+          "arrival_hours_median_on_success": 175.0,
+          "arrival_hours_p05_on_success": 175.0,
+          "arrival_hours_p95_on_success": 175.0,
+          "attacker_equipment_ic_loss_mean": 27.265142928862243,
+          "attacker_manpower_loss_mean": 606.0323503521129,
+          "boundaries": [
+            "EXPLICIT_ROUTE_DISTANCE_OVER_DIVISION_SPEED_MODEL_EXECUTABLE_VALIDATION_PENDING",
+            "EXPLICIT_CORRIDOR_CAPACITY_GATE_NOT_FULL_HOI4_LOGISTICS",
+            "BREACH_LOSSES_REPORTED_EXPLOITATION_RESERVE_UNWORN_NO_MULTI_BATTLE_CARRYOVER",
+            "ONE_DEFENDED_FRONT_SEGMENT_PLUS_ONE_EXPLOITATION_CORRIDOR",
+            "NO_ENEMY_OPERATIONAL_RESERVE_REACTION_OR_TERRITORIAL_CONTROL_SIMULATION"
+          ],
+          "breach_hours_mean": 134.921875,
+          "breach_hours_median": 134.0,
+          "breach_hours_p05": 127.0,
+          "breach_hours_p95": 150.29999999999998,
+          "breach_win_probability": 1.0,
+          "defender_equipment_ic_loss_mean": 68.58171320099868,
+          "defender_manpower_loss_mean": 1411.6064873244075,
+          "exploitation_fuel_for_movement": 0.0,
+          "exploitation_fuel_per_day": 0.0,
+          "exploitation_movement_hours": 60.0,
+          "exploitation_speed_kph": 4.0,
+          "exploitation_supply_demand": 2.16,
+          "horizon_hours": 180.0,
+          "logistics_feasible": true,
+          "objective_depth_km": 240.0,
+          "objective_success_probability": 0.0078125,
+          "plan_id": "eight_infantry",
+          "runs": 128,
+          "seed_start": 16000,
+          "status": "BOUNDED_BREAKTHROUGH_CORRIDOR_MONTE_CARLO"
+        },
+        "five_infantry_three_light_armour": {
+          "arrival_hours_mean_on_success": 172.58007796903016,
+          "arrival_hours_median_on_success": 173.37653814602132,
+          "arrival_hours_p05_on_success": 165.9765381460213,
+          "arrival_hours_p95_on_success": 178.77653814602132,
+          "attacker_equipment_ic_loss_mean": 27.265142928862243,
+          "attacker_manpower_loss_mean": 606.0323503521129,
+          "boundaries": [
+            "EXPLICIT_ROUTE_DISTANCE_OVER_DIVISION_SPEED_MODEL_EXECUTABLE_VALIDATION_PENDING",
+            "EXPLICIT_CORRIDOR_CAPACITY_GATE_NOT_FULL_HOI4_LOGISTICS",
+            "BREACH_LOSSES_REPORTED_EXPLOITATION_RESERVE_UNWORN_NO_MULTI_BATTLE_CARRYOVER",
+            "ONE_DEFENDED_FRONT_SEGMENT_PLUS_ONE_EXPLOITATION_CORRIDOR",
+            "NO_ENEMY_OPERATIONAL_RESERVE_REACTION_OR_TERRITORIAL_CONTROL_SIMULATION"
+          ],
+          "breach_hours_mean": 134.921875,
+          "breach_hours_median": 134.0,
+          "breach_hours_p05": 127.0,
+          "breach_hours_p95": 150.29999999999998,
+          "breach_win_probability": 1.0,
+          "defender_equipment_ic_loss_mean": 68.58171320099868,
+          "defender_manpower_loss_mean": 1411.6064873244075,
+          "exploitation_fuel_for_movement": 74.8154224774405,
+          "exploitation_fuel_per_day": 45.599999999999994,
+          "exploitation_movement_hours": 39.376538146021325,
+          "exploitation_speed_kph": 6.095000000000001,
+          "exploitation_supply_demand": 3.81,
+          "horizon_hours": 180.0,
+          "logistics_feasible": true,
+          "objective_depth_km": 240.0,
+          "objective_success_probability": 0.8828125,
+          "plan_id": "five_infantry_three_light_armour",
+          "runs": 128,
+          "seed_start": 16000,
+          "status": "BOUNDED_BREAKTHROUGH_CORRIDOR_MONTE_CARLO"
+        }
+      }
+    },
+    "deep_240km_supply3_220h": {
+      "exploitation_supply_capacity": 3.0,
+      "horizon_hours": 220.0,
+      "objective_depth_km": 240.0,
+      "plans": {
+        "eight_infantry": {
+          "arrival_hours_mean_on_success": 194.921875,
+          "arrival_hours_median_on_success": 194.0,
+          "arrival_hours_p05_on_success": 187.0,
+          "arrival_hours_p95_on_success": 210.3,
+          "attacker_equipment_ic_loss_mean": 27.265142928862243,
+          "attacker_manpower_loss_mean": 606.0323503521129,
+          "boundaries": [
+            "EXPLICIT_ROUTE_DISTANCE_OVER_DIVISION_SPEED_MODEL_EXECUTABLE_VALIDATION_PENDING",
+            "EXPLICIT_CORRIDOR_CAPACITY_GATE_NOT_FULL_HOI4_LOGISTICS",
+            "BREACH_LOSSES_REPORTED_EXPLOITATION_RESERVE_UNWORN_NO_MULTI_BATTLE_CARRYOVER",
+            "ONE_DEFENDED_FRONT_SEGMENT_PLUS_ONE_EXPLOITATION_CORRIDOR",
+            "NO_ENEMY_OPERATIONAL_RESERVE_REACTION_OR_TERRITORIAL_CONTROL_SIMULATION"
+          ],
+          "breach_hours_mean": 134.921875,
+          "breach_hours_median": 134.0,
+          "breach_hours_p05": 127.0,
+          "breach_hours_p95": 150.29999999999998,
+          "breach_win_probability": 1.0,
+          "defender_equipment_ic_loss_mean": 68.58171320099868,
+          "defender_manpower_loss_mean": 1411.6064873244075,
+          "exploitation_fuel_for_movement": 0.0,
+          "exploitation_fuel_per_day": 0.0,
+          "exploitation_movement_hours": 60.0,
+          "exploitation_speed_kph": 4.0,
+          "exploitation_supply_demand": 2.16,
+          "horizon_hours": 220.0,
+          "logistics_feasible": true,
+          "objective_depth_km": 240.0,
+          "objective_success_probability": 1.0,
+          "plan_id": "eight_infantry",
+          "runs": 128,
+          "seed_start": 16000,
+          "status": "BOUNDED_BREAKTHROUGH_CORRIDOR_MONTE_CARLO"
+        },
+        "five_infantry_three_light_armour": {
+          "arrival_hours_mean_on_success": null,
+          "arrival_hours_median_on_success": null,
+          "arrival_hours_p05_on_success": null,
+          "arrival_hours_p95_on_success": null,
+          "attacker_equipment_ic_loss_mean": 27.265142928862243,
+          "attacker_manpower_loss_mean": 606.0323503521129,
+          "boundaries": [
+            "EXPLICIT_ROUTE_DISTANCE_OVER_DIVISION_SPEED_MODEL_EXECUTABLE_VALIDATION_PENDING",
+            "EXPLICIT_CORRIDOR_CAPACITY_GATE_NOT_FULL_HOI4_LOGISTICS",
+            "BREACH_LOSSES_REPORTED_EXPLOITATION_RESERVE_UNWORN_NO_MULTI_BATTLE_CARRYOVER",
+            "ONE_DEFENDED_FRONT_SEGMENT_PLUS_ONE_EXPLOITATION_CORRIDOR",
+            "NO_ENEMY_OPERATIONAL_RESERVE_REACTION_OR_TERRITORIAL_CONTROL_SIMULATION"
+          ],
+          "breach_hours_mean": 134.921875,
+          "breach_hours_median": 134.0,
+          "breach_hours_p05": 127.0,
+          "breach_hours_p95": 150.29999999999998,
+          "breach_win_probability": 1.0,
+          "defender_equipment_ic_loss_mean": 68.58171320099868,
+          "defender_manpower_loss_mean": 1411.6064873244075,
+          "exploitation_fuel_for_movement": 74.8154224774405,
+          "exploitation_fuel_per_day": 45.599999999999994,
+          "exploitation_movement_hours": 39.376538146021325,
+          "exploitation_speed_kph": 6.095000000000001,
+          "exploitation_supply_demand": 3.81,
+          "horizon_hours": 220.0,
+          "logistics_feasible": false,
+          "objective_depth_km": 240.0,
+          "objective_success_probability": 0.0,
+          "plan_id": "five_infantry_three_light_armour",
+          "runs": 128,
+          "seed_start": 16000,
+          "status": "BOUNDED_BREAKTHROUGH_CORRIDOR_MONTE_CARLO"
+        }
+      }
+    },
+    "shallow_60km_180h": {
+      "exploitation_supply_capacity": 5.0,
+      "horizon_hours": 180.0,
+      "objective_depth_km": 60.0,
+      "plans": {
+        "eight_infantry": {
+          "arrival_hours_mean_on_success": 149.921875,
+          "arrival_hours_median_on_success": 149.0,
+          "arrival_hours_p05_on_success": 142.0,
+          "arrival_hours_p95_on_success": 165.29999999999998,
+          "attacker_equipment_ic_loss_mean": 27.265142928862243,
+          "attacker_manpower_loss_mean": 606.0323503521129,
+          "boundaries": [
+            "EXPLICIT_ROUTE_DISTANCE_OVER_DIVISION_SPEED_MODEL_EXECUTABLE_VALIDATION_PENDING",
+            "EXPLICIT_CORRIDOR_CAPACITY_GATE_NOT_FULL_HOI4_LOGISTICS",
+            "BREACH_LOSSES_REPORTED_EXPLOITATION_RESERVE_UNWORN_NO_MULTI_BATTLE_CARRYOVER",
+            "ONE_DEFENDED_FRONT_SEGMENT_PLUS_ONE_EXPLOITATION_CORRIDOR",
+            "NO_ENEMY_OPERATIONAL_RESERVE_REACTION_OR_TERRITORIAL_CONTROL_SIMULATION"
+          ],
+          "breach_hours_mean": 134.921875,
+          "breach_hours_median": 134.0,
+          "breach_hours_p05": 127.0,
+          "breach_hours_p95": 150.29999999999998,
+          "breach_win_probability": 1.0,
+          "defender_equipment_ic_loss_mean": 68.58171320099868,
+          "defender_manpower_loss_mean": 1411.6064873244075,
+          "exploitation_fuel_for_movement": 0.0,
+          "exploitation_fuel_per_day": 0.0,
+          "exploitation_movement_hours": 15.0,
+          "exploitation_speed_kph": 4.0,
+          "exploitation_supply_demand": 2.16,
+          "horizon_hours": 180.0,
+          "logistics_feasible": true,
+          "objective_depth_km": 60.0,
+          "objective_success_probability": 1.0,
+          "plan_id": "eight_infantry",
+          "runs": 128,
+          "seed_start": 16000,
+          "status": "BOUNDED_BREAKTHROUGH_CORRIDOR_MONTE_CARLO"
+        },
+        "five_infantry_three_light_armour": {
+          "arrival_hours_mean_on_success": 144.76600953650532,
+          "arrival_hours_median_on_success": 143.84413453650532,
+          "arrival_hours_p05_on_success": 136.84413453650532,
+          "arrival_hours_p95_on_success": 160.1441345365053,
+          "attacker_equipment_ic_loss_mean": 27.265142928862243,
+          "attacker_manpower_loss_mean": 606.0323503521129,
+          "boundaries": [
+            "EXPLICIT_ROUTE_DISTANCE_OVER_DIVISION_SPEED_MODEL_EXECUTABLE_VALIDATION_PENDING",
+            "EXPLICIT_CORRIDOR_CAPACITY_GATE_NOT_FULL_HOI4_LOGISTICS",
+            "BREACH_LOSSES_REPORTED_EXPLOITATION_RESERVE_UNWORN_NO_MULTI_BATTLE_CARRYOVER",
+            "ONE_DEFENDED_FRONT_SEGMENT_PLUS_ONE_EXPLOITATION_CORRIDOR",
+            "NO_ENEMY_OPERATIONAL_RESERVE_REACTION_OR_TERRITORIAL_CONTROL_SIMULATION"
+          ],
+          "breach_hours_mean": 134.921875,
+          "breach_hours_median": 134.0,
+          "breach_hours_p05": 127.0,
+          "breach_hours_p95": 150.29999999999998,
+          "breach_win_probability": 1.0,
+          "defender_equipment_ic_loss_mean": 68.58171320099868,
+          "defender_manpower_loss_mean": 1411.6064873244075,
+          "exploitation_fuel_for_movement": 18.703855619360127,
+          "exploitation_fuel_per_day": 45.599999999999994,
+          "exploitation_movement_hours": 9.844134536505331,
+          "exploitation_speed_kph": 6.095000000000001,
+          "exploitation_supply_demand": 3.81,
+          "horizon_hours": 180.0,
+          "logistics_feasible": true,
+          "objective_depth_km": 60.0,
+          "objective_success_probability": 1.0,
+          "plan_id": "five_infantry_three_light_armour",
+          "runs": 128,
+          "seed_start": 16000,
+          "status": "BOUNDED_BREAKTHROUGH_CORRIDOR_MONTE_CARLO"
+        }
+      }
+    }
+  },
+  "schema_version": 1,
+  "source_force_packages": {
+    "infantry_template_id": "division-05ad3dea9b0a33ee",
+    "light_armour_template_id": "division-7e4f0f2a86f61588",
+    "operational_allocation_rule": "Five infantry divisions form the breach force in both plans; the remaining three divisions are held as an unworn exploitation reserve.",
+    "v015_frontier": [
+      "no_armour|no_armour",
+      "starting_light|armour_push"
+    ]
+  },
+  "status": "BOUNDED_OPERATIONAL_BREAKTHROUGH_CORRIDOR_ACCEPTANCE"
+}
+

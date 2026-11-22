@@ -1,0 +1,55 @@
+
+
+{
+  "acceptance_fingerprint": "jointresearchprod-f214065275e2e7a09492",
+  "boundaries": [
+    "The acceptance makes research branch, armour design family, production start, factory allocation and import policy endogenous only within the declared 14-program universe.",
+    "Political/focus/law evolution is frozen at the 1936 starting state; v0.29 is a research-production chronology barrier, not complete UK optimisation.",
+    "Starting-Light production is deliberately fixed to 1937-01-01; improved-light and medium starts are derived from Research Timeline completion.",
+    "Land and fighter combats are separate capability tests.",
+    "World-market counterparties are explicit scenario assumptions."
+  ],
+  "game_version": "1.19.2",
+  "key_barriers": {
+    "air_v2_7": true,
+    "derived_unlock_preserved_in_dated_legality": true,
+    "force_ledger_daily_handoff": true,
+    "land_v2_9": true,
+    "macro_daily_production": true,
+    "missing_capability_fails_closed": true,
+    "research_capability_binding": true
+  },
+  "key_findings": {
+    "improved_light_production_start": "1936-08-02",
+    "improved_light_push_armour_deployed": 2,
+    "improved_light_unlock": "1936-08-01",
+    "medium_production_start": "1938-06-26",
+    "medium_push_armour_deployed": 1,
+    "medium_small_armour_deployed": 0,
+    "medium_unlock": "1938-06-25",
+    "no_armour_air_fighters": 1208
+  },
+  "orchestrator_version": "0.29.0",
+  "pareto_ids": [
+    "uk-no_armour_balanced-lean",
+    "uk-no_armour_air-lean",
+    "uk-starting_light-lean",
+    "uk-improved_light-lean",
+    "uk-improved_light_push-lean",
+    "uk-medium-lean"
+  ],
+  "portable_tests": "120 PASS",
+  "programs": 14,
+  "project_source_tests": "15 opt-in",
+  "research_branches": [
+    "baseline",
+    "improved_light",
+    "medium"
+  ],
+  "status": "1936_START_JOINT_RESEARCH_PRODUCTION_SEARCH",
+  "trade_policies": [
+    "imports",
+    "lean"
+  ]
+}
+

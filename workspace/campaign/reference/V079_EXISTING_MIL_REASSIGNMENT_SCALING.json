@@ -1,0 +1,59 @@
+{
+  "boundary": "Empirical CPython diagnostic; timing is machine-specific. Choice counts are exact weak-composition counts.",
+  "choice_cap": 4096,
+  "conclusion": "At 14 MILs, complete enumeration is practical through five represented lines under cap 4096; six lines fail closed before materialization.",
+  "fingerprint": "existingmilreassignmentscaling-5245a007efbb2e3a5d2c38d71f3eae1a374c45322f9c3eeac21ceb1ab4e83e88",
+  "rows": [
+    {
+      "error": null,
+      "expected_choices": 15,
+      "line_count": 2,
+      "materialized_choices": 15,
+      "mil_capacity": 14,
+      "peak_bytes": 18819,
+      "seconds": 0.0017965000006370246,
+      "status": "PASS"
+    },
+    {
+      "error": null,
+      "expected_choices": 120,
+      "line_count": 3,
+      "materialized_choices": 120,
+      "mil_capacity": 14,
+      "peak_bytes": 80974,
+      "seconds": 0.011576900025829673,
+      "status": "PASS"
+    },
+    {
+      "error": null,
+      "expected_choices": 680,
+      "line_count": 4,
+      "materialized_choices": 680,
+      "mil_capacity": 14,
+      "peak_bytes": 479210,
+      "seconds": 0.0857737000042107,
+      "status": "PASS"
+    },
+    {
+      "error": null,
+      "expected_choices": 3060,
+      "line_count": 5,
+      "materialized_choices": 3060,
+      "mil_capacity": 14,
+      "peak_bytes": 2082454,
+      "seconds": 0.4161309000046458,
+      "status": "PASS"
+    },
+    {
+      "error": "complete existing-line reassignment menu (11628) exceeds explicit bound 4096",
+      "expected_choices": 11628,
+      "line_count": 6,
+      "materialized_choices": 0,
+      "mil_capacity": 14,
+      "peak_bytes": 16891,
+      "seconds": 0.0009475999977439642,
+      "status": "FAIL_CLOSED"
+    }
+  ],
+  "status": "PASS"
+}

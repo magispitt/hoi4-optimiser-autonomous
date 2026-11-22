@@ -1,0 +1,113 @@
+
+
+{
+  "base_plan": {
+    "actions": [
+      {
+        "action_id": "strategic-opening-state",
+        "date": "1936-01-01",
+        "kind": "strategic_state",
+        "note": null,
+        "payload": {
+          "add_leader_traits": [
+            "conservative_grandee"
+          ],
+          "set_government": "democratic"
+        },
+        "provenance": "historical-scenario fixture"
+      },
+      {
+        "action_id": "historical-rhineland-tension",
+        "date": "1936-03-11",
+        "kind": "strategic_state",
+        "note": null,
+        "payload": {
+          "set_world_tension": 0.06
+        },
+        "provenance": "historical-world-state fixture"
+      }
+    ],
+    "constraints": [],
+    "fingerprint": "plan-2f9c65e8db2f47bcbdf92d89",
+    "metadata": {},
+    "objectives": [],
+    "plan_id": "uk-1936-search-base",
+    "scenario": {
+      "assumptions": [],
+      "country_request": {
+        "country_tag": "ENG",
+        "enabled_dlcs": [
+          "Arms Against Tyranny",
+          "By Blood Alone",
+          "G\u00f6tterd\u00e4mmerung",
+          "La R\u00e9sistance",
+          "Man the Guns",
+          "No Step Back",
+          "Trial of Allegiance",
+          "Waking the Tiger"
+        ],
+        "history_mode": "starting_only",
+        "scenario_start": "1936-01-01",
+        "target_date": "1936-01-01"
+      },
+      "country_tag": "ENG",
+      "end_date": "1936-12-31",
+      "scenario_id": "uk-1936-search",
+      "snapshot_dates": [
+        "1936-12-31"
+      ],
+      "start_date": "1936-01-01"
+    },
+    "schema_version": 1
+  },
+  "metrics": [
+    {
+      "metric_id": "research_slots",
+      "path": "final.country.research_slots",
+      "sense": "maximize"
+    },
+    {
+      "metric_id": "civilian_factory_grants",
+      "path": "derived.economic_grants.industrial_complex",
+      "sense": "maximize"
+    },
+    {
+      "metric_id": "military_factory_grants",
+      "path": "derived.economic_grants.arms_factory",
+      "sense": "maximize"
+    },
+    {
+      "metric_id": "political_power",
+      "path": "final.country.political_power",
+      "sense": "maximize"
+    }
+  ],
+  "policy": {
+    "action_templates": [],
+    "allow_unknown_focus_gates": false,
+    "exclude_focus_ids": [],
+    "focus_ids": [
+      "limited_rearmament_focus",
+      "ENG_steady_as_she_goes",
+      "ENG_a_change_in_course",
+      "shadow_scheme_focus",
+      "general_rearmament_focus",
+      "uk_industrial_focus",
+      "uk_extra_tech_slot",
+      "air_defense_focus",
+      "air_rearmament_focus"
+    ],
+    "focus_sources": [
+      "common/national_focus/uk.txt"
+    ],
+    "include_focus_actions": true,
+    "max_depth": 4,
+    "max_expansions": 120,
+    "max_frontier": 100,
+    "pareto_epsilon": 0.0,
+    "require_all_variants_legal": true
+  },
+  "search_id": "uk-1936-source-focus-search-v05",
+  "variants": []
+}
+

@@ -1,0 +1,27 @@
+
+
+{
+  "game_version": "1.19.2",
+  "orchestrator_version": "0.21.0",
+  "status": "CONTINGENT_OPERATIONAL_FIGHTER_ALLOCATION_SEARCH",
+  "portable_tests": "91 PASS; 1 intentional skip outside Project integration",
+  "project_integration_cases": "14 opt-in",
+  "acceptance": {
+    "id": "UK_1939_OPERATIONAL_FIGHTER_ALLOCATION_SEARCH",
+    "ground_policies": 4,
+    "fighter_allocation_policies": 9,
+    "combined_policies": 36,
+    "generated_enemy_air_variants": 2,
+    "combined_pareto": 12,
+    "mission_feasible": 1,
+    "fingerprint": "airalloc-5d8f82fa8bdbe244b636",
+    "unique_policy": "ground[fast_breach=exploit|slow_breach=halt]|air[fast_breach=focus_breakthrough|slow_breach=focus_home]"
+  },
+  "boundaries": {
+    "fighter_combat": "AIR_COMBAT_V2.4_EXPECTED_VALUE_FIGHTER_CAMPAIGN",
+    "friendly_design": "SOURCE_GENERATED_AIR_DESIGNER_V0.5_RESULT_REUSED",
+    "ground_air_coupling": "NOT_IMPLEMENTED_NO_CAS_NO_AIR_SUPERIORITY_LAND_MODIFIER",
+    "opponent_air_response": "BOUNDED_GENERATED_ZONE_FOCUS_RESPONSES_NOT_OPTIMIZING_ADVERSARY"
+  }
+}
+

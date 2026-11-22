@@ -1,0 +1,204 @@
+
+
+{
+  "acceptance_barrier_passed": true,
+  "axis_options": {
+    "construction": [
+      "construction:industrial_complex:state119",
+      "construction:arms_factory:state119",
+      "construction:dockyard:state119"
+    ],
+    "focus": [
+      "focus:ENG_a_change_in_course",
+      "focus:ENG_steady_as_she_goes"
+    ],
+    "law": [
+      "law:retain:export_focus",
+      "law:change:free_trade"
+    ],
+    "production": [
+      "production:CAS_equipment_1",
+      "production:anti_air_equipment_1"
+    ],
+    "research": [
+      "research:basic_fortification_tech+basic_machine_tools+construction1+mechanical_computing",
+      "research:basic_machine_tools+construction1+mechanical_computing+synth_oil_experiments"
+    ]
+  },
+  "axis_sizes": {
+    "construction": 3,
+    "focus": 2,
+    "law": 2,
+    "production": 2,
+    "research": 2
+  },
+  "country_tag": "ENG",
+  "end_date": "1937-01-01",
+  "evaluated_policy_count": 48,
+  "exact_sharding": {
+    "merge_audit_fingerprint": "countrypolicyshardmerge-a30ee0f8e69017e576f8f825",
+    "result_fingerprint": "shardedcountrypolicyresult-54e86803c2043e934b84967c",
+    "reuse_ratio": 0.8353293413173652,
+    "semantics": "FRESH_WORKER_CONTIGUOUS_POLICY_INDEX_SHARDS; EVERY POLICY EVALUATED; EXACT SERIALIZED SHARD ROUNDTRIP; COMPLETE MERGE BEFORE PARETO",
+    "shard_ranges": [
+      [
+        0,
+        6
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        12,
+        18
+      ],
+      [
+        18,
+        24
+      ],
+      [
+        24,
+        30
+      ],
+      [
+        30,
+        33
+      ],
+      [
+        33,
+        36
+      ],
+      [
+        36,
+        42
+      ],
+      [
+        42,
+        48
+      ]
+    ],
+    "shared_cache_hit_count": 837,
+    "shared_evaluation_count": 165,
+    "shared_request_count": 1002
+  },
+  "fail_closed_policy_count": 0,
+  "frontier_fingerprint": "countrypolicyfrontier-284c27ba03d84852cea780ee",
+  "frontier_policies": [
+    {
+      "fingerprint": "countrypolicy-293153789eca26346f56f5fd",
+      "metrics": {
+        "civ": 33.0,
+        "equipment": 3392.9085402491482,
+        "pp": 763.2000000000033
+      },
+      "option_ids": {
+        "construction": "construction:industrial_complex:state119",
+        "focus": "focus:ENG_a_change_in_course",
+        "law": "law:retain:export_focus",
+        "production": "production:anti_air_equipment_1",
+        "research": "research:basic_machine_tools+construction1+mechanical_computing+synth_oil_experiments"
+      },
+      "policy_id": "policy-0840a05c94e5f2a365b4"
+    },
+    {
+      "fingerprint": "countrypolicy-cb958db84eee67893765e03b",
+      "metrics": {
+        "civ": 33.0,
+        "equipment": 3393.381040249148,
+        "pp": 613.2000000000033
+      },
+      "option_ids": {
+        "construction": "construction:industrial_complex:state119",
+        "focus": "focus:ENG_a_change_in_course",
+        "law": "law:change:free_trade",
+        "production": "production:anti_air_equipment_1",
+        "research": "research:basic_fortification_tech+basic_machine_tools+construction1+mechanical_computing"
+      },
+      "policy_id": "policy-3ead230665b82752d712"
+    },
+    {
+      "fingerprint": "countrypolicy-4799974c299c5774851ed1e5",
+      "metrics": {
+        "civ": 33.0,
+        "equipment": 3393.381040249148,
+        "pp": 613.2000000000033
+      },
+      "option_ids": {
+        "construction": "construction:industrial_complex:state119",
+        "focus": "focus:ENG_a_change_in_course",
+        "law": "law:change:free_trade",
+        "production": "production:anti_air_equipment_1",
+        "research": "research:basic_machine_tools+construction1+mechanical_computing+synth_oil_experiments"
+      },
+      "policy_id": "policy-62036b07cab0515305e3"
+    },
+    {
+      "fingerprint": "countrypolicy-b63232961b60471417fd6c50",
+      "metrics": {
+        "civ": 33.0,
+        "equipment": 3392.9085402491482,
+        "pp": 763.2000000000033
+      },
+      "option_ids": {
+        "construction": "construction:industrial_complex:state119",
+        "focus": "focus:ENG_a_change_in_course",
+        "law": "law:retain:export_focus",
+        "production": "production:anti_air_equipment_1",
+        "research": "research:basic_fortification_tech+basic_machine_tools+construction1+mechanical_computing"
+      },
+      "policy_id": "policy-b2f4ba7a42e8bf6073e0"
+    }
+  ],
+  "frontier_size": 4,
+  "game_version": "1.19.2",
+  "independent_enumerator_sha256": "7971be579a83b6f96e9bae072191e120e5ba3a0cbc118df7b4f91cb0f01c2bf9",
+  "major_country_boundary_fixes": [
+    "starting create_equipment_variant/create_operative_leader/add_faction_goal_slot effects are retained as explicit out-of-bounded-domestic-universe boundaries rather than silently applied or used to reject initialization",
+    "production discovery intersects technology unlocks with concrete compiled equipment records so role aliases are not emitted as standalone production lines",
+    "focus-tree selector discovery scans only tree headers instead of reparsing giant focus bodies",
+    "UI-only focus effects and AI-strategy-only effects are preserved as explicit non-player-mechanical/opponent-behavior boundaries; unknown foreign mechanical effects still fail closed",
+    "exact Shared dependency cache stores canonical serialized results and exact policy-index shards provide memory-bounded fresh-worker execution"
+  ],
+  "notes": [
+    "This is a bounded autonomous major-country acceptance, not a complete 1936-1945 UK campaign claim.",
+    "No heuristic pruning, weighted scalar, tolerance merge, or state-symmetry assumption is used.",
+    "The four Pareto rows remain distinct when policy identities differ even if metric vectors tie."
+  ],
+  "orchestrator_version": "0.51.0",
+  "policy_count": 48,
+  "production_enumerator_sha256": "7971be579a83b6f96e9bae072191e120e5ba3a0cbc118df7b4f91cb0f01c2bf9",
+  "recommendation_eligible": true,
+  "request": {
+    "bounds": {
+      "max_construction_choices": 3,
+      "max_focus_choices": 2,
+      "max_law_choices": 2,
+      "max_policies": 48,
+      "max_production_choices": 2,
+      "max_research_ahead_years": 0,
+      "max_research_schedules": 2
+    },
+    "objectives": [
+      {
+        "direction": "maximize",
+        "metric": "total_produced_equipment",
+        "name": "equipment"
+      },
+      {
+        "direction": "maximize",
+        "metric": "final_civilian_factories",
+        "name": "civ"
+      },
+      {
+        "direction": "maximize",
+        "metric": "final_political_power",
+        "name": "pp"
+      }
+    ]
+  },
+  "start_date": "1936-01-01",
+  "status": "AUTONOMOUS_MAJOR_COUNTRY_EXACT_SHARDED_ACCEPTANCE",
+  "universe_fingerprint": "countryuniverse-ed192d4a39a75c31a439969f"
+}
+

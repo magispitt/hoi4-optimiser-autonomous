@@ -1,0 +1,2685 @@
+
+
+{
+  "boundaries": [
+    "Opening 1936 focus completion dates reuse the v0.31 source-generated/validated timing fixture; the post-Industrial order between Extra Research Slot and Royal Ordnance is the bounded strategic branch in this acceptance.",
+    "Royal Ordnance random state placement remains unresolved; its source-scripted +4 MIL national aggregate is applied exactly as capacity, while the six-state rolling construction plan remains source-placement-legal.",
+    "Research choice is bounded to two fifth-slot industrial families. This is a causal policy search, not unrestricted optimal research scheduling.",
+    "Two rolling construction completions remain event-driven in the 1936 branch window; the post-branch war-entry continuation uses a fixed eight-order source-legal multi-state queue so v0.39 remains the owner of broad exact site-placement search.",
+    "The event coordinator owns chronology only. Shared Research v0.4, Macro v0.5 and Force Ledger v0.3 retain arithmetic ownership."
+  ],
+  "candidate_state_ids": [
+    121,
+    123,
+    125,
+    130,
+    132,
+    338
+  ],
+  "event_driven_branch_end": "1936-12-16",
+  "fingerprint": "eventwarentryaccept-0c1a80ae4577ed0c4271",
+  "game_version": "1.19.2",
+  "matrix_checkpoint": "1939-09-03",
+  "observed": {
+    "royal_first_construction": {
+      "armour_deployed": 0,
+      "cas": 340.48628700979265,
+      "fighters": 1114.8351855188564,
+      "final_civ": 40,
+      "final_dockyards": 19,
+      "final_mil": 24,
+      "infantry_deployed": 29,
+      "resource_shortage_unit_days": 10174.459999999772,
+      "tank_equipment": 563.7067997035671
+    },
+    "slot_first_construction": {
+      "armour_deployed": 0,
+      "cas": 335.79331200979277,
+      "fighters": 1097.2258105188541,
+      "final_civ": 40,
+      "final_dockyards": 19,
+      "final_mil": 24,
+      "infantry_deployed": 28,
+      "resource_shortage_unit_days": 9544.45999999977,
+      "tank_equipment": 596.4099247035657
+    },
+    "slot_first_machine_tools": {
+      "armour_deployed": 0,
+      "cas": 393.2500107933841,
+      "fighters": 1279.8289409306433,
+      "final_civ": 40,
+      "final_dockyards": 19,
+      "final_mil": 24,
+      "infantry_deployed": 31,
+      "resource_shortage_unit_days": 9544.45999999977,
+      "tank_equipment": 720.3362726010174
+    },
+    "war_entry_force_vector_count": 3
+  },
+  "orchestrator_version": "0.42.0",
+  "policy_search": {
+    "boundary": "DECLARED_POLICY_UNIVERSE_NO_WEIGHTED_POWER_SCORE",
+    "evaluated_count": 3,
+    "fingerprint": "eventpolicy-aa280ad0d5d0c32b27eb",
+    "metrics": [
+      {
+        "direction": "maximize",
+        "metric_id": "fighters",
+        "precision": null,
+        "source_key": null
+      },
+      {
+        "direction": "maximize",
+        "metric_id": "cas",
+        "precision": null,
+        "source_key": null
+      },
+      {
+        "direction": "maximize",
+        "metric_id": "tank_equipment",
+        "precision": null,
+        "source_key": null
+      },
+      {
+        "direction": "maximize",
+        "metric_id": "destroyers",
+        "precision": null,
+        "source_key": null
+      },
+      {
+        "direction": "maximize",
+        "metric_id": "infantry_deployed",
+        "precision": null,
+        "source_key": null
+      },
+      {
+        "direction": "maximize",
+        "metric_id": "armour_deployed",
+        "precision": null,
+        "source_key": null
+      },
+      {
+        "direction": "maximize",
+        "metric_id": "final_civ",
+        "precision": null,
+        "source_key": null
+      },
+      {
+        "direction": "maximize",
+        "metric_id": "final_mil",
+        "precision": null,
+        "source_key": null
+      },
+      {
+        "direction": "maximize",
+        "metric_id": "final_dockyards",
+        "precision": null,
+        "source_key": null
+      },
+      {
+        "direction": "minimize",
+        "metric_id": "resource_shortage_unit_days",
+        "precision": null,
+        "source_key": null
+      },
+      {
+        "direction": "minimize",
+        "metric_id": "trade_civ_days",
+        "precision": null,
+        "source_key": null
+      }
+    ],
+    "pareto_frontier": [
+      {
+        "decisions": {
+          "focus_first": "slot",
+          "slot4_family": "machine_tools"
+        },
+        "metrics": {
+          "armour_deployed": 0.0,
+          "cas": 393.2500107933841,
+          "destroyers": 71.06860106829478,
+          "fighters": 1279.8289409306433,
+          "final_civ": 40.0,
+          "final_dockyards": 19.0,
+          "final_mil": 24.0,
+          "infantry_deployed": 31.0,
+          "resource_shortage_unit_days": 9544.45999999977,
+          "tank_equipment": 720.3362726010174,
+          "trade_civ_days": 0.0
+        },
+        "note": null,
+        "policy_id": "slot_first__machine_tools",
+        "result": {
+          "allocation_id": "royal_expanded",
+          "armour_deployed": 0,
+          "armour_production_legal_date": "1936-07-27",
+          "cas": 393.2500107933841,
+          "construction_log": [
+            {
+              "building_id": "arms_factory",
+              "date": "1936-03-07",
+              "order_id": "v042-prefix-build-1",
+              "state_id": 130
+            },
+            {
+              "building_id": "arms_factory",
+              "date": "1936-05-13",
+              "order_id": "v042-prefix-build-2",
+              "state_id": 132
+            },
+            {
+              "building_id": "industrial_complex",
+              "date": "1937-03-06",
+              "order_id": "v042-tail-1",
+              "state_id": 130,
+              "tail_terminalization": true
+            },
+            {
+              "building_id": "industrial_complex",
+              "date": "1937-05-20",
+              "order_id": "v042-tail-2",
+              "state_id": 132,
+              "tail_terminalization": true
+            },
+            {
+              "building_id": "industrial_complex",
+              "date": "1937-07-29",
+              "order_id": "v042-tail-3",
+              "state_id": 121,
+              "tail_terminalization": true
+            },
+            {
+              "building_id": "industrial_complex",
+              "date": "1937-10-08",
+              "order_id": "v042-tail-4",
+              "state_id": 338,
+              "tail_terminalization": true
+            },
+            {
+              "building_id": "arms_factory",
+              "date": "1937-11-17",
+              "order_id": "v042-tail-5",
+              "state_id": 123,
+              "tail_terminalization": true
+            },
+            {
+              "building_id": "arms_factory",
+              "date": "1937-12-30",
+              "order_id": "v042-tail-6",
+              "state_id": 125,
+              "tail_terminalization": true
+            },
+            {
+              "building_id": "arms_factory",
+              "date": "1938-02-13",
+              "order_id": "v042-tail-7",
+              "state_id": 130,
+              "tail_terminalization": true
+            },
+            {
+              "building_id": "arms_factory",
+              "date": "1938-03-30",
+              "order_id": "v042-tail-8",
+              "state_id": 132,
+              "tail_terminalization": true
+            }
+          ],
+          "coordinator_fingerprint": "eventcoord-2e19b6e511a68e777a0f",
+          "destroyers": 71.06860106829478,
+          "end_date": "1939-09-03",
+          "event_count": 12,
+          "event_driven_through": "1936-12-16",
+          "event_trace": [
+            {
+              "date": "1936-03-07",
+              "event_ids": [
+                "construction:v042-prefix-build-1:1936-03-07"
+              ],
+              "event_kinds": [
+                "construction"
+              ],
+              "phase": "end_of_day"
+            },
+            {
+              "date": "1936-03-11",
+              "event_ids": [
+                "focus-limited"
+              ],
+              "event_kinds": [
+                "focus"
+              ],
+              "phase": "start_of_day"
+            },
+            {
+              "date": "1936-05-13",
+              "event_ids": [
+                "construction:v042-prefix-build-2:1936-05-13"
+              ],
+              "event_kinds": [
+                "construction"
+              ],
+              "phase": "end_of_day"
+            },
+            {
+              "date": "1936-05-20",
+              "event_ids": [
+                "focus-shadow"
+              ],
+              "event_kinds": [
+                "focus"
+              ],
+              "phase": "start_of_day"
+            },
+            {
+              "date": "1936-05-20",
+              "event_ids": [
+                "law-free-trade"
+              ],
+              "event_kinds": [
+                "law"
+              ],
+              "phase": "start_of_day"
+            },
+            {
+              "date": "1936-06-07",
+              "event_ids": [
+                "research:basic_machine_tools:1936-06-07"
+              ],
+              "event_kinds": [
+                "research"
+              ],
+              "phase": "end_of_day"
+            },
+            {
+              "date": "1936-07-26",
+              "event_ids": [
+                "research:construction1:1936-07-26",
+                "research:improved_light_tank_chassis:1936-07-26"
+              ],
+              "event_kinds": [
+                "research",
+                "research"
+              ],
+              "phase": "end_of_day"
+            },
+            {
+              "date": "1936-07-29",
+              "event_ids": [
+                "focus-industrial"
+              ],
+              "event_kinds": [
+                "focus"
+              ],
+              "phase": "start_of_day"
+            },
+            {
+              "date": "1936-09-12",
+              "event_ids": [
+                "research:mechanical_computing:1936-09-12"
+              ],
+              "event_kinds": [
+                "research"
+              ],
+              "phase": "end_of_day"
+            },
+            {
+              "date": "1936-10-07",
+              "event_ids": [
+                "focus-slot"
+              ],
+              "event_kinds": [
+                "focus"
+              ],
+              "phase": "start_of_day"
+            },
+            {
+              "date": "1936-12-16",
+              "event_ids": [
+                "focus-royal"
+              ],
+              "event_kinds": [
+                "focus"
+              ],
+              "phase": "start_of_day"
+            }
+          ],
+          "fighters": 1279.8289409306433,
+          "final_civ": 40,
+          "final_dockyards": 19,
+          "final_mil": 24,
+          "fingerprint": "eventrow-f676ef152a116d6974c7",
+          "focus_first": "slot",
+          "improved_light_completion": "1936-07-26",
+          "infantry_deployed": 31,
+          "law_log": [
+            {
+              "date": "1936-05-20",
+              "law_id": "free_trade"
+            }
+          ],
+          "research_choice_log": [
+            {
+              "date": "1936-01-01",
+              "generator_id": "research:slot0:mechanical_computing",
+              "slot": 0,
+              "source": "common/technologies/electronic_mechanical_engineering.txt",
+              "technology_id": "mechanical_computing"
+            },
+            {
+              "date": "1936-01-01",
+              "generator_id": "research:slot1:basic_machine_tools",
+              "slot": 1,
+              "source": "common/technologies/industry.txt",
+              "technology_id": "basic_machine_tools"
+            },
+            {
+              "date": "1936-01-01",
+              "generator_id": "research:slot2:construction1",
+              "slot": 2,
+              "source": "common/technologies/industry.txt",
+              "technology_id": "construction1"
+            },
+            {
+              "date": "1936-01-01",
+              "generator_id": "research:slot3:improved_light_tank_chassis",
+              "slot": 3,
+              "source": "common/technologies/NSB_armor.txt",
+              "technology_id": "improved_light_tank_chassis"
+            },
+            {
+              "date": "1936-10-07",
+              "generator_id": "research:slot4:improved_machine_tools",
+              "slot": 4,
+              "source": "common/technologies/industry.txt",
+              "technology_id": "improved_machine_tools"
+            }
+          ],
+          "research_continuation_status": 2,
+          "research_event_log": [
+            {
+              "date": "1936-06-07",
+              "slot": 1,
+              "technology_id": "basic_machine_tools"
+            },
+            {
+              "date": "1936-07-26",
+              "slot": 2,
+              "technology_id": "construction1"
+            },
+            {
+              "date": "1936-07-26",
+              "slot": 3,
+              "technology_id": "improved_light_tank_chassis"
+            },
+            {
+              "date": "1936-09-12",
+              "slot": 0,
+              "technology_id": "mechanical_computing"
+            },
+            {
+              "date": "1937-03-12",
+              "slot": 4,
+              "tail_terminalization": true,
+              "technology_id": "improved_machine_tools"
+            },
+            {
+              "date": "1938-09-05",
+              "slot": 4,
+              "tail_terminalization": true,
+              "technology_id": "advanced_machine_tools"
+            }
+          ],
+          "resource_shortage_unit_days": 9544.45999999977,
+          "slot4_family": "machine_tools",
+          "slot4_first_completion": "1937-03-12",
+          "slot4_second_completion": "1938-09-05",
+          "strategic_log": [
+            {
+              "date": "1936-03-11",
+              "focus_id": "limited_rearmament_focus"
+            },
+            {
+              "date": "1936-05-20",
+              "focus_id": "shadow_scheme_focus"
+            },
+            {
+              "date": "1936-07-29",
+              "focus_id": "uk_industrial_focus"
+            },
+            {
+              "date": "1936-10-07",
+              "focus_id": "uk_extra_tech_slot"
+            },
+            {
+              "date": "1936-12-16",
+              "focus_id": "royal_ordinance_focus"
+            }
+          ],
+          "tail_research_completed": [
+            {
+              "base_cost_points": 165.0,
+              "bonus_patch_id": null,
+              "completion_date": "1937-03-12",
+              "mio_organization_id": null,
+              "research_cost_factor": 1.5,
+              "research_speed_factor_at_completion": 0.17,
+              "saved_days_used": 0.0,
+              "slot": 4,
+              "start_date": "1936-10-07",
+              "start_year": 1937,
+              "task_research_speed_factor_addition": 0.0,
+              "technology_id": "improved_machine_tools"
+            },
+            {
+              "base_cost_points": 220.0,
+              "bonus_patch_id": null,
+              "completion_date": "1938-09-05",
+              "mio_organization_id": null,
+              "research_cost_factor": 2.0,
+              "research_speed_factor_at_completion": 0.17,
+              "saved_days_used": 0.0,
+              "slot": 4,
+              "start_date": "1937-03-13",
+              "start_year": 1939,
+              "task_research_speed_factor_addition": 0.0,
+              "technology_id": "advanced_machine_tools"
+            }
+          ],
+          "tail_state_schedule_dates": [
+            "1936-12-17",
+            "1937-03-13",
+            "1938-09-06"
+          ],
+          "tank_equipment": 720.3362726010174,
+          "trade_civ_days": 0.0,
+          "variant_id": "slot_first__machine_tools"
+        }
+      }
+    ],
+    "policy_count": 3,
+    "rows": [
+      {
+        "decisions": {
+          "focus_first": "royal",
+          "slot4_family": "construction"
+        },
+        "dominated_by": [
+          "slot_first__machine_tools"
+        ],
+        "metrics": {
+          "armour_deployed": 0.0,
+          "cas": 340.48628700979265,
+          "destroyers": 61.20402657074874,
+          "fighters": 1114.8351855188564,
+          "final_civ": 40.0,
+          "final_dockyards": 19.0,
+          "final_mil": 24.0,
+          "infantry_deployed": 29.0,
+          "resource_shortage_unit_days": 10174.459999999772,
+          "tank_equipment": 563.7067997035671,
+          "trade_civ_days": 0.0
+        },
+        "note": null,
+        "policy_id": "royal_first__construction",
+        "result": {
+          "allocation_id": "royal_expanded",
+          "armour_deployed": 0,
+          "armour_production_legal_date": "1936-07-27",
+          "cas": 340.48628700979265,
+          "construction_log": [
+            {
+              "building_id": "arms_factory",
+              "date": "1936-03-07",
+              "order_id": "v042-prefix-build-1",
+              "state_id": 130
+            },
+            {
+              "building_id": "arms_factory",
+              "date": "1936-05-13",
+              "order_id": "v042-prefix-build-2",
+              "state_id": 132
+            },
+            {
+              "building_id": "industrial_complex",
+              "date": "1937-03-06",
+              "order_id": "v042-tail-1",
+              "state_id": 130,
+              "tail_terminalization": true
+            },
+            {
+              "building_id": "industrial_complex",
+              "date": "1937-05-20",
+              "order_id": "v042-tail-2",
+              "state_id": 132,
+              "tail_terminalization": true
+            },
+            {
+              "building_id": "industrial_complex",
+              "date": "1937-07-27",
+              "order_id": "v042-tail-3",
+              "state_id": 121,
+              "tail_terminalization": true
+            },
+            {
+              "building_id": "industrial_complex",
+              "date": "1937-10-01",
+              "order_id": "v042-tail-4",
+              "state_id": 338,
+              "tail_terminalization": true
+            },
+            {
+              "building_id": "arms_factory",
+              "date": "1937-11-07",
+              "order_id": "v042-tail-5",
+              "state_id": 123,
+              "tail_terminalization": true
+            },
+            {
+              "building_id": "arms_factory",
+              "date": "1937-12-17",
+              "order_id": "v042-tail-6",
+              "state_id": 125,
+              "tail_terminalization": true
+            },
+            {
+              "building_id": "arms_factory",
+              "date": "1938-01-28",
+              "order_id": "v042-tail-7",
+              "state_id": 130,
+              "tail_terminalization": true
+            },
+            {
+              "building_id": "arms_factory",
+              "date": "1938-03-10",
+              "order_id": "v042-tail-8",
+              "state_id": 132,
+              "tail_terminalization": true
+            }
+          ],
+          "coordinator_fingerprint": "eventcoord-2175951e765296516cd8",
+          "destroyers": 61.20402657074874,
+          "end_date": "1939-09-03",
+          "event_count": 12,
+          "event_driven_through": "1936-12-16",
+          "event_trace": [
+            {
+              "date": "1936-03-07",
+              "event_ids": [
+                "construction:v042-prefix-build-1:1936-03-07"
+              ],
+              "event_kinds": [
+                "construction"
+              ],
+              "phase": "end_of_day"
+            },
+            {
+              "date": "1936-03-11",
+              "event_ids": [
+                "focus-limited"
+              ],
+              "event_kinds": [
+                "focus"
+              ],
+              "phase": "start_of_day"
+            },
+            {
+              "date": "1936-05-13",
+              "event_ids": [
+                "construction:v042-prefix-build-2:1936-05-13"
+              ],
+              "event_kinds": [
+                "construction"
+              ],
+              "phase": "end_of_day"
+            },
+            {
+              "date": "1936-05-20",
+              "event_ids": [
+                "focus-shadow"
+              ],
+              "event_kinds": [
+                "focus"
+              ],
+              "phase": "start_of_day"
+            },
+            {
+              "date": "1936-05-20",
+              "event_ids": [
+                "law-free-trade"
+              ],
+              "event_kinds": [
+                "law"
+              ],
+              "phase": "start_of_day"
+            },
+            {
+              "date": "1936-06-07",
+              "event_ids": [
+                "research:basic_machine_tools:1936-06-07"
+              ],
+              "event_kinds": [
+                "research"
+              ],
+              "phase": "end_of_day"
+            },
+            {
+              "date": "1936-07-26",
+              "event_ids": [
+                "research:construction1:1936-07-26",
+                "research:improved_light_tank_chassis:1936-07-26"
+              ],
+              "event_kinds": [
+                "research",
+                "research"
+              ],
+              "phase": "end_of_day"
+            },
+            {
+              "date": "1936-07-29",
+              "event_ids": [
+                "focus-industrial"
+              ],
+              "event_kinds": [
+                "focus"
+              ],
+              "phase": "start_of_day"
+            },
+            {
+              "date": "1936-09-12",
+              "event_ids": [
+                "research:mechanical_computing:1936-09-12"
+              ],
+              "event_kinds": [
+                "research"
+              ],
+              "phase": "end_of_day"
+            },
+            {
+              "date": "1936-10-07",
+              "event_ids": [
+                "focus-royal"
+              ],
+              "event_kinds": [
+                "focus"
+              ],
+              "phase": "start_of_day"
+            },
+            {
+              "date": "1936-12-16",
+              "event_ids": [
+                "focus-slot"
+              ],
+              "event_kinds": [
+                "focus"
+              ],
+              "phase": "start_of_day"
+            }
+          ],
+          "fighters": 1114.8351855188564,
+          "final_civ": 40,
+          "final_dockyards": 19,
+          "final_mil": 24,
+          "fingerprint": "eventrow-e8aad3439835872cbbdc",
+          "focus_first": "royal",
+          "improved_light_completion": "1936-07-26",
+          "infantry_deployed": 29,
+          "law_log": [
+            {
+              "date": "1936-05-20",
+              "law_id": "free_trade"
+            }
+          ],
+          "research_choice_log": [
+            {
+              "date": "1936-01-01",
+              "generator_id": "research:slot0:mechanical_computing",
+              "slot": 0,
+              "source": "common/technologies/electronic_mechanical_engineering.txt",
+              "technology_id": "mechanical_computing"
+            },
+            {
+              "date": "1936-01-01",
+              "generator_id": "research:slot1:basic_machine_tools",
+              "slot": 1,
+              "source": "common/technologies/industry.txt",
+              "technology_id": "basic_machine_tools"
+            },
+            {
+              "date": "1936-01-01",
+              "generator_id": "research:slot2:construction1",
+              "slot": 2,
+              "source": "common/technologies/industry.txt",
+              "technology_id": "construction1"
+            },
+            {
+              "date": "1936-01-01",
+              "generator_id": "research:slot3:improved_light_tank_chassis",
+              "slot": 3,
+              "source": "common/technologies/NSB_armor.txt",
+              "technology_id": "improved_light_tank_chassis"
+            },
+            {
+              "date": "1936-12-16",
+              "generator_id": "research:slot4:construction2",
+              "slot": 4,
+              "source": "common/technologies/industry.txt",
+              "technology_id": "construction2"
+            }
+          ],
+          "research_continuation_status": 2,
+          "research_event_log": [
+            {
+              "date": "1936-06-07",
+              "slot": 1,
+              "technology_id": "basic_machine_tools"
+            },
+            {
+              "date": "1936-07-26",
+              "slot": 2,
+              "technology_id": "construction1"
+            },
+            {
+              "date": "1936-07-26",
+              "slot": 3,
+              "technology_id": "improved_light_tank_chassis"
+            },
+            {
+              "date": "1936-09-12",
+              "slot": 0,
+              "technology_id": "mechanical_computing"
+            },
+            {
+              "date": "1937-06-22",
+              "slot": 4,
+              "tail_terminalization": true,
+              "technology_id": "construction2"
+            },
+            {
+              "date": "1938-10-11",
+              "slot": 4,
+              "tail_terminalization": true,
+              "technology_id": "construction3"
+            }
+          ],
+          "resource_shortage_unit_days": 10174.459999999772,
+          "slot4_family": "construction",
+          "slot4_first_completion": "1937-06-22",
+          "slot4_second_completion": "1938-10-11",
+          "strategic_log": [
+            {
+              "date": "1936-03-11",
+              "focus_id": "limited_rearmament_focus"
+            },
+            {
+              "date": "1936-05-20",
+              "focus_id": "shadow_scheme_focus"
+            },
+            {
+              "date": "1936-07-29",
+              "focus_id": "uk_industrial_focus"
+            },
+            {
+              "date": "1936-10-07",
+              "focus_id": "royal_ordinance_focus"
+            },
+            {
+              "date": "1936-12-16",
+              "focus_id": "uk_extra_tech_slot"
+            }
+          ],
+          "tail_research_completed": [
+            {
+              "base_cost_points": 220.0,
+              "bonus_patch_id": null,
+              "completion_date": "1937-06-22",
+              "mio_organization_id": null,
+              "research_cost_factor": 2.0,
+              "research_speed_factor_at_completion": 0.17,
+              "saved_days_used": 0.0,
+              "slot": 4,
+              "start_date": "1936-12-16",
+              "start_year": 1937,
+              "task_research_speed_factor_addition": 0.0,
+              "technology_id": "construction2"
+            },
+            {
+              "base_cost_points": 220.0,
+              "bonus_patch_id": null,
+              "completion_date": "1938-10-11",
+              "mio_organization_id": null,
+              "research_cost_factor": 2.0,
+              "research_speed_factor_at_completion": 0.17,
+              "saved_days_used": 0.0,
+              "slot": 4,
+              "start_date": "1937-06-23",
+              "start_year": 1939,
+              "task_research_speed_factor_addition": 0.0,
+              "technology_id": "construction3"
+            }
+          ],
+          "tail_state_schedule_dates": [
+            "1936-12-17",
+            "1937-06-23",
+            "1938-10-12"
+          ],
+          "tank_equipment": 563.7067997035671,
+          "trade_civ_days": 0.0,
+          "variant_id": "royal_first__construction"
+        }
+      },
+      {
+        "decisions": {
+          "focus_first": "slot",
+          "slot4_family": "construction"
+        },
+        "dominated_by": [
+          "slot_first__machine_tools"
+        ],
+        "metrics": {
+          "armour_deployed": 0.0,
+          "cas": 335.79331200979277,
+          "destroyers": 61.20402657074874,
+          "fighters": 1097.2258105188541,
+          "final_civ": 40.0,
+          "final_dockyards": 19.0,
+          "final_mil": 24.0,
+          "infantry_deployed": 28.0,
+          "resource_shortage_unit_days": 9544.45999999977,
+          "tank_equipment": 596.4099247035657,
+          "trade_civ_days": 0.0
+        },
+        "note": null,
+        "policy_id": "slot_first__construction",
+        "result": {
+          "allocation_id": "royal_expanded",
+          "armour_deployed": 0,
+          "armour_production_legal_date": "1936-07-27",
+          "cas": 335.79331200979277,
+          "construction_log": [
+            {
+              "building_id": "arms_factory",
+              "date": "1936-03-07",
+              "order_id": "v042-prefix-build-1",
+              "state_id": 130
+            },
+            {
+              "building_id": "arms_factory",
+              "date": "1936-05-13",
+              "order_id": "v042-prefix-build-2",
+              "state_id": 132
+            },
+            {
+              "building_id": "industrial_complex",
+              "date": "1937-03-06",
+              "order_id": "v042-tail-1",
+              "state_id": 130,
+              "tail_terminalization": true
+            },
+            {
+              "building_id": "industrial_complex",
+              "date": "1937-05-19",
+              "order_id": "v042-tail-2",
+              "state_id": 132,
+              "tail_terminalization": true
+            },
+            {
+              "building_id": "industrial_complex",
+              "date": "1937-07-23",
+              "order_id": "v042-tail-3",
+              "state_id": 121,
+              "tail_terminalization": true
+            },
+            {
+              "building_id": "industrial_complex",
+              "date": "1937-09-27",
+              "order_id": "v042-tail-4",
+              "state_id": 338,
+              "tail_terminalization": true
+            },
+            {
+              "building_id": "arms_factory",
+              "date": "1937-11-03",
+              "order_id": "v042-tail-5",
+              "state_id": 123,
+              "tail_terminalization": true
+            },
+            {
+              "building_id": "arms_factory",
+              "date": "1937-12-13",
+              "order_id": "v042-tail-6",
+              "state_id": 125,
+              "tail_terminalization": true
+            },
+            {
+              "building_id": "arms_factory",
+              "date": "1938-01-24",
+              "order_id": "v042-tail-7",
+              "state_id": 130,
+              "tail_terminalization": true
+            },
+            {
+              "building_id": "arms_factory",
+              "date": "1938-03-06",
+              "order_id": "v042-tail-8",
+              "state_id": 132,
+              "tail_terminalization": true
+            }
+          ],
+          "coordinator_fingerprint": "eventcoord-4cfa55bee2890b1f2596",
+          "destroyers": 61.20402657074874,
+          "end_date": "1939-09-03",
+          "event_count": 12,
+          "event_driven_through": "1936-12-16",
+          "event_trace": [
+            {
+              "date": "1936-03-07",
+              "event_ids": [
+                "construction:v042-prefix-build-1:1936-03-07"
+              ],
+              "event_kinds": [
+                "construction"
+              ],
+              "phase": "end_of_day"
+            },
+            {
+              "date": "1936-03-11",
+              "event_ids": [
+                "focus-limited"
+              ],
+              "event_kinds": [
+                "focus"
+              ],
+              "phase": "start_of_day"
+            },
+            {
+              "date": "1936-05-13",
+              "event_ids": [
+                "construction:v042-prefix-build-2:1936-05-13"
+              ],
+              "event_kinds": [
+                "construction"
+              ],
+              "phase": "end_of_day"
+            },
+            {
+              "date": "1936-05-20",
+              "event_ids": [
+                "focus-shadow"
+              ],
+              "event_kinds": [
+                "focus"
+              ],
+              "phase": "start_of_day"
+            },
+            {
+              "date": "1936-05-20",
+              "event_ids": [
+                "law-free-trade"
+              ],
+              "event_kinds": [
+                "law"
+              ],
+              "phase": "start_of_day"
+            },
+            {
+              "date": "1936-06-07",
+              "event_ids": [
+                "research:basic_machine_tools:1936-06-07"
+              ],
+              "event_kinds": [
+                "research"
+              ],
+              "phase": "end_of_day"
+            },
+            {
+              "date": "1936-07-26",
+              "event_ids": [
+                "research:construction1:1936-07-26",
+                "research:improved_light_tank_chassis:1936-07-26"
+              ],
+              "event_kinds": [
+                "research",
+                "research"
+              ],
+              "phase": "end_of_day"
+            },
+            {
+              "date": "1936-07-29",
+              "event_ids": [
+                "focus-industrial"
+              ],
+              "event_kinds": [
+                "focus"
+              ],
+              "phase": "start_of_day"
+            },
+            {
+              "date": "1936-09-12",
+              "event_ids": [
+                "research:mechanical_computing:1936-09-12"
+              ],
+              "event_kinds": [
+                "research"
+              ],
+              "phase": "end_of_day"
+            },
+            {
+              "date": "1936-10-07",
+              "event_ids": [
+                "focus-slot"
+              ],
+              "event_kinds": [
+                "focus"
+              ],
+              "phase": "start_of_day"
+            },
+            {
+              "date": "1936-12-16",
+              "event_ids": [
+                "focus-royal"
+              ],
+              "event_kinds": [
+                "focus"
+              ],
+              "phase": "start_of_day"
+            }
+          ],
+          "fighters": 1097.2258105188541,
+          "final_civ": 40,
+          "final_dockyards": 19,
+          "final_mil": 24,
+          "fingerprint": "eventrow-cb1f7f77f798cbdf90c0",
+          "focus_first": "slot",
+          "improved_light_completion": "1936-07-26",
+          "infantry_deployed": 28,
+          "law_log": [
+            {
+              "date": "1936-05-20",
+              "law_id": "free_trade"
+            }
+          ],
+          "research_choice_log": [
+            {
+              "date": "1936-01-01",
+              "generator_id": "research:slot0:mechanical_computing",
+              "slot": 0,
+              "source": "common/technologies/electronic_mechanical_engineering.txt",
+              "technology_id": "mechanical_computing"
+            },
+            {
+              "date": "1936-01-01",
+              "generator_id": "research:slot1:basic_machine_tools",
+              "slot": 1,
+              "source": "common/technologies/industry.txt",
+              "technology_id": "basic_machine_tools"
+            },
+            {
+              "date": "1936-01-01",
+              "generator_id": "research:slot2:construction1",
+              "slot": 2,
+              "source": "common/technologies/industry.txt",
+              "technology_id": "construction1"
+            },
+            {
+              "date": "1936-01-01",
+              "generator_id": "research:slot3:improved_light_tank_chassis",
+              "slot": 3,
+              "source": "common/technologies/NSB_armor.txt",
+              "technology_id": "improved_light_tank_chassis"
+            },
+            {
+              "date": "1936-10-07",
+              "generator_id": "research:slot4:construction2",
+              "slot": 4,
+              "source": "common/technologies/industry.txt",
+              "technology_id": "construction2"
+            }
+          ],
+          "research_continuation_status": 2,
+          "research_event_log": [
+            {
+              "date": "1936-06-07",
+              "slot": 1,
+              "technology_id": "basic_machine_tools"
+            },
+            {
+              "date": "1936-07-26",
+              "slot": 2,
+              "technology_id": "construction1"
+            },
+            {
+              "date": "1936-07-26",
+              "slot": 3,
+              "technology_id": "improved_light_tank_chassis"
+            },
+            {
+              "date": "1936-09-12",
+              "slot": 0,
+              "technology_id": "mechanical_computing"
+            },
+            {
+              "date": "1937-04-28",
+              "slot": 4,
+              "tail_terminalization": true,
+              "technology_id": "construction2"
+            },
+            {
+              "date": "1938-09-22",
+              "slot": 4,
+              "tail_terminalization": true,
+              "technology_id": "construction3"
+            }
+          ],
+          "resource_shortage_unit_days": 9544.45999999977,
+          "slot4_family": "construction",
+          "slot4_first_completion": "1937-04-28",
+          "slot4_second_completion": "1938-09-22",
+          "strategic_log": [
+            {
+              "date": "1936-03-11",
+              "focus_id": "limited_rearmament_focus"
+            },
+            {
+              "date": "1936-05-20",
+              "focus_id": "shadow_scheme_focus"
+            },
+            {
+              "date": "1936-07-29",
+              "focus_id": "uk_industrial_focus"
+            },
+            {
+              "date": "1936-10-07",
+              "focus_id": "uk_extra_tech_slot"
+            },
+            {
+              "date": "1936-12-16",
+              "focus_id": "royal_ordinance_focus"
+            }
+          ],
+          "tail_research_completed": [
+            {
+              "base_cost_points": 220.0,
+              "bonus_patch_id": null,
+              "completion_date": "1937-04-28",
+              "mio_organization_id": null,
+              "research_cost_factor": 2.0,
+              "research_speed_factor_at_completion": 0.17,
+              "saved_days_used": 0.0,
+              "slot": 4,
+              "start_date": "1936-10-07",
+              "start_year": 1937,
+              "task_research_speed_factor_addition": 0.0,
+              "technology_id": "construction2"
+            },
+            {
+              "base_cost_points": 220.0,
+              "bonus_patch_id": null,
+              "completion_date": "1938-09-22",
+              "mio_organization_id": null,
+              "research_cost_factor": 2.0,
+              "research_speed_factor_at_completion": 0.17,
+              "saved_days_used": 0.0,
+              "slot": 4,
+              "start_date": "1937-04-29",
+              "start_year": 1939,
+              "task_research_speed_factor_addition": 0.0,
+              "technology_id": "construction3"
+            }
+          ],
+          "tail_state_schedule_dates": [
+            "1936-12-17",
+            "1937-04-29",
+            "1938-09-23"
+          ],
+          "tank_equipment": 596.4099247035657,
+          "trade_civ_days": 0.0,
+          "variant_id": "slot_first__construction"
+        }
+      },
+      {
+        "decisions": {
+          "focus_first": "slot",
+          "slot4_family": "machine_tools"
+        },
+        "metrics": {
+          "armour_deployed": 0.0,
+          "cas": 393.2500107933841,
+          "destroyers": 71.06860106829478,
+          "fighters": 1279.8289409306433,
+          "final_civ": 40.0,
+          "final_dockyards": 19.0,
+          "final_mil": 24.0,
+          "infantry_deployed": 31.0,
+          "resource_shortage_unit_days": 9544.45999999977,
+          "tank_equipment": 720.3362726010174,
+          "trade_civ_days": 0.0
+        },
+        "note": null,
+        "policy_id": "slot_first__machine_tools",
+        "result": {
+          "allocation_id": "royal_expanded",
+          "armour_deployed": 0,
+          "armour_production_legal_date": "1936-07-27",
+          "cas": 393.2500107933841,
+          "construction_log": [
+            {
+              "building_id": "arms_factory",
+              "date": "1936-03-07",
+              "order_id": "v042-prefix-build-1",
+              "state_id": 130
+            },
+            {
+              "building_id": "arms_factory",
+              "date": "1936-05-13",
+              "order_id": "v042-prefix-build-2",
+              "state_id": 132
+            },
+            {
+              "building_id": "industrial_complex",
+              "date": "1937-03-06",
+              "order_id": "v042-tail-1",
+              "state_id": 130,
+              "tail_terminalization": true
+            },
+            {
+              "building_id": "industrial_complex",
+              "date": "1937-05-20",
+              "order_id": "v042-tail-2",
+              "state_id": 132,
+              "tail_terminalization": true
+            },
+            {
+              "building_id": "industrial_complex",
+              "date": "1937-07-29",
+              "order_id": "v042-tail-3",
+              "state_id": 121,
+              "tail_terminalization": true
+            },
+            {
+              "building_id": "industrial_complex",
+              "date": "1937-10-08",
+              "order_id": "v042-tail-4",
+              "state_id": 338,
+              "tail_terminalization": true
+            },
+            {
+              "building_id": "arms_factory",
+              "date": "1937-11-17",
+              "order_id": "v042-tail-5",
+              "state_id": 123,
+              "tail_terminalization": true
+            },
+            {
+              "building_id": "arms_factory",
+              "date": "1937-12-30",
+              "order_id": "v042-tail-6",
+              "state_id": 125,
+              "tail_terminalization": true
+            },
+            {
+              "building_id": "arms_factory",
+              "date": "1938-02-13",
+              "order_id": "v042-tail-7",
+              "state_id": 130,
+              "tail_terminalization": true
+            },
+            {
+              "building_id": "arms_factory",
+              "date": "1938-03-30",
+              "order_id": "v042-tail-8",
+              "state_id": 132,
+              "tail_terminalization": true
+            }
+          ],
+          "coordinator_fingerprint": "eventcoord-2e19b6e511a68e777a0f",
+          "destroyers": 71.06860106829478,
+          "end_date": "1939-09-03",
+          "event_count": 12,
+          "event_driven_through": "1936-12-16",
+          "event_trace": [
+            {
+              "date": "1936-03-07",
+              "event_ids": [
+                "construction:v042-prefix-build-1:1936-03-07"
+              ],
+              "event_kinds": [
+                "construction"
+              ],
+              "phase": "end_of_day"
+            },
+            {
+              "date": "1936-03-11",
+              "event_ids": [
+                "focus-limited"
+              ],
+              "event_kinds": [
+                "focus"
+              ],
+              "phase": "start_of_day"
+            },
+            {
+              "date": "1936-05-13",
+              "event_ids": [
+                "construction:v042-prefix-build-2:1936-05-13"
+              ],
+              "event_kinds": [
+                "construction"
+              ],
+              "phase": "end_of_day"
+            },
+            {
+              "date": "1936-05-20",
+              "event_ids": [
+                "focus-shadow"
+              ],
+              "event_kinds": [
+                "focus"
+              ],
+              "phase": "start_of_day"
+            },
+            {
+              "date": "1936-05-20",
+              "event_ids": [
+                "law-free-trade"
+              ],
+              "event_kinds": [
+                "law"
+              ],
+              "phase": "start_of_day"
+            },
+            {
+              "date": "1936-06-07",
+              "event_ids": [
+                "research:basic_machine_tools:1936-06-07"
+              ],
+              "event_kinds": [
+                "research"
+              ],
+              "phase": "end_of_day"
+            },
+            {
+              "date": "1936-07-26",
+              "event_ids": [
+                "research:construction1:1936-07-26",
+                "research:improved_light_tank_chassis:1936-07-26"
+              ],
+              "event_kinds": [
+                "research",
+                "research"
+              ],
+              "phase": "end_of_day"
+            },
+            {
+              "date": "1936-07-29",
+              "event_ids": [
+                "focus-industrial"
+              ],
+              "event_kinds": [
+                "focus"
+              ],
+              "phase": "start_of_day"
+            },
+            {
+              "date": "1936-09-12",
+              "event_ids": [
+                "research:mechanical_computing:1936-09-12"
+              ],
+              "event_kinds": [
+                "research"
+              ],
+              "phase": "end_of_day"
+            },
+            {
+              "date": "1936-10-07",
+              "event_ids": [
+                "focus-slot"
+              ],
+              "event_kinds": [
+                "focus"
+              ],
+              "phase": "start_of_day"
+            },
+            {
+              "date": "1936-12-16",
+              "event_ids": [
+                "focus-royal"
+              ],
+              "event_kinds": [
+                "focus"
+              ],
+              "phase": "start_of_day"
+            }
+          ],
+          "fighters": 1279.8289409306433,
+          "final_civ": 40,
+          "final_dockyards": 19,
+          "final_mil": 24,
+          "fingerprint": "eventrow-f676ef152a116d6974c7",
+          "focus_first": "slot",
+          "improved_light_completion": "1936-07-26",
+          "infantry_deployed": 31,
+          "law_log": [
+            {
+              "date": "1936-05-20",
+              "law_id": "free_trade"
+            }
+          ],
+          "research_choice_log": [
+            {
+              "date": "1936-01-01",
+              "generator_id": "research:slot0:mechanical_computing",
+              "slot": 0,
+              "source": "common/technologies/electronic_mechanical_engineering.txt",
+              "technology_id": "mechanical_computing"
+            },
+            {
+              "date": "1936-01-01",
+              "generator_id": "research:slot1:basic_machine_tools",
+              "slot": 1,
+              "source": "common/technologies/industry.txt",
+              "technology_id": "basic_machine_tools"
+            },
+            {
+              "date": "1936-01-01",
+              "generator_id": "research:slot2:construction1",
+              "slot": 2,
+              "source": "common/technologies/industry.txt",
+              "technology_id": "construction1"
+            },
+            {
+              "date": "1936-01-01",
+              "generator_id": "research:slot3:improved_light_tank_chassis",
+              "slot": 3,
+              "source": "common/technologies/NSB_armor.txt",
+              "technology_id": "improved_light_tank_chassis"
+            },
+            {
+              "date": "1936-10-07",
+              "generator_id": "research:slot4:improved_machine_tools",
+              "slot": 4,
+              "source": "common/technologies/industry.txt",
+              "technology_id": "improved_machine_tools"
+            }
+          ],
+          "research_continuation_status": 2,
+          "research_event_log": [
+            {
+              "date": "1936-06-07",
+              "slot": 1,
+              "technology_id": "basic_machine_tools"
+            },
+            {
+              "date": "1936-07-26",
+              "slot": 2,
+              "technology_id": "construction1"
+            },
+            {
+              "date": "1936-07-26",
+              "slot": 3,
+              "technology_id": "improved_light_tank_chassis"
+            },
+            {
+              "date": "1936-09-12",
+              "slot": 0,
+              "technology_id": "mechanical_computing"
+            },
+            {
+              "date": "1937-03-12",
+              "slot": 4,
+              "tail_terminalization": true,
+              "technology_id": "improved_machine_tools"
+            },
+            {
+              "date": "1938-09-05",
+              "slot": 4,
+              "tail_terminalization": true,
+              "technology_id": "advanced_machine_tools"
+            }
+          ],
+          "resource_shortage_unit_days": 9544.45999999977,
+          "slot4_family": "machine_tools",
+          "slot4_first_completion": "1937-03-12",
+          "slot4_second_completion": "1938-09-05",
+          "strategic_log": [
+            {
+              "date": "1936-03-11",
+              "focus_id": "limited_rearmament_focus"
+            },
+            {
+              "date": "1936-05-20",
+              "focus_id": "shadow_scheme_focus"
+            },
+            {
+              "date": "1936-07-29",
+              "focus_id": "uk_industrial_focus"
+            },
+            {
+              "date": "1936-10-07",
+              "focus_id": "uk_extra_tech_slot"
+            },
+            {
+              "date": "1936-12-16",
+              "focus_id": "royal_ordinance_focus"
+            }
+          ],
+          "tail_research_completed": [
+            {
+              "base_cost_points": 165.0,
+              "bonus_patch_id": null,
+              "completion_date": "1937-03-12",
+              "mio_organization_id": null,
+              "research_cost_factor": 1.5,
+              "research_speed_factor_at_completion": 0.17,
+              "saved_days_used": 0.0,
+              "slot": 4,
+              "start_date": "1936-10-07",
+              "start_year": 1937,
+              "task_research_speed_factor_addition": 0.0,
+              "technology_id": "improved_machine_tools"
+            },
+            {
+              "base_cost_points": 220.0,
+              "bonus_patch_id": null,
+              "completion_date": "1938-09-05",
+              "mio_organization_id": null,
+              "research_cost_factor": 2.0,
+              "research_speed_factor_at_completion": 0.17,
+              "saved_days_used": 0.0,
+              "slot": 4,
+              "start_date": "1937-03-13",
+              "start_year": 1939,
+              "task_research_speed_factor_addition": 0.0,
+              "technology_id": "advanced_machine_tools"
+            }
+          ],
+          "tail_state_schedule_dates": [
+            "1936-12-17",
+            "1937-03-13",
+            "1938-09-06"
+          ],
+          "tank_equipment": 720.3362726010174,
+          "trade_civ_days": 0.0,
+          "variant_id": "slot_first__machine_tools"
+        }
+      }
+    ],
+    "status": "BOUNDED_EVENT_DRIVEN_POLICY_PARETO_SEARCH",
+    "version": "0.1.0"
+  },
+  "research_policy": {
+    "fifth_slot_families": {
+      "construction": [
+        "construction2",
+        "construction3"
+      ],
+      "machine_tools": [
+        "improved_machine_tools",
+        "advanced_machine_tools"
+      ]
+    },
+    "source_owned_effects": {
+      "advanced_machine_tools": "production_factory_max_efficiency_factor +0.10",
+      "construction2": "production_speed_buildings_factor +0.10",
+      "construction3": "production_speed_buildings_factor +0.10",
+      "improved_machine_tools": "production_factory_max_efficiency_factor +0.10"
+    }
+  },
+  "research_timeline_version": "0.4.0",
+  "rows": [
+    {
+      "allocation_id": "royal_expanded",
+      "armour_deployed": 0,
+      "armour_production_legal_date": "1936-07-27",
+      "cas": 340.48628700979265,
+      "construction_log": [
+        {
+          "building_id": "arms_factory",
+          "date": "1936-03-07",
+          "order_id": "v042-prefix-build-1",
+          "state_id": 130
+        },
+        {
+          "building_id": "arms_factory",
+          "date": "1936-05-13",
+          "order_id": "v042-prefix-build-2",
+          "state_id": 132
+        },
+        {
+          "building_id": "industrial_complex",
+          "date": "1937-03-06",
+          "order_id": "v042-tail-1",
+          "state_id": 130,
+          "tail_terminalization": true
+        },
+        {
+          "building_id": "industrial_complex",
+          "date": "1937-05-20",
+          "order_id": "v042-tail-2",
+          "state_id": 132,
+          "tail_terminalization": true
+        },
+        {
+          "building_id": "industrial_complex",
+          "date": "1937-07-27",
+          "order_id": "v042-tail-3",
+          "state_id": 121,
+          "tail_terminalization": true
+        },
+        {
+          "building_id": "industrial_complex",
+          "date": "1937-10-01",
+          "order_id": "v042-tail-4",
+          "state_id": 338,
+          "tail_terminalization": true
+        },
+        {
+          "building_id": "arms_factory",
+          "date": "1937-11-07",
+          "order_id": "v042-tail-5",
+          "state_id": 123,
+          "tail_terminalization": true
+        },
+        {
+          "building_id": "arms_factory",
+          "date": "1937-12-17",
+          "order_id": "v042-tail-6",
+          "state_id": 125,
+          "tail_terminalization": true
+        },
+        {
+          "building_id": "arms_factory",
+          "date": "1938-01-28",
+          "order_id": "v042-tail-7",
+          "state_id": 130,
+          "tail_terminalization": true
+        },
+        {
+          "building_id": "arms_factory",
+          "date": "1938-03-10",
+          "order_id": "v042-tail-8",
+          "state_id": 132,
+          "tail_terminalization": true
+        }
+      ],
+      "coordinator_fingerprint": "eventcoord-2175951e765296516cd8",
+      "destroyers": 61.20402657074874,
+      "end_date": "1939-09-03",
+      "event_count": 12,
+      "event_driven_through": "1936-12-16",
+      "event_trace": [
+        {
+          "date": "1936-03-07",
+          "event_ids": [
+            "construction:v042-prefix-build-1:1936-03-07"
+          ],
+          "event_kinds": [
+            "construction"
+          ],
+          "phase": "end_of_day"
+        },
+        {
+          "date": "1936-03-11",
+          "event_ids": [
+            "focus-limited"
+          ],
+          "event_kinds": [
+            "focus"
+          ],
+          "phase": "start_of_day"
+        },
+        {
+          "date": "1936-05-13",
+          "event_ids": [
+            "construction:v042-prefix-build-2:1936-05-13"
+          ],
+          "event_kinds": [
+            "construction"
+          ],
+          "phase": "end_of_day"
+        },
+        {
+          "date": "1936-05-20",
+          "event_ids": [
+            "focus-shadow"
+          ],
+          "event_kinds": [
+            "focus"
+          ],
+          "phase": "start_of_day"
+        },
+        {
+          "date": "1936-05-20",
+          "event_ids": [
+            "law-free-trade"
+          ],
+          "event_kinds": [
+            "law"
+          ],
+          "phase": "start_of_day"
+        },
+        {
+          "date": "1936-06-07",
+          "event_ids": [
+            "research:basic_machine_tools:1936-06-07"
+          ],
+          "event_kinds": [
+            "research"
+          ],
+          "phase": "end_of_day"
+        },
+        {
+          "date": "1936-07-26",
+          "event_ids": [
+            "research:construction1:1936-07-26",
+            "research:improved_light_tank_chassis:1936-07-26"
+          ],
+          "event_kinds": [
+            "research",
+            "research"
+          ],
+          "phase": "end_of_day"
+        },
+        {
+          "date": "1936-07-29",
+          "event_ids": [
+            "focus-industrial"
+          ],
+          "event_kinds": [
+            "focus"
+          ],
+          "phase": "start_of_day"
+        },
+        {
+          "date": "1936-09-12",
+          "event_ids": [
+            "research:mechanical_computing:1936-09-12"
+          ],
+          "event_kinds": [
+            "research"
+          ],
+          "phase": "end_of_day"
+        },
+        {
+          "date": "1936-10-07",
+          "event_ids": [
+            "focus-royal"
+          ],
+          "event_kinds": [
+            "focus"
+          ],
+          "phase": "start_of_day"
+        },
+        {
+          "date": "1936-12-16",
+          "event_ids": [
+            "focus-slot"
+          ],
+          "event_kinds": [
+            "focus"
+          ],
+          "phase": "start_of_day"
+        }
+      ],
+      "fighters": 1114.8351855188564,
+      "final_civ": 40,
+      "final_dockyards": 19,
+      "final_mil": 24,
+      "fingerprint": "eventrow-e8aad3439835872cbbdc",
+      "focus_first": "royal",
+      "improved_light_completion": "1936-07-26",
+      "infantry_deployed": 29,
+      "law_log": [
+        {
+          "date": "1936-05-20",
+          "law_id": "free_trade"
+        }
+      ],
+      "research_choice_log": [
+        {
+          "date": "1936-01-01",
+          "generator_id": "research:slot0:mechanical_computing",
+          "slot": 0,
+          "source": "common/technologies/electronic_mechanical_engineering.txt",
+          "technology_id": "mechanical_computing"
+        },
+        {
+          "date": "1936-01-01",
+          "generator_id": "research:slot1:basic_machine_tools",
+          "slot": 1,
+          "source": "common/technologies/industry.txt",
+          "technology_id": "basic_machine_tools"
+        },
+        {
+          "date": "1936-01-01",
+          "generator_id": "research:slot2:construction1",
+          "slot": 2,
+          "source": "common/technologies/industry.txt",
+          "technology_id": "construction1"
+        },
+        {
+          "date": "1936-01-01",
+          "generator_id": "research:slot3:improved_light_tank_chassis",
+          "slot": 3,
+          "source": "common/technologies/NSB_armor.txt",
+          "technology_id": "improved_light_tank_chassis"
+        },
+        {
+          "date": "1936-12-16",
+          "generator_id": "research:slot4:construction2",
+          "slot": 4,
+          "source": "common/technologies/industry.txt",
+          "technology_id": "construction2"
+        }
+      ],
+      "research_continuation_status": 2,
+      "research_event_log": [
+        {
+          "date": "1936-06-07",
+          "slot": 1,
+          "technology_id": "basic_machine_tools"
+        },
+        {
+          "date": "1936-07-26",
+          "slot": 2,
+          "technology_id": "construction1"
+        },
+        {
+          "date": "1936-07-26",
+          "slot": 3,
+          "technology_id": "improved_light_tank_chassis"
+        },
+        {
+          "date": "1936-09-12",
+          "slot": 0,
+          "technology_id": "mechanical_computing"
+        },
+        {
+          "date": "1937-06-22",
+          "slot": 4,
+          "tail_terminalization": true,
+          "technology_id": "construction2"
+        },
+        {
+          "date": "1938-10-11",
+          "slot": 4,
+          "tail_terminalization": true,
+          "technology_id": "construction3"
+        }
+      ],
+      "resource_shortage_unit_days": 10174.459999999772,
+      "slot4_family": "construction",
+      "slot4_first_completion": "1937-06-22",
+      "slot4_second_completion": "1938-10-11",
+      "strategic_log": [
+        {
+          "date": "1936-03-11",
+          "focus_id": "limited_rearmament_focus"
+        },
+        {
+          "date": "1936-05-20",
+          "focus_id": "shadow_scheme_focus"
+        },
+        {
+          "date": "1936-07-29",
+          "focus_id": "uk_industrial_focus"
+        },
+        {
+          "date": "1936-10-07",
+          "focus_id": "royal_ordinance_focus"
+        },
+        {
+          "date": "1936-12-16",
+          "focus_id": "uk_extra_tech_slot"
+        }
+      ],
+      "tail_research_completed": [
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1937-06-22",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 0.0,
+          "slot": 4,
+          "start_date": "1936-12-16",
+          "start_year": 1937,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "construction2"
+        },
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1938-10-11",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 0.0,
+          "slot": 4,
+          "start_date": "1937-06-23",
+          "start_year": 1939,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "construction3"
+        }
+      ],
+      "tail_state_schedule_dates": [
+        "1936-12-17",
+        "1937-06-23",
+        "1938-10-12"
+      ],
+      "tank_equipment": 563.7067997035671,
+      "trade_civ_days": 0.0,
+      "variant_id": "royal_first__construction"
+    },
+    {
+      "allocation_id": "royal_expanded",
+      "armour_deployed": 0,
+      "armour_production_legal_date": "1936-07-27",
+      "cas": 335.79331200979277,
+      "construction_log": [
+        {
+          "building_id": "arms_factory",
+          "date": "1936-03-07",
+          "order_id": "v042-prefix-build-1",
+          "state_id": 130
+        },
+        {
+          "building_id": "arms_factory",
+          "date": "1936-05-13",
+          "order_id": "v042-prefix-build-2",
+          "state_id": 132
+        },
+        {
+          "building_id": "industrial_complex",
+          "date": "1937-03-06",
+          "order_id": "v042-tail-1",
+          "state_id": 130,
+          "tail_terminalization": true
+        },
+        {
+          "building_id": "industrial_complex",
+          "date": "1937-05-19",
+          "order_id": "v042-tail-2",
+          "state_id": 132,
+          "tail_terminalization": true
+        },
+        {
+          "building_id": "industrial_complex",
+          "date": "1937-07-23",
+          "order_id": "v042-tail-3",
+          "state_id": 121,
+          "tail_terminalization": true
+        },
+        {
+          "building_id": "industrial_complex",
+          "date": "1937-09-27",
+          "order_id": "v042-tail-4",
+          "state_id": 338,
+          "tail_terminalization": true
+        },
+        {
+          "building_id": "arms_factory",
+          "date": "1937-11-03",
+          "order_id": "v042-tail-5",
+          "state_id": 123,
+          "tail_terminalization": true
+        },
+        {
+          "building_id": "arms_factory",
+          "date": "1937-12-13",
+          "order_id": "v042-tail-6",
+          "state_id": 125,
+          "tail_terminalization": true
+        },
+        {
+          "building_id": "arms_factory",
+          "date": "1938-01-24",
+          "order_id": "v042-tail-7",
+          "state_id": 130,
+          "tail_terminalization": true
+        },
+        {
+          "building_id": "arms_factory",
+          "date": "1938-03-06",
+          "order_id": "v042-tail-8",
+          "state_id": 132,
+          "tail_terminalization": true
+        }
+      ],
+      "coordinator_fingerprint": "eventcoord-4cfa55bee2890b1f2596",
+      "destroyers": 61.20402657074874,
+      "end_date": "1939-09-03",
+      "event_count": 12,
+      "event_driven_through": "1936-12-16",
+      "event_trace": [
+        {
+          "date": "1936-03-07",
+          "event_ids": [
+            "construction:v042-prefix-build-1:1936-03-07"
+          ],
+          "event_kinds": [
+            "construction"
+          ],
+          "phase": "end_of_day"
+        },
+        {
+          "date": "1936-03-11",
+          "event_ids": [
+            "focus-limited"
+          ],
+          "event_kinds": [
+            "focus"
+          ],
+          "phase": "start_of_day"
+        },
+        {
+          "date": "1936-05-13",
+          "event_ids": [
+            "construction:v042-prefix-build-2:1936-05-13"
+          ],
+          "event_kinds": [
+            "construction"
+          ],
+          "phase": "end_of_day"
+        },
+        {
+          "date": "1936-05-20",
+          "event_ids": [
+            "focus-shadow"
+          ],
+          "event_kinds": [
+            "focus"
+          ],
+          "phase": "start_of_day"
+        },
+        {
+          "date": "1936-05-20",
+          "event_ids": [
+            "law-free-trade"
+          ],
+          "event_kinds": [
+            "law"
+          ],
+          "phase": "start_of_day"
+        },
+        {
+          "date": "1936-06-07",
+          "event_ids": [
+            "research:basic_machine_tools:1936-06-07"
+          ],
+          "event_kinds": [
+            "research"
+          ],
+          "phase": "end_of_day"
+        },
+        {
+          "date": "1936-07-26",
+          "event_ids": [
+            "research:construction1:1936-07-26",
+            "research:improved_light_tank_chassis:1936-07-26"
+          ],
+          "event_kinds": [
+            "research",
+            "research"
+          ],
+          "phase": "end_of_day"
+        },
+        {
+          "date": "1936-07-29",
+          "event_ids": [
+            "focus-industrial"
+          ],
+          "event_kinds": [
+            "focus"
+          ],
+          "phase": "start_of_day"
+        },
+        {
+          "date": "1936-09-12",
+          "event_ids": [
+            "research:mechanical_computing:1936-09-12"
+          ],
+          "event_kinds": [
+            "research"
+          ],
+          "phase": "end_of_day"
+        },
+        {
+          "date": "1936-10-07",
+          "event_ids": [
+            "focus-slot"
+          ],
+          "event_kinds": [
+            "focus"
+          ],
+          "phase": "start_of_day"
+        },
+        {
+          "date": "1936-12-16",
+          "event_ids": [
+            "focus-royal"
+          ],
+          "event_kinds": [
+            "focus"
+          ],
+          "phase": "start_of_day"
+        }
+      ],
+      "fighters": 1097.2258105188541,
+      "final_civ": 40,
+      "final_dockyards": 19,
+      "final_mil": 24,
+      "fingerprint": "eventrow-cb1f7f77f798cbdf90c0",
+      "focus_first": "slot",
+      "improved_light_completion": "1936-07-26",
+      "infantry_deployed": 28,
+      "law_log": [
+        {
+          "date": "1936-05-20",
+          "law_id": "free_trade"
+        }
+      ],
+      "research_choice_log": [
+        {
+          "date": "1936-01-01",
+          "generator_id": "research:slot0:mechanical_computing",
+          "slot": 0,
+          "source": "common/technologies/electronic_mechanical_engineering.txt",
+          "technology_id": "mechanical_computing"
+        },
+        {
+          "date": "1936-01-01",
+          "generator_id": "research:slot1:basic_machine_tools",
+          "slot": 1,
+          "source": "common/technologies/industry.txt",
+          "technology_id": "basic_machine_tools"
+        },
+        {
+          "date": "1936-01-01",
+          "generator_id": "research:slot2:construction1",
+          "slot": 2,
+          "source": "common/technologies/industry.txt",
+          "technology_id": "construction1"
+        },
+        {
+          "date": "1936-01-01",
+          "generator_id": "research:slot3:improved_light_tank_chassis",
+          "slot": 3,
+          "source": "common/technologies/NSB_armor.txt",
+          "technology_id": "improved_light_tank_chassis"
+        },
+        {
+          "date": "1936-10-07",
+          "generator_id": "research:slot4:construction2",
+          "slot": 4,
+          "source": "common/technologies/industry.txt",
+          "technology_id": "construction2"
+        }
+      ],
+      "research_continuation_status": 2,
+      "research_event_log": [
+        {
+          "date": "1936-06-07",
+          "slot": 1,
+          "technology_id": "basic_machine_tools"
+        },
+        {
+          "date": "1936-07-26",
+          "slot": 2,
+          "technology_id": "construction1"
+        },
+        {
+          "date": "1936-07-26",
+          "slot": 3,
+          "technology_id": "improved_light_tank_chassis"
+        },
+        {
+          "date": "1936-09-12",
+          "slot": 0,
+          "technology_id": "mechanical_computing"
+        },
+        {
+          "date": "1937-04-28",
+          "slot": 4,
+          "tail_terminalization": true,
+          "technology_id": "construction2"
+        },
+        {
+          "date": "1938-09-22",
+          "slot": 4,
+          "tail_terminalization": true,
+          "technology_id": "construction3"
+        }
+      ],
+      "resource_shortage_unit_days": 9544.45999999977,
+      "slot4_family": "construction",
+      "slot4_first_completion": "1937-04-28",
+      "slot4_second_completion": "1938-09-22",
+      "strategic_log": [
+        {
+          "date": "1936-03-11",
+          "focus_id": "limited_rearmament_focus"
+        },
+        {
+          "date": "1936-05-20",
+          "focus_id": "shadow_scheme_focus"
+        },
+        {
+          "date": "1936-07-29",
+          "focus_id": "uk_industrial_focus"
+        },
+        {
+          "date": "1936-10-07",
+          "focus_id": "uk_extra_tech_slot"
+        },
+        {
+          "date": "1936-12-16",
+          "focus_id": "royal_ordinance_focus"
+        }
+      ],
+      "tail_research_completed": [
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1937-04-28",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 0.0,
+          "slot": 4,
+          "start_date": "1936-10-07",
+          "start_year": 1937,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "construction2"
+        },
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1938-09-22",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 0.0,
+          "slot": 4,
+          "start_date": "1937-04-29",
+          "start_year": 1939,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "construction3"
+        }
+      ],
+      "tail_state_schedule_dates": [
+        "1936-12-17",
+        "1937-04-29",
+        "1938-09-23"
+      ],
+      "tank_equipment": 596.4099247035657,
+      "trade_civ_days": 0.0,
+      "variant_id": "slot_first__construction"
+    },
+    {
+      "allocation_id": "royal_expanded",
+      "armour_deployed": 0,
+      "armour_production_legal_date": "1936-07-27",
+      "cas": 393.2500107933841,
+      "construction_log": [
+        {
+          "building_id": "arms_factory",
+          "date": "1936-03-07",
+          "order_id": "v042-prefix-build-1",
+          "state_id": 130
+        },
+        {
+          "building_id": "arms_factory",
+          "date": "1936-05-13",
+          "order_id": "v042-prefix-build-2",
+          "state_id": 132
+        },
+        {
+          "building_id": "industrial_complex",
+          "date": "1937-03-06",
+          "order_id": "v042-tail-1",
+          "state_id": 130,
+          "tail_terminalization": true
+        },
+        {
+          "building_id": "industrial_complex",
+          "date": "1937-05-20",
+          "order_id": "v042-tail-2",
+          "state_id": 132,
+          "tail_terminalization": true
+        },
+        {
+          "building_id": "industrial_complex",
+          "date": "1937-07-29",
+          "order_id": "v042-tail-3",
+          "state_id": 121,
+          "tail_terminalization": true
+        },
+        {
+          "building_id": "industrial_complex",
+          "date": "1937-10-08",
+          "order_id": "v042-tail-4",
+          "state_id": 338,
+          "tail_terminalization": true
+        },
+        {
+          "building_id": "arms_factory",
+          "date": "1937-11-17",
+          "order_id": "v042-tail-5",
+          "state_id": 123,
+          "tail_terminalization": true
+        },
+        {
+          "building_id": "arms_factory",
+          "date": "1937-12-30",
+          "order_id": "v042-tail-6",
+          "state_id": 125,
+          "tail_terminalization": true
+        },
+        {
+          "building_id": "arms_factory",
+          "date": "1938-02-13",
+          "order_id": "v042-tail-7",
+          "state_id": 130,
+          "tail_terminalization": true
+        },
+        {
+          "building_id": "arms_factory",
+          "date": "1938-03-30",
+          "order_id": "v042-tail-8",
+          "state_id": 132,
+          "tail_terminalization": true
+        }
+      ],
+      "coordinator_fingerprint": "eventcoord-2e19b6e511a68e777a0f",
+      "destroyers": 71.06860106829478,
+      "end_date": "1939-09-03",
+      "event_count": 12,
+      "event_driven_through": "1936-12-16",
+      "event_trace": [
+        {
+          "date": "1936-03-07",
+          "event_ids": [
+            "construction:v042-prefix-build-1:1936-03-07"
+          ],
+          "event_kinds": [
+            "construction"
+          ],
+          "phase": "end_of_day"
+        },
+        {
+          "date": "1936-03-11",
+          "event_ids": [
+            "focus-limited"
+          ],
+          "event_kinds": [
+            "focus"
+          ],
+          "phase": "start_of_day"
+        },
+        {
+          "date": "1936-05-13",
+          "event_ids": [
+            "construction:v042-prefix-build-2:1936-05-13"
+          ],
+          "event_kinds": [
+            "construction"
+          ],
+          "phase": "end_of_day"
+        },
+        {
+          "date": "1936-05-20",
+          "event_ids": [
+            "focus-shadow"
+          ],
+          "event_kinds": [
+            "focus"
+          ],
+          "phase": "start_of_day"
+        },
+        {
+          "date": "1936-05-20",
+          "event_ids": [
+            "law-free-trade"
+          ],
+          "event_kinds": [
+            "law"
+          ],
+          "phase": "start_of_day"
+        },
+        {
+          "date": "1936-06-07",
+          "event_ids": [
+            "research:basic_machine_tools:1936-06-07"
+          ],
+          "event_kinds": [
+            "research"
+          ],
+          "phase": "end_of_day"
+        },
+        {
+          "date": "1936-07-26",
+          "event_ids": [
+            "research:construction1:1936-07-26",
+            "research:improved_light_tank_chassis:1936-07-26"
+          ],
+          "event_kinds": [
+            "research",
+            "research"
+          ],
+          "phase": "end_of_day"
+        },
+        {
+          "date": "1936-07-29",
+          "event_ids": [
+            "focus-industrial"
+          ],
+          "event_kinds": [
+            "focus"
+          ],
+          "phase": "start_of_day"
+        },
+        {
+          "date": "1936-09-12",
+          "event_ids": [
+            "research:mechanical_computing:1936-09-12"
+          ],
+          "event_kinds": [
+            "research"
+          ],
+          "phase": "end_of_day"
+        },
+        {
+          "date": "1936-10-07",
+          "event_ids": [
+            "focus-slot"
+          ],
+          "event_kinds": [
+            "focus"
+          ],
+          "phase": "start_of_day"
+        },
+        {
+          "date": "1936-12-16",
+          "event_ids": [
+            "focus-royal"
+          ],
+          "event_kinds": [
+            "focus"
+          ],
+          "phase": "start_of_day"
+        }
+      ],
+      "fighters": 1279.8289409306433,
+      "final_civ": 40,
+      "final_dockyards": 19,
+      "final_mil": 24,
+      "fingerprint": "eventrow-f676ef152a116d6974c7",
+      "focus_first": "slot",
+      "improved_light_completion": "1936-07-26",
+      "infantry_deployed": 31,
+      "law_log": [
+        {
+          "date": "1936-05-20",
+          "law_id": "free_trade"
+        }
+      ],
+      "research_choice_log": [
+        {
+          "date": "1936-01-01",
+          "generator_id": "research:slot0:mechanical_computing",
+          "slot": 0,
+          "source": "common/technologies/electronic_mechanical_engineering.txt",
+          "technology_id": "mechanical_computing"
+        },
+        {
+          "date": "1936-01-01",
+          "generator_id": "research:slot1:basic_machine_tools",
+          "slot": 1,
+          "source": "common/technologies/industry.txt",
+          "technology_id": "basic_machine_tools"
+        },
+        {
+          "date": "1936-01-01",
+          "generator_id": "research:slot2:construction1",
+          "slot": 2,
+          "source": "common/technologies/industry.txt",
+          "technology_id": "construction1"
+        },
+        {
+          "date": "1936-01-01",
+          "generator_id": "research:slot3:improved_light_tank_chassis",
+          "slot": 3,
+          "source": "common/technologies/NSB_armor.txt",
+          "technology_id": "improved_light_tank_chassis"
+        },
+        {
+          "date": "1936-10-07",
+          "generator_id": "research:slot4:improved_machine_tools",
+          "slot": 4,
+          "source": "common/technologies/industry.txt",
+          "technology_id": "improved_machine_tools"
+        }
+      ],
+      "research_continuation_status": 2,
+      "research_event_log": [
+        {
+          "date": "1936-06-07",
+          "slot": 1,
+          "technology_id": "basic_machine_tools"
+        },
+        {
+          "date": "1936-07-26",
+          "slot": 2,
+          "technology_id": "construction1"
+        },
+        {
+          "date": "1936-07-26",
+          "slot": 3,
+          "technology_id": "improved_light_tank_chassis"
+        },
+        {
+          "date": "1936-09-12",
+          "slot": 0,
+          "technology_id": "mechanical_computing"
+        },
+        {
+          "date": "1937-03-12",
+          "slot": 4,
+          "tail_terminalization": true,
+          "technology_id": "improved_machine_tools"
+        },
+        {
+          "date": "1938-09-05",
+          "slot": 4,
+          "tail_terminalization": true,
+          "technology_id": "advanced_machine_tools"
+        }
+      ],
+      "resource_shortage_unit_days": 9544.45999999977,
+      "slot4_family": "machine_tools",
+      "slot4_first_completion": "1937-03-12",
+      "slot4_second_completion": "1938-09-05",
+      "strategic_log": [
+        {
+          "date": "1936-03-11",
+          "focus_id": "limited_rearmament_focus"
+        },
+        {
+          "date": "1936-05-20",
+          "focus_id": "shadow_scheme_focus"
+        },
+        {
+          "date": "1936-07-29",
+          "focus_id": "uk_industrial_focus"
+        },
+        {
+          "date": "1936-10-07",
+          "focus_id": "uk_extra_tech_slot"
+        },
+        {
+          "date": "1936-12-16",
+          "focus_id": "royal_ordinance_focus"
+        }
+      ],
+      "tail_research_completed": [
+        {
+          "base_cost_points": 165.0,
+          "bonus_patch_id": null,
+          "completion_date": "1937-03-12",
+          "mio_organization_id": null,
+          "research_cost_factor": 1.5,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 0.0,
+          "slot": 4,
+          "start_date": "1936-10-07",
+          "start_year": 1937,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "improved_machine_tools"
+        },
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1938-09-05",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 0.0,
+          "slot": 4,
+          "start_date": "1937-03-13",
+          "start_year": 1939,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "advanced_machine_tools"
+        }
+      ],
+      "tail_state_schedule_dates": [
+        "1936-12-17",
+        "1937-03-13",
+        "1938-09-06"
+      ],
+      "tank_equipment": 720.3362726010174,
+      "trade_civ_days": 0.0,
+      "variant_id": "slot_first__machine_tools"
+    }
+  ],
+  "schema_version": 1,
+  "shared_context_version": "0.10.0",
+  "status": "WAR_ENTRY_EVENT_DRIVEN_STRATEGIC_RESEARCH_CAPITAL_POLICY_SEARCH",
+  "strategic_provenance": {
+    "later_focus_cost_days": 70,
+    "later_focus_order_choices": [
+      "uk_extra_tech_slot",
+      "royal_ordinance_focus"
+    ],
+    "opening_focus_chain": [
+      "limited_rearmament_focus",
+      "shadow_scheme_focus",
+      "uk_industrial_focus"
+    ],
+    "royal_ordinance_effect": "source-scripted two random +2 arms_factory grants represented as +4 national MIL aggregate; exact state placement unresolved",
+    "source_fixture": "UK_1936_ROLLING_STRATEGIC_PRODUCTION_ACCEPTANCE.json"
+  },
+  "tail_start": "1936-12-17"
+}
+

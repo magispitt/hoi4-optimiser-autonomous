@@ -1,0 +1,116 @@
+HOI4txt
+player="ENG"
+ideology=democratic
+date=1936.5.1.12
+difficulty="normal"
+version="Operation Postern v1.19.2.0.a729 (d245)"
+save_version=33
+minor_save_version=0
+equipments={
+	small_plane_airframe_1={
+		id={ id=100 type=70 }
+		name="Hurricane Mk I"
+		creator="ENG"
+		version=2
+		obsolete=no
+		modules={ engine_type=engine_2 weapon_slot_1=heavy_mg_4x }
+	}
+	infantry_equipment_1={
+		id={ id=101 type=70 }
+		creator="ENG"
+		version=0
+	}
+}
+countries={
+	ENG={
+		research_slot=5
+		original_research_slots=4
+		stability=0.8
+		war_support=0.4
+		politics={
+			ideas={ limited_conscription export_focus }
+			ruling_party=democratic
+			political_power=42.5
+		}
+		manpower={ ratio=123456 }
+		focus={
+			completed=limited_rearmament_focus
+			progress=12
+			current=shadow_scheme_focus
+			paused=no
+		}
+		technology={
+			technologies={
+				basic_machine_tools={ level=1 date=1936.4.2.1 }
+				construction1={ research_points=10.5 date=1.1.1.1 }
+			}
+			slots={ construction1={ points_factor=1.1 } }
+		}
+		production={
+			military_lines={
+				id={ id=7 type=56 }
+				produced=0.25
+				active_factories=2
+				priority=0
+				speed=8.5
+				cost=26
+				requested_factories=2
+				equipment_variant_index={ id=100 type=70 }
+				factory_efficiencies={ 60 50 }
+			}
+			equipments={
+				equipment={ id={ id=100 type=70 } amount=9 }
+				equipment={ id={ id=101 type=70 } amount=1000 }
+			}
+		}
+		experience_status={
+			army_experience=5
+			navy_experience=6
+			air_experience=7
+			army_experience_daily_training=0.1
+			navy_experience_daily=0.2
+			air_experience_daily=0.3
+		}
+		units={ }
+		deployment={ }
+		buildings={ industrial_complex={ level=0 partial_health=0 healthy_levels=0 } }
+		__unknown_0x49d0=0.06666
+	}
+}
+strategic_air={
+	air_base={
+		id={ id=21 type=65 }
+		state=125
+		capacity=2000
+		carrier=no
+	}
+	ENG={
+		air_wing_pool={
+			id={ id=1 type=4713 }
+			definition=fighter
+			air_base={ id=21 type=65 }
+			air_wings={
+				id={ id=16 type=69 }
+				count=9
+				experience=120.5
+				reinforcement_setting=1
+				manpower=180
+				mission={
+					type=0
+					active=yes
+					executing_mission=air_superiority
+					effectiveness=0.8
+					effective_planes_count=7
+					strategic_region=1
+					region_change_penalty=0
+				}
+				tag=ENG
+				equipment={
+					equipment={ id={ id=100 type=70 } amount=9 }
+				}
+				name="No. 1 Squadron RAF"
+				priority=2
+			}
+		}
+	}
+}

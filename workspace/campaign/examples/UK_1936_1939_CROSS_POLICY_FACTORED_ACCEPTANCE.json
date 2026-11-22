@@ -1,0 +1,5057 @@
+
+
+{
+  "boundaries": [
+    "The heavy acceptance fixes the outer focus/law state to Extra Research Slot first + Free Trade and broadens the research axis exactly. Focus-order and trade-law cross-products remain separate bounded axes for later expansion.",
+    "Breadth remains three rolling construction completions over CIV/MIL/dockyard in three source-backed British states, with proportional allocation choice at depth 0 and depth 2. A fourth completion at the same breadth remains a scaling target.",
+    "Six action-history-selected diagnostics per research family are terminalized to 3 Sep 1939. The 12-row global Pareto frontier is exact for these diagnostics, not an exhaustive terminal rescore of all 4,401 frontier states in each family.",
+    "Process isolation is an execution optimization only. It does not permit state merging across different research/law continuations and does not change any Shared/Macro/Force arithmetic."
+  ],
+  "candidate_state_ids": [
+    121,
+    125,
+    130
+  ],
+  "common_outer_state": "slot_first + free_trade",
+  "event_state_dp": {
+    "boundary": "CALLER_OWNS_ACTION_LEGALITY_AND_SUBSYSTEM_ARITHMETIC_EXACT_SIGNATURE_ONLY_NO_STATE_SYMMETRY",
+    "depth_audit": [
+      {
+        "candidate_transitions": 2,
+        "depth": 1,
+        "materialized_transitions": 2,
+        "merged_equivalent_transitions": 0,
+        "parents": 1,
+        "represented_paths": 2,
+        "unique_states": 2
+      }
+    ],
+    "fingerprint": "eventdp-ffcf11c444bff161eb99",
+    "frontier_nodes": [
+      {
+        "action_history": [
+          {
+            "action_id": "research-family:construction",
+            "action_payload": {
+              "family": "construction"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "decision_date": "1936-12-17",
+        "depth": 1,
+        "equivalent_path_count": 1,
+        "future_state_signature": "eventfuture-404525b58c30cce64911d867",
+        "node_id": "eventnode-66402e756d0a6934"
+      },
+      {
+        "action_history": [
+          {
+            "action_id": "research-family:machine_tools",
+            "action_payload": {
+              "family": "machine_tools"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "decision_date": "1936-12-17",
+        "depth": 1,
+        "equivalent_path_count": 1,
+        "future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+        "node_id": "eventnode-4e80124e14f00ee7"
+      }
+    ],
+    "pareto_frontier": [
+      {
+        "action_allocations": [
+          "balanced",
+          "balanced",
+          "balanced"
+        ],
+        "action_history": [
+          {
+            "action_id": "research-family:machine_tools",
+            "action_payload": {
+              "family": "machine_tools"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "allocation_capacity_mode": "proportional",
+        "armour_deployed": 0,
+        "building_sequence": [
+          "industrial_complex",
+          "industrial_complex",
+          "industrial_complex"
+        ],
+        "cas": 423.02662491590337,
+        "completion_dates": [
+          "1937-03-06",
+          "1937-05-25",
+          "1937-08-13"
+        ],
+        "destroyers": 69.83952653333715,
+        "diagnostic_id": "triple_civ_balanced",
+        "equivalent_path_count": 1,
+        "event_action_history": [
+          {
+            "action_id": "research-family:machine_tools",
+            "action_payload": {
+              "family": "machine_tools"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "event_equivalent_path_count": 1,
+        "event_future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+        "event_node_id": "eventnode-4e80124e14f00ee7",
+        "fighters": 962.1071820945245,
+        "final_allocation_id": "balanced",
+        "final_civ": 39,
+        "final_dockyards": 19,
+        "final_mil": 20,
+        "final_resolved_allocation": {
+          "armour": 6,
+          "cas": 3,
+          "destroyer_a": 10,
+          "destroyer_b": 9,
+          "fighter": 5,
+          "infantry": 6
+        },
+        "future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+        "infantry_deployed": 27,
+        "inner_node_id": "node-c348bf180169eda4",
+        "node_id": "eventnode-4e80124e14f00ee7/terminal-0",
+        "research_completed": [
+          {
+            "base_cost_points": 165.0,
+            "bonus_patch_id": null,
+            "completion_date": "1937-04-09",
+            "mio_organization_id": null,
+            "research_cost_factor": 1.5,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 30.0,
+            "slot": 4,
+            "start_date": "1936-12-17",
+            "start_year": 1937,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "improved_machine_tools"
+          },
+          {
+            "base_cost_points": 220.0,
+            "bonus_patch_id": null,
+            "completion_date": "1938-09-15",
+            "mio_organization_id": null,
+            "research_cost_factor": 2.0,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 0.0,
+            "slot": 4,
+            "start_date": "1937-04-10",
+            "start_year": 1939,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "advanced_machine_tools"
+          }
+        ],
+        "research_family": "machine_tools",
+        "resource_shortage_unit_days": 3598.4600000000155,
+        "state_sequence": [
+          121,
+          121,
+          121
+        ],
+        "tank_equipment": 1526.209647021538,
+        "trade_civ_days": 0.0
+      },
+      {
+        "action_allocations": [
+          "balanced",
+          "balanced",
+          "balanced"
+        ],
+        "action_history": [
+          {
+            "action_id": "research-family:machine_tools",
+            "action_payload": {
+              "family": "machine_tools"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "allocation_capacity_mode": "proportional",
+        "armour_deployed": 0,
+        "building_sequence": [
+          "arms_factory",
+          "arms_factory",
+          "arms_factory"
+        ],
+        "cas": 405.110758991203,
+        "completion_dates": [
+          "1937-02-08",
+          "1937-04-03",
+          "1937-05-27"
+        ],
+        "destroyers": 69.83952653333715,
+        "diagnostic_id": "triple_mil_balanced",
+        "equivalent_path_count": 1,
+        "event_action_history": [
+          {
+            "action_id": "research-family:machine_tools",
+            "action_payload": {
+              "family": "machine_tools"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "event_equivalent_path_count": 1,
+        "event_future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+        "event_node_id": "eventnode-4e80124e14f00ee7",
+        "fighters": 1105.185278020996,
+        "final_allocation_id": "balanced",
+        "final_civ": 36,
+        "final_dockyards": 19,
+        "final_mil": 23,
+        "final_resolved_allocation": {
+          "armour": 7,
+          "cas": 3,
+          "destroyer_a": 10,
+          "destroyer_b": 9,
+          "fighter": 6,
+          "infantry": 7
+        },
+        "future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+        "infantry_deployed": 31,
+        "inner_node_id": "node-6875fec34cae1c52",
+        "node_id": "eventnode-4e80124e14f00ee7/terminal-1",
+        "research_completed": [
+          {
+            "base_cost_points": 165.0,
+            "bonus_patch_id": null,
+            "completion_date": "1937-04-09",
+            "mio_organization_id": null,
+            "research_cost_factor": 1.5,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 30.0,
+            "slot": 4,
+            "start_date": "1936-12-17",
+            "start_year": 1937,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "improved_machine_tools"
+          },
+          {
+            "base_cost_points": 220.0,
+            "bonus_patch_id": null,
+            "completion_date": "1938-09-15",
+            "mio_organization_id": null,
+            "research_cost_factor": 2.0,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 0.0,
+            "slot": 4,
+            "start_date": "1937-04-10",
+            "start_year": 1939,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "advanced_machine_tools"
+          }
+        ],
+        "research_family": "machine_tools",
+        "resource_shortage_unit_days": 6409.459999999939,
+        "state_sequence": [
+          121,
+          121,
+          121
+        ],
+        "tank_equipment": 1526.209647021538,
+        "trade_civ_days": 0.0
+      },
+      {
+        "action_allocations": [
+          "balanced",
+          "balanced",
+          "balanced"
+        ],
+        "action_history": [
+          {
+            "action_id": "research-family:machine_tools",
+            "action_payload": {
+              "family": "machine_tools"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "allocation_capacity_mode": "proportional",
+        "armour_deployed": 0,
+        "building_sequence": [
+          "dockyard",
+          "dockyard",
+          "dockyard"
+        ],
+        "cas": 423.02662491590337,
+        "completion_dates": [
+          "1937-02-02",
+          "1937-03-22",
+          "1937-05-09"
+        ],
+        "destroyers": 78.06051605297154,
+        "diagnostic_id": "triple_dock_balanced",
+        "equivalent_path_count": 1,
+        "event_action_history": [
+          {
+            "action_id": "research-family:machine_tools",
+            "action_payload": {
+              "family": "machine_tools"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "event_equivalent_path_count": 1,
+        "event_future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+        "event_node_id": "eventnode-4e80124e14f00ee7",
+        "fighters": 962.1071820945245,
+        "final_allocation_id": "balanced",
+        "final_civ": 36,
+        "final_dockyards": 22,
+        "final_mil": 20,
+        "final_resolved_allocation": {
+          "armour": 6,
+          "cas": 3,
+          "destroyer_a": 11,
+          "destroyer_b": 11,
+          "fighter": 5,
+          "infantry": 6
+        },
+        "future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+        "infantry_deployed": 27,
+        "inner_node_id": "node-24218657692d81d2",
+        "node_id": "eventnode-4e80124e14f00ee7/terminal-2",
+        "research_completed": [
+          {
+            "base_cost_points": 165.0,
+            "bonus_patch_id": null,
+            "completion_date": "1937-04-09",
+            "mio_organization_id": null,
+            "research_cost_factor": 1.5,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 30.0,
+            "slot": 4,
+            "start_date": "1936-12-17",
+            "start_year": 1937,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "improved_machine_tools"
+          },
+          {
+            "base_cost_points": 220.0,
+            "bonus_patch_id": null,
+            "completion_date": "1938-09-15",
+            "mio_organization_id": null,
+            "research_cost_factor": 2.0,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 0.0,
+            "slot": 4,
+            "start_date": "1937-04-10",
+            "start_year": 1939,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "advanced_machine_tools"
+          }
+        ],
+        "research_family": "machine_tools",
+        "resource_shortage_unit_days": 3598.4600000000164,
+        "state_sequence": [
+          121,
+          121,
+          121
+        ],
+        "tank_equipment": 1526.209647021538,
+        "trade_civ_days": 0.0
+      },
+      {
+        "action_allocations": [
+          "balanced",
+          "balanced",
+          "balanced"
+        ],
+        "action_history": [
+          {
+            "action_id": "research-family:machine_tools",
+            "action_payload": {
+              "family": "machine_tools"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "allocation_capacity_mode": "proportional",
+        "armour_deployed": 0,
+        "building_sequence": [
+          "industrial_complex",
+          "arms_factory",
+          "dockyard"
+        ],
+        "cas": 406.38454586342704,
+        "completion_dates": [
+          "1937-03-06",
+          "1937-04-29",
+          "1937-06-16"
+        ],
+        "destroyers": 72.34463721770973,
+        "diagnostic_id": "mixed_balanced",
+        "equivalent_path_count": 1,
+        "event_action_history": [
+          {
+            "action_id": "research-family:machine_tools",
+            "action_payload": {
+              "family": "machine_tools"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "event_equivalent_path_count": 1,
+        "event_future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+        "event_node_id": "eventnode-4e80124e14f00ee7",
+        "fighters": 1095.012674527541,
+        "final_allocation_id": "balanced",
+        "final_civ": 37,
+        "final_dockyards": 20,
+        "final_mil": 21,
+        "final_resolved_allocation": {
+          "armour": 6,
+          "cas": 3,
+          "destroyer_a": 10,
+          "destroyer_b": 10,
+          "fighter": 6,
+          "infantry": 6
+        },
+        "future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+        "infantry_deployed": 27,
+        "inner_node_id": "node-71ab11a40ee96462",
+        "node_id": "eventnode-4e80124e14f00ee7/terminal-3",
+        "research_completed": [
+          {
+            "base_cost_points": 165.0,
+            "bonus_patch_id": null,
+            "completion_date": "1937-04-09",
+            "mio_organization_id": null,
+            "research_cost_factor": 1.5,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 30.0,
+            "slot": 4,
+            "start_date": "1936-12-17",
+            "start_year": 1937,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "improved_machine_tools"
+          },
+          {
+            "base_cost_points": 220.0,
+            "bonus_patch_id": null,
+            "completion_date": "1938-09-15",
+            "mio_organization_id": null,
+            "research_cost_factor": 2.0,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 0.0,
+            "slot": 4,
+            "start_date": "1937-04-10",
+            "start_year": 1939,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "advanced_machine_tools"
+          }
+        ],
+        "research_family": "machine_tools",
+        "resource_shortage_unit_days": 6169.459999999948,
+        "state_sequence": [
+          121,
+          121,
+          121
+        ],
+        "tank_equipment": 1526.209647021538,
+        "trade_civ_days": 0.0
+      },
+      {
+        "action_allocations": [
+          "balanced",
+          "balanced",
+          "air_priority"
+        ],
+        "action_history": [
+          {
+            "action_id": "research-family:machine_tools",
+            "action_payload": {
+              "family": "machine_tools"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "allocation_capacity_mode": "proportional",
+        "armour_deployed": 0,
+        "building_sequence": [
+          "arms_factory",
+          "arms_factory",
+          "arms_factory"
+        ],
+        "cas": 447.8522937947653,
+        "completion_dates": [
+          "1937-02-08",
+          "1937-04-03",
+          "1937-05-27"
+        ],
+        "destroyers": 69.83952653333715,
+        "diagnostic_id": "mil_switch_air",
+        "equivalent_path_count": 1,
+        "event_action_history": [
+          {
+            "action_id": "research-family:machine_tools",
+            "action_payload": {
+              "family": "machine_tools"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "event_equivalent_path_count": 1,
+        "event_future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+        "event_node_id": "eventnode-4e80124e14f00ee7",
+        "fighters": 1355.53193926187,
+        "final_allocation_id": "air_priority",
+        "final_civ": 36,
+        "final_dockyards": 19,
+        "final_mil": 23,
+        "final_resolved_allocation": {
+          "armour": 4,
+          "cas": 4,
+          "destroyer_a": 10,
+          "destroyer_b": 9,
+          "fighter": 8,
+          "infantry": 7
+        },
+        "future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+        "infantry_deployed": 31,
+        "inner_node_id": "node-27d81e9c97791e29",
+        "node_id": "eventnode-4e80124e14f00ee7/terminal-4",
+        "research_completed": [
+          {
+            "base_cost_points": 165.0,
+            "bonus_patch_id": null,
+            "completion_date": "1937-04-09",
+            "mio_organization_id": null,
+            "research_cost_factor": 1.5,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 30.0,
+            "slot": 4,
+            "start_date": "1936-12-17",
+            "start_year": 1937,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "improved_machine_tools"
+          },
+          {
+            "base_cost_points": 220.0,
+            "bonus_patch_id": null,
+            "completion_date": "1938-09-15",
+            "mio_organization_id": null,
+            "research_cost_factor": 2.0,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 0.0,
+            "slot": 4,
+            "start_date": "1937-04-10",
+            "start_year": 1939,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "advanced_machine_tools"
+          }
+        ],
+        "research_family": "machine_tools",
+        "resource_shortage_unit_days": 14194.459999999763,
+        "state_sequence": [
+          121,
+          121,
+          121
+        ],
+        "tank_equipment": 1071.6950115080103,
+        "trade_civ_days": 0.0
+      },
+      {
+        "action_allocations": [
+          "balanced",
+          "balanced",
+          "land_priority"
+        ],
+        "action_history": [
+          {
+            "action_id": "research-family:machine_tools",
+            "action_payload": {
+              "family": "machine_tools"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "allocation_capacity_mode": "proportional",
+        "armour_deployed": 0,
+        "building_sequence": [
+          "arms_factory",
+          "arms_factory",
+          "arms_factory"
+        ],
+        "cas": 315.358741991628,
+        "completion_dates": [
+          "1937-02-08",
+          "1937-04-03",
+          "1937-05-27"
+        ],
+        "destroyers": 69.83952653333715,
+        "diagnostic_id": "mil_switch_land",
+        "equivalent_path_count": 1,
+        "event_action_history": [
+          {
+            "action_id": "research-family:machine_tools",
+            "action_payload": {
+              "family": "machine_tools"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "event_equivalent_path_count": 1,
+        "event_future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+        "event_node_id": "eventnode-4e80124e14f00ee7",
+        "fighters": 961.2785260530442,
+        "final_allocation_id": "land_priority",
+        "final_civ": 36,
+        "final_dockyards": 19,
+        "final_mil": 23,
+        "final_resolved_allocation": {
+          "armour": 7,
+          "cas": 2,
+          "destroyer_a": 10,
+          "destroyer_b": 9,
+          "fighter": 5,
+          "infantry": 9
+        },
+        "future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+        "infantry_deployed": 31,
+        "inner_node_id": "node-8b8c2b4dd272603d",
+        "node_id": "eventnode-4e80124e14f00ee7/terminal-5",
+        "research_completed": [
+          {
+            "base_cost_points": 165.0,
+            "bonus_patch_id": null,
+            "completion_date": "1937-04-09",
+            "mio_organization_id": null,
+            "research_cost_factor": 1.5,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 30.0,
+            "slot": 4,
+            "start_date": "1936-12-17",
+            "start_year": 1937,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "improved_machine_tools"
+          },
+          {
+            "base_cost_points": 220.0,
+            "bonus_patch_id": null,
+            "completion_date": "1938-09-15",
+            "mio_organization_id": null,
+            "research_cost_factor": 2.0,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 0.0,
+            "slot": 4,
+            "start_date": "1937-04-10",
+            "start_year": 1939,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "advanced_machine_tools"
+          }
+        ],
+        "research_family": "machine_tools",
+        "resource_shortage_unit_days": 1099.0400000000093,
+        "state_sequence": [
+          121,
+          121,
+          121
+        ],
+        "tank_equipment": 1526.209647021538,
+        "trade_civ_days": 0.0
+      }
+    ],
+    "signature_status": "EXACT_STRATEGIC_RESEARCH_MACRO_FORCE_SITE_FUTURE_STATE",
+    "signature_version": "0.2.0",
+    "status": "EXACT_DATED_CAMPAIGN_FUTURE_STATE_DP_WITH_TERMINAL_FRONTIER_COMPOSITION",
+    "terminal_rows": [
+      {
+        "action_allocations": [
+          "balanced",
+          "balanced",
+          "balanced"
+        ],
+        "action_history": [
+          {
+            "action_id": "research-family:construction",
+            "action_payload": {
+              "family": "construction"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "allocation_capacity_mode": "proportional",
+        "armour_deployed": 0,
+        "building_sequence": [
+          "industrial_complex",
+          "industrial_complex",
+          "industrial_complex"
+        ],
+        "cas": 360.9911464511209,
+        "completion_dates": [
+          "1937-03-06",
+          "1937-05-25",
+          "1937-08-08"
+        ],
+        "destroyers": 60.27619466617666,
+        "diagnostic_id": "triple_civ_balanced",
+        "equivalent_path_count": 1,
+        "event_action_history": [
+          {
+            "action_id": "research-family:construction",
+            "action_payload": {
+              "family": "construction"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "event_equivalent_path_count": 1,
+        "event_future_state_signature": "eventfuture-404525b58c30cce64911d867",
+        "event_node_id": "eventnode-66402e756d0a6934",
+        "fighters": 835.6594475742135,
+        "final_allocation_id": "balanced",
+        "final_civ": 39,
+        "final_dockyards": 19,
+        "final_mil": 20,
+        "final_resolved_allocation": {
+          "armour": 6,
+          "cas": 3,
+          "destroyer_a": 10,
+          "destroyer_b": 9,
+          "fighter": 5,
+          "infantry": 6
+        },
+        "future_state_signature": "eventfuture-404525b58c30cce64911d867",
+        "infantry_deployed": 23,
+        "inner_node_id": "node-7e787f5ed39742c3",
+        "node_id": "eventnode-66402e756d0a6934/terminal-0",
+        "research_completed": [
+          {
+            "base_cost_points": 220.0,
+            "bonus_patch_id": null,
+            "completion_date": "1937-05-26",
+            "mio_organization_id": null,
+            "research_cost_factor": 2.0,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 30.0,
+            "slot": 4,
+            "start_date": "1936-12-17",
+            "start_year": 1937,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "construction2"
+          },
+          {
+            "base_cost_points": 220.0,
+            "bonus_patch_id": null,
+            "completion_date": "1938-10-02",
+            "mio_organization_id": null,
+            "research_cost_factor": 2.0,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 0.0,
+            "slot": 4,
+            "start_date": "1937-05-27",
+            "start_year": 1939,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "construction3"
+          }
+        ],
+        "research_family": "construction",
+        "resource_shortage_unit_days": 3598.4600000000155,
+        "state_sequence": [
+          121,
+          121,
+          121
+        ],
+        "tank_equipment": 1273.3141779809257,
+        "trade_civ_days": 0.0
+      },
+      {
+        "action_allocations": [
+          "balanced",
+          "balanced",
+          "balanced"
+        ],
+        "action_history": [
+          {
+            "action_id": "research-family:construction",
+            "action_payload": {
+              "family": "construction"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "allocation_capacity_mode": "proportional",
+        "armour_deployed": 0,
+        "building_sequence": [
+          "arms_factory",
+          "arms_factory",
+          "arms_factory"
+        ],
+        "cas": 346.241971617022,
+        "completion_dates": [
+          "1937-02-08",
+          "1937-04-03",
+          "1937-05-27"
+        ],
+        "destroyers": 60.27619466617666,
+        "diagnostic_id": "triple_mil_balanced",
+        "equivalent_path_count": 1,
+        "event_action_history": [
+          {
+            "action_id": "research-family:construction",
+            "action_payload": {
+              "family": "construction"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "event_equivalent_path_count": 1,
+        "event_future_state_signature": "eventfuture-404525b58c30cce64911d867",
+        "event_node_id": "eventnode-66402e756d0a6934",
+        "fighters": 953.4479965966472,
+        "final_allocation_id": "balanced",
+        "final_civ": 36,
+        "final_dockyards": 19,
+        "final_mil": 23,
+        "final_resolved_allocation": {
+          "armour": 7,
+          "cas": 3,
+          "destroyer_a": 10,
+          "destroyer_b": 9,
+          "fighter": 6,
+          "infantry": 7
+        },
+        "future_state_signature": "eventfuture-404525b58c30cce64911d867",
+        "infantry_deployed": 31,
+        "inner_node_id": "node-6875fec34cae1c52",
+        "node_id": "eventnode-66402e756d0a6934/terminal-1",
+        "research_completed": [
+          {
+            "base_cost_points": 220.0,
+            "bonus_patch_id": null,
+            "completion_date": "1937-05-26",
+            "mio_organization_id": null,
+            "research_cost_factor": 2.0,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 30.0,
+            "slot": 4,
+            "start_date": "1936-12-17",
+            "start_year": 1937,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "construction2"
+          },
+          {
+            "base_cost_points": 220.0,
+            "bonus_patch_id": null,
+            "completion_date": "1938-10-02",
+            "mio_organization_id": null,
+            "research_cost_factor": 2.0,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 0.0,
+            "slot": 4,
+            "start_date": "1937-05-27",
+            "start_year": 1939,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "construction3"
+          }
+        ],
+        "research_family": "construction",
+        "resource_shortage_unit_days": 6409.459999999939,
+        "state_sequence": [
+          121,
+          121,
+          121
+        ],
+        "tank_equipment": 1273.3141779809257,
+        "trade_civ_days": 0.0
+      },
+      {
+        "action_allocations": [
+          "balanced",
+          "balanced",
+          "balanced"
+        ],
+        "action_history": [
+          {
+            "action_id": "research-family:construction",
+            "action_payload": {
+              "family": "construction"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "allocation_capacity_mode": "proportional",
+        "armour_deployed": 0,
+        "building_sequence": [
+          "dockyard",
+          "dockyard",
+          "dockyard"
+        ],
+        "cas": 360.9911464511209,
+        "completion_dates": [
+          "1937-02-02",
+          "1937-03-22",
+          "1937-05-09"
+        ],
+        "destroyers": 66.99480381449823,
+        "diagnostic_id": "triple_dock_balanced",
+        "equivalent_path_count": 1,
+        "event_action_history": [
+          {
+            "action_id": "research-family:construction",
+            "action_payload": {
+              "family": "construction"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "event_equivalent_path_count": 1,
+        "event_future_state_signature": "eventfuture-404525b58c30cce64911d867",
+        "event_node_id": "eventnode-66402e756d0a6934",
+        "fighters": 835.6594475742135,
+        "final_allocation_id": "balanced",
+        "final_civ": 36,
+        "final_dockyards": 22,
+        "final_mil": 20,
+        "final_resolved_allocation": {
+          "armour": 6,
+          "cas": 3,
+          "destroyer_a": 11,
+          "destroyer_b": 11,
+          "fighter": 5,
+          "infantry": 6
+        },
+        "future_state_signature": "eventfuture-404525b58c30cce64911d867",
+        "infantry_deployed": 23,
+        "inner_node_id": "node-24218657692d81d2",
+        "node_id": "eventnode-66402e756d0a6934/terminal-2",
+        "research_completed": [
+          {
+            "base_cost_points": 220.0,
+            "bonus_patch_id": null,
+            "completion_date": "1937-05-26",
+            "mio_organization_id": null,
+            "research_cost_factor": 2.0,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 30.0,
+            "slot": 4,
+            "start_date": "1936-12-17",
+            "start_year": 1937,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "construction2"
+          },
+          {
+            "base_cost_points": 220.0,
+            "bonus_patch_id": null,
+            "completion_date": "1938-10-02",
+            "mio_organization_id": null,
+            "research_cost_factor": 2.0,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 0.0,
+            "slot": 4,
+            "start_date": "1937-05-27",
+            "start_year": 1939,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "construction3"
+          }
+        ],
+        "research_family": "construction",
+        "resource_shortage_unit_days": 3598.4600000000164,
+        "state_sequence": [
+          121,
+          121,
+          121
+        ],
+        "tank_equipment": 1273.3141779809257,
+        "trade_civ_days": 0.0
+      },
+      {
+        "action_allocations": [
+          "balanced",
+          "balanced",
+          "balanced"
+        ],
+        "action_history": [
+          {
+            "action_id": "research-family:construction",
+            "action_payload": {
+              "family": "construction"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "allocation_capacity_mode": "proportional",
+        "armour_deployed": 0,
+        "building_sequence": [
+          "industrial_complex",
+          "arms_factory",
+          "dockyard"
+        ],
+        "cas": 347.4933964511324,
+        "completion_dates": [
+          "1937-03-06",
+          "1937-04-29",
+          "1937-06-14"
+        ],
+        "destroyers": 62.30645316957703,
+        "diagnostic_id": "mixed_balanced",
+        "equivalent_path_count": 1,
+        "event_action_history": [
+          {
+            "action_id": "research-family:construction",
+            "action_payload": {
+              "family": "construction"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "event_equivalent_path_count": 1,
+        "event_future_state_signature": "eventfuture-404525b58c30cce64911d867",
+        "event_node_id": "eventnode-66402e756d0a6934",
+        "fighters": 943.4539788242362,
+        "final_allocation_id": "balanced",
+        "final_civ": 37,
+        "final_dockyards": 20,
+        "final_mil": 21,
+        "final_resolved_allocation": {
+          "armour": 6,
+          "cas": 3,
+          "destroyer_a": 10,
+          "destroyer_b": 10,
+          "fighter": 6,
+          "infantry": 6
+        },
+        "future_state_signature": "eventfuture-404525b58c30cce64911d867",
+        "infantry_deployed": 23,
+        "inner_node_id": "node-84394a34b87694ee",
+        "node_id": "eventnode-66402e756d0a6934/terminal-3",
+        "research_completed": [
+          {
+            "base_cost_points": 220.0,
+            "bonus_patch_id": null,
+            "completion_date": "1937-05-26",
+            "mio_organization_id": null,
+            "research_cost_factor": 2.0,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 30.0,
+            "slot": 4,
+            "start_date": "1936-12-17",
+            "start_year": 1937,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "construction2"
+          },
+          {
+            "base_cost_points": 220.0,
+            "bonus_patch_id": null,
+            "completion_date": "1938-10-02",
+            "mio_organization_id": null,
+            "research_cost_factor": 2.0,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 0.0,
+            "slot": 4,
+            "start_date": "1937-05-27",
+            "start_year": 1939,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "construction3"
+          }
+        ],
+        "research_family": "construction",
+        "resource_shortage_unit_days": 6169.459999999947,
+        "state_sequence": [
+          121,
+          121,
+          121
+        ],
+        "tank_equipment": 1273.3141779809257,
+        "trade_civ_days": 0.0
+      },
+      {
+        "action_allocations": [
+          "balanced",
+          "balanced",
+          "air_priority"
+        ],
+        "action_history": [
+          {
+            "action_id": "research-family:construction",
+            "action_payload": {
+              "family": "construction"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "allocation_capacity_mode": "proportional",
+        "armour_deployed": 0,
+        "building_sequence": [
+          "arms_factory",
+          "arms_factory",
+          "arms_factory"
+        ],
+        "cas": 380.70869411702967,
+        "completion_dates": [
+          "1937-02-08",
+          "1937-04-03",
+          "1937-05-27"
+        ],
+        "destroyers": 60.27619466617666,
+        "diagnostic_id": "mil_switch_air",
+        "equivalent_path_count": 1,
+        "event_action_history": [
+          {
+            "action_id": "research-family:construction",
+            "action_payload": {
+              "family": "construction"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "event_equivalent_path_count": 1,
+        "event_future_state_signature": "eventfuture-404525b58c30cce64911d867",
+        "event_node_id": "eventnode-66402e756d0a6934",
+        "fighters": 1157.3630497216327,
+        "final_allocation_id": "air_priority",
+        "final_civ": 36,
+        "final_dockyards": 19,
+        "final_mil": 23,
+        "final_resolved_allocation": {
+          "armour": 4,
+          "cas": 4,
+          "destroyer_a": 10,
+          "destroyer_b": 9,
+          "fighter": 8,
+          "infantry": 7
+        },
+        "future_state_signature": "eventfuture-404525b58c30cce64911d867",
+        "infantry_deployed": 28,
+        "inner_node_id": "node-27d81e9c97791e29",
+        "node_id": "eventnode-66402e756d0a6934/terminal-4",
+        "research_completed": [
+          {
+            "base_cost_points": 220.0,
+            "bonus_patch_id": null,
+            "completion_date": "1937-05-26",
+            "mio_organization_id": null,
+            "research_cost_factor": 2.0,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 30.0,
+            "slot": 4,
+            "start_date": "1936-12-17",
+            "start_year": 1937,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "construction2"
+          },
+          {
+            "base_cost_points": 220.0,
+            "bonus_patch_id": null,
+            "completion_date": "1938-10-02",
+            "mio_organization_id": null,
+            "research_cost_factor": 2.0,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 0.0,
+            "slot": 4,
+            "start_date": "1937-05-27",
+            "start_year": 1939,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "construction3"
+          }
+        ],
+        "research_family": "construction",
+        "resource_shortage_unit_days": 14194.459999999763,
+        "state_sequence": [
+          121,
+          121,
+          121
+        ],
+        "tank_equipment": 903.0980321475796,
+        "trade_civ_days": 0.0
+      },
+      {
+        "action_allocations": [
+          "balanced",
+          "balanced",
+          "land_priority"
+        ],
+        "action_history": [
+          {
+            "action_id": "research-family:construction",
+            "action_payload": {
+              "family": "construction"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "allocation_capacity_mode": "proportional",
+        "armour_deployed": 0,
+        "building_sequence": [
+          "arms_factory",
+          "arms_factory",
+          "arms_factory"
+        ],
+        "cas": 273.1361941170219,
+        "completion_dates": [
+          "1937-02-08",
+          "1937-04-03",
+          "1937-05-27"
+        ],
+        "destroyers": 60.27619466617666,
+        "diagnostic_id": "mil_switch_land",
+        "equivalent_path_count": 1,
+        "event_action_history": [
+          {
+            "action_id": "research-family:construction",
+            "action_payload": {
+              "family": "construction"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "event_equivalent_path_count": 1,
+        "event_future_state_signature": "eventfuture-404525b58c30cce64911d867",
+        "event_node_id": "eventnode-66402e756d0a6934",
+        "fighters": 835.5909653466246,
+        "final_allocation_id": "land_priority",
+        "final_civ": 36,
+        "final_dockyards": 19,
+        "final_mil": 23,
+        "final_resolved_allocation": {
+          "armour": 7,
+          "cas": 2,
+          "destroyer_a": 10,
+          "destroyer_b": 9,
+          "fighter": 5,
+          "infantry": 9
+        },
+        "future_state_signature": "eventfuture-404525b58c30cce64911d867",
+        "infantry_deployed": 31,
+        "inner_node_id": "node-8b8c2b4dd272603d",
+        "node_id": "eventnode-66402e756d0a6934/terminal-5",
+        "research_completed": [
+          {
+            "base_cost_points": 220.0,
+            "bonus_patch_id": null,
+            "completion_date": "1937-05-26",
+            "mio_organization_id": null,
+            "research_cost_factor": 2.0,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 30.0,
+            "slot": 4,
+            "start_date": "1936-12-17",
+            "start_year": 1937,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "construction2"
+          },
+          {
+            "base_cost_points": 220.0,
+            "bonus_patch_id": null,
+            "completion_date": "1938-10-02",
+            "mio_organization_id": null,
+            "research_cost_factor": 2.0,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 0.0,
+            "slot": 4,
+            "start_date": "1937-05-27",
+            "start_year": 1939,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "construction3"
+          }
+        ],
+        "research_family": "construction",
+        "resource_shortage_unit_days": 1099.0400000000093,
+        "state_sequence": [
+          121,
+          121,
+          121
+        ],
+        "tank_equipment": 1273.3141779809257,
+        "trade_civ_days": 0.0
+      },
+      {
+        "action_allocations": [
+          "balanced",
+          "balanced",
+          "balanced"
+        ],
+        "action_history": [
+          {
+            "action_id": "research-family:machine_tools",
+            "action_payload": {
+              "family": "machine_tools"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "allocation_capacity_mode": "proportional",
+        "armour_deployed": 0,
+        "building_sequence": [
+          "industrial_complex",
+          "industrial_complex",
+          "industrial_complex"
+        ],
+        "cas": 423.02662491590337,
+        "completion_dates": [
+          "1937-03-06",
+          "1937-05-25",
+          "1937-08-13"
+        ],
+        "destroyers": 69.83952653333715,
+        "diagnostic_id": "triple_civ_balanced",
+        "equivalent_path_count": 1,
+        "event_action_history": [
+          {
+            "action_id": "research-family:machine_tools",
+            "action_payload": {
+              "family": "machine_tools"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "event_equivalent_path_count": 1,
+        "event_future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+        "event_node_id": "eventnode-4e80124e14f00ee7",
+        "fighters": 962.1071820945245,
+        "final_allocation_id": "balanced",
+        "final_civ": 39,
+        "final_dockyards": 19,
+        "final_mil": 20,
+        "final_resolved_allocation": {
+          "armour": 6,
+          "cas": 3,
+          "destroyer_a": 10,
+          "destroyer_b": 9,
+          "fighter": 5,
+          "infantry": 6
+        },
+        "future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+        "infantry_deployed": 27,
+        "inner_node_id": "node-c348bf180169eda4",
+        "node_id": "eventnode-4e80124e14f00ee7/terminal-0",
+        "research_completed": [
+          {
+            "base_cost_points": 165.0,
+            "bonus_patch_id": null,
+            "completion_date": "1937-04-09",
+            "mio_organization_id": null,
+            "research_cost_factor": 1.5,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 30.0,
+            "slot": 4,
+            "start_date": "1936-12-17",
+            "start_year": 1937,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "improved_machine_tools"
+          },
+          {
+            "base_cost_points": 220.0,
+            "bonus_patch_id": null,
+            "completion_date": "1938-09-15",
+            "mio_organization_id": null,
+            "research_cost_factor": 2.0,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 0.0,
+            "slot": 4,
+            "start_date": "1937-04-10",
+            "start_year": 1939,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "advanced_machine_tools"
+          }
+        ],
+        "research_family": "machine_tools",
+        "resource_shortage_unit_days": 3598.4600000000155,
+        "state_sequence": [
+          121,
+          121,
+          121
+        ],
+        "tank_equipment": 1526.209647021538,
+        "trade_civ_days": 0.0
+      },
+      {
+        "action_allocations": [
+          "balanced",
+          "balanced",
+          "balanced"
+        ],
+        "action_history": [
+          {
+            "action_id": "research-family:machine_tools",
+            "action_payload": {
+              "family": "machine_tools"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "allocation_capacity_mode": "proportional",
+        "armour_deployed": 0,
+        "building_sequence": [
+          "arms_factory",
+          "arms_factory",
+          "arms_factory"
+        ],
+        "cas": 405.110758991203,
+        "completion_dates": [
+          "1937-02-08",
+          "1937-04-03",
+          "1937-05-27"
+        ],
+        "destroyers": 69.83952653333715,
+        "diagnostic_id": "triple_mil_balanced",
+        "equivalent_path_count": 1,
+        "event_action_history": [
+          {
+            "action_id": "research-family:machine_tools",
+            "action_payload": {
+              "family": "machine_tools"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "event_equivalent_path_count": 1,
+        "event_future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+        "event_node_id": "eventnode-4e80124e14f00ee7",
+        "fighters": 1105.185278020996,
+        "final_allocation_id": "balanced",
+        "final_civ": 36,
+        "final_dockyards": 19,
+        "final_mil": 23,
+        "final_resolved_allocation": {
+          "armour": 7,
+          "cas": 3,
+          "destroyer_a": 10,
+          "destroyer_b": 9,
+          "fighter": 6,
+          "infantry": 7
+        },
+        "future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+        "infantry_deployed": 31,
+        "inner_node_id": "node-6875fec34cae1c52",
+        "node_id": "eventnode-4e80124e14f00ee7/terminal-1",
+        "research_completed": [
+          {
+            "base_cost_points": 165.0,
+            "bonus_patch_id": null,
+            "completion_date": "1937-04-09",
+            "mio_organization_id": null,
+            "research_cost_factor": 1.5,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 30.0,
+            "slot": 4,
+            "start_date": "1936-12-17",
+            "start_year": 1937,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "improved_machine_tools"
+          },
+          {
+            "base_cost_points": 220.0,
+            "bonus_patch_id": null,
+            "completion_date": "1938-09-15",
+            "mio_organization_id": null,
+            "research_cost_factor": 2.0,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 0.0,
+            "slot": 4,
+            "start_date": "1937-04-10",
+            "start_year": 1939,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "advanced_machine_tools"
+          }
+        ],
+        "research_family": "machine_tools",
+        "resource_shortage_unit_days": 6409.459999999939,
+        "state_sequence": [
+          121,
+          121,
+          121
+        ],
+        "tank_equipment": 1526.209647021538,
+        "trade_civ_days": 0.0
+      },
+      {
+        "action_allocations": [
+          "balanced",
+          "balanced",
+          "balanced"
+        ],
+        "action_history": [
+          {
+            "action_id": "research-family:machine_tools",
+            "action_payload": {
+              "family": "machine_tools"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "allocation_capacity_mode": "proportional",
+        "armour_deployed": 0,
+        "building_sequence": [
+          "dockyard",
+          "dockyard",
+          "dockyard"
+        ],
+        "cas": 423.02662491590337,
+        "completion_dates": [
+          "1937-02-02",
+          "1937-03-22",
+          "1937-05-09"
+        ],
+        "destroyers": 78.06051605297154,
+        "diagnostic_id": "triple_dock_balanced",
+        "equivalent_path_count": 1,
+        "event_action_history": [
+          {
+            "action_id": "research-family:machine_tools",
+            "action_payload": {
+              "family": "machine_tools"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "event_equivalent_path_count": 1,
+        "event_future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+        "event_node_id": "eventnode-4e80124e14f00ee7",
+        "fighters": 962.1071820945245,
+        "final_allocation_id": "balanced",
+        "final_civ": 36,
+        "final_dockyards": 22,
+        "final_mil": 20,
+        "final_resolved_allocation": {
+          "armour": 6,
+          "cas": 3,
+          "destroyer_a": 11,
+          "destroyer_b": 11,
+          "fighter": 5,
+          "infantry": 6
+        },
+        "future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+        "infantry_deployed": 27,
+        "inner_node_id": "node-24218657692d81d2",
+        "node_id": "eventnode-4e80124e14f00ee7/terminal-2",
+        "research_completed": [
+          {
+            "base_cost_points": 165.0,
+            "bonus_patch_id": null,
+            "completion_date": "1937-04-09",
+            "mio_organization_id": null,
+            "research_cost_factor": 1.5,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 30.0,
+            "slot": 4,
+            "start_date": "1936-12-17",
+            "start_year": 1937,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "improved_machine_tools"
+          },
+          {
+            "base_cost_points": 220.0,
+            "bonus_patch_id": null,
+            "completion_date": "1938-09-15",
+            "mio_organization_id": null,
+            "research_cost_factor": 2.0,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 0.0,
+            "slot": 4,
+            "start_date": "1937-04-10",
+            "start_year": 1939,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "advanced_machine_tools"
+          }
+        ],
+        "research_family": "machine_tools",
+        "resource_shortage_unit_days": 3598.4600000000164,
+        "state_sequence": [
+          121,
+          121,
+          121
+        ],
+        "tank_equipment": 1526.209647021538,
+        "trade_civ_days": 0.0
+      },
+      {
+        "action_allocations": [
+          "balanced",
+          "balanced",
+          "balanced"
+        ],
+        "action_history": [
+          {
+            "action_id": "research-family:machine_tools",
+            "action_payload": {
+              "family": "machine_tools"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "allocation_capacity_mode": "proportional",
+        "armour_deployed": 0,
+        "building_sequence": [
+          "industrial_complex",
+          "arms_factory",
+          "dockyard"
+        ],
+        "cas": 406.38454586342704,
+        "completion_dates": [
+          "1937-03-06",
+          "1937-04-29",
+          "1937-06-16"
+        ],
+        "destroyers": 72.34463721770973,
+        "diagnostic_id": "mixed_balanced",
+        "equivalent_path_count": 1,
+        "event_action_history": [
+          {
+            "action_id": "research-family:machine_tools",
+            "action_payload": {
+              "family": "machine_tools"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "event_equivalent_path_count": 1,
+        "event_future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+        "event_node_id": "eventnode-4e80124e14f00ee7",
+        "fighters": 1095.012674527541,
+        "final_allocation_id": "balanced",
+        "final_civ": 37,
+        "final_dockyards": 20,
+        "final_mil": 21,
+        "final_resolved_allocation": {
+          "armour": 6,
+          "cas": 3,
+          "destroyer_a": 10,
+          "destroyer_b": 10,
+          "fighter": 6,
+          "infantry": 6
+        },
+        "future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+        "infantry_deployed": 27,
+        "inner_node_id": "node-71ab11a40ee96462",
+        "node_id": "eventnode-4e80124e14f00ee7/terminal-3",
+        "research_completed": [
+          {
+            "base_cost_points": 165.0,
+            "bonus_patch_id": null,
+            "completion_date": "1937-04-09",
+            "mio_organization_id": null,
+            "research_cost_factor": 1.5,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 30.0,
+            "slot": 4,
+            "start_date": "1936-12-17",
+            "start_year": 1937,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "improved_machine_tools"
+          },
+          {
+            "base_cost_points": 220.0,
+            "bonus_patch_id": null,
+            "completion_date": "1938-09-15",
+            "mio_organization_id": null,
+            "research_cost_factor": 2.0,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 0.0,
+            "slot": 4,
+            "start_date": "1937-04-10",
+            "start_year": 1939,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "advanced_machine_tools"
+          }
+        ],
+        "research_family": "machine_tools",
+        "resource_shortage_unit_days": 6169.459999999948,
+        "state_sequence": [
+          121,
+          121,
+          121
+        ],
+        "tank_equipment": 1526.209647021538,
+        "trade_civ_days": 0.0
+      },
+      {
+        "action_allocations": [
+          "balanced",
+          "balanced",
+          "air_priority"
+        ],
+        "action_history": [
+          {
+            "action_id": "research-family:machine_tools",
+            "action_payload": {
+              "family": "machine_tools"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "allocation_capacity_mode": "proportional",
+        "armour_deployed": 0,
+        "building_sequence": [
+          "arms_factory",
+          "arms_factory",
+          "arms_factory"
+        ],
+        "cas": 447.8522937947653,
+        "completion_dates": [
+          "1937-02-08",
+          "1937-04-03",
+          "1937-05-27"
+        ],
+        "destroyers": 69.83952653333715,
+        "diagnostic_id": "mil_switch_air",
+        "equivalent_path_count": 1,
+        "event_action_history": [
+          {
+            "action_id": "research-family:machine_tools",
+            "action_payload": {
+              "family": "machine_tools"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "event_equivalent_path_count": 1,
+        "event_future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+        "event_node_id": "eventnode-4e80124e14f00ee7",
+        "fighters": 1355.53193926187,
+        "final_allocation_id": "air_priority",
+        "final_civ": 36,
+        "final_dockyards": 19,
+        "final_mil": 23,
+        "final_resolved_allocation": {
+          "armour": 4,
+          "cas": 4,
+          "destroyer_a": 10,
+          "destroyer_b": 9,
+          "fighter": 8,
+          "infantry": 7
+        },
+        "future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+        "infantry_deployed": 31,
+        "inner_node_id": "node-27d81e9c97791e29",
+        "node_id": "eventnode-4e80124e14f00ee7/terminal-4",
+        "research_completed": [
+          {
+            "base_cost_points": 165.0,
+            "bonus_patch_id": null,
+            "completion_date": "1937-04-09",
+            "mio_organization_id": null,
+            "research_cost_factor": 1.5,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 30.0,
+            "slot": 4,
+            "start_date": "1936-12-17",
+            "start_year": 1937,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "improved_machine_tools"
+          },
+          {
+            "base_cost_points": 220.0,
+            "bonus_patch_id": null,
+            "completion_date": "1938-09-15",
+            "mio_organization_id": null,
+            "research_cost_factor": 2.0,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 0.0,
+            "slot": 4,
+            "start_date": "1937-04-10",
+            "start_year": 1939,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "advanced_machine_tools"
+          }
+        ],
+        "research_family": "machine_tools",
+        "resource_shortage_unit_days": 14194.459999999763,
+        "state_sequence": [
+          121,
+          121,
+          121
+        ],
+        "tank_equipment": 1071.6950115080103,
+        "trade_civ_days": 0.0
+      },
+      {
+        "action_allocations": [
+          "balanced",
+          "balanced",
+          "land_priority"
+        ],
+        "action_history": [
+          {
+            "action_id": "research-family:machine_tools",
+            "action_payload": {
+              "family": "machine_tools"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "allocation_capacity_mode": "proportional",
+        "armour_deployed": 0,
+        "building_sequence": [
+          "arms_factory",
+          "arms_factory",
+          "arms_factory"
+        ],
+        "cas": 315.358741991628,
+        "completion_dates": [
+          "1937-02-08",
+          "1937-04-03",
+          "1937-05-27"
+        ],
+        "destroyers": 69.83952653333715,
+        "diagnostic_id": "mil_switch_land",
+        "equivalent_path_count": 1,
+        "event_action_history": [
+          {
+            "action_id": "research-family:machine_tools",
+            "action_payload": {
+              "family": "machine_tools"
+            },
+            "decision_date": "1936-12-17",
+            "event_kind": "research_choice"
+          }
+        ],
+        "event_equivalent_path_count": 1,
+        "event_future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+        "event_node_id": "eventnode-4e80124e14f00ee7",
+        "fighters": 961.2785260530442,
+        "final_allocation_id": "land_priority",
+        "final_civ": 36,
+        "final_dockyards": 19,
+        "final_mil": 23,
+        "final_resolved_allocation": {
+          "armour": 7,
+          "cas": 2,
+          "destroyer_a": 10,
+          "destroyer_b": 9,
+          "fighter": 5,
+          "infantry": 9
+        },
+        "future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+        "infantry_deployed": 31,
+        "inner_node_id": "node-8b8c2b4dd272603d",
+        "node_id": "eventnode-4e80124e14f00ee7/terminal-5",
+        "research_completed": [
+          {
+            "base_cost_points": 165.0,
+            "bonus_patch_id": null,
+            "completion_date": "1937-04-09",
+            "mio_organization_id": null,
+            "research_cost_factor": 1.5,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 30.0,
+            "slot": 4,
+            "start_date": "1936-12-17",
+            "start_year": 1937,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "improved_machine_tools"
+          },
+          {
+            "base_cost_points": 220.0,
+            "bonus_patch_id": null,
+            "completion_date": "1938-09-15",
+            "mio_organization_id": null,
+            "research_cost_factor": 2.0,
+            "research_speed_factor_at_completion": 0.17,
+            "saved_days_used": 0.0,
+            "slot": 4,
+            "start_date": "1937-04-10",
+            "start_year": 1939,
+            "task_research_speed_factor_addition": 0.0,
+            "technology_id": "advanced_machine_tools"
+          }
+        ],
+        "research_family": "machine_tools",
+        "resource_shortage_unit_days": 1099.0400000000093,
+        "state_sequence": [
+          121,
+          121,
+          121
+        ],
+        "tank_equipment": 1526.209647021538,
+        "trade_civ_days": 0.0
+      }
+    ],
+    "version": "0.2.0"
+  },
+  "family_search_audit": {
+    "construction": {
+      "cache_audit": {
+        "canonical_site_state_tokens": true,
+        "completed_construction_metadata_normalized": true,
+        "equivalent_children_merged": 1944,
+        "evaluated_completed_children": 5859,
+        "force_chronology_in_signature": true,
+        "national_completion_edge_memoization": true,
+        "national_completion_reuses": 5580,
+        "national_completion_simulations": 279,
+        "production_history_digest_in_signature": false,
+        "production_line_cumulative_produced_normalized": true,
+        "represented_completed_children": 6588,
+        "represented_terminal_paths": 6318,
+        "resumable_force_continuation_in_signature": true,
+        "shared_structural_cache": false,
+        "signature_status": "CANONICAL_STREAMING_SITE_STATE_EXACT_EQUIVALENCE",
+        "signature_version": "0.4.0",
+        "signatures_computed": 5859,
+        "site_state_candidates": 5859,
+        "site_state_materializations": 4644,
+        "streaming_site_merges": 1215,
+        "streaming_site_state_deduplication": true,
+        "structural_legality_cache_hits": 702,
+        "structural_legality_cache_misses": 30,
+        "structural_transition_cache_hits": 5787,
+        "structural_transition_cache_misses": 72,
+        "unique_completed_children": 4644
+      },
+      "depth_audit": [
+        {
+          "completed_children": 27,
+          "depth": 1,
+          "generated_actions": 27,
+          "horizon_blocked": 0,
+          "merged_equivalent_children": 0,
+          "national_completion_reuses": 18,
+          "national_completion_simulations": 9,
+          "parents": 1,
+          "represented_children": 27,
+          "represented_paths": 27,
+          "site_state_candidates": 27,
+          "site_state_materializations": 27,
+          "streaming_site_merges": 0,
+          "unique_children": 27
+        },
+        {
+          "completed_children": 243,
+          "depth": 2,
+          "generated_actions": 243,
+          "horizon_blocked": 0,
+          "merged_equivalent_children": 27,
+          "national_completion_reuses": 216,
+          "national_completion_simulations": 27,
+          "parents": 27,
+          "represented_children": 243,
+          "represented_paths": 243,
+          "site_state_candidates": 243,
+          "site_state_materializations": 216,
+          "streaming_site_merges": 27,
+          "unique_children": 216
+        },
+        {
+          "completed_children": 5589,
+          "depth": 3,
+          "generated_actions": 5589,
+          "horizon_blocked": 0,
+          "merged_equivalent_children": 1917,
+          "national_completion_reuses": 5346,
+          "national_completion_simulations": 243,
+          "parents": 216,
+          "represented_children": 6318,
+          "represented_paths": 6318,
+          "site_state_candidates": 5589,
+          "site_state_materializations": 4401,
+          "streaming_site_merges": 1188,
+          "unique_children": 4401
+        }
+      ],
+      "frontier_state_count": 4401,
+      "represented_frontier_paths": 6318,
+      "research_family": "construction",
+      "rolling_status": "CROSS_POLICY_STRUCTURAL_CACHE_AND_CAPACITY_SCALED_ROLLING_SEARCH",
+      "rolling_version": "0.7.0"
+    },
+    "machine_tools": {
+      "cache_audit": {
+        "canonical_site_state_tokens": true,
+        "completed_construction_metadata_normalized": true,
+        "equivalent_children_merged": 1944,
+        "evaluated_completed_children": 5859,
+        "force_chronology_in_signature": true,
+        "national_completion_edge_memoization": true,
+        "national_completion_reuses": 5580,
+        "national_completion_simulations": 279,
+        "production_history_digest_in_signature": false,
+        "production_line_cumulative_produced_normalized": true,
+        "represented_completed_children": 6588,
+        "represented_terminal_paths": 6318,
+        "resumable_force_continuation_in_signature": true,
+        "shared_structural_cache": false,
+        "signature_status": "CANONICAL_STREAMING_SITE_STATE_EXACT_EQUIVALENCE",
+        "signature_version": "0.4.0",
+        "signatures_computed": 5859,
+        "site_state_candidates": 5859,
+        "site_state_materializations": 4644,
+        "streaming_site_merges": 1215,
+        "streaming_site_state_deduplication": true,
+        "structural_legality_cache_hits": 702,
+        "structural_legality_cache_misses": 30,
+        "structural_transition_cache_hits": 5787,
+        "structural_transition_cache_misses": 72,
+        "unique_completed_children": 4644
+      },
+      "depth_audit": [
+        {
+          "completed_children": 27,
+          "depth": 1,
+          "generated_actions": 27,
+          "horizon_blocked": 0,
+          "merged_equivalent_children": 0,
+          "national_completion_reuses": 18,
+          "national_completion_simulations": 9,
+          "parents": 1,
+          "represented_children": 27,
+          "represented_paths": 27,
+          "site_state_candidates": 27,
+          "site_state_materializations": 27,
+          "streaming_site_merges": 0,
+          "unique_children": 27
+        },
+        {
+          "completed_children": 243,
+          "depth": 2,
+          "generated_actions": 243,
+          "horizon_blocked": 0,
+          "merged_equivalent_children": 27,
+          "national_completion_reuses": 216,
+          "national_completion_simulations": 27,
+          "parents": 27,
+          "represented_children": 243,
+          "represented_paths": 243,
+          "site_state_candidates": 243,
+          "site_state_materializations": 216,
+          "streaming_site_merges": 27,
+          "unique_children": 216
+        },
+        {
+          "completed_children": 5589,
+          "depth": 3,
+          "generated_actions": 5589,
+          "horizon_blocked": 0,
+          "merged_equivalent_children": 1917,
+          "national_completion_reuses": 5346,
+          "national_completion_simulations": 243,
+          "parents": 216,
+          "represented_children": 6318,
+          "represented_paths": 6318,
+          "site_state_candidates": 5589,
+          "site_state_materializations": 4401,
+          "streaming_site_merges": 1188,
+          "unique_children": 4401
+        }
+      ],
+      "frontier_state_count": 4401,
+      "represented_frontier_paths": 6318,
+      "research_family": "machine_tools",
+      "rolling_status": "CROSS_POLICY_STRUCTURAL_CACHE_AND_CAPACITY_SCALED_ROLLING_SEARCH",
+      "rolling_version": "0.7.0"
+    }
+  },
+  "fingerprint": "crosspolicyaccept-e63858c5ae71a14f0afe",
+  "game_version": "1.19.2",
+  "genericity": {
+    "future_faction_reuse": "the same isolated-batch pattern can evaluate country response frontiers in parallel before faction-level composition",
+    "isolated_policy_batch": "generic fresh-process policy-tail evaluation with deterministic result ordering and fail-closed worker errors",
+    "national_safety_boundary": "Construction and Machine-Tools Macro/Force chronology is evaluated independently because dated national modifiers differ",
+    "terminal_frontier_composition": "event-state DP globally compares both research-family continuation frontiers with independent Pareto metrics; terminal values are compared at explicit six-decimal precision to suppress floating accumulation noise",
+    "uk_specific": "acceptance inputs only: ENG prefix, British site IDs, bounded research families and force/equipment profiles",
+    "within_tail_structural_cache": "lossless canonical site legality/mutation cache is internal to each rolling search and may also be explicitly shared by safe callers"
+  },
+  "global_pareto_frontier": [
+    {
+      "action_allocations": [
+        "balanced",
+        "balanced",
+        "balanced"
+      ],
+      "action_history": [
+        {
+          "action_id": "research-family:machine_tools",
+          "action_payload": {
+            "family": "machine_tools"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "allocation_capacity_mode": "proportional",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "industrial_complex",
+        "industrial_complex",
+        "industrial_complex"
+      ],
+      "cas": 423.02662491590337,
+      "completion_dates": [
+        "1937-03-06",
+        "1937-05-25",
+        "1937-08-13"
+      ],
+      "destroyers": 69.83952653333715,
+      "diagnostic_id": "triple_civ_balanced",
+      "equivalent_path_count": 1,
+      "event_action_history": [
+        {
+          "action_id": "research-family:machine_tools",
+          "action_payload": {
+            "family": "machine_tools"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "event_equivalent_path_count": 1,
+      "event_future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+      "event_node_id": "eventnode-4e80124e14f00ee7",
+      "fighters": 962.1071820945245,
+      "final_allocation_id": "balanced",
+      "final_civ": 39,
+      "final_dockyards": 19,
+      "final_mil": 20,
+      "final_resolved_allocation": {
+        "armour": 6,
+        "cas": 3,
+        "destroyer_a": 10,
+        "destroyer_b": 9,
+        "fighter": 5,
+        "infantry": 6
+      },
+      "future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+      "infantry_deployed": 27,
+      "inner_node_id": "node-c348bf180169eda4",
+      "node_id": "eventnode-4e80124e14f00ee7/terminal-0",
+      "research_completed": [
+        {
+          "base_cost_points": 165.0,
+          "bonus_patch_id": null,
+          "completion_date": "1937-04-09",
+          "mio_organization_id": null,
+          "research_cost_factor": 1.5,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 30.0,
+          "slot": 4,
+          "start_date": "1936-12-17",
+          "start_year": 1937,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "improved_machine_tools"
+        },
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1938-09-15",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 0.0,
+          "slot": 4,
+          "start_date": "1937-04-10",
+          "start_year": 1939,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "advanced_machine_tools"
+        }
+      ],
+      "research_family": "machine_tools",
+      "resource_shortage_unit_days": 3598.4600000000155,
+      "state_sequence": [
+        121,
+        121,
+        121
+      ],
+      "tank_equipment": 1526.209647021538,
+      "trade_civ_days": 0.0
+    },
+    {
+      "action_allocations": [
+        "balanced",
+        "balanced",
+        "balanced"
+      ],
+      "action_history": [
+        {
+          "action_id": "research-family:machine_tools",
+          "action_payload": {
+            "family": "machine_tools"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "allocation_capacity_mode": "proportional",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "arms_factory",
+        "arms_factory",
+        "arms_factory"
+      ],
+      "cas": 405.110758991203,
+      "completion_dates": [
+        "1937-02-08",
+        "1937-04-03",
+        "1937-05-27"
+      ],
+      "destroyers": 69.83952653333715,
+      "diagnostic_id": "triple_mil_balanced",
+      "equivalent_path_count": 1,
+      "event_action_history": [
+        {
+          "action_id": "research-family:machine_tools",
+          "action_payload": {
+            "family": "machine_tools"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "event_equivalent_path_count": 1,
+      "event_future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+      "event_node_id": "eventnode-4e80124e14f00ee7",
+      "fighters": 1105.185278020996,
+      "final_allocation_id": "balanced",
+      "final_civ": 36,
+      "final_dockyards": 19,
+      "final_mil": 23,
+      "final_resolved_allocation": {
+        "armour": 7,
+        "cas": 3,
+        "destroyer_a": 10,
+        "destroyer_b": 9,
+        "fighter": 6,
+        "infantry": 7
+      },
+      "future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+      "infantry_deployed": 31,
+      "inner_node_id": "node-6875fec34cae1c52",
+      "node_id": "eventnode-4e80124e14f00ee7/terminal-1",
+      "research_completed": [
+        {
+          "base_cost_points": 165.0,
+          "bonus_patch_id": null,
+          "completion_date": "1937-04-09",
+          "mio_organization_id": null,
+          "research_cost_factor": 1.5,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 30.0,
+          "slot": 4,
+          "start_date": "1936-12-17",
+          "start_year": 1937,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "improved_machine_tools"
+        },
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1938-09-15",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 0.0,
+          "slot": 4,
+          "start_date": "1937-04-10",
+          "start_year": 1939,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "advanced_machine_tools"
+        }
+      ],
+      "research_family": "machine_tools",
+      "resource_shortage_unit_days": 6409.459999999939,
+      "state_sequence": [
+        121,
+        121,
+        121
+      ],
+      "tank_equipment": 1526.209647021538,
+      "trade_civ_days": 0.0
+    },
+    {
+      "action_allocations": [
+        "balanced",
+        "balanced",
+        "balanced"
+      ],
+      "action_history": [
+        {
+          "action_id": "research-family:machine_tools",
+          "action_payload": {
+            "family": "machine_tools"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "allocation_capacity_mode": "proportional",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "dockyard",
+        "dockyard",
+        "dockyard"
+      ],
+      "cas": 423.02662491590337,
+      "completion_dates": [
+        "1937-02-02",
+        "1937-03-22",
+        "1937-05-09"
+      ],
+      "destroyers": 78.06051605297154,
+      "diagnostic_id": "triple_dock_balanced",
+      "equivalent_path_count": 1,
+      "event_action_history": [
+        {
+          "action_id": "research-family:machine_tools",
+          "action_payload": {
+            "family": "machine_tools"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "event_equivalent_path_count": 1,
+      "event_future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+      "event_node_id": "eventnode-4e80124e14f00ee7",
+      "fighters": 962.1071820945245,
+      "final_allocation_id": "balanced",
+      "final_civ": 36,
+      "final_dockyards": 22,
+      "final_mil": 20,
+      "final_resolved_allocation": {
+        "armour": 6,
+        "cas": 3,
+        "destroyer_a": 11,
+        "destroyer_b": 11,
+        "fighter": 5,
+        "infantry": 6
+      },
+      "future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+      "infantry_deployed": 27,
+      "inner_node_id": "node-24218657692d81d2",
+      "node_id": "eventnode-4e80124e14f00ee7/terminal-2",
+      "research_completed": [
+        {
+          "base_cost_points": 165.0,
+          "bonus_patch_id": null,
+          "completion_date": "1937-04-09",
+          "mio_organization_id": null,
+          "research_cost_factor": 1.5,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 30.0,
+          "slot": 4,
+          "start_date": "1936-12-17",
+          "start_year": 1937,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "improved_machine_tools"
+        },
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1938-09-15",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 0.0,
+          "slot": 4,
+          "start_date": "1937-04-10",
+          "start_year": 1939,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "advanced_machine_tools"
+        }
+      ],
+      "research_family": "machine_tools",
+      "resource_shortage_unit_days": 3598.4600000000164,
+      "state_sequence": [
+        121,
+        121,
+        121
+      ],
+      "tank_equipment": 1526.209647021538,
+      "trade_civ_days": 0.0
+    },
+    {
+      "action_allocations": [
+        "balanced",
+        "balanced",
+        "balanced"
+      ],
+      "action_history": [
+        {
+          "action_id": "research-family:machine_tools",
+          "action_payload": {
+            "family": "machine_tools"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "allocation_capacity_mode": "proportional",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "industrial_complex",
+        "arms_factory",
+        "dockyard"
+      ],
+      "cas": 406.38454586342704,
+      "completion_dates": [
+        "1937-03-06",
+        "1937-04-29",
+        "1937-06-16"
+      ],
+      "destroyers": 72.34463721770973,
+      "diagnostic_id": "mixed_balanced",
+      "equivalent_path_count": 1,
+      "event_action_history": [
+        {
+          "action_id": "research-family:machine_tools",
+          "action_payload": {
+            "family": "machine_tools"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "event_equivalent_path_count": 1,
+      "event_future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+      "event_node_id": "eventnode-4e80124e14f00ee7",
+      "fighters": 1095.012674527541,
+      "final_allocation_id": "balanced",
+      "final_civ": 37,
+      "final_dockyards": 20,
+      "final_mil": 21,
+      "final_resolved_allocation": {
+        "armour": 6,
+        "cas": 3,
+        "destroyer_a": 10,
+        "destroyer_b": 10,
+        "fighter": 6,
+        "infantry": 6
+      },
+      "future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+      "infantry_deployed": 27,
+      "inner_node_id": "node-71ab11a40ee96462",
+      "node_id": "eventnode-4e80124e14f00ee7/terminal-3",
+      "research_completed": [
+        {
+          "base_cost_points": 165.0,
+          "bonus_patch_id": null,
+          "completion_date": "1937-04-09",
+          "mio_organization_id": null,
+          "research_cost_factor": 1.5,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 30.0,
+          "slot": 4,
+          "start_date": "1936-12-17",
+          "start_year": 1937,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "improved_machine_tools"
+        },
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1938-09-15",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 0.0,
+          "slot": 4,
+          "start_date": "1937-04-10",
+          "start_year": 1939,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "advanced_machine_tools"
+        }
+      ],
+      "research_family": "machine_tools",
+      "resource_shortage_unit_days": 6169.459999999948,
+      "state_sequence": [
+        121,
+        121,
+        121
+      ],
+      "tank_equipment": 1526.209647021538,
+      "trade_civ_days": 0.0
+    },
+    {
+      "action_allocations": [
+        "balanced",
+        "balanced",
+        "air_priority"
+      ],
+      "action_history": [
+        {
+          "action_id": "research-family:machine_tools",
+          "action_payload": {
+            "family": "machine_tools"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "allocation_capacity_mode": "proportional",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "arms_factory",
+        "arms_factory",
+        "arms_factory"
+      ],
+      "cas": 447.8522937947653,
+      "completion_dates": [
+        "1937-02-08",
+        "1937-04-03",
+        "1937-05-27"
+      ],
+      "destroyers": 69.83952653333715,
+      "diagnostic_id": "mil_switch_air",
+      "equivalent_path_count": 1,
+      "event_action_history": [
+        {
+          "action_id": "research-family:machine_tools",
+          "action_payload": {
+            "family": "machine_tools"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "event_equivalent_path_count": 1,
+      "event_future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+      "event_node_id": "eventnode-4e80124e14f00ee7",
+      "fighters": 1355.53193926187,
+      "final_allocation_id": "air_priority",
+      "final_civ": 36,
+      "final_dockyards": 19,
+      "final_mil": 23,
+      "final_resolved_allocation": {
+        "armour": 4,
+        "cas": 4,
+        "destroyer_a": 10,
+        "destroyer_b": 9,
+        "fighter": 8,
+        "infantry": 7
+      },
+      "future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+      "infantry_deployed": 31,
+      "inner_node_id": "node-27d81e9c97791e29",
+      "node_id": "eventnode-4e80124e14f00ee7/terminal-4",
+      "research_completed": [
+        {
+          "base_cost_points": 165.0,
+          "bonus_patch_id": null,
+          "completion_date": "1937-04-09",
+          "mio_organization_id": null,
+          "research_cost_factor": 1.5,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 30.0,
+          "slot": 4,
+          "start_date": "1936-12-17",
+          "start_year": 1937,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "improved_machine_tools"
+        },
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1938-09-15",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 0.0,
+          "slot": 4,
+          "start_date": "1937-04-10",
+          "start_year": 1939,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "advanced_machine_tools"
+        }
+      ],
+      "research_family": "machine_tools",
+      "resource_shortage_unit_days": 14194.459999999763,
+      "state_sequence": [
+        121,
+        121,
+        121
+      ],
+      "tank_equipment": 1071.6950115080103,
+      "trade_civ_days": 0.0
+    },
+    {
+      "action_allocations": [
+        "balanced",
+        "balanced",
+        "land_priority"
+      ],
+      "action_history": [
+        {
+          "action_id": "research-family:machine_tools",
+          "action_payload": {
+            "family": "machine_tools"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "allocation_capacity_mode": "proportional",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "arms_factory",
+        "arms_factory",
+        "arms_factory"
+      ],
+      "cas": 315.358741991628,
+      "completion_dates": [
+        "1937-02-08",
+        "1937-04-03",
+        "1937-05-27"
+      ],
+      "destroyers": 69.83952653333715,
+      "diagnostic_id": "mil_switch_land",
+      "equivalent_path_count": 1,
+      "event_action_history": [
+        {
+          "action_id": "research-family:machine_tools",
+          "action_payload": {
+            "family": "machine_tools"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "event_equivalent_path_count": 1,
+      "event_future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+      "event_node_id": "eventnode-4e80124e14f00ee7",
+      "fighters": 961.2785260530442,
+      "final_allocation_id": "land_priority",
+      "final_civ": 36,
+      "final_dockyards": 19,
+      "final_mil": 23,
+      "final_resolved_allocation": {
+        "armour": 7,
+        "cas": 2,
+        "destroyer_a": 10,
+        "destroyer_b": 9,
+        "fighter": 5,
+        "infantry": 9
+      },
+      "future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+      "infantry_deployed": 31,
+      "inner_node_id": "node-8b8c2b4dd272603d",
+      "node_id": "eventnode-4e80124e14f00ee7/terminal-5",
+      "research_completed": [
+        {
+          "base_cost_points": 165.0,
+          "bonus_patch_id": null,
+          "completion_date": "1937-04-09",
+          "mio_organization_id": null,
+          "research_cost_factor": 1.5,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 30.0,
+          "slot": 4,
+          "start_date": "1936-12-17",
+          "start_year": 1937,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "improved_machine_tools"
+        },
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1938-09-15",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 0.0,
+          "slot": 4,
+          "start_date": "1937-04-10",
+          "start_year": 1939,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "advanced_machine_tools"
+        }
+      ],
+      "research_family": "machine_tools",
+      "resource_shortage_unit_days": 1099.0400000000093,
+      "state_sequence": [
+        121,
+        121,
+        121
+      ],
+      "tank_equipment": 1526.209647021538,
+      "trade_civ_days": 0.0
+    }
+  ],
+  "isolated_policy_batch": {
+    "boundary": "FRESH_PROCESS_PER_TASK_GROUP_NO_SHARED_MUTABLE_EVALUATOR_STATE",
+    "fingerprint": "isolatedpolicy-eb31bb69458ecff1b551",
+    "rows": [
+      {
+        "result": {
+          "cache_audit": {
+            "canonical_site_state_tokens": true,
+            "completed_construction_metadata_normalized": true,
+            "equivalent_children_merged": 1944,
+            "evaluated_completed_children": 5859,
+            "force_chronology_in_signature": true,
+            "national_completion_edge_memoization": true,
+            "national_completion_reuses": 5580,
+            "national_completion_simulations": 279,
+            "production_history_digest_in_signature": false,
+            "production_line_cumulative_produced_normalized": true,
+            "represented_completed_children": 6588,
+            "represented_terminal_paths": 6318,
+            "resumable_force_continuation_in_signature": true,
+            "shared_structural_cache": false,
+            "signature_status": "CANONICAL_STREAMING_SITE_STATE_EXACT_EQUIVALENCE",
+            "signature_version": "0.4.0",
+            "signatures_computed": 5859,
+            "site_state_candidates": 5859,
+            "site_state_materializations": 4644,
+            "streaming_site_merges": 1215,
+            "streaming_site_state_deduplication": true,
+            "structural_legality_cache_hits": 702,
+            "structural_legality_cache_misses": 30,
+            "structural_transition_cache_hits": 5787,
+            "structural_transition_cache_misses": 72,
+            "unique_completed_children": 4644
+          },
+          "depth_audit": [
+            {
+              "completed_children": 27,
+              "depth": 1,
+              "generated_actions": 27,
+              "horizon_blocked": 0,
+              "merged_equivalent_children": 0,
+              "national_completion_reuses": 18,
+              "national_completion_simulations": 9,
+              "parents": 1,
+              "represented_children": 27,
+              "represented_paths": 27,
+              "site_state_candidates": 27,
+              "site_state_materializations": 27,
+              "streaming_site_merges": 0,
+              "unique_children": 27
+            },
+            {
+              "completed_children": 243,
+              "depth": 2,
+              "generated_actions": 243,
+              "horizon_blocked": 0,
+              "merged_equivalent_children": 27,
+              "national_completion_reuses": 216,
+              "national_completion_simulations": 27,
+              "parents": 27,
+              "represented_children": 243,
+              "represented_paths": 243,
+              "site_state_candidates": 243,
+              "site_state_materializations": 216,
+              "streaming_site_merges": 27,
+              "unique_children": 216
+            },
+            {
+              "completed_children": 5589,
+              "depth": 3,
+              "generated_actions": 5589,
+              "horizon_blocked": 0,
+              "merged_equivalent_children": 1917,
+              "national_completion_reuses": 5346,
+              "national_completion_simulations": 243,
+              "parents": 216,
+              "represented_children": 6318,
+              "represented_paths": 6318,
+              "site_state_candidates": 5589,
+              "site_state_materializations": 4401,
+              "streaming_site_merges": 1188,
+              "unique_children": 4401
+            }
+          ],
+          "frontier_state_count": 4401,
+          "represented_frontier_paths": 6318,
+          "research_family": "construction",
+          "rolling_status": "CROSS_POLICY_STRUCTURAL_CACHE_AND_CAPACITY_SCALED_ROLLING_SEARCH",
+          "rolling_version": "0.7.0",
+          "selected_rows": [
+            {
+              "action_allocations": [
+                "balanced",
+                "balanced",
+                "balanced"
+              ],
+              "allocation_capacity_mode": "proportional",
+              "armour_deployed": 0,
+              "building_sequence": [
+                "industrial_complex",
+                "industrial_complex",
+                "industrial_complex"
+              ],
+              "cas": 360.9911464511209,
+              "completion_dates": [
+                "1937-03-06",
+                "1937-05-25",
+                "1937-08-08"
+              ],
+              "destroyers": 60.27619466617666,
+              "diagnostic_id": "triple_civ_balanced",
+              "equivalent_path_count": 1,
+              "fighters": 835.6594475742135,
+              "final_allocation_id": "balanced",
+              "final_civ": 39,
+              "final_dockyards": 19,
+              "final_mil": 20,
+              "final_resolved_allocation": {
+                "armour": 6,
+                "cas": 3,
+                "destroyer_a": 10,
+                "destroyer_b": 9,
+                "fighter": 5,
+                "infantry": 6
+              },
+              "infantry_deployed": 23,
+              "inner_node_id": "node-7e787f5ed39742c3",
+              "research_completed": [
+                {
+                  "base_cost_points": 220.0,
+                  "bonus_patch_id": null,
+                  "completion_date": "1937-05-26",
+                  "mio_organization_id": null,
+                  "research_cost_factor": 2.0,
+                  "research_speed_factor_at_completion": 0.17,
+                  "saved_days_used": 30.0,
+                  "slot": 4,
+                  "start_date": "1936-12-17",
+                  "start_year": 1937,
+                  "task_research_speed_factor_addition": 0.0,
+                  "technology_id": "construction2"
+                },
+                {
+                  "base_cost_points": 220.0,
+                  "bonus_patch_id": null,
+                  "completion_date": "1938-10-02",
+                  "mio_organization_id": null,
+                  "research_cost_factor": 2.0,
+                  "research_speed_factor_at_completion": 0.17,
+                  "saved_days_used": 0.0,
+                  "slot": 4,
+                  "start_date": "1937-05-27",
+                  "start_year": 1939,
+                  "task_research_speed_factor_addition": 0.0,
+                  "technology_id": "construction3"
+                }
+              ],
+              "research_family": "construction",
+              "resource_shortage_unit_days": 3598.4600000000155,
+              "state_sequence": [
+                121,
+                121,
+                121
+              ],
+              "tank_equipment": 1273.3141779809257,
+              "trade_civ_days": 0.0
+            },
+            {
+              "action_allocations": [
+                "balanced",
+                "balanced",
+                "balanced"
+              ],
+              "allocation_capacity_mode": "proportional",
+              "armour_deployed": 0,
+              "building_sequence": [
+                "arms_factory",
+                "arms_factory",
+                "arms_factory"
+              ],
+              "cas": 346.241971617022,
+              "completion_dates": [
+                "1937-02-08",
+                "1937-04-03",
+                "1937-05-27"
+              ],
+              "destroyers": 60.27619466617666,
+              "diagnostic_id": "triple_mil_balanced",
+              "equivalent_path_count": 1,
+              "fighters": 953.4479965966472,
+              "final_allocation_id": "balanced",
+              "final_civ": 36,
+              "final_dockyards": 19,
+              "final_mil": 23,
+              "final_resolved_allocation": {
+                "armour": 7,
+                "cas": 3,
+                "destroyer_a": 10,
+                "destroyer_b": 9,
+                "fighter": 6,
+                "infantry": 7
+              },
+              "infantry_deployed": 31,
+              "inner_node_id": "node-6875fec34cae1c52",
+              "research_completed": [
+                {
+                  "base_cost_points": 220.0,
+                  "bonus_patch_id": null,
+                  "completion_date": "1937-05-26",
+                  "mio_organization_id": null,
+                  "research_cost_factor": 2.0,
+                  "research_speed_factor_at_completion": 0.17,
+                  "saved_days_used": 30.0,
+                  "slot": 4,
+                  "start_date": "1936-12-17",
+                  "start_year": 1937,
+                  "task_research_speed_factor_addition": 0.0,
+                  "technology_id": "construction2"
+                },
+                {
+                  "base_cost_points": 220.0,
+                  "bonus_patch_id": null,
+                  "completion_date": "1938-10-02",
+                  "mio_organization_id": null,
+                  "research_cost_factor": 2.0,
+                  "research_speed_factor_at_completion": 0.17,
+                  "saved_days_used": 0.0,
+                  "slot": 4,
+                  "start_date": "1937-05-27",
+                  "start_year": 1939,
+                  "task_research_speed_factor_addition": 0.0,
+                  "technology_id": "construction3"
+                }
+              ],
+              "research_family": "construction",
+              "resource_shortage_unit_days": 6409.459999999939,
+              "state_sequence": [
+                121,
+                121,
+                121
+              ],
+              "tank_equipment": 1273.3141779809257,
+              "trade_civ_days": 0.0
+            },
+            {
+              "action_allocations": [
+                "balanced",
+                "balanced",
+                "balanced"
+              ],
+              "allocation_capacity_mode": "proportional",
+              "armour_deployed": 0,
+              "building_sequence": [
+                "dockyard",
+                "dockyard",
+                "dockyard"
+              ],
+              "cas": 360.9911464511209,
+              "completion_dates": [
+                "1937-02-02",
+                "1937-03-22",
+                "1937-05-09"
+              ],
+              "destroyers": 66.99480381449823,
+              "diagnostic_id": "triple_dock_balanced",
+              "equivalent_path_count": 1,
+              "fighters": 835.6594475742135,
+              "final_allocation_id": "balanced",
+              "final_civ": 36,
+              "final_dockyards": 22,
+              "final_mil": 20,
+              "final_resolved_allocation": {
+                "armour": 6,
+                "cas": 3,
+                "destroyer_a": 11,
+                "destroyer_b": 11,
+                "fighter": 5,
+                "infantry": 6
+              },
+              "infantry_deployed": 23,
+              "inner_node_id": "node-24218657692d81d2",
+              "research_completed": [
+                {
+                  "base_cost_points": 220.0,
+                  "bonus_patch_id": null,
+                  "completion_date": "1937-05-26",
+                  "mio_organization_id": null,
+                  "research_cost_factor": 2.0,
+                  "research_speed_factor_at_completion": 0.17,
+                  "saved_days_used": 30.0,
+                  "slot": 4,
+                  "start_date": "1936-12-17",
+                  "start_year": 1937,
+                  "task_research_speed_factor_addition": 0.0,
+                  "technology_id": "construction2"
+                },
+                {
+                  "base_cost_points": 220.0,
+                  "bonus_patch_id": null,
+                  "completion_date": "1938-10-02",
+                  "mio_organization_id": null,
+                  "research_cost_factor": 2.0,
+                  "research_speed_factor_at_completion": 0.17,
+                  "saved_days_used": 0.0,
+                  "slot": 4,
+                  "start_date": "1937-05-27",
+                  "start_year": 1939,
+                  "task_research_speed_factor_addition": 0.0,
+                  "technology_id": "construction3"
+                }
+              ],
+              "research_family": "construction",
+              "resource_shortage_unit_days": 3598.4600000000164,
+              "state_sequence": [
+                121,
+                121,
+                121
+              ],
+              "tank_equipment": 1273.3141779809257,
+              "trade_civ_days": 0.0
+            },
+            {
+              "action_allocations": [
+                "balanced",
+                "balanced",
+                "balanced"
+              ],
+              "allocation_capacity_mode": "proportional",
+              "armour_deployed": 0,
+              "building_sequence": [
+                "industrial_complex",
+                "arms_factory",
+                "dockyard"
+              ],
+              "cas": 347.4933964511324,
+              "completion_dates": [
+                "1937-03-06",
+                "1937-04-29",
+                "1937-06-14"
+              ],
+              "destroyers": 62.30645316957703,
+              "diagnostic_id": "mixed_balanced",
+              "equivalent_path_count": 1,
+              "fighters": 943.4539788242362,
+              "final_allocation_id": "balanced",
+              "final_civ": 37,
+              "final_dockyards": 20,
+              "final_mil": 21,
+              "final_resolved_allocation": {
+                "armour": 6,
+                "cas": 3,
+                "destroyer_a": 10,
+                "destroyer_b": 10,
+                "fighter": 6,
+                "infantry": 6
+              },
+              "infantry_deployed": 23,
+              "inner_node_id": "node-84394a34b87694ee",
+              "research_completed": [
+                {
+                  "base_cost_points": 220.0,
+                  "bonus_patch_id": null,
+                  "completion_date": "1937-05-26",
+                  "mio_organization_id": null,
+                  "research_cost_factor": 2.0,
+                  "research_speed_factor_at_completion": 0.17,
+                  "saved_days_used": 30.0,
+                  "slot": 4,
+                  "start_date": "1936-12-17",
+                  "start_year": 1937,
+                  "task_research_speed_factor_addition": 0.0,
+                  "technology_id": "construction2"
+                },
+                {
+                  "base_cost_points": 220.0,
+                  "bonus_patch_id": null,
+                  "completion_date": "1938-10-02",
+                  "mio_organization_id": null,
+                  "research_cost_factor": 2.0,
+                  "research_speed_factor_at_completion": 0.17,
+                  "saved_days_used": 0.0,
+                  "slot": 4,
+                  "start_date": "1937-05-27",
+                  "start_year": 1939,
+                  "task_research_speed_factor_addition": 0.0,
+                  "technology_id": "construction3"
+                }
+              ],
+              "research_family": "construction",
+              "resource_shortage_unit_days": 6169.459999999947,
+              "state_sequence": [
+                121,
+                121,
+                121
+              ],
+              "tank_equipment": 1273.3141779809257,
+              "trade_civ_days": 0.0
+            },
+            {
+              "action_allocations": [
+                "balanced",
+                "balanced",
+                "air_priority"
+              ],
+              "allocation_capacity_mode": "proportional",
+              "armour_deployed": 0,
+              "building_sequence": [
+                "arms_factory",
+                "arms_factory",
+                "arms_factory"
+              ],
+              "cas": 380.70869411702967,
+              "completion_dates": [
+                "1937-02-08",
+                "1937-04-03",
+                "1937-05-27"
+              ],
+              "destroyers": 60.27619466617666,
+              "diagnostic_id": "mil_switch_air",
+              "equivalent_path_count": 1,
+              "fighters": 1157.3630497216327,
+              "final_allocation_id": "air_priority",
+              "final_civ": 36,
+              "final_dockyards": 19,
+              "final_mil": 23,
+              "final_resolved_allocation": {
+                "armour": 4,
+                "cas": 4,
+                "destroyer_a": 10,
+                "destroyer_b": 9,
+                "fighter": 8,
+                "infantry": 7
+              },
+              "infantry_deployed": 28,
+              "inner_node_id": "node-27d81e9c97791e29",
+              "research_completed": [
+                {
+                  "base_cost_points": 220.0,
+                  "bonus_patch_id": null,
+                  "completion_date": "1937-05-26",
+                  "mio_organization_id": null,
+                  "research_cost_factor": 2.0,
+                  "research_speed_factor_at_completion": 0.17,
+                  "saved_days_used": 30.0,
+                  "slot": 4,
+                  "start_date": "1936-12-17",
+                  "start_year": 1937,
+                  "task_research_speed_factor_addition": 0.0,
+                  "technology_id": "construction2"
+                },
+                {
+                  "base_cost_points": 220.0,
+                  "bonus_patch_id": null,
+                  "completion_date": "1938-10-02",
+                  "mio_organization_id": null,
+                  "research_cost_factor": 2.0,
+                  "research_speed_factor_at_completion": 0.17,
+                  "saved_days_used": 0.0,
+                  "slot": 4,
+                  "start_date": "1937-05-27",
+                  "start_year": 1939,
+                  "task_research_speed_factor_addition": 0.0,
+                  "technology_id": "construction3"
+                }
+              ],
+              "research_family": "construction",
+              "resource_shortage_unit_days": 14194.459999999763,
+              "state_sequence": [
+                121,
+                121,
+                121
+              ],
+              "tank_equipment": 903.0980321475796,
+              "trade_civ_days": 0.0
+            },
+            {
+              "action_allocations": [
+                "balanced",
+                "balanced",
+                "land_priority"
+              ],
+              "allocation_capacity_mode": "proportional",
+              "armour_deployed": 0,
+              "building_sequence": [
+                "arms_factory",
+                "arms_factory",
+                "arms_factory"
+              ],
+              "cas": 273.1361941170219,
+              "completion_dates": [
+                "1937-02-08",
+                "1937-04-03",
+                "1937-05-27"
+              ],
+              "destroyers": 60.27619466617666,
+              "diagnostic_id": "mil_switch_land",
+              "equivalent_path_count": 1,
+              "fighters": 835.5909653466246,
+              "final_allocation_id": "land_priority",
+              "final_civ": 36,
+              "final_dockyards": 19,
+              "final_mil": 23,
+              "final_resolved_allocation": {
+                "armour": 7,
+                "cas": 2,
+                "destroyer_a": 10,
+                "destroyer_b": 9,
+                "fighter": 5,
+                "infantry": 9
+              },
+              "infantry_deployed": 31,
+              "inner_node_id": "node-8b8c2b4dd272603d",
+              "research_completed": [
+                {
+                  "base_cost_points": 220.0,
+                  "bonus_patch_id": null,
+                  "completion_date": "1937-05-26",
+                  "mio_organization_id": null,
+                  "research_cost_factor": 2.0,
+                  "research_speed_factor_at_completion": 0.17,
+                  "saved_days_used": 30.0,
+                  "slot": 4,
+                  "start_date": "1936-12-17",
+                  "start_year": 1937,
+                  "task_research_speed_factor_addition": 0.0,
+                  "technology_id": "construction2"
+                },
+                {
+                  "base_cost_points": 220.0,
+                  "bonus_patch_id": null,
+                  "completion_date": "1938-10-02",
+                  "mio_organization_id": null,
+                  "research_cost_factor": 2.0,
+                  "research_speed_factor_at_completion": 0.17,
+                  "saved_days_used": 0.0,
+                  "slot": 4,
+                  "start_date": "1937-05-27",
+                  "start_year": 1939,
+                  "task_research_speed_factor_addition": 0.0,
+                  "technology_id": "construction3"
+                }
+              ],
+              "research_family": "construction",
+              "resource_shortage_unit_days": 1099.0400000000093,
+              "state_sequence": [
+                121,
+                121,
+                121
+              ],
+              "tank_equipment": 1273.3141779809257,
+              "trade_civ_days": 0.0
+            }
+          ]
+        },
+        "task_id": "construction"
+      },
+      {
+        "result": {
+          "cache_audit": {
+            "canonical_site_state_tokens": true,
+            "completed_construction_metadata_normalized": true,
+            "equivalent_children_merged": 1944,
+            "evaluated_completed_children": 5859,
+            "force_chronology_in_signature": true,
+            "national_completion_edge_memoization": true,
+            "national_completion_reuses": 5580,
+            "national_completion_simulations": 279,
+            "production_history_digest_in_signature": false,
+            "production_line_cumulative_produced_normalized": true,
+            "represented_completed_children": 6588,
+            "represented_terminal_paths": 6318,
+            "resumable_force_continuation_in_signature": true,
+            "shared_structural_cache": false,
+            "signature_status": "CANONICAL_STREAMING_SITE_STATE_EXACT_EQUIVALENCE",
+            "signature_version": "0.4.0",
+            "signatures_computed": 5859,
+            "site_state_candidates": 5859,
+            "site_state_materializations": 4644,
+            "streaming_site_merges": 1215,
+            "streaming_site_state_deduplication": true,
+            "structural_legality_cache_hits": 702,
+            "structural_legality_cache_misses": 30,
+            "structural_transition_cache_hits": 5787,
+            "structural_transition_cache_misses": 72,
+            "unique_completed_children": 4644
+          },
+          "depth_audit": [
+            {
+              "completed_children": 27,
+              "depth": 1,
+              "generated_actions": 27,
+              "horizon_blocked": 0,
+              "merged_equivalent_children": 0,
+              "national_completion_reuses": 18,
+              "national_completion_simulations": 9,
+              "parents": 1,
+              "represented_children": 27,
+              "represented_paths": 27,
+              "site_state_candidates": 27,
+              "site_state_materializations": 27,
+              "streaming_site_merges": 0,
+              "unique_children": 27
+            },
+            {
+              "completed_children": 243,
+              "depth": 2,
+              "generated_actions": 243,
+              "horizon_blocked": 0,
+              "merged_equivalent_children": 27,
+              "national_completion_reuses": 216,
+              "national_completion_simulations": 27,
+              "parents": 27,
+              "represented_children": 243,
+              "represented_paths": 243,
+              "site_state_candidates": 243,
+              "site_state_materializations": 216,
+              "streaming_site_merges": 27,
+              "unique_children": 216
+            },
+            {
+              "completed_children": 5589,
+              "depth": 3,
+              "generated_actions": 5589,
+              "horizon_blocked": 0,
+              "merged_equivalent_children": 1917,
+              "national_completion_reuses": 5346,
+              "national_completion_simulations": 243,
+              "parents": 216,
+              "represented_children": 6318,
+              "represented_paths": 6318,
+              "site_state_candidates": 5589,
+              "site_state_materializations": 4401,
+              "streaming_site_merges": 1188,
+              "unique_children": 4401
+            }
+          ],
+          "frontier_state_count": 4401,
+          "represented_frontier_paths": 6318,
+          "research_family": "machine_tools",
+          "rolling_status": "CROSS_POLICY_STRUCTURAL_CACHE_AND_CAPACITY_SCALED_ROLLING_SEARCH",
+          "rolling_version": "0.7.0",
+          "selected_rows": [
+            {
+              "action_allocations": [
+                "balanced",
+                "balanced",
+                "balanced"
+              ],
+              "allocation_capacity_mode": "proportional",
+              "armour_deployed": 0,
+              "building_sequence": [
+                "industrial_complex",
+                "industrial_complex",
+                "industrial_complex"
+              ],
+              "cas": 423.02662491590337,
+              "completion_dates": [
+                "1937-03-06",
+                "1937-05-25",
+                "1937-08-13"
+              ],
+              "destroyers": 69.83952653333715,
+              "diagnostic_id": "triple_civ_balanced",
+              "equivalent_path_count": 1,
+              "fighters": 962.1071820945245,
+              "final_allocation_id": "balanced",
+              "final_civ": 39,
+              "final_dockyards": 19,
+              "final_mil": 20,
+              "final_resolved_allocation": {
+                "armour": 6,
+                "cas": 3,
+                "destroyer_a": 10,
+                "destroyer_b": 9,
+                "fighter": 5,
+                "infantry": 6
+              },
+              "infantry_deployed": 27,
+              "inner_node_id": "node-c348bf180169eda4",
+              "research_completed": [
+                {
+                  "base_cost_points": 165.0,
+                  "bonus_patch_id": null,
+                  "completion_date": "1937-04-09",
+                  "mio_organization_id": null,
+                  "research_cost_factor": 1.5,
+                  "research_speed_factor_at_completion": 0.17,
+                  "saved_days_used": 30.0,
+                  "slot": 4,
+                  "start_date": "1936-12-17",
+                  "start_year": 1937,
+                  "task_research_speed_factor_addition": 0.0,
+                  "technology_id": "improved_machine_tools"
+                },
+                {
+                  "base_cost_points": 220.0,
+                  "bonus_patch_id": null,
+                  "completion_date": "1938-09-15",
+                  "mio_organization_id": null,
+                  "research_cost_factor": 2.0,
+                  "research_speed_factor_at_completion": 0.17,
+                  "saved_days_used": 0.0,
+                  "slot": 4,
+                  "start_date": "1937-04-10",
+                  "start_year": 1939,
+                  "task_research_speed_factor_addition": 0.0,
+                  "technology_id": "advanced_machine_tools"
+                }
+              ],
+              "research_family": "machine_tools",
+              "resource_shortage_unit_days": 3598.4600000000155,
+              "state_sequence": [
+                121,
+                121,
+                121
+              ],
+              "tank_equipment": 1526.209647021538,
+              "trade_civ_days": 0.0
+            },
+            {
+              "action_allocations": [
+                "balanced",
+                "balanced",
+                "balanced"
+              ],
+              "allocation_capacity_mode": "proportional",
+              "armour_deployed": 0,
+              "building_sequence": [
+                "arms_factory",
+                "arms_factory",
+                "arms_factory"
+              ],
+              "cas": 405.110758991203,
+              "completion_dates": [
+                "1937-02-08",
+                "1937-04-03",
+                "1937-05-27"
+              ],
+              "destroyers": 69.83952653333715,
+              "diagnostic_id": "triple_mil_balanced",
+              "equivalent_path_count": 1,
+              "fighters": 1105.185278020996,
+              "final_allocation_id": "balanced",
+              "final_civ": 36,
+              "final_dockyards": 19,
+              "final_mil": 23,
+              "final_resolved_allocation": {
+                "armour": 7,
+                "cas": 3,
+                "destroyer_a": 10,
+                "destroyer_b": 9,
+                "fighter": 6,
+                "infantry": 7
+              },
+              "infantry_deployed": 31,
+              "inner_node_id": "node-6875fec34cae1c52",
+              "research_completed": [
+                {
+                  "base_cost_points": 165.0,
+                  "bonus_patch_id": null,
+                  "completion_date": "1937-04-09",
+                  "mio_organization_id": null,
+                  "research_cost_factor": 1.5,
+                  "research_speed_factor_at_completion": 0.17,
+                  "saved_days_used": 30.0,
+                  "slot": 4,
+                  "start_date": "1936-12-17",
+                  "start_year": 1937,
+                  "task_research_speed_factor_addition": 0.0,
+                  "technology_id": "improved_machine_tools"
+                },
+                {
+                  "base_cost_points": 220.0,
+                  "bonus_patch_id": null,
+                  "completion_date": "1938-09-15",
+                  "mio_organization_id": null,
+                  "research_cost_factor": 2.0,
+                  "research_speed_factor_at_completion": 0.17,
+                  "saved_days_used": 0.0,
+                  "slot": 4,
+                  "start_date": "1937-04-10",
+                  "start_year": 1939,
+                  "task_research_speed_factor_addition": 0.0,
+                  "technology_id": "advanced_machine_tools"
+                }
+              ],
+              "research_family": "machine_tools",
+              "resource_shortage_unit_days": 6409.459999999939,
+              "state_sequence": [
+                121,
+                121,
+                121
+              ],
+              "tank_equipment": 1526.209647021538,
+              "trade_civ_days": 0.0
+            },
+            {
+              "action_allocations": [
+                "balanced",
+                "balanced",
+                "balanced"
+              ],
+              "allocation_capacity_mode": "proportional",
+              "armour_deployed": 0,
+              "building_sequence": [
+                "dockyard",
+                "dockyard",
+                "dockyard"
+              ],
+              "cas": 423.02662491590337,
+              "completion_dates": [
+                "1937-02-02",
+                "1937-03-22",
+                "1937-05-09"
+              ],
+              "destroyers": 78.06051605297154,
+              "diagnostic_id": "triple_dock_balanced",
+              "equivalent_path_count": 1,
+              "fighters": 962.1071820945245,
+              "final_allocation_id": "balanced",
+              "final_civ": 36,
+              "final_dockyards": 22,
+              "final_mil": 20,
+              "final_resolved_allocation": {
+                "armour": 6,
+                "cas": 3,
+                "destroyer_a": 11,
+                "destroyer_b": 11,
+                "fighter": 5,
+                "infantry": 6
+              },
+              "infantry_deployed": 27,
+              "inner_node_id": "node-24218657692d81d2",
+              "research_completed": [
+                {
+                  "base_cost_points": 165.0,
+                  "bonus_patch_id": null,
+                  "completion_date": "1937-04-09",
+                  "mio_organization_id": null,
+                  "research_cost_factor": 1.5,
+                  "research_speed_factor_at_completion": 0.17,
+                  "saved_days_used": 30.0,
+                  "slot": 4,
+                  "start_date": "1936-12-17",
+                  "start_year": 1937,
+                  "task_research_speed_factor_addition": 0.0,
+                  "technology_id": "improved_machine_tools"
+                },
+                {
+                  "base_cost_points": 220.0,
+                  "bonus_patch_id": null,
+                  "completion_date": "1938-09-15",
+                  "mio_organization_id": null,
+                  "research_cost_factor": 2.0,
+                  "research_speed_factor_at_completion": 0.17,
+                  "saved_days_used": 0.0,
+                  "slot": 4,
+                  "start_date": "1937-04-10",
+                  "start_year": 1939,
+                  "task_research_speed_factor_addition": 0.0,
+                  "technology_id": "advanced_machine_tools"
+                }
+              ],
+              "research_family": "machine_tools",
+              "resource_shortage_unit_days": 3598.4600000000164,
+              "state_sequence": [
+                121,
+                121,
+                121
+              ],
+              "tank_equipment": 1526.209647021538,
+              "trade_civ_days": 0.0
+            },
+            {
+              "action_allocations": [
+                "balanced",
+                "balanced",
+                "balanced"
+              ],
+              "allocation_capacity_mode": "proportional",
+              "armour_deployed": 0,
+              "building_sequence": [
+                "industrial_complex",
+                "arms_factory",
+                "dockyard"
+              ],
+              "cas": 406.38454586342704,
+              "completion_dates": [
+                "1937-03-06",
+                "1937-04-29",
+                "1937-06-16"
+              ],
+              "destroyers": 72.34463721770973,
+              "diagnostic_id": "mixed_balanced",
+              "equivalent_path_count": 1,
+              "fighters": 1095.012674527541,
+              "final_allocation_id": "balanced",
+              "final_civ": 37,
+              "final_dockyards": 20,
+              "final_mil": 21,
+              "final_resolved_allocation": {
+                "armour": 6,
+                "cas": 3,
+                "destroyer_a": 10,
+                "destroyer_b": 10,
+                "fighter": 6,
+                "infantry": 6
+              },
+              "infantry_deployed": 27,
+              "inner_node_id": "node-71ab11a40ee96462",
+              "research_completed": [
+                {
+                  "base_cost_points": 165.0,
+                  "bonus_patch_id": null,
+                  "completion_date": "1937-04-09",
+                  "mio_organization_id": null,
+                  "research_cost_factor": 1.5,
+                  "research_speed_factor_at_completion": 0.17,
+                  "saved_days_used": 30.0,
+                  "slot": 4,
+                  "start_date": "1936-12-17",
+                  "start_year": 1937,
+                  "task_research_speed_factor_addition": 0.0,
+                  "technology_id": "improved_machine_tools"
+                },
+                {
+                  "base_cost_points": 220.0,
+                  "bonus_patch_id": null,
+                  "completion_date": "1938-09-15",
+                  "mio_organization_id": null,
+                  "research_cost_factor": 2.0,
+                  "research_speed_factor_at_completion": 0.17,
+                  "saved_days_used": 0.0,
+                  "slot": 4,
+                  "start_date": "1937-04-10",
+                  "start_year": 1939,
+                  "task_research_speed_factor_addition": 0.0,
+                  "technology_id": "advanced_machine_tools"
+                }
+              ],
+              "research_family": "machine_tools",
+              "resource_shortage_unit_days": 6169.459999999948,
+              "state_sequence": [
+                121,
+                121,
+                121
+              ],
+              "tank_equipment": 1526.209647021538,
+              "trade_civ_days": 0.0
+            },
+            {
+              "action_allocations": [
+                "balanced",
+                "balanced",
+                "air_priority"
+              ],
+              "allocation_capacity_mode": "proportional",
+              "armour_deployed": 0,
+              "building_sequence": [
+                "arms_factory",
+                "arms_factory",
+                "arms_factory"
+              ],
+              "cas": 447.8522937947653,
+              "completion_dates": [
+                "1937-02-08",
+                "1937-04-03",
+                "1937-05-27"
+              ],
+              "destroyers": 69.83952653333715,
+              "diagnostic_id": "mil_switch_air",
+              "equivalent_path_count": 1,
+              "fighters": 1355.53193926187,
+              "final_allocation_id": "air_priority",
+              "final_civ": 36,
+              "final_dockyards": 19,
+              "final_mil": 23,
+              "final_resolved_allocation": {
+                "armour": 4,
+                "cas": 4,
+                "destroyer_a": 10,
+                "destroyer_b": 9,
+                "fighter": 8,
+                "infantry": 7
+              },
+              "infantry_deployed": 31,
+              "inner_node_id": "node-27d81e9c97791e29",
+              "research_completed": [
+                {
+                  "base_cost_points": 165.0,
+                  "bonus_patch_id": null,
+                  "completion_date": "1937-04-09",
+                  "mio_organization_id": null,
+                  "research_cost_factor": 1.5,
+                  "research_speed_factor_at_completion": 0.17,
+                  "saved_days_used": 30.0,
+                  "slot": 4,
+                  "start_date": "1936-12-17",
+                  "start_year": 1937,
+                  "task_research_speed_factor_addition": 0.0,
+                  "technology_id": "improved_machine_tools"
+                },
+                {
+                  "base_cost_points": 220.0,
+                  "bonus_patch_id": null,
+                  "completion_date": "1938-09-15",
+                  "mio_organization_id": null,
+                  "research_cost_factor": 2.0,
+                  "research_speed_factor_at_completion": 0.17,
+                  "saved_days_used": 0.0,
+                  "slot": 4,
+                  "start_date": "1937-04-10",
+                  "start_year": 1939,
+                  "task_research_speed_factor_addition": 0.0,
+                  "technology_id": "advanced_machine_tools"
+                }
+              ],
+              "research_family": "machine_tools",
+              "resource_shortage_unit_days": 14194.459999999763,
+              "state_sequence": [
+                121,
+                121,
+                121
+              ],
+              "tank_equipment": 1071.6950115080103,
+              "trade_civ_days": 0.0
+            },
+            {
+              "action_allocations": [
+                "balanced",
+                "balanced",
+                "land_priority"
+              ],
+              "allocation_capacity_mode": "proportional",
+              "armour_deployed": 0,
+              "building_sequence": [
+                "arms_factory",
+                "arms_factory",
+                "arms_factory"
+              ],
+              "cas": 315.358741991628,
+              "completion_dates": [
+                "1937-02-08",
+                "1937-04-03",
+                "1937-05-27"
+              ],
+              "destroyers": 69.83952653333715,
+              "diagnostic_id": "mil_switch_land",
+              "equivalent_path_count": 1,
+              "fighters": 961.2785260530442,
+              "final_allocation_id": "land_priority",
+              "final_civ": 36,
+              "final_dockyards": 19,
+              "final_mil": 23,
+              "final_resolved_allocation": {
+                "armour": 7,
+                "cas": 2,
+                "destroyer_a": 10,
+                "destroyer_b": 9,
+                "fighter": 5,
+                "infantry": 9
+              },
+              "infantry_deployed": 31,
+              "inner_node_id": "node-8b8c2b4dd272603d",
+              "research_completed": [
+                {
+                  "base_cost_points": 165.0,
+                  "bonus_patch_id": null,
+                  "completion_date": "1937-04-09",
+                  "mio_organization_id": null,
+                  "research_cost_factor": 1.5,
+                  "research_speed_factor_at_completion": 0.17,
+                  "saved_days_used": 30.0,
+                  "slot": 4,
+                  "start_date": "1936-12-17",
+                  "start_year": 1937,
+                  "task_research_speed_factor_addition": 0.0,
+                  "technology_id": "improved_machine_tools"
+                },
+                {
+                  "base_cost_points": 220.0,
+                  "bonus_patch_id": null,
+                  "completion_date": "1938-09-15",
+                  "mio_organization_id": null,
+                  "research_cost_factor": 2.0,
+                  "research_speed_factor_at_completion": 0.17,
+                  "saved_days_used": 0.0,
+                  "slot": 4,
+                  "start_date": "1937-04-10",
+                  "start_year": 1939,
+                  "task_research_speed_factor_addition": 0.0,
+                  "technology_id": "advanced_machine_tools"
+                }
+              ],
+              "research_family": "machine_tools",
+              "resource_shortage_unit_days": 1099.0400000000093,
+              "state_sequence": [
+                121,
+                121,
+                121
+              ],
+              "tank_equipment": 1526.209647021538,
+              "trade_civ_days": 0.0
+            }
+          ]
+        },
+        "task_id": "machine_tools"
+      }
+    ],
+    "status": "ISOLATED_PROCESS_POLICY_BATCH",
+    "task_count": 2,
+    "worker_count": 2
+  },
+  "matrix_checkpoint": "1939-09-03",
+  "orchestrator_version": "0.45.0",
+  "research_families": [
+    "construction",
+    "machine_tools"
+  ],
+  "rolling_depth": 3,
+  "rows": [
+    {
+      "action_allocations": [
+        "balanced",
+        "balanced",
+        "balanced"
+      ],
+      "action_history": [
+        {
+          "action_id": "research-family:construction",
+          "action_payload": {
+            "family": "construction"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "allocation_capacity_mode": "proportional",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "industrial_complex",
+        "industrial_complex",
+        "industrial_complex"
+      ],
+      "cas": 360.9911464511209,
+      "completion_dates": [
+        "1937-03-06",
+        "1937-05-25",
+        "1937-08-08"
+      ],
+      "destroyers": 60.27619466617666,
+      "diagnostic_id": "triple_civ_balanced",
+      "equivalent_path_count": 1,
+      "event_action_history": [
+        {
+          "action_id": "research-family:construction",
+          "action_payload": {
+            "family": "construction"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "event_equivalent_path_count": 1,
+      "event_future_state_signature": "eventfuture-404525b58c30cce64911d867",
+      "event_node_id": "eventnode-66402e756d0a6934",
+      "fighters": 835.6594475742135,
+      "final_allocation_id": "balanced",
+      "final_civ": 39,
+      "final_dockyards": 19,
+      "final_mil": 20,
+      "final_resolved_allocation": {
+        "armour": 6,
+        "cas": 3,
+        "destroyer_a": 10,
+        "destroyer_b": 9,
+        "fighter": 5,
+        "infantry": 6
+      },
+      "future_state_signature": "eventfuture-404525b58c30cce64911d867",
+      "infantry_deployed": 23,
+      "inner_node_id": "node-7e787f5ed39742c3",
+      "node_id": "eventnode-66402e756d0a6934/terminal-0",
+      "research_completed": [
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1937-05-26",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 30.0,
+          "slot": 4,
+          "start_date": "1936-12-17",
+          "start_year": 1937,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "construction2"
+        },
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1938-10-02",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 0.0,
+          "slot": 4,
+          "start_date": "1937-05-27",
+          "start_year": 1939,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "construction3"
+        }
+      ],
+      "research_family": "construction",
+      "resource_shortage_unit_days": 3598.4600000000155,
+      "state_sequence": [
+        121,
+        121,
+        121
+      ],
+      "tank_equipment": 1273.3141779809257,
+      "trade_civ_days": 0.0
+    },
+    {
+      "action_allocations": [
+        "balanced",
+        "balanced",
+        "balanced"
+      ],
+      "action_history": [
+        {
+          "action_id": "research-family:construction",
+          "action_payload": {
+            "family": "construction"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "allocation_capacity_mode": "proportional",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "arms_factory",
+        "arms_factory",
+        "arms_factory"
+      ],
+      "cas": 346.241971617022,
+      "completion_dates": [
+        "1937-02-08",
+        "1937-04-03",
+        "1937-05-27"
+      ],
+      "destroyers": 60.27619466617666,
+      "diagnostic_id": "triple_mil_balanced",
+      "equivalent_path_count": 1,
+      "event_action_history": [
+        {
+          "action_id": "research-family:construction",
+          "action_payload": {
+            "family": "construction"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "event_equivalent_path_count": 1,
+      "event_future_state_signature": "eventfuture-404525b58c30cce64911d867",
+      "event_node_id": "eventnode-66402e756d0a6934",
+      "fighters": 953.4479965966472,
+      "final_allocation_id": "balanced",
+      "final_civ": 36,
+      "final_dockyards": 19,
+      "final_mil": 23,
+      "final_resolved_allocation": {
+        "armour": 7,
+        "cas": 3,
+        "destroyer_a": 10,
+        "destroyer_b": 9,
+        "fighter": 6,
+        "infantry": 7
+      },
+      "future_state_signature": "eventfuture-404525b58c30cce64911d867",
+      "infantry_deployed": 31,
+      "inner_node_id": "node-6875fec34cae1c52",
+      "node_id": "eventnode-66402e756d0a6934/terminal-1",
+      "research_completed": [
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1937-05-26",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 30.0,
+          "slot": 4,
+          "start_date": "1936-12-17",
+          "start_year": 1937,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "construction2"
+        },
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1938-10-02",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 0.0,
+          "slot": 4,
+          "start_date": "1937-05-27",
+          "start_year": 1939,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "construction3"
+        }
+      ],
+      "research_family": "construction",
+      "resource_shortage_unit_days": 6409.459999999939,
+      "state_sequence": [
+        121,
+        121,
+        121
+      ],
+      "tank_equipment": 1273.3141779809257,
+      "trade_civ_days": 0.0
+    },
+    {
+      "action_allocations": [
+        "balanced",
+        "balanced",
+        "balanced"
+      ],
+      "action_history": [
+        {
+          "action_id": "research-family:construction",
+          "action_payload": {
+            "family": "construction"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "allocation_capacity_mode": "proportional",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "dockyard",
+        "dockyard",
+        "dockyard"
+      ],
+      "cas": 360.9911464511209,
+      "completion_dates": [
+        "1937-02-02",
+        "1937-03-22",
+        "1937-05-09"
+      ],
+      "destroyers": 66.99480381449823,
+      "diagnostic_id": "triple_dock_balanced",
+      "equivalent_path_count": 1,
+      "event_action_history": [
+        {
+          "action_id": "research-family:construction",
+          "action_payload": {
+            "family": "construction"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "event_equivalent_path_count": 1,
+      "event_future_state_signature": "eventfuture-404525b58c30cce64911d867",
+      "event_node_id": "eventnode-66402e756d0a6934",
+      "fighters": 835.6594475742135,
+      "final_allocation_id": "balanced",
+      "final_civ": 36,
+      "final_dockyards": 22,
+      "final_mil": 20,
+      "final_resolved_allocation": {
+        "armour": 6,
+        "cas": 3,
+        "destroyer_a": 11,
+        "destroyer_b": 11,
+        "fighter": 5,
+        "infantry": 6
+      },
+      "future_state_signature": "eventfuture-404525b58c30cce64911d867",
+      "infantry_deployed": 23,
+      "inner_node_id": "node-24218657692d81d2",
+      "node_id": "eventnode-66402e756d0a6934/terminal-2",
+      "research_completed": [
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1937-05-26",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 30.0,
+          "slot": 4,
+          "start_date": "1936-12-17",
+          "start_year": 1937,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "construction2"
+        },
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1938-10-02",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 0.0,
+          "slot": 4,
+          "start_date": "1937-05-27",
+          "start_year": 1939,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "construction3"
+        }
+      ],
+      "research_family": "construction",
+      "resource_shortage_unit_days": 3598.4600000000164,
+      "state_sequence": [
+        121,
+        121,
+        121
+      ],
+      "tank_equipment": 1273.3141779809257,
+      "trade_civ_days": 0.0
+    },
+    {
+      "action_allocations": [
+        "balanced",
+        "balanced",
+        "balanced"
+      ],
+      "action_history": [
+        {
+          "action_id": "research-family:construction",
+          "action_payload": {
+            "family": "construction"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "allocation_capacity_mode": "proportional",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "industrial_complex",
+        "arms_factory",
+        "dockyard"
+      ],
+      "cas": 347.4933964511324,
+      "completion_dates": [
+        "1937-03-06",
+        "1937-04-29",
+        "1937-06-14"
+      ],
+      "destroyers": 62.30645316957703,
+      "diagnostic_id": "mixed_balanced",
+      "equivalent_path_count": 1,
+      "event_action_history": [
+        {
+          "action_id": "research-family:construction",
+          "action_payload": {
+            "family": "construction"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "event_equivalent_path_count": 1,
+      "event_future_state_signature": "eventfuture-404525b58c30cce64911d867",
+      "event_node_id": "eventnode-66402e756d0a6934",
+      "fighters": 943.4539788242362,
+      "final_allocation_id": "balanced",
+      "final_civ": 37,
+      "final_dockyards": 20,
+      "final_mil": 21,
+      "final_resolved_allocation": {
+        "armour": 6,
+        "cas": 3,
+        "destroyer_a": 10,
+        "destroyer_b": 10,
+        "fighter": 6,
+        "infantry": 6
+      },
+      "future_state_signature": "eventfuture-404525b58c30cce64911d867",
+      "infantry_deployed": 23,
+      "inner_node_id": "node-84394a34b87694ee",
+      "node_id": "eventnode-66402e756d0a6934/terminal-3",
+      "research_completed": [
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1937-05-26",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 30.0,
+          "slot": 4,
+          "start_date": "1936-12-17",
+          "start_year": 1937,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "construction2"
+        },
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1938-10-02",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 0.0,
+          "slot": 4,
+          "start_date": "1937-05-27",
+          "start_year": 1939,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "construction3"
+        }
+      ],
+      "research_family": "construction",
+      "resource_shortage_unit_days": 6169.459999999947,
+      "state_sequence": [
+        121,
+        121,
+        121
+      ],
+      "tank_equipment": 1273.3141779809257,
+      "trade_civ_days": 0.0
+    },
+    {
+      "action_allocations": [
+        "balanced",
+        "balanced",
+        "air_priority"
+      ],
+      "action_history": [
+        {
+          "action_id": "research-family:construction",
+          "action_payload": {
+            "family": "construction"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "allocation_capacity_mode": "proportional",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "arms_factory",
+        "arms_factory",
+        "arms_factory"
+      ],
+      "cas": 380.70869411702967,
+      "completion_dates": [
+        "1937-02-08",
+        "1937-04-03",
+        "1937-05-27"
+      ],
+      "destroyers": 60.27619466617666,
+      "diagnostic_id": "mil_switch_air",
+      "equivalent_path_count": 1,
+      "event_action_history": [
+        {
+          "action_id": "research-family:construction",
+          "action_payload": {
+            "family": "construction"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "event_equivalent_path_count": 1,
+      "event_future_state_signature": "eventfuture-404525b58c30cce64911d867",
+      "event_node_id": "eventnode-66402e756d0a6934",
+      "fighters": 1157.3630497216327,
+      "final_allocation_id": "air_priority",
+      "final_civ": 36,
+      "final_dockyards": 19,
+      "final_mil": 23,
+      "final_resolved_allocation": {
+        "armour": 4,
+        "cas": 4,
+        "destroyer_a": 10,
+        "destroyer_b": 9,
+        "fighter": 8,
+        "infantry": 7
+      },
+      "future_state_signature": "eventfuture-404525b58c30cce64911d867",
+      "infantry_deployed": 28,
+      "inner_node_id": "node-27d81e9c97791e29",
+      "node_id": "eventnode-66402e756d0a6934/terminal-4",
+      "research_completed": [
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1937-05-26",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 30.0,
+          "slot": 4,
+          "start_date": "1936-12-17",
+          "start_year": 1937,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "construction2"
+        },
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1938-10-02",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 0.0,
+          "slot": 4,
+          "start_date": "1937-05-27",
+          "start_year": 1939,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "construction3"
+        }
+      ],
+      "research_family": "construction",
+      "resource_shortage_unit_days": 14194.459999999763,
+      "state_sequence": [
+        121,
+        121,
+        121
+      ],
+      "tank_equipment": 903.0980321475796,
+      "trade_civ_days": 0.0
+    },
+    {
+      "action_allocations": [
+        "balanced",
+        "balanced",
+        "land_priority"
+      ],
+      "action_history": [
+        {
+          "action_id": "research-family:construction",
+          "action_payload": {
+            "family": "construction"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "allocation_capacity_mode": "proportional",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "arms_factory",
+        "arms_factory",
+        "arms_factory"
+      ],
+      "cas": 273.1361941170219,
+      "completion_dates": [
+        "1937-02-08",
+        "1937-04-03",
+        "1937-05-27"
+      ],
+      "destroyers": 60.27619466617666,
+      "diagnostic_id": "mil_switch_land",
+      "equivalent_path_count": 1,
+      "event_action_history": [
+        {
+          "action_id": "research-family:construction",
+          "action_payload": {
+            "family": "construction"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "event_equivalent_path_count": 1,
+      "event_future_state_signature": "eventfuture-404525b58c30cce64911d867",
+      "event_node_id": "eventnode-66402e756d0a6934",
+      "fighters": 835.5909653466246,
+      "final_allocation_id": "land_priority",
+      "final_civ": 36,
+      "final_dockyards": 19,
+      "final_mil": 23,
+      "final_resolved_allocation": {
+        "armour": 7,
+        "cas": 2,
+        "destroyer_a": 10,
+        "destroyer_b": 9,
+        "fighter": 5,
+        "infantry": 9
+      },
+      "future_state_signature": "eventfuture-404525b58c30cce64911d867",
+      "infantry_deployed": 31,
+      "inner_node_id": "node-8b8c2b4dd272603d",
+      "node_id": "eventnode-66402e756d0a6934/terminal-5",
+      "research_completed": [
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1937-05-26",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 30.0,
+          "slot": 4,
+          "start_date": "1936-12-17",
+          "start_year": 1937,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "construction2"
+        },
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1938-10-02",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 0.0,
+          "slot": 4,
+          "start_date": "1937-05-27",
+          "start_year": 1939,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "construction3"
+        }
+      ],
+      "research_family": "construction",
+      "resource_shortage_unit_days": 1099.0400000000093,
+      "state_sequence": [
+        121,
+        121,
+        121
+      ],
+      "tank_equipment": 1273.3141779809257,
+      "trade_civ_days": 0.0
+    },
+    {
+      "action_allocations": [
+        "balanced",
+        "balanced",
+        "balanced"
+      ],
+      "action_history": [
+        {
+          "action_id": "research-family:machine_tools",
+          "action_payload": {
+            "family": "machine_tools"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "allocation_capacity_mode": "proportional",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "industrial_complex",
+        "industrial_complex",
+        "industrial_complex"
+      ],
+      "cas": 423.02662491590337,
+      "completion_dates": [
+        "1937-03-06",
+        "1937-05-25",
+        "1937-08-13"
+      ],
+      "destroyers": 69.83952653333715,
+      "diagnostic_id": "triple_civ_balanced",
+      "equivalent_path_count": 1,
+      "event_action_history": [
+        {
+          "action_id": "research-family:machine_tools",
+          "action_payload": {
+            "family": "machine_tools"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "event_equivalent_path_count": 1,
+      "event_future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+      "event_node_id": "eventnode-4e80124e14f00ee7",
+      "fighters": 962.1071820945245,
+      "final_allocation_id": "balanced",
+      "final_civ": 39,
+      "final_dockyards": 19,
+      "final_mil": 20,
+      "final_resolved_allocation": {
+        "armour": 6,
+        "cas": 3,
+        "destroyer_a": 10,
+        "destroyer_b": 9,
+        "fighter": 5,
+        "infantry": 6
+      },
+      "future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+      "infantry_deployed": 27,
+      "inner_node_id": "node-c348bf180169eda4",
+      "node_id": "eventnode-4e80124e14f00ee7/terminal-0",
+      "research_completed": [
+        {
+          "base_cost_points": 165.0,
+          "bonus_patch_id": null,
+          "completion_date": "1937-04-09",
+          "mio_organization_id": null,
+          "research_cost_factor": 1.5,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 30.0,
+          "slot": 4,
+          "start_date": "1936-12-17",
+          "start_year": 1937,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "improved_machine_tools"
+        },
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1938-09-15",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 0.0,
+          "slot": 4,
+          "start_date": "1937-04-10",
+          "start_year": 1939,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "advanced_machine_tools"
+        }
+      ],
+      "research_family": "machine_tools",
+      "resource_shortage_unit_days": 3598.4600000000155,
+      "state_sequence": [
+        121,
+        121,
+        121
+      ],
+      "tank_equipment": 1526.209647021538,
+      "trade_civ_days": 0.0
+    },
+    {
+      "action_allocations": [
+        "balanced",
+        "balanced",
+        "balanced"
+      ],
+      "action_history": [
+        {
+          "action_id": "research-family:machine_tools",
+          "action_payload": {
+            "family": "machine_tools"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "allocation_capacity_mode": "proportional",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "arms_factory",
+        "arms_factory",
+        "arms_factory"
+      ],
+      "cas": 405.110758991203,
+      "completion_dates": [
+        "1937-02-08",
+        "1937-04-03",
+        "1937-05-27"
+      ],
+      "destroyers": 69.83952653333715,
+      "diagnostic_id": "triple_mil_balanced",
+      "equivalent_path_count": 1,
+      "event_action_history": [
+        {
+          "action_id": "research-family:machine_tools",
+          "action_payload": {
+            "family": "machine_tools"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "event_equivalent_path_count": 1,
+      "event_future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+      "event_node_id": "eventnode-4e80124e14f00ee7",
+      "fighters": 1105.185278020996,
+      "final_allocation_id": "balanced",
+      "final_civ": 36,
+      "final_dockyards": 19,
+      "final_mil": 23,
+      "final_resolved_allocation": {
+        "armour": 7,
+        "cas": 3,
+        "destroyer_a": 10,
+        "destroyer_b": 9,
+        "fighter": 6,
+        "infantry": 7
+      },
+      "future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+      "infantry_deployed": 31,
+      "inner_node_id": "node-6875fec34cae1c52",
+      "node_id": "eventnode-4e80124e14f00ee7/terminal-1",
+      "research_completed": [
+        {
+          "base_cost_points": 165.0,
+          "bonus_patch_id": null,
+          "completion_date": "1937-04-09",
+          "mio_organization_id": null,
+          "research_cost_factor": 1.5,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 30.0,
+          "slot": 4,
+          "start_date": "1936-12-17",
+          "start_year": 1937,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "improved_machine_tools"
+        },
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1938-09-15",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 0.0,
+          "slot": 4,
+          "start_date": "1937-04-10",
+          "start_year": 1939,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "advanced_machine_tools"
+        }
+      ],
+      "research_family": "machine_tools",
+      "resource_shortage_unit_days": 6409.459999999939,
+      "state_sequence": [
+        121,
+        121,
+        121
+      ],
+      "tank_equipment": 1526.209647021538,
+      "trade_civ_days": 0.0
+    },
+    {
+      "action_allocations": [
+        "balanced",
+        "balanced",
+        "balanced"
+      ],
+      "action_history": [
+        {
+          "action_id": "research-family:machine_tools",
+          "action_payload": {
+            "family": "machine_tools"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "allocation_capacity_mode": "proportional",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "dockyard",
+        "dockyard",
+        "dockyard"
+      ],
+      "cas": 423.02662491590337,
+      "completion_dates": [
+        "1937-02-02",
+        "1937-03-22",
+        "1937-05-09"
+      ],
+      "destroyers": 78.06051605297154,
+      "diagnostic_id": "triple_dock_balanced",
+      "equivalent_path_count": 1,
+      "event_action_history": [
+        {
+          "action_id": "research-family:machine_tools",
+          "action_payload": {
+            "family": "machine_tools"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "event_equivalent_path_count": 1,
+      "event_future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+      "event_node_id": "eventnode-4e80124e14f00ee7",
+      "fighters": 962.1071820945245,
+      "final_allocation_id": "balanced",
+      "final_civ": 36,
+      "final_dockyards": 22,
+      "final_mil": 20,
+      "final_resolved_allocation": {
+        "armour": 6,
+        "cas": 3,
+        "destroyer_a": 11,
+        "destroyer_b": 11,
+        "fighter": 5,
+        "infantry": 6
+      },
+      "future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+      "infantry_deployed": 27,
+      "inner_node_id": "node-24218657692d81d2",
+      "node_id": "eventnode-4e80124e14f00ee7/terminal-2",
+      "research_completed": [
+        {
+          "base_cost_points": 165.0,
+          "bonus_patch_id": null,
+          "completion_date": "1937-04-09",
+          "mio_organization_id": null,
+          "research_cost_factor": 1.5,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 30.0,
+          "slot": 4,
+          "start_date": "1936-12-17",
+          "start_year": 1937,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "improved_machine_tools"
+        },
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1938-09-15",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 0.0,
+          "slot": 4,
+          "start_date": "1937-04-10",
+          "start_year": 1939,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "advanced_machine_tools"
+        }
+      ],
+      "research_family": "machine_tools",
+      "resource_shortage_unit_days": 3598.4600000000164,
+      "state_sequence": [
+        121,
+        121,
+        121
+      ],
+      "tank_equipment": 1526.209647021538,
+      "trade_civ_days": 0.0
+    },
+    {
+      "action_allocations": [
+        "balanced",
+        "balanced",
+        "balanced"
+      ],
+      "action_history": [
+        {
+          "action_id": "research-family:machine_tools",
+          "action_payload": {
+            "family": "machine_tools"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "allocation_capacity_mode": "proportional",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "industrial_complex",
+        "arms_factory",
+        "dockyard"
+      ],
+      "cas": 406.38454586342704,
+      "completion_dates": [
+        "1937-03-06",
+        "1937-04-29",
+        "1937-06-16"
+      ],
+      "destroyers": 72.34463721770973,
+      "diagnostic_id": "mixed_balanced",
+      "equivalent_path_count": 1,
+      "event_action_history": [
+        {
+          "action_id": "research-family:machine_tools",
+          "action_payload": {
+            "family": "machine_tools"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "event_equivalent_path_count": 1,
+      "event_future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+      "event_node_id": "eventnode-4e80124e14f00ee7",
+      "fighters": 1095.012674527541,
+      "final_allocation_id": "balanced",
+      "final_civ": 37,
+      "final_dockyards": 20,
+      "final_mil": 21,
+      "final_resolved_allocation": {
+        "armour": 6,
+        "cas": 3,
+        "destroyer_a": 10,
+        "destroyer_b": 10,
+        "fighter": 6,
+        "infantry": 6
+      },
+      "future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+      "infantry_deployed": 27,
+      "inner_node_id": "node-71ab11a40ee96462",
+      "node_id": "eventnode-4e80124e14f00ee7/terminal-3",
+      "research_completed": [
+        {
+          "base_cost_points": 165.0,
+          "bonus_patch_id": null,
+          "completion_date": "1937-04-09",
+          "mio_organization_id": null,
+          "research_cost_factor": 1.5,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 30.0,
+          "slot": 4,
+          "start_date": "1936-12-17",
+          "start_year": 1937,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "improved_machine_tools"
+        },
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1938-09-15",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 0.0,
+          "slot": 4,
+          "start_date": "1937-04-10",
+          "start_year": 1939,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "advanced_machine_tools"
+        }
+      ],
+      "research_family": "machine_tools",
+      "resource_shortage_unit_days": 6169.459999999948,
+      "state_sequence": [
+        121,
+        121,
+        121
+      ],
+      "tank_equipment": 1526.209647021538,
+      "trade_civ_days": 0.0
+    },
+    {
+      "action_allocations": [
+        "balanced",
+        "balanced",
+        "air_priority"
+      ],
+      "action_history": [
+        {
+          "action_id": "research-family:machine_tools",
+          "action_payload": {
+            "family": "machine_tools"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "allocation_capacity_mode": "proportional",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "arms_factory",
+        "arms_factory",
+        "arms_factory"
+      ],
+      "cas": 447.8522937947653,
+      "completion_dates": [
+        "1937-02-08",
+        "1937-04-03",
+        "1937-05-27"
+      ],
+      "destroyers": 69.83952653333715,
+      "diagnostic_id": "mil_switch_air",
+      "equivalent_path_count": 1,
+      "event_action_history": [
+        {
+          "action_id": "research-family:machine_tools",
+          "action_payload": {
+            "family": "machine_tools"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "event_equivalent_path_count": 1,
+      "event_future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+      "event_node_id": "eventnode-4e80124e14f00ee7",
+      "fighters": 1355.53193926187,
+      "final_allocation_id": "air_priority",
+      "final_civ": 36,
+      "final_dockyards": 19,
+      "final_mil": 23,
+      "final_resolved_allocation": {
+        "armour": 4,
+        "cas": 4,
+        "destroyer_a": 10,
+        "destroyer_b": 9,
+        "fighter": 8,
+        "infantry": 7
+      },
+      "future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+      "infantry_deployed": 31,
+      "inner_node_id": "node-27d81e9c97791e29",
+      "node_id": "eventnode-4e80124e14f00ee7/terminal-4",
+      "research_completed": [
+        {
+          "base_cost_points": 165.0,
+          "bonus_patch_id": null,
+          "completion_date": "1937-04-09",
+          "mio_organization_id": null,
+          "research_cost_factor": 1.5,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 30.0,
+          "slot": 4,
+          "start_date": "1936-12-17",
+          "start_year": 1937,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "improved_machine_tools"
+        },
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1938-09-15",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 0.0,
+          "slot": 4,
+          "start_date": "1937-04-10",
+          "start_year": 1939,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "advanced_machine_tools"
+        }
+      ],
+      "research_family": "machine_tools",
+      "resource_shortage_unit_days": 14194.459999999763,
+      "state_sequence": [
+        121,
+        121,
+        121
+      ],
+      "tank_equipment": 1071.6950115080103,
+      "trade_civ_days": 0.0
+    },
+    {
+      "action_allocations": [
+        "balanced",
+        "balanced",
+        "land_priority"
+      ],
+      "action_history": [
+        {
+          "action_id": "research-family:machine_tools",
+          "action_payload": {
+            "family": "machine_tools"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "allocation_capacity_mode": "proportional",
+      "armour_deployed": 0,
+      "building_sequence": [
+        "arms_factory",
+        "arms_factory",
+        "arms_factory"
+      ],
+      "cas": 315.358741991628,
+      "completion_dates": [
+        "1937-02-08",
+        "1937-04-03",
+        "1937-05-27"
+      ],
+      "destroyers": 69.83952653333715,
+      "diagnostic_id": "mil_switch_land",
+      "equivalent_path_count": 1,
+      "event_action_history": [
+        {
+          "action_id": "research-family:machine_tools",
+          "action_payload": {
+            "family": "machine_tools"
+          },
+          "decision_date": "1936-12-17",
+          "event_kind": "research_choice"
+        }
+      ],
+      "event_equivalent_path_count": 1,
+      "event_future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+      "event_node_id": "eventnode-4e80124e14f00ee7",
+      "fighters": 961.2785260530442,
+      "final_allocation_id": "land_priority",
+      "final_civ": 36,
+      "final_dockyards": 19,
+      "final_mil": 23,
+      "final_resolved_allocation": {
+        "armour": 7,
+        "cas": 2,
+        "destroyer_a": 10,
+        "destroyer_b": 9,
+        "fighter": 5,
+        "infantry": 9
+      },
+      "future_state_signature": "eventfuture-537f4105d40fd9c20cbf5ca9",
+      "infantry_deployed": 31,
+      "inner_node_id": "node-8b8c2b4dd272603d",
+      "node_id": "eventnode-4e80124e14f00ee7/terminal-5",
+      "research_completed": [
+        {
+          "base_cost_points": 165.0,
+          "bonus_patch_id": null,
+          "completion_date": "1937-04-09",
+          "mio_organization_id": null,
+          "research_cost_factor": 1.5,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 30.0,
+          "slot": 4,
+          "start_date": "1936-12-17",
+          "start_year": 1937,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "improved_machine_tools"
+        },
+        {
+          "base_cost_points": 220.0,
+          "bonus_patch_id": null,
+          "completion_date": "1938-09-15",
+          "mio_organization_id": null,
+          "research_cost_factor": 2.0,
+          "research_speed_factor_at_completion": 0.17,
+          "saved_days_used": 0.0,
+          "slot": 4,
+          "start_date": "1937-04-10",
+          "start_year": 1939,
+          "task_research_speed_factor_addition": 0.0,
+          "technology_id": "advanced_machine_tools"
+        }
+      ],
+      "research_family": "machine_tools",
+      "resource_shortage_unit_days": 1099.0400000000093,
+      "state_sequence": [
+        121,
+        121,
+        121
+      ],
+      "tank_equipment": 1526.209647021538,
+      "trade_civ_days": 0.0
+    }
+  ],
+  "schema_version": 1,
+  "status": "CROSS_POLICY_FACTORED_BROAD_EVENT_STATE_ACCEPTANCE",
+  "terminal_metric_precision": 6
+}
+

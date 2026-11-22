@@ -1,0 +1,2709 @@
+
+
+{
+  "boundaries": [
+    "Historical Rhineland tension remains an explicit world-state fixture; the optimizer does not generate Germany/world history.",
+    "The heavy acceptance generates focuses and Free Trade timing; advisor/decision/wait generation is covered by portable/source-generation tests but excluded here to keep the regression tree bounded.",
+    "The frozen rolling acceptance uses one air-heavy research/production continuation; v0.31 can accept multiple continuation families, but the wider cross-product remains a non-regression workload.",
+    "No combat Monte Carlo is rerun at every political node; v0.30 already validated the resulting quantities against Land/Air capability tests."
+  ],
+  "continuations": {
+    "no_armour_air": {
+      "armour_mils": 0,
+      "branch": "baseline",
+      "fighter_mils": 10,
+      "infantry_mils": 4
+    }
+  },
+  "frontier_summary": [
+    {
+      "active_trade_law": "export_focus",
+      "armour_production_start": null,
+      "continuation_id": "no_armour_air",
+      "decision_date": "1936-02-05",
+      "depth": 1,
+      "factory_allocation": {
+        "armour": 0,
+        "fighter": 10,
+        "infantry": 4
+      },
+      "focuses": [
+        "ENG_a_change_in_course"
+      ],
+      "generator_ids": [
+        "focus:ENG_a_change_in_course"
+      ],
+      "key_research_completion": {
+        "range_improvements": "1936-04-11"
+      },
+      "metrics": {
+        "armour_deployed": 0.0,
+        "fighters": 266.0,
+        "final_civ": 32.0,
+        "final_political_power": 604.3,
+        "infantry_deployed": 1.0,
+        "research_completed": 4.0,
+        "research_slots": 4.0,
+        "resource_shortage_unit_days": 0.0,
+        "trade_civ_days": 0.0
+      },
+      "node_id": "rollstrat-ff0b1e69145ac4617c00",
+      "political_events": []
+    },
+    {
+      "active_trade_law": "export_focus",
+      "armour_production_start": null,
+      "continuation_id": "no_armour_air",
+      "decision_date": "1936-04-15",
+      "depth": 2,
+      "factory_allocation": {
+        "armour": 0,
+        "fighter": 10,
+        "infantry": 4
+      },
+      "focuses": [
+        "ENG_a_change_in_course",
+        "limited_rearmament_focus"
+      ],
+      "generator_ids": [
+        "focus:ENG_a_change_in_course",
+        "focus:limited_rearmament_focus"
+      ],
+      "key_research_completion": {
+        "range_improvements": "1936-04-11"
+      },
+      "metrics": {
+        "armour_deployed": 0.0,
+        "fighters": 266.0,
+        "final_civ": 36.0,
+        "final_political_power": 534.3,
+        "infantry_deployed": 1.0,
+        "research_completed": 4.0,
+        "research_slots": 4.0,
+        "resource_shortage_unit_days": 0.0,
+        "trade_civ_days": 0.0
+      },
+      "node_id": "rollstrat-5a62e2b6f75d73666b01",
+      "political_events": []
+    },
+    {
+      "active_trade_law": "export_focus",
+      "armour_production_start": null,
+      "continuation_id": "no_armour_air",
+      "decision_date": "1936-10-07",
+      "depth": 4,
+      "factory_allocation": {
+        "armour": 0,
+        "fighter": 10,
+        "infantry": 4
+      },
+      "focuses": [
+        "limited_rearmament_focus",
+        "shadow_scheme_focus",
+        "uk_industrial_focus",
+        "uk_extra_tech_slot"
+      ],
+      "generator_ids": [
+        "focus:limited_rearmament_focus",
+        "focus:shadow_scheme_focus",
+        "focus:uk_industrial_focus",
+        "focus:uk_extra_tech_slot"
+      ],
+      "key_research_completion": {
+        "range_improvements": "1936-04-11"
+      },
+      "metrics": {
+        "armour_deployed": 0.0,
+        "fighters": 266.0,
+        "final_civ": 36.0,
+        "final_political_power": 310.1,
+        "infantry_deployed": 1.0,
+        "research_completed": 4.0,
+        "research_slots": 5.0,
+        "resource_shortage_unit_days": 0.0,
+        "trade_civ_days": 0.0
+      },
+      "node_id": "rollstrat-145577d08208c2f9887a",
+      "political_events": []
+    }
+  ],
+  "game_version": "1.19.2",
+  "orchestrator_version": "0.31.0",
+  "result": {
+    "archive": [
+      {
+        "continuation_id": "no_armour_air",
+        "decision_date": "1936-01-01",
+        "depth": 0,
+        "future_signature": "future-70837ee1700da0b41697e97a|continuation=no_armour_air",
+        "node_id": "rollstrat-2a0779b75cbf35639146",
+        "plan_fingerprint": "plan-9c619640909630940be5b057",
+        "plan_id": "uk-1936-rolling-strategic-base",
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "fighters": 266.0,
+          "final_civ": 32.0,
+          "final_political_power": 590.1,
+          "infantry_deployed": 1.0,
+          "research_completed": 4.0,
+          "research_slots": 4.0,
+          "resource_shortage_unit_days": 0.0,
+          "trade_civ_days": 0.0
+        },
+        "search_action_ids": [],
+        "search_generator_ids": [],
+        "strategic_evaluation_fingerprint": "planeval-ad138b8e459457c25162c0c2"
+      },
+      {
+        "continuation_id": "no_armour_air",
+        "decision_date": "1936-02-05",
+        "depth": 1,
+        "future_signature": "future-8f18fee5ef9e1ab1d90373ce|continuation=no_armour_air",
+        "node_id": "rollstrat-ff0b1e69145ac4617c00",
+        "plan_fingerprint": "plan-90661a298a02bb6807c42f09",
+        "plan_id": "uk-1936-rolling-strategic-base__01-focus-ENG_a_change_in_course",
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "fighters": 266.0,
+          "final_civ": 32.0,
+          "final_political_power": 604.3,
+          "infantry_deployed": 1.0,
+          "research_completed": 4.0,
+          "research_slots": 4.0,
+          "resource_shortage_unit_days": 0.0,
+          "trade_civ_days": 0.0
+        },
+        "search_action_ids": [
+          "search-d01-focus-ENG_a_change_in_course"
+        ],
+        "search_generator_ids": [
+          "focus:ENG_a_change_in_course"
+        ],
+        "strategic_evaluation_fingerprint": "planeval-5bb7ece12e12f34f6ed3b839"
+      },
+      {
+        "continuation_id": "no_armour_air",
+        "decision_date": "1936-03-11",
+        "depth": 1,
+        "future_signature": "future-8a83eab5cfc9e86d303a4b79|continuation=no_armour_air",
+        "node_id": "rollstrat-4ad47b6555f03e57c97f",
+        "plan_fingerprint": "plan-81ecdbe4378e619fdf5ef0e7",
+        "plan_id": "uk-1936-rolling-strategic-base__01-focus-limited_rearmament_focus",
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "fighters": 266.0,
+          "final_civ": 36.0,
+          "final_political_power": 520.1,
+          "infantry_deployed": 1.0,
+          "research_completed": 4.0,
+          "research_slots": 4.0,
+          "resource_shortage_unit_days": 0.0,
+          "trade_civ_days": 0.0
+        },
+        "search_action_ids": [
+          "search-d01-focus-limited_rearmament_focus"
+        ],
+        "search_generator_ids": [
+          "focus:limited_rearmament_focus"
+        ],
+        "strategic_evaluation_fingerprint": "planeval-c95ff19dff08cd394d7cdc1f"
+      },
+      {
+        "continuation_id": "no_armour_air",
+        "decision_date": "1936-04-15",
+        "depth": 2,
+        "future_signature": "future-73edd606188f6098f3d0a859|continuation=no_armour_air",
+        "node_id": "rollstrat-0c3f8709690d349332cb",
+        "plan_fingerprint": "plan-457da1bc36c5906c86126490",
+        "plan_id": "uk-1936-rolling-strategic-base__01-focus-limited_rearmament_focus__02-focus-ENG_a_change_in_course",
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "fighters": 266.0,
+          "final_civ": 36.0,
+          "final_political_power": 520.3,
+          "infantry_deployed": 1.0,
+          "research_completed": 4.0,
+          "research_slots": 4.0,
+          "resource_shortage_unit_days": 0.0,
+          "trade_civ_days": 0.0
+        },
+        "search_action_ids": [
+          "search-d01-focus-limited_rearmament_focus",
+          "search-d02-focus-ENG_a_change_in_course"
+        ],
+        "search_generator_ids": [
+          "focus:limited_rearmament_focus",
+          "focus:ENG_a_change_in_course"
+        ],
+        "strategic_evaluation_fingerprint": "planeval-ce02820c56f0bc32297c1536"
+      },
+      {
+        "continuation_id": "no_armour_air",
+        "decision_date": "1936-05-20",
+        "depth": 2,
+        "future_signature": "future-8a53f1a0228a872b41a9fc5d|continuation=no_armour_air",
+        "node_id": "rollstrat-318749c9106b4abaf9c8",
+        "plan_fingerprint": "plan-7f52d9ad48bc53a0ad550599",
+        "plan_id": "uk-1936-rolling-strategic-base__01-focus-limited_rearmament_focus__02-focus-shadow_scheme_focus",
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "fighters": 266.0,
+          "final_civ": 36.0,
+          "final_political_power": 450.1,
+          "infantry_deployed": 1.0,
+          "research_completed": 4.0,
+          "research_slots": 4.0,
+          "resource_shortage_unit_days": 0.0,
+          "trade_civ_days": 0.0
+        },
+        "search_action_ids": [
+          "search-d01-focus-limited_rearmament_focus",
+          "search-d02-focus-shadow_scheme_focus"
+        ],
+        "search_generator_ids": [
+          "focus:limited_rearmament_focus",
+          "focus:shadow_scheme_focus"
+        ],
+        "strategic_evaluation_fingerprint": "planeval-c7438b6327f9d7e68af4b4af"
+      },
+      {
+        "continuation_id": "no_armour_air",
+        "decision_date": "1936-04-15",
+        "depth": 2,
+        "future_signature": "future-73edd606188f6098f3d0a859|continuation=no_armour_air",
+        "node_id": "rollstrat-5a62e2b6f75d73666b01",
+        "plan_fingerprint": "plan-9495a61b417d8600c554a391",
+        "plan_id": "uk-1936-rolling-strategic-base__01-focus-ENG_a_change_in_course__02-focus-limited_rearmament_focus",
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "fighters": 266.0,
+          "final_civ": 36.0,
+          "final_political_power": 534.3,
+          "infantry_deployed": 1.0,
+          "research_completed": 4.0,
+          "research_slots": 4.0,
+          "resource_shortage_unit_days": 0.0,
+          "trade_civ_days": 0.0
+        },
+        "search_action_ids": [
+          "search-d01-focus-ENG_a_change_in_course",
+          "search-d02-focus-limited_rearmament_focus"
+        ],
+        "search_generator_ids": [
+          "focus:ENG_a_change_in_course",
+          "focus:limited_rearmament_focus"
+        ],
+        "strategic_evaluation_fingerprint": "planeval-e1fc569057b5fe58cecf1586"
+      },
+      {
+        "continuation_id": "no_armour_air",
+        "decision_date": "1936-05-20",
+        "depth": 3,
+        "future_signature": "future-b0ea77d3804b253e10d50b1d|continuation=no_armour_air",
+        "node_id": "rollstrat-e158d445e0e49971283b",
+        "plan_fingerprint": "plan-8e8ecd5da0f0b7ff4b0df19c",
+        "plan_id": "uk-1936-rolling-strategic-base__01-focus-limited_rearmament_focus__02-focus-shadow_scheme_focus__03-law-free_trade",
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "fighters": 255.0,
+          "final_civ": 36.0,
+          "final_political_power": 300.1,
+          "infantry_deployed": 1.0,
+          "research_completed": 4.0,
+          "research_slots": 4.0,
+          "resource_shortage_unit_days": 1168.66,
+          "trade_civ_days": 0.0
+        },
+        "search_action_ids": [
+          "search-d01-focus-limited_rearmament_focus",
+          "search-d02-focus-shadow_scheme_focus",
+          "search-d03-law-free_trade"
+        ],
+        "search_generator_ids": [
+          "focus:limited_rearmament_focus",
+          "focus:shadow_scheme_focus",
+          "law:free_trade"
+        ],
+        "strategic_evaluation_fingerprint": "planeval-b7d16a99ee6103a273fd1994"
+      },
+      {
+        "continuation_id": "no_armour_air",
+        "decision_date": "1936-06-24",
+        "depth": 3,
+        "future_signature": "future-706ccd1a7a2019c732762e1a|continuation=no_armour_air",
+        "node_id": "rollstrat-7732fdb92b3b0522ae84",
+        "plan_fingerprint": "plan-930416905da7cbaf4c934eb1",
+        "plan_id": "uk-1936-rolling-strategic-base__01-focus-limited_rearmament_focus__02-focus-shadow_scheme_focus__03-focus-ENG_a_change_in_course",
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "fighters": 266.0,
+          "final_civ": 36.0,
+          "final_political_power": 436.3,
+          "infantry_deployed": 1.0,
+          "research_completed": 4.0,
+          "research_slots": 4.0,
+          "resource_shortage_unit_days": 0.0,
+          "trade_civ_days": 0.0
+        },
+        "search_action_ids": [
+          "search-d01-focus-limited_rearmament_focus",
+          "search-d02-focus-shadow_scheme_focus",
+          "search-d03-focus-ENG_a_change_in_course"
+        ],
+        "search_generator_ids": [
+          "focus:limited_rearmament_focus",
+          "focus:shadow_scheme_focus",
+          "focus:ENG_a_change_in_course"
+        ],
+        "strategic_evaluation_fingerprint": "planeval-5b7aeec23956c13aaf48f40a"
+      },
+      {
+        "continuation_id": "no_armour_air",
+        "decision_date": "1936-07-29",
+        "depth": 3,
+        "future_signature": "future-bf0fd800317ae45562d5d9ce|continuation=no_armour_air",
+        "node_id": "rollstrat-d525bc97c9d17e4a2558",
+        "plan_fingerprint": "plan-7a9c0c187b33f3b84a868489",
+        "plan_id": "uk-1936-rolling-strategic-base__01-focus-limited_rearmament_focus__02-focus-shadow_scheme_focus__03-focus-uk_industrial_focus",
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "fighters": 266.0,
+          "final_civ": 36.0,
+          "final_political_power": 380.1,
+          "infantry_deployed": 1.0,
+          "research_completed": 4.0,
+          "research_slots": 4.0,
+          "resource_shortage_unit_days": 0.0,
+          "trade_civ_days": 0.0
+        },
+        "search_action_ids": [
+          "search-d01-focus-limited_rearmament_focus",
+          "search-d02-focus-shadow_scheme_focus",
+          "search-d03-focus-uk_industrial_focus"
+        ],
+        "search_generator_ids": [
+          "focus:limited_rearmament_focus",
+          "focus:shadow_scheme_focus",
+          "focus:uk_industrial_focus"
+        ],
+        "strategic_evaluation_fingerprint": "planeval-611955c8fd87749e559a31bd"
+      },
+      {
+        "continuation_id": "no_armour_air",
+        "decision_date": "1936-06-24",
+        "depth": 3,
+        "future_signature": "future-706ccd1a7a2019c732762e1a|continuation=no_armour_air",
+        "node_id": "rollstrat-9ed1c1f634d480bb344a",
+        "plan_fingerprint": "plan-c706b379f936606cc2e3091e",
+        "plan_id": "uk-1936-rolling-strategic-base__01-focus-ENG_a_change_in_course__02-focus-limited_rearmament_focus__03-focus-shadow_scheme_focus",
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "fighters": 266.0,
+          "final_civ": 36.0,
+          "final_political_power": 464.3,
+          "infantry_deployed": 1.0,
+          "research_completed": 4.0,
+          "research_slots": 4.0,
+          "resource_shortage_unit_days": 0.0,
+          "trade_civ_days": 0.0
+        },
+        "search_action_ids": [
+          "search-d01-focus-ENG_a_change_in_course",
+          "search-d02-focus-limited_rearmament_focus",
+          "search-d03-focus-shadow_scheme_focus"
+        ],
+        "search_generator_ids": [
+          "focus:ENG_a_change_in_course",
+          "focus:limited_rearmament_focus",
+          "focus:shadow_scheme_focus"
+        ],
+        "strategic_evaluation_fingerprint": "planeval-a4ea888dac125b210f0444e6"
+      },
+      {
+        "continuation_id": "no_armour_air",
+        "decision_date": "1936-07-29",
+        "depth": 4,
+        "future_signature": "future-b1fc150b447bc6415b6e4d12|continuation=no_armour_air",
+        "node_id": "rollstrat-0121f250a7f4f252ecae",
+        "plan_fingerprint": "plan-b841859e39d86ce5b3a4666d",
+        "plan_id": "uk-1936-rolling-strategic-base__01-focus-limited_rearmament_focus__02-focus-shadow_scheme_focus__03-focus-uk_industrial_focus__04-law-free_trade",
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "fighters": 260.0,
+          "final_civ": 36.0,
+          "final_political_power": 230.1,
+          "infantry_deployed": 1.0,
+          "research_completed": 4.0,
+          "research_slots": 4.0,
+          "resource_shortage_unit_days": 592.56,
+          "trade_civ_days": 0.0
+        },
+        "search_action_ids": [
+          "search-d01-focus-limited_rearmament_focus",
+          "search-d02-focus-shadow_scheme_focus",
+          "search-d03-focus-uk_industrial_focus",
+          "search-d04-law-free_trade"
+        ],
+        "search_generator_ids": [
+          "focus:limited_rearmament_focus",
+          "focus:shadow_scheme_focus",
+          "focus:uk_industrial_focus",
+          "law:free_trade"
+        ],
+        "strategic_evaluation_fingerprint": "planeval-65ee4fe6806cadecf92c828f"
+      },
+      {
+        "continuation_id": "no_armour_air",
+        "decision_date": "1936-09-02",
+        "depth": 4,
+        "future_signature": "future-ca491ee5fcf1c209244d7912|continuation=no_armour_air",
+        "node_id": "rollstrat-5a20442c49239018dd65",
+        "plan_fingerprint": "plan-f9397b0ce6527212dda34b1b",
+        "plan_id": "uk-1936-rolling-strategic-base__01-focus-limited_rearmament_focus__02-focus-shadow_scheme_focus__03-focus-uk_industrial_focus__04-focus-ENG_a_change_in_course",
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "fighters": 266.0,
+          "final_civ": 36.0,
+          "final_political_power": 352.3,
+          "infantry_deployed": 1.0,
+          "research_completed": 4.0,
+          "research_slots": 4.0,
+          "resource_shortage_unit_days": 0.0,
+          "trade_civ_days": 0.0
+        },
+        "search_action_ids": [
+          "search-d01-focus-limited_rearmament_focus",
+          "search-d02-focus-shadow_scheme_focus",
+          "search-d03-focus-uk_industrial_focus",
+          "search-d04-focus-ENG_a_change_in_course"
+        ],
+        "search_generator_ids": [
+          "focus:limited_rearmament_focus",
+          "focus:shadow_scheme_focus",
+          "focus:uk_industrial_focus",
+          "focus:ENG_a_change_in_course"
+        ],
+        "strategic_evaluation_fingerprint": "planeval-ebf272b372fe823a70625bc4"
+      },
+      {
+        "continuation_id": "no_armour_air",
+        "decision_date": "1936-10-07",
+        "depth": 4,
+        "future_signature": "future-ef03688733931b4d4846ab66|continuation=no_armour_air",
+        "node_id": "rollstrat-145577d08208c2f9887a",
+        "plan_fingerprint": "plan-a304dfdbc730cf5eabc2eb80",
+        "plan_id": "uk-1936-rolling-strategic-base__01-focus-limited_rearmament_focus__02-focus-shadow_scheme_focus__03-focus-uk_industrial_focus__04-focus-uk_extra_tech_slot",
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "fighters": 266.0,
+          "final_civ": 36.0,
+          "final_political_power": 310.1,
+          "infantry_deployed": 1.0,
+          "research_completed": 4.0,
+          "research_slots": 5.0,
+          "resource_shortage_unit_days": 0.0,
+          "trade_civ_days": 0.0
+        },
+        "search_action_ids": [
+          "search-d01-focus-limited_rearmament_focus",
+          "search-d02-focus-shadow_scheme_focus",
+          "search-d03-focus-uk_industrial_focus",
+          "search-d04-focus-uk_extra_tech_slot"
+        ],
+        "search_generator_ids": [
+          "focus:limited_rearmament_focus",
+          "focus:shadow_scheme_focus",
+          "focus:uk_industrial_focus",
+          "focus:uk_extra_tech_slot"
+        ],
+        "strategic_evaluation_fingerprint": "planeval-db69f86ff5370b2faf76b141"
+      },
+      {
+        "continuation_id": "no_armour_air",
+        "decision_date": "1936-06-24",
+        "depth": 4,
+        "future_signature": "future-36883f3ecf9f61aed79b04ec|continuation=no_armour_air",
+        "node_id": "rollstrat-d40002d8796ef7a5b823",
+        "plan_fingerprint": "plan-bc6bf97ddb273f7b196fd04a",
+        "plan_id": "uk-1936-rolling-strategic-base__01-focus-limited_rearmament_focus__02-focus-shadow_scheme_focus__03-law-free_trade__04-focus-ENG_a_change_in_course",
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "fighters": 255.0,
+          "final_civ": 36.0,
+          "final_political_power": 286.3,
+          "infantry_deployed": 1.0,
+          "research_completed": 4.0,
+          "research_slots": 4.0,
+          "resource_shortage_unit_days": 1168.66,
+          "trade_civ_days": 0.0
+        },
+        "search_action_ids": [
+          "search-d01-focus-limited_rearmament_focus",
+          "search-d02-focus-shadow_scheme_focus",
+          "search-d03-law-free_trade",
+          "search-d04-focus-ENG_a_change_in_course"
+        ],
+        "search_generator_ids": [
+          "focus:limited_rearmament_focus",
+          "focus:shadow_scheme_focus",
+          "law:free_trade",
+          "focus:ENG_a_change_in_course"
+        ],
+        "strategic_evaluation_fingerprint": "planeval-f3936f58f1516b07465c777c"
+      },
+      {
+        "continuation_id": "no_armour_air",
+        "decision_date": "1936-07-29",
+        "depth": 4,
+        "future_signature": "future-b1fc150b447bc6415b6e4d12|continuation=no_armour_air",
+        "node_id": "rollstrat-07f587fec60a36911ea9",
+        "plan_fingerprint": "plan-11b535d207724e39b8587f7b",
+        "plan_id": "uk-1936-rolling-strategic-base__01-focus-limited_rearmament_focus__02-focus-shadow_scheme_focus__03-law-free_trade__04-focus-uk_industrial_focus",
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "fighters": 255.0,
+          "final_civ": 36.0,
+          "final_political_power": 230.1,
+          "infantry_deployed": 1.0,
+          "research_completed": 4.0,
+          "research_slots": 4.0,
+          "resource_shortage_unit_days": 1168.66,
+          "trade_civ_days": 0.0
+        },
+        "search_action_ids": [
+          "search-d01-focus-limited_rearmament_focus",
+          "search-d02-focus-shadow_scheme_focus",
+          "search-d03-law-free_trade",
+          "search-d04-focus-uk_industrial_focus"
+        ],
+        "search_generator_ids": [
+          "focus:limited_rearmament_focus",
+          "focus:shadow_scheme_focus",
+          "law:free_trade",
+          "focus:uk_industrial_focus"
+        ],
+        "strategic_evaluation_fingerprint": "planeval-e416284f280ef8d6d0a6c252"
+      },
+      {
+        "continuation_id": "no_armour_air",
+        "decision_date": "1936-06-24",
+        "depth": 4,
+        "future_signature": "future-36883f3ecf9f61aed79b04ec|continuation=no_armour_air",
+        "node_id": "rollstrat-6ffa747d129ac8184b58",
+        "plan_fingerprint": "plan-20917f3007edd94dd5511334",
+        "plan_id": "uk-1936-rolling-strategic-base__01-focus-ENG_a_change_in_course__02-focus-limited_rearmament_focus__03-focus-shadow_scheme_focus__04-law-free_trade",
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "fighters": 258.0,
+          "final_civ": 36.0,
+          "final_political_power": 314.3,
+          "infantry_deployed": 1.0,
+          "research_completed": 4.0,
+          "research_slots": 4.0,
+          "resource_shortage_unit_days": 880.61,
+          "trade_civ_days": 0.0
+        },
+        "search_action_ids": [
+          "search-d01-focus-ENG_a_change_in_course",
+          "search-d02-focus-limited_rearmament_focus",
+          "search-d03-focus-shadow_scheme_focus",
+          "search-d04-law-free_trade"
+        ],
+        "search_generator_ids": [
+          "focus:ENG_a_change_in_course",
+          "focus:limited_rearmament_focus",
+          "focus:shadow_scheme_focus",
+          "law:free_trade"
+        ],
+        "strategic_evaluation_fingerprint": "planeval-924cbf9732dd145c7bcadbcf"
+      },
+      {
+        "continuation_id": "no_armour_air",
+        "decision_date": "1936-09-02",
+        "depth": 4,
+        "future_signature": "future-ca491ee5fcf1c209244d7912|continuation=no_armour_air",
+        "node_id": "rollstrat-251924e508f67564e2d3",
+        "plan_fingerprint": "plan-54b6be2bdf3bf10970b522f5",
+        "plan_id": "uk-1936-rolling-strategic-base__01-focus-ENG_a_change_in_course__02-focus-limited_rearmament_focus__03-focus-shadow_scheme_focus__04-focus-uk_industrial_focus",
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "fighters": 266.0,
+          "final_civ": 36.0,
+          "final_political_power": 394.3,
+          "infantry_deployed": 1.0,
+          "research_completed": 4.0,
+          "research_slots": 4.0,
+          "resource_shortage_unit_days": 0.0,
+          "trade_civ_days": 0.0
+        },
+        "search_action_ids": [
+          "search-d01-focus-ENG_a_change_in_course",
+          "search-d02-focus-limited_rearmament_focus",
+          "search-d03-focus-shadow_scheme_focus",
+          "search-d04-focus-uk_industrial_focus"
+        ],
+        "search_generator_ids": [
+          "focus:ENG_a_change_in_course",
+          "focus:limited_rearmament_focus",
+          "focus:shadow_scheme_focus",
+          "focus:uk_industrial_focus"
+        ],
+        "strategic_evaluation_fingerprint": "planeval-ad59243e669e5f89174178c5"
+      },
+      {
+        "continuation_id": "no_armour_air",
+        "decision_date": "1936-09-02",
+        "depth": 5,
+        "future_signature": "future-e41f651bcf7c96ea6bb1da01|continuation=no_armour_air",
+        "node_id": "rollstrat-e181f6446cbb95d18f20",
+        "plan_fingerprint": "plan-d5e15dc6ed5d053e147e2f09",
+        "plan_id": "uk-1936-rolling-strategic-base__01-focus-ENG_a_change_in_course__02-focus-limited_rearmament_focus__03-focus-shadow_scheme_focus__04-law-free_trade__05-focus-uk_industrial_focus",
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "fighters": 258.0,
+          "final_civ": 36.0,
+          "final_political_power": 244.3,
+          "infantry_deployed": 1.0,
+          "research_completed": 4.0,
+          "research_slots": 4.0,
+          "resource_shortage_unit_days": 880.61,
+          "trade_civ_days": 0.0
+        },
+        "search_action_ids": [
+          "search-d01-focus-ENG_a_change_in_course",
+          "search-d02-focus-limited_rearmament_focus",
+          "search-d03-focus-shadow_scheme_focus",
+          "search-d04-law-free_trade",
+          "search-d05-focus-uk_industrial_focus"
+        ],
+        "search_generator_ids": [
+          "focus:ENG_a_change_in_course",
+          "focus:limited_rearmament_focus",
+          "focus:shadow_scheme_focus",
+          "law:free_trade",
+          "focus:uk_industrial_focus"
+        ],
+        "strategic_evaluation_fingerprint": "planeval-505b830beac7eb39917d04d3"
+      },
+      {
+        "continuation_id": "no_armour_air",
+        "decision_date": "1936-09-02",
+        "depth": 5,
+        "future_signature": "future-e41f651bcf7c96ea6bb1da01|continuation=no_armour_air",
+        "node_id": "rollstrat-12d557cf3b00a31ae314",
+        "plan_fingerprint": "plan-359d16787a4ae51aa3a8f70e",
+        "plan_id": "uk-1936-rolling-strategic-base__01-focus-ENG_a_change_in_course__02-focus-limited_rearmament_focus__03-focus-shadow_scheme_focus__04-focus-uk_industrial_focus__05-law-free_trade",
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "fighters": 263.0,
+          "final_civ": 36.0,
+          "final_political_power": 244.3,
+          "infantry_deployed": 1.0,
+          "research_completed": 4.0,
+          "research_slots": 4.0,
+          "resource_shortage_unit_days": 304.51,
+          "trade_civ_days": 0.0
+        },
+        "search_action_ids": [
+          "search-d01-focus-ENG_a_change_in_course",
+          "search-d02-focus-limited_rearmament_focus",
+          "search-d03-focus-shadow_scheme_focus",
+          "search-d04-focus-uk_industrial_focus",
+          "search-d05-law-free_trade"
+        ],
+        "search_generator_ids": [
+          "focus:ENG_a_change_in_course",
+          "focus:limited_rearmament_focus",
+          "focus:shadow_scheme_focus",
+          "focus:uk_industrial_focus",
+          "law:free_trade"
+        ],
+        "strategic_evaluation_fingerprint": "planeval-cd5acb049c064281fd44462e"
+      },
+      {
+        "continuation_id": "no_armour_air",
+        "decision_date": "1936-10-07",
+        "depth": 5,
+        "future_signature": "future-9554662d891a569a96b25815|continuation=no_armour_air",
+        "node_id": "rollstrat-365750e99e660ba291f7",
+        "plan_fingerprint": "plan-3ad657cd9c18d292f09cb422",
+        "plan_id": "uk-1936-rolling-strategic-base__01-focus-limited_rearmament_focus__02-focus-shadow_scheme_focus__03-focus-uk_industrial_focus__04-focus-uk_extra_tech_slot__05-law-free_trade",
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "fighters": 266.0,
+          "final_civ": 36.0,
+          "final_political_power": 160.1,
+          "infantry_deployed": 1.0,
+          "research_completed": 4.0,
+          "research_slots": 5.0,
+          "resource_shortage_unit_days": 16.46,
+          "trade_civ_days": 0.0
+        },
+        "search_action_ids": [
+          "search-d01-focus-limited_rearmament_focus",
+          "search-d02-focus-shadow_scheme_focus",
+          "search-d03-focus-uk_industrial_focus",
+          "search-d04-focus-uk_extra_tech_slot",
+          "search-d05-law-free_trade"
+        ],
+        "search_generator_ids": [
+          "focus:limited_rearmament_focus",
+          "focus:shadow_scheme_focus",
+          "focus:uk_industrial_focus",
+          "focus:uk_extra_tech_slot",
+          "law:free_trade"
+        ],
+        "strategic_evaluation_fingerprint": "planeval-2aa76a5d7891055762a6ca8b"
+      },
+      {
+        "continuation_id": "no_armour_air",
+        "decision_date": "1936-09-02",
+        "depth": 5,
+        "future_signature": "future-e41f651bcf7c96ea6bb1da01|continuation=no_armour_air",
+        "node_id": "rollstrat-5021bb45cf2dc6d7353c",
+        "plan_fingerprint": "plan-bcb0f1fbd19bfb61c9ef27f0",
+        "plan_id": "uk-1936-rolling-strategic-base__01-focus-limited_rearmament_focus__02-focus-shadow_scheme_focus__03-focus-uk_industrial_focus__04-law-free_trade__05-focus-ENG_a_change_in_course",
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "fighters": 260.0,
+          "final_civ": 36.0,
+          "final_political_power": 202.3,
+          "infantry_deployed": 1.0,
+          "research_completed": 4.0,
+          "research_slots": 4.0,
+          "resource_shortage_unit_days": 592.56,
+          "trade_civ_days": 0.0
+        },
+        "search_action_ids": [
+          "search-d01-focus-limited_rearmament_focus",
+          "search-d02-focus-shadow_scheme_focus",
+          "search-d03-focus-uk_industrial_focus",
+          "search-d04-law-free_trade",
+          "search-d05-focus-ENG_a_change_in_course"
+        ],
+        "search_generator_ids": [
+          "focus:limited_rearmament_focus",
+          "focus:shadow_scheme_focus",
+          "focus:uk_industrial_focus",
+          "law:free_trade",
+          "focus:ENG_a_change_in_course"
+        ],
+        "strategic_evaluation_fingerprint": "planeval-42f027358218ebdbdbb104ec"
+      },
+      {
+        "continuation_id": "no_armour_air",
+        "decision_date": "1936-10-07",
+        "depth": 5,
+        "future_signature": "future-9554662d891a569a96b25815|continuation=no_armour_air",
+        "node_id": "rollstrat-501aa32ee332e1d6d15f",
+        "plan_fingerprint": "plan-c7401be4ac7f890f7a87c62d",
+        "plan_id": "uk-1936-rolling-strategic-base__01-focus-limited_rearmament_focus__02-focus-shadow_scheme_focus__03-focus-uk_industrial_focus__04-law-free_trade__05-focus-uk_extra_tech_slot",
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "fighters": 260.0,
+          "final_civ": 36.0,
+          "final_political_power": 160.1,
+          "infantry_deployed": 1.0,
+          "research_completed": 4.0,
+          "research_slots": 5.0,
+          "resource_shortage_unit_days": 592.56,
+          "trade_civ_days": 0.0
+        },
+        "search_action_ids": [
+          "search-d01-focus-limited_rearmament_focus",
+          "search-d02-focus-shadow_scheme_focus",
+          "search-d03-focus-uk_industrial_focus",
+          "search-d04-law-free_trade",
+          "search-d05-focus-uk_extra_tech_slot"
+        ],
+        "search_generator_ids": [
+          "focus:limited_rearmament_focus",
+          "focus:shadow_scheme_focus",
+          "focus:uk_industrial_focus",
+          "law:free_trade",
+          "focus:uk_extra_tech_slot"
+        ],
+        "strategic_evaluation_fingerprint": "planeval-0e38677bb5e8fad1215ce631"
+      }
+    ],
+    "boundaries": [
+      "SEARCH_OPTIMALITY_CONDITIONAL_ON_SOURCE_ACTION_ALLOWLIST_DEPTH_HORIZON_CONTINUATIONS_AND_SCENARIOS",
+      "SOURCE_GENERATED_FOCUS_LAW_ADVISOR_DECISION_ACTIONS_ARE_FAIL_CLOSED_ON_UNPROVABLE_GATES_UNLESS_EXPLICITLY_ALLOWED",
+      "WAIT_ACTIONS_ADVANCE_STRATEGIC_CHRONOLOGY_WITHOUT_STATE_MUTATION",
+      "INTERMEDIATE_DOMINANCE_REQUIRES_IDENTICAL_FUTURE_STRATEGIC_SIGNATURE_AND_CONTINUATION_FAMILY",
+      "NO_WEIGHTED_SCALAR_SCORE_PARETO_DOMINANCE_ONLY"
+    ],
+    "cache_hits": 0,
+    "completeness": "COMPLETE_WITHIN_DECLARED_BOUNDS",
+    "continuation_evaluations": 22,
+    "continuation_ids": [
+      "no_armour_air"
+    ],
+    "depth_audit": [
+      {
+        "archive_nodes": 3,
+        "continuation_evaluations": 2,
+        "depth": 1,
+        "evaluated_strategic_children": 2,
+        "generated_actions": 2,
+        "illegal_strategic_children": 0,
+        "safe_intermediate_nodes": 2,
+        "strategic_parents": 1
+      },
+      {
+        "archive_nodes": 6,
+        "continuation_evaluations": 3,
+        "depth": 2,
+        "evaluated_strategic_children": 3,
+        "generated_actions": 3,
+        "illegal_strategic_children": 0,
+        "safe_intermediate_nodes": 2,
+        "strategic_parents": 2
+      },
+      {
+        "archive_nodes": 10,
+        "continuation_evaluations": 4,
+        "depth": 3,
+        "evaluated_strategic_children": 4,
+        "generated_actions": 4,
+        "illegal_strategic_children": 0,
+        "safe_intermediate_nodes": 3,
+        "strategic_parents": 2
+      },
+      {
+        "archive_nodes": 17,
+        "continuation_evaluations": 7,
+        "depth": 4,
+        "evaluated_strategic_children": 7,
+        "generated_actions": 7,
+        "illegal_strategic_children": 0,
+        "safe_intermediate_nodes": 4,
+        "strategic_parents": 3
+      },
+      {
+        "archive_nodes": 22,
+        "continuation_evaluations": 5,
+        "depth": 5,
+        "evaluated_strategic_children": 5,
+        "generated_actions": 5,
+        "illegal_strategic_children": 0,
+        "safe_intermediate_nodes": 2,
+        "strategic_parents": 4
+      }
+    ],
+    "fingerprint": "rollstratprod-ec9a5d25d5cd241bc3a4",
+    "frontier": [
+      {
+        "continuation_id": "no_armour_air",
+        "continuation_row": {
+          "armour_deployed": 0.0,
+          "fighters": 266.0,
+          "final_civ": 32.0,
+          "final_political_power": 604.3,
+          "force_result": {
+            "demand_log": [],
+            "deployed_forces": 1,
+            "deployment_log": [
+              {
+                "date": "1936-07-12",
+                "equipment": {
+                  "artillery_equipment_1": 12.0,
+                  "infantry_equipment_1": 910.0,
+                  "support_equipment_1": 30.0
+                },
+                "manpower": 9600.0,
+                "order_id": "infantry",
+                "training_progress_days": 120.55381012887551,
+                "unit_id": "infantry#1"
+              }
+            ],
+            "end_date": "1936-10-08",
+            "final_fielded_manpower": 445620.0,
+            "final_free_manpower": 154332.88718320802,
+            "final_mobilized_recruitable_manpower": 705552.887183208,
+            "final_population": 122821469.08993232,
+            "final_stockpile": {
+              "artillery_equipment_1": 2.2902096624415815,
+              "reference-basic-fighter": 266.67486136382496
+            },
+            "final_target_recruitable_manpower": 705552.887183208,
+            "final_training_manpower": 105600.0,
+            "fingerprint": "forceledger-69d30abb6900b189261a1552",
+            "initial_population": 121406331.0,
+            "initial_target_recruitable_manpower": 697423.5693,
+            "milestones": [
+              {
+                "date": "1936-07-12",
+                "deployed_forces": 1,
+                "fielded_manpower": 445620.0,
+                "free_manpower": 151785.9591733535,
+                "training_manpower": 105600.0
+              }
+            ],
+            "policy_changes": [
+              {
+                "conscription_law": "volunteer_only",
+                "date": "1936-01-01",
+                "effective_recruitable_fraction": 0.015,
+                "mobilization_speed_factor": 0.0
+              }
+            ],
+            "queued_forces": 11,
+            "replacement_equipment_filled": {},
+            "replacement_equipment_outstanding": {},
+            "replacement_manpower_filled": 0.0,
+            "replacement_manpower_outstanding": 0.0,
+            "start_date": "1936-01-01",
+            "status": "CONTINUOUS_MANPOWER_TRAINING_REPLACEMENT_WITH_EXACT_MACRO_FLOW_HANDOFF",
+            "unstarted_forces": 0
+          },
+          "infantry_deployed": 1.0,
+          "macro_summary": {
+            "end_date": "1936-10-08",
+            "final_civ": 32,
+            "final_dockyards": 19,
+            "final_mil": 14,
+            "minimum_line_resource_factor": 1.0,
+            "resource_shortage_days": 0.0,
+            "resource_shortage_unit_days": 0.0,
+            "start_date": "1936-01-01",
+            "stockpiles": {
+              "artillery_equipment_1": 146.29020966244144,
+              "infantry_equipment_1": 2048.0629352741903,
+              "reference-basic-fighter": 266.67486136382496,
+              "support_equipment_1": 128.0039334546369
+            },
+            "trade_civ_days": 0.0
+          },
+          "program": {
+            "demand_events": [],
+            "initial_stockpile": {},
+            "macro_payload": {
+              "construction": [],
+              "consumer_goods_ratio": 0.35,
+              "end_date": "1936-10-08",
+              "fuel_consumption_per_day": 0.0,
+              "oil_for_fuel": 0.0,
+              "production_lines": [
+                {
+                  "equipment_id": "reference-basic-fighter",
+                  "factories": 10,
+                  "factory_type": "mil",
+                  "line_id": "uk-1936-rolling-strategic-base__01-focus-ENG_a_change_in_course__cont__no_armour_air-fighter-reference-basic-fighter",
+                  "resources_per_unit": {
+                    "aluminium": 3.0,
+                    "rubber": 1.0
+                  },
+                  "start_date": "1936-01-01",
+                  "unit_ic": 19.2
+                },
+                {
+                  "equipment_id": "artillery_equipment_1",
+                  "factories": 1,
+                  "factory_type": "mil",
+                  "line_id": "uk-1936-rolling-strategic-base__01-focus-ENG_a_change_in_course__cont__no_armour_air-inf-1-artillery_equipment_1",
+                  "resources_per_unit": {
+                    "steel": 2.0,
+                    "tungsten": 1.0
+                  },
+                  "start_date": "1936-01-01",
+                  "unit_ic": 3.5
+                },
+                {
+                  "equipment_id": "infantry_equipment_1",
+                  "factories": 2,
+                  "factory_type": "mil",
+                  "line_id": "uk-1936-rolling-strategic-base__01-focus-ENG_a_change_in_course__cont__no_armour_air-inf-2-infantry_equipment_1",
+                  "resources_per_unit": {
+                    "steel": 2.0
+                  },
+                  "start_date": "1936-01-01",
+                  "unit_ic": 0.5
+                },
+                {
+                  "equipment_id": "support_equipment_1",
+                  "factories": 1,
+                  "factory_type": "mil",
+                  "line_id": "uk-1936-rolling-strategic-base__01-focus-ENG_a_change_in_course__cont__no_armour_air-inf-3-support_equipment_1",
+                  "resources_per_unit": {
+                    "aluminium": 1.0,
+                    "steel": 2.0
+                  },
+                  "start_date": "1936-01-01",
+                  "unit_ic": 4.0
+                }
+              ],
+              "start_date": "1936-01-01",
+              "stockpiles": {},
+              "trade_imports": []
+            },
+            "metadata": {
+              "armour_production_start": null,
+              "continuation_id": "no_armour_air"
+            },
+            "policy_changes": [],
+            "program_id": "uk-1936-rolling-strategic-base__01-focus-ENG_a_change_in_course__cont__no_armour_air",
+            "tracked_equipment_ids": [
+              "artillery_equipment_1",
+              "infantry_equipment_1",
+              "reference-basic-fighter",
+              "support_equipment_1"
+            ],
+            "training_orders": [
+              {
+                "deployment_training_fraction": 1.0,
+                "equipment_per_force": {
+                  "artillery_equipment_1": 12.0,
+                  "infantry_equipment_1": 910.0,
+                  "support_equipment_1": 30.0
+                },
+                "manpower_per_force": 9600.0,
+                "order_id": "infantry",
+                "priority": 1,
+                "quantity": 12,
+                "start_date": "1936-01-01",
+                "training_time_days": 120.0
+              }
+            ],
+            "unlock_dates": {
+              "reference-basic-fighter": "1936-01-01"
+            }
+          },
+          "program_id": "uk-1936-rolling-strategic-base__01-focus-ENG_a_change_in_course__cont__no_armour_air",
+          "research_completed": 4.0,
+          "research_slots": 4.0,
+          "research_summary": {
+            "blocked_tasks": [],
+            "capability_unlocks": {
+              "doctrines": {},
+              "equipment": {},
+              "modules": {
+                "bomb_sights_1": "1936-09-11",
+                "drop_tanks": "1936-04-11",
+                "fuel_tanks_large": "1936-04-11",
+                "fuel_tanks_medium": "1936-04-11",
+                "fuel_tanks_small": "1936-04-11"
+              },
+              "special_projects": {},
+              "technologies": {
+                "aa_lmg": "1936-01-01",
+                "air_torpedoe_1": "1936-01-01",
+                "aircraft_construction": "1936-01-01",
+                "basic_battery": "1936-01-01",
+                "basic_cruiser_armor_scheme": "1936-01-01",
+                "basic_depth_charges": "1936-01-01",
+                "basic_dp_light_battery": "1936-01-01",
+                "basic_fire_control_system": "1936-01-01",
+                "basic_heavy_armor_scheme": "1936-01-01",
+                "basic_heavy_battery": "1936-01-01",
+                "basic_light_battery": "1936-01-01",
+                "basic_light_tank_chassis": "1936-01-01",
+                "basic_machine_tools": "1936-06-01",
+                "basic_medium_airframe": "1936-01-01",
+                "basic_naval_mines": "1936-01-01",
+                "basic_ship_hull_carrier": "1936-01-01",
+                "basic_ship_hull_cruiser": "1936-01-01",
+                "basic_ship_hull_heavy": "1936-01-01",
+                "basic_ship_hull_light": "1936-01-01",
+                "basic_small_airframe": "1936-01-01",
+                "basic_torpedo": "1936-01-01",
+                "basic_train": "1936-01-01",
+                "bba_early_transport_plane": "1936-01-01",
+                "coastal_defense_ships": "1936-01-01",
+                "construction1": "1936-07-22",
+                "early_bombs": "1936-01-01",
+                "early_ship_hull_carrier": "1936-01-01",
+                "early_ship_hull_cruiser": "1936-01-01",
+                "early_ship_hull_heavy": "1936-01-01",
+                "early_ship_hull_light": "1936-01-01",
+                "early_ship_hull_submarine": "1936-01-01",
+                "electronic_mechanical_engineering": "1936-01-01",
+                "engines_1": "1936-01-01",
+                "engines_2": "1936-01-01",
+                "fuel_refining": "1936-01-01",
+                "fuel_silos": "1936-01-01",
+                "gw_artillery": "1936-01-01",
+                "gwtank_chassis": "1936-01-01",
+                "infantry_weapons": "1936-01-01",
+                "infantry_weapons1": "1936-01-01",
+                "interwar_antiair": "1936-01-01",
+                "iw_large_airframe": "1936-01-01",
+                "iw_medium_airframe": "1936-01-01",
+                "iw_small_airframe": "1936-01-01",
+                "mechanical_computing": "1936-09-11",
+                "motorised_infantry": "1936-01-01",
+                "mtg_transport": "1936-01-01",
+                "radio": "1936-01-01",
+                "radio_detection": "1936-01-01",
+                "range_improvements": "1936-04-11",
+                "smoke_generator": "1936-01-01",
+                "sonar": "1936-01-01",
+                "submarine_mine_laying": "1936-01-01",
+                "tech_engineers": "1936-01-01",
+                "tech_recon": "1936-01-01",
+                "tech_support": "1936-01-01",
+                "tech_trucks": "1936-01-01"
+              }
+            },
+            "completed_count": 4,
+            "completed_research": [
+              {
+                "base_cost_points": 110.0,
+                "bonus_patch_id": null,
+                "completion_date": "1936-04-11",
+                "mio_organization_id": null,
+                "research_cost_factor": 1.0,
+                "research_speed_factor_at_completion": 0.08,
+                "saved_days_used": 0.0,
+                "slot": 3,
+                "start_date": "1936-01-01",
+                "start_year": 1936,
+                "task_research_speed_factor_addition": 0.0,
+                "technology_id": "range_improvements"
+              },
+              {
+                "base_cost_points": 165.0,
+                "bonus_patch_id": null,
+                "completion_date": "1936-06-01",
+                "mio_organization_id": null,
+                "research_cost_factor": 1.5,
+                "research_speed_factor_at_completion": 0.08,
+                "saved_days_used": 0.0,
+                "slot": 1,
+                "start_date": "1936-01-01",
+                "start_year": 1936,
+                "task_research_speed_factor_addition": 0.0,
+                "technology_id": "basic_machine_tools"
+              },
+              {
+                "base_cost_points": 220.0,
+                "bonus_patch_id": null,
+                "completion_date": "1936-07-22",
+                "mio_organization_id": null,
+                "research_cost_factor": 2.0,
+                "research_speed_factor_at_completion": 0.08,
+                "saved_days_used": 0.0,
+                "slot": 2,
+                "start_date": "1936-01-01",
+                "start_year": 1936,
+                "task_research_speed_factor_addition": 0.0,
+                "technology_id": "construction1"
+              },
+              {
+                "base_cost_points": 275.0,
+                "bonus_patch_id": null,
+                "completion_date": "1936-09-11",
+                "mio_organization_id": null,
+                "research_cost_factor": 2.5,
+                "research_speed_factor_at_completion": 0.08,
+                "saved_days_used": 0.0,
+                "slot": 0,
+                "start_date": "1936-01-01",
+                "start_year": null,
+                "task_research_speed_factor_addition": 0.0,
+                "technology_id": "mechanical_computing"
+              }
+            ],
+            "end_date": "1936-10-08",
+            "research_arithmetic_status": "SOURCE_INFERRED_EXECUTABLE_VALIDATION_PENDING",
+            "research_fingerprint": "timeline-33d2d7e20727e293bbf29e4c",
+            "start_date": "1936-01-01"
+          },
+          "resource_shortage_unit_days": 0.0,
+          "robust_metrics": {
+            "armour_deployed": 0.0,
+            "fighters": 266.0,
+            "final_civ": 32.0,
+            "final_political_power": 604.3,
+            "infantry_deployed": 1.0,
+            "research_completed": 4.0,
+            "research_slots": 4.0,
+            "resource_shortage_unit_days": 0.0,
+            "trade_civ_days": 0.0
+          },
+          "strategic_research_program": {
+            "metadata": {
+              "branch": "baseline",
+              "continuation_id": "no_armour_air",
+              "factory_allocation": {
+                "armour": 0,
+                "fighter": 10,
+                "infantry": 4
+              },
+              "fifth_slot": false
+            },
+            "program_id": "uk-1936-rolling-strategic-base__01-focus-ENG_a_change_in_course__cont__no_armour_air",
+            "research_program": {
+              "metadata": {
+                "continuation_id": "no_armour_air",
+                "fifth_slot": false
+              },
+              "production_policy": {
+                "armour_mils": 0,
+                "branch": "baseline",
+                "fighter_mils": 10,
+                "infantry_mils": 4
+              },
+              "program_id": "uk-1936-rolling-strategic-base__01-focus-ENG_a_change_in_course__cont__no_armour_air",
+              "research_payload": {
+                "end_date": "1936-10-08",
+                "enforce_path_prerequisites": true,
+                "tasks": [
+                  {
+                    "not_before": "1936-01-01",
+                    "slot": 0,
+                    "technology_id": "mechanical_computing"
+                  },
+                  {
+                    "not_before": "1936-01-01",
+                    "slot": 1,
+                    "technology_id": "basic_machine_tools"
+                  },
+                  {
+                    "not_before": "1936-01-01",
+                    "slot": 2,
+                    "technology_id": "construction1"
+                  },
+                  {
+                    "not_before": "1936-01-01",
+                    "slot": 3,
+                    "technology_id": "range_improvements"
+                  }
+                ]
+              },
+              "unlock_bindings": [
+                {
+                  "capability_id": "basic_small_airframe",
+                  "capability_kind": "technology",
+                  "equipment_id": "reference-basic-fighter",
+                  "start_offset_days": 0
+                }
+              ]
+            },
+            "strategic_plan": {
+              "actions": [
+                {
+                  "action_id": "opening-world-state",
+                  "date": "1936-01-01",
+                  "kind": "strategic_state",
+                  "note": null,
+                  "payload": {
+                    "add_leader_traits": [
+                      "conservative_grandee"
+                    ],
+                    "set_government": "democratic"
+                  },
+                  "provenance": "historical-scenario fixture"
+                },
+                {
+                  "action_id": "search-d01-focus-ENG_a_change_in_course",
+                  "date": "1936-01-01",
+                  "kind": "focus",
+                  "note": "source-generated focus candidate",
+                  "payload": {
+                    "expected_completion_date": "1936-02-05",
+                    "focus_id": "ENG_a_change_in_course"
+                  },
+                  "provenance": "source_generated_search"
+                },
+                {
+                  "action_id": "historical-rhineland-tension",
+                  "date": "1936-03-11",
+                  "kind": "strategic_state",
+                  "note": null,
+                  "payload": {
+                    "set_world_tension": 0.06
+                  },
+                  "provenance": "historical-world-state fixture"
+                }
+              ],
+              "constraints": [],
+              "fingerprint": "plan-90661a298a02bb6807c42f09",
+              "metadata": {},
+              "objectives": [],
+              "plan_id": "uk-1936-rolling-strategic-base__01-focus-ENG_a_change_in_course",
+              "scenario": {
+                "assumptions": [],
+                "country_request": {
+                  "country_tag": "ENG",
+                  "enabled_dlcs": [
+                    "Arms Against Tyranny",
+                    "By Blood Alone",
+                    "G\u00f6tterd\u00e4mmerung",
+                    "La R\u00e9sistance",
+                    "Man the Guns",
+                    "No Step Back",
+                    "Trial of Allegiance",
+                    "Waking the Tiger"
+                  ],
+                  "history_mode": "starting_only",
+                  "scenario_start": "1936-01-01",
+                  "target_date": "1936-01-01"
+                },
+                "country_tag": "ENG",
+                "end_date": "1936-10-08",
+                "scenario_id": "uk-1936-rolling-strategic",
+                "snapshot_dates": [],
+                "start_date": "1936-01-01"
+              },
+              "schema_version": 1
+            }
+          },
+          "strategic_summary": {
+            "active_advisors": [],
+            "active_laws": {
+              "economy": "civilian_economy",
+              "mobilization_laws": "volunteer_only",
+              "trade_laws": "export_focus"
+            },
+            "economic_events": [],
+            "final_political_power": 604.3,
+            "focus_events": [
+              {
+                "action_id": "search-d01-focus-ENG_a_change_in_course",
+                "completion_date": "1936-02-05",
+                "cost_points": 5.0,
+                "days": 35,
+                "focus_id": "ENG_a_change_in_course",
+                "start_date": "1936-01-01",
+                "status": "COMPLETED"
+              }
+            ],
+            "foregone_political_power": 0.0,
+            "political_events": [],
+            "progression_events": [],
+            "strategic_boundary_count": 31
+          },
+          "trade_civ_days": 0.0,
+          "variants": [
+            {
+              "armour_deployed": 0,
+              "fighters": 266,
+              "final_civ": 32,
+              "final_political_power": 604.3,
+              "infantry_deployed": 1,
+              "research_completed": 4,
+              "research_slots": 4,
+              "resource_shortage_unit_days": 0.0,
+              "scenario_id": "checkpoint",
+              "trade_civ_days": 0.0
+            }
+          ]
+        },
+        "decision_date": "1936-02-05",
+        "depth": 1,
+        "future_signature": "future-8f18fee5ef9e1ab1d90373ce|continuation=no_armour_air",
+        "node_id": "rollstrat-ff0b1e69145ac4617c00",
+        "plan_fingerprint": "plan-90661a298a02bb6807c42f09",
+        "plan_id": "uk-1936-rolling-strategic-base__01-focus-ENG_a_change_in_course",
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "fighters": 266.0,
+          "final_civ": 32.0,
+          "final_political_power": 604.3,
+          "infantry_deployed": 1.0,
+          "research_completed": 4.0,
+          "research_slots": 4.0,
+          "resource_shortage_unit_days": 0.0,
+          "trade_civ_days": 0.0
+        },
+        "search_action_ids": [
+          "search-d01-focus-ENG_a_change_in_course"
+        ],
+        "search_generator_ids": [
+          "focus:ENG_a_change_in_course"
+        ],
+        "strategic_evaluation_fingerprint": "planeval-5bb7ece12e12f34f6ed3b839"
+      },
+      {
+        "continuation_id": "no_armour_air",
+        "continuation_row": {
+          "armour_deployed": 0.0,
+          "fighters": 266.0,
+          "final_civ": 36.0,
+          "final_political_power": 534.3,
+          "force_result": {
+            "demand_log": [],
+            "deployed_forces": 1,
+            "deployment_log": [
+              {
+                "date": "1936-07-12",
+                "equipment": {
+                  "artillery_equipment_1": 12.0,
+                  "infantry_equipment_1": 910.0,
+                  "support_equipment_1": 30.0
+                },
+                "manpower": 9600.0,
+                "order_id": "infantry",
+                "training_progress_days": 120.55381012887551,
+                "unit_id": "infantry#1"
+              }
+            ],
+            "end_date": "1936-10-08",
+            "final_fielded_manpower": 445620.0,
+            "final_free_manpower": 154332.88718320802,
+            "final_mobilized_recruitable_manpower": 705552.887183208,
+            "final_population": 122821469.08993232,
+            "final_stockpile": {
+              "artillery_equipment_1": 2.2902096624415815,
+              "reference-basic-fighter": 266.67486136382496
+            },
+            "final_target_recruitable_manpower": 705552.887183208,
+            "final_training_manpower": 105600.0,
+            "fingerprint": "forceledger-69d30abb6900b189261a1552",
+            "initial_population": 121406331.0,
+            "initial_target_recruitable_manpower": 697423.5693,
+            "milestones": [
+              {
+                "date": "1936-07-12",
+                "deployed_forces": 1,
+                "fielded_manpower": 445620.0,
+                "free_manpower": 151785.9591733535,
+                "training_manpower": 105600.0
+              }
+            ],
+            "policy_changes": [
+              {
+                "conscription_law": "volunteer_only",
+                "date": "1936-01-01",
+                "effective_recruitable_fraction": 0.015,
+                "mobilization_speed_factor": 0.0
+              }
+            ],
+            "queued_forces": 11,
+            "replacement_equipment_filled": {},
+            "replacement_equipment_outstanding": {},
+            "replacement_manpower_filled": 0.0,
+            "replacement_manpower_outstanding": 0.0,
+            "start_date": "1936-01-01",
+            "status": "CONTINUOUS_MANPOWER_TRAINING_REPLACEMENT_WITH_EXACT_MACRO_FLOW_HANDOFF",
+            "unstarted_forces": 0
+          },
+          "infantry_deployed": 1.0,
+          "macro_summary": {
+            "end_date": "1936-10-08",
+            "final_civ": 36,
+            "final_dockyards": 19,
+            "final_mil": 14,
+            "minimum_line_resource_factor": 1.0,
+            "resource_shortage_days": 0.0,
+            "resource_shortage_unit_days": 0.0,
+            "start_date": "1936-01-01",
+            "stockpiles": {
+              "artillery_equipment_1": 146.29020966244144,
+              "infantry_equipment_1": 2048.0629352741903,
+              "reference-basic-fighter": 266.67486136382496,
+              "support_equipment_1": 128.0039334546369
+            },
+            "trade_civ_days": 0.0
+          },
+          "program": {
+            "demand_events": [],
+            "initial_stockpile": {},
+            "macro_payload": {
+              "construction": [],
+              "consumer_goods_ratio": 0.35,
+              "end_date": "1936-10-08",
+              "fuel_consumption_per_day": 0.0,
+              "oil_for_fuel": 0.0,
+              "production_lines": [
+                {
+                  "equipment_id": "reference-basic-fighter",
+                  "factories": 10,
+                  "factory_type": "mil",
+                  "line_id": "uk-1936-rolling-strategic-base__01-focus-ENG_a_change_in_course__02-focus-limited_rearmament_focus__cont__no_armour_air-fighter-reference-basic-fighter",
+                  "resources_per_unit": {
+                    "aluminium": 3.0,
+                    "rubber": 1.0
+                  },
+                  "start_date": "1936-01-01",
+                  "unit_ic": 19.2
+                },
+                {
+                  "equipment_id": "artillery_equipment_1",
+                  "factories": 1,
+                  "factory_type": "mil",
+                  "line_id": "uk-1936-rolling-strategic-base__01-focus-ENG_a_change_in_course__02-focus-limited_rearmament_focus__cont__no_armour_air-inf-1-artillery_equipment_1",
+                  "resources_per_unit": {
+                    "steel": 2.0,
+                    "tungsten": 1.0
+                  },
+                  "start_date": "1936-01-01",
+                  "unit_ic": 3.5
+                },
+                {
+                  "equipment_id": "infantry_equipment_1",
+                  "factories": 2,
+                  "factory_type": "mil",
+                  "line_id": "uk-1936-rolling-strategic-base__01-focus-ENG_a_change_in_course__02-focus-limited_rearmament_focus__cont__no_armour_air-inf-2-infantry_equipment_1",
+                  "resources_per_unit": {
+                    "steel": 2.0
+                  },
+                  "start_date": "1936-01-01",
+                  "unit_ic": 0.5
+                },
+                {
+                  "equipment_id": "support_equipment_1",
+                  "factories": 1,
+                  "factory_type": "mil",
+                  "line_id": "uk-1936-rolling-strategic-base__01-focus-ENG_a_change_in_course__02-focus-limited_rearmament_focus__cont__no_armour_air-inf-3-support_equipment_1",
+                  "resources_per_unit": {
+                    "aluminium": 1.0,
+                    "steel": 2.0
+                  },
+                  "start_date": "1936-01-01",
+                  "unit_ic": 4.0
+                }
+              ],
+              "start_date": "1936-01-01",
+              "stockpiles": {},
+              "trade_imports": []
+            },
+            "metadata": {
+              "armour_production_start": null,
+              "continuation_id": "no_armour_air"
+            },
+            "policy_changes": [],
+            "program_id": "uk-1936-rolling-strategic-base__01-focus-ENG_a_change_in_course__02-focus-limited_rearmament_focus__cont__no_armour_air",
+            "tracked_equipment_ids": [
+              "artillery_equipment_1",
+              "infantry_equipment_1",
+              "reference-basic-fighter",
+              "support_equipment_1"
+            ],
+            "training_orders": [
+              {
+                "deployment_training_fraction": 1.0,
+                "equipment_per_force": {
+                  "artillery_equipment_1": 12.0,
+                  "infantry_equipment_1": 910.0,
+                  "support_equipment_1": 30.0
+                },
+                "manpower_per_force": 9600.0,
+                "order_id": "infantry",
+                "priority": 1,
+                "quantity": 12,
+                "start_date": "1936-01-01",
+                "training_time_days": 120.0
+              }
+            ],
+            "unlock_dates": {
+              "reference-basic-fighter": "1936-01-01"
+            }
+          },
+          "program_id": "uk-1936-rolling-strategic-base__01-focus-ENG_a_change_in_course__02-focus-limited_rearmament_focus__cont__no_armour_air",
+          "research_completed": 4.0,
+          "research_slots": 4.0,
+          "research_summary": {
+            "blocked_tasks": [],
+            "capability_unlocks": {
+              "doctrines": {},
+              "equipment": {},
+              "modules": {
+                "bomb_sights_1": "1936-09-11",
+                "drop_tanks": "1936-04-11",
+                "fuel_tanks_large": "1936-04-11",
+                "fuel_tanks_medium": "1936-04-11",
+                "fuel_tanks_small": "1936-04-11"
+              },
+              "special_projects": {},
+              "technologies": {
+                "aa_lmg": "1936-01-01",
+                "air_torpedoe_1": "1936-01-01",
+                "aircraft_construction": "1936-01-01",
+                "basic_battery": "1936-01-01",
+                "basic_cruiser_armor_scheme": "1936-01-01",
+                "basic_depth_charges": "1936-01-01",
+                "basic_dp_light_battery": "1936-01-01",
+                "basic_fire_control_system": "1936-01-01",
+                "basic_heavy_armor_scheme": "1936-01-01",
+                "basic_heavy_battery": "1936-01-01",
+                "basic_light_battery": "1936-01-01",
+                "basic_light_tank_chassis": "1936-01-01",
+                "basic_machine_tools": "1936-06-01",
+                "basic_medium_airframe": "1936-01-01",
+                "basic_naval_mines": "1936-01-01",
+                "basic_ship_hull_carrier": "1936-01-01",
+                "basic_ship_hull_cruiser": "1936-01-01",
+                "basic_ship_hull_heavy": "1936-01-01",
+                "basic_ship_hull_light": "1936-01-01",
+                "basic_small_airframe": "1936-01-01",
+                "basic_torpedo": "1936-01-01",
+                "basic_train": "1936-01-01",
+                "bba_early_transport_plane": "1936-01-01",
+                "coastal_defense_ships": "1936-01-01",
+                "construction1": "1936-07-22",
+                "early_bombs": "1936-01-01",
+                "early_ship_hull_carrier": "1936-01-01",
+                "early_ship_hull_cruiser": "1936-01-01",
+                "early_ship_hull_heavy": "1936-01-01",
+                "early_ship_hull_light": "1936-01-01",
+                "early_ship_hull_submarine": "1936-01-01",
+                "electronic_mechanical_engineering": "1936-01-01",
+                "engines_1": "1936-01-01",
+                "engines_2": "1936-01-01",
+                "fuel_refining": "1936-01-01",
+                "fuel_silos": "1936-01-01",
+                "gw_artillery": "1936-01-01",
+                "gwtank_chassis": "1936-01-01",
+                "infantry_weapons": "1936-01-01",
+                "infantry_weapons1": "1936-01-01",
+                "interwar_antiair": "1936-01-01",
+                "iw_large_airframe": "1936-01-01",
+                "iw_medium_airframe": "1936-01-01",
+                "iw_small_airframe": "1936-01-01",
+                "mechanical_computing": "1936-09-11",
+                "motorised_infantry": "1936-01-01",
+                "mtg_transport": "1936-01-01",
+                "radio": "1936-01-01",
+                "radio_detection": "1936-01-01",
+                "range_improvements": "1936-04-11",
+                "smoke_generator": "1936-01-01",
+                "sonar": "1936-01-01",
+                "submarine_mine_laying": "1936-01-01",
+                "tech_engineers": "1936-01-01",
+                "tech_recon": "1936-01-01",
+                "tech_support": "1936-01-01",
+                "tech_trucks": "1936-01-01"
+              }
+            },
+            "completed_count": 4,
+            "completed_research": [
+              {
+                "base_cost_points": 110.0,
+                "bonus_patch_id": null,
+                "completion_date": "1936-04-11",
+                "mio_organization_id": null,
+                "research_cost_factor": 1.0,
+                "research_speed_factor_at_completion": 0.08,
+                "saved_days_used": 0.0,
+                "slot": 3,
+                "start_date": "1936-01-01",
+                "start_year": 1936,
+                "task_research_speed_factor_addition": 0.0,
+                "technology_id": "range_improvements"
+              },
+              {
+                "base_cost_points": 165.0,
+                "bonus_patch_id": null,
+                "completion_date": "1936-06-01",
+                "mio_organization_id": null,
+                "research_cost_factor": 1.5,
+                "research_speed_factor_at_completion": 0.08,
+                "saved_days_used": 0.0,
+                "slot": 1,
+                "start_date": "1936-01-01",
+                "start_year": 1936,
+                "task_research_speed_factor_addition": 0.0,
+                "technology_id": "basic_machine_tools"
+              },
+              {
+                "base_cost_points": 220.0,
+                "bonus_patch_id": null,
+                "completion_date": "1936-07-22",
+                "mio_organization_id": null,
+                "research_cost_factor": 2.0,
+                "research_speed_factor_at_completion": 0.08,
+                "saved_days_used": 0.0,
+                "slot": 2,
+                "start_date": "1936-01-01",
+                "start_year": 1936,
+                "task_research_speed_factor_addition": 0.0,
+                "technology_id": "construction1"
+              },
+              {
+                "base_cost_points": 275.0,
+                "bonus_patch_id": null,
+                "completion_date": "1936-09-11",
+                "mio_organization_id": null,
+                "research_cost_factor": 2.5,
+                "research_speed_factor_at_completion": 0.08,
+                "saved_days_used": 0.0,
+                "slot": 0,
+                "start_date": "1936-01-01",
+                "start_year": null,
+                "task_research_speed_factor_addition": 0.0,
+                "technology_id": "mechanical_computing"
+              }
+            ],
+            "end_date": "1936-10-08",
+            "research_arithmetic_status": "SOURCE_INFERRED_EXECUTABLE_VALIDATION_PENDING",
+            "research_fingerprint": "timeline-ef5daea998d420254c468c0c",
+            "start_date": "1936-01-01"
+          },
+          "resource_shortage_unit_days": 0.0,
+          "robust_metrics": {
+            "armour_deployed": 0.0,
+            "fighters": 266.0,
+            "final_civ": 36.0,
+            "final_political_power": 534.3,
+            "infantry_deployed": 1.0,
+            "research_completed": 4.0,
+            "research_slots": 4.0,
+            "resource_shortage_unit_days": 0.0,
+            "trade_civ_days": 0.0
+          },
+          "strategic_research_program": {
+            "metadata": {
+              "branch": "baseline",
+              "continuation_id": "no_armour_air",
+              "factory_allocation": {
+                "armour": 0,
+                "fighter": 10,
+                "infantry": 4
+              },
+              "fifth_slot": false
+            },
+            "program_id": "uk-1936-rolling-strategic-base__01-focus-ENG_a_change_in_course__02-focus-limited_rearmament_focus__cont__no_armour_air",
+            "research_program": {
+              "metadata": {
+                "continuation_id": "no_armour_air",
+                "fifth_slot": false
+              },
+              "production_policy": {
+                "armour_mils": 0,
+                "branch": "baseline",
+                "fighter_mils": 10,
+                "infantry_mils": 4
+              },
+              "program_id": "uk-1936-rolling-strategic-base__01-focus-ENG_a_change_in_course__02-focus-limited_rearmament_focus__cont__no_armour_air",
+              "research_payload": {
+                "end_date": "1936-10-08",
+                "enforce_path_prerequisites": true,
+                "tasks": [
+                  {
+                    "not_before": "1936-01-01",
+                    "slot": 0,
+                    "technology_id": "mechanical_computing"
+                  },
+                  {
+                    "not_before": "1936-01-01",
+                    "slot": 1,
+                    "technology_id": "basic_machine_tools"
+                  },
+                  {
+                    "not_before": "1936-01-01",
+                    "slot": 2,
+                    "technology_id": "construction1"
+                  },
+                  {
+                    "not_before": "1936-01-01",
+                    "slot": 3,
+                    "technology_id": "range_improvements"
+                  }
+                ]
+              },
+              "unlock_bindings": [
+                {
+                  "capability_id": "basic_small_airframe",
+                  "capability_kind": "technology",
+                  "equipment_id": "reference-basic-fighter",
+                  "start_offset_days": 0
+                }
+              ]
+            },
+            "strategic_plan": {
+              "actions": [
+                {
+                  "action_id": "opening-world-state",
+                  "date": "1936-01-01",
+                  "kind": "strategic_state",
+                  "note": null,
+                  "payload": {
+                    "add_leader_traits": [
+                      "conservative_grandee"
+                    ],
+                    "set_government": "democratic"
+                  },
+                  "provenance": "historical-scenario fixture"
+                },
+                {
+                  "action_id": "search-d01-focus-ENG_a_change_in_course",
+                  "date": "1936-01-01",
+                  "kind": "focus",
+                  "note": "source-generated focus candidate",
+                  "payload": {
+                    "expected_completion_date": "1936-02-05",
+                    "focus_id": "ENG_a_change_in_course"
+                  },
+                  "provenance": "source_generated_search"
+                },
+                {
+                  "action_id": "search-d02-focus-limited_rearmament_focus",
+                  "date": "1936-02-05",
+                  "kind": "focus",
+                  "note": "source-generated focus candidate",
+                  "payload": {
+                    "expected_completion_date": "1936-04-15",
+                    "focus_id": "limited_rearmament_focus"
+                  },
+                  "provenance": "source_generated_search"
+                },
+                {
+                  "action_id": "historical-rhineland-tension",
+                  "date": "1936-03-11",
+                  "kind": "strategic_state",
+                  "note": null,
+                  "payload": {
+                    "set_world_tension": 0.06
+                  },
+                  "provenance": "historical-world-state fixture"
+                }
+              ],
+              "constraints": [],
+              "fingerprint": "plan-9495a61b417d8600c554a391",
+              "metadata": {},
+              "objectives": [],
+              "plan_id": "uk-1936-rolling-strategic-base__01-focus-ENG_a_change_in_course__02-focus-limited_rearmament_focus",
+              "scenario": {
+                "assumptions": [],
+                "country_request": {
+                  "country_tag": "ENG",
+                  "enabled_dlcs": [
+                    "Arms Against Tyranny",
+                    "By Blood Alone",
+                    "G\u00f6tterd\u00e4mmerung",
+                    "La R\u00e9sistance",
+                    "Man the Guns",
+                    "No Step Back",
+                    "Trial of Allegiance",
+                    "Waking the Tiger"
+                  ],
+                  "history_mode": "starting_only",
+                  "scenario_start": "1936-01-01",
+                  "target_date": "1936-01-01"
+                },
+                "country_tag": "ENG",
+                "end_date": "1936-10-08",
+                "scenario_id": "uk-1936-rolling-strategic",
+                "snapshot_dates": [],
+                "start_date": "1936-01-01"
+              },
+              "schema_version": 1
+            }
+          },
+          "strategic_summary": {
+            "active_advisors": [],
+            "active_laws": {
+              "economy": "civilian_economy",
+              "mobilization_laws": "volunteer_only",
+              "trade_laws": "export_focus"
+            },
+            "economic_events": [
+              {
+                "action_id": "search-d02-focus-limited_rearmament_focus",
+                "building_id": "industrial_complex",
+                "date": "1936-04-15",
+                "delta": 2,
+                "placement_status": "AGGREGATE_EXACT_LOCATION_RANDOM_OR_UNRESOLVED",
+                "source": "common/national_focus/uk.txt",
+                "state_id": null
+              },
+              {
+                "action_id": "search-d02-focus-limited_rearmament_focus",
+                "building_id": "industrial_complex",
+                "date": "1936-04-15",
+                "delta": 2,
+                "placement_status": "AGGREGATE_EXACT_LOCATION_RANDOM_OR_UNRESOLVED",
+                "source": "common/national_focus/uk.txt",
+                "state_id": null
+              }
+            ],
+            "final_political_power": 534.3000000000013,
+            "focus_events": [
+              {
+                "action_id": "search-d01-focus-ENG_a_change_in_course",
+                "completion_date": "1936-02-05",
+                "cost_points": 5.0,
+                "days": 35,
+                "focus_id": "ENG_a_change_in_course",
+                "start_date": "1936-01-01",
+                "status": "COMPLETED"
+              },
+              {
+                "action_id": "search-d02-focus-limited_rearmament_focus",
+                "completion_date": "1936-04-15",
+                "cost_points": 10.0,
+                "days": 70,
+                "focus_id": "limited_rearmament_focus",
+                "start_date": "1936-02-05",
+                "status": "COMPLETED"
+              }
+            ],
+            "foregone_political_power": 0.0,
+            "political_events": [],
+            "progression_events": [],
+            "strategic_boundary_count": 33
+          },
+          "trade_civ_days": 0.0,
+          "variants": [
+            {
+              "armour_deployed": 0,
+              "fighters": 266,
+              "final_civ": 36,
+              "final_political_power": 534.3000000000013,
+              "infantry_deployed": 1,
+              "research_completed": 4,
+              "research_slots": 4,
+              "resource_shortage_unit_days": 0.0,
+              "scenario_id": "checkpoint",
+              "trade_civ_days": 0.0
+            }
+          ]
+        },
+        "decision_date": "1936-04-15",
+        "depth": 2,
+        "future_signature": "future-73edd606188f6098f3d0a859|continuation=no_armour_air",
+        "node_id": "rollstrat-5a62e2b6f75d73666b01",
+        "plan_fingerprint": "plan-9495a61b417d8600c554a391",
+        "plan_id": "uk-1936-rolling-strategic-base__01-focus-ENG_a_change_in_course__02-focus-limited_rearmament_focus",
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "fighters": 266.0,
+          "final_civ": 36.0,
+          "final_political_power": 534.3,
+          "infantry_deployed": 1.0,
+          "research_completed": 4.0,
+          "research_slots": 4.0,
+          "resource_shortage_unit_days": 0.0,
+          "trade_civ_days": 0.0
+        },
+        "search_action_ids": [
+          "search-d01-focus-ENG_a_change_in_course",
+          "search-d02-focus-limited_rearmament_focus"
+        ],
+        "search_generator_ids": [
+          "focus:ENG_a_change_in_course",
+          "focus:limited_rearmament_focus"
+        ],
+        "strategic_evaluation_fingerprint": "planeval-e1fc569057b5fe58cecf1586"
+      },
+      {
+        "continuation_id": "no_armour_air",
+        "continuation_row": {
+          "armour_deployed": 0.0,
+          "fighters": 266.0,
+          "final_civ": 36.0,
+          "final_political_power": 310.1,
+          "force_result": {
+            "demand_log": [],
+            "deployed_forces": 1,
+            "deployment_log": [
+              {
+                "date": "1936-07-12",
+                "equipment": {
+                  "artillery_equipment_1": 12.0,
+                  "infantry_equipment_1": 910.0,
+                  "support_equipment_1": 30.0
+                },
+                "manpower": 9600.0,
+                "order_id": "infantry",
+                "training_progress_days": 120.55381012887551,
+                "unit_id": "infantry#1"
+              }
+            ],
+            "end_date": "1936-10-08",
+            "final_fielded_manpower": 445620.0,
+            "final_free_manpower": 154332.88718320802,
+            "final_mobilized_recruitable_manpower": 705552.887183208,
+            "final_population": 122821469.08993232,
+            "final_stockpile": {
+              "artillery_equipment_1": 2.2902096624415815,
+              "reference-basic-fighter": 266.67486136382496
+            },
+            "final_target_recruitable_manpower": 705552.887183208,
+            "final_training_manpower": 105600.0,
+            "fingerprint": "forceledger-69d30abb6900b189261a1552",
+            "initial_population": 121406331.0,
+            "initial_target_recruitable_manpower": 697423.5693,
+            "milestones": [
+              {
+                "date": "1936-07-12",
+                "deployed_forces": 1,
+                "fielded_manpower": 445620.0,
+                "free_manpower": 151785.9591733535,
+                "training_manpower": 105600.0
+              }
+            ],
+            "policy_changes": [
+              {
+                "conscription_law": "volunteer_only",
+                "date": "1936-01-01",
+                "effective_recruitable_fraction": 0.015,
+                "mobilization_speed_factor": 0.0
+              }
+            ],
+            "queued_forces": 11,
+            "replacement_equipment_filled": {},
+            "replacement_equipment_outstanding": {},
+            "replacement_manpower_filled": 0.0,
+            "replacement_manpower_outstanding": 0.0,
+            "start_date": "1936-01-01",
+            "status": "CONTINUOUS_MANPOWER_TRAINING_REPLACEMENT_WITH_EXACT_MACRO_FLOW_HANDOFF",
+            "unstarted_forces": 0
+          },
+          "infantry_deployed": 1.0,
+          "macro_summary": {
+            "end_date": "1936-10-08",
+            "final_civ": 36,
+            "final_dockyards": 19,
+            "final_mil": 14,
+            "minimum_line_resource_factor": 1.0,
+            "resource_shortage_days": 0.0,
+            "resource_shortage_unit_days": 0.0,
+            "start_date": "1936-01-01",
+            "stockpiles": {
+              "artillery_equipment_1": 146.29020966244144,
+              "infantry_equipment_1": 2048.0629352741903,
+              "reference-basic-fighter": 266.67486136382496,
+              "support_equipment_1": 128.0039334546369
+            },
+            "trade_civ_days": 0.0
+          },
+          "program": {
+            "demand_events": [],
+            "initial_stockpile": {},
+            "macro_payload": {
+              "construction": [],
+              "consumer_goods_ratio": 0.35,
+              "end_date": "1936-10-08",
+              "fuel_consumption_per_day": 0.0,
+              "oil_for_fuel": 0.0,
+              "production_lines": [
+                {
+                  "equipment_id": "reference-basic-fighter",
+                  "factories": 10,
+                  "factory_type": "mil",
+                  "line_id": "uk-1936-rolling-strategic-base__01-focus-limited_rearmament_focus__02-focus-shadow_scheme_focus__03-focus-uk_industrial_focus__04-focus-uk_extra_tech_slot__cont__no_armour_air-fighter-reference-basic-fighter",
+                  "resources_per_unit": {
+                    "aluminium": 3.0,
+                    "rubber": 1.0
+                  },
+                  "start_date": "1936-01-01",
+                  "unit_ic": 19.2
+                },
+                {
+                  "equipment_id": "artillery_equipment_1",
+                  "factories": 1,
+                  "factory_type": "mil",
+                  "line_id": "uk-1936-rolling-strategic-base__01-focus-limited_rearmament_focus__02-focus-shadow_scheme_focus__03-focus-uk_industrial_focus__04-focus-uk_extra_tech_slot__cont__no_armour_air-inf-1-artillery_equipment_1",
+                  "resources_per_unit": {
+                    "steel": 2.0,
+                    "tungsten": 1.0
+                  },
+                  "start_date": "1936-01-01",
+                  "unit_ic": 3.5
+                },
+                {
+                  "equipment_id": "infantry_equipment_1",
+                  "factories": 2,
+                  "factory_type": "mil",
+                  "line_id": "uk-1936-rolling-strategic-base__01-focus-limited_rearmament_focus__02-focus-shadow_scheme_focus__03-focus-uk_industrial_focus__04-focus-uk_extra_tech_slot__cont__no_armour_air-inf-2-infantry_equipment_1",
+                  "resources_per_unit": {
+                    "steel": 2.0
+                  },
+                  "start_date": "1936-01-01",
+                  "unit_ic": 0.5
+                },
+                {
+                  "equipment_id": "support_equipment_1",
+                  "factories": 1,
+                  "factory_type": "mil",
+                  "line_id": "uk-1936-rolling-strategic-base__01-focus-limited_rearmament_focus__02-focus-shadow_scheme_focus__03-focus-uk_industrial_focus__04-focus-uk_extra_tech_slot__cont__no_armour_air-inf-3-support_equipment_1",
+                  "resources_per_unit": {
+                    "aluminium": 1.0,
+                    "steel": 2.0
+                  },
+                  "start_date": "1936-01-01",
+                  "unit_ic": 4.0
+                }
+              ],
+              "start_date": "1936-01-01",
+              "stockpiles": {},
+              "trade_imports": []
+            },
+            "metadata": {
+              "armour_production_start": null,
+              "continuation_id": "no_armour_air"
+            },
+            "policy_changes": [],
+            "program_id": "uk-1936-rolling-strategic-base__01-focus-limited_rearmament_focus__02-focus-shadow_scheme_focus__03-focus-uk_industrial_focus__04-focus-uk_extra_tech_slot__cont__no_armour_air",
+            "tracked_equipment_ids": [
+              "artillery_equipment_1",
+              "infantry_equipment_1",
+              "reference-basic-fighter",
+              "support_equipment_1"
+            ],
+            "training_orders": [
+              {
+                "deployment_training_fraction": 1.0,
+                "equipment_per_force": {
+                  "artillery_equipment_1": 12.0,
+                  "infantry_equipment_1": 910.0,
+                  "support_equipment_1": 30.0
+                },
+                "manpower_per_force": 9600.0,
+                "order_id": "infantry",
+                "priority": 1,
+                "quantity": 12,
+                "start_date": "1936-01-01",
+                "training_time_days": 120.0
+              }
+            ],
+            "unlock_dates": {
+              "reference-basic-fighter": "1936-01-01"
+            }
+          },
+          "program_id": "uk-1936-rolling-strategic-base__01-focus-limited_rearmament_focus__02-focus-shadow_scheme_focus__03-focus-uk_industrial_focus__04-focus-uk_extra_tech_slot__cont__no_armour_air",
+          "research_completed": 4.0,
+          "research_slots": 5.0,
+          "research_summary": {
+            "blocked_tasks": [
+              {
+                "missing_all": [],
+                "missing_any_of": [],
+                "reason": "not_completed_by_end",
+                "slot": 4,
+                "technology_id": "improved_depth_charges"
+              }
+            ],
+            "capability_unlocks": {
+              "doctrines": {},
+              "equipment": {},
+              "modules": {
+                "bomb_sights_1": "1936-09-11",
+                "drop_tanks": "1936-04-11",
+                "fuel_tanks_large": "1936-04-11",
+                "fuel_tanks_medium": "1936-04-11",
+                "fuel_tanks_small": "1936-04-11"
+              },
+              "special_projects": {},
+              "technologies": {
+                "aa_lmg": "1936-01-01",
+                "air_torpedoe_1": "1936-01-01",
+                "aircraft_construction": "1936-01-01",
+                "basic_battery": "1936-01-01",
+                "basic_cruiser_armor_scheme": "1936-01-01",
+                "basic_depth_charges": "1936-01-01",
+                "basic_dp_light_battery": "1936-01-01",
+                "basic_fire_control_system": "1936-01-01",
+                "basic_heavy_armor_scheme": "1936-01-01",
+                "basic_heavy_battery": "1936-01-01",
+                "basic_light_battery": "1936-01-01",
+                "basic_light_tank_chassis": "1936-01-01",
+                "basic_machine_tools": "1936-06-01",
+                "basic_medium_airframe": "1936-01-01",
+                "basic_naval_mines": "1936-01-01",
+                "basic_ship_hull_carrier": "1936-01-01",
+                "basic_ship_hull_cruiser": "1936-01-01",
+                "basic_ship_hull_heavy": "1936-01-01",
+                "basic_ship_hull_light": "1936-01-01",
+                "basic_small_airframe": "1936-01-01",
+                "basic_torpedo": "1936-01-01",
+                "basic_train": "1936-01-01",
+                "bba_early_transport_plane": "1936-01-01",
+                "coastal_defense_ships": "1936-01-01",
+                "construction1": "1936-07-22",
+                "early_bombs": "1936-01-01",
+                "early_ship_hull_carrier": "1936-01-01",
+                "early_ship_hull_cruiser": "1936-01-01",
+                "early_ship_hull_heavy": "1936-01-01",
+                "early_ship_hull_light": "1936-01-01",
+                "early_ship_hull_submarine": "1936-01-01",
+                "electronic_mechanical_engineering": "1936-01-01",
+                "engines_1": "1936-01-01",
+                "engines_2": "1936-01-01",
+                "fuel_refining": "1936-01-01",
+                "fuel_silos": "1936-01-01",
+                "gw_artillery": "1936-01-01",
+                "gwtank_chassis": "1936-01-01",
+                "infantry_weapons": "1936-01-01",
+                "infantry_weapons1": "1936-01-01",
+                "interwar_antiair": "1936-01-01",
+                "iw_large_airframe": "1936-01-01",
+                "iw_medium_airframe": "1936-01-01",
+                "iw_small_airframe": "1936-01-01",
+                "mechanical_computing": "1936-09-11",
+                "motorised_infantry": "1936-01-01",
+                "mtg_transport": "1936-01-01",
+                "radio": "1936-01-01",
+                "radio_detection": "1936-01-01",
+                "range_improvements": "1936-04-11",
+                "smoke_generator": "1936-01-01",
+                "sonar": "1936-01-01",
+                "submarine_mine_laying": "1936-01-01",
+                "tech_engineers": "1936-01-01",
+                "tech_recon": "1936-01-01",
+                "tech_support": "1936-01-01",
+                "tech_trucks": "1936-01-01"
+              }
+            },
+            "completed_count": 4,
+            "completed_research": [
+              {
+                "base_cost_points": 110.0,
+                "bonus_patch_id": null,
+                "completion_date": "1936-04-11",
+                "mio_organization_id": null,
+                "research_cost_factor": 1.0,
+                "research_speed_factor_at_completion": 0.08,
+                "saved_days_used": 0.0,
+                "slot": 3,
+                "start_date": "1936-01-01",
+                "start_year": 1936,
+                "task_research_speed_factor_addition": 0.0,
+                "technology_id": "range_improvements"
+              },
+              {
+                "base_cost_points": 165.0,
+                "bonus_patch_id": null,
+                "completion_date": "1936-06-01",
+                "mio_organization_id": null,
+                "research_cost_factor": 1.5,
+                "research_speed_factor_at_completion": 0.08,
+                "saved_days_used": 0.0,
+                "slot": 1,
+                "start_date": "1936-01-01",
+                "start_year": 1936,
+                "task_research_speed_factor_addition": 0.0,
+                "technology_id": "basic_machine_tools"
+              },
+              {
+                "base_cost_points": 220.0,
+                "bonus_patch_id": null,
+                "completion_date": "1936-07-22",
+                "mio_organization_id": null,
+                "research_cost_factor": 2.0,
+                "research_speed_factor_at_completion": 0.08,
+                "saved_days_used": 0.0,
+                "slot": 2,
+                "start_date": "1936-01-01",
+                "start_year": 1936,
+                "task_research_speed_factor_addition": 0.0,
+                "technology_id": "construction1"
+              },
+              {
+                "base_cost_points": 275.0,
+                "bonus_patch_id": null,
+                "completion_date": "1936-09-11",
+                "mio_organization_id": null,
+                "research_cost_factor": 2.5,
+                "research_speed_factor_at_completion": 0.08,
+                "saved_days_used": 0.0,
+                "slot": 0,
+                "start_date": "1936-01-01",
+                "start_year": null,
+                "task_research_speed_factor_addition": 0.0,
+                "technology_id": "mechanical_computing"
+              }
+            ],
+            "end_date": "1936-10-08",
+            "research_arithmetic_status": "SOURCE_INFERRED_EXECUTABLE_VALIDATION_PENDING",
+            "research_fingerprint": "timeline-d78637b04afff515342ce469",
+            "start_date": "1936-01-01"
+          },
+          "resource_shortage_unit_days": 0.0,
+          "robust_metrics": {
+            "armour_deployed": 0.0,
+            "fighters": 266.0,
+            "final_civ": 36.0,
+            "final_political_power": 310.1,
+            "infantry_deployed": 1.0,
+            "research_completed": 4.0,
+            "research_slots": 5.0,
+            "resource_shortage_unit_days": 0.0,
+            "trade_civ_days": 0.0
+          },
+          "strategic_research_program": {
+            "metadata": {
+              "branch": "baseline",
+              "continuation_id": "no_armour_air",
+              "factory_allocation": {
+                "armour": 0,
+                "fighter": 10,
+                "infantry": 4
+              },
+              "fifth_slot": true
+            },
+            "program_id": "uk-1936-rolling-strategic-base__01-focus-limited_rearmament_focus__02-focus-shadow_scheme_focus__03-focus-uk_industrial_focus__04-focus-uk_extra_tech_slot__cont__no_armour_air",
+            "research_program": {
+              "metadata": {
+                "continuation_id": "no_armour_air",
+                "fifth_slot": true
+              },
+              "production_policy": {
+                "armour_mils": 0,
+                "branch": "baseline",
+                "fighter_mils": 10,
+                "infantry_mils": 4
+              },
+              "program_id": "uk-1936-rolling-strategic-base__01-focus-limited_rearmament_focus__02-focus-shadow_scheme_focus__03-focus-uk_industrial_focus__04-focus-uk_extra_tech_slot__cont__no_armour_air",
+              "research_payload": {
+                "end_date": "1936-10-08",
+                "enforce_path_prerequisites": true,
+                "tasks": [
+                  {
+                    "not_before": "1936-01-01",
+                    "slot": 0,
+                    "technology_id": "mechanical_computing"
+                  },
+                  {
+                    "not_before": "1936-01-01",
+                    "slot": 1,
+                    "technology_id": "basic_machine_tools"
+                  },
+                  {
+                    "not_before": "1936-01-01",
+                    "slot": 2,
+                    "technology_id": "construction1"
+                  },
+                  {
+                    "not_before": "1936-10-07",
+                    "slot": 4,
+                    "technology_id": "improved_depth_charges"
+                  },
+                  {
+                    "not_before": "1936-01-01",
+                    "slot": 3,
+                    "technology_id": "range_improvements"
+                  }
+                ]
+              },
+              "unlock_bindings": [
+                {
+                  "capability_id": "basic_small_airframe",
+                  "capability_kind": "technology",
+                  "equipment_id": "reference-basic-fighter",
+                  "start_offset_days": 0
+                }
+              ]
+            },
+            "strategic_plan": {
+              "actions": [
+                {
+                  "action_id": "opening-world-state",
+                  "date": "1936-01-01",
+                  "kind": "strategic_state",
+                  "note": null,
+                  "payload": {
+                    "add_leader_traits": [
+                      "conservative_grandee"
+                    ],
+                    "set_government": "democratic"
+                  },
+                  "provenance": "historical-scenario fixture"
+                },
+                {
+                  "action_id": "search-d01-focus-limited_rearmament_focus",
+                  "date": "1936-01-01",
+                  "kind": "focus",
+                  "note": "source-generated focus candidate",
+                  "payload": {
+                    "expected_completion_date": "1936-03-11",
+                    "focus_id": "limited_rearmament_focus"
+                  },
+                  "provenance": "source_generated_search"
+                },
+                {
+                  "action_id": "historical-rhineland-tension",
+                  "date": "1936-03-11",
+                  "kind": "strategic_state",
+                  "note": null,
+                  "payload": {
+                    "set_world_tension": 0.06
+                  },
+                  "provenance": "historical-world-state fixture"
+                },
+                {
+                  "action_id": "search-d02-focus-shadow_scheme_focus",
+                  "date": "1936-03-11",
+                  "kind": "focus",
+                  "note": "source-generated focus candidate",
+                  "payload": {
+                    "expected_completion_date": "1936-05-20",
+                    "focus_id": "shadow_scheme_focus"
+                  },
+                  "provenance": "source_generated_search"
+                },
+                {
+                  "action_id": "search-d03-focus-uk_industrial_focus",
+                  "date": "1936-05-20",
+                  "kind": "focus",
+                  "note": "source-generated focus candidate",
+                  "payload": {
+                    "expected_completion_date": "1936-07-29",
+                    "focus_id": "uk_industrial_focus"
+                  },
+                  "provenance": "source_generated_search"
+                },
+                {
+                  "action_id": "search-d04-focus-uk_extra_tech_slot",
+                  "date": "1936-07-29",
+                  "kind": "focus",
+                  "note": "source-generated focus candidate",
+                  "payload": {
+                    "expected_completion_date": "1936-10-07",
+                    "focus_id": "uk_extra_tech_slot"
+                  },
+                  "provenance": "source_generated_search"
+                }
+              ],
+              "constraints": [],
+              "fingerprint": "plan-a304dfdbc730cf5eabc2eb80",
+              "metadata": {},
+              "objectives": [],
+              "plan_id": "uk-1936-rolling-strategic-base__01-focus-limited_rearmament_focus__02-focus-shadow_scheme_focus__03-focus-uk_industrial_focus__04-focus-uk_extra_tech_slot",
+              "scenario": {
+                "assumptions": [],
+                "country_request": {
+                  "country_tag": "ENG",
+                  "enabled_dlcs": [
+                    "Arms Against Tyranny",
+                    "By Blood Alone",
+                    "G\u00f6tterd\u00e4mmerung",
+                    "La R\u00e9sistance",
+                    "Man the Guns",
+                    "No Step Back",
+                    "Trial of Allegiance",
+                    "Waking the Tiger"
+                  ],
+                  "history_mode": "starting_only",
+                  "scenario_start": "1936-01-01",
+                  "target_date": "1936-01-01"
+                },
+                "country_tag": "ENG",
+                "end_date": "1936-10-08",
+                "scenario_id": "uk-1936-rolling-strategic",
+                "snapshot_dates": [],
+                "start_date": "1936-01-01"
+              },
+              "schema_version": 1
+            }
+          },
+          "strategic_summary": {
+            "active_advisors": [],
+            "active_laws": {
+              "economy": "civilian_economy",
+              "mobilization_laws": "volunteer_only",
+              "trade_laws": "export_focus"
+            },
+            "economic_events": [
+              {
+                "action_id": "search-d01-focus-limited_rearmament_focus",
+                "building_id": "industrial_complex",
+                "date": "1936-03-11",
+                "delta": 2,
+                "placement_status": "AGGREGATE_EXACT_LOCATION_RANDOM_OR_UNRESOLVED",
+                "source": "common/national_focus/uk.txt",
+                "state_id": null
+              },
+              {
+                "action_id": "search-d01-focus-limited_rearmament_focus",
+                "building_id": "industrial_complex",
+                "date": "1936-03-11",
+                "delta": 2,
+                "placement_status": "AGGREGATE_EXACT_LOCATION_RANDOM_OR_UNRESOLVED",
+                "source": "common/national_focus/uk.txt",
+                "state_id": null
+              }
+            ],
+            "final_political_power": 310.1000000000002,
+            "focus_events": [
+              {
+                "action_id": "search-d01-focus-limited_rearmament_focus",
+                "completion_date": "1936-03-11",
+                "cost_points": 10.0,
+                "days": 70,
+                "focus_id": "limited_rearmament_focus",
+                "start_date": "1936-01-01",
+                "status": "COMPLETED"
+              },
+              {
+                "action_id": "search-d02-focus-shadow_scheme_focus",
+                "completion_date": "1936-05-20",
+                "cost_points": 10.0,
+                "days": 70,
+                "focus_id": "shadow_scheme_focus",
+                "start_date": "1936-03-11",
+                "status": "COMPLETED"
+              },
+              {
+                "action_id": "search-d03-focus-uk_industrial_focus",
+                "completion_date": "1936-07-29",
+                "cost_points": 10.0,
+                "days": 70,
+                "focus_id": "uk_industrial_focus",
+                "start_date": "1936-05-20",
+                "status": "COMPLETED"
+              },
+              {
+                "action_id": "search-d04-focus-uk_extra_tech_slot",
+                "completion_date": "1936-10-07",
+                "cost_points": 10.0,
+                "days": 70,
+                "focus_id": "uk_extra_tech_slot",
+                "start_date": "1936-07-29",
+                "status": "COMPLETED"
+              }
+            ],
+            "foregone_political_power": 0.0,
+            "political_events": [],
+            "progression_events": [],
+            "strategic_boundary_count": 7
+          },
+          "trade_civ_days": 0.0,
+          "variants": [
+            {
+              "armour_deployed": 0,
+              "fighters": 266,
+              "final_civ": 36,
+              "final_political_power": 310.1000000000002,
+              "infantry_deployed": 1,
+              "research_completed": 4,
+              "research_slots": 5,
+              "resource_shortage_unit_days": 0.0,
+              "scenario_id": "checkpoint",
+              "trade_civ_days": 0.0
+            }
+          ]
+        },
+        "decision_date": "1936-10-07",
+        "depth": 4,
+        "future_signature": "future-ef03688733931b4d4846ab66|continuation=no_armour_air",
+        "node_id": "rollstrat-145577d08208c2f9887a",
+        "plan_fingerprint": "plan-a304dfdbc730cf5eabc2eb80",
+        "plan_id": "uk-1936-rolling-strategic-base__01-focus-limited_rearmament_focus__02-focus-shadow_scheme_focus__03-focus-uk_industrial_focus__04-focus-uk_extra_tech_slot",
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "fighters": 266.0,
+          "final_civ": 36.0,
+          "final_political_power": 310.1,
+          "infantry_deployed": 1.0,
+          "research_completed": 4.0,
+          "research_slots": 5.0,
+          "resource_shortage_unit_days": 0.0,
+          "trade_civ_days": 0.0
+        },
+        "search_action_ids": [
+          "search-d01-focus-limited_rearmament_focus",
+          "search-d02-focus-shadow_scheme_focus",
+          "search-d03-focus-uk_industrial_focus",
+          "search-d04-focus-uk_extra_tech_slot"
+        ],
+        "search_generator_ids": [
+          "focus:limited_rearmament_focus",
+          "focus:shadow_scheme_focus",
+          "focus:uk_industrial_focus",
+          "focus:uk_extra_tech_slot"
+        ],
+        "strategic_evaluation_fingerprint": "planeval-db69f86ff5370b2faf76b141"
+      }
+    ],
+    "metrics": [
+      {
+        "direction": "maximize",
+        "metric_id": "fighters",
+        "precision": null,
+        "source_key": null
+      },
+      {
+        "direction": "maximize",
+        "metric_id": "infantry_deployed",
+        "precision": null,
+        "source_key": null
+      },
+      {
+        "direction": "maximize",
+        "metric_id": "armour_deployed",
+        "precision": null,
+        "source_key": null
+      },
+      {
+        "direction": "maximize",
+        "metric_id": "research_completed",
+        "precision": null,
+        "source_key": null
+      },
+      {
+        "direction": "maximize",
+        "metric_id": "research_slots",
+        "precision": null,
+        "source_key": null
+      },
+      {
+        "direction": "maximize",
+        "metric_id": "final_civ",
+        "precision": null,
+        "source_key": null
+      },
+      {
+        "direction": "maximize",
+        "metric_id": "final_political_power",
+        "precision": 3,
+        "source_key": null
+      },
+      {
+        "direction": "minimize",
+        "metric_id": "resource_shortage_unit_days",
+        "precision": 3,
+        "source_key": null
+      },
+      {
+        "direction": "minimize",
+        "metric_id": "trade_civ_days",
+        "precision": 1,
+        "source_key": null
+      }
+    ],
+    "scenario_ids": [
+      "checkpoint"
+    ],
+    "status": "SOURCE_GENERATED_ROLLING_STRATEGIC_RESEARCH_PRODUCTION_SEARCH",
+    "strategic_expansions": 21,
+    "version": "0.1.0"
+  },
+  "schema_version": 1,
+  "search_policy": {
+    "action_templates": [],
+    "advisor_ids": [],
+    "allow_unknown_focus_gates": false,
+    "allow_unknown_political_gates": false,
+    "compact_evaluations": false,
+    "decision_advance_days": 0,
+    "decision_ids": [],
+    "exclude_focus_ids": [],
+    "focus_ids": [
+      "ENG_a_change_in_course",
+      "limited_rearmament_focus",
+      "shadow_scheme_focus",
+      "uk_industrial_focus",
+      "uk_extra_tech_slot"
+    ],
+    "focus_sources": [],
+    "include_advisor_actions": false,
+    "include_decision_actions": false,
+    "include_focus_actions": true,
+    "include_law_actions": true,
+    "include_mio_initialize_actions": false,
+    "include_mio_size_up_actions": false,
+    "law_ids": [
+      "free_trade"
+    ],
+    "max_depth": 5,
+    "max_expansions": 25,
+    "max_frontier": null,
+    "mio_ids": [],
+    "pareto_epsilon": 0.0,
+    "political_advance_days": 0,
+    "progression_advance_days": 0,
+    "require_all_variants_legal": true,
+    "required_choice_groups": [],
+    "wait_days": []
+  },
+  "status": "SOURCE_GENERATED_ROLLING_STRATEGIC_PRODUCTION_ACCEPTANCE",
+  "window": {
+    "checkpoint": "1936-10-08",
+    "start": "1936-01-01"
+  }
+}
+

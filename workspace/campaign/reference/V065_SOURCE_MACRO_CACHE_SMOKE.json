@@ -1,0 +1,37 @@
+
+{
+  "base_repeat_equal": true,
+  "proxy_equal": true,
+  "base_first_seconds": 0.0021446549999382114,
+  "base_second_seconds": 0.001951612000084424,
+  "proxy_first_seconds": 0.004939732999901025,
+  "proxy_hit_seconds": 0.0014982670004428655,
+  "audit": {
+    "schema": "hoi4_campaign_orchestrator.exact_owner_transition_cache",
+    "version": "0.1.0",
+    "status": "EXACT_COMPLETE_DEPENDENCY_TRANSITION_REUSE_WITH_TIMING_AUDIT",
+    "boundary": "EXECUTION_ONLY; CALLER MUST BIND EVERY FUTURE-RELEVANT INPUT; NO APPROXIMATE MERGE OR SEARCH PRUNING",
+    "cache_enabled": true,
+    "request_count": 2,
+    "evaluation_count": 1,
+    "cache_hit_count": 1,
+    "distinct_dependency_count": 1,
+    "owners": [
+      {
+        "owner_id": "shared.macro_dynamic",
+        "request_count": 2,
+        "evaluation_count": 1,
+        "cache_hit_count": 1,
+        "distinct_dependency_count": 1,
+        "dependency_fingerprints": [
+          "ownertransition-75e775168f705a44f08747fd"
+        ]
+      }
+    ],
+    "reuse_ratio": 0.5,
+    "evaluation_seconds": 0.001700107000033313,
+    "cache_hit_materialization_seconds": 0.00039795700013200985,
+    "fingerprint": "ownertransitionaudit-8c1a82db8662b5b578852b9c"
+  }
+}
+

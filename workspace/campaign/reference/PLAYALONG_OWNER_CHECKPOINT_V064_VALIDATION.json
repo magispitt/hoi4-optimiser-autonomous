@@ -1,0 +1,51 @@
+
+{
+  "acceptance_assertions": {
+    "all_owner_surfaces_have_independent_hashes": true,
+    "checkpoint_is_bound_to_branch_node": true,
+    "checkpoint_roundtrip_is_exact": true,
+    "owner_state_roundtrip_is_exact": true,
+    "replay_preserves_hidden_force_training_state": true,
+    "replay_rehydrates_exact_branch_node": true,
+    "replay_uses_declared_legal_choice": true
+  },
+  "base_orchestrator_version": "0.63.0",
+  "boundary": [
+    "Portable contract proof uses the existing UnifiedCountryBranchNode continuation surface; it does not claim a new HOI4 arithmetic model.",
+    "The authoritative v0.63 tree still needs to emit these checkpoints at its live decision boundaries before late-click recovery can be called exact.",
+    "Law and production replay will use the same generic owner-state envelope but require their existing owner action application paths to be bound during the v0.63 merge."
+  ],
+  "decision_date": "1936-04-23",
+  "decision_kind": "construction",
+  "decision_menu": [
+    "construction:industrial_complex:state120",
+    "construction:arms_factory:state120",
+    "construction:dockyard:state120"
+  ],
+  "development_milestone": "v0.64 machine-owned owner-state checkpoint contract",
+  "game_version": "1.19.2",
+  "owner_hashes": {
+    "force_continuation": "b327f850c41bc2a52275a869dac5219ef83742a25360c10636197c886cf414be",
+    "macro_continuation": "5b910347487ddddeba0f5d3d8ef810d7edab117604829e570e0a8245e052b892",
+    "production": "8ffab3da99a78c320a56769b5d244cb4a39998b0306b7be39d5165a374c62f61",
+    "research_continuation": "5b1d5eb9ce545fc69f9659af579a91b7a62cd3153b2b411fdad87896bae8a01d",
+    "research_tasks": "1d9c1582a5125bfbb06cc28f152f3744c67c1b04d20177a1e6038b7cb27a4ecf",
+    "sites": "657a235dce84cb5ba7389b47bd1c0d7a289f9806aeebdb674e4649e8990e8db0",
+    "strategic_continuation": "a34316362de1e963d95a710715df1599163610508482872b9fd42baa3d5c8a11",
+    "strategic_country": "87f3d15b6d467b9d769b895a92fb6ca444623f672bdcbd690e0d428cc96b904f"
+  },
+  "owner_state_fingerprint": "playalongownerstate-fb4ac45d25be9228fef35c3a",
+  "portable_fixture_branch_node_fingerprint": "unifiedbranchnode-3b709c4259436499cff09c27",
+  "replay_checkpoint_fingerprint": "playalongreplaycheckpoint-f4221792b13eed24f3906c76",
+  "replay_choice_id": "construction:arms_factory:state120",
+  "replay_result": {
+    "choice_id": "construction:arms_factory:state120",
+    "node_fingerprint": "unifiedbranchnode-3b709c4259436499cff09c27"
+  },
+  "schema_version": 1,
+  "source_advisor_fingerprint": "playalongadvisor-a4f88bff55d69208b837c3e8",
+  "source_frontier_fingerprint": "integratedplayalongsearch-7e9ac2d667c9c22bf8118f20",
+  "status": "DATED_PLAYALONG_OWNER_CHECKPOINT_FOR_EXACT_SUFFIX_REPLAY",
+  "tests": "9/9 owner-checkpoint tests PASS; 26/26 combined recovery/checkpoint tests PASS"
+}
+

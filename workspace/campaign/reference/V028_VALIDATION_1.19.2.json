@@ -1,0 +1,57 @@
+
+
+{
+  "automated_tests": "116 portable PASS; 15 Project-source tests opt-in",
+  "boundaries": [
+    "The 1936-1938 strategic/research/economic prefix is frozen from the v0.14 acceptance; v0.28 searches the 1939 production allocation, not the complete 1936 strategic policy.",
+    "Training uses existing ContinuousForceLedger executable-validation boundaries.",
+    "World-market partner availability remains an explicit scenario assumption.",
+    "Land and fighter combats are separate capability tests; assets are not claimed to perform simultaneous missions.",
+    "No CAS or naval allocation is included in this first dated-production acceptance; both remain supported future program components."
+  ],
+  "dated_production_version": "0.1.0",
+  "declared_programs": 6,
+  "enemy_fighter_scenarios": [
+    180,
+    360
+  ],
+  "fingerprint": "datedprod-641bc75c309d3d5c4f3c",
+  "game_version": "1.19.2",
+  "key_results": {
+    "armour_deployed_all_programs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fighter_range": [
+      174.0,
+      469.0
+    ],
+    "infantry_deployed_range": [
+      3.0,
+      9.0
+    ],
+    "resource_shortage_programs": [
+      "uk-f15-i5-a0"
+    ]
+  },
+  "next": "Generate 1936-start research+production programs jointly so unlock timing, design choice, line start and factory allocation are endogenous rather than freezing the 1936-1938 prefix.",
+  "orchestrator_version": "0.28.0",
+  "ownership": {
+    "combat": "Land v2.9 and Air v2.7 own capability valuation",
+    "force": "ContinuousForceLedger v0.2 consumes exact Macro daily production history",
+    "macro": "Shared Macro v0.5 owns daily production efficiency/resources/trade/factory allocation",
+    "research": "explicit dated unlock gate only; endogenous schedule search pending",
+    "search": "v0.28 owns declared-program validation, robust aggregation and Pareto only"
+  },
+  "pareto_ids": [
+    "uk-f5-i15-a0",
+    "uk-f10-i10-a0",
+    "uk-f15-i5-a0"
+  ],
+  "status": "DATED_MACRO_INTEGRATED_CROSS_DOMAIN_PRODUCTION_SEARCH"
+}
+

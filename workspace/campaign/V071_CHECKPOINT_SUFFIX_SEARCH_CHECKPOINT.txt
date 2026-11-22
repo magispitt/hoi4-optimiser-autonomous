@@ -1,0 +1,34 @@
+HOI4 CAMPAIGN ORCHESTRATOR — v0.71 CHECKPOINT-CONDITIONED SUFFIX SEARCH DEVELOPMENT CHECKPOINT
+Date: 2026-08-23
+
+STATUS
+The v0.70 current-action regeneration foundation is now connected to the existing exact UnifiedCountryBranchNode suffix executor for a bounded but genuinely multi-axis live checkpoint search.
+
+IMPLEMENTED
+- New CheckpointConditionedSuffixSearchEngine.
+- Exact Cartesian enumeration of one current focus choice when idle, one current technology per free Research slot, one current construction choice, and zero-or-one bounded political action.
+- Root political actions execute through StrategicTransitionEngine; focus start executes through the existing unified coordinator; Research selections are handed to the existing Research owner as normal task payloads; construction and all later chronology execute through ExactUnifiedCountryBranchSearchEngine.evaluate_construction_suffix.
+- Each portfolio becomes a serializable UnifiedCountryBranchNode rooted at the recovered checkpoint; January history is not replayed.
+- Exact root portfolio cap fails closed rather than silently truncating.
+- Pareto frontier is computed on the request's independent objectives; exact future-state hashes are grouped for later merge/state-reuse work.
+- New nodes round-trip canonically before suffix evaluation.
+
+CURRENT BOUNDARY
+- The represented construction line must be explicitly idle so the existing construction-decision suffix owner can be used as the root boundary.
+- If explicitly pending unassigned new-MIL production choices exist, v0.71 fails closed; production-root integration remains next work.
+- Immediate Research is assigned rather than deliberately left idle; explicit research waiting/saved-days branching remains outside this tranche.
+- Political root branching is zero-or-one among the caller-bounded candidates already accepted by the v0.70 Strategic validator.
+- Later suffix focus/research behavior remains whatever deterministic/declared policy the existing suffix engine owns; fully recursive branching at every later boundary remains future work.
+- Validated UK live-play horizon remains 1936-09-01.
+
+VALIDATION
+- New suffix-search tests: 4/4 PASS.
+- Combined v0.70 current-action + v0.71 suffix tests: 7/7 PASS.
+- Reconstructed portable Campaign Orchestrator suite: 377 PASS / 37 source-gated SKIP / 0 FAIL.
+- A source-gated unified UK acceptance was attempted with the Project source mounted but did not finish inside the current execution window; no new source-backed horizon/recommendation claim is made from that timeout.
+
+NEXT
+1. Integrate the pending-new-MIL production root into the same portfolio search using the existing production-choice owner rather than a duplicate formula.
+2. Generalize root execution beyond idle-construction boundaries so active construction checkpoints can search focus/research/political choices without waiting for construction completion.
+3. Add exact state merging/caching across equivalent portfolio roots and future event boundaries.
+4. Re-run a source-backed UK checkpoint acceptance and then attack the Sep->Dec horizon again.

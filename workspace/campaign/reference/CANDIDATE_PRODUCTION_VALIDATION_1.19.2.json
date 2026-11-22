@@ -1,0 +1,63 @@
+
+
+{
+  "schema_version": 1,
+  "game_version": "1.19.2",
+  "orchestrator_version": "0.11.0",
+  "status": "CANDIDATE_SPECIFIC_1939_PRODUCTION_PORTFOLIO_PARETO_SEARCH",
+  "decision_window": {
+    "candidate_state_date": "1938-12-31",
+    "production_start": "1939-01-01",
+    "war_entry": "1939-09-03"
+  },
+  "source_generated_candidate_frontiers": {
+    "land_pareto_before_acceptance_sampling": 3,
+    "air_pareto_before_acceptance_sampling": 12,
+    "naval_pareto_before_acceptance_sampling": 32,
+    "sampled_land": 2,
+    "sampled_air": 2,
+    "sampled_naval": 2,
+    "allocation_policies": 3,
+    "complete_portfolios": 24
+  },
+  "factorized_execution": {
+    "candidate_macro_runs": 24,
+    "land_unique_combat_evaluations": 6,
+    "air_unique_campaign_evaluations": 8,
+    "naval_unique_battle_evaluations": 2
+  },
+  "pareto_survivors": 10,
+  "fingerprint": "candprod-d93640c0108f1c677736",
+  "acceptance_file": "examples/UK_1939_CANDIDATE_PRODUCTION_ACCEPTANCE.json",
+  "ordinary_full_rescore_file": "examples/UK_1939_CANDIDATE_PRODUCTION_FULL_RESCORE.json",
+  "ordinary_full_rescore": {
+    "portfolio_id": "division-05ad3dea9b0a33ee|aircraft-0103cdf2e48c1a49|ship-029ca62eb8d022a6|balanced",
+    "plan_evaluation_fingerprint": "planeval-bfb8d52120631513a370ec03",
+    "directly_comparable_force_combat_trade_metrics_match": true,
+    "resource_shortage_metric_exact_match": false,
+    "resource_shortage_scope_note": "The factorized acceptance measures shortage unit-days only during the 1939 candidate-production decision window; the ordinary CampaignEvaluator output records the full 1936-1939 campaign shortage ledger. The two totals are intentionally not labelled equivalent."
+  },
+  "allocation_findings": {
+    "land_heavy": {
+      "land_divisions_range": [20.0, 27.0],
+      "aircraft_range": [331.0, 331.0],
+      "naval_ships_range": [5.0, 8.0],
+      "resource_shortage_unit_days_range": [0.0, 0.0]
+    },
+    "balanced": {
+      "land_divisions_range": [20.0, 20.0],
+      "aircraft_range": [437.0, 437.0],
+      "naval_ships_range": [5.0, 8.0],
+      "resource_shortage_unit_days_range": [236.91000000000093, 236.91000000000093]
+    },
+    "air_heavy": {
+      "land_divisions_range": [13.0, 20.0],
+      "aircraft_range": [484.0, 493.0],
+      "naval_ships_range": [5.0, 8.0],
+      "resource_shortage_unit_days_range": [1530.990000000003, 1751.5800000000033]
+    }
+  },
+  "validation_claim": "Within the declared late-1938 candidate universe and 1939 production window, every complete candidate-specific economic portfolio receives an exact Macro continuation using Designer-derived production profiles; specialist combat scoring is memoized only across identical candidate/force-relevant stockpile states; no arbitrary scalar military score is introduced.",
+  "next_boundary": "FIELDABLE_FORCE_STATE: manpower availability, training/deployment time, existing-equipment commitments, replacements/upgrades, attrition, and deployment dates."
+}
+

@@ -1,0 +1,120 @@
+
+
+{
+  "capability_statement": "Research replacement choices and construction placement choices regenerate at exact owner completion boundaries; production line identity remains fixed during the construction proof.",
+  "game_version": "1.19.2",
+  "opening_universe_fingerprint": "countryuniverse-ed192d4a39a75c31a439969f",
+  "rolling_construction": {
+    "boundary": "RESEARCH_AND_CONSTRUCTION_REGENERATE_CHOICES_AT_EXACT_OWNER_COMPLETION_BOUNDARIES; PRODUCTION_LINE_IDENTITY_IS_HELD_FIXED_AND_MODEL_SWITCH_RETENTION_REMAINS_UNCLAIMED",
+    "completed_buildings": 2,
+    "decisions": [
+      {
+        "building_id": "industrial_complex",
+        "completion_date": "1936-04-22",
+        "decision_index": 1,
+        "force_continuation_sha256": "98c178530a03924591bc857d3d5d9746ae99f044e61f9ff7fbf41f74d588378a",
+        "macro_continuation_sha256": "9025792fb165c4e2df1de685c18ea9d0e6854e344d929609152ad025c7717a0e",
+        "next_date": "1936-04-23",
+        "next_option_ids": [
+          "construction:industrial_complex:state120",
+          "construction:arms_factory:state120",
+          "construction:dockyard:state120"
+        ],
+        "option_id": "construction:industrial_complex:state119",
+        "selected_next_option_id": "construction:industrial_complex:state120",
+        "start_date": "1936-01-01",
+        "state_id": 119
+      },
+      {
+        "building_id": "industrial_complex",
+        "completion_date": "1936-08-29",
+        "decision_index": 2,
+        "force_continuation_sha256": "185d5e4122b684ee7781f1f6f656c2aab970cf0645c63d94edf8c95f1a579175",
+        "macro_continuation_sha256": "d4bddfb0190d610a73d438569290ac95b1c53840eca6a5f83b6d15c1b440cbb0",
+        "next_date": "1936-08-30",
+        "next_option_ids": [],
+        "option_id": "construction:industrial_complex:state120",
+        "selected_next_option_id": null,
+        "start_date": "1936-04-23",
+        "state_id": 120
+      }
+    ],
+    "exact_force_equal": true,
+    "exact_macro_equal": true,
+    "fingerprint": "rollingconstruction-75fd83846066694c38f0e29e",
+    "opening_option_id": "construction:industrial_complex:state119",
+    "production_option_id": "production:CAS_equipment_1",
+    "proof_end_date": "1936-08-29",
+    "resumed_force_sha256": "185d5e4122b684ee7781f1f6f656c2aab970cf0645c63d94edf8c95f1a579175",
+    "resumed_macro_sha256": "d4bddfb0190d610a73d438569290ac95b1c53840eca6a5f83b6d15c1b440cbb0",
+    "uninterrupted_force_sha256": "185d5e4122b684ee7781f1f6f656c2aab970cf0645c63d94edf8c95f1a579175",
+    "uninterrupted_macro_sha256": "d4bddfb0190d610a73d438569290ac95b1c53840eca6a5f83b6d15c1b440cbb0"
+  },
+  "rolling_cross_domain_version": "0.1.0",
+  "rolling_research": {
+    "boundary": "RESEARCH_AND_CONSTRUCTION_REGENERATE_CHOICES_AT_EXACT_OWNER_COMPLETION_BOUNDARIES; PRODUCTION_LINE_IDENTITY_IS_HELD_FIXED_AND_MODEL_SWITCH_RETENTION_REMAINS_UNCLAIMED",
+    "decision_count": 2,
+    "decisions": [
+      {
+        "choices_by_slot": {
+          "0": [
+            "coastal_fort_tech_1",
+            "concentrated_industry",
+            "dispersed_industry"
+          ],
+          "1": [
+            "concentrated_industry",
+            "dispersed_industry",
+            "synth_oil_experiments"
+          ]
+        },
+        "completed_technologies": [
+          "basic_fortification_tech",
+          "basic_machine_tools"
+        ],
+        "completion_date": "1936-06-01",
+        "continuation_sha256": "523cb853ab858d6e8953ab5224fb330e2894f9e9272e88368b2a2e88eb7ca7c1",
+        "decision_index": 1,
+        "free_slots": [
+          0,
+          1
+        ],
+        "next_date": "1936-06-02",
+        "selected_by_slot": {
+          "0": "coastal_fort_tech_1",
+          "1": "concentrated_industry"
+        }
+      },
+      {
+        "choices_by_slot": {
+          "2": [
+            "dispersed_industry",
+            "excavation1",
+            "synth_oil_experiments"
+          ]
+        },
+        "completed_technologies": [
+          "construction1"
+        ],
+        "completion_date": "1936-07-22",
+        "continuation_sha256": "490b4656d65e12f50f7230d86fc8eff897ccdb929d31dd0c093885d1bc03f223",
+        "decision_index": 2,
+        "free_slots": [
+          2
+        ],
+        "next_date": "1936-07-23",
+        "selected_by_slot": {
+          "2": "dispersed_industry"
+        }
+      }
+    ],
+    "exact_equal": true,
+    "fingerprint": "rollingresearch-63dd65227262098a11089cd3",
+    "opening_option_id": "research:basic_fortification_tech+basic_machine_tools+construction1+mechanical_computing",
+    "proof_end_date": "1936-08-22",
+    "resumed_continuation_sha256": "80dc2b16e5cea254b4f37dd0556e58f01b60f583b1755fb88d69ea795456d6b7",
+    "uninterrupted_continuation_sha256": "80dc2b16e5cea254b4f37dd0556e58f01b60f583b1755fb88d69ea795456d6b7"
+  },
+  "status": "AUTONOMOUS_MAJOR_ROLLING_RESEARCH_CONSTRUCTION_CONTINUATION"
+}
+

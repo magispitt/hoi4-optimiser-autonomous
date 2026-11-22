@@ -1,0 +1,61 @@
+HOI4 Campaign Orchestrator v0.74 DEVELOPMENT CHECKPOINT — EXACT CHECKPOINT ACTION-PREPARATION FACTORIZATION
+
+Status: development working-tree milestone; Project-level authoritative snapshot once packaged with the matching 16-file Project set.
+Target game: Hearts of Iron IV 1.19.2.
+
+PURPOSE
+Reduce repeated future checkpoint menu/source-state preparation while preserving exact v0.73 recursive search semantics.
+
+IMPLEMENTED
+1. `ExactFutureStateCache` v0.2
+   - caller-supplied canonical dependency identity only;
+   - enabled/disabled modes;
+   - hit/miss/bypass/size audit;
+   - no HOI4 formulas, inferred symmetry or heuristic pruning.
+2. `CheckpointConditionedActionGenerator` exact stage caches
+   - combined country;
+   - focus;
+   - Research;
+   - construction;
+   - production;
+   - political validation.
+3. `ExactRecursiveCheckpointReplanSearchEngine`
+   - opt-in/opt-out preparation caching;
+   - cache audit side channel;
+   - canonical search-result serialization unchanged.
+4. Safety
+   - cached values deep-copied on return;
+   - direct dependency payload must change when a stage begins consuming additional state;
+   - full-state subtree reuse and per-stage preparation reuse remain separate concepts.
+
+VALIDATION
+Portable: 389 PASS / 38 source-gated SKIP / 0 FAIL.
+Source acceptance: `V074_ACTION_PREPARATION_CACHE_SOURCE_ACCEPTANCE_1.19.2.json`.
+- UK 1936-07-18, one pending new MIL;
+- two distinct complete owner states differing only in irrelevant production provenance;
+- enabled: 8 preparation requests = 4 misses + 4 exact hits;
+- disabled: 8 requests = 8 bypassed recomputations;
+- action semantics identical;
+- combined-country, Research, construction and production each reuse once.
+
+PREDECESSOR GUARD
+Frozen v0.73 recursive UK Sep-1 acceptance regenerates byte-for-byte under v0.74:
+`recursivecheckpointsearch-61e587254c9fbfdb7a583e00`.
+The guard produces no false preparation hits where dependencies genuinely differ.
+
+PLAYABILITY
+No horizon extension is claimed. Broad continuous UK advice remains validated through 1936-09-01. The single-policy exact chronology through 1936-12-31 remains a scaling proof only.
+
+OPEN SCALING ISSUE
+HOI4-ISSUE-0029 remains open. v0.74 proves exact reuse of repeated action preparation when dependencies recur, but a widened source-backed Sep→Dec frontier has not yet been frozen.
+
+PACKAGING / RECONSTRUCTION GATE
+- The complete-source text bundle contains two frozen JSON artifacts that intentionally do not end with a newline.
+- Reconstruction is therefore manifest-byte-count-driven, not newline-delimiter-driven: after each FILE header, extract exactly SNAPSHOT_MANIFEST.bytes bytes and verify SNAPSHOT_MANIFEST.sha256.
+- Corrected reconstruction recovered all 405 manifest-tracked v0.74 files with zero byte/hash mismatches.
+- The full portable suite rerun from that freshly reconstructed tree: 389 PASS / 38 source-gated SKIP / 0 FAIL.
+- The source-backed v0.74 cache acceptance rerun from the reconstructed package: 1 PASS.
+
+
+NEXT MILESTONE
+Promote future focus-completion, Research-completion and political-only decisions into the generic recursive stop/capture/replan protocol, reuse v0.74 preparation factorization there, then retry a widened exact Sep→Dec UK frontier.

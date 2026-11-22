@@ -1,0 +1,64 @@
+
+
+{
+  "status": "PASS",
+  "schema": "hoi4_campaign_orchestrator.faction_state.research_sharing",
+  "version": "0.2.0",
+  "game_version": "1.19.2",
+  "interval": {
+    "start": "1936-01-01",
+    "end": "1936-01-01"
+  },
+  "members": [
+    "CAN",
+    "ENG"
+  ],
+  "recipient": "CAN",
+  "provider": "ENG",
+  "technology": "electronic_mechanical_engineering",
+  "technology_source": "common/technologies/electronic_mechanical_engineering.txt",
+  "technology_research_cost": 1.0,
+  "technology_start_year": 1936,
+  "technology_categories": [
+    "electronics"
+  ],
+  "technology_prerequisites": [],
+  "group": "commonwealth_research",
+  "per_country_bonus": 0.1,
+  "qualifying_members": 1,
+  "uncapped_bonus": 0.1,
+  "max_bonus": 0.5,
+  "applied_bonus": 0.1,
+  "no_sharing_progress": 1.0,
+  "sharing_progress": 1.1,
+  "relationship_fingerprint": "startingrelationships-62c7ce2f7f70de60ada381de",
+  "formula_fingerprint": "techsharingformula-29a52bc869371b672aa55acb",
+  "base_faction_fingerprint": "factionstate-0e0c924c5869f031ea4d45e3",
+  "faction_state_v01_frozen_fingerprint": "factionstate-6151bdd7e977ef979e1bb86a",
+  "historical_pre_catalog_binding_fingerprint": "factionstatev02-e8b821a22385d5bb27722d26",
+  "faction_state_v02_fingerprint": "factionstatev02-44185ad7a16dfe7f57a302e3",
+  "technology_catalog_fingerprint": "techcatalog-96a09ed31a1c5f26d5f1fcfe",
+  "technology_catalog_content_sha256": "90685497189c15f3531a4fdf4a7121817d0444cdb88f115348d996aadb827a6f",
+  "no_sharing_timeline_fingerprint": "timeline-07ac337e2d3b6c1fb3a59a1f",
+  "sharing_timeline_fingerprint": "timeline-d72ed8b0f541b16d275b4409",
+  "common_source_set_sha256": "d4ca903ff9f9d655d3d78cce321fa5f072ce40c91269dac5ba91d9e8a852d150",
+  "context_source_sha256": "79cb4d21843b38c234e9e4d1a4a62216adf8a09ff7e7723b33cf9c8df14170b7",
+  "source_locations": {
+    "group_per_country_bonus": "common/technology_sharing/00_tech_sharing_groups.txt:9",
+    "maximum_bonus": "common/defines/00_defines.lua:711",
+    "eng_starting_technology": "history/countries/ENG - Britain.txt",
+    "can_starting_technology": "history/countries/CAN - Canada.txt"
+  },
+  "boundary": "ONE_SOURCE_PROVEN_RESEARCH_DAY_NO_GENERAL_FACTION_CHRONOLOGY_OR_DYNAMIC_RELATIONSHIP_TRANSITION",
+  "provider_completeness_hardening": {
+    "status": "PASS",
+    "holder_first_scan": true,
+    "unproven_holder_membership": "UNKNOWN_FAIL_CLOSED",
+    "nonholder_missing_membership": "IRRELEVANT_TO_PROVIDER_SET",
+    "portable_regressions": [
+      "test_unproven_potential_provider_membership_fails_closed",
+      "test_nonholder_without_membership_does_not_make_proven_zero_unknown"
+    ]
+  }
+}
+

@@ -1,0 +1,258 @@
+{
+  "compiler_version": "0.12.0",
+  "context_source_sha256": "79cb4d21843b38c234e9e4d1a4a62216adf8a09ff7e7723b33cf9c8df14170b7",
+  "corrected_special_project_index": {
+    "actual_project_definitions": 49,
+    "sp_prefixed_source_blocks": 218,
+    "v0_1_heuristic_count_was_prefixed_blocks": true
+  },
+  "country_event_commander_v012": {
+    "automated_tests": "86/86 PASS",
+    "commander_materialization": {
+      "ENG_alan_brooke": {
+        "attack_skill": 3,
+        "character_id": "ENG_alan_brooke",
+        "defense_skill": 5,
+        "legacy_id": 997,
+        "logistics_skill": 3,
+        "planning_skill": 5,
+        "role": "field_marshal",
+        "skill": 5,
+        "source": "common/characters/ENG.txt",
+        "source_line": 254,
+        "traits": [
+          "career_officer",
+          "defensive_doctrine",
+          "trait_cautious"
+        ]
+      },
+      "ENG_andrew_cunningham": {
+        "attack_skill": 5,
+        "character_id": "ENG_andrew_cunningham",
+        "coordination_skill": 4,
+        "defense_skill": 4,
+        "legacy_id": 985,
+        "maneuvering_skill": 3,
+        "role": "navy_leader",
+        "skill": 5,
+        "source": "common/characters/ENG.txt",
+        "source_line": 926,
+        "traits": [
+          "blockade_runner",
+          "bold",
+          "gunnery_expert",
+          "navy_career_officer",
+          "superior_tactician"
+        ]
+      },
+      "ENG_role_counts": {
+        "corps_commander": 23,
+        "field_marshal": 2,
+        "navy_leader": 10
+      },
+      "IRE": {
+        "commanders": [
+          {
+            "attack_skill": 2,
+            "character_id": "IRE_michael_costello",
+            "defense_skill": 2,
+            "legacy_id": -1,
+            "logistics_skill": 2,
+            "planning_skill": 1,
+            "role": "corps_commander",
+            "skill": 2,
+            "source": "common/characters/IRE.txt",
+            "source_line": 62,
+            "traits": []
+          }
+        ],
+        "country_tag": "IRE",
+        "fingerprint": "commanders-21a6f7577d8e4096d2484537",
+        "game_version": "1.19.2",
+        "oob_refs": {
+          "set_oob": "IRE_1936"
+        },
+        "schema_version": 5,
+        "source_set_sha256": "79cb4d21843b38c234e9e4d1a4a62216adf8a09ff7e7723b33cf9c8df14170b7"
+      },
+      "PAK_legacy_created_count": 3
+    },
+    "context_source_sha256": "79cb4d21843b38c234e9e4d1a4a62216adf8a09ff7e7723b33cf9c8df14170b7",
+    "country_event_runtime_version": "0.1.0",
+    "fail_closed_boundaries": [
+      "unsupported country_event schedule units/shapes are unresolved rather than misdated",
+      "unprovable event triggers/effect conditions raise CountryEventError",
+      "ambiguous military character role instances are not materialized and emit an unresolved effect"
+    ],
+    "game_version": "1.19.2",
+    "generic_non_rom_schedule": {
+      "USA": [
+        [
+          "usa.50",
+          2,
+          0
+        ],
+        [
+          "usa.51",
+          2,
+          0
+        ]
+      ]
+    },
+    "romania_carol_chain": {
+      "consumer_penalty_branch": {
+        "dispatcher_scheduled": true,
+        "option": "DOD_romania.81.a",
+        "timed_idea_expiry": "1936-04-16"
+      },
+      "dispatcher_seed": 1,
+      "next_days": 160,
+      "next_earliest": "1936-06-25",
+      "next_event_id": "DOD_romania.81",
+      "next_latest": "1936-07-25",
+      "next_random_days": 30,
+      "pp_branch": {
+        "option": "DOD_romania.81.b",
+        "political_power_delta": -90.0,
+        "timed_idea_expiry": "1936-04-16"
+      },
+      "sampled_start_date": "1936-01-17",
+      "scenario_seed": 7,
+      "starting_event": {
+        "base_date": "1936-01-01",
+        "days": 2,
+        "earliest_date": "1936-01-03",
+        "event_id": "DOD_romania.81",
+        "latest_date": "1936-01-23",
+        "line": 160,
+        "origin": "history:history/countries/ROM - Romania.txt:baseline:if:scope:ROM:random_list@L160",
+        "random_days": 20,
+        "schedule_id": "countryschedule-fdb5e4ccc0fd326543ba",
+        "source": "history:history/countries/ROM - Romania.txt:baseline:if:scope:ROM:random_list@L160",
+        "status": "SOURCE_WINDOW_PRESERVED"
+      },
+      "trigger_guard": "removing ROM_king_carol_ii_hedonist yields TRIGGER_FALSE with no event effects"
+    },
+    "shared_context_version": "0.12.0"
+  },
+  "country_histories": 364,
+  "country_init_v011": {
+    "automated_tests": "77/77 PASS",
+    "game_version": "1.19.2",
+    "prc_frozen_values": {
+      "PRC_agrarian_society.industrial_capacity_factory": -0.1,
+      "PRC_agrarian_society.production_speed_buildings_factor": -0.1,
+      "PRC_agrarian_society.research_speed_factor": -0.15,
+      "PRC_central_committee.justify_war_goal_time": 0.5,
+      "PRC_the_chinese_red_army.army_attack_factor": -0.1,
+      "PRC_the_chinese_red_army.army_org_factor": -0.1,
+      "PRC_the_chinese_red_army.attrition": -0.05,
+      "PRC_the_chinese_red_army.experience_gain_army_factor": -0.15,
+      "PRC_the_chinese_red_army.max_planning_factor": -0.05,
+      "PRC_the_chinese_red_army.training_time_factor": 0.1,
+      "state_1046.PRC_the_yulin_garrison.local_manpower": -0.2,
+      "state_1046.PRC_the_yulin_garrison.local_resources_factor": -0.2,
+      "state_1046.PRC_the_yulin_garrison.local_supplies": -0.2,
+      "state_1046.PRC_the_yulin_garrison.state_production_speed_buildings_factor": -0.2
+    },
+    "regressions": {
+      "HOI4-ISSUE-0001": "BHU bare oob retained as set_oob=BHU_1936",
+      "HOI4-ISSUE-0002": "CZE all-DLC PFOT branch stability=0.56 and set_oob=CZE_1936_nsb_mun; root cause was stale snapshot DLC list",
+      "HOI4-ISSUE-0005": "PRC effect-form set_capital resolves state 622 while retaining PRC_1936_TSR",
+      "HOI4-ISSUE-0006": "PRC direct-key variables resolve starting country dynamic modifiers and state 1046 Yulin penalties"
+    },
+    "remaining_country_readiness_blockers": [
+      "closed by v0.12: scheduled/recurring country-event runtime",
+      "closed by v0.12: commander/OOB materialization",
+      "other unsupported campaign semantics remain auditable and demand-driven"
+    ],
+    "shared_context_version": "0.11.0"
+  },
+  "enabled_dlcs_for_starting_snapshot": [
+    "Arms Against Tyranny",
+    "Battle for the Bosporus",
+    "By Blood Alone",
+    "Death or Dishonor",
+    "Gotterdammerung",
+    "Graveyard of Empires",
+    "La Resistance",
+    "Man the Guns",
+    "No Compromise, No Surrender",
+    "No Step Back",
+    "Peace For Our Time",
+    "Poland: United and Ready",
+    "Thunder at Our Gates",
+    "Together for Victory",
+    "Trial of Allegiance",
+    "Waking the Tiger"
+  ],
+  "full_source_errors": [],
+  "game_version": "1.19.2",
+  "index_counts": {
+    "country_histories": 364,
+    "focuses": 10872,
+    "idea_definitions_indexed": 6482,
+    "special_project_definitions": 49,
+    "special_project_prefixed_blocks": 218,
+    "starting_modifier_patches": 3637,
+    "starting_research_bonus_patches": 10,
+    "starting_resolver_unresolved": 169,
+    "starting_state_effect_patches": 18
+  },
+  "known_boundaries": [
+    "Country+date does not imply a unique optimal-play state; strategy choices are explicit overlays.",
+    "starting_only applies source baseline history but no dated bookmark blocks.",
+    "scripted_bookmark applies dated country-history blocks and models scenario/bookmark snapshots, not organic campaign progression.",
+    "Modifier patches record exact source values and ownership; downstream oracles retain responsibility for game-mechanic stacking/arithmetic.",
+    "Consumable research/doctrine bonuses are recorded as granted with consumption state unknown until the Research Timeline Oracle schedules their use.",
+    "Scheduled country_event windows using days/random_days are preserved; unsupported schedule units/shapes remain fail-closed unresolved effects.",
+    "Country-event runtime executes only provable triggers/effects and seeded random-list branches; unsupported event semantics fail closed.",
+    "Recruited military characters are materialized into source role/skill/trait profiles; ambiguous role instances remain fail-closed unresolved effects.",
+    "Random/state/map/war/faction/government effects remain unresolved when CountryState cannot prove their conditions.",
+    "Active dynamic modifiers are resolved when their values are literals or exact initialized CountryState variables; expressions or missing variables remain fail-closed unresolved effects.",
+    "MIO trait path/size/country prerequisites remain explicit strategy inputs; selected MIO bonuses are ledgered with designer/macro/research ownership."
+  ],
+  "modifier_consumers": {
+    "air_oracle": 149,
+    "designer_oracle": 10,
+    "domain_designer": 484,
+    "land_oracle": 609,
+    "macro_oracle": 583,
+    "naval_oracle": 622,
+    "research_oracle": 54,
+    "shared_orchestrator": 1126
+  },
+  "modifier_families": {
+    "air_combat": 149,
+    "construction": 145,
+    "consumer_goods": 80,
+    "equipment": 10,
+    "generic_country": 599,
+    "intelligence": 15,
+    "land_air_superiority": 6,
+    "land_combat": 583,
+    "naval_combat": 598,
+    "naval_design_constraint": 24,
+    "political_society": 512,
+    "production": 120,
+    "research": 54,
+    "resources_fuel_trade": 238,
+    "special_forces_operations": 20,
+    "unit_or_equipment": 484
+  },
+  "notes": [
+    "v0.11 context-source hash now includes common/dynamic_modifiers because active starting dynamic modifiers are source-owned Shared state.",
+    "CZE PFOT discrepancy was stale compiled-snapshot DLC input; v0.3 uses the current 16-entry all-DLC set.",
+    "v0.12 closes the represented scheduled-country-event and commander/OOB faction-readiness blockers; broader unsupported campaign semantics remain explicit fail-closed boundaries."
+  ],
+  "schema_version": 2,
+  "starting_all_dlc_totals": {
+    "countries": 364,
+    "legacy_unresolved": 1233,
+    "modifier_patches": 3637,
+    "research_bonus_patches": 10,
+    "resolver_unresolved": 169,
+    "state_effect_patches": 18
+  },
+  "unit_tests": "86/86 PASS"
+}

@@ -1,0 +1,318 @@
+
+
+{
+  "schema_version": 1,
+  "plan_id": "uk-1936-vertical-slice-v03",
+  "scenario": {
+    "scenario_id": "uk-1936-orchestrator-v03-acceptance",
+    "country_tag": "ENG",
+    "start_date": "1936-01-01",
+    "end_date": "1936-12-31",
+    "country_request": {
+      "country_tag": "ENG",
+      "target_date": "1936-01-01",
+      "scenario_start": "1936-01-01",
+      "history_policy": "starting_only",
+      "focus_effect_policy": "record_only",
+      "enabled_dlcs": [
+        "Man the Guns",
+        "La Resistance",
+        "No Step Back",
+        "By Blood Alone",
+        "Gotterdammerung",
+        "Graveyard of Empires",
+        "Together for Victory",
+        "No Compromise, No Surrender"
+      ],
+      "overlay": {}
+    },
+    "snapshot_dates": [
+      "1936-08-01",
+      "1936-09-11",
+      "1936-09-24",
+      "1936-10-07",
+      "1936-12-31"
+    ],
+    "assumptions": [
+      "Vertical-slice acceptance fixture, not an optimized UK recommendation.",
+      "Historical-world-state input assumes democratic government and world tension >5% from 1936-03-11; focus legality and rewards are then source-simulated.",
+      "The simple one-MIL construction strategy is a deterministic Macro Oracle integration fixture, not the historical/optimal UK construction plan."
+    ]
+  },
+  "actions": [
+    {
+      "action_id": "research-opening",
+      "date": "1936-01-01",
+      "kind": "research_schedule",
+      "payload": {
+        "end_date": "1936-10-06",
+        "enforce_path_prerequisites": true,
+        "tasks": [
+          {
+            "technology_id": "mechanical_computing",
+            "slot": 0
+          },
+          {
+            "technology_id": "construction1",
+            "slot": 1
+          },
+          {
+            "technology_id": "basic_small_airframe",
+            "slot": 2
+          },
+          {
+            "technology_id": "engines_2",
+            "slot": 3
+          }
+        ],
+        "events": []
+      },
+      "note": "Source-backed Timeline v0.2 continuity fixture; Electronic Mechanical Engineering is already in the 1936 UK starting state and is therefore not redundantly queued."
+    },
+    {
+      "action_id": "macro-1936",
+      "date": "1936-01-01",
+      "kind": "macro_strategy",
+      "payload": {
+        "start_date": "1936-01-01",
+        "end_date": "1936-12-31",
+        "consumer_goods_ratio": 0.2,
+        "trade_factory_cost": 0,
+        "construction": [
+          {
+            "order_id": "acceptance-mil-1",
+            "building_id": "arms_factory",
+            "quantity": 1,
+            "infrastructure_level": 5
+          }
+        ],
+        "production_lines": [],
+        "stockpiles": {},
+        "oil_for_fuel": 0.0,
+        "fuel_consumption_per_day": 0.0
+      }
+    },
+    {
+      "action_id": "air-design-frontier-1936",
+      "date": "1936-01-01",
+      "kind": "specialist_evaluation",
+      "payload": {
+        "domain": "air",
+        "operation": "generate_pareto",
+        "request": {
+          "generation_request": {
+            "airframe_ids": [
+              "small_plane_airframe_1"
+            ],
+            "roles": [
+              "fighter"
+            ],
+            "per_slot_allow": {
+              "fixed_main_weapon_slot": [
+                "light_mg_2x",
+                "light_mg_4x"
+              ],
+              "fixed_auxiliary_weapon_slot_1": [
+                "light_mg_2x"
+              ],
+              "engine_type_slot": [
+                "engine_1_1x",
+                "engine_2_1x"
+              ],
+              "special_type_slot_1": [
+                "drop_tanks"
+              ],
+              "special_type_slot_2": [
+                "armor_plate_small"
+              ]
+            },
+            "include_empty_optional": true
+          }
+        }
+      }
+    },
+    {
+      "action_id": "naval-dd-frontier-1936",
+      "date": "1936-01-01",
+      "kind": "specialist_evaluation",
+      "payload": {
+        "domain": "naval",
+        "operation": "generate_pareto",
+        "request": {
+          "generation_request": {
+            "hull_ids": [
+              "ship_hull_light_1"
+            ],
+            "allow_modules": [
+              "light_ship_engine_1",
+              "ship_light_battery_1",
+              "ship_torpedo_1",
+              "ship_depth_charge_1",
+              "ship_anti_air_1"
+            ],
+            "include_empty_optional": true
+          }
+        }
+      }
+    },
+    {
+      "action_id": "research-slot-five-smoke",
+      "date": "1936-10-07",
+      "kind": "research_schedule",
+      "payload": {
+        "end_date": "1936-12-31",
+        "enforce_path_prerequisites": true,
+        "tasks": [
+          {
+            "technology_id": "basic_machine_tools",
+            "slot": 4
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "action_id": "strategic-opening-state",
+      "date": "1936-01-01",
+      "kind": "strategic_state",
+      "provenance": "historical-scenario fixture",
+      "payload": {
+        "set_government": "democratic",
+        "add_leader_traits": [
+          "conservative_grandee"
+        ]
+      }
+    },
+    {
+      "action_id": "focus-limited-rearmament",
+      "date": "1936-01-01",
+      "kind": "focus",
+      "payload": {
+        "focus_id": "limited_rearmament_focus",
+        "expected_completion_date": "1936-03-11"
+      }
+    },
+    {
+      "action_id": "historical-rhineland-tension",
+      "date": "1936-03-11",
+      "kind": "strategic_state",
+      "provenance": "historical-world-state fixture",
+      "payload": {
+        "set_world_tension": 0.06
+      }
+    },
+    {
+      "action_id": "focus-shadow-scheme",
+      "date": "1936-03-11",
+      "kind": "focus",
+      "payload": {
+        "focus_id": "shadow_scheme_focus",
+        "expected_completion_date": "1936-05-20"
+      }
+    },
+    {
+      "action_id": "focus-industrial-effort",
+      "date": "1936-05-20",
+      "kind": "focus",
+      "payload": {
+        "focus_id": "uk_industrial_focus",
+        "expected_completion_date": "1936-07-29"
+      }
+    },
+    {
+      "action_id": "focus-extra-research-slot",
+      "date": "1936-07-29",
+      "kind": "focus",
+      "payload": {
+        "focus_id": "uk_extra_tech_slot",
+        "expected_completion_date": "1936-10-07"
+      }
+    },
+    {
+      "action_id": "advisor-philip-kerr",
+      "date": "1936-09-16",
+      "kind": "political_action",
+      "payload": {
+        "action_type": "advisor",
+        "id": "ENG_philip_kerr"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "objective_id": "slots-five",
+      "metric": "country.research_slots",
+      "sense": "at_least",
+      "target": 5,
+      "date": "1936-10-07"
+    },
+    {
+      "objective_id": "construction-one-date",
+      "metric": "capabilities.technologies.construction1",
+      "sense": "equals",
+      "target": "1936-07-22",
+      "date": "1936-12-31"
+    },
+    {
+      "objective_id": "mechanical-computing-date",
+      "metric": "capabilities.technologies.mechanical_computing",
+      "sense": "equals",
+      "target": "1936-09-11",
+      "date": "1936-12-31"
+    },
+    {
+      "objective_id": "final-mils",
+      "metric": "economy.military_factories",
+      "sense": "at_least",
+      "target": 15,
+      "date": "1936-12-31"
+    },
+    {
+      "objective_id": "air-frontier-size",
+      "metric": "specialist.air-design-frontier-1936.candidate_count",
+      "sense": "report",
+      "date": "1936-12-31"
+    },
+    {
+      "objective_id": "dd-frontier-size",
+      "metric": "specialist.naval-dd-frontier-1936.candidate_count",
+      "sense": "report",
+      "date": "1936-12-31"
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": "dockyards-preserved",
+      "metric": "economy.dockyards",
+      "operator": "==",
+      "value": 19,
+      "date": "1936-12-31"
+    },
+    {
+      "constraint_id": "country-is-eng",
+      "metric": "country.country_tag",
+      "operator": "==",
+      "value": "ENG",
+      "date": "1936-12-31"
+    },
+    {
+      "constraint_id": "fifth-slot-organic",
+      "metric": "country.research_slots",
+      "operator": ">=",
+      "value": 5,
+      "date": "1936-10-07"
+    },
+    {
+      "constraint_id": "kerr-active",
+      "metric": "markers.active_advisors.0",
+      "operator": "==",
+      "value": "ENG_philip_kerr",
+      "date": "1936-09-16"
+    }
+  ],
+  "metadata": {
+    "purpose": "Orchestrator v0.3 strategic-continuity vertical-slice acceptance regression",
+    "recommendation_status": "VALIDATION_FIXTURE_NOT_STRATEGY_RECOMMENDATION"
+  }
+}
+

@@ -1,0 +1,1170 @@
+{
+  "boundary": "Real-source UK Macro scenario: two legal builds, unused MIL evidence, joint allocations.\n\nBOUNDED owner acceptance with fixed January country modifiers; not a live campaign\nclaim. The campaign's one-active-construction policy is not widened by this test.\n",
+  "capacity_after": 16,
+  "capacity_before": 14,
+  "construction_choices": [
+    {
+      "axis": "construction",
+      "legality": "ownership/core/coastal/state-cap/shared-slot legality proven from source site catalog",
+      "option_id": "construction:arms_factory:state119",
+      "payload": {
+        "building_id": "arms_factory",
+        "infrastructure_level": 3,
+        "order_id": "autonomous-arms_factory-state119",
+        "quantity": 1,
+        "start_date": "1936-01-01",
+        "state_id": 119
+      },
+      "source": "119-Northern Ireland.txt"
+    },
+    {
+      "axis": "construction",
+      "legality": "ownership/core/coastal/state-cap/shared-slot legality proven from source site catalog",
+      "option_id": "construction:arms_factory:state120",
+      "payload": {
+        "building_id": "arms_factory",
+        "infrastructure_level": 2,
+        "order_id": "autonomous-arms_factory-state120",
+        "quantity": 1,
+        "start_date": "1936-01-01",
+        "state_id": 120
+      },
+      "source": "120-Scottish Highlands.txt"
+    }
+  ],
+  "country_fingerprint": "countryctx-7bd0926944ce83b816c73e6b",
+  "fingerprint": "jointpendingmil-7cbdc32031bec3ab9d756ef7e980fd6472d727681cd545a8a1fe7cdc522f85dd",
+  "joint_choices": [
+    {
+      "choice": {
+        "axis": "production",
+        "legality": "EXACT joint allocations inside the BOUNDED conventional ground-equipment menu; same-date never-assigned factory equivalence only; distinct availability cohorts retained; Macro owns destination-line efficiency; no existing-factory reassignment or model switching",
+        "option_id": "production:joint:5ef9e322c5a4ec6800d1beea",
+        "payload": {
+          "allocations": [
+            {
+              "available_from": "1936-03-02",
+              "equipment_option": {
+                "axis": "production",
+                "legality": "equipment is unlocked by authoritative starting technology and has source IC/resources",
+                "option_id": "production:artillery_equipment_1",
+                "payload": {
+                  "equipment_id": "artillery_equipment_1",
+                  "factories": 1,
+                  "factory_type": "mil",
+                  "line_id": "autonomous-artillery_equipment_1",
+                  "resources_per_unit": {
+                    "steel": 2.0,
+                    "tungsten": 1.0
+                  },
+                  "start_date": "1936-01-01",
+                  "unit_ic": 3.5
+                },
+                "source": "common/units/equipment/artillery.txt"
+              },
+              "factories": 1
+            },
+            {
+              "available_from": "1936-03-23",
+              "equipment_option": {
+                "axis": "production",
+                "legality": "equipment is unlocked by authoritative starting technology and has source IC/resources",
+                "option_id": "production:artillery_equipment_1",
+                "payload": {
+                  "equipment_id": "artillery_equipment_1",
+                  "factories": 1,
+                  "factory_type": "mil",
+                  "line_id": "autonomous-artillery_equipment_1",
+                  "resources_per_unit": {
+                    "steel": 2.0,
+                    "tungsten": 1.0
+                  },
+                  "start_date": "1936-01-01",
+                  "unit_ic": 3.5
+                },
+                "source": "common/units/equipment/artillery.txt"
+              },
+              "factories": 1
+            }
+          ],
+          "equivalence_cohorts": [
+            {
+              "available_from": "1936-03-02",
+              "factory_ids": [
+                "4b29ff80cc4524c843167a7d1ded2980fd5face9b7e9ed81fb486ef7a665d115"
+              ]
+            },
+            {
+              "available_from": "1936-03-23",
+              "factory_ids": [
+                "a50fe81d242f5ed93c71c2ecec8931e37e40382428627b6ab7fc61b060c47aa4"
+              ]
+            }
+          ],
+          "evidence_sha256": "9ef881d6e2a76b99cc7daeef7a2b407f755b960d89a58b868b5d9d74270bcf15",
+          "joint_pending_mil_schema": 1
+        },
+        "source": "source-costed conventional ground equipment + exact Macro unused-capacity evidence"
+      },
+      "macro_chunking_equal": true,
+      "production": {
+        "allocation_audit": [
+          {
+            "action": "joint_unused_mil_allocation",
+            "choice_id": "production:joint:5ef9e322c5a4ec6800d1beea",
+            "decision_date": "1936-12-02",
+            "evidence": {
+              "capacity_after": 16,
+              "capacity_before": 14,
+              "contract": "shared_macro_0.12_never_assigned_capacity_v1",
+              "factories": [
+                {
+                  "assignment_history": [],
+                  "availability_factor": 1.0,
+                  "available_from": "1936-03-02",
+                  "efficiency": null,
+                  "factory_id": "4b29ff80cc4524c843167a7d1ded2980fd5face9b7e9ed81fb486ef7a665d115"
+                },
+                {
+                  "assignment_history": [],
+                  "availability_factor": 1.0,
+                  "available_from": "1936-03-23",
+                  "efficiency": null,
+                  "factory_id": "a50fe81d242f5ed93c71c2ecec8931e37e40382428627b6ab7fc61b060c47aa4"
+                }
+              ],
+              "macro_after_sha256": "1dcc47204663b423e6ff99c31c2c2c1eefd5a7c964e67123df80ba0947771029",
+              "macro_before_sha256": "54ea947ae1c7b0a26bd87bf1e193ed5a80a5ab6f21ea4f37071c437852ef7f82",
+              "macro_result_sha256": "e5948cea31f5d693d347cccf0709ffec0e7a01d2702f01d6fbafe33dd4321e1d",
+              "observation_end": "1936-12-01",
+              "production_lines_sha256": "6ca36e4b792cd4c73858f3b4888823826841414a5b728e6aac9804507c1cb25d"
+            },
+            "payload": {
+              "allocations": [
+                {
+                  "available_from": "1936-03-02",
+                  "equipment_option": {
+                    "axis": "production",
+                    "legality": "equipment is unlocked by authoritative starting technology and has source IC/resources",
+                    "option_id": "production:artillery_equipment_1",
+                    "payload": {
+                      "equipment_id": "artillery_equipment_1",
+                      "factories": 1,
+                      "factory_type": "mil",
+                      "line_id": "autonomous-artillery_equipment_1",
+                      "resources_per_unit": {
+                        "steel": 2.0,
+                        "tungsten": 1.0
+                      },
+                      "start_date": "1936-01-01",
+                      "unit_ic": 3.5
+                    },
+                    "source": "common/units/equipment/artillery.txt"
+                  },
+                  "factories": 1
+                },
+                {
+                  "available_from": "1936-03-23",
+                  "equipment_option": {
+                    "axis": "production",
+                    "legality": "equipment is unlocked by authoritative starting technology and has source IC/resources",
+                    "option_id": "production:artillery_equipment_1",
+                    "payload": {
+                      "equipment_id": "artillery_equipment_1",
+                      "factories": 1,
+                      "factory_type": "mil",
+                      "line_id": "autonomous-artillery_equipment_1",
+                      "resources_per_unit": {
+                        "steel": 2.0,
+                        "tungsten": 1.0
+                      },
+                      "start_date": "1936-01-01",
+                      "unit_ic": 3.5
+                    },
+                    "source": "common/units/equipment/artillery.txt"
+                  },
+                  "factories": 1
+                }
+              ],
+              "equivalence_cohorts": [
+                {
+                  "available_from": "1936-03-02",
+                  "factory_ids": [
+                    "4b29ff80cc4524c843167a7d1ded2980fd5face9b7e9ed81fb486ef7a665d115"
+                  ]
+                },
+                {
+                  "available_from": "1936-03-23",
+                  "factory_ids": [
+                    "a50fe81d242f5ed93c71c2ecec8931e37e40382428627b6ab7fc61b060c47aa4"
+                  ]
+                }
+              ],
+              "evidence_sha256": "9ef881d6e2a76b99cc7daeef7a2b407f755b960d89a58b868b5d9d74270bcf15",
+              "joint_pending_mil_schema": 1
+            }
+          }
+        ],
+        "allocation_status": "EXACT_JOINT_UNUSED_MIL_ALLOCATION",
+        "modeled_mil_factories": 16,
+        "pending_new_mil_factories": 0,
+        "production_bundle_schema": 1,
+        "production_lines": [
+          {
+            "equipment_id": "anti_air_equipment_1",
+            "factories": 14,
+            "factory_type": "mil",
+            "line_id": "autonomous-anti_air_equipment_1",
+            "resources_per_unit": {
+              "steel": 2.0
+            },
+            "start_date": "1936-01-01",
+            "unit_ic": 4.0
+          },
+          {
+            "equipment_id": "artillery_equipment_1",
+            "factories": 2,
+            "factory_type": "mil",
+            "line_id": "incremental-artillery_equipment_1-1936-12-02",
+            "resources_per_unit": {
+              "steel": 2.0,
+              "tungsten": 1.0
+            },
+            "start_date": "1936-12-02",
+            "unit_ic": 3.5
+          }
+        ]
+      },
+      "terminal_macro": {
+        "as_of_date": "1936-12-31",
+        "civ": 32,
+        "construction_orders": {
+          "autonomous-arms_factory-state119": {
+            "building_id": "arms_factory",
+            "infrastructure_level": 3,
+            "quantity": 1
+          },
+          "autonomous-arms_factory-state120": {
+            "building_id": "arms_factory",
+            "infrastructure_level": 2,
+            "quantity": 1
+          }
+        },
+        "construction_progress": {
+          "autonomous-arms_factory-state119": 0.0,
+          "autonomous-arms_factory-state120": 45.0
+        },
+        "construction_remaining": {
+          "autonomous-arms_factory-state119": 0,
+          "autonomous-arms_factory-state120": 0
+        },
+        "dockyards": 19,
+        "energy": {
+          "arithmetic_status": "SOURCE_BACKED_HOI4_1_19_2_ENERGY_CAPACITY",
+          "civilian_factory_speed": 5.0,
+          "coal_available": 342.6,
+          "coal_used": 11.972499999999998,
+          "dockyard_speed": 2.5,
+          "effective_power_ratio": 1.0,
+          "energy_demand": 117.75249999999998,
+          "energy_generated": 117.75249999999998,
+          "energy_per_coal": 9.0,
+          "energy_per_factory": 1.7574999999999998,
+          "energy_ratio": 1.0,
+          "factory_count": 67,
+          "maximum_energy_generated": 3093.4,
+          "military_factory_speed": 4.5,
+          "scaling_factory_count": 67.0
+        },
+        "fuel": 33581.59999999959,
+        "mil": 16,
+        "production_lines": {
+          "autonomous-anti_air_equipment_1": {
+            "availability_factor": 1.0,
+            "efficiency": 0.5,
+            "equipment_id": "anti_air_equipment_1",
+            "factories": 14,
+            "factory_type": "mil",
+            "line_id": "autonomous-anti_air_equipment_1",
+            "mio_organization_id": null,
+            "produced": 2756.1098201667764,
+            "resources_per_unit": {
+              "steel": 2.0
+            },
+            "unit_ic": 4.0
+          },
+          "incremental-artillery_equipment_1-1936-12-02": {
+            "availability_factor": 1.0,
+            "efficiency": 0.387850681175233,
+            "equipment_id": "artillery_equipment_1",
+            "factories": 2,
+            "factory_type": "mil",
+            "line_id": "incremental-artillery_equipment_1-1936-12-02",
+            "mio_organization_id": null,
+            "produced": 21.51501369869412,
+            "resources_per_unit": {
+              "steel": 2.0,
+              "tungsten": 1.0
+            },
+            "unit_ic": 3.5
+          }
+        },
+        "stockpiles": {
+          "anti_air_equipment_1": 2756.1098201667764,
+          "artillery_equipment_1": 21.51501369869412
+        }
+      }
+    },
+    {
+      "choice": {
+        "axis": "production",
+        "legality": "EXACT joint allocations inside the BOUNDED conventional ground-equipment menu; same-date never-assigned factory equivalence only; distinct availability cohorts retained; Macro owns destination-line efficiency; no existing-factory reassignment or model switching",
+        "option_id": "production:joint:67974f0ba4eab5a2f2c694b9",
+        "payload": {
+          "allocations": [
+            {
+              "available_from": "1936-03-02",
+              "equipment_option": {
+                "axis": "production",
+                "legality": "equipment is unlocked by authoritative starting technology and has source IC/resources",
+                "option_id": "production:anti_air_equipment_1",
+                "payload": {
+                  "equipment_id": "anti_air_equipment_1",
+                  "factories": 1,
+                  "factory_type": "mil",
+                  "line_id": "autonomous-anti_air_equipment_1",
+                  "resources_per_unit": {
+                    "steel": 2.0
+                  },
+                  "start_date": "1936-01-01",
+                  "unit_ic": 4.0
+                },
+                "source": "common/units/equipment/anti_air.txt"
+              },
+              "factories": 1
+            },
+            {
+              "available_from": "1936-03-23",
+              "equipment_option": {
+                "axis": "production",
+                "legality": "equipment is unlocked by authoritative starting technology and has source IC/resources",
+                "option_id": "production:artillery_equipment_1",
+                "payload": {
+                  "equipment_id": "artillery_equipment_1",
+                  "factories": 1,
+                  "factory_type": "mil",
+                  "line_id": "autonomous-artillery_equipment_1",
+                  "resources_per_unit": {
+                    "steel": 2.0,
+                    "tungsten": 1.0
+                  },
+                  "start_date": "1936-01-01",
+                  "unit_ic": 3.5
+                },
+                "source": "common/units/equipment/artillery.txt"
+              },
+              "factories": 1
+            }
+          ],
+          "equivalence_cohorts": [
+            {
+              "available_from": "1936-03-02",
+              "factory_ids": [
+                "4b29ff80cc4524c843167a7d1ded2980fd5face9b7e9ed81fb486ef7a665d115"
+              ]
+            },
+            {
+              "available_from": "1936-03-23",
+              "factory_ids": [
+                "a50fe81d242f5ed93c71c2ecec8931e37e40382428627b6ab7fc61b060c47aa4"
+              ]
+            }
+          ],
+          "evidence_sha256": "9ef881d6e2a76b99cc7daeef7a2b407f755b960d89a58b868b5d9d74270bcf15",
+          "joint_pending_mil_schema": 1
+        },
+        "source": "source-costed conventional ground equipment + exact Macro unused-capacity evidence"
+      },
+      "macro_chunking_equal": true,
+      "production": {
+        "allocation_audit": [
+          {
+            "action": "joint_unused_mil_allocation",
+            "choice_id": "production:joint:67974f0ba4eab5a2f2c694b9",
+            "decision_date": "1936-12-02",
+            "evidence": {
+              "capacity_after": 16,
+              "capacity_before": 14,
+              "contract": "shared_macro_0.12_never_assigned_capacity_v1",
+              "factories": [
+                {
+                  "assignment_history": [],
+                  "availability_factor": 1.0,
+                  "available_from": "1936-03-02",
+                  "efficiency": null,
+                  "factory_id": "4b29ff80cc4524c843167a7d1ded2980fd5face9b7e9ed81fb486ef7a665d115"
+                },
+                {
+                  "assignment_history": [],
+                  "availability_factor": 1.0,
+                  "available_from": "1936-03-23",
+                  "efficiency": null,
+                  "factory_id": "a50fe81d242f5ed93c71c2ecec8931e37e40382428627b6ab7fc61b060c47aa4"
+                }
+              ],
+              "macro_after_sha256": "1dcc47204663b423e6ff99c31c2c2c1eefd5a7c964e67123df80ba0947771029",
+              "macro_before_sha256": "54ea947ae1c7b0a26bd87bf1e193ed5a80a5ab6f21ea4f37071c437852ef7f82",
+              "macro_result_sha256": "e5948cea31f5d693d347cccf0709ffec0e7a01d2702f01d6fbafe33dd4321e1d",
+              "observation_end": "1936-12-01",
+              "production_lines_sha256": "6ca36e4b792cd4c73858f3b4888823826841414a5b728e6aac9804507c1cb25d"
+            },
+            "payload": {
+              "allocations": [
+                {
+                  "available_from": "1936-03-02",
+                  "equipment_option": {
+                    "axis": "production",
+                    "legality": "equipment is unlocked by authoritative starting technology and has source IC/resources",
+                    "option_id": "production:anti_air_equipment_1",
+                    "payload": {
+                      "equipment_id": "anti_air_equipment_1",
+                      "factories": 1,
+                      "factory_type": "mil",
+                      "line_id": "autonomous-anti_air_equipment_1",
+                      "resources_per_unit": {
+                        "steel": 2.0
+                      },
+                      "start_date": "1936-01-01",
+                      "unit_ic": 4.0
+                    },
+                    "source": "common/units/equipment/anti_air.txt"
+                  },
+                  "factories": 1
+                },
+                {
+                  "available_from": "1936-03-23",
+                  "equipment_option": {
+                    "axis": "production",
+                    "legality": "equipment is unlocked by authoritative starting technology and has source IC/resources",
+                    "option_id": "production:artillery_equipment_1",
+                    "payload": {
+                      "equipment_id": "artillery_equipment_1",
+                      "factories": 1,
+                      "factory_type": "mil",
+                      "line_id": "autonomous-artillery_equipment_1",
+                      "resources_per_unit": {
+                        "steel": 2.0,
+                        "tungsten": 1.0
+                      },
+                      "start_date": "1936-01-01",
+                      "unit_ic": 3.5
+                    },
+                    "source": "common/units/equipment/artillery.txt"
+                  },
+                  "factories": 1
+                }
+              ],
+              "equivalence_cohorts": [
+                {
+                  "available_from": "1936-03-02",
+                  "factory_ids": [
+                    "4b29ff80cc4524c843167a7d1ded2980fd5face9b7e9ed81fb486ef7a665d115"
+                  ]
+                },
+                {
+                  "available_from": "1936-03-23",
+                  "factory_ids": [
+                    "a50fe81d242f5ed93c71c2ecec8931e37e40382428627b6ab7fc61b060c47aa4"
+                  ]
+                }
+              ],
+              "evidence_sha256": "9ef881d6e2a76b99cc7daeef7a2b407f755b960d89a58b868b5d9d74270bcf15",
+              "joint_pending_mil_schema": 1
+            }
+          }
+        ],
+        "allocation_status": "EXACT_JOINT_UNUSED_MIL_ALLOCATION",
+        "modeled_mil_factories": 16,
+        "pending_new_mil_factories": 0,
+        "production_bundle_schema": 1,
+        "production_lines": [
+          {
+            "equipment_id": "anti_air_equipment_1",
+            "factories": 15,
+            "factory_type": "mil",
+            "line_id": "autonomous-anti_air_equipment_1",
+            "resources_per_unit": {
+              "steel": 2.0
+            },
+            "start_date": "1936-01-01",
+            "unit_ic": 4.0
+          },
+          {
+            "equipment_id": "artillery_equipment_1",
+            "factories": 1,
+            "factory_type": "mil",
+            "line_id": "incremental-artillery_equipment_1-1936-12-02",
+            "resources_per_unit": {
+              "steel": 2.0,
+              "tungsten": 1.0
+            },
+            "start_date": "1936-12-02",
+            "unit_ic": 3.5
+          }
+        ]
+      },
+      "terminal_macro": {
+        "as_of_date": "1936-12-31",
+        "civ": 32,
+        "construction_orders": {
+          "autonomous-arms_factory-state119": {
+            "building_id": "arms_factory",
+            "infrastructure_level": 3,
+            "quantity": 1
+          },
+          "autonomous-arms_factory-state120": {
+            "building_id": "arms_factory",
+            "infrastructure_level": 2,
+            "quantity": 1
+          }
+        },
+        "construction_progress": {
+          "autonomous-arms_factory-state119": 0.0,
+          "autonomous-arms_factory-state120": 45.0
+        },
+        "construction_remaining": {
+          "autonomous-arms_factory-state119": 0,
+          "autonomous-arms_factory-state120": 0
+        },
+        "dockyards": 19,
+        "energy": {
+          "arithmetic_status": "SOURCE_BACKED_HOI4_1_19_2_ENERGY_CAPACITY",
+          "civilian_factory_speed": 5.0,
+          "coal_available": 342.6,
+          "coal_used": 11.972499999999998,
+          "dockyard_speed": 2.5,
+          "effective_power_ratio": 1.0,
+          "energy_demand": 117.75249999999998,
+          "energy_generated": 117.75249999999998,
+          "energy_per_coal": 9.0,
+          "energy_per_factory": 1.7574999999999998,
+          "energy_ratio": 1.0,
+          "factory_count": 67,
+          "maximum_energy_generated": 3093.4,
+          "military_factory_speed": 4.5,
+          "scaling_factory_count": 67.0
+        },
+        "fuel": 33581.59999999959,
+        "mil": 16,
+        "production_lines": {
+          "autonomous-anti_air_equipment_1": {
+            "availability_factor": 1.0,
+            "efficiency": 0.5,
+            "equipment_id": "anti_air_equipment_1",
+            "factories": 15,
+            "factory_type": "mil",
+            "line_id": "autonomous-anti_air_equipment_1",
+            "mio_organization_id": null,
+            "produced": 2772.9848201667764,
+            "resources_per_unit": {
+              "steel": 2.0
+            },
+            "unit_ic": 4.0
+          },
+          "incremental-artillery_equipment_1-1936-12-02": {
+            "availability_factor": 1.0,
+            "efficiency": 0.387850681175233,
+            "equipment_id": "artillery_equipment_1",
+            "factories": 1,
+            "factory_type": "mil",
+            "line_id": "incremental-artillery_equipment_1-1936-12-02",
+            "mio_organization_id": null,
+            "produced": 10.75750684934706,
+            "resources_per_unit": {
+              "steel": 2.0,
+              "tungsten": 1.0
+            },
+            "unit_ic": 3.5
+          }
+        },
+        "stockpiles": {
+          "anti_air_equipment_1": 2772.9848201667764,
+          "artillery_equipment_1": 10.75750684934706
+        }
+      }
+    },
+    {
+      "choice": {
+        "axis": "production",
+        "legality": "EXACT joint allocations inside the BOUNDED conventional ground-equipment menu; same-date never-assigned factory equivalence only; distinct availability cohorts retained; Macro owns destination-line efficiency; no existing-factory reassignment or model switching",
+        "option_id": "production:joint:b226ad05dc1f83efb85ae681",
+        "payload": {
+          "allocations": [
+            {
+              "available_from": "1936-03-02",
+              "equipment_option": {
+                "axis": "production",
+                "legality": "equipment is unlocked by authoritative starting technology and has source IC/resources",
+                "option_id": "production:artillery_equipment_1",
+                "payload": {
+                  "equipment_id": "artillery_equipment_1",
+                  "factories": 1,
+                  "factory_type": "mil",
+                  "line_id": "autonomous-artillery_equipment_1",
+                  "resources_per_unit": {
+                    "steel": 2.0,
+                    "tungsten": 1.0
+                  },
+                  "start_date": "1936-01-01",
+                  "unit_ic": 3.5
+                },
+                "source": "common/units/equipment/artillery.txt"
+              },
+              "factories": 1
+            },
+            {
+              "available_from": "1936-03-23",
+              "equipment_option": {
+                "axis": "production",
+                "legality": "equipment is unlocked by authoritative starting technology and has source IC/resources",
+                "option_id": "production:anti_air_equipment_1",
+                "payload": {
+                  "equipment_id": "anti_air_equipment_1",
+                  "factories": 1,
+                  "factory_type": "mil",
+                  "line_id": "autonomous-anti_air_equipment_1",
+                  "resources_per_unit": {
+                    "steel": 2.0
+                  },
+                  "start_date": "1936-01-01",
+                  "unit_ic": 4.0
+                },
+                "source": "common/units/equipment/anti_air.txt"
+              },
+              "factories": 1
+            }
+          ],
+          "equivalence_cohorts": [
+            {
+              "available_from": "1936-03-02",
+              "factory_ids": [
+                "4b29ff80cc4524c843167a7d1ded2980fd5face9b7e9ed81fb486ef7a665d115"
+              ]
+            },
+            {
+              "available_from": "1936-03-23",
+              "factory_ids": [
+                "a50fe81d242f5ed93c71c2ecec8931e37e40382428627b6ab7fc61b060c47aa4"
+              ]
+            }
+          ],
+          "evidence_sha256": "9ef881d6e2a76b99cc7daeef7a2b407f755b960d89a58b868b5d9d74270bcf15",
+          "joint_pending_mil_schema": 1
+        },
+        "source": "source-costed conventional ground equipment + exact Macro unused-capacity evidence"
+      },
+      "macro_chunking_equal": true,
+      "production": {
+        "allocation_audit": [
+          {
+            "action": "joint_unused_mil_allocation",
+            "choice_id": "production:joint:b226ad05dc1f83efb85ae681",
+            "decision_date": "1936-12-02",
+            "evidence": {
+              "capacity_after": 16,
+              "capacity_before": 14,
+              "contract": "shared_macro_0.12_never_assigned_capacity_v1",
+              "factories": [
+                {
+                  "assignment_history": [],
+                  "availability_factor": 1.0,
+                  "available_from": "1936-03-02",
+                  "efficiency": null,
+                  "factory_id": "4b29ff80cc4524c843167a7d1ded2980fd5face9b7e9ed81fb486ef7a665d115"
+                },
+                {
+                  "assignment_history": [],
+                  "availability_factor": 1.0,
+                  "available_from": "1936-03-23",
+                  "efficiency": null,
+                  "factory_id": "a50fe81d242f5ed93c71c2ecec8931e37e40382428627b6ab7fc61b060c47aa4"
+                }
+              ],
+              "macro_after_sha256": "1dcc47204663b423e6ff99c31c2c2c1eefd5a7c964e67123df80ba0947771029",
+              "macro_before_sha256": "54ea947ae1c7b0a26bd87bf1e193ed5a80a5ab6f21ea4f37071c437852ef7f82",
+              "macro_result_sha256": "e5948cea31f5d693d347cccf0709ffec0e7a01d2702f01d6fbafe33dd4321e1d",
+              "observation_end": "1936-12-01",
+              "production_lines_sha256": "6ca36e4b792cd4c73858f3b4888823826841414a5b728e6aac9804507c1cb25d"
+            },
+            "payload": {
+              "allocations": [
+                {
+                  "available_from": "1936-03-02",
+                  "equipment_option": {
+                    "axis": "production",
+                    "legality": "equipment is unlocked by authoritative starting technology and has source IC/resources",
+                    "option_id": "production:artillery_equipment_1",
+                    "payload": {
+                      "equipment_id": "artillery_equipment_1",
+                      "factories": 1,
+                      "factory_type": "mil",
+                      "line_id": "autonomous-artillery_equipment_1",
+                      "resources_per_unit": {
+                        "steel": 2.0,
+                        "tungsten": 1.0
+                      },
+                      "start_date": "1936-01-01",
+                      "unit_ic": 3.5
+                    },
+                    "source": "common/units/equipment/artillery.txt"
+                  },
+                  "factories": 1
+                },
+                {
+                  "available_from": "1936-03-23",
+                  "equipment_option": {
+                    "axis": "production",
+                    "legality": "equipment is unlocked by authoritative starting technology and has source IC/resources",
+                    "option_id": "production:anti_air_equipment_1",
+                    "payload": {
+                      "equipment_id": "anti_air_equipment_1",
+                      "factories": 1,
+                      "factory_type": "mil",
+                      "line_id": "autonomous-anti_air_equipment_1",
+                      "resources_per_unit": {
+                        "steel": 2.0
+                      },
+                      "start_date": "1936-01-01",
+                      "unit_ic": 4.0
+                    },
+                    "source": "common/units/equipment/anti_air.txt"
+                  },
+                  "factories": 1
+                }
+              ],
+              "equivalence_cohorts": [
+                {
+                  "available_from": "1936-03-02",
+                  "factory_ids": [
+                    "4b29ff80cc4524c843167a7d1ded2980fd5face9b7e9ed81fb486ef7a665d115"
+                  ]
+                },
+                {
+                  "available_from": "1936-03-23",
+                  "factory_ids": [
+                    "a50fe81d242f5ed93c71c2ecec8931e37e40382428627b6ab7fc61b060c47aa4"
+                  ]
+                }
+              ],
+              "evidence_sha256": "9ef881d6e2a76b99cc7daeef7a2b407f755b960d89a58b868b5d9d74270bcf15",
+              "joint_pending_mil_schema": 1
+            }
+          }
+        ],
+        "allocation_status": "EXACT_JOINT_UNUSED_MIL_ALLOCATION",
+        "modeled_mil_factories": 16,
+        "pending_new_mil_factories": 0,
+        "production_bundle_schema": 1,
+        "production_lines": [
+          {
+            "equipment_id": "anti_air_equipment_1",
+            "factories": 15,
+            "factory_type": "mil",
+            "line_id": "autonomous-anti_air_equipment_1",
+            "resources_per_unit": {
+              "steel": 2.0
+            },
+            "start_date": "1936-01-01",
+            "unit_ic": 4.0
+          },
+          {
+            "equipment_id": "artillery_equipment_1",
+            "factories": 1,
+            "factory_type": "mil",
+            "line_id": "incremental-artillery_equipment_1-1936-12-02",
+            "resources_per_unit": {
+              "steel": 2.0,
+              "tungsten": 1.0
+            },
+            "start_date": "1936-12-02",
+            "unit_ic": 3.5
+          }
+        ]
+      },
+      "terminal_macro": {
+        "as_of_date": "1936-12-31",
+        "civ": 32,
+        "construction_orders": {
+          "autonomous-arms_factory-state119": {
+            "building_id": "arms_factory",
+            "infrastructure_level": 3,
+            "quantity": 1
+          },
+          "autonomous-arms_factory-state120": {
+            "building_id": "arms_factory",
+            "infrastructure_level": 2,
+            "quantity": 1
+          }
+        },
+        "construction_progress": {
+          "autonomous-arms_factory-state119": 0.0,
+          "autonomous-arms_factory-state120": 45.0
+        },
+        "construction_remaining": {
+          "autonomous-arms_factory-state119": 0,
+          "autonomous-arms_factory-state120": 0
+        },
+        "dockyards": 19,
+        "energy": {
+          "arithmetic_status": "SOURCE_BACKED_HOI4_1_19_2_ENERGY_CAPACITY",
+          "civilian_factory_speed": 5.0,
+          "coal_available": 342.6,
+          "coal_used": 11.972499999999998,
+          "dockyard_speed": 2.5,
+          "effective_power_ratio": 1.0,
+          "energy_demand": 117.75249999999998,
+          "energy_generated": 117.75249999999998,
+          "energy_per_coal": 9.0,
+          "energy_per_factory": 1.7574999999999998,
+          "energy_ratio": 1.0,
+          "factory_count": 67,
+          "maximum_energy_generated": 3093.4,
+          "military_factory_speed": 4.5,
+          "scaling_factory_count": 67.0
+        },
+        "fuel": 33581.59999999959,
+        "mil": 16,
+        "production_lines": {
+          "autonomous-anti_air_equipment_1": {
+            "availability_factor": 1.0,
+            "efficiency": 0.5,
+            "equipment_id": "anti_air_equipment_1",
+            "factories": 15,
+            "factory_type": "mil",
+            "line_id": "autonomous-anti_air_equipment_1",
+            "mio_organization_id": null,
+            "produced": 2772.9848201667764,
+            "resources_per_unit": {
+              "steel": 2.0
+            },
+            "unit_ic": 4.0
+          },
+          "incremental-artillery_equipment_1-1936-12-02": {
+            "availability_factor": 1.0,
+            "efficiency": 0.387850681175233,
+            "equipment_id": "artillery_equipment_1",
+            "factories": 1,
+            "factory_type": "mil",
+            "line_id": "incremental-artillery_equipment_1-1936-12-02",
+            "mio_organization_id": null,
+            "produced": 10.75750684934706,
+            "resources_per_unit": {
+              "steel": 2.0,
+              "tungsten": 1.0
+            },
+            "unit_ic": 3.5
+          }
+        },
+        "stockpiles": {
+          "anti_air_equipment_1": 2772.9848201667764,
+          "artillery_equipment_1": 10.75750684934706
+        }
+      }
+    },
+    {
+      "choice": {
+        "axis": "production",
+        "legality": "EXACT joint allocations inside the BOUNDED conventional ground-equipment menu; same-date never-assigned factory equivalence only; distinct availability cohorts retained; Macro owns destination-line efficiency; no existing-factory reassignment or model switching",
+        "option_id": "production:joint:e475a11caf676f42b11b0782",
+        "payload": {
+          "allocations": [
+            {
+              "available_from": "1936-03-02",
+              "equipment_option": {
+                "axis": "production",
+                "legality": "equipment is unlocked by authoritative starting technology and has source IC/resources",
+                "option_id": "production:anti_air_equipment_1",
+                "payload": {
+                  "equipment_id": "anti_air_equipment_1",
+                  "factories": 1,
+                  "factory_type": "mil",
+                  "line_id": "autonomous-anti_air_equipment_1",
+                  "resources_per_unit": {
+                    "steel": 2.0
+                  },
+                  "start_date": "1936-01-01",
+                  "unit_ic": 4.0
+                },
+                "source": "common/units/equipment/anti_air.txt"
+              },
+              "factories": 1
+            },
+            {
+              "available_from": "1936-03-23",
+              "equipment_option": {
+                "axis": "production",
+                "legality": "equipment is unlocked by authoritative starting technology and has source IC/resources",
+                "option_id": "production:anti_air_equipment_1",
+                "payload": {
+                  "equipment_id": "anti_air_equipment_1",
+                  "factories": 1,
+                  "factory_type": "mil",
+                  "line_id": "autonomous-anti_air_equipment_1",
+                  "resources_per_unit": {
+                    "steel": 2.0
+                  },
+                  "start_date": "1936-01-01",
+                  "unit_ic": 4.0
+                },
+                "source": "common/units/equipment/anti_air.txt"
+              },
+              "factories": 1
+            }
+          ],
+          "equivalence_cohorts": [
+            {
+              "available_from": "1936-03-02",
+              "factory_ids": [
+                "4b29ff80cc4524c843167a7d1ded2980fd5face9b7e9ed81fb486ef7a665d115"
+              ]
+            },
+            {
+              "available_from": "1936-03-23",
+              "factory_ids": [
+                "a50fe81d242f5ed93c71c2ecec8931e37e40382428627b6ab7fc61b060c47aa4"
+              ]
+            }
+          ],
+          "evidence_sha256": "9ef881d6e2a76b99cc7daeef7a2b407f755b960d89a58b868b5d9d74270bcf15",
+          "joint_pending_mil_schema": 1
+        },
+        "source": "source-costed conventional ground equipment + exact Macro unused-capacity evidence"
+      },
+      "macro_chunking_equal": true,
+      "production": {
+        "allocation_audit": [
+          {
+            "action": "joint_unused_mil_allocation",
+            "choice_id": "production:joint:e475a11caf676f42b11b0782",
+            "decision_date": "1936-12-02",
+            "evidence": {
+              "capacity_after": 16,
+              "capacity_before": 14,
+              "contract": "shared_macro_0.12_never_assigned_capacity_v1",
+              "factories": [
+                {
+                  "assignment_history": [],
+                  "availability_factor": 1.0,
+                  "available_from": "1936-03-02",
+                  "efficiency": null,
+                  "factory_id": "4b29ff80cc4524c843167a7d1ded2980fd5face9b7e9ed81fb486ef7a665d115"
+                },
+                {
+                  "assignment_history": [],
+                  "availability_factor": 1.0,
+                  "available_from": "1936-03-23",
+                  "efficiency": null,
+                  "factory_id": "a50fe81d242f5ed93c71c2ecec8931e37e40382428627b6ab7fc61b060c47aa4"
+                }
+              ],
+              "macro_after_sha256": "1dcc47204663b423e6ff99c31c2c2c1eefd5a7c964e67123df80ba0947771029",
+              "macro_before_sha256": "54ea947ae1c7b0a26bd87bf1e193ed5a80a5ab6f21ea4f37071c437852ef7f82",
+              "macro_result_sha256": "e5948cea31f5d693d347cccf0709ffec0e7a01d2702f01d6fbafe33dd4321e1d",
+              "observation_end": "1936-12-01",
+              "production_lines_sha256": "6ca36e4b792cd4c73858f3b4888823826841414a5b728e6aac9804507c1cb25d"
+            },
+            "payload": {
+              "allocations": [
+                {
+                  "available_from": "1936-03-02",
+                  "equipment_option": {
+                    "axis": "production",
+                    "legality": "equipment is unlocked by authoritative starting technology and has source IC/resources",
+                    "option_id": "production:anti_air_equipment_1",
+                    "payload": {
+                      "equipment_id": "anti_air_equipment_1",
+                      "factories": 1,
+                      "factory_type": "mil",
+                      "line_id": "autonomous-anti_air_equipment_1",
+                      "resources_per_unit": {
+                        "steel": 2.0
+                      },
+                      "start_date": "1936-01-01",
+                      "unit_ic": 4.0
+                    },
+                    "source": "common/units/equipment/anti_air.txt"
+                  },
+                  "factories": 1
+                },
+                {
+                  "available_from": "1936-03-23",
+                  "equipment_option": {
+                    "axis": "production",
+                    "legality": "equipment is unlocked by authoritative starting technology and has source IC/resources",
+                    "option_id": "production:anti_air_equipment_1",
+                    "payload": {
+                      "equipment_id": "anti_air_equipment_1",
+                      "factories": 1,
+                      "factory_type": "mil",
+                      "line_id": "autonomous-anti_air_equipment_1",
+                      "resources_per_unit": {
+                        "steel": 2.0
+                      },
+                      "start_date": "1936-01-01",
+                      "unit_ic": 4.0
+                    },
+                    "source": "common/units/equipment/anti_air.txt"
+                  },
+                  "factories": 1
+                }
+              ],
+              "equivalence_cohorts": [
+                {
+                  "available_from": "1936-03-02",
+                  "factory_ids": [
+                    "4b29ff80cc4524c843167a7d1ded2980fd5face9b7e9ed81fb486ef7a665d115"
+                  ]
+                },
+                {
+                  "available_from": "1936-03-23",
+                  "factory_ids": [
+                    "a50fe81d242f5ed93c71c2ecec8931e37e40382428627b6ab7fc61b060c47aa4"
+                  ]
+                }
+              ],
+              "evidence_sha256": "9ef881d6e2a76b99cc7daeef7a2b407f755b960d89a58b868b5d9d74270bcf15",
+              "joint_pending_mil_schema": 1
+            }
+          }
+        ],
+        "allocation_status": "EXACT_JOINT_UNUSED_MIL_ALLOCATION",
+        "modeled_mil_factories": 16,
+        "pending_new_mil_factories": 0,
+        "production_bundle_schema": 1,
+        "production_lines": [
+          {
+            "equipment_id": "anti_air_equipment_1",
+            "factories": 16,
+            "factory_type": "mil",
+            "line_id": "autonomous-anti_air_equipment_1",
+            "resources_per_unit": {
+              "steel": 2.0
+            },
+            "start_date": "1936-01-01",
+            "unit_ic": 4.0
+          }
+        ]
+      },
+      "terminal_macro": {
+        "as_of_date": "1936-12-31",
+        "civ": 32,
+        "construction_orders": {
+          "autonomous-arms_factory-state119": {
+            "building_id": "arms_factory",
+            "infrastructure_level": 3,
+            "quantity": 1
+          },
+          "autonomous-arms_factory-state120": {
+            "building_id": "arms_factory",
+            "infrastructure_level": 2,
+            "quantity": 1
+          }
+        },
+        "construction_progress": {
+          "autonomous-arms_factory-state119": 0.0,
+          "autonomous-arms_factory-state120": 45.0
+        },
+        "construction_remaining": {
+          "autonomous-arms_factory-state119": 0,
+          "autonomous-arms_factory-state120": 0
+        },
+        "dockyards": 19,
+        "energy": {
+          "arithmetic_status": "SOURCE_BACKED_HOI4_1_19_2_ENERGY_CAPACITY",
+          "civilian_factory_speed": 5.0,
+          "coal_available": 342.6,
+          "coal_used": 11.972499999999998,
+          "dockyard_speed": 2.5,
+          "effective_power_ratio": 1.0,
+          "energy_demand": 117.75249999999998,
+          "energy_generated": 117.75249999999998,
+          "energy_per_coal": 9.0,
+          "energy_per_factory": 1.7574999999999998,
+          "energy_ratio": 1.0,
+          "factory_count": 67,
+          "maximum_energy_generated": 3093.4,
+          "military_factory_speed": 4.5,
+          "scaling_factory_count": 67.0
+        },
+        "fuel": 33581.59999999959,
+        "mil": 16,
+        "production_lines": {
+          "autonomous-anti_air_equipment_1": {
+            "availability_factor": 1.0,
+            "efficiency": 0.5,
+            "equipment_id": "anti_air_equipment_1",
+            "factories": 16,
+            "factory_type": "mil",
+            "line_id": "autonomous-anti_air_equipment_1",
+            "mio_organization_id": null,
+            "produced": 2789.8598201667764,
+            "resources_per_unit": {
+              "steel": 2.0
+            },
+            "unit_ic": 4.0
+          }
+        },
+        "stockpiles": {
+          "anti_air_equipment_1": 2789.8598201667764
+        }
+      }
+    }
+  ],
+  "model_switch_fails_closed": true,
+  "pending_production": {
+    "allocation_audit": [],
+    "modeled_mil_factories": 14,
+    "pending_new_mil_evidence": {
+      "capacity_after": 16,
+      "capacity_before": 14,
+      "contract": "shared_macro_0.12_never_assigned_capacity_v1",
+      "factories": [
+        {
+          "assignment_history": [],
+          "availability_factor": 1.0,
+          "available_from": "1936-03-02",
+          "efficiency": null,
+          "factory_id": "4b29ff80cc4524c843167a7d1ded2980fd5face9b7e9ed81fb486ef7a665d115"
+        },
+        {
+          "assignment_history": [],
+          "availability_factor": 1.0,
+          "available_from": "1936-03-23",
+          "efficiency": null,
+          "factory_id": "a50fe81d242f5ed93c71c2ecec8931e37e40382428627b6ab7fc61b060c47aa4"
+        }
+      ],
+      "macro_after_sha256": "1dcc47204663b423e6ff99c31c2c2c1eefd5a7c964e67123df80ba0947771029",
+      "macro_before_sha256": "54ea947ae1c7b0a26bd87bf1e193ed5a80a5ab6f21ea4f37071c437852ef7f82",
+      "macro_result_sha256": "e5948cea31f5d693d347cccf0709ffec0e7a01d2702f01d6fbafe33dd4321e1d",
+      "observation_end": "1936-12-01",
+      "production_lines_sha256": "6ca36e4b792cd4c73858f3b4888823826841414a5b728e6aac9804507c1cb25d"
+    },
+    "pending_new_mil_factories": 2,
+    "production_bundle_schema": 1,
+    "production_lines": [
+      {
+        "equipment_id": "anti_air_equipment_1",
+        "factories": 14,
+        "factory_type": "mil",
+        "line_id": "autonomous-anti_air_equipment_1",
+        "resources_per_unit": {
+          "steel": 2.0
+        },
+        "start_date": "1936-01-01",
+        "unit_ic": 4.0
+      }
+    ]
+  },
+  "status": "PASS"
+}

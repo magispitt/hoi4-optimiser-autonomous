@@ -1,0 +1,42 @@
+
+
+{
+  "game_version": "1.19.2",
+  "orchestrator_version": "0.47.0",
+  "rolling_capital_version": "0.8.0",
+  "portable_tests": "204/204 PASS",
+  "project_source_tests": "15 opt-in",
+  "acceptance_file": "examples/UK_1936_1939_DEPTH_FOUR_SHARDED_CAPITAL_ACCEPTANCE.json",
+  "fingerprint": "depth4shard-c9133a37bff8e0a3386e",
+  "prefix_depth_three": {
+    "represented_paths": 6318,
+    "exact_states": 4401
+  },
+  "depth_four": {
+    "shards": 8,
+    "national_state_groups": 243,
+    "represented_paths": 52488,
+    "exact_states": 25974,
+    "completed_child_transitions": 36531,
+    "national_completion_simulations": 729,
+    "national_completion_reuses": 35802,
+    "site_state_materializations": 25974,
+    "streaming_site_merges": 10557,
+    "cross_shard_exact_merges": 0
+  },
+  "execution_boundary": "DISK_BACKED_EXACT_FRONTIER_CHECKPOINTS_WITH_FRESH_ISOLATED_SHARD_PROCESSES",
+  "correctness_boundary": "NO_HEURISTIC_PRUNING_EXACT_FUTURE_STATE_EQUIVALENCE_ONLY",
+  "release_gate": {
+    "reviewed_issue_ids": [
+      "HOI4-ISSUE-0001",
+      "HOI4-ISSUE-0002",
+      "HOI4-ISSUE-0003",
+      "HOI4-ISSUE-0004",
+      "HOI4-ISSUE-0005",
+      "HOI4-ISSUE-0006"
+    ],
+    "issues_fixed": [],
+    "new_correctness_issues": []
+  }
+}
+

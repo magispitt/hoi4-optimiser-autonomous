@@ -1,0 +1,71 @@
+
+HOI4 CAMPAIGN ORCHESTRATOR v0.68 — LIVE EVENT-BOUNDARY CHECKPOINT DEVELOPMENT PATCH
+Date: 2026-08-23
+Status: DEVELOPMENT PATCH PENDING AUTHORITATIVE v0.63 MERGE
+
+PURPOSE
+Turn v0.64's exact owner-state checkpoint contract into a generic dated campaign-boundary
+mechanism suitable for continuous play-along recovery. The key change is that scheduled
+player actions (law/PP/manpower-policy actions) become explicit chronology boundaries
+rather than being swallowed inside a longer focus/research/construction owner segment.
+
+NEW CONTRACTS
+1. PlayalongOwnerState.from_components(...)
+   - captures the same future-relevant Strategic/Research/Macro/Force state already carried
+     by UnifiedCountryBranchNode, but at any dated player decision boundary.
+2. PlayalongReplayCheckpoint.from_owner_state(...)
+   - binds a generic owner state to any decision menu (law/focus/research/production/etc.).
+3. exact_replay_from_owner_checkpoint(...)
+   - rehydrates owner state and delegates all mechanics to an existing owner callback.
+4. PlayalongCapturedBoundary
+   - unbound in-search snapshot used before the final frontier/adviser fingerprint exists.
+   - later .bind(...) attaches the finalized result provenance without circular identity.
+5. next_explicit_player_boundary(...)
+   - makes political-action/manpower-policy dates real campaign boundaries alongside
+     focus/research/construction dates.
+
+SOURCE-BACKED ACCEPTANCE
+Frozen: reference/V068_MAY31_LATE_CLICK_VALIDATION.json
+Fingerprint: v068lateclick-7ab4f81d0a1a44f2f1a1d22f
+
+UK proof:
+- 1936-05-30 pre-law checkpoint has exactly 150 PP.
+- Prepare for the Inevitable remains active, completing 1936-06-24.
+- Splitting the normal May-30 law branch at that checkpoint reproduces the uninterrupted
+  Strategic final country and continuation exactly.
+- If the May-30 click is omitted, the exact continuation reaches 1936-05-31 with 151 PP.
+- Limited Conscription is then applied on May 31 with PP 151 -> 1.
+- The real Force Ledger receives policy date May 31, not May 30.
+- Under the narrow frozen 14-MIL / 24-reference-infantry acceptance, both normal and late
+  paths still field 16 divisions by Dec 31 with the 16th on Dec 15; their canonical Force
+  states differ because the policy history differs.
+
+VALIDATION
+- v0.68 checkpoint/event tests + v0.64 owner checkpoint + v0.67 tombstone tests: 20 PASS.
+- full local portable Orchestrator suite: 313 PASS / 37 source-gated skipped.
+- source-backed May30/May31 acceptance PASS.
+
+CORRECTNESS DEPENDENCY
+v0.68 assumes v0.67's removed-idea/law tombstone fix. Without it, a replay can recompile
+starting-history laws/spirits that the campaign previously removed.
+
+NOT YET CLAIMED
+- This patch is not yet the authoritative Campaign Orchestrator release.
+- The authoritative v0.63 integrated ten-leaf frontier has not yet emitted these snapshots.
+- May-31 late replay has been proven in the narrow source-backed law/Force acceptance, not
+  yet across the complete v0.62/v0.63 construction+law+production integrated frontier.
+- The user-visible live-game replan command/API is not yet packaged.
+
+NEXT ACCEPTANCE
+Merge v0.67+v0.68 into authoritative v0.63 and update both
+advance_construction_choice_to_next_node() and evaluate_construction_suffix() so:
+1. pending political/manpower action dates enter the `earliest` boundary calculation;
+2. all owners advance only through the previous day;
+3. a PlayalongCapturedBoundary is emitted pre-action;
+4. the selected action/policy advances the exact owner state on that date;
+5. optional post-action checkpoint is emitted on next_date;
+6. integrated candidates remain identical on the on-time May-30 branch except for the
+   deliberate v0.67 corrected continuation identities;
+7. a May-31 observed report replays from the May-30 checkpoint and recomputes the rest of
+   the integrated branch.
+

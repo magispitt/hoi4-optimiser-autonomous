@@ -1,0 +1,38 @@
+
+
+{
+  "acceptance": {
+    "deep_mission_feasible_policies": 2,
+    "deep_mission_frontier_policy_ids": [
+      "five_infantry_three_light_armour|direct|hold|deep"
+    ],
+    "deep_mission_minimum_probability": 0.5,
+    "eight_infantry_best_deep_by_500h": 0.0,
+    "global_frontier_policy_ids": [
+      "five_infantry_three_light_armour|direct|hold|deep",
+      "five_infantry_three_light_armour|direct|hold|junction"
+    ],
+    "light_armour_best_deep_by_500h": 1.0,
+    "policies_evaluated": 16
+  },
+  "acceptance_fingerprint": "opsearch-08a4bba4ff89236cd08a",
+  "boundaries": [
+    "Complete operational policies are caller-declared; arbitrary legal theatre-action generation is not yet implemented.",
+    "Every declared policy is evaluated through PersistentTheatreEngine and Land Combat v2.9; the search layer performs no combat/movement/logistics arithmetic.",
+    "Optimality/Pareto claims are conditional on the declared policy universe, metrics, constraints, seeds, and persistent-theatre abstraction."
+  ],
+  "confidence": {
+    "local_combat": "LAND_COMBAT_V2.9_STOCHASTIC_PER_POLICY_TRAJECTORY",
+    "optimality": "COMPLETE_WITHIN_16_DECLARED_POLICIES_AND_METRICS",
+    "policy_generation": "CALLER_DECLARED_AXIS_RESERVE_CONTINUATION_OPTIONS_NOT_FREE_FORM_OPERATIONAL_AI",
+    "search": "EVERY_DECLARED_COMPLETE_POLICY_EVALUATED; PARETO_ONLY_NO_WEIGHTED_SCORE",
+    "theatre": "PERSISTENT_V017_SEGMENT_GRAPH_STATE_AND_BOUNDARIES"
+  },
+  "game_version": "1.19.2",
+  "operational_policy_search_version": "0.3.0",
+  "orchestrator_version": "0.18.0",
+  "portable_tests": "78 PASS",
+  "project_integration_tests": "15 OPT_IN",
+  "status": "BOUNDED_OPERATIONAL_POLICY_PARETO_SEARCH"
+}
+

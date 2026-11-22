@@ -1,0 +1,868 @@
+
+
+{
+  "base_plan": {
+    "actions": [
+      {
+        "action_id": "strategic-opening-state",
+        "date": "1936-01-01",
+        "kind": "strategic_state",
+        "payload": {
+          "add_leader_traits": [
+            "conservative_grandee"
+          ],
+          "set_government": "democratic"
+        },
+        "provenance": "explicit historical-scenario runtime state"
+      },
+      {
+        "action_id": "world-tension-1936-03",
+        "date": "1936-03-11",
+        "kind": "strategic_state",
+        "payload": {
+          "set_world_tension": 0.06
+        },
+        "provenance": "bounded historical-like world-state gate"
+      },
+      {
+        "action_id": "world-tension-1936-10",
+        "date": "1936-10-07",
+        "kind": "strategic_state",
+        "payload": {
+          "set_world_tension": 0.12
+        },
+        "provenance": "bounded historical-like world-state gate"
+      },
+      {
+        "action_id": "war-support-low-mob",
+        "date": "1937-01-21",
+        "kind": "strategic_state",
+        "payload": {
+          "set_war_support": 0.16
+        },
+        "provenance": "explicit historical-like war-support gate; organic event model not implemented"
+      },
+      {
+        "action_id": "world-tension-1938-10",
+        "date": "1938-10-01",
+        "kind": "strategic_state",
+        "payload": {
+          "set_war_support": 0.26,
+          "set_world_tension": 0.26
+        },
+        "provenance": "bounded historical-like world/war-support gate"
+      },
+      {
+        "action_id": "world-tension-1939-03",
+        "date": "1939-03-15",
+        "kind": "strategic_state",
+        "payload": {
+          "set_war_support": 0.51,
+          "set_world_tension": 0.55
+        },
+        "provenance": "bounded historical-like world/war-support gate"
+      },
+      {
+        "action_id": "war-entry",
+        "date": "1939-09-03",
+        "kind": "strategic_state",
+        "payload": {
+          "add_wars_with": [
+            "GER"
+          ],
+          "set_at_war": true
+        },
+        "provenance": "historical war-entry scenario boundary"
+      }
+    ],
+    "constraints": [],
+    "metadata": {
+      "search_scope": "1 focus baseline x 2 long research x 2 politics x 3 economy/force = 12 bounded war-entry portfolios; v0.6 retains bounded focus and fighter search; MIO source-generation validated separately"
+    },
+    "objectives": [],
+    "plan_id": "uk-war-entry-v07-base",
+    "scenario": {
+      "country_request": {
+        "country_tag": "ENG",
+        "enabled_dlcs": [
+          "Arms Against Tyranny",
+          "By Blood Alone",
+          "G\u00f6tterd\u00e4mmerung",
+          "La R\u00e9sistance",
+          "Man the Guns",
+          "No Step Back",
+          "Trial of Allegiance",
+          "Waking the Tiger"
+        ],
+        "history_mode": "starting_only",
+        "scenario_start": "1936-01-01",
+        "target_date": "1936-01-01"
+      },
+      "country_tag": "ENG",
+      "end_date": "1939-09-03",
+      "scenario_id": "uk-1936-war-entry-v07",
+      "snapshot_dates": [
+        "1936-12-31",
+        "1937-12-31",
+        "1938-12-31",
+        "1939-09-03"
+      ],
+      "start_date": "1936-01-01"
+    },
+    "schema_version": 1
+  },
+  "metrics": [
+    {
+      "metric_id": "research_slots",
+      "path": "final.country.research_slots",
+      "sense": "maximize"
+    },
+    {
+      "metric_id": "political_power",
+      "path": "final.country.political_power",
+      "sense": "maximize"
+    },
+    {
+      "metric_id": "final_civ",
+      "partial_default": 0.0,
+      "path": "macro.final_civ",
+      "sense": "maximize"
+    },
+    {
+      "metric_id": "final_mil",
+      "partial_default": 0.0,
+      "path": "macro.final_mil",
+      "sense": "maximize"
+    },
+    {
+      "metric_id": "fighter_line_ic",
+      "partial_default": 0.0,
+      "path": "derived.line_ic_output_totals.fighter",
+      "sense": "maximize"
+    },
+    {
+      "metric_id": "infantry_line_ic",
+      "partial_default": 0.0,
+      "path": "derived.line_ic_output_totals.infantry",
+      "sense": "maximize"
+    },
+    {
+      "metric_id": "research_completed",
+      "partial_default": 0.0,
+      "path": "derived.research_completion_count",
+      "sense": "maximize"
+    }
+  ],
+  "policy": {
+    "action_templates": [
+      {
+        "actions": [
+          {
+            "action_id": "focus_industry_first-focus-01",
+            "date": "1936-01-01",
+            "kind": "focus",
+            "payload": {
+              "expected_completion_date": "1936-03-11",
+              "focus_id": "limited_rearmament_focus"
+            },
+            "provenance": "v0.7 bounded UK war-entry fixture"
+          },
+          {
+            "action_id": "focus_industry_first-focus-02",
+            "date": "1936-03-11",
+            "kind": "focus",
+            "payload": {
+              "expected_completion_date": "1936-05-20",
+              "focus_id": "shadow_scheme_focus"
+            },
+            "provenance": "v0.7 bounded UK war-entry fixture"
+          },
+          {
+            "action_id": "focus_industry_first-focus-03",
+            "date": "1936-05-20",
+            "kind": "focus",
+            "payload": {
+              "expected_completion_date": "1936-07-29",
+              "focus_id": "uk_industrial_focus"
+            },
+            "provenance": "v0.7 bounded UK war-entry fixture"
+          },
+          {
+            "action_id": "focus_industry_first-focus-04",
+            "date": "1936-07-29",
+            "kind": "focus",
+            "payload": {
+              "expected_completion_date": "1936-10-07",
+              "focus_id": "uk_extra_tech_slot"
+            },
+            "provenance": "v0.7 bounded UK war-entry fixture"
+          },
+          {
+            "action_id": "focus_industry_first-focus-05",
+            "date": "1936-10-07",
+            "kind": "focus",
+            "payload": {
+              "expected_completion_date": "1936-11-11",
+              "focus_id": "ENG_steady_as_she_goes"
+            },
+            "provenance": "v0.7 bounded UK war-entry fixture"
+          },
+          {
+            "action_id": "focus_industry_first-focus-06",
+            "date": "1936-11-11",
+            "kind": "focus",
+            "payload": {
+              "expected_completion_date": "1937-01-20",
+              "focus_id": "ENG_home_defence"
+            },
+            "provenance": "v0.7 bounded UK war-entry fixture"
+          },
+          {
+            "action_id": "focus_industry_first-focus-07",
+            "date": "1937-01-20",
+            "kind": "focus",
+            "payload": {
+              "expected_completion_date": "1937-03-31",
+              "focus_id": "air_defense_focus"
+            },
+            "provenance": "v0.7 bounded UK war-entry fixture"
+          },
+          {
+            "action_id": "focus_industry_first-focus-08",
+            "date": "1937-03-31",
+            "kind": "focus",
+            "payload": {
+              "expected_completion_date": "1937-06-09",
+              "focus_id": "radar_focus"
+            },
+            "provenance": "v0.7 bounded UK war-entry fixture"
+          }
+        ],
+        "choice_group": "focus",
+        "kind": "action_bundle",
+        "template_id": "focus_industry_first"
+      },
+      {
+        "actions": [
+          {
+            "action_id": "research_industry-schedule",
+            "date": "1936-01-01",
+            "kind": "research_schedule",
+            "payload": {
+              "end_date": "1939-09-03",
+              "enforce_path_prerequisites": true,
+              "events": [],
+              "tasks": [
+                {
+                  "not_before": "1936-01-01",
+                  "slot": 0,
+                  "technology_id": "mechanical_computing"
+                },
+                {
+                  "not_before": "1937-01-01",
+                  "slot": 0,
+                  "technology_id": "computing_machine"
+                },
+                {
+                  "not_before": "1939-01-01",
+                  "slot": 0,
+                  "technology_id": "improved_computing_machine"
+                },
+                {
+                  "not_before": "1936-01-01",
+                  "slot": 1,
+                  "technology_id": "basic_machine_tools"
+                },
+                {
+                  "not_before": "1937-01-01",
+                  "slot": 1,
+                  "technology_id": "improved_machine_tools"
+                },
+                {
+                  "not_before": "1939-01-01",
+                  "slot": 1,
+                  "technology_id": "advanced_machine_tools"
+                },
+                {
+                  "not_before": "1936-01-01",
+                  "slot": 2,
+                  "technology_id": "construction1"
+                },
+                {
+                  "not_before": "1937-01-01",
+                  "slot": 2,
+                  "technology_id": "construction2"
+                },
+                {
+                  "not_before": "1939-01-01",
+                  "slot": 2,
+                  "technology_id": "construction3"
+                },
+                {
+                  "not_before": "1936-01-01",
+                  "slot": 3,
+                  "technology_id": "dispersed_industry"
+                },
+                {
+                  "not_before": "1937-01-01",
+                  "slot": 3,
+                  "technology_id": "dispersed_industry2"
+                },
+                {
+                  "not_before": "1939-01-01",
+                  "slot": 3,
+                  "technology_id": "dispersed_industry3"
+                },
+                {
+                  "not_before": "1936-01-01",
+                  "slot": 4,
+                  "technology_id": "range_improvements"
+                },
+                {
+                  "not_before": "1939-01-01",
+                  "slot": 4,
+                  "technology_id": "aa_hmg"
+                }
+              ]
+            },
+            "provenance": "v0.7 bounded UK war-entry fixture"
+          }
+        ],
+        "choice_group": "research",
+        "kind": "action_bundle",
+        "requires_groups": [
+          "focus"
+        ],
+        "template_id": "research_industry"
+      },
+      {
+        "actions": [
+          {
+            "action_id": "research_fighter-schedule",
+            "date": "1936-01-01",
+            "kind": "research_schedule",
+            "payload": {
+              "end_date": "1939-09-03",
+              "enforce_path_prerequisites": true,
+              "events": [],
+              "tasks": [
+                {
+                  "not_before": "1936-01-01",
+                  "slot": 0,
+                  "technology_id": "mechanical_computing"
+                },
+                {
+                  "not_before": "1937-01-01",
+                  "slot": 0,
+                  "technology_id": "computing_machine"
+                },
+                {
+                  "not_before": "1939-01-01",
+                  "slot": 0,
+                  "technology_id": "improved_computing_machine"
+                },
+                {
+                  "not_before": "1936-01-01",
+                  "slot": 1,
+                  "technology_id": "basic_machine_tools"
+                },
+                {
+                  "not_before": "1937-01-01",
+                  "slot": 1,
+                  "technology_id": "improved_machine_tools"
+                },
+                {
+                  "not_before": "1939-01-01",
+                  "slot": 1,
+                  "technology_id": "advanced_machine_tools"
+                },
+                {
+                  "not_before": "1936-01-01",
+                  "slot": 2,
+                  "technology_id": "construction1"
+                },
+                {
+                  "not_before": "1937-01-01",
+                  "slot": 2,
+                  "technology_id": "construction2"
+                },
+                {
+                  "not_before": "1939-01-01",
+                  "slot": 2,
+                  "technology_id": "construction3"
+                },
+                {
+                  "not_before": "1936-01-01",
+                  "slot": 3,
+                  "technology_id": "range_improvements"
+                },
+                {
+                  "not_before": "1938-01-01",
+                  "slot": 3,
+                  "technology_id": "aa_hmg"
+                },
+                {
+                  "not_before": "1938-06-01",
+                  "slot": 3,
+                  "technology_id": "engines_3"
+                },
+                {
+                  "not_before": "1938-06-01",
+                  "slot": 3,
+                  "technology_id": "improved_small_airframe"
+                },
+                {
+                  "not_before": "1936-01-01",
+                  "slot": 4,
+                  "technology_id": "dispersed_industry"
+                },
+                {
+                  "not_before": "1937-01-01",
+                  "slot": 4,
+                  "technology_id": "dispersed_industry2"
+                },
+                {
+                  "not_before": "1939-01-01",
+                  "slot": 4,
+                  "technology_id": "dispersed_industry3"
+                }
+              ]
+            },
+            "provenance": "v0.7 bounded UK war-entry fixture"
+          }
+        ],
+        "choice_group": "research",
+        "kind": "action_bundle",
+        "requires_groups": [
+          "focus"
+        ],
+        "template_id": "research_fighter"
+      },
+      {
+        "actions": [],
+        "choice_group": "politics",
+        "kind": "action_bundle",
+        "template_id": "politics_save_pp"
+      },
+      {
+        "actions": [
+          {
+            "action_id": "politics-low-economy",
+            "date": "1937-01-21",
+            "kind": "political_action",
+            "payload": {
+              "action_type": "law",
+              "id": "low_economic_mobilisation"
+            },
+            "provenance": "v0.7 bounded UK war-entry fixture"
+          },
+          {
+            "action_id": "politics-war-industrialist",
+            "date": "1937-04-01",
+            "kind": "political_action",
+            "payload": {
+              "action_type": "advisor",
+              "id": "ENG_maxwell_aitken"
+            },
+            "provenance": "v0.7 bounded UK war-entry fixture"
+          },
+          {
+            "action_id": "politics-partial",
+            "date": "1938-10-01",
+            "kind": "political_action",
+            "payload": {
+              "action_type": "law",
+              "id": "partial_economic_mobilisation"
+            },
+            "provenance": "v0.7 bounded UK war-entry fixture"
+          }
+        ],
+        "choice_group": "politics",
+        "kind": "action_bundle",
+        "template_id": "politics_mobilize"
+      },
+      {
+        "actions": [
+          {
+            "action_id": "economy_mil_fighter-macro-1",
+            "date": "1936-01-01",
+            "kind": "macro_strategy",
+            "payload": {
+              "construction": [
+                {
+                  "building_id": "arms_factory",
+                  "infrastructure_level": 3,
+                  "order_id": "economy_mil_fighter-mil",
+                  "quantity": 30,
+                  "start_date": "1936-01-01"
+                }
+              ],
+              "consumer_goods_ratio": 0.35,
+              "end_date": "1936-12-31",
+              "production_lines": [
+                {
+                  "equipment_id": "fighter_pool",
+                  "factories": 9,
+                  "line_id": "fighter",
+                  "unit_ic": 20.0
+                },
+                {
+                  "equipment_id": "infantry_equipment_1",
+                  "factories": 6,
+                  "line_id": "infantry",
+                  "unit_ic": 0.5
+                }
+              ],
+              "start_date": "1936-01-01",
+              "trade_factory_cost": 0
+            },
+            "provenance": "v0.7 bounded UK war-entry fixture"
+          },
+          {
+            "action_id": "economy_mil_fighter-macro-2",
+            "date": "1937-01-01",
+            "kind": "macro_strategy",
+            "payload": {
+              "construction": [
+                {
+                  "building_id": "arms_factory",
+                  "infrastructure_level": 3,
+                  "order_id": "economy_mil_fighter-mil",
+                  "quantity": 30,
+                  "start_date": "1936-01-01"
+                }
+              ],
+              "consumer_goods_ratio": 0.35,
+              "end_date": "1937-12-31",
+              "production_lines": [
+                {
+                  "equipment_id": "fighter_pool",
+                  "factories": 10,
+                  "line_id": "fighter",
+                  "unit_ic": 20.0
+                },
+                {
+                  "equipment_id": "infantry_equipment_1",
+                  "factories": 5,
+                  "line_id": "infantry",
+                  "unit_ic": 0.5
+                }
+              ],
+              "start_date": "1937-01-01",
+              "trade_factory_cost": 0
+            },
+            "provenance": "v0.7 bounded UK war-entry fixture"
+          },
+          {
+            "action_id": "economy_mil_fighter-macro-3",
+            "date": "1938-01-01",
+            "kind": "macro_strategy",
+            "payload": {
+              "construction": [
+                {
+                  "building_id": "arms_factory",
+                  "infrastructure_level": 3,
+                  "order_id": "economy_mil_fighter-mil",
+                  "quantity": 30,
+                  "start_date": "1936-01-01"
+                }
+              ],
+              "consumer_goods_ratio": 0.35,
+              "end_date": "1939-09-03",
+              "production_lines": [
+                {
+                  "equipment_id": "fighter_pool",
+                  "factories": 11,
+                  "line_id": "fighter",
+                  "unit_ic": 20.0
+                },
+                {
+                  "equipment_id": "infantry_equipment_1",
+                  "factories": 4,
+                  "line_id": "infantry",
+                  "unit_ic": 0.5
+                }
+              ],
+              "start_date": "1938-01-01",
+              "trade_factory_cost": 0
+            },
+            "provenance": "v0.7 bounded UK war-entry fixture"
+          }
+        ],
+        "choice_group": "economy",
+        "kind": "action_bundle",
+        "requires_groups": [
+          "focus",
+          "research",
+          "politics"
+        ],
+        "template_id": "economy_mil_fighter"
+      },
+      {
+        "actions": [
+          {
+            "action_id": "economy_civ_balanced-macro-1",
+            "date": "1936-01-01",
+            "kind": "macro_strategy",
+            "payload": {
+              "construction": [
+                {
+                  "building_id": "industrial_complex",
+                  "infrastructure_level": 3,
+                  "order_id": "economy_civ_balanced-civ",
+                  "quantity": 10,
+                  "start_date": "1936-01-01"
+                },
+                {
+                  "building_id": "arms_factory",
+                  "infrastructure_level": 3,
+                  "order_id": "economy_civ_balanced-mil",
+                  "quantity": 20,
+                  "start_date": "1937-01-01"
+                }
+              ],
+              "consumer_goods_ratio": 0.35,
+              "end_date": "1936-12-31",
+              "production_lines": [
+                {
+                  "equipment_id": "fighter_pool",
+                  "factories": 7,
+                  "line_id": "fighter",
+                  "unit_ic": 20.0
+                },
+                {
+                  "equipment_id": "infantry_equipment_1",
+                  "factories": 8,
+                  "line_id": "infantry",
+                  "unit_ic": 0.5
+                }
+              ],
+              "start_date": "1936-01-01",
+              "trade_factory_cost": 0
+            },
+            "provenance": "v0.7 bounded UK war-entry fixture"
+          },
+          {
+            "action_id": "economy_civ_balanced-macro-2",
+            "date": "1937-01-01",
+            "kind": "macro_strategy",
+            "payload": {
+              "construction": [
+                {
+                  "building_id": "industrial_complex",
+                  "infrastructure_level": 3,
+                  "order_id": "economy_civ_balanced-civ",
+                  "quantity": 10,
+                  "start_date": "1936-01-01"
+                },
+                {
+                  "building_id": "arms_factory",
+                  "infrastructure_level": 3,
+                  "order_id": "economy_civ_balanced-mil",
+                  "quantity": 20,
+                  "start_date": "1937-01-01"
+                }
+              ],
+              "consumer_goods_ratio": 0.35,
+              "end_date": "1937-12-31",
+              "production_lines": [
+                {
+                  "equipment_id": "fighter_pool",
+                  "factories": 8,
+                  "line_id": "fighter",
+                  "unit_ic": 20.0
+                },
+                {
+                  "equipment_id": "infantry_equipment_1",
+                  "factories": 7,
+                  "line_id": "infantry",
+                  "unit_ic": 0.5
+                }
+              ],
+              "start_date": "1937-01-01",
+              "trade_factory_cost": 0
+            },
+            "provenance": "v0.7 bounded UK war-entry fixture"
+          },
+          {
+            "action_id": "economy_civ_balanced-macro-3",
+            "date": "1938-01-01",
+            "kind": "macro_strategy",
+            "payload": {
+              "construction": [
+                {
+                  "building_id": "industrial_complex",
+                  "infrastructure_level": 3,
+                  "order_id": "economy_civ_balanced-civ",
+                  "quantity": 10,
+                  "start_date": "1936-01-01"
+                },
+                {
+                  "building_id": "arms_factory",
+                  "infrastructure_level": 3,
+                  "order_id": "economy_civ_balanced-mil",
+                  "quantity": 20,
+                  "start_date": "1937-01-01"
+                }
+              ],
+              "consumer_goods_ratio": 0.35,
+              "end_date": "1939-09-03",
+              "production_lines": [
+                {
+                  "equipment_id": "fighter_pool",
+                  "factories": 8,
+                  "line_id": "fighter",
+                  "unit_ic": 20.0
+                },
+                {
+                  "equipment_id": "infantry_equipment_1",
+                  "factories": 7,
+                  "line_id": "infantry",
+                  "unit_ic": 0.5
+                }
+              ],
+              "start_date": "1938-01-01",
+              "trade_factory_cost": 0
+            },
+            "provenance": "v0.7 bounded UK war-entry fixture"
+          }
+        ],
+        "choice_group": "economy",
+        "kind": "action_bundle",
+        "requires_groups": [
+          "focus",
+          "research",
+          "politics"
+        ],
+        "template_id": "economy_civ_balanced"
+      },
+      {
+        "actions": [
+          {
+            "action_id": "economy_mil_army-macro-1",
+            "date": "1936-01-01",
+            "kind": "macro_strategy",
+            "payload": {
+              "construction": [
+                {
+                  "building_id": "arms_factory",
+                  "infrastructure_level": 3,
+                  "order_id": "economy_mil_army-mil",
+                  "quantity": 30,
+                  "start_date": "1936-01-01"
+                }
+              ],
+              "consumer_goods_ratio": 0.35,
+              "end_date": "1936-12-31",
+              "production_lines": [
+                {
+                  "equipment_id": "fighter_pool",
+                  "factories": 5,
+                  "line_id": "fighter",
+                  "unit_ic": 20.0
+                },
+                {
+                  "equipment_id": "infantry_equipment_1",
+                  "factories": 10,
+                  "line_id": "infantry",
+                  "unit_ic": 0.5
+                }
+              ],
+              "start_date": "1936-01-01",
+              "trade_factory_cost": 0
+            },
+            "provenance": "v0.7 bounded UK war-entry fixture"
+          },
+          {
+            "action_id": "economy_mil_army-macro-2",
+            "date": "1937-01-01",
+            "kind": "macro_strategy",
+            "payload": {
+              "construction": [
+                {
+                  "building_id": "arms_factory",
+                  "infrastructure_level": 3,
+                  "order_id": "economy_mil_army-mil",
+                  "quantity": 30,
+                  "start_date": "1936-01-01"
+                }
+              ],
+              "consumer_goods_ratio": 0.35,
+              "end_date": "1937-12-31",
+              "production_lines": [
+                {
+                  "equipment_id": "fighter_pool",
+                  "factories": 4,
+                  "line_id": "fighter",
+                  "unit_ic": 20.0
+                },
+                {
+                  "equipment_id": "infantry_equipment_1",
+                  "factories": 11,
+                  "line_id": "infantry",
+                  "unit_ic": 0.5
+                }
+              ],
+              "start_date": "1937-01-01",
+              "trade_factory_cost": 0
+            },
+            "provenance": "v0.7 bounded UK war-entry fixture"
+          },
+          {
+            "action_id": "economy_mil_army-macro-3",
+            "date": "1938-01-01",
+            "kind": "macro_strategy",
+            "payload": {
+              "construction": [
+                {
+                  "building_id": "arms_factory",
+                  "infrastructure_level": 3,
+                  "order_id": "economy_mil_army-mil",
+                  "quantity": 30,
+                  "start_date": "1936-01-01"
+                }
+              ],
+              "consumer_goods_ratio": 0.35,
+              "end_date": "1939-09-03",
+              "production_lines": [
+                {
+                  "equipment_id": "fighter_pool",
+                  "factories": 4,
+                  "line_id": "fighter",
+                  "unit_ic": 20.0
+                },
+                {
+                  "equipment_id": "infantry_equipment_1",
+                  "factories": 11,
+                  "line_id": "infantry",
+                  "unit_ic": 0.5
+                }
+              ],
+              "start_date": "1938-01-01",
+              "trade_factory_cost": 0
+            },
+            "provenance": "v0.7 bounded UK war-entry fixture"
+          }
+        ],
+        "choice_group": "economy",
+        "kind": "action_bundle",
+        "requires_groups": [
+          "focus",
+          "research",
+          "politics"
+        ],
+        "template_id": "economy_mil_army"
+      }
+    ],
+    "include_focus_actions": false,
+    "max_depth": 5,
+    "required_choice_groups": [
+      "focus",
+      "research",
+      "politics",
+      "economy"
+    ]
+  },
+  "search_id": "uk-1936-war-entry-v07"
+}
+

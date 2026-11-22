@@ -1,0 +1,2907 @@
+HOI4 1.19.2 — PROJECT ISSUES AND REGRESSIONS LEDGER
+Created 2026-08-20
+
+PURPOSE
+Authoritative cross-chat ledger for concrete defects, suspected defects, regressions,
+and cross-component integration problems in the HOI4 optimisation project.
+
+This file exists so that technical issues discovered in one Project conversation do
+not depend on selective conversation memory being surfaced in another conversation.
+
+SCOPE
+Use this ledger for:
+- confirmed bugs;
+- suspected/candidate bugs requiring investigation;
+- regressions;
+- incorrect source compilation or initialization;
+- cross-component handoff/integration defects;
+- acceptance-fixture defects that can materially affect conclusions.
+
+Do NOT use this ledger merely to duplicate broad documented model boundaries such as:
+- Naval Combat being workbook parity rather than executable parity;
+- Air/CAS disruption semantics being executable-validation pending;
+- deliberately unsupported campaign mechanics already documented in component sources.
+
+A MODEL_BOUNDARY belongs here only if it manifests as a concrete defect or regression
+in a represented workflow.
+
+===============================================================================
+STATUS VALUES
+===============================================================================
+
+CANDIDATE
+  Reported discrepancy exists, but the originating evidence has not yet been reviewed
+  sufficiently to confirm that the Project is wrong.
+
+CONFIRMED
+  The Project demonstrably behaves incorrectly relative to the authoritative source,
+  declared contract, or validated expected behaviour.
+
+FIXED
+  The defect has been corrected AND a named regression test or equivalent frozen
+  validation proves the correction.
+
+WONTFIX
+  The behaviour is understood and intentionally retained. The reason must be recorded.
+
+===============================================================================
+SEVERITY GUIDANCE
+===============================================================================
+
+CRITICAL
+  Can invalidate broad campaign/faction conclusions or corrupt authoritative state
+  across many countries/components.
+
+HIGH
+  Can materially invalidate optimization results for affected countries/scenarios.
+
+MEDIUM
+  Produces meaningful incorrect state/output but is bounded or has a reliable workaround.
+
+LOW
+  Limited correctness, reporting, provenance, or usability impact.
+
+===============================================================================
+SCOPE VALUES
+===============================================================================
+
+GENERIC_ENGINE
+  Defect is in reusable country-agnostic mechanics or infrastructure.
+
+COUNTRY_DATA
+  Defect is confined to compiling/interpreting a country's source data.
+
+ACCEPTANCE_FIXTURE
+  Defect is in a test/scenario/acceptance setup rather than the generic engine.
+
+MODEL_BOUNDARY
+  Known limitation manifested as a concrete defect in a represented workflow.
+
+CROSS_COMPONENT
+  Handoff/state mismatch between otherwise separate authoritative components.
+
+===============================================================================
+REQUIRED ENTRY FIELDS
+===============================================================================
+
+ID:
+STATUS:
+SEVERITY:
+SCOPE:
+DISCOVERED:
+AFFECTED COMPONENT / VERSION:
+COUNTRY / SCENARIO:
+OBSERVED BEHAVIOUR:
+EXPECTED BEHAVIOUR:
+PRIMARY EVIDENCE:
+DOWNSTREAM IMPACT:
+WORKAROUND:
+FIXED IN VERSION:
+REGRESSION TEST / VALIDATION:
+NOTES:
+
+===============================================================================
+RELEASE GATE
+===============================================================================
+
+Every substantive Project release MUST:
+
+1. Review every CANDIDATE or CONFIRMED issue affecting any component changed by
+   the release.
+
+2. Never mark an issue FIXED merely because code changed.
+   FIXED requires:
+   - the correcting release/version; AND
+   - a named regression test, frozen acceptance, or equivalent deterministic validation.
+
+3. Add newly discovered discrepancies to this ledger BEFORE packaging the release,
+   even when they cannot be fixed in that release.
+
+4. Preserve unresolved issues across releases. They must not disappear merely because
+   the relevant conversation ends or an older component version is archived.
+
+5. When an issue is fixed, retain the original entry and change its STATUS to FIXED.
+   Do not delete it. The ledger is also a regression/history record.
+
+6. If investigation shows a CANDIDATE is not a defect, change STATUS to WONTFIX and
+   document the reason/evidence.
+
+7. Project capability/release assessments should inspect this ledger deliberately rather
+   than relying on Project conversation memory to surface every relevant defect.
+
+===============================================================================
+OPEN / CANDIDATE ISSUES
+===============================================================================
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0001
+STATUS: FIXED
+SEVERITY: MEDIUM
+SCOPE: GENERIC_ENGINE
+DISCOVERED: 2026-08-20
+AFFECTED COMPONENT / VERSION:
+  Shared Context compiler / current v0.10-era country-state compilation
+COUNTRY / SCENARIO:
+  Bhutan (BHU), 1936 initialization
+OBSERVED BEHAVIOUR:
+  A bare country-history OOB reference such as:
+      oob = "BHU_1936"
+  is not preserved in the compiled Shared CountryState oob_refs representation.
+EXPECTED BEHAVIOUR:
+  Source-backed country OOB references required to initialize the country's starting
+  military state should be retained deterministically and exposed to downstream
+  campaign/country initialization.
+PRIMARY EVIDENCE:
+  Confirmed during the Bhutan country vertical-slice/capability work in this Project.
+  The exact originating source excerpt and regression fixture should be attached when
+  this issue is fixed.
+DOWNSTREAM IMPACT:
+  A country optimizer can begin from an incomplete or stale military starting state,
+  invalidating force-ledger initialization and downstream campaign conclusions for
+  countries whose OOB is referenced through this source form.
+WORKAROUND:
+  Supply/compile the correct OOB explicitly in the country acceptance fixture until
+  Shared preserves the source reference correctly.
+FIXED IN VERSION:
+  Shared Context v0.11.0 / Project release v60
+REGRESSION TEST / VALIDATION:
+  FIXED / FROZEN:
+  - `CountryInitRegressionTests.test_bhu_bare_oob_reference` compiles the real 1.19.2 BHU history and asserts `set_oob == BHU_1936`;
+  - portable `TestContext.test_oob_variable_and_dynamic_modifier_initialization` proves generic bare `oob = ...` normalization;
+  - v0.11 all-country compiled context v0.3 contains BHU `oob_refs = {set_oob: BHU_1936}`.
+NOTES:
+  Although first exposed by Bhutan, treat this as GENERIC_ENGINE unless investigation
+  proves the parser/compiler defect is Bhutan-specific.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0002
+STATUS: FIXED
+SEVERITY: HIGH
+SCOPE: COUNTRY_DATA
+DISCOVERED: 2026-08-20
+AFFECTED COMPONENT / VERSION:
+  Shared Context / country-history compilation, exact version pending evidence review
+COUNTRY / SCENARIO:
+  Czechoslovakia (CZE), PFOT branch / 1936 initialization
+OBSERVED BEHAVIOUR:
+  Reported discrepancy: the CZE PFOT branch allegedly compiles approximately
+  80% stability and an older OOB rather than approximately 56% stability and
+  "CZE_1936_nsb_mun".
+EXPECTED BEHAVIOUR:
+  The compiled country state should reflect the authoritative 1.19.2 source branch
+  actually selected by the scenario/DLC conditions, including the correct stability
+  and OOB reference.
+PRIMARY EVIDENCE:
+  Reported by another Project conversation. The originating source lines, branch
+  conditions, compiled output, and reproduction have NOT yet been attached to this
+  ledger.
+DOWNSTREAM IMPACT:
+  If confirmed, CZE campaign initialization and any optimization based on its initial
+  stability/OOB could be materially wrong. Depending on the cause, the same conditional
+  history-selection defect could affect other countries.
+WORKAROUND:
+  Do not treat the reported CZE PFOT initialization values as authoritative until the
+  source branch and compiled output have been compared directly.
+FIXED IN VERSION:
+  Shared Context v0.11.0 / compiled context v0.3 / Project release v60
+REGRESSION TEST / VALIDATION:
+  FIXED / FROZEN:
+  - `CountryInitRegressionTests.test_cze_pfot_branch` compiles the real all-DLC CZE 1936 source and asserts stability 0.56 plus `CZE_1936_nsb_mun`;
+  - compiled context v0.3 is regenerated with the current 16-entry all-DLC set including `Peace For Our Time`.
+NOTES:
+  Promote SCOPE to GENERIC_ENGINE if investigation shows the fault is conditional
+  history-block selection rather than CZE-specific source interpretation.
+
+ROOT CAUSE RESOLUTION (2026-08-21):
+  The DLC-condition evaluator was correct. The authoritative compiled context v0.2 snapshot had been generated with an older DLC list that omitted `Peace For Our Time`, so it correctly selected the pre-PFOT branch for the inputs it was given. v0.3 fixes the stale snapshot generation input and freezes the PFOT branch.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0003
+STATUS: FIXED
+SEVERITY: MEDIUM
+SCOPE: CROSS_COMPONENT
+DISCOVERED: 2026-08-20
+AFFECTED COMPONENT / VERSION:
+  Country/OOB initialization -> campaign/operational commander state; fixed in Shared
+  Context v0.12.0 / compiled context v0.4.
+COUNTRY / SCENARIO:
+  Multiple countries; frozen real-source regressions include ENG, IRE and PAK.
+OBSERVED BEHAVIOUR:
+  Earlier Shared states preserved neither a complete starting commander pool nor a typed
+  handoff containing role, skill and traits. v0.11 retained recruited character IDs but
+  still left downstream campaign/operational code unable to reconstruct commanders safely.
+EXPECTED BEHAVIOUR:
+  Every source-backed recruited starting military character relevant to the represented
+  OOB should materialize into the mechanically relevant commander role instance and expose
+  starting skills, traits, legacy ID and source provenance beside OOB references. Ambiguous
+  role instances must fail closed.
+PRIMARY EVIDENCE:
+  Shared v0.12 compiles recruited common/characters definitions and legacy history-created
+  commanders into CountryState.commander_profiles. CountryState.commander_context() is the
+  stable downstream handoff beside land/naval/air OOB references.
+DOWNSTREAM IMPACT:
+  Fix removes a known source-state omission that could distort commander assignment,
+  trait/skill availability and later operational/faction optimization.
+WORKAROUND:
+  None required for supported v0.12 commander initialization. Unsupported/ambiguous role
+  selection remains explicit unresolved state rather than guessed materialization.
+FIXED IN VERSION:
+  Shared Context v0.12.0 / compiled context v0.4 / Project release v61
+REGRESSION TEST / VALIDATION:
+  FIXED / FROZEN:
+  - `test_eng_major_commander_materialization_and_oob_handoff`: ENG initializes 23 corps
+    commanders, 2 field marshals and 10 admirals; Alan Brooke and Andrew Cunningham source
+    skill/trait profiles are frozen together with ENG land/naval OOB references;
+  - `test_simple_country_commander_materialization`: IRE initializes Michael Costello as a
+    source-backed corps commander beside IRE_1936;
+  - `test_legacy_history_created_commanders_preserved`: PAK retains three legacy
+    create_corps_commander instances;
+  - `test_ambiguous_commander_instance_fails_closed`: ambiguous role-instance resolution is
+    not materialized and emits an unresolved effect;
+  - `reference/COUNTRY_EVENT_COMMANDER_VALIDATION_1.19.2.json` freezes the major/simple/
+    legacy commander barrier.
+NOTES:
+  v0.12 closes the represented starting commander/OOB handoff. Organic later promotion,
+  experience/trait progression and assignment optimization remain separate campaign/
+  operational mechanics rather than initialization defects.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0004
+STATUS: FIXED
+SEVERITY: HIGH
+SCOPE: GENERIC_ENGINE
+DISCOVERED: 2026-08-20
+AFFECTED COMPONENT / VERSION:
+  Shared Context v0.10 country-history initialization -> Campaign Orchestrator v0.45-v0.47
+  dated campaign state/event sequencing
+COUNTRY / SCENARIO:
+  Romania (ROM), 1936 with Death or Dishonor; potentially any country whose starting
+  history schedules mechanically important country_event chains
+OBSERVED BEHAVIOUR:
+  Romania's source history adds ROM_king_carol_ii_hedonist and schedules
+  DOD_romania.81 for 2 days + up to 20 random days after campaign start. The ensuing
+  DOD_romania.80 dispatcher repeatedly schedules Carol lifestyle events approximately
+  160 days + up to 30 random days later. Shared compiles the Hedonist idea itself
+  (correctly with an empty static modifier) and the timed penalty ideas, but the
+  starting scheduled event and recurring event queue are not represented in the
+  compiled campaign state. Campaign Orchestrator v0.45 contains no country-event
+  scheduling/runtime path for this chain. A Romania campaign can therefore leave
+  Hedonist mechanically inert unless the events are injected manually.
+EXPECTED BEHAVIOUR:
+  Mechanically relevant country_event scheduling originating in the selected starting
+  history branch should be retained as dated/stochastic future campaign state. The
+  Orchestrator should fire source-legal events at their scheduled dates, expose legal
+  player choices as policy actions, apply their consequences/timed ideas, and preserve
+  any recursively scheduled follow-up event state. Unsupported event semantics should
+  fail closed rather than silently disappear.
+PRIMARY EVIDENCE:
+  Authoritative HOI4 1.19.2 source:
+  - history/countries/ROM - Romania.txt schedules DOD_romania.81 with days = 2 and
+    random_days = 20 when Death or Dishonor is enabled;
+  - events/DOD_Romania.txt DOD_romania.80 schedules DOD_romania.81/.82/.83/.84/.85/.86
+    with days = 160 and random_days = 30;
+  - those events apply PP/stability costs or timed economic ideas and then re-trigger
+    the dispatcher while ROM_king_carol_ii_hedonist remains active.
+  Project evidence:
+  - Shared v0.10 compiles ROM_king_carol_ii_hedonist with an empty modifier and compiles
+    ROM_king_carol_ii_consumer_penalty / factory_penalty / paid_with_pp ideas;
+  - direct source audit of Campaign Orchestrator v0.45 finds no DOD_romania or
+    country_event scheduling implementation.
+DOWNSTREAM IMPACT:
+  Automated Romania optimization can materially overstate available PP, civilian
+  construction capacity, military production and stability, and can mis-rank focus/law/
+  advisor choices because the recurring Carol tax is absent. The generic root cause can
+  affect other countries whose starting history or later actions schedule consequential
+  country events.
+WORKAROUND:
+  For Romania analyses, inject the Carol event chain explicitly as dated/stochastic
+  scenario events (including player option branches and timed ideas), or model its costs
+  externally and label the result bounded. Do not treat a v0.45 autonomous Romania run
+  as complete while the event chain is omitted.
+FIXED IN VERSION:
+  Shared Context v0.12.0 + Campaign Orchestrator v0.48.0
+REGRESSION TEST / VALIDATION:
+  - Shared tests/test_country_events.py: schedule retention, legal seeded date, visible
+    option exposure, timed-idea expiry, recurring hidden dispatcher and trigger-gated stop.
+  - Shared reference/COUNTRY_EVENT_VALIDATION_1.19.2.json: real ROM 1936 all-DLC barrier
+    covering both DOD_romania.81 branches, +0.40 consumer-goods timed penalty, -90 PP,
+    160 + random[0,30] recurrence, Hedonist removal stop, and USA usa.50/usa.51 non-ROM
+    starting schedule preservation.
+  - Orchestrator tests/test_source_country_events.py: due event -> explicit policy-action
+    menu -> selected option application boundary.
+  - Orchestrator reference/V048_VALIDATION_1.19.2.json: real Shared v0.12 -> Orchestrator
+    v0.48 Romania bridge acceptance.
+NOTES:
+  The empty modifier on ROM_king_carol_ii_hedonist is source-correct and is NOT itself
+  the bug. v0.12 preserves schedules unsampled in CountryState; seeded runtime randomness
+  and policy choice occur later, so compilation remains deterministic.
+
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0005
+STATUS: FIXED
+SEVERITY: HIGH
+SCOPE: GENERIC_ENGINE
+DISCOVERED: 2026-08-20
+AFFECTED COMPONENT / VERSION:
+  Shared Context v0.10 country-history initialization
+COUNTRY / SCENARIO:
+  Communist China (PRC), 1936 with No Compromise, No Surrender; potentially any
+  country whose selected history branch uses effect-form set_capital
+OBSERVED BEHAVIOUR:
+  PRC source history selects the No Compromise, No Surrender branch and executes:
+      set_capital = { state = 622 }
+  but the compiled Shared CountryState reports capital = null. The same compilation
+  correctly preserves set_oob = PRC_1936_TSR, proving the selected branch is otherwise
+  being entered.
+EXPECTED BEHAVIOUR:
+  The compiled PRC 1936 CountryState should record capital state 622. More generally,
+  effect-form set_capital should deterministically update CountryState.capital.
+PRIMARY EVIDENCE:
+  Authoritative HOI4 1.19.2 source:
+  - history/countries/PRC - ComChina.txt sets state 622 as capital when
+    No Compromise, No Surrender is enabled.
+  Project evidence:
+  - Shared Context v0.10 compiled PRC state has capital = null and
+    set_oob = PRC_1936_TSR;
+  - src/hoi4_shared_context/compiler.py handles bare key "capital" but contains no
+    handler for effect-form "set_capital".
+DOWNSTREAM IMPACT:
+  Country initialization can lose the capital, corrupting capital-scoped focus/decision
+  conditions, state targeting, operational/logistical assumptions and achievement-route
+  evaluation. For Made in China specifically, an autonomous PRC run must not begin from
+  the unpatched compiled state.
+WORKAROUND:
+  Inject capital state 622 explicitly into the PRC 1936 achievement fixture until Shared
+  compiles set_capital correctly.
+FIXED IN VERSION:
+  Shared Context v0.11.0 / Project release v60
+REGRESSION TEST / VALIDATION:
+  FIXED / FROZEN:
+  - `CountryInitRegressionTests.test_prc_set_capital_and_oob` asserts PRC capital 622 and `PRC_1936_TSR` under the real all-DLC source;
+  - portable `TestContext.test_effect_form_set_capital` proves generic `set_capital = { state = ... }`;
+  - legacy bare `capital = ...` remains covered by the existing context suite.
+NOTES:
+  This is distinct from HOI4-ISSUE-0001: PRC's set_oob is preserved correctly here.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0006
+STATUS: FIXED
+SEVERITY: HIGH
+SCOPE: GENERIC_ENGINE
+DISCOVERED: 2026-08-20
+AFFECTED COMPONENT / VERSION:
+  Shared Context v0.10 country-history initialization / effect resolution
+COUNTRY / SCENARIO:
+  Communist China (PRC), 1936 with No Compromise, No Surrender; potentially any
+  country initialized through variable-backed add_dynamic_modifier effects
+OBSERVED BEHAVIOUR:
+  PRC's selected 1936 history branch initializes numerous variables using direct-key
+  set_variable blocks and then activates variable-backed dynamic modifiers including
+  PRC_central_committee, PRC_the_chinese_red_army and PRC_agrarian_society. It also
+  applies PRC_the_yulin_garrison to state 1046. The compiled PRC CountryState retains
+  the ordinary static ideas but does not materialize these starting dynamic modifiers;
+  its PRC entry reports 78 unresolved history effects.
+
+  Material omitted from the effective starting modifier state includes, among other
+  values:
+  - PRC_agrarian_society: -10% production_speed_buildings_factor,
+    -15% research_speed_factor, -10% industrial_capacity_factory;
+  - PRC_central_committee: +50% justify_war_goal_time;
+  - PRC_the_chinese_red_army: +10% training time, -10% army organization,
+    -15% army experience gain, -10% armour attack, -10% army attack,
+    -5% max planning and -5% attrition;
+  - state 1046 PRC_the_yulin_garrison: -20% state construction speed, local manpower,
+    local supplies and local resources.
+EXPECTED BEHAVIOUR:
+  Deterministic country-history variables and add_dynamic_modifier effects active at
+  scenario start should be represented in reusable campaign state and resolved into the
+  appropriate country/state modifier ledgers. Unsupported dynamic semantics should fail
+  closed with a bounded campaign result rather than permitting an optimizer to treat the
+  modifiers as absent.
+PRIMARY EVIDENCE:
+  Authoritative HOI4 1.19.2 source:
+  - history/countries/PRC - ComChina.txt initializes the variables and activates the
+    named dynamic modifiers in the No Compromise, No Surrender branch;
+  - common/dynamic_modifiers/SEA_dynamic_modifiers.txt defines their variable-backed
+    effects and the fixed Yulin state penalties.
+  Project evidence:
+  - Shared v0.10's compiled PRC modifier ledger contains only Mass Assault, static laws/
+    ideas and GW artillery effects, not the source-active PRC dynamic modifiers;
+  - Shared compiler set_variable handling expects var/value fields and therefore marks
+    PRC's direct-key set_variable form unsupported; add_dynamic_modifier is not a
+    compiled country-state effect path.
+DOWNSTREAM IMPACT:
+  PRC research, construction, factory output, political timing and military capability
+  are materially overstated if an optimizer consumes the current compiled state without
+  explicit patches. This can directly mis-rank Made in China focus, construction and
+  conquest routes and can affect other countries using the same source patterns.
+WORKAROUND:
+  For Made in China, construct a source-correct PRC 1936 fixture that explicitly carries
+  all relevant starting variables/dynamic modifiers and the Yulin state modifier. Treat
+  any result from the unpatched generic PRC CountryState as incomplete.
+FIXED IN VERSION:
+  Shared Context v0.11.0 / compiled context v0.3 / Project release v60
+REGRESSION TEST / VALIDATION:
+  FIXED / FROZEN:
+  - `CountryInitRegressionTests.test_prc_variable_backed_dynamic_modifiers` freezes Agrarian Society, Central Committee and Chinese Red Army source values;
+  - `CountryInitRegressionTests.test_prc_yulin_state_dynamic_modifier` freezes all four state-1046 Yulin penalties at -0.20;
+  - portable `TestContext.test_oob_variable_and_dynamic_modifier_initialization` covers non-PRC direct-key variables, country/state dynamic modifiers, and a missing runtime variable that remains fail-closed unresolved;
+  - compiled context v0.3 records active dynamic modifier IDs, state modifier IDs, variables and resolved typed modifier patches.
+NOTES:
+  The existing unresolved-effect count is useful audit evidence, but it does not prevent
+  downstream code from overestimating PRC if the missing modifiers are not promoted to
+  an explicit campaign completeness gate.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0007
+STATUS: FIXED
+SEVERITY: HIGH
+SCOPE: CROSS_COMPONENT
+DISCOVERED: 2026-08-21
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator v0.47 SharedInfrastructureBridge -> authoritative Shared v0.11
+COUNTRY / SCENARIO:
+  Any source-heavy Orchestrator workflow using the Project v60 authoritative stack
+OBSERVED BEHAVIOUR:
+  Project v60 promoted Shared Context v0.11 and a new context-source hash, but
+  Orchestrator v0.47 still required Shared v0.10.x and the older context hash. Source-heavy
+  bridge construction could therefore reject the Project's own authoritative Shared layer.
+EXPECTED BEHAVIOUR:
+  The authoritative Orchestrator release must version/hash-lock to the authoritative Shared
+  release shipped in the same Project set, and source-heavy integration tests must exercise
+  that exact pairing.
+PRIMARY EVIDENCE:
+  Direct source audit of v0.47 src/hoi4_campaign_orchestrator/shared_bridge.py and
+  src/hoi4_campaign_orchestrator/version.py during v0.48 event integration.
+DOWNSTREAM IMPACT:
+  Country compilation, strategic/research/macro source bridges and future faction workflows
+  can fail before evaluation even when all Project files are individually valid.
+WORKAROUND:
+  None appropriate for an authoritative release; use a matched Orchestrator/Shared pair.
+FIXED IN VERSION:
+  Campaign Orchestrator v0.48.0 + Shared Context v0.12.0
+REGRESSION TEST / VALIDATION:
+  - Orchestrator reference/V048_VALIDATION_1.19.2.json locks Shared v0.12.0 and context
+    source SHA256 79cb4d21843b38c234e9e4d1a4a62216adf8a09ff7e7723b33cf9c8df14170b7.
+  - Real-source Romania SharedInfrastructureBridge -> SourceCountryEventPolicyEngine
+    acceptance passes with the authoritative raw/compact data.
+NOTES:
+  This defect was introduced at the Project release/integration boundary, not by Shared
+  country compilation itself. It was discovered and fixed before v61 packaging.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0008
+STATUS: FIXED
+SEVERITY: LOW
+SCOPE: ACCEPTANCE_FIXTURE
+DISCOVERED: 2026-08-21
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator v0.48 source-heavy fieldability release-gate fixture.
+COUNTRY / SCENARIO:
+  UK source-backed starting-force baseline.
+OBSERVED BEHAVIOUR:
+  When the Orchestrator test suite was run from its clean reconstructed bundle with only
+  `HOI4_PROJECT_ROOT` supplied, the opt-in fieldability regression imported
+  `ForceBaselineCompiler` directly before materializing the authoritative Shared bundle.
+  The compiler correctly reuses Shared's Clausewitz parser, so the fixture failed with
+  `No module named hoi4_shared_context` despite the Shared v0.12 bundle being present in
+  the Project set.
+EXPECTED BEHAVIOUR:
+  Source-heavy Project tests must establish their declared packaged dependencies from the
+  Project root and must not depend on an ambient developer-site installation.
+PRIMARY EVIDENCE:
+  Clean v61 gate Project reproduction in `tests/test_fieldability.py`.
+DOWNSTREAM IMPACT:
+  Release-gate false failure / false confidence risk; no game-mechanic result is changed.
+WORKAROUND:
+  None required after the fixture correction.
+FIXED IN VERSION:
+  Campaign Orchestrator v0.48.0 packaged in Project release v61
+REGRESSION TEST / VALIDATION:
+  `test_force_baseline_frozen_real_uk_when_project_sources_available` now materializes
+  `12_Shared_Context_Compiler_v0.12_COMPLETE_SOURCE.txt` through
+  `SharedInfrastructureBridge` before compiling the UK force baseline, and passes against
+  the reconstructed 16-file Project.
+NOTES:
+  This is an acceptance-fixture dependency setup defect, not a ForceBaseline arithmetic
+  defect. Shared remains the single owner of the Clausewitz parser.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0009
+STATUS: FIXED
+SEVERITY: MEDIUM
+SCOPE: ACCEPTANCE_FIXTURE
+DISCOVERED: 2026-08-21
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator v0.48 frozen search examples and Project integration audit.
+COUNTRY / SCENARIO:
+  UK 1936 bounded and robust RollingHorizonParetoSearch acceptances.
+OBSERVED BEHAVIOUR:
+  Production Search v0.12 emits the deliberately narrower status
+  CANDIDATE_SPECIFIC_PRODUCTION_PORTFOLIO_PARETO_SEARCH, but the frozen examples and
+  Project integration audit retain MULTIDOMAIN_BOUNDED_ROLLING_HORIZON_PARETO_ROBUST_SEARCH.
+  Because status participates in SearchResult identity, both frozen fingerprints are stale.
+EXPECTED BEHAVIOUR:
+  Frozen acceptance metadata must use the production contract's calibrated scope and must
+  not claim multidomain coverage that this search class does not provide.
+PRIMARY EVIDENCE:
+  Clean reconstructed v0.48 source-heavy integration run; byte-for-byte manifest verification
+  of search.py, project_integration_audit.py and PROJECT_INTEGRATION_AUDIT_1.19.2.json.
+DOWNSTREAM IMPACT:
+  The release gate fails, and readers of the frozen results can overstate the represented
+  action universe even though production returns the narrower status correctly.
+WORKAROUND:
+  Treat production SEARCH_STATUS as authoritative and do not use the stale fingerprints.
+FIXED IN VERSION:
+  Repository baseline repair 2026-08-21; Campaign Orchestrator production remains v0.48.0.
+REGRESSION TEST / VALIDATION:
+  - `test_v012_frozen_metadata_matches_narrow_search_contract` freezes both corrected
+    status-derived identities across examples and validation artifacts.
+  - Source-heavy `test_frozen_project_integration_case[search]` and `[search_robust]`
+    reproduce the complete declared frontiers and corrected fingerprints live.
+NOTES:
+  No search arithmetic or Pareto result differed; only status-derived identity metadata did.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0010
+STATUS: FIXED
+SEVERITY: MEDIUM
+SCOPE: CROSS_COMPONENT
+DISCOVERED: 2026-08-21
+AFFECTED COMPONENT / VERSION:
+  Shared Research Timeline v0.4 in Shared Context v0.12 -> Campaign Orchestrator v0.48
+  frozen UK vertical-slice acceptance.
+COUNTRY / SCENARIO:
+  UK 1936 vertical-slice research continuation across two dated segments.
+OBSERVED BEHAVIOUR:
+  Shared v0.12 runtime and its portable regression emit
+  EXACT_ACTIVE_TASK_PROGRESS_SAVED_DAYS_AND_BONUS_STATE, while Shared's validation metadata
+  and Orchestrator's frozen vertical result still contain the older
+  CONTINUOUS_ACTIVE_PROGRESS_AND_SAVED_DAYS label. PlanEvaluation identity therefore differs.
+EXPECTED BEHAVIOUR:
+  Cross-component frozen metadata must identify the exact Shared v0.12 continuation contract
+  exercised by the authoritative runtime.
+PRIMARY EVIDENCE:
+  Shared tests/test_timeline.py passes the exact v0.12 label; the clean v0.48 source-heavy
+  UK vertical integration reproduces the same label and a correspondingly different fingerprint.
+DOWNSTREAM IMPACT:
+  The release gate fails and the frozen artifact misstates the precision of represented
+  active-task, saved-days and research-bonus continuation state.
+WORKAROUND:
+  Use the runtime output and portable Shared regression as the authoritative contract.
+FIXED IN VERSION:
+  Repository baseline repair 2026-08-21; Shared remains v0.12.0 and Orchestrator v0.48.0.
+REGRESSION TEST / VALIDATION:
+  - `TimelineTests.test_frozen_metadata_matches_v04_runtime_contract` freezes Shared v0.12 /
+    Research Timeline v0.4 metadata and the exact continuation-status label.
+  - Source-heavy `test_frozen_project_integration_case[uk_vertical]` reproduces both research
+    segments, unchanged completion dates and corrected PlanEvaluation identity live.
+NOTES:
+  Research completion dates and other vertical-slice values did not differ.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0011
+STATUS: FIXED
+SEVERITY: LOW
+SCOPE: ACCEPTANCE_FIXTURE
+DISCOVERED: 2026-08-21
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator v0.48 source-heavy Project integration fixture on Windows.
+COUNTRY / SCENARIO:
+  UK 1936 macro integration case using a cold reconstructed Shared bridge.
+OBSERVED BEHAVIOUR:
+  The macro case exceeds the fixture's uniform 180-second subprocess timeout in this
+  reconstructed Windows/OneDrive environment before its unchanged expected result is compared.
+EXPECTED BEHAVIOUR:
+  The current source-heavy release gate should allow the macro case enough time to complete
+  while retaining a finite timeout and the same frozen semantic assertion.
+PRIMARY EVIDENCE:
+  Clean source-heavy baseline run raises subprocess.TimeoutExpired only for case macro;
+  the per-case process reaches a zero return code after the premature timeout boundary.
+DOWNSTREAM IMPACT:
+  Release-gate false failure; no game-mechanic output or expected arithmetic changes.
+WORKAROUND:
+  Run the macro audit directly without the undersized per-case timeout.
+FIXED IN VERSION:
+  Repository baseline repair 2026-08-21; Campaign Orchestrator production remains v0.48.0.
+REGRESSION TEST / VALIDATION:
+  Source-heavy `test_frozen_project_integration_case[macro]` passes under the bounded
+  900-second Windows timeout with the original frozen semantic result unchanged.
+NOTES:
+  This is a fixture resource-bound issue, not evidence of a Macro Oracle defect.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0012
+STATUS: FIXED
+SEVERITY: HIGH
+SCOPE: CROSS_COMPONENT
+DISCOVERED: 2026-08-21
+AFFECTED COMPONENT / VERSION:
+  Shared Context Macro Oracle v0.5 -> Campaign Orchestrator v0.49 autonomous
+  simple-country policy frontier.
+COUNTRY / SCENARIO:
+  Ireland (IRE), 1 Jan to 1 Jul 1936 autonomous vertical-slice acceptance; the
+  underlying energy omission is generic to HOI4 1.19.2 industrial simulation.
+OBSERVED BEHAVIOUR:
+  The authoritative source laws emit factory_energy_consumption, and the 1.19.2
+  defines expose coal-to-energy production, factory-count energy scaling, an energy
+  cost cap, and separate powered CIV/MIL/dockyard speed constants. Macro v0.5 retains
+  factory_energy_consumption as an unsupported modifier and continues to use the base
+  unpowered factory speeds. The autonomous Ireland search can enumerate and resume its
+  four-policy universe, but its construction/production quantities are therefore not
+  eligible to support an optimization recommendation.
+EXPECTED BEHAVIOUR:
+  Macro must own a source-backed, executable-validated (or explicitly robustly bounded)
+  HOI4 1.19.2 energy ledger and apply powered/unpowered factory capacity on the common
+  chronology. Until then, CountryPolicyFrontier must fail closed at the acceptance and
+  recommendation boundary rather than presenting the diagnostic Pareto row as accepted.
+PRIMARY EVIDENCE:
+  - common/defines/00_defines.lua NProduction: RESOURCE_TO_ENERGY_COEFFICIENT,
+    BASE_COUNTRY_ENERGY_PRODUCTION, ENERGY_SCALING_COST_BY_FACTORY_COUNT,
+    BASE_ENERGY_COST, ENERGY_COST_CAP, and POWERED_FACTORY_SPEED[_MIL|_NAV];
+  - common/ideas/_economic.txt: civilian_economy factory_energy_consumption = -0.3;
+  - Shared macro.py: normalized_macro_modifiers_from_country_state leaves
+    factory_energy_consumption unsupported and simulation uses BASE_FACTORY_SPEED values.
+DOWNSTREAM IMPACT:
+  Industrial construction and equipment-output rankings can be materially wrong in any
+  campaign whose energy supply changes powered factory capacity. This blocks the first
+  autonomous simple-country milestone's mechanical acceptance and all later faction
+  composition claims that depend on it.
+WORKAROUND:
+  No workaround is required for the represented national energy mechanics. Unsupported
+  state-local energy modifiers remain an explicit fail-closed boundary.
+FIXED IN VERSION:
+  Shared Context Macro Oracle v0.6; consumed by Campaign Orchestrator v0.49.
+REGRESSION TEST / VALIDATION:
+  `test_v06_energy_shortage_hand_fixture_interpolates_factory_speeds` freezes the
+  hand-checkable demand/supply ratio and powered/unpowered CIV, MIL and dockyard
+  interpolation. `test_v06_source_backed_ire_energy_is_fully_powered_under_both_frontier_trade_laws`
+  validates source-derived Ireland coal, laws and full power. The named
+  `test_ire_autonomous_country_policy_frontier_is_complete_and_resumable` regression
+  freezes the independently enumerated 1 x 1 x 2 x 1 x 2 frontier, energy continuation,
+  recommendation eligibility and passed acceptance barrier.
+NOTES:
+  Macro owns and serializes this arithmetic. The Orchestrator passes source state and
+  consumes the resulting Macro continuation; it does not duplicate energy formulas.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0013
+STATUS: FIXED
+SEVERITY: HIGH
+SCOPE: CAMPAIGN_ORCHESTRATOR
+DISCOVERED: 2026-08-21
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator v0.49 autonomous CountryPolicyFrontier event composition.
+COUNTRY / SCENARIO:
+  Romania (ROM), starting DOD_romania.81 event followed by bounded autonomous policy
+  evaluation.
+OBSERVED BEHAVIOUR:
+  Shared CountryEventRuntime applies the selected option and returns the event flag,
+  timed-idea expiry metadata and supported follow-up schedule. StrategicTransitionEngine
+  then recompiles its source state and retains the active idea and political power but
+  drops those event-owned continuation fields.
+EXPECTED BEHAVIOUR:
+  Orchestrator recompilation must preserve event-owned CountryState fields unchanged so
+  subsequent focus/research/law/construction/production evaluation and continuation see
+  the exact event result.
+PRIMARY EVIDENCE:
+  - Shared country_events.py applies DOD_romania.81 exactly and schedules DOD_romania.80;
+  - strategic.py recompiles from source without carrying flags, timed_ideas or
+    scheduled_country_events from the supplied initial country state;
+  - event-bearing CountryPolicyFrontier acceptance loses DOD_romania.81_fired.
+DOWNSTREAM IMPACT:
+  Event-bearing autonomous frontiers cannot claim exact chronology or resumability.
+WORKAROUND:
+  No workaround required for the represented event-owned continuation fields.
+FIXED IN VERSION:
+  Campaign Orchestrator v0.49 working-tree event-bearing acceptance.
+REGRESSION TEST / VALIDATION:
+  `test_rom_event_country_frontier_is_exact_complete_and_resume_identical` freezes the
+  exact two-option event axis, 17 January firing, state/economic/political consequences,
+  follow-up schedule, downstream policy chronology, independent enumeration and exact
+  uninterrupted-versus-serialized/resumed frontier equality.
+NOTES:
+  This is an Orchestrator preservation defect, not a Shared event-runtime defect.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0014
+STATUS: FIXED
+SEVERITY: HIGH
+SCOPE: GENERIC_ENGINE
+DISCOVERED: 2026-08-22
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator working-tree Faction research-sharing v0.2 provider evaluation.
+COUNTRY / SCENARIO:
+  Generic factions larger than the frozen ENG/CAN two-member acceptance.
+OBSERVED BEHAVIOUR:
+  Provider enumeration counted only members with explicit technology-sharing membership
+  rows and silently treated every absent membership row as nonmembership. A faction
+  member that already held the selected technology but lacked membership provenance could
+  therefore be omitted, allowing an incomplete provider set to be labeled PROVEN_ZERO.
+EXPECTED BEHAVIOUR:
+  Provider completeness must be fail-closed. A proven technology non-holder is safely
+  irrelevant. A member that holds the selected technology is a potential provider; if its
+  relevant technology-sharing membership is not explicitly source-proven, the provider set
+  is UNKNOWN and evaluation must fail rather than emit PROVEN_ZERO.
+PRIMARY EVIDENCE:
+  Shared StartingRelationshipSnapshot already defines absent explicit technology-sharing
+  membership as unknown. Independent Chat review identified that the Orchestrator provider
+  loop bypassed that epistemic distinction for non-recipient faction members.
+DOWNSTREAM IMPACT:
+  Larger-faction research choices could undercount providers and mis-rank research policy
+  candidates, invalidating future factorized faction-search proofs.
+WORKAROUND:
+  None required after the hardening fix.
+FIXED IN VERSION:
+  Campaign Orchestrator current working-tree pre-v0.4 hardening; Faction research-sharing
+  contract remains v0.2.0 and the frozen ENG/CAN identity is unchanged.
+REGRESSION TEST / VALIDATION:
+  - `test_unproven_potential_provider_membership_fails_closed` proves a technology holder
+    with no explicit group-membership provenance fails closed.
+  - `test_nonholder_without_membership_does_not_make_proven_zero_unknown` proves a member
+    that does not hold the technology remains safely irrelevant and a genuinely complete
+    empty provider set can still be PROVEN_ZERO.
+  - source-backed ENG/CAN research-sharing acceptance still passes and preserves
+    `factionstatev02-44185ad7a16dfe7f57a302e3`.
+NOTES:
+  The fix is deliberately holder-first and does not reinterpret absent membership as false.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0015
+STATUS: FIXED
+SEVERITY: HIGH
+SCOPE: GENERIC_ENGINE
+DISCOVERED: 2026-08-22
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator working-tree FactionPolicyFrontier v0.3 serialization/resumption.
+COUNTRY / SCENARIO:
+  Generic serialized faction-policy candidates/checkpoints/frontiers; exposed by the
+  source-backed ENG/CAN v0.3 boundary.
+OBSERVED BEHAVIOUR:
+  Candidate/frontier deserialization verified outer claimed fingerprints but did not
+  recompute embedded Shared Research timeline fingerprints from their contents or fully
+  rederive metrics/counterfactual bindings against the containing universe. A sufficiently
+  self-consistent malformed payload could therefore preserve trusted nested claims while
+  changing mechanically relevant Research contents or reported metrics.
+EXPECTED BEHAVIOUR:
+  Every serialized candidate must be rebound to the exact containing universe and its
+  base-faction/relationship/formula/catalog provenance. Embedded Research fingerprints,
+  selected task identities, sharing speed handoff, reported one-day progress metrics,
+  no-sharing counterfactual and causal delta must be recomputed/cross-validated from
+  contents. A frontier must cover exactly the four declared universe rows.
+PRIMARY EVIDENCE:
+  Independent Chat review plus direct inspection of FactionPolicyCandidate.from_dict() and
+  FactionPolicyFrontier.from_dict() showed that nested `fingerprint` fields were consumed
+  as identity inputs without recomputing the Shared timeline digest from the nested body.
+DOWNSTREAM IMPACT:
+  Corrupted or transplanted checkpoints/frontiers could resume as apparently valid exact
+  search state, undermining the serialization barrier needed before factorized v0.4 work.
+WORKAROUND:
+  None required after the hardening fix.
+FIXED IN VERSION:
+  Campaign Orchestrator current working-tree pre-v0.4 hardening; FactionPolicyFrontier
+  remains v0.3.0 and its source-backed frozen identity is unchanged.
+REGRESSION TEST / VALIDATION:
+  - `test_serialized_nested_research_contents_cannot_hide_behind_claimed_fingerprint`;
+  - `test_serialized_reported_metric_is_rederived_even_with_self_consistent_outer_fingerprints`;
+  - `test_serialized_candidate_provenance_is_bound_to_exact_universe_even_when_rehashed`;
+  - `test_serialized_counterfactual_delta_is_rederived_from_rehashed_research_contents`;
+  - source-backed ENG/CAN FactionPolicyFrontier acceptance still passes and preserves
+    `factionpolicyfrontier-e69e473cec33fad9b417e2c6`.
+NOTES:
+  This is integrity hardening only. It introduces no factorization, heuristic pruning,
+  weighted score, tolerance merge or new cross-member mechanic.
+
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0016
+STATUS: FIXED
+SEVERITY: MEDIUM
+SCOPE: GENERIC_ENGINE
+DISCOVERED: 2026-08-22
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator v0.50 autonomous CountryPolicy initialization; fixed in v0.51.
+COUNTRY / SCENARIO:
+  ENG 1936 autonomous major-country source initialization; potentially any major with
+  source-preserved starting equipment variants, operatives, or faction-goal slots.
+OBSERVED BEHAVIOUR:
+  The minor-country fail-closed gate treated every unsupported starting-history effect as
+  a blocker. Britain therefore could not enter the bounded domestic
+  focus/research/law/construction/base-equipment production universe even when the
+  unresolved starting fact was preserved and belonged outside that declared universe.
+EXPECTED BEHAVIOUR:
+  A narrowly enumerated starting effect that is explicitly preserved but outside the
+  bounded domestic policy semantics may remain as a visible model boundary without
+  blocking initialization. Unknown or consequential domestic starting effects must still
+  fail closed.
+PRIMARY EVIDENCE:
+  Source-initialized ENG exposes create_equipment_variant, create_operative_leader and
+  add_faction_goal_slot rows before the first autonomous-major search.
+DOWNSTREAM IMPACT:
+  Autonomous major-country search could fail before generating any legal policy universe.
+WORKAROUND:
+  None required after the narrow boundary classification. Do not broaden the allowlist
+  without an explicit ownership/boundary review.
+FIXED IN VERSION:
+  Campaign Orchestrator v0.51.0.
+REGRESSION TEST / VALIDATION:
+  - test_major_country_bounded_initial_effect_allowlist_is_narrow_and_fail_closed;
+  - test_eng_source_generated_major_universe_and_representative_policy_match_frozen_acceptance;
+  - frozen UK_1936_1937_AUTONOMOUS_MAJOR_VALIDATION_1.19.2.json.
+NOTES:
+  The effects are not declared globally irrelevant. They remain preserved state/audit
+  facts and must be modeled if a later action universe depends on them.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0017
+STATUS: FIXED
+SEVERITY: HIGH
+SCOPE: GENERIC_ENGINE
+DISCOVERED: 2026-08-22
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator v0.50 autonomous production-axis discovery; fixed in v0.51.
+COUNTRY / SCENARIO:
+  ENG 1936; generic countries whose technology records expose role-specific equipment
+  aliases alongside concrete compiled equipment rows.
+OBSERVED BEHAVIOUR:
+  Production discovery consumed technology enables_equipment IDs directly. Role aliases
+  used by designer semantics could therefore be mistaken for independently producible
+  base equipment and handed to Macro despite lacking a concrete compact equipment row.
+EXPECTED BEHAVIOUR:
+  The base-equipment production axis may emit only source-unlocked IDs that also exist as
+  concrete compiled equipment records with their own IC/resource vector.
+PRIMARY EVIDENCE:
+  ENG source generation exposed the alias/concrete distinction while widening the major
+  production axis.
+DOWNSTREAM IMPACT:
+  Invalid production lines can make a policy fail closed or, if accepted downstream,
+  distort equipment output and optimization rankings.
+WORKAROUND:
+  None required after v0.51; designer-specific role variants remain owned by Designers.
+FIXED IN VERSION:
+  Campaign Orchestrator v0.51.0.
+REGRESSION TEST / VALIDATION:
+  - test_eng_source_generated_major_universe_and_representative_policy_match_frozen_acceptance
+    asserts the exact ENG production options CAS_equipment_1 and anti_air_equipment_1;
+  - frozen 48-policy UK major-country universe fingerprint countryuniverse-ed192d4a39a75c31a439969f.
+NOTES:
+  This fix narrows only the current base-equipment production axis. It does not remove
+  designer-generated aircraft/tank/ship variants from their proper downstream owners.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0018
+STATUS: FIXED
+SEVERITY: MEDIUM
+SCOPE: MODEL_BOUNDARY
+DISCOVERED: 2026-08-22
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator v0.50 StrategicTransitionEngine; fixed in v0.51.
+COUNTRY / SCENARIO:
+  ENG opening focuses including presentation/layout and foreign AI-strategy effects.
+OBSERVED BEHAVIOUR:
+  UI-only focus-tree refresh effects and AI-strategy-only effects were handled by the
+  generic unsupported-effect path. An otherwise mechanically representable domestic
+  policy could therefore be rejected even though no optimized-player mechanical state
+  mutation was missing.
+EXPECTED BEHAVIOUR:
+  UI-only effects should be preserved as nonmechanical presentation boundaries. AI
+  strategy effects should be preserved as opponent-behavior/world-model boundaries.
+  Unknown foreign mechanical effects must continue to fail closed.
+PRIMARY EVIDENCE:
+  ENG_a_change_in_course / ENG_steady_as_she_goes source effects exposed the distinction.
+DOWNSTREAM IMPACT:
+  Major-country focus branches could be falsely rejected; conversely, silently ignoring
+  foreign mechanical effects would corrupt later campaign legality.
+WORKAROUND:
+  None required for the recognized UI/AI-only shapes. Broader opponent-behavior modeling
+  remains future work.
+FIXED IN VERSION:
+  Campaign Orchestrator v0.51.0.
+REGRESSION TEST / VALIDATION:
+  - test_ui_only_and_ai_behavior_effects_are_preserved_as_non_player_state_boundaries;
+  - test_unknown_foreign_country_mechanical_scope_still_fails_closed_as_boundary;
+  - test_unprovable_condition_guarding_only_ui_effect_does_not_become_mechanical_failure;
+  - source-backed ENG representative policy in the v0.51 validation corpus.
+NOTES:
+  add_ai_strategy is not declared irrelevant to singleplayer. It becomes mechanically
+  relevant once the opponent/AI response model is endogenous.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0019
+STATUS: FIXED
+SEVERITY: MEDIUM
+SCOPE: GENERIC_ENGINE
+DISCOVERED: 2026-08-22
+AFFECTED COMPONENT / VERSION:
+  First country-side exact-factorization implementation during v0.51 development.
+COUNTRY / SCENARIO:
+  ENG 48-policy autonomous 1936-1937 search.
+OBSERVED BEHAVIOUR:
+  Retaining deep-copied full Shared result object graphs in a long-lived exact cache made
+  memory usage grow sharply during major-country evaluation. The initial worker also had
+  no versioned lossless policy-index shard artifact for fresh-process execution/merge.
+EXPECTED BEHAVIOUR:
+  Exact dependency reuse must preserve caller isolation while retaining one compact
+  canonical result per exact dependency. Large country universes must support lossless,
+  contiguous policy-index shards that reconstruct the exact declared universe and merge
+  every evaluated/rejected row before Pareto selection.
+PRIMARY EVIDENCE:
+  ENG 48-policy run slowed after many otherwise sub-second policy evaluations; fresh
+  workers reproduced the same rows without the accumulated memory pressure.
+DOWNSTREAM IMPACT:
+  Major-country searches can become operationally infeasible despite exact per-policy
+  arithmetic being fast.
+WORKAROUND:
+  None required after v0.51 canonical serialized caching and exact shard contract.
+FIXED IN VERSION:
+  Campaign Orchestrator v0.51.0.
+REGRESSION TEST / VALIDATION:
+  - test_shared_dependency_cache_uses_canonical_serialization_and_preserves_mutation_isolation;
+  - test_exact_country_policy_shards_roundtrip_and_merge_complete_cartesian_frontier;
+  - test_country_policy_shard_rejects_missing_or_transplanted_policy_even_with_valid_candidate_fingerprint;
+  - test_country_policy_shard_merge_rejects_gaps_and_different_universes;
+  - full ENG merge audit countrypolicyshardmerge-a30ee0f8e69017e576f8f825.
+NOTES:
+  Sharding changes execution placement only. It is not state equivalence, pruning, or an
+  approximation.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0020
+STATUS: FIXED
+SEVERITY: MEDIUM
+SCOPE: GENERIC_ENGINE
+DISCOVERED: 2026-08-22
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator v0.50 autonomous focus-tree discovery; fixed in v0.51.
+COUNTRY / SCENARIO:
+  ENG and other majors with very large national-focus source files.
+OBSERVED BEHAVIOUR:
+  Tree-selection discovery reparsed entire large focus-tree bodies even though it only
+  needed top-level selector metadata. This duplicated parsing work already performed by
+  Shared and materially inflated major-country initialization cost.
+EXPECTED BEHAVIOUR:
+  Selection discovery should inspect only the top-level focus-tree selector header while
+  leaving focus-body parsing to the existing authoritative source/compiler owner.
+PRIMARY EVIDENCE:
+  Real ENG source initialization showed catalog construction dominating policy runtime.
+DOWNSTREAM IMPACT:
+  Repeated major-country worker initialization becomes much more expensive than the
+  actual one-year policy simulations, undermining exact sharding/factorization scaling.
+WORKAROUND:
+  None required after the comment/string/brace-aware selector-header scanner.
+FIXED IN VERSION:
+  Campaign Orchestrator v0.51.0.
+REGRESSION TEST / VALIDATION:
+  - test_focus_tree_header_scanner_stops_before_large_or_invalid_focus_body;
+  - source-backed ENG universe generation in the v0.51 validation corpus.
+NOTES:
+  The scanner stops before the first top-level focus/shared_focus/joint_focus assignment;
+  it does not reinterpret focus mechanics.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0021
+STATUS: FIXED
+SEVERITY: HIGH
+SCOPE: GENERIC_ENGINE
+DISCOVERED: 2026-08-22
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator CountryPolicy v0.51 opening-package major-country search; fixed in v0.52.
+COUNTRY / SCENARIO:
+  ENG 1936-1937 autonomous major-country optimisation; generic to countries with focus trees.
+OBSERVED BEHAVIOUR:
+  The v0.51 Cartesian country universe selected one opening focus and then evaluated the one-year
+  package without regenerating a new focus when the selected focus completed. The 48-policy acceptance
+  was therefore an opening-package proof, not a rolling focus-order optimiser.
+EXPECTED BEHAVIOUR:
+  At each exact focus-completion boundary, the optimiser should regenerate source-legal next focuses
+  from the resulting country state and carry only the newly selected focus forward.
+PRIMARY EVIDENCE:
+  v0.52 real-source ENG audit finds 3 legal opening focuses, 8 legal two-focus histories and 23 legal
+  three-focus histories. v0.51 represented only one opening focus per policy.
+DOWNSTREAM IMPACT:
+  A one-shot focus axis can materially mis-rank year-long or campaign plans by ignoring future focus
+  choices and branch-dependent opportunity sets.
+WORKAROUND:
+  None required for the focus axis after v0.52. Other policy axes remain explicitly non-rolling.
+FIXED IN VERSION:
+  Campaign Orchestrator v0.52.0 / Rolling Country Policy v0.1.0.
+REGRESSION TEST / VALIDATION:
+  - test_eng_three_focus_rolling_generation_and_exact_resume_match_frozen_acceptance;
+  - reference/UK_1936_1937_ROLLING_FOCUS_VALIDATION_1.19.2.json;
+  - frozen focus audit rollingfocusaudit-7da69102e3c30827bc48ec73;
+  - frozen resume proof rollingfocusresume-25ba606c81760365221c8813.
+NOTES:
+  This fixes rolling focus generation only. It does not imply rolling research, construction or
+  production search.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0022
+STATUS: FIXED
+SEVERITY: MEDIUM
+SCOPE: CROSS_COMPONENT
+DISCOVERED: 2026-08-22
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator v0.52-v0.53 CountryPolicy <-> Shared Research/Macro/Force continuation boundary.
+COUNTRY / SCENARIO:
+  ENG rolling 1936-1937 cross-domain search; generic to multi-boundary country optimisation.
+OBSERVED BEHAVIOUR:
+  Rolling focus, Research and construction existed as separate exact continuation proofs, but no single
+  dated country coordinator could interleave their completion dates and resume every owner from the
+  same campaign clock. Cross-domain evaluation therefore still replayed too much history and could not
+  honestly behave like a player making whichever decision becomes available next.
+EXPECTED BEHAVIOUR:
+  One coordinator must order focus completion (start of day), Research completion (end of day) and
+  construction completion (end of day), advance every continuous owner only through the next exact
+  boundary, regenerate legal choices from the resulting combined country state, and preserve canonical
+  Strategic/Research/Macro/Force continuations. Segmented execution must equal uninterrupted owner replay.
+PRIMARY EVIDENCE:
+  v0.52-v0.53 development: rolling focus and owner-level Research/Macro/Force proofs each passed, while
+  the combined evaluator still treated them as separate paths/opening packages.
+DOWNSTREAM IMPACT:
+  Without the unified calendar, the optimiser cannot provide a usable chronological sequence of later
+  in-game choices and cross-domain search scales by replay rather than exact continuation.
+WORKAROUND:
+  Historical only: use v0.52 focus and v0.53 Research/construction proofs separately.
+FIXED IN VERSION:
+  Campaign Orchestrator v0.54.0.
+REGRESSION TEST / VALIDATION:
+  - `test_active_focus_can_pause_midway_and_resume_exactly`;
+  - `test_eng_unified_dated_focus_research_construction_matches_frozen_acceptance`;
+  - `reference/UK_1936_UNIFIED_ROLLING_COUNTRY_VALIDATION_1.19.2.json`;
+  - frozen proof `unifiedrollingcountry-76ed9aa02ebaeb36ca720531`;
+  - segmented Strategic, Research, Macro and Force continuation hashes each equal their uninterrupted
+    replay counterpart through 1936-08-25.
+NOTES:
+  The v0.54 acceptance interleaves 3 focus completions, 2 Research refill batches and 2 construction
+  completions on one calendar. It is a continuation/coordinator proof, not yet a branched Pareto frontier
+  over every menu and not yet rolling production model switching.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0023
+STATUS: FIXED
+SEVERITY: HIGH
+SCOPE: GENERIC_ENGINE
+DISCOVERED: 2026-08-22
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator StrategicTransitionEngine through v0.53.
+COUNTRY / SCENARIO:
+  Any rolling country search where Research/construction/event boundaries occur while a national focus
+  is still active; first exposed by ENG unified 1936 calendar integration.
+OBSERVED BEHAVIOUR:
+  StrategicTransitionEngine required every active focus to complete inside the supplied scenario segment.
+  A segment ending mid-focus raised `focus ... remains active beyond scenario horizon`, so another owner
+  could not make a dated decision without either replaying the focus or postponing the decision.
+EXPECTED BEHAVIOUR:
+  The strategic owner must serialize an active focus (identity, start date, source-derived completion date,
+  cost/duration and PP recurrence state), resume on the exact next campaign phase/day, and reproduce an
+  uninterrupted focus run exactly.
+PRIMARY EVIDENCE:
+  First unified UK run reaches construction/research boundaries while a later focus is active; v0.53 could
+  not pause that focus at the foreign owner's boundary.
+DOWNSTREAM IMPACT:
+  This blocked a correct unified event queue even though each individual owner already had continuation.
+WORKAROUND:
+  None acceptable for exact rolling search; aligning all decisions to focus completions changes the game.
+FIXED IN VERSION:
+  Campaign Orchestrator v0.54.0 / Strategic continuation schema v1.
+REGRESSION TEST / VALIDATION:
+  - `test_active_focus_can_pause_midway_and_resume_exactly`: synthetic 35-day focus paused mid-way and
+    resumed to identical final country, PP and FocusEvent;
+  - real-source unified UK acceptance pauses active focuses across April/June/July/August foreign-owner
+    boundaries and reproduces the uninterrupted strategic continuation hash.
+NOTES:
+  Pending source-block delayed strategic effects are still fail-closed at the new serialization boundary;
+  v0.54 does not silently serialize arbitrary Clausewitz AST objects.
+
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0024
+STATUS: FIXED
+SEVERITY: HIGH
+SCOPE: GENERIC_ENGINE
+DISCOVERED: 2026-08-22
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator v0.54 unified dated country coordinator -> future branched rolling search.
+COUNTRY / SCENARIO:
+  ENG 1936 unified calendar; generic to any multi-boundary autonomous-country search.
+OBSERVED BEHAVIOUR:
+  The v0.54 coordinator can resume one exact chronological path, but alternative later choices are not
+  yet represented as first-class serializable branch nodes. A reference attempt to compare alternative
+  April construction / later Research / focus choices had to replay the shared January prefix separately
+  for each candidate and remained impractically slow even for three later construction branches.
+EXPECTED BEHAVIOUR:
+  At every represented decision boundary, the optimiser should serialize one exact combined country node
+  containing Strategic, Research, Macro/site and Force continuation, clone that node for every declared
+  legal action, advance each child only from the branch date, and exact-merge/cache only canonically
+  identical future states. A bounded branch universe must be exhaustively enumerable and Pareto-ranked.
+PRIMARY EVIDENCE:
+  Post-v0.54 branching experiment in the Project development workspace: a declared later-decision search
+  reproduced the same v0.54 path semantics but replayed the full prefix per vector; even a three-choice
+  construction branch exceeded the practical acceptance runtime.
+DOWNSTREAM IMPACT:
+  Without branch checkpoints, the unified calendar is useful as a chronological play-along proof but not
+  yet a practical optimiser that compares all later legal choices. Search cost grows by repeated prefixes
+  rather than by genuinely new suffix state.
+WORKAROUND:
+  Use v0.54 as a deterministic chronological continuation proof only. Do not claim it has optimized the
+  later menus.
+FIXED IN VERSION:
+  Campaign Orchestrator v0.55.0 / Unified Country Branch Search v0.1.0.
+REGRESSION TEST / VALIDATION:
+  - `test_suffix_only_search_builds_one_production_prefix_and_matches_replay_reference`: portable
+    deterministic oracle proves the production one-prefix search and the deliberately wasteful per-branch
+    prefix-rebuild execution shape produce the identical candidate/frontier set;
+  - `test_branch_node_roundtrip_recomputes_identity_and_rejects_tamper`: exact branch-node serialization
+    and fingerprint integrity;
+  - `reference/UK_1936_UNIFIED_BRANCH_SEARCH_V055_VALIDATION_1.19.2.json`: source-backed ENG 1936-04-23
+    node with CIV/MIL/dockyard suffixes and frozen frontier;
+  - frozen node `unifiedbranchnode-06722995df8069fa8d421abb`; frozen search
+    `unifiedbranchsearch-35f232174233f239c9711c1b`;
+  - fresh final-code suffix evaluation from the frozen source node reproduces all three candidates exactly.
+NOTES:
+  v0.55 fixes the first branch/checkpoint execution boundary only. Recursive later-node branching, rolling
+  laws/PP and production allocation remain separate next-stage work. This is the direct application of the
+  earlier exact factorization/sharding architecture to the practical single-country optimiser.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0025
+STATUS: FIXED
+SEVERITY: MEDIUM
+SCOPE: GENERIC_ENGINE
+DISCOVERED: 2026-08-22
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator v0.55 ExactUnifiedCountryBranchSearchEngine prefix reconstruction.
+COUNTRY / SCENARIO:
+  ENG 1936 unified branch-node acceptance; generic to exact dated branch reconstruction.
+OBSERVED BEHAVIOUR:
+  Rebuilding the released v0.55 April branch node from authoritative source produced the same
+  mechanical focus path but named a later focus action from the calendar batch (`b02`) rather than
+  the focus-depth-stable token (`f03`) stored in the frozen v0.55 artifact. The exact node identity
+  therefore could not be regenerated from released source even though the HOI4 choice was unchanged.
+EXPECTED BEHAVIOUR:
+  Focus action identity must depend on the focus sequence itself, not on unrelated Research/construction
+  calendar batches, so an identical focus history reconstructs the identical exact continuation.
+PRIMARY EVIDENCE:
+  v0.56 recursive source acceptance initially rebuilt the v0.55 root as
+  `unifiedbranchnode-b240cb8dcee27537ade45783`; canonical diff against the frozen node isolated the
+  only semantic-identity difference to active-focus action ID `unified-focus-b02-...` versus
+  `unified-focus-f03-...`.
+DOWNSTREAM IMPACT:
+  Frozen branch checkpoints could fail exact identity/resumption audits after reconstruction and later
+  recursive search could treat mechanically identical prefixes as different exact nodes.
+WORKAROUND:
+  None required after v0.56. Before the fix, use the frozen v0.55 node itself rather than rebuilding it.
+FIXED IN VERSION:
+  Campaign Orchestrator v0.56.0.
+REGRESSION TEST / VALIDATION:
+  - `test_v055_prefix_builder_uses_focus_depth_stable_token_not_calendar_batch_token`;
+  - fresh source-backed reconstruction again yields frozen root
+    `unifiedbranchnode-06722995df8069fa8d421abb`;
+  - v0.56 recursive acceptance starts from that exact regenerated v0.55 node.
+NOTES:
+  This is an identity/reproducibility defect, not a change to HOI4 focus legality or effects.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0026
+STATUS: FIXED
+SEVERITY: LOW
+SCOPE: ACCEPTANCE_FIXTURE
+DISCOVERED: 2026-08-22
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator v0.55 source-backed unified-branch acceptance test.
+COUNTRY / SCENARIO:
+  ENG 1936 v0.55 branch-search frozen regression.
+OBSERVED BEHAVIOUR:
+  The source acceptance compared the live Python `to_dict()` result directly with JSON-decoded frozen
+  data. Canonically identical nested sequence values could be tuples in memory and lists after JSON
+  decoding, causing Python equality to report false even when canonical JSON and frozen fingerprints
+  were identical.
+EXPECTED BEHAVIOUR:
+  A serialization acceptance must compare the canonical serialized representation, not incidental
+  Python container types that JSON deliberately normalizes.
+PRIMARY EVIDENCE:
+  Final v0.56 code reproduced v0.55 search fingerprint
+  `unifiedbranchsearch-35f232174233f239c9711c1b` and node
+  `unifiedbranchnode-06722995df8069fa8d421abb`; recursive canonical diff found no field difference,
+  while direct Python mapping equality was false.
+DOWNSTREAM IMPACT:
+  The source-heavy release gate could falsely report a regression despite byte-equivalent canonical
+  serialization and unchanged exact identity.
+WORKAROUND:
+  Compare `canonical_json(live)` with `canonical_json(frozen)`.
+FIXED IN VERSION:
+  Campaign Orchestrator v0.56.0 acceptance fixture.
+REGRESSION TEST / VALIDATION:
+  - `tests/test_unified_country_search_acceptance.py` now compares canonical JSON;
+  - direct final-code v0.55 source reconstruction has identical canonical serialization and frozen IDs.
+NOTES:
+  No production engine arithmetic changed for this issue.
+
+===============================================================================
+RESOLVED ISSUES
+===============================================================================
+
+Fixed in Project release v60 / Shared Context v0.11: HOI4-ISSUE-0001, 0002, 0005, 0006.
+Fixed in Project release v61 / Shared v0.12 + Orchestrator v0.48: HOI4-ISSUE-0003, 0004, 0007, 0008.
+Fixed in the 2026-08-21 repository baseline repair: HOI4-ISSUE-0009, 0010, 0011.
+Fixed in Shared Macro v0.6 / Orchestrator v0.49 acceptance: HOI4-ISSUE-0012.
+Fixed in Orchestrator v0.49 event-bearing acceptance: HOI4-ISSUE-0013.
+Fixed in the 2026-08-22 pre-v0.4 faction hardening: HOI4-ISSUE-0014, 0015.
+Fixed in Campaign Orchestrator v0.51 autonomous-major acceptance: HOI4-ISSUE-0016 through 0020.
+Fixed in Campaign Orchestrator v0.52 rolling-focus acceptance: HOI4-ISSUE-0021.
+Fixed in Campaign Orchestrator v0.54 unified dated country coordinator: HOI4-ISSUE-0022, 0023.
+Fixed in Campaign Orchestrator v0.55 exact branch-node search: HOI4-ISSUE-0024.
+Fixed in Campaign Orchestrator v0.56 recursive branch search: HOI4-ISSUE-0025, 0026.
+Broader documented model boundaries remain demand-driven and are not silently promoted to FIXED mechanics.
+
+===============================================================================
+MAINTENANCE NOTES
+===============================================================================
+
+- IDs are permanent and never reused.
+- Append new issues in numeric order.
+- Keep this file compact: detailed debugging logs belong in component source bundles,
+  tests, or external working notes; this ledger records the authoritative issue state.
+- If one defect is found to have multiple independent root causes, split it into separate
+  issue IDs and cross-reference them.
+- If several country-specific failures share one generic root cause, keep one generic
+  root-cause issue and list the affected country regressions beneath it.
+
+
+===============================================================================
+RELEASE REVIEWS
+===============================================================================
+
+2026-08-21 — Project release v59 / Campaign Orchestrator v0.47
+- Reviewed HOI4-ISSUE-0001 through HOI4-ISSUE-0006 against the changed Orchestrator search/serialization/sharding surface.
+- HOI4-ISSUE-0004 directly touches the Campaign Orchestrator's missing scheduled-country-event runtime. v0.47 does not modify that runtime; the issue remains CONFIRMED / HIGH and continues to block claims of complete autonomous country/faction optimisation.
+- HOI4-ISSUE-0003 remains a CANDIDATE cross-component commander-initialization issue and was not exercised by the depth-four capital-search acceptance.
+- HOI4-ISSUE-0001, 0002, 0005 and 0006 remain in Shared/country initialization and are unchanged by this Orchestrator-only release.
+- No issue is marked FIXED. No new correctness defect was discovered in the released v0.47 code.
+- The first four-concurrent-worker heavy acceptance exceeded the execution environment's aggregate-memory budget; this was treated as a scaling/resource constraint, not a correctness defect. v0.47's disk-backed sequential fresh-process shard execution resolves that scaling boundary without changing search semantics.
+
+
+2026-08-21 — Project release v60 / Shared Context v0.11 + compiled context v0.3
+- Reviewed HOI4-ISSUE-0001 through HOI4-ISSUE-0006 against country initialization/effect compilation.
+- FIXED 0001: bare OOB references are normalized and preserved; real BHU regression passes.
+- FIXED 0002: root cause was stale all-DLC snapshot input, not condition evaluation; regenerated v0.3 includes Peace For Our Time and real CZE PFOT regression passes.
+- 0003 promoted CANDIDATE -> CONFIRMED. v0.11 preserves recruited character IDs but complete role/trait/skill/OOB operational materialization remains open.
+- 0004 remains CONFIRMED / HIGH. Scheduled and recurring country-event execution is unchanged and is now the highest-priority faction-readiness blocker.
+- FIXED 0005: effect-form set_capital now initializes PRC capital 622 and has a generic regression.
+- FIXED 0006: direct-key variables and deterministic active country/state dynamic modifiers now resolve into typed ledgers; unsupported variable expressions fail closed.
+- Shared suite: 77/77 PASS with Project source mounted.
+- No new concrete defect was discovered during this tranche; remaining unresolved effects are retained audibly and do not imply completeness.
+
+2026-08-21 — Project release v61 / Shared Context v0.12 + compiled context v0.4 + Campaign Orchestrator v0.48
+- Reviewed HOI4-ISSUE-0001 through HOI4-ISSUE-0008 against the changed country-event,
+  commander/OOB and Shared<->Orchestrator integration surfaces.
+- FIXED 0003: recruited/legacy military characters materialize into typed source-backed
+  corps-commander / field-marshal / navy-leader profiles with skills, traits, legacy IDs
+  and OOB-adjacent downstream handoff. ENG, IRE and PAK regressions plus an ambiguous-role
+  fail-closed regression are frozen.
+- FIXED 0004: Shared retains source schedules and owns deterministic resumable event
+  execution; Orchestrator exposes due visible options as explicit policy actions. Real
+  Romania and non-ROM USA regressions are frozen.
+- 0001, 0002, 0005 and 0006 remain FIXED; the v0.12 runtime reuses their corrected country
+  initialization without regression.
+- NEW + FIXED 0007: v0.47's SharedInfrastructureBridge was stale against the v60
+  authoritative Shared release. Orchestrator v0.48 now version/hash-locks to Shared v0.12
+  and the current integration harness targets the actual Shared v0.12 / Air Designer v0.8 /
+  Air Combat v2.7 Project filenames.
+- Shared suite: 86 tests total: 72 portable + 14 real-source country regressions PASS.
+- Orchestrator suite: 204 portable tests PASS; 16 current-stack source-heavy tests are the
+  explicit release integration gate.
+- NEW + FIXED 0008: the opt-in fieldability fixture depended on an ambient Shared
+  installation instead of materializing the Project Shared bundle. The corrected fixture
+  now establishes the packaged v0.12 dependency explicitly and reproduces the frozen UK
+  starting-force baseline.
+- No CANDIDATE or CONFIRMED issue among 0001-0008 remains open. Unsupported event,
+  campaign, economy and operational constructs remain explicit documented model boundaries
+  rather than being silently assumed complete.
+
+2026-08-21 — Reconstructed repository baseline repair (production versions unchanged)
+- Reviewed HOI4-ISSUE-0001 through HOI4-ISSUE-0011 before autonomous-country work.
+- NEW + FIXED 0009: stale search acceptance metadata no longer overstates the bounded
+  RollingHorizonParetoSearch as multidomain; live bounded and robust frontiers reproduce.
+- NEW + FIXED 0010: Shared Timeline and Orchestrator vertical frozen metadata now identify
+  the exact v0.12 active-task/saved-days/bonus continuation contract; live UK dates reproduce.
+- NEW + FIXED 0011: the Windows macro integration timeout is bounded at 900 seconds and the
+  unchanged frozen macro result passes.
+- Restored frozen Land Designer goldens pass their expected SHA256 checks and 210-test suite.
+- Portable repository baseline passes; targeted formerly failing source-heavy cases pass.
+- No production module or formula was changed by this baseline repair.
+
+2026-08-21 — Campaign Orchestrator v0.49 working-tree autonomous-country slice
+- Reviewed HOI4-ISSUE-0001 through HOI4-ISSUE-0012 against the new source-country
+  initialization, policy generation, exact enumeration and continuation surface.
+- 0001-0011 remain fixed under their named regressions; v0.49 does not change their
+  owning mechanics.
+- NEW + CONFIRMED 0012: the first live Ireland policy search exposed Macro v0.5's
+  missing HOI4 1.19.2 coal/energy and powered-factory arithmetic. The frontier is
+  complete within its declared action universe and resumable, but is deliberately not
+  recommendation-eligible and does not pass the milestone acceptance barrier.
+- No FactionState or two-country coordination state was introduced.
+
+2026-08-21 — Shared Macro v0.6 energy acceptance
+- Reviewed HOI4-ISSUE-0012 against the authoritative 1.19.2 energy defines, economic-law
+  modifiers, localization semantics, Shared Macro ownership and the frozen Ireland slice.
+- FIXED 0012: Macro now owns daily coal-backed generation, scaled/capped factory demand,
+  shortage mitigation and powered/unpowered CIV/MIL/dockyard interpolation. State-local
+  energy effects fail closed because the generic Macro chronology does not yet retain
+  state placement for every factory.
+- The named hand-checkable shortage regression and real-source Ireland energy regression
+  pass. The independently enumerated four-policy Ireland frontier is resumable,
+  recommendation-eligible and passes its acceptance barrier.
+- No action axis was widened; no event-bearing-country or FactionState work was begun.
+
+2026-08-21 — Campaign Orchestrator v0.49 event-bearing-country acceptance
+- Reviewed HOI4-ISSUE-0013 against Shared v0.12 event ownership and the new bounded
+  Romania CountryPolicyFrontier chronology.
+- NEW + FIXED 0013: strategic and typed-ledger recompilation now preserve Shared-owned
+  flags, variables, timed-idea metadata, schedule sequence and pending country events.
+- The named Romania regression evaluates the complete 2 x 1 x 1 x 1 x 1 x 1 universe,
+  freezes both Pareto rows, and proves exact frontier equality after a serialized
+  pre-event resume. The Chile `activate_mission` control remains fail-closed.
+- No Shared event formula changed. No wider branching-country proof, FactionState or
+  Project package was introduced.
+
+
+2026-08-22 — Pre-v0.4 faction hardening (working tree; no packaged v62)
+- Reviewed HOI4-ISSUE-0014 and HOI4-ISSUE-0015 against the Faction research-sharing
+  provider scan and FactionPolicyFrontier serialization/resumption boundary.
+- NEW + FIXED 0014: provider completeness is holder-first. Proven non-holders are safely
+  irrelevant; an actual holder without explicit sharing-membership provenance fails closed
+  instead of being interpreted as nonmembership/PROVEN_ZERO.
+- NEW + FIXED 0015: nested Shared Research timeline fingerprints are recomputed from
+  contents; candidates are rebound to exact universe/provenance; task identity, speed
+  handoff, metrics, no-sharing counterfactual and causal delta are rederived; the complete
+  frontier must cover exactly the declared four policies.
+- Portable Campaign Orchestrator suite: 246 passed / 25 source-heavy tests skipped when
+  HOI4_PROJECT_ROOT is unset. Targeted source-backed acceptance passes for the ENG/CAN
+  FactionPolicyFrontier and both Faction research-sharing acceptance cases.
+- Frozen identities remain unchanged: FactionState v0.1
+  `factionstate-6151bdd7e977ef979e1bb86a`; research-sharing v0.2
+  `factionstatev02-44185ad7a16dfe7f57a302e3`; FactionPolicyFrontier v0.3
+  `factionpolicyfrontier-e69e473cec33fad9b417e2c6`.
+- Factorized faction search v0.4 has not begun.
+
+2026-08-22 — Campaign Orchestrator v0.50 exact factorized faction search
+- Reviewed all open issue statuses through HOI4-ISSUE-0015 against the new execution-only
+  factorization layer. No new concrete defect was discovered; 0014 and 0015 remain fixed.
+- Added domain-neutral exact fragment reuse: a fragment is cached only when its complete
+  canonical dependency payload is identical. Every joint policy remains composed and the
+  recursive Cartesian enumerator must equal an independent itertools.product reference.
+- Added FactionPolicy factorization v0.4 over the unchanged source-generated ENG/CAN 2 x 2
+  research universe. Complete factorized candidate/archive/frontier serialization equals
+  the full-Cartesian v0.3 result and retains frontier
+  `factionpolicyfrontier-e69e473cec33fad9b417e2c6`.
+- Frozen v0.4 proof: `factionpolicyfactorization-5b56cc96574852362bb91cc5`;
+  exact-factorization audit: `exactfactorization-cb6a76a31fccedd52c4d1659`.
+- Bounded evaluation reuse: Shared Research simulations 12 -> 6; provider-sharing
+  evaluations 4 -> 2; all four joint policies are still evaluated at composition level.
+- Portable Orchestrator suite: 251 passed / 26 source-heavy skipped without
+  HOI4_PROJECT_ROOT. New source-backed v0.4 ENG/CAN factorization acceptance passes; the
+  frozen source-backed v0.3 frontier acceptance also passes after the change.
+- No faction mechanic, Shared Research formula, FactionState semantics or v0.3 identity was
+  widened or changed. The next priority is applying exact factorization to autonomous
+  major-country search before adding broader faction-only mechanics.
+
+
+2026-08-22 — Campaign Orchestrator v0.51 autonomous-major-country acceptance
+- Reviewed all issues 0001-0020 against the changed source initialization, strategic-effect, production-discovery, exact-cache and sharding surfaces.
+- NEW + FIXED 0016: narrowly preserved starting variant/operative/faction-goal facts no longer falsely block the bounded domestic policy universe; unknown consequential starting effects still fail closed.
+- NEW + FIXED 0017: autonomous production discovery now intersects technology unlocks with concrete compiled equipment rows.
+- NEW + FIXED 0018: UI-only and AI-strategy-only effects are explicit non-player-state/opponent-behavior boundaries; unknown foreign mechanical effects remain blocking.
+- NEW + FIXED 0019: exact Shared-call reuse stores canonical serialized results and country policy-index shards round-trip/merge losslessly.
+- NEW + FIXED 0020: focus-tree selection reads only selector headers instead of reparsing huge focus bodies.
+- Portable Orchestrator suite: 260 passed / 27 source-gated skipped without HOI4_PROJECT_ROOT.
+- Frozen source-backed ENG 1936-1937 acceptance: 48/48 policies, zero fail-closed, four Pareto rows, recommendation eligible; frontier countrypolicyfrontier-284c27ba03d84852cea780ee.
+- First-class exact shard merge: shardedcountrypolicyresult-54e86803c2043e934b84967c / countrypolicyshardmerge-a30ee0f8e69017e576f8f825.
+- No heuristic pruning, weighted score, tolerance merge or state-symmetry assumption was introduced.
+
+
+2026-08-22 — Campaign Orchestrator v0.52 rolling autonomous focus continuation
+- Reviewed HOI4-ISSUE-0001 through 0022 against the rolling strategic/country-policy surface.
+- NEW + FIXED 0021: the autonomous focus axis now regenerates legal next focuses from exact prior
+  completion state rather than selecting one opening focus for the whole horizon.
+- Real-source ENG path counts through three focus decisions are 3 -> 8 -> 23; representative
+  split/resume equality is frozen by rollingfocusresume-25ba606c81760365221c8813.
+- NEW + CONFIRMED 0022: Research/Macro/Force are not yet exposed through one first-class country-policy
+  mid-horizon continuation API. Therefore the 552-row combined universe is declared but not claimed
+  evaluated or recommendation-ranked.
+- Portable Orchestrator suite: 263 passed / 28 source-heavy skipped without HOI4_PROJECT_ROOT.
+- New real-source UK rolling-focus acceptance passes. A combined predecessor source-test invocation
+  again reached PASS output before the known reconstructed-environment interpreter-teardown stall; no
+  predecessor frozen identity was changed by v0.52.
+- Next release priority is HOI4-ISSUE-0022, not broader faction-only mechanics.
+
+2026-08-22 — Campaign Orchestrator v0.53 rolling Research + construction continuation
+- Reviewed HOI4-ISSUE-0022 against the new rolling owner-continuation boundary.
+- Research now advances only to exact technology completion, regenerates source/prerequisite-legal
+  replacement choices for free slots, and resumes from Shared Research continuation without replay.
+- Construction now advances only to exact building completion, updates source-backed site state,
+  regenerates legal next building/site choices, and resumes Macro plus Force exactly.
+- UK Research proof: two completion/refill decisions; uninterrupted and resumed continuation hashes
+  are identical; frozen proof rollingresearch-63dd65227262098a11089cd3.
+- UK construction proof: CIV completion 1936-04-22 -> new construction decision 1936-04-23; second
+  CIV completes 1936-08-29; Macro and Force continuation hashes match uninterrupted execution; frozen
+  proof rollingconstruction-75fd83846066694c38f0e29e.
+- Production equipment-line identity remains fixed during this proof. Equipment-model switching /
+  efficiency-retention semantics are not widened.
+- Portable Orchestrator suite: 267 passed / 29 source-heavy skipped without HOI4_PROJECT_ROOT.
+- New source-backed UK rolling Research/construction acceptance passes on authoritative extracted
+  1.19.2 source. HOI4-ISSUE-0022 remains CONFIRMED only because the next step must compose focus,
+  Research, Macro/site and Force into one complete bounded rolling frontier.
+
+
+2026-08-22 — Campaign Orchestrator v0.54 unified dated autonomous-country coordinator
+- Reviewed all issue statuses through HOI4-ISSUE-0023 against Strategic continuation, Shared country
+  recompilation/memoization, rolling Research, Macro/site, Force and dated cross-domain coordination.
+- FIXED 0022: one exact UK calendar now interleaves focus start-of-day and Research/construction
+  end-of-day boundaries, regenerates the next bounded legal choices, and resumes every owner instead
+  of replaying from January. Frozen proof `unifiedrollingcountry-76ed9aa02ebaeb36ca720531`.
+- NEW + FIXED 0023: StrategicTransitionEngine now supports a serialized active-focus continuation.
+  Mid-focus split/resume reproduces uninterrupted country/PP/focus results exactly; pending delayed
+  source-block AST effects remain fail-closed rather than being guessed/serialized opaquely.
+- Source-backed UK acceptance through 1936-08-25: focus completions 3; Research refill batches 2;
+  construction completions 2. Segmented Strategic/Research/Macro/Force continuations each equal an
+  independent uninterrupted replay using the generated decisions.
+- Exact request-keyed country compilation memoization reuses only canonically identical compile inputs
+  and returns deep copies; this is an execution optimization, not state equivalence or pruning.
+- Portable Orchestrator suite: 269 passed / 30 source-gated skipped without HOI4_PROJECT_ROOT.
+- The practical capability is now a chronological decision assistant for the represented focus/research/
+  construction slice. The next blocker is branching/Pareto search over those later menus plus rolling
+  political/law and production-allocation decisions; equipment-model switch retention remains unclaimed.
+
+2026-08-22 — Post-v0.54 branching-scaling review
+- NEW + CONFIRMED 0024: the unified dated coordinator is exact for one path but later alternatives are
+  not yet first-class branch checkpoints. Naive full-prefix replay remained impractically slow even for
+  three later construction alternatives.
+- No v0.54 mechanic or frozen proof is invalidated. The next milestone is exact branch-node cloning,
+  suffix-only continuation and bounded Pareto comparison against a small full-replay oracle.
+
+2026-08-22 — Campaign Orchestrator v0.55 exact unified-country branch-node search
+- Reviewed HOI4-ISSUE-0024 against the unified dated coordinator and new suffix-only branch-search surface.
+- FIXED 0024 at the first source-backed later decision boundary: one combined UK node is serialized on
+  1936-04-23 after the first CIV completes and cloned into CIV/MIL/dockyard children; Jan-Apr is not replayed
+  inside the production search.
+- Frozen source acceptance: node unifiedbranchnode-06722995df8069fa8d421abb; search
+  unifiedbranchsearch-35f232174233f239c9711c1b. Three suffixes reach 1936-08-25 with distinct exact future
+  hashes; the CIV child is the sole frontier row under the deliberately narrow equipment/CIV/PP objectives.
+- Portable exact replay oracle proves semantic equality with the old per-branch full-prefix execution shape,
+  while the source acceptance intentionally avoids repeating that scaling defect.
+- Portable suite: 274 passed / 31 source-gated skipped without HOI4_PROJECT_ROOT.
+- Fresh final-code suffix replay from the frozen authoritative-source node reproduces every frozen candidate
+  exactly. No Shared formula or specialist arithmetic changed.
+- Next priority is recursive multi-boundary branching and future-option-safe exact search, not broader faction
+  mechanics.
+
+
+2026-08-22 — Campaign Orchestrator v0.56 recursive dated branch search
+- Reviewed all issue statuses through HOI4-ISSUE-0026 against exact branch reconstruction,
+  recursive node identity, serialization and common-horizon Pareto search.
+- NEW + FIXED 0025: v0.55 prefix reconstruction now uses focus-depth-stable tokens, restoring
+  exact source regeneration of frozen root `unifiedbranchnode-06722995df8069fa8d421abb`.
+- NEW + FIXED 0026: v0.55 source acceptance now compares canonical JSON rather than Python
+  tuple/list container shapes, eliminating a false-negative release-gate condition.
+- New recursive search builds the shared Jan-Apr prefix once, retains all 3 April construction
+  children to their own next construction completion, serializes all 3 second-level nodes, and
+  exhausts all 9 second construction children to common horizon 1936-10-01.
+- No intermediate endpoint Pareto pruning is allowed. Three second-level future-state hashes and
+  nine leaf future-state hashes are distinct in the frozen ENG proof; no approximate merge occurs.
+- Frozen recursive search: `recursivebranchsearch-b532d9024ad1a31c4f09908c`. Four Pareto ties remain
+  under equipment/CIV/PP objectives; `recommended_path` is intentionally null rather than hidden
+  weighted tie-breaking.
+- Portable Orchestrator suite: 279 passed / 32 source-gated skipped without HOI4_PROJECT_ROOT.
+- Production allocation, rolling law/PP, and branching later focus/research decisions remain outside
+  v0.56; the next practical milestone should add downstream value/decision breadth before claiming
+  a play-along recommendation.
+
+2026-08-22 — Campaign Orchestrator v0.57 incremental production-capacity consequences
+- Reviewed all CANDIDATE/CONFIRMED issue entries through HOI4-ISSUE-0026 against the changed
+  rolling-country production boundary, recursive dated-node search and Shared Macro handoff.
+- No new defect is opened by this release. v0.57 intentionally closes a documented v0.56 capability
+  boundary rather than correcting a previously claimed mechanic: newly completed MIL/dockyard capacity
+  now receives a modeled downstream production consequence inside the recursive UK search.
+- A newly completed MIL adds exactly one factory to the already-selected opening MIL line. No existing
+  factory is moved and no equipment model is switched.
+- A newly completed dockyard starts or expands source-active `convoy_1`; the source archetype resolves
+  build_cost_ic=70 and steel=1 through the authoritative compact equipment inheritance chain.
+- Dynamic multi-line production payloads remain owned by Shared Macro; Orchestrator only changes the
+  declared line/factory assignment at the dated construction-completion decision boundary.
+- Frozen source-backed production-aware search:
+  `productionawarebranchsearch-bf340b3113389cb24eca4344`.
+- The v0.56 source acceptance was rerun after the generic hook/multi-line boundary changes and reproduced
+  `recursivebranchsearch-b532d9024ad1a31c4f09908c` exactly, proving the new behavior is opt-in rather
+  than a silent rewrite of predecessor search semantics.
+- Portable Orchestrator suite: 284 passed / 33 source-gated skipped without HOI4_PROJECT_ROOT.
+- Remaining documented model boundaries are unchanged: pre-existing factory reassignment/model switching
+  efficiency retention remains unvalidated; starting UK dockyard production is not yet represented by this
+  bounded autonomous slice; later focus/research branching and rolling law/PP remain future work.
+
+2026-08-22 — Campaign Orchestrator v0.58 first exact new-MIL production-choice branch
+- Reviewed all CANDIDATE/CONFIRMED issue entries through HOI4-ISSUE-0026 against the new dated production-allocation
+  branch surface. No new concrete defect is opened by this release.
+- v0.58 closes a previously documented capability boundary rather than repairing a claimed mechanic: one newly
+  completed MIL can now remain explicitly unallocated at its completion boundary and branch into multiple
+  source-generated production uses without replaying the campaign prefix.
+- Existing factories are immutable in this proof and no existing line changes equipment model, so unvalidated
+  production-efficiency-retention semantics remain outside the claim.
+- The source-backed UK acceptance reaches 1936-07-18 with Macro MIL capacity 15 and 14 modeled assigned MILs, then
+  evaluates four canonical conventional-ground equipment allocations from that exact node. Eight rows are source-
+  available within the declared boundary; the four-row breadth cap is explicit and does not imply wider completeness.
+- Every evaluated production child increases modeled MIL IC by 43.78366892565555 versus an otherwise identical idle
+  new-MIL reference through 1936-08-15. All four tie on raw MIL IC throughput and therefore remain on the throughput
+  frontier.
+- The absence of a strategic equipment recommendation is intentional, not a regression: unlike equipment utility is
+  not yet represented by a validated common force/campaign value function. This remains a documented model boundary
+  until production output is connected to explicit equipment demand / force-package objectives.
+- Frozen production node: `incrementalmilproductionnode-052fad28c462da85964f7581`.
+- Frozen production-choice search: `incrementalmilproductionsearch-c9dc4eea45965db6298e2fe0`.
+- Portable Orchestrator suite: 288 passed / 34 source-gated skipped without HOI4_PROJECT_ROOT after the expected
+  compact-data path alias is reconstructed. The source-backed v0.58 acceptance itself was regenerated directly from
+  the authoritative extracted HOI4 1.19.2 source.
+
+2026-08-22 — Campaign Orchestrator v0.59 force-demand-aware production valuation
+- Reviewed all CANDIDATE/CONFIRMED entries through HOI4-ISSUE-0026 against the changed production-choice, terminal-stockpile capture and force-demand valuation surfaces. No new concrete defect is opened by this release.
+- v0.59 closes a documented capability boundary rather than correcting a falsely claimed mechanic: v0.58 intentionally returned no strategic recommendation between unlike equipment because raw MIL IC throughput could not establish force utility.
+- The new valuation uses an explicit exact Designer-style equipment package and computes complete equipment-only force equivalents from the minimum stockpile/requirement ratio across every required equipment ID. No hidden weighted military-power scalar is introduced.
+- Source-backed UK proof uses the frozen reference infantry division and a declared 24-division target. Starting represented 14-MIL allocation is 2 artillery / 9 Infantry Equipment I / 3 support. The new 1936-07-18 MIL is uniquely recommended for Infantry Equipment I because rifles are the exact package bottleneck through 1936-08-15.
+- Frozen force profile: `forceequipmentdemand-e657fa7d7c51119166d688eb`; frozen search: `forcedemandproductionsearch-d3462aff5df3b3efd98641a0`.
+- v0.58 predecessor source search reproduces `incrementalmilproductionsearch-c9dc4eea45965db6298e2fe0` exactly.
+- Portable suite: 292 passed / 35 source-gated skipped without HOI4_PROJECT_ROOT.
+- Remaining boundaries are explicit: equipment-only demand is not manpower/training/deployment/combat valuation; existing factories are not reassigned; model-switch efficiency retention remains unclaimed; rolling law/PP and broader later branching remain future work.
+
+
+2026-08-22 — Campaign Orchestrator v0.60 fieldable-force production valuation
+- Reviewed all CANDIDATE/CONFIRMED entries through HOI4-ISSUE-0026 against the new
+  production->Force Ledger handoff. No new concrete defect is opened by this release.
+- v0.60 closes a documented capability boundary rather than correcting a falsely claimed
+  mechanic: v0.59 valued equipment-package completion but explicitly did not claim
+  manpower/training/deployment fieldability.
+- The unified country search now has a default-empty training-order hook. The v0.60
+  descendant injects an explicit training order derived from the frozen reference infantry
+  division; default behavior remains empty, so v0.55-v0.59 predecessor semantics are unchanged.
+- Source-backed UK proof queues 24 reference infantry divisions from 1936-01-01 with
+  manpower 9,600/division, source-derived template training time 120 days, and declared
+  minimum deployment fraction 0.2. Exact rolling Macro equipment flows feed the same
+  ContinuousForceLedger used by the unified campaign calendar.
+- Through 1936-12-31 all three required-equipment new-MIL choices deploy exactly one target
+  division, first on 1936-04-08. The next unit is fully trained and fully equipped but only
+  56.50892781990055% manned; final free manpower is zero in every branch. The fieldability
+  frontier therefore retains artillery/rifle/support choices and has no unique production
+  recommendation. Manpower is the binding represented dimension under Volunteer Only.
+- Frozen fieldable-force profile: fieldableforcedemand-f1c092fd520f180fcc802079.
+- Frozen fieldable-force search: fieldableforceproductionsearch-1d8afe07b262dab5971c012b.
+- v0.59 predecessor source search regenerates unchanged as
+  forcedemandproductionsearch-d3462aff5df3b3efd98641a0.
+- Portable Orchestrator suite: 295 passed / 36 source-gated skipped without source root.
+- Next practical milestone is rolling PP/conscription-law branching on the same dated state,
+  because the new fieldability proof identifies manpower rather than equipment as the next
+  binding constraint. Combat losses/replacements and general template-mix optimisation remain
+  outside this acceptance.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0027
+STATUS: FIXED
+SEVERITY: MEDIUM
+SCOPE: GENERIC_ENGINE
+DISCOVERED: 2026-08-22
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator StrategicConditionEvaluator / pre-v0.61 law legality
+COUNTRY / SCENARIO:
+  ENG 1936 Limited Conscription discovery; generic for source gates using scripted triggers
+OBSERVED BEHAVIOUR:
+  A source-defined no-argument scripted trigger used inside another country's conditional law gate
+  was not expanded by the strategic condition evaluator. Even when the trigger was provably false
+  for ENG, the unfamiliar trigger name returned UNKNOWN and could contaminate the enclosing law
+  availability result.
+EXPECTED BEHAVIOUR:
+  Source-defined no-argument scripted triggers should be evaluated recursively through the same
+  fail-closed condition semantics. A trigger proven false should short-circuit its enclosing IF;
+  recursive/unsupported semantics should remain UNKNOWN rather than guessed.
+PRIMARY EVIDENCE:
+  Limited Conscription source availability contains a Denmark-specific conditional gate through a
+  scripted trigger. For ENG the tag predicate is provably false, so that IF body must be skipped.
+DOWNSTREAM IMPACT:
+  Legal laws could fail closed for unrelated countries, preventing autonomous PP/law optimisation.
+WORKAROUND:
+  None required after v0.61.
+FIXED IN VERSION:
+  Campaign Orchestrator v0.61.0
+REGRESSION TEST / VALIDATION:
+  - `test_source_scripted_trigger_false_short_circuits_unrelated_country_if_gate`;
+  - source-backed `UK_1936_LIMITED_CONSCRIPTION_FIELDABLE_V061_VALIDATION_1.19.2.json`;
+  - final release gate reproduces `conscriptionlawunlock-1bce369744f84f5c6c5880df`.
+NOTES:
+  The evaluator remains fail closed for scripted-trigger forms it cannot prove and guards recursion.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0028
+STATUS: FIXED
+SEVERITY: HIGH
+SCOPE: GENERIC_ENGINE
+DISCOVERED: 2026-08-22
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator Strategic political-action law legality / pre-v0.61
+COUNTRY / SCENARIO:
+  ENG 1936 autonomous conscription-law menu; generic country-specific laws
+OBSERVED BEHAVIOUR:
+  The strategic law-click path checked a law's source `available` block but did not enforce the
+  separate source `allowed` gate. Country-specific Ethiopian/Swiss/etc. laws could therefore appear
+  click-legal for ENG when their runtime availability block was otherwise provable.
+EXPECTED BEHAVIOUR:
+  A law must be proven true under both source `allowed` and source `available` conditions before an
+  autonomous click is legal. False must reject; UNKNOWN must fail closed unless an explicit unknown
+  override is deliberately requested.
+PRIMARY EVIDENCE:
+  Source audit during the v0.61 ENG conscription menu exposed foreign-country laws with restrictive
+  `allowed` gates. The repaired source-backed menu on the action date contains only
+  `limited_conscription` among improving legal conscription choices.
+DOWNSTREAM IMPACT:
+  Without the fix, autonomous country optimisation could recommend laws the country cannot take.
+WORKAROUND:
+  None required after v0.61.
+FIXED IN VERSION:
+  Campaign Orchestrator v0.61.0
+REGRESSION TEST / VALIDATION:
+  - Strategic law transition now requires both `allowed` and `available`;
+  - v0.61 source acceptance freezes `legal_improving_law_menu_on_action_date = [limited_conscription]`;
+  - final source release gate reproduces `conscriptionlawfieldablesearch-ea0939a8fd3dd0d8feca2631`.
+NOTES:
+  This is generic law legality hardening, not an ENG-specific exclusion list.
+
+2026-08-22 — Campaign Orchestrator v0.61 rolling PP / conscription-law fieldability release gate
+- Reviewed all CANDIDATE/CONFIRMED issues through HOI4-ISSUE-0028 against Strategic law legality,
+  rolling focus/PP chronology, and Strategic -> ContinuousForceLedger manpower handoff.
+- HOI4-ISSUE-0027 and HOI4-ISSUE-0028 are FIXED with the named portable/source-backed regressions above.
+- Portable Orchestrator suite: 297 passed / 37 source-gated skipped without a source root.
+- Final authoritative extracted-source release gate reproduces the complete v0.61 validation artifact,
+  including May 29 rejection, May 30 exact 150-PP action, 1 versus 16 deployed target divisions, and
+  the frozen fingerprints conscriptionlawunlock-1bce369744f84f5c6c5880df and
+  conscriptionlawfieldablesearch-ea0939a8fd3dd0d8feca2631.
+- v0.60 predecessor guard reproduces fieldableforceproductionsearch-1d8afe07b262dab5971c012b exactly.
+- No CANDIDATE or CONFIRMED issue through HOI4-ISSUE-0028 remains open. Broader documented model
+  boundaries remain demand-driven and are not reclassified as bugs merely for being unimplemented.
+
+
+===============================================================================
+WORKING-TREE ADDITIONS AFTER v0.61 — 2026-08-23
+===============================================================================
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0029
+STATUS: FIXED
+SEVERITY: MEDIUM
+SCOPE: GENERIC_ENGINE / PERFORMANCE
+DISCOVERED: 2026-08-23 working-tree integrated play-along scaling work
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator v0.62+ integrated UK suffix search.
+COUNTRY / SCENARIO:
+  ENG 1936, especially extension of the integrated post-conscription play-along frontier beyond the validated 1936-09-01 horizon.
+OBSERVED BEHAVIOUR:
+  Earlier development runs appeared to scale poorly when extending the integrated UK search after Limited Conscription. Initial wording over-attributed the cost to ContinuousForceLedger's per-unit daily queue work.
+EXPECTED BEHAVIOUR:
+  The optimiser should extend the integrated horizon with auditable owner-level timing/reuse and preserve exact candidate/frontier/future-state identities when only execution reuse is introduced.
+PRIMARY EVIDENCE / UPDATED DIAGNOSIS:
+  v0.65 profiling shows the declared 24-unit full-year Force queue is cheap in isolation and direct Force hot-loop cleanup gives only modest gains. The integrated suffix combines Strategic, Research, Macro, equipment-flow translation, Force continuation, serialization/hashing and source preparation. Later profiling also found substantial interpreter/source teardown overhead and unnecessary axis preparation. The narrow source-backed full-year conscription/fieldability search itself completed at interactive-scale time once the source/catalog environment was warmed.
+DOWNSTREAM IMPACT:
+  Does not invalidate the validated 1936-09-01 integrated frontier. It limits how far exact integrated play-along search can currently be extended confidently and efficiently.
+WORKAROUND:
+  Keep the validated play-along horizon at 1936-09-01; use warmed persistent source/catalog sessions and fresh lightweight search objects; prefer exact reuse/specialization before heuristic pruning.
+FIXED IN VERSION:
+  Campaign Orchestrator v0.76 Pareto-exact checkpoint-frontier year-end continuation release.
+REGRESSION / ACCEPTANCE REQUIRED FOR FIXED:
+  Owner-level timing/reuse audit plus a practical extended-horizon integrated UK search reproducing all declared semantics. Microbenchmark-only speedups are insufficient.
+NOTES:
+  This is now best described as INTEGRATED LONG-SUFFIX EXECUTION scaling, not a proven Force-Ledger-only bottleneck.
+
+2026-09-02 — HOI4-ISSUE-0029 RESOLUTION
+- FIXED at the declared checkpoint-frontier decomposition boundary. The scaling blocker is no longer late-year chronology itself: six exact source-regenerated ENG 1936-09-02 PlayalongOwnerState roots are searched independently through 1936-12-31 under source-legal focus breadth, up to two bounded complete Research schedules, two construction choices and two production choices, then merged Pareto-exactly.
+- Frozen result: 514 exact segment evaluations across six roots; 64 local frontier continuations -> 24 combined exact Pareto survivors; full node round-trip validation; fingerprint multirootcheckpointsearch-2d1e1b90954fc5de92d18e05.
+- This resolves the concrete long-suffix scaling defect without claiming a globally exhaustive Jan->Dec UK optimum. Remaining growth now belongs to wider prefix/action universes, production reassignment/model-switch mechanics and multi-domain force optimization rather than this issue.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0031
+STATUS: FIXED_IN_DEVELOPMENT_SNAPSHOT
+SEVERITY: HIGH
+SCOPE: GENERIC_ENGINE / CROSS_COMPONENT
+DISCOVERED: 2026-08-23
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator Strategic continuation through v0.63-era behavior -> Shared Context source-backed recompilation.
+COUNTRY / SCENARIO:
+  Generic. Real-source proofs use ENG 1936: Military Training Act removing ENG_the_war_to_end_all_wars, and Volunteer Only -> Limited Conscription replacement.
+OBSERVED BEHAVIOUR:
+  Strategic removed ideas/laws from runtime active_ideas but did not preserve a negative/removal set across continuation. Subsequent Shared recompilation could restore a removed starting idea/law from country history.
+EXPECTED BEHAVIOUR:
+  Once a source-backed Strategic effect/law transition removes a starting idea/law, that removal must survive later compile, checkpoint serialization, resume and re-optimisation until explicitly re-added.
+PRIMARY EVIDENCE:
+  - ENG_military_training_act removes ENG_the_war_to_end_all_wars;
+  - the spirit carries conscription_factor = -0.3;
+  - v0.67 tombstone regression prevents the spirit and modifier from returning;
+  - Limited Conscription continuation carries removal of volunteer_only rather than allowing history recompilation to resurrect it.
+DOWNSTREAM IMPACT:
+  Potentially material corruption of later campaign optimization and live replay after focuses/laws/timed effects remove starting ideas.
+WORKAROUND:
+  None in this development snapshot: removed-idea/law tombstones are present. Historical pre-v0.67 continuations should not be trusted for cases that remove starting ideas/laws.
+FIXED IN VERSION:
+  v0.67 development hardening, included in this current working-tree Project snapshot.
+REGRESSION TEST / VALIDATION:
+  - test_v067_removed_idea_tombstones.py;
+  - source-backed ENG Military Training Act removal/recompile regression;
+  - V067_STRATEGIC_REMOVAL_CONTINUITY_VALIDATION.json;
+  - corrected Limited Conscription continuation acceptance.
+NOTES:
+  Limited-Conscription strategic fingerprints intentionally differ from older v0.62 frozen identities because the future-relevant state is corrected. Volunteer-Only branches remain aligned.
+
+2026-08-23 — v0.69 CONTINUOUS-PLAY ALPHA DEVELOPMENT GATE
+- UK bounded continuous-play alpha is validated through 1936-09-01 inside the declared integrated action/force universe.
+- Tested deviation: miss Limited Conscription on 1936-05-30, report on 1936-05-31, recover trusted owner state, apply the law at 151 PP -> 1 PP, then freshly reevaluate all 10 declared integrated leaves to the common 1936-09-01 horizon.
+- Fresh frontier: integratedplayalongsearch-b965328a907e7d219b784a6f.
+- Fresh advisor: livealphaadvisor-8808353de1dc3a787af84a8c.
+- 10/10 leaves evaluated; 6 Pareto survivors; winner remains Scottish Highlands MIL -> Limited Conscription -> Infantry Equipment I; July-16 construction/production and Aug-27 11th target division are freshly recertified.
+- Unsupported choices/numeric divergences remain fail-closed; beyond 1936-09-01 is not yet a validated play-along horizon.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0032
+STATUS: FIXED_IN_DEVELOPMENT_SNAPSHOT
+SEVERITY: HIGH
+SCOPE: GENERIC_ENGINE / CROSS_COMPONENT
+DISCOVERED: 2026-08-23 v0.70 checkpoint-conditioned replan work
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator v0.64-v0.69 PlayalongOwnerState / generic event-boundary checkpoint contract.
+COUNTRY / SCENARIO:
+  Generic arbitrary-date exact campaign resume. Exposed while generalizing ENG 1936 live replan beyond the special May-31 Limited Conscription wrapper.
+OBSERVED BEHAVIOUR:
+  PlayalongOwnerState described itself as the future-relevant exact owner continuation surface, but it omitted two dependencies required to resume owner arithmetic from an arbitrary checkpoint without rebuilding history:
+  1. the static StartingForceBaseline payload required by ContinuousForceLedger.advance; and
+  2. the represented active/idle construction order required by exact Macro continuation.
+  The May-31 v0.69 acceptance still worked because its special wrapper reconstructed/replayed from an earlier trusted prefix rather than treating an arbitrary generic checkpoint as a completely self-contained suffix root.
+EXPECTED BEHAVIOUR:
+  A checkpoint advertised as an arbitrary exact-replan root must preserve every dependency required by the existing owner engines to continue from that date. Legacy checkpoints that did not capture those dependencies must remain readable but fail closed if promoted to arbitrary exact-replan roots.
+PRIMARY EVIDENCE:
+  - UnifiedCountryBranchNode already preserves baseline_payload because Force suffix evaluation requires it;
+  - ExactUnifiedCountryBranchSearchEngine._baseline_from_node reconstructs StartingForceBaseline before Force advance;
+  - Macro suffix execution requires the currently selected construction order or explicit idle state;
+  - pre-v0.70 PlayalongOwnerState carried neither dependency.
+DOWNSTREAM IMPACT:
+  Without correction, a future generic arbitrary-date live replan could either be unable to continue Force/Macro exactly or silently reconstruct/guess missing historical state, invalidating the exact-replay contract.
+WORKAROUND:
+  Historical v0.69 special-case late-law replay remains valid at its frozen boundary. Do not use legacy generic owner checkpoints as arbitrary exact-replan roots.
+FIXED IN VERSION:
+  Campaign Orchestrator v0.70 checkpoint-conditioned replan foundation development snapshot.
+REGRESSION TEST / VALIDATION:
+  - test_v02_replan_dependencies_are_opt_in_for_branch_nodes_and_legacy_identity_shape_stays_clean;
+  - test_v02_replan_dependencies_roundtrip_and_tamper_detection;
+  - test_v03_generic_boundary_captures_exact_replan_dependencies;
+  - test_legacy_checkpoint_fails_closed_as_generic_exact_replan_root;
+  - focused checkpoint/replan suite 33/33 PASS;
+  - reconstructed portable Orchestrator suite 373 PASS / 37 source-gated SKIP / 0 FAIL after expected Project fixture aliases are present.
+NOTES:
+  Backward compatibility is deliberate. New fields are omitted from serialization and owner_hashes when absent, preserving legacy v0.69 owner-state identities. For current_construction, None means not captured, {} means captured idle, and a non-empty mapping means captured active represented construction.
+
+2026-08-23 — v0.70 CHECKPOINT-CONDITIONED REPLAN FOUNDATION DEVELOPMENT GATE
+- HOI4-ISSUE-0032 is fixed in the development snapshot.
+- New checkpoints can be self-contained enough for exact Force/Macro resume and legacy incomplete checkpoints fail closed as arbitrary replan roots.
+- Current-date action regeneration exists for focus, free-slot Research, construction, explicitly pending new-MIL production and caller-bounded political candidates validated through StrategicTransitionEngine.
+- The generic multi-axis suffix executor/frontier is not yet connected; this tranche therefore does not claim completed arbitrary-checkpoint re-optimization.
+- A May-31 -> Dec-31 exact integrated trial did not complete within this run's execution window. HOI4-ISSUE-0029 remains OPEN and the validated continuous-play horizon remains 1936-09-01.
+
+2026-08-23 — v0.71 CHECKPOINT-CONDITIONED SUFFIX-SEARCH DEVELOPMENT GATE
+- Exact bounded checkpoint-root portfolios are searched jointly across focus, free-slot Research, idle construction and political action/no-action through the existing UnifiedCountryBranchNode suffix owner.
+- Portfolio universes are never silently truncated; explicit caps fail closed.
+- Generated branch nodes must survive exact serialization round-trip before evaluation.
+- Synthetic 16-portfolio acceptance produces the intended unique Pareto winner.
+- Reconstructed portable Orchestrator suite: 377 PASS / 37 source-gated SKIP / 0 FAIL.
+
+2026-08-23 — v0.72 LIVE-ROOT PRODUCTION + ACTIVE-CONSTRUCTION DEVELOPMENT GATE
+- Exactly one pending newly completed MIL can now be allocated as a checkpoint-root search axis through the existing v0.58 production owner; existing factories are not reassigned and equipment models are not switched.
+- Checkpoints captured during represented active construction can continue the exact captured order rather than restarting it. The continuation preserves the original order_id/start_date and Macro progress identity while stripping checkpoint-only markers before Macro execution.
+- Multiple simultaneously pending MILs and broader existing-factory/equipment-model reallocation remain fail-closed boundaries.
+- Reconstructed portable Orchestrator suite: 379 PASS / 37 source-gated SKIP / 0 FAIL.
+
+2026-08-23 — v0.73 RECURSIVE FUTURE-BOUNDARY REPLAN DEVELOPMENT GATE
+- Later represented construction completions can now stop the existing Unified suffix at the owner boundary, capture an exact next-day PlayalongOwnerState, regenerate the live action universe from that checkpoint, and continue recursively without replaying the campaign from January.
+- Same-day Research completion is applied but the resulting slot remains free for the next-day menu. A simultaneous earlier start-of-day focus completion fails closed rather than being skipped.
+- Exact recursive subtree reuse is keyed by the complete owner-state fingerprint plus remaining search settings. Synthetic convergence proof retains all 256 distinct historical paths while reducing execution from a naive 272 segment evaluations to 32; 15 repeated subtree expansions are exact cache hits.
+- Source-backed ENG narrow recursive acceptance from 1936-04-23 through 1936-09-01: 8 segment evaluations, 2 fresh future replan boundaries, 3 unique expanded exact owner states, 6 exact final future states, 6 Pareto survivors under the deliberately narrow objective surface. Search fingerprint: recursivecheckpointsearch-61e587254c9fbfdb7a583e00.
+- Source-backed ENG single-policy chronology acceptance from 1936-04-23 through 1936-12-31: 3 segment evaluations, 2 fresh future replans, 1 exact final future state. Search fingerprint: recursivecheckpointsearch-79fefbba6cea22326840e1e9. This is a chronology/scaling proof only, NOT a broad optimal UK year-end recommendation.
+- HOI4-ISSUE-0029 REMAINS OPEN. v0.73 materially narrows the diagnosis: advancing exact chronology to year-end can be cheap once the source/root state is prepared; widened future action trees, especially production alternatives and repeated action-universe/source-state preparation, are now the principal observed scaling barrier. Do not reclassify the single-policy year-end proof as a fixed broad/full-year integrated frontier.
+- Broad continuous-play recommendation validation therefore remains 1936-01-01 through 1936-09-01 within the declared bounded UK universe.
+- Freshly assembled v0.73 Campaign Orchestrator bundle reconstructs 398 manifest-tracked files with zero hash mismatches; reconstructed portable suite: 383 PASS / 37 source-gated SKIP / 0 FAIL.
+
+
+2026-08-31 — v0.74 EXACT CHECKPOINT ACTION-PREPARATION FACTORIZATION RELEASE GATE
+- HOI4-ISSUE-0029 remains OPEN. v0.74 exact dependency-keyed preparation caches remove repeated combined-country/focus/Research/construction/production/political-validation work when complete direct inputs recur; this is an execution optimization only and does not yet prove a widened Sep->Dec frontier.
+- Real-source UK 1936-07-18 acceptance: two distinct complete owner states differing only in irrelevant production provenance; cache-enabled 8 requests = 4 misses + 4 exact hits; cache-disabled = 8 bypassed computations; action semantics identical.
+- Frozen v0.73 recursive Sep-1 acceptance regenerates byte-for-byte under v0.74, retaining recursivecheckpointsearch-61e587254c9fbfdb7a583e00.
+- Final complete-source bundle reconstructs all 405 manifest-tracked internal files with zero byte/hash mismatches; reconstructed portable suite 389 PASS / 38 source-gated SKIP / 0 FAIL; reconstructed source-backed v0.74 cache acceptance 1 PASS.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0033
+STATUS: FIXED
+SEVERITY: LOW
+SCOPE: ACCEPTANCE_FIXTURE / PACKAGING
+DISCOVERED: 2026-08-31 v0.74 complete-source packaging gate
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator complete-source text bundle reconstruction procedure through the first v0.74 packaging attempt.
+COUNTRY / SCENARIO:
+  Generic packaging integrity; first exposed by retained v0.73 recursive source-acceptance JSON artifacts.
+OBSERVED BEHAVIOUR:
+  The text bundle places END FILE delimiters on a fresh line. A newline-delimiter-driven extractor could therefore append one newline byte to an internal file that intentionally had no final newline, producing a byte/hash mismatch even though its semantic JSON content was unchanged. Two retained v0.73 source-acceptance JSON files have this shape.
+EXPECTED BEHAVIOUR:
+  A complete-source bundle must reconstruct every tracked internal file byte-for-byte, including exact final-newline state.
+PRIMARY EVIDENCE:
+  Initial v0.74 reconstruction exposed the mismatch on the no-final-newline frozen JSON artifacts. The embedded SNAPSHOT_MANIFEST already supplies exact byte counts and SHA-256 values for every internal file.
+DOWNSTREAM IMPACT:
+  No HOI4 mechanic or search result was corrupted, but a handoff reconstructed with the naive delimiter algorithm could fail integrity checks and cease to be a lossless project snapshot.
+WORKAROUND:
+  None required after the corrected reconstruction contract.
+FIXED IN VERSION:
+  v0.74 stable Project snapshot packaging gate. Reconstruction takes exactly SNAPSHOT_MANIFEST.bytes bytes after each FILE header and then verifies SNAPSHOT_MANIFEST.sha256; delimiter newlines are never inferred as file content.
+REGRESSION TEST / VALIDATION:
+  - 405 / 405 manifest-tracked internal files reconstructed;
+  - zero byte-count mismatches;
+  - zero SHA-256 mismatches;
+  - full reconstructed portable Orchestrator suite: 389 PASS / 38 source-gated SKIP / 0 FAIL;
+  - reconstructed source-backed v0.74 cache acceptance: 1 PASS.
+NOTES:
+  This is a packaging/handoff correctness defect only. It does not change gameplay semantics, fingerprints, the v0.73 predecessor result, or the formal 1936-09-01 live-play horizon.
+
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0034
+STATUS: FIXED
+SEVERITY: HIGH
+SCOPE: GENERIC_ENGINE
+DISCOVERED: 2026-08-31 v0.75 player-decision Research-boundary work
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator checkpoint-conditioned portfolio enumeration through v0.74.
+COUNTRY / SCENARIO:
+  Generic checkpoints with two or more simultaneously free Research slots. Exposed by the
+  source-backed ENG 1936 player-decision boundary search.
+OBSERVED BEHAVIOUR:
+  Per-slot Research menus were combined by an unrestricted Cartesian product. If the same
+  technology appeared as a legal candidate in more than one free-slot menu, one portfolio
+  could assign that technology to multiple Research slots simultaneously. HOI4 does not
+  permit the same technology to be researched twice at the same time.
+EXPECTED BEHAVIOUR:
+  A checkpoint portfolio must contain at most one assignment of each technology ID, and
+  materialization must fail closed if an invalid duplicate/already-active technology slips
+  past enumeration.
+PRIMARY EVIDENCE:
+  v0.75 Research-only fresh-replan expansion produced simultaneous free-slot menus and exposed
+  the unrestricted Cartesian row. The focused regression constructs two free slots sharing
+  candidate technologies and proves only distinct-technology assignments survive.
+DOWNSTREAM IMPACT:
+  Affected multi-free-slot checkpoint searches could include impossible future branches and
+  therefore distort a frontier or recommendation if such a branch survived scoring. The frozen
+  v0.73/v0.74 construction-only ENG Sep-1 acceptance is byte-for-byte unchanged under the fix.
+WORKAROUND:
+  None required after v0.75.
+FIXED IN VERSION:
+  Campaign Orchestrator v0.75 player-decision boundary replan release.
+REGRESSION TEST / VALIDATION:
+  - tests/test_player_decision_boundaries_v075.py::test_checkpoint_portfolio_cartesian_filters_same_technology_across_two_free_slots;
+  - defensive duplicate/already-active technology rejection in checkpoint portfolio materialization;
+  - source-backed ENG 1936-04-23 -> 1936-07-01 v0.75 acceptance verifies no step portfolio contains duplicate technology IDs;
+  - frozen v0.73 construction-only Sep-1 acceptance reproduces byte-for-byte with fingerprint recursivecheckpointsearch-61e587254c9fbfdb7a583e00.
+NOTES:
+  The defect was latent before v0.75 but became materially reachable once Research-only
+  completions were promoted to first-class recursive replan boundaries.
+
+2026-08-31 — v0.75 PLAYER-DECISION BOUNDARY REPLAN RELEASE GATE
+- HOI4-ISSUE-0034 is FIXED with the named portfolio/materialization regressions and source-backed no-duplicate assertion.
+- Generic recursive boundaries now cover represented focus completion, Research-only completion, coalesced Research+construction completion, and caller-bounded political candidates whose first legal date the Strategic owner can prove.
+- Real-source ENG 1936-04-23 -> 1936-07-01 acceptance: 25 segment evaluations, 15 fresh boundary occurrences, 16 unique exact owner states, 10 final futures; observed boundary kinds focus/research/construction; fingerprint recursivecheckpointsearch-6514918b6f9781b13dad6dff.
+- Exact v0.73/v0.74 construction-only predecessor acceptance reproduces byte-for-byte: recursivecheckpointsearch-61e587254c9fbfdb7a583e00.
+- Portable pre-packaging suite: 395 PASS / 38 source-gated SKIP / 0 FAIL.
+- Generic autonomous political discovery remains incomplete; political boundary triggering is caller-bounded and fail-closed on unproved availability.
+
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0035
+STATUS: FIXED
+SEVERITY: HIGH
+SCOPE: GENERIC_ENGINE
+DISCOVERED: 2026-09-02 v0.76 widened Research-schedule search
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator checkpoint-conditioned Research portfolio enumeration through v0.75 narrow per-slot bounded mode.
+COUNTRY / SCENARIO:
+  Generic checkpoints with multiple simultaneously free Research slots; exposed by widened ENG 1936 year-end recursion.
+OBSERVED BEHAVIOUR:
+  Independently truncating each free slot to its top N Research choices could create an empty legal Cartesian portfolio even though legal bounded multi-slot schedules existed. With more free slots than distinct candidates, a narrow candidate pool could also incorrectly make the checkpoint appear impossible instead of representing some slots as deliberately idle.
+EXPECTED BEHAVIOUR:
+  A bounded Research policy must enumerate complete distinct-technology schedules across the free-slot set, may explicitly leave unmatched slots idle when the declared bounded candidate pool is smaller than the free-slot count, and must fail closed rather than return a misleading empty successful recursive result.
+PRIMARY EVIDENCE:
+  v0.76 widening first hit a two-slot same-top-technology collision, then a later checkpoint with more free slots than bounded distinct candidates. Both were valid HOI4 states; the narrow per-slot truncation was the defective search representation.
+DOWNSTREAM IMPACT:
+  Widened exact searches could terminate with zero futures or silently omit legal bounded continuations, invalidating frontier completeness within the declared search universe.
+WORKAROUND:
+  None required after v0.76; use research_assignment_mode=bounded_schedules for widened checkpoint recursion.
+FIXED IN VERSION:
+  Campaign Orchestrator v0.76 Pareto-exact checkpoint-frontier year-end continuation release.
+REGRESSION TEST / VALIDATION:
+  - tests/test_widened_research_schedules_v076.py::test_bounded_schedule_generator_reuses_existing_sliding_window_pattern;
+  - tests/test_widened_research_schedules_v076.py::test_bounded_schedule_portfolios_are_complete_schedules_not_slot_cartesian_product;
+  - tests/test_widened_research_schedules_v076.py::test_legacy_collision_truncation_fails_closed_instead_of_empty_success;
+  - tests/test_widened_research_schedules_v076.py::test_bounded_schedule_can_leave_unfilled_free_slots_explicitly_idle;
+  - source-backed v0.76 six-root Sep-2 -> Dec-31 acceptance completes with 514 exact segments and 24 combined Pareto survivors.
+NOTES:
+  This is separate from HOI4-ISSUE-0034. v0.75 prevented duplicate technology IDs inside a portfolio; v0.76 fixes the bounded multi-slot enumeration strategy so legal complete schedules remain representable as breadth grows.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0036
+STATUS: CONFIRMED
+SEVERITY: HIGH
+SCOPE: GENERIC_ENGINE / PERFORMANCE / CORRECTNESS
+DISCOVERED: 2026-09-02 v0.76 broad recursive transition-cache A/B testing
+AFFECTED COMPONENT / VERSION:
+  Historical v0.65 ExactOwnerCachedSharedProxy / exact_owner_transition_cache.py when applied to the v0.75+ broad recursive checkpoint workflow.
+COUNTRY / SCENARIO:
+  Generic risk; reproduced on widened source-backed ENG 1936 recursive Research/focus/construction continuation.
+OBSERVED BEHAVIOUR:
+  Enabling the old generic Shared-owner transition proxy produced high nominal cache reuse but changed the exact broad-search fingerprint while preserving only the gross tree shape. A first investigation also found JSON-normalization of cached returns could coerce Python value types, but type-preserving return copies did not restore the broad predecessor fingerprint. Therefore at least one cache dependency key is incomplete for this wider workflow.
+EXPECTED BEHAVIOUR:
+  An exact transition cache must be a pure execution optimization: cache-on and cache-off runs must produce canonically identical owner returns and complete search results for every supported workflow.
+PRIMARY EVIDENCE:
+  v0.76 1-schedule and 2-schedule A/B experiments. The narrow workflow could match, but the broader 1,570-segment Research-width-2 search changed its exact fingerprint when the proxy was enabled, even after type-preserving return-copy hardening.
+DOWNSTREAM IMPACT:
+  Enabling this proxy in broad recursive optimization can silently alter supposedly exact results. Nominal hit-rate statistics are not evidence of semantic equivalence.
+WORKAROUND:
+  Keep ExactOwnerCachedSharedProxy disabled for v0.75/v0.76 recursive checkpoint search. Continue using the v0.74 action-preparation caches, which have cache-disabled semantic-oracle coverage. Redesign transition dependency identity before reuse.
+FIXED IN VERSION:
+  OPEN. Not used by the v0.76 release acceptance.
+REGRESSION TEST / VALIDATION REQUIRED:
+  A redesigned cache must reproduce both recursivecheckpointsearch-4c0ef86db0a107481e25a9c4 and the broader Research-width-2 predecessor result byte-for-byte with cache enabled/disabled, plus portable type-preservation tests.
+NOTES:
+  Do not attempt to recover performance by simply widening the old dependency key heuristically. The complete mechanically relevant dependency identity must be proved.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0037
+STATUS: FIXED
+SEVERITY: LOW
+SCOPE: ACCEPTANCE_FIXTURE / TOOLING
+DISCOVERED: 2026-09-02 v0.76 frontier-only benchmark work
+AFFECTED COMPONENT / VERSION:
+  Development tool tools/v076_widened_search_probe.py before the v0.76 release candidate.
+COUNTRY / SCENARIO:
+  Generic benchmark/reporting; first observed on ENG 1936 year-end frontier-only A/B.
+OBSERVED BEHAVIOUR:
+  The CLI accepted --pareto-frontier-only and reported the requested mode, but an early harness revision did not forward the flag into ExactRecursiveCheckpointReplanSearchEngine.retain_only_pareto_suffixes. The first reported frontier-only timing was therefore actually a normal-retention run.
+EXPECTED BEHAVIOUR:
+  Benchmark configuration labels must correspond exactly to the engine configuration being measured.
+PRIMARY EVIDENCE:
+  The initial benchmark showed no expected retention behavior; source inspection found the constructor wiring omission. The corrected run reduced retained terminal candidates from 46 to 6 on the small case and from 552 to 24 on the wider case while preserving the exact final Pareto frontier.
+DOWNSTREAM IMPACT:
+  No stable gameplay result was affected, but an uncorrected harness could mislead scaling decisions.
+WORKAROUND:
+  None required after the release-candidate fix.
+FIXED IN VERSION:
+  v0.76 release-candidate tooling.
+REGRESSION TEST / VALIDATION:
+  - tests/test_widened_research_schedules_v076.py::test_v076_probe_pareto_frontier_cli_flag_reaches_recursive_engine;
+  - corrected real-source frontier-only A/B runs exhibit the expected retained-candidate reduction while preserving the final Pareto frontier.
+NOTES:
+  This was caught before the stable v0.76 package was built.
+
+2026-09-02 — v0.76 PARETO-EXACT CHECKPOINT-FRONTIER YEAR-END RELEASE GATE
+- HOI4-ISSUE-0029 is FIXED at the declared checkpoint-frontier decomposition boundary.
+- HOI4-ISSUE-0035 is FIXED by bounded complete Research schedules, explicit idle-slot handling and fail-closed empty-universe behavior.
+- HOI4-ISSUE-0036 remains OPEN; the historical v0.65 generic owner-transition proxy is disabled for this workflow.
+- HOI4-ISSUE-0037 is FIXED before release and has a harness-wiring regression.
+- Source-backed ENG acceptance regenerates six exact 1936-09-02 roots and searches them independently through 1936-12-31 under source-legal focus breadth, two bounded Research schedules, two construction choices and two production choices.
+- 514 exact segments; 64 local Pareto-exact continuation candidates; 24 combined Pareto survivors; fingerprint multirootcheckpointsearch-2d1e1b90954fc5de92d18e05.
+- Full per-node serialization round-trip validation is enabled in the frozen acceptance.
+- v0.75 player-decision predecessor remains recursivecheckpointsearch-6514918b6f9781b13dad6dff; v0.73/v0.74 construction-only Sep-1 predecessor remains byte-for-byte recursivecheckpointsearch-61e587254c9fbfdb7a583e00.
+
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0038
+STATUS: FIXED
+SEVERITY: LOW
+SCOPE: ACCEPTANCE_FIXTURE / PACKAGING
+DISCOVERED: 2026-09-02 v0.77 Windows reconstruction baseline
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator packaged tests/test_uk_early_live_alpha_v069.py through v0.76.
+COUNTRY / SCENARIO:
+  Portable four-test UK May-31 live-alpha acceptance in a fresh workspace.
+OBSERVED BEHAVIOUR:
+  The tests read V069_MAY31_FRESH_INTEGRATED_FRONTIER.json and the matching advisor
+  from hard-coded /mnt/data paths. A clean Windows reconstruction failed to find them
+  although both authoritative fixtures were included under the package's reference/.
+EXPECTED BEHAVIOUR:
+  Portable tests should resolve shipped fixtures relative to their reconstructed package.
+PRIMARY EVIDENCE:
+  Fresh v0.76 reconstruction verified 419/419 internal hashes; baseline test failures
+  were FileNotFoundError for /mnt/data/V069_MAY31_FRESH_INTEGRATED_FRONTIER.json.
+DOWNSTREAM IMPACT:
+  False release-gate failures outside the original workspace; no game arithmetic changed.
+WORKAROUND:
+  None required after the fixture path correction.
+FIXED IN VERSION:
+  Campaign Orchestrator v0.77 Project snapshot.
+REGRESSION TEST / VALIDATION:
+  tests/test_uk_early_live_alpha_v069.py now resolves reference/ from __file__.
+  All four unchanged assertions pass, including integratedplayalongsearch-b965328a907e7d219b784a6f
+  and livealphaadvisor-8808353de1dc3a787af84a8c. Full reconstructed portable suite: 431 PASS / 41 source-gated SKIP / 0 FAIL.
+NOTES:
+  No frozen fixture, recommendation, campaign mechanic or predecessor identity changed.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0039
+STATUS: FIXED
+SEVERITY: LOW
+SCOPE: ACCEPTANCE_FIXTURE / PACKAGING
+DISCOVERED: 2026-09-02 v0.77 fresh recovery gate
+AFFECTED COMPONENT / VERSION:
+  New v0.77 tools/prepare_project_workspace.py before the final release candidate.
+COUNTRY / SCENARIO:
+  Fresh reconstruction from the complete 16-file recovery set.
+OBSERVED BEHAVIOUR:
+  The new Shared materialization helper rejected Windows backslash separators as
+  unsafe. The authoritative legacy Shared bundle uses those separators in many
+  legitimate relative source paths, so the complete recovery helper stopped early.
+EXPECTED BEHAVIOUR:
+  Normalize both separator forms, then reject absolute, drive-qualified or parent
+  traversal paths before writing inside the chosen empty destination.
+PRIMARY EVIDENCE:
+  Fresh ZIP recovery raised ValueError: unsafe Shared path at a src\hoi4_shared_context
+  record, after successful Orchestrator byte/hash reconstruction.
+DOWNSTREAM IMPACT:
+  New recovery helper failed before tests; no source data or game result was changed.
+WORKAROUND:
+  None required after the separator normalization fix.
+FIXED IN VERSION:
+  v0.77 final Project snapshot recovery helper.
+REGRESSION TEST / VALIDATION:
+  Complete recovery ZIP -> verified bootstrap -> empty workspace smoke gate succeeds,
+  verifies 15 Project hashes, reconstructs 438 exact Orchestrator files and
+  materializes all 52 Shared records. The fresh reconstructed portable and source
+  acceptance suites pass against that materialized Shared dependency.
+NOTES:
+  Absolute/traversal checks remain in place. Synced Shared source bytes are unchanged.
+
+2026-09-02 — v0.77 RESUMABLE / SHARDABLE CHECKPOINT-FRONTIER RELEASE GATE
+- Reviewed every unresolved issue affecting this surface. HOI4-ISSUE-0036 remains CONFIRMED / OPEN and disabled. HOI4-ISSUE-0031/0032 historical development-fixed entries remain preserved; no unresolved entry is removed.
+- New artifact capability is an execution/recovery extension, not a claim that v0.76 miscomputed its frontier.
+- Exact manifests and immutable root receipts bind complete roots, full request/settings and source/runtime contents. Full round-trip QA is required; partial/overlapping/missing/transplanted/incompatible results fail closed.
+- Deterministic tests cover root ordering and isolation, 1/2/3/6 shard layouts, interruption after committed roots, cooperative partial stop, zero-evaluation repeat, altered nested identities, bad root/horizon/metrics, source mismatch, gaps/overlaps and minimization/tie behavior.
+- Source-backed acceptance runs three independent stores, resumes one partial shard in a fresh process, evaluates six roots exactly once in total and re-merges to the original 514-segment / 64-local / 24-global v0.76 result.
+- v0.77 semantic fingerprint: checkpointfrontier-92fdd3c17f65db67125bd678163e5765169c74a0c7ca9c21788807d0f0c5bdd6.
+- v0.76 retains multirootcheckpointsearch-2d1e1b90954fc5de92d18e05; v0.75 retains recursivecheckpointsearch-6514918b6f9781b13dad6dff; v0.73/v0.74 retains recursivecheckpointsearch-61e587254c9fbfdb7a583e00 byte-for-byte.
+- Complete-source reconstruction 438/438; reconstructed portable 431 PASS / 41 source-gated SKIP / 0 FAIL; v0.76 source tests 2 PASS; v0.77 source test 1 PASS; source predecessor guard PASS.
+- EXACT persistence/coverage, PARETO-EXACT terminal reduction within BOUNDED caller universes; no HEURISTIC pruning. Resume is completed-root only; interrupted in-progress roots restart.
+- Measurements show cold source setup remains costly for small independent shards; no total-CPU or parallel speedup claim is made. Prefer batches of roots per worker. Production breadth and force-portfolio mechanics were deliberately not widened in this tranche.
+
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0040
+STATUS: FIXED
+SEVERITY: MEDIUM
+SCOPE: CHECKPOINT_FRONTIER / COVERAGE
+DISCOVERED: 2026-09-03, demand-driven wider prefix work
+AFFECTED COMPONENT / VERSION:
+  v0.76 probe capture and v0.77 frontier inputs lack a complete arbitrary-cut producer.
+OBSERVED BEHAVIOUR:
+  Capturing only _search_state calls on a requested date misses paths whose next
+  natural decision lies later. Such a capture must not be called a complete prefix frontier.
+FIXED IN VERSION:
+  v0.78 explicit terminal owner capture and immutable prefix_frontier artifact.
+REGRESSION TEST / VALIDATION:
+  tests/test_checkpoint_prefix_v078.py: arbitrary cut retains every owner clock and
+  active work; default leaf unchanged; natural final-day boundary; full validation,
+  root integrity, coverage and no intermediate Pareto pruning enforced.
+  tests/test_v078_source.py::test_wider_prefix_and_all_year_end_roots_reproduce_frozen_source_acceptance:
+  independent July cut reproduces all 24 September owners; 46 prefix segments;
+  full 1,548-segment year-end continuation. Existing frozen probe remains unchanged.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0041
+STATUS: FIXED
+SEVERITY: LOW
+SCOPE: PRODUCTION_ACTION_GENERATION
+DISCOVERED: 2026-09-03, new joint-MIL real-source acceptance
+AFFECTED COMPONENT / VERSION:
+  Initial v0.78 development joint-menu preparation.
+OBSERVED BEHAVIOUR:
+  Truncating the generic catalog before applying the new ground-only boundary
+  admitted an early-sorting legacy CAS row and caused the joint ground menu to fail
+  closed while valid ground alternatives were available later in the catalog.
+FIXED IN VERSION:
+  v0.78 filters the complete source-costed catalog before its ground-equipment cap.
+REGRESSION TEST / VALIDATION:
+  tests/test_pending_mils_v078.py::test_ground_filter_precedes_equipment_breadth_cap;
+  tests/test_v078_source.py::test_uk_two_new_mils_joint_choices_macro_continuity_and_switch_fail_closed.
+  The one-MIL menu and all its predecessor fingerprints remain unchanged.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0042
+STATUS: CONFIRMED
+SEVERITY: MEDIUM
+SCOPE: OWNER_BOUNDARY / PRODUCTION_MODEL_SWITCH
+DISCOVERED: 2026-09-03, demand-driven Stage 2C owner audit
+AFFECTED COMPONENT / VERSION:
+  Shared Context 0.12 Macro dynamic continuation.
+OBSERVED BEHAVIOUR:
+  A preserved line_id cannot change equipment/unit_ic/factory_type. Macro raises
+  'exact switch retention not implemented'. Source constants alone do not provide
+  an implemented, validated dated switch operator.
+DOWNSTREAM IMPACT:
+  Campaign search cannot rank old-model -> new-model switching with exact retention.
+WORKAROUND:
+  None promoted. Fail closed. No Orchestrator efficiency formula or heuristic loss.
+REGRESSION TEST / VALIDATION:
+  v0.78 real-source UK joint-MIL acceptance asserts the owner still rejects a model
+  switch. This is boundary coverage, not a fix for switch mechanics.
+NOTES:
+  OPEN. Owner-backed retention and deterministic equivalence/difference tests are
+  required before Stage 2C. Shared source files are unchanged by v0.78.
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0043
+STATUS: FIXED
+SEVERITY: LOW
+SCOPE: CHECKPOINT_INPUT_VALIDATION
+DISCOVERED: 2026-09-03, multiple-pending-MIL input audit
+AFFECTED COMPONENT / VERSION:
+  Recursive _pending_mils through v0.77 coerced the count with int(...).
+OBSERVED BEHAVIOUR:
+  Fractional/string/boolean counts could be interpreted as one pending factory.
+FIXED IN VERSION:
+  v0.78 requires a nonnegative integer; multiple MILs additionally require exact
+  unused-capacity evidence tied to the current Macro and production state.
+REGRESSION TEST / VALIDATION:
+  tests/test_pending_mils_v078.py::test_recursive_pending_count_rejects_coercible_nonintegers
+  covers True, 1.5, -1 and '1'. No valid predecessor result changes.
+
+2026-09-03 — v0.78 RELEASE REVIEW
+- Reviewed changed checkpoint/production surfaces and all prior unresolved entries.
+  ISSUE-0036 remains CONFIRMED / OPEN and disabled. ISSUE-0042 is a new explicit
+  owner blocker. Historical ISSUE-0031/0032 development-fixed entries are retained.
+- No intermediate state was pruned by an endpoint score. Qualified factory
+  permutation reduction preserves different availability cohorts. Unrecognized
+  efficiency/assignment state, stale evidence, gaps and excess bounds fail closed.
+- Stage 2A is a safe bounded milestone. Existing-factory reassignment remains next;
+  no completion claim for Stage 2B/2C, force-portfolio optimization or later wars.
+- Reconstructed 473 portable PASS / 43 source-gated SKIP / 0 FAIL; v0.78 source 2
+  PASS; v0.76 source 2 PASS; v0.77 source 1 PASS; v0.58 one-MIL source PASS;
+  v0.75 and v0.73/v0.74 predecessor guards PASS. All prior reference bytes retained.
+
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0044
+STATUS: FIXED
+SEVERITY: LOW
+SCOPE: CAMPAIGN_LOOP / ENDOGENOUS_PENDING_MIL_HISTORY
+DISCOVERED: 2026-09-03, v0.79 Stage 1B architecture audit
+AFFECTED COMPONENT / VERSION:
+  ExactIncrementalMilProductionChoiceSearchEngine and unified country event loop.
+OBSERVED BEHAVIOUR:
+  The ordinary loop exposes one pending MIL at its construction-completion boundary
+  and requires that production choice before continuing. It cannot deliberately
+  leave that capacity unused through another MIL completion and then prove both
+  availability histories from normal owner continuation.
+DOWNSTREAM IMPACT:
+  The v0.78 multi-pending allocator consumes complete authoritative evidence, but
+  ordinary recursive campaign search does not yet create that evidence endogenously.
+WORKAROUND:
+  The separate v0.78 uninterrupted Macro acceptance remains valid. Do not fabricate
+  a multi-pending root or infer unused history from endpoint capacity.
+REQUIRED FIX / VALIDATION:
+  Add an explicit defer/no-assignment action, preserve its evidence through every
+  intervening Macro segment, accumulate later completions, and compare the natural
+  path with uninterrupted Macro history. Simultaneous owner boundaries must remain
+  exact. This is not required for v0.79 existing-line reassignment.
+
+2026-09-03 — HOI4-ISSUE-0042 v0.79 OWNER AUDIT UPDATE
+- Shared Macro remains unchanged and continues to reject equipment/unit-IC/factory-
+  type identity changes with `exact switch retention not implemented`.
+- `00_defines.lua` supplies 90% variant, 30% parent, 70% family and 20% archetype
+  constants. Equipment source supplies some `parent` and `archetype` relations.
+- Supplied script does not expose the executable precedence/selection rule, variant
+  identity semantics, or exact operation combining the chosen factor with current,
+  start and capped efficiency. Those missing semantics prevent an exact operator.
+- ISSUE-0042 remains CONFIRMED / OPEN. v0.79 real-source acceptance names the
+  fail-closed regression. No Orchestrator approximation is introduced.
+
+2026-09-03 — v0.79 RELEASE REVIEW
+- Stage 1 existing-factory reassignment is complete inside Shared Macro's represented
+  labelled-line count semantics. Named regressions and the frozen real-source UK
+  acceptance cover identity, history, resources, chunking and fail-closed evidence.
+- ISSUE-0036 remains CONFIRMED / OPEN and its cache remains disabled. ISSUE-0042 and
+  ISSUE-0044 remain explicit open owner/architecture boundaries.
+- All predecessor semantic fingerprints listed in the checkpoint remain unchanged.
+  Every v0.78 reference file is byte-for-byte retained. Shared source is unchanged.
+- Reconstructed 489 portable PASS / 44 source-gated SKIP / 0 FAIL; v0.79 source 1
+  PASS; v0.78 source 2 PASS; v0.77/v0.76 source 3 PASS; v0.75 and v0.73/v0.74
+  guards PASS; v0.58 one-MIL source acceptance PASS.
+
+
+2026-09-03 — v0.80 HOI4-ISSUE-0044 RESOLUTION
+- FIXED at the committed Macro / ordinary recursive campaign boundary. Explicit
+  current-date defer actions retain unassigned MILs and distinct birth cohorts
+  through all actual Macro segments. Capacity-only roots fail closed.
+- Named deterministic regression: tests/test_deferred_mil_history_v080.py (24 cases)
+  plus test_defer_setting_is_opt_in_identity_bound_and_roundtrips. Coverage includes
+  one/later and two/differently dated MILs, same-day births, focus/Research/political
+  phases, CIV preservation, split observation, serialization, stale/tampered input,
+  v0.78 allocation equivalence and disabled predecessor identity.
+- Real-source normal UK recursive path: 11 segments April 23–December 1;
+  first two availabilities July 18 and September 16; deliberate first-MIL defer;
+  four complete joint choices / 12 resumed construction-production futures.
+- Frozen acceptance: deferredmilhistory-ddb02ef7fce37b99f7fa79e5c561befd945fd20ed44b006d6136073edd2644ea
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0045
+STATUS: FIXED
+SEVERITY: LOW
+SCOPE: CHECKPOINT_PORTFOLIO / STREAMING_ALLOCATION_INTEGRATION
+DISCOVERED: 2026-09-03 v0.80 exact allocation scaling
+OBSERVED BEHAVIOUR:
+  The legacy recursive builder materializes the global portfolio product and keeps
+  explicit fail-closed caps. Six existing lines at 14 MILs require 11,628 production
+  actions alone, above its default 4,096 menu cap.
+CURRENT SAFE PATH:
+  v0.80 ExistingMilAllocationSpace evaluates the complete separate production
+  subsearch with streamed outputs and small working memory; all 11,628 source
+  assignments pass. It does not silently bypass or raise the recursive flat cap.
+FIXED IN VERSION:
+  v0.82. FactorizedCheckpointPortfolioSpace is a first-class ordinary recursive
+  portfolio source. It streams labelled nonproduction x production x Force actions,
+  verifies owner/action-universe identities, audits the complete count and ordered
+  portfolio hash, and fails closed on mismatch. It creates no global flat array and
+  performs no truncation, quotient, partial dominance or weighted-score pruning.
+REGRESSION TEST / VALIDATION:
+  - tests/test_ordinary_force_portfolio_v082.py proves independent Cartesian equality
+    on a reduced space and a complete 24,000-row synthetic stream above the old cap;
+  - the source-backed normal UK September-17 root streams all 153 production x 70
+    Force actions = 10,710 exact portfolios, above 4,096;
+  - the bounded practical recursive acceptance evaluates all eight declared root
+    portfolios and every later represented menu, with complete factorized audits.
+NOTES:
+  This was a capability/performance bound, not evidence of incorrect prior output.
+  Source subsearch: streamingmilallocation-136a6c8773f1b2490da0b0d7960751cbf85d9abd61e23a60e1fb89828031bd10
+
+2026-09-03 — v0.80 RELEVANT ISSUE REVIEW
+- Reviewed the complete ledger status inventory. No CANDIDATE entries remain in
+  the current inventory. CONFIRMED entries touching changed components: 0036,
+  0042, 0044; new 0045 records the retained flat-portfolio boundary.
+- 0036 remains OPEN/disabled. New iteration and observation use no broad owner
+  transition proxy or incompletely keyed arithmetic cache.
+- 0042 remains OPEN/NO_MODEL_SWITCH; no repeat source audit or guessed operator.
+- 0044 now has the named deterministic and source gates above.
+- Retained related historical fixes 0031/0032 (removed-owner effects and complete
+  checkpoint dependencies), 0034/0035 (Research legality/enumeration), 0040
+  (frontier coverage), 0041 (ground filter before cap), 0043 (strict pending count).
+  Full portable and named predecessor source gates guard these paths.
+- All prior reference files, frozen fingerprints and Shared source are unchanged.
+- Fresh-recovery barrier: 526 portable PASS / 46 SKIP / 0 FAIL; v0.80 source 2,
+  v0.79 source 1, v0.78 source 2, v0.76/v0.77/v0.58 source 4; v0.75 + v0.73/v0.74
+  source guards PASS. Diagnostics are excluded from semantic identities.
+
+
+ID: HOI4-ISSUE-0046
+STATUS: FIXED
+SEVERITY: LOW
+SCOPE: PACKAGING / PROJECT_HYGIENE / DOCUMENT_ROLES
+OBSERVED BEHAVIOUR:
+  The v0.80 release builder wrote the same checkpoint body into START_HERE and
+  CODEX. Both were 6,922 bytes with SHA256
+  5cbcaf90eb51fad595de959f3cf06b41f8813239fc5249c8ace7387c36be1a4e.
+  Mechanical/source validation passed, but did not check document roles.
+FIX:
+  Restore START_HERE as the goal/authority/files/capabilities/recovery/boundaries
+  guide. Keep CODEX a concise technical checkpoint. Validate exact filenames,
+  manifest byte counts/hashes and distinct expected document headers/role markers.
+REGRESSION REQUIRED:
+  tests/test_project_packaging_v081.py including a rehashed copy/paste mistake;
+  validate_project_packaging.py against the actual delivered sixteen-file set.
+
+VALIDATED FIX: test_project_packaging_v081.py: 8 PASS, including the actual repaired Project set and rehashed duplicate/wrong-role regressions. No mechanics changed.
+
+
+2026-09-03 — v0.81 ISSUE-0045 BOUNDED COMPOSITION / RELEVANT ISSUE REVIEW
+- Reviewed the full status inventory: no CANDIDATE entries; relevant CONFIRMED
+  entries are 0036, 0042 and 0045. Historical 0031/0032 development-fixed records
+  remain intact. Related fixed Research/pending/frontier issues 0034/0035,
+  0040/0041/0043/0044 retain deterministic and frozen source guards.
+- 0036 remains OPEN/disabled. No broad transition cache; prepared owner inputs
+  are bounded to production-independent choices and checked against normal
+  coordinator execution. Only complete-key specialist scenario results are cached.
+- 0042 remains OPEN/NO_MODEL_SWITCH. New finished-model lines use Macro's new-line
+  initialization; existing-line reassignment remains count-only. No new retention
+  source audit or guessed operator was introduced.
+- 0045 PARTIALLY OPEN. Exact bounded downstream composition now evaluates every
+  real-checkpoint choice: 1530 allocations, 6120 full force futures, 2646 exact
+  Pareto survivors; independent Cartesian/streaming equality for all 153 reduced
+  allocations and four templates; two normal-coordinator extreme-allocation guards.
+  The separate UK Macro scenario evaluates all 11628 six-line assignments through
+  30 days, including all 46512 Force/scenario futures. Its cold opening is declared,
+  not a fabricated normal campaign root. No terminal pruning or cap increase.
+  Remaining: normal six-line campaign prefix and global recursive Cartesian builder.
+- 0046 is FIXED. Eight packaging tests include actual Project roles/hashes and
+  rehashed duplicate/wrong-role negatives. START_HERE is the entry/recovery guide;
+  CODEX is the concise technical checkpoint. The fresh recovery helper runs the
+  actual Project gate before reconstructing dependencies.
+- New deterministic gates: test_finished_models_v081.py (22),
+  test_land_air_artifacts_v081.py (3), test_project_packaging_v081.py (8).
+  New source gates: test_v081_source.py (2). All 6120 main terminal owners recover
+  exactly; both large artifacts preserve complete result/owner identities.
+- Main acceptance: landairfieldability-6c45c95bef3b72779f4970ea52718244c4560517bf087f622124cf0daed33beb
+- Six-line acceptance: sixlineforce-e86220bcba98592e75a4df6b74082f84663643545ab06e46f9c177d749ee4bf6
+- Frozen predecessor references and Shared source unchanged. 558 portable PASS / 49 source-gated SKIP / 0 FAIL; v0.81 source 2 PASS; v0.80 source 2 PASS; v0.79 source 1 PASS; v0.78 source 2 PASS; v0.76/v0.77/v0.58 source 4 PASS; v0.75 and v0.73/v0.74 guards PASS; actual Project packaging gate PASS.
+
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0047
+STATUS: FIXED
+SEVERITY: MEDIUM
+SCOPE: MODEL_BOUNDARY / ARMY_XP / TEMPLATE_EDITING
+DISCOVERED: 2026-09-04 v0.82 source starting-template audit
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator through v0.82; no complete Army-XP campaign owner.
+COUNTRY / SCENARIO:
+  UK 1936 ordinary-campaign force-portfolio generation.
+OBSERVED BEHAVIOUR:
+  Source starting templates can be audited and regenerated exactly, but campaign
+  state does not own Army XP accrual, spendable balance or dated template-edit
+  transactions. The source UK country history contains no explicit starting
+  army_experience assignment in the audited file.
+EXPECTED BEHAVIOUR:
+  Edited division templates should enter search only after an authoritative owner
+  proves their dated XP cost, affordability and persistent template identity.
+PRIMARY EVIDENCE:
+  v0.82 audit of history/units/ENG_1936.txt and history/countries/ENG - Britain.txt;
+  generated Infantry Division and Colonial Garrison receipts; owner capability audit.
+DOWNSTREAM IMPACT:
+  v0.82 may optimize new formations using unchanged source starting templates, but
+  cannot claim legal edited-template availability or optimize template redesign.
+WORKAROUND:
+  Use exact unchanged source templates with zero edit cost. Fail closed on edits.
+FIXED IN VERSION:
+  v0.83. Strategic persists a capped Army Experience owner and consumes compiled
+  dated source effects. Canonical template-edit actions bind exact Land Designer
+  legality and cost receipts, spend the current owner once, replace the source
+  template in exact availability state, and regenerate branch-specific Force menus.
+REGRESSION TEST / VALIDATION:
+  - tests/test_army_experience_templates_v083.py covers cap/floor, duplicate grants,
+    exact spend, insufficient XP, stale/tampered owners, sequential grants and
+    purchases, template persistence, factorization and unavailable-template failure;
+  - tests/test_army_xp_template_artifacts_v083.py freezes source grant, candidate,
+    factorization, Force readiness and complete terminal-owner identities;
+  - tests/test_v083_source.py reproduces the real-source UK acceptance byte-for-byte.
+NOTES:
+  Starting XP is exact zero only for the audited bounded UK path. Organic exercise,
+  combat, volunteer, attaché, lend-lease and officer-corps gain remain outside the
+  release. Land Designer remains the sole edit-cost owner. In-place replacement is
+  represented; separate duplication semantics require executable validation.
+
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0048
+STATUS: FIXED
+SEVERITY: MEDIUM
+SCOPE: MODEL_BOUNDARY / OPERATIONAL_AIR_READINESS
+DISCOVERED: 2026-09-04 v0.82 land/air readiness audit
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator through v0.83; finished-airframe production handoff.
+COUNTRY / SCENARIO:
+  UK 1936 BBA ordinary-campaign land/air portfolio acceptance.
+OBSERVED BEHAVIOUR:
+  The complete owner can preserve exact finished-airframe counts by immutable model,
+  but it cannot form wings, choose airbases, assign crews, reinforce wings or advance
+  operational wing training/deployment readiness.
+EXPECTED BEHAVIOUR:
+  Operational air readiness requires a source-backed dated owner for formation,
+  airbase capacity, service-manpower reservation and deployment before finished
+  airframes may be reported as deployed wings.
+PRIMARY EVIDENCE:
+  v0.84 hashes the exact 1.19.2 air defines, air sub-unit, airframe, UK BBA air OOB,
+  East Anglia state, UK country-history and air-localization files. The accepted
+  v0.81 terminal owner supplies 88 immutable finished fighters and exact Force stock
+  and manpower at 1936-11-14.
+DOWNSTREAM IMPACT:
+  A checkpoint carrying the optional owner can now distinguish reserve airframes,
+  deploying wings and deployed/selectable untrained wings while preserving shared
+  stock/manpower competition and exact future identity.
+WORKAROUND:
+  None inside the fixed formation/deployment boundary. Use the ISSUE-0049 blocker
+  for automatic reinforcement, pilot exercises and live-save air state.
+FIXED IN VERSION:
+  v0.84 source-backed operational air-wing formation/readiness.
+REGRESSION TEST / VALIDATION:
+  tests/test_operational_air_readiness_v084.py covers owner/action round-trip,
+  resource reservation, replay/stale owner, capacity, model and false-readiness
+  guards plus ordinary factorization; tests/test_operational_air_artifacts_v084.py
+  freezes the 13,617-row receipt and exact ready owner; tests/test_v084_source.py
+  reproduces the real-source acceptance byte-for-byte.
+NOTES:
+  Operational means deployed and selectable, explicitly untrained. The source-backed
+  access/occupancy proof is bounded to no air transfers or occupations before the
+  represented formation. No combat or mission-efficiency claim is included.
+
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0049
+STATUS: PARTIALLY FIXED
+SEVERITY: MEDIUM
+SCOPE: OBSERVED_SAVE_AIR_IMPORT / FUTURE_AIR_REINFORCEMENT_EXERCISE_TRANSFER
+DISCOVERED: 2026-09-05 v0.84 operational-air source audit
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator v0.84 OperationalAirOwnerState and v0.85 binary-save import.
+COUNTRY / SCENARIO:
+  UK 1936 BBA operational-air continuation and the supplied 1940-03-07 UK Ironman save.
+OBSERVED BEHAVIOUR:
+  v0.85 can import current player-made airbase, wing, equipment, XP, mission,
+  priority, reinforcement-setting, reserve and transfer outcomes from the real save.
+  It still cannot predict future automatic reinforcement priority/model selection,
+  exercise-accident aircraft/pilot losses, average-XP mixing or airbase transfers.
+EXPECTED BEHAVIOUR:
+  Directly stored current values should replace stale assumptions at an observation
+  boundary. Future transitions still require executable-observed ordering/outcomes
+  or a complete source-backed deterministic rule before they mutate exact state.
+PRIMARY EVIDENCE:
+  v0.85 fixture `82af8d45...0669948` decodes through pinned Rakaly 0.8.19. Its
+  canonical observed-air owner has 12 bases, 24 pools, 66 wings, 3,336 deployed
+  aircraft and 549 reserve aircraft. Source defines/localization still do not expose
+  complete future runtime selection, rounding and random-outcome execution.
+DOWNSTREAM IMPACT:
+  Current save-state air recovery is available at the bounded 1.19.2 observation
+  boundary. Exact future search must still reject unsupported reinforcement,
+  transfer, exercise, accident and trained-readiness transitions.
+WORKAROUND:
+  Import another save to observe the resulting state. Do not infer future outcomes;
+  machine-owned v0.84 continuation keeps automatic reinforcement/exercise disabled.
+FIXED IN VERSION:
+  v0.85 FIXED for current observed-save air ingestion. Future automatic
+  reinforcement/exercise/accident/transfer/readiness prediction remains OPEN.
+REGRESSION TEST / VALIDATION:
+  tests/test_binary_save_import_v085.py and test_v085_acceptance_artifact.py cover
+  observed-air identity, round-trip, divergence and fail-closed transition state;
+  test_binary_save_import_v085_source.py reproduces the real receipt. v0.84 guards
+  remain unchanged for machine-predicted formation/deployment.
+NOTES:
+  Observation and transition prediction are now separate. Later work may infer none
+  of the remaining transitions without executable or authoritative validation.
+
+
+2026-09-04 — v0.82 ORDINARY-CAMPAIGN FORCE / RELEVANT ISSUE REVIEW
+- Reviewed the complete status inventory. No CANDIDATE entries remain. ISSUE-0036
+  remains CONFIRMED/OPEN and the historical broad transition cache stays disabled;
+  the v0.82 acceptance also disables action preparation caching. Exact complete-owner
+  subtree reuse is separately keyed and covered.
+- ISSUE-0042 remains CONFIRMED/OPEN and NO_MODEL_SWITCH. Existing-line history and
+  immutable model identity remain intact.
+- ISSUE-0045 is FIXED. A normal source-generated UK September-17 checkpoint exposes
+  153 production actions and 70 Force actions; all 10,710 global products stream
+  exactly through the ordinary recursive portfolio contract, above the old 4,096
+  flat cap. Reduced Cartesian equality and 24,000-row portable scaling are frozen.
+- ISSUE-0047 and ISSUE-0048 record the two source-audited owner boundaries exposed
+  by this tranche: Army-XP-backed template edits and operational air-wing readiness.
+- The practical acceptance is BOUNDED to two production and four mixed Force root
+  actions, then exhausts all represented later menus through December 31. Its 48
+  complete exportable terminal owners yield 30 PARETO-EXACT survivors. No master
+  score or HEURISTIC pruning is introduced.
+- Campaign result: ordinaryforcecampaign-aea0b55751028c146d8229c43fc533c1a9d55d8bcd8a2c3eff4398c007383133.
+- Frozen predecessor references and Shared/specialist sources remain unchanged.
+
+
+2026-09-05 — v0.83 ARMY-XP / TEMPLATE-EDIT RELEVANT ISSUE REVIEW
+- Reviewed all CANDIDATE/CONFIRMED entries touching Strategic state, checkpoint
+  owners, template legality, production and Force continuation. No CANDIDATE entry
+  remains on the changed surface.
+- ISSUE-0036 remains CONFIRMED/OPEN. ExactOwnerCachedSharedProxy and action
+  preparation caching remain disabled in the v0.83 acceptance.
+- ISSUE-0042 remains CONFIRMED/OPEN and NO_MODEL_SWITCH. The accepted rifle line is
+  source-selected at the opening; no existing line changes equipment identity.
+- ISSUE-0045 remains FIXED. The v0.82 153 x 70 factorized regression and all frozen
+  predecessor identities pass unchanged.
+- ISSUE-0047 is FIXED for the declared source-backed UK 1936 path. Britain starts
+  with exact zero XP, completes Empire Focus then Service Focus, receives the
+  compiled +5 XP effect on 1936-05-20, and may spend it on one of two competing
+  exact-cost legal edits. Spend and template identities survive export/resume.
+- Land Designer returns 13 legal PARETO-EXACT declared edit candidates; five are
+  affordable at 5 XP. The complete save/edit-dependent Force product streams 45
+  portfolios with peak materialization 15. The selected mixed-readiness formation
+  deploys at 20% on 1936-06-06 and at full queue training on 1936-08-17.
+- ISSUE-0048 remains CONFIRMED/OPEN. Aircraft continue to mean finished-airframe
+  inventory only; no wing/base/crew/reinforcement/readiness semantics are inferred.
+- Source acceptance: armytemplatecampaign-9495e8418db69e5230eebed3e39b3906152b411c87bbb796033efb8c67e03d3f.
+- Terminal-owner export: armytemplateowners-47cc31e610f675d5a8e57f9fd972cd884d04b884459d5f098996f620bf1025fe.
+- EXACT represented owners/transitions; PARETO-EXACT declared frontiers; BOUNDED UK
+  path/candidate/action/horizon; no HEURISTIC. Shared and specialists are unchanged.
+
+
+2026-09-05 — v0.84 OPERATIONAL AIR-WING RELEVANT ISSUE REVIEW
+- Reviewed the source and all CANDIDATE/CONFIRMED items touching air inventory,
+  operational state, Macro/Force resources, checkpoints and factorization. No
+  CANDIDATE entry remains on the changed surface.
+- ISSUE-0036 remains CONFIRMED/OPEN and the unsafe broad owner cache remains disabled.
+- ISSUE-0042 remains CONFIRMED/OPEN and NO_MODEL_SWITCH. Each wing stores its full
+  finished-model receipt and rejects identity changes or automatic reinforcement.
+- ISSUE-0045 remains FIXED. The new real scaling run streams 153 exact existing-MIL
+  assignments x 89 operational-air choices = 13,617 portfolio IDs with peak
+  materialization 153 and no global product array.
+- ISSUE-0048 is FIXED at the declared formation/base/service-manpower/deployment
+  boundary. The selected 1936-11-14 v0.81 UK owner forms an 88/100 fighter wing at
+  East Anglia, reserves 88 fighters and 1,760 manpower once, and becomes
+  operational-untrained on 1936-11-16.
+- ISSUE-0049 is CONFIRMED/OPEN for automatic reinforcement, pilot-exercise
+  attrition/XP, air transfers and live-save import. Unsupported execution fails closed.
+- Source acceptance: operationalairreadiness-fea59d4a6c87d8eb2ae6865c1d462ec8a00ebef0fdcc4a5ee161b5d18f4a71e9.
+- EXACT represented owner/action/resource/date transitions; PARETO-EXACT not used in
+  the new transition test; BOUNDED UK/model/base/formation sizes/other-axis slice;
+  no HEURISTIC arithmetic. Frozen v0.83 and earlier fingerprints remain unchanged.
+
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0050
+STATUS: FIXED
+SEVERITY: HIGH
+SCOPE: SAVE_IMPORT / FULL_PLAYALONG_OWNER_RECONSTRUCTION / FIRST_REAL_VERTICAL_SLICE
+DISCOVERED: 2026-09-06 v0.85 real Ironman save reconciliation
+FIXED: 2026-09-06 v0.86 first real save-rooted Playalong slice
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator v0.85 observed-save import and v0.86 save-rooted owner.
+COUNTRY / SCENARIO:
+  Supplied ENG Ironman save at 1940-03-07 hour 14, HOI4 1.19.2.
+OBSERVED BEHAVIOUR:
+  v0.85 stopped at a partial observed owner. v0.86 maps every current value read by
+  the declared retain-orders slice, identity-carries the remaining supported state
+  and proves the three unknown-token structures immaterial to that exact dependency
+  set. The canonical Playalong owner crosses reconciliation into search.
+EXPECTED BEHAVIOUR:
+  A save-rooted PlayalongOwnerState must contain every future-relevant value for its
+  declared action universe without predicted-history backfill.
+PRIMARY EVIDENCE:
+  saverootedacceptance-8e68c3f99f2cfa8bcd551e42874a7805f60564fac2ec2f4efd8e3a484aebae6a;
+  owner playalongownerstate-2fc6a040ffbb053bdf6e63cc; nested root
+  saverootedowner-063b335cca83d3d3d43e626a; exact melt SHA-bound.
+DOWNSTREAM IMPACT:
+  The real save now supplies an exportable/resumable root for the declared one-hour
+  continuation. Actions needing unreconciled factories, unknown tokens or future
+  automatic transitions remain independently blocked by ISSUE-0051/0052/0049/0042.
+WORKAROUND:
+  None within the v0.86 first slice. Ingest a later save rather than infer an
+  unsupported future transition.
+FIXED IN VERSION:
+  v0.86, for the explicitly bounded first real vertical slice.
+REGRESSION TEST / VALIDATION:
+  v0.86 portable tests cover mapping, export/resume, reconciliation entry, stale
+  owners, legal action enumeration, unsupported failures and deterministic split;
+  the real-melt gate reproduces the full artifact byte-for-byte.
+NOTES:
+  "Full" means complete for the declared action dependencies. It does not claim an
+  unrestricted 1940 transition model. Token names remain unresolved and retained.
+
+
+2026-09-06 — v0.85 BINARY IRONMAN SAVE RELEVANT ISSUE REVIEW
+- ISSUE-0036 remains CONFIRMED/OPEN and the unsafe broad owner/action cache remains
+  disabled.
+- ISSUE-0042 remains CONFIRMED/OPEN with `NO_MODEL_SWITCH`. The imported save gives
+  exact current line model, factory assignment, progress and per-factory efficiency
+  values, but does not expose the executable future retention-selection operation.
+- ISSUE-0049 is split: current observed-save operational-air import is FIXED at the
+  bounded 1.19.2 boundary; future reinforcement, exercise, accident, transfer and
+  trained-readiness prediction remains OPEN.
+- ISSUE-0050 records the remaining full save-to-Playalong owner bridge. The real
+  fixture yields a canonical partial observed owner and reconciliation, not a full
+  search root.
+- Portable validation is 602 PASS / 54 source-gated SKIP / 0 FAIL. Configured source
+  gates are seven PASS: v0.85 two, v0.84, v0.83, v0.82 and v0.81 two. The final
+  v0.81 gate completed all 46,512 six-line Force continuations.
+- EXACT/PARETO-EXACT predecessor claims and identities remain unchanged. New import
+  claims are BYTE-EXACT, DECODE-EXACT and OBSERVED-EXACT inside the stated BOUNDED
+  fixture/version paths; no HEURISTIC gameplay arithmetic is introduced.
+
+
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0051
+STATUS: CONFIRMED
+SEVERITY: HIGH
+SCOPE: SAVE_ROOT / FACTORY_CAPACITY_RECONCILIATION / PRODUCTION_REALLOCATION
+DISCOVERED: 2026-09-06 v0.86 save-root owner mapping
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator v0.86 save-rooted Macro/production owner.
+COUNTRY / SCENARIO:
+  Supplied ENG Ironman save at 1940-03-07 hour 14, HOI4 1.19.2.
+OBSERVED BEHAVIOUR:
+  ENG-owned state records contain 38 healthy military factories while the fifteen
+  active production lines assign 50 military factories. Civilian and dockyard
+  views are also retained separately (43 healthy state CIV versus 42 assigned;
+  22 healthy state dockyards versus 20 assigned), but only MIL is contradictory.
+EXPECTED BEHAVIOUR:
+  Reallocation legality requires one reconciled, source-understood current factory
+  capacity owner before factories may be removed, added or reassigned.
+PRIMARY EVIDENCE:
+  The SHA-bound complete melt and v0.86 canonical root preserve both independent
+  observations. No value is silently selected as authoritative over the other.
+DOWNSTREAM IMPACT:
+  v0.86 may retain existing production assignments but exposes no reallocation or
+  newly available MIL action from the save root.
+WORKAROUND:
+  Retain observed assignments. Use a paired later save and visible in-game factory
+  totals to identify missing damaged/occupied/off-map/trade/serialization semantics.
+REQUIRED FIX / VALIDATION:
+  Reconcile the capacity sources, bind the responsible fields and validate a known
+  factory reassignment in a differential fixture before enabling allocation search.
+REGRESSION TEST / VALIDATION:
+  v0.86 root tests freeze both totals and assert that reallocation is absent.
+
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0052
+STATUS: CONFIRMED
+SEVERITY: MEDIUM
+SCOPE: SAVE_ROOT / FUTURE_AUTOMATIC_TICKS / HORIZON_WIDENING
+DISCOVERED: 2026-09-06 v0.86 first continuation
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator v0.86 ExactSaveRootedSliceEngine.
+COUNTRY / SCENARIO:
+  Supplied ENG Ironman save at 1940-03-07 hour 14, one represented hour.
+OBSERVED BEHAVIOUR:
+  Current save rates support deterministic counter projection and split/resume, but
+  one fixture cannot establish the executable ordering or future changes for daily
+  ticks, completions, efficiency, reinforcement, events or other automatic systems.
+EXPECTED BEHAVIOUR:
+  Longer exact horizons must reproduce observed executable transitions and update
+  rates/owners at the correct boundary.
+PRIMARY EVIDENCE:
+  saverootedsearch-d0a095ac8565b11ebe4ce7887ae0a2da2d0143a334f6d5979c43f2b53634330f
+  and saverootedslice-017cff9c82c4b9fb992161d5 prove only the declared hour.
+DOWNSTREAM IMPACT:
+  Search horizon remains one hour and the legal action menu remains retain-orders.
+WORKAROUND:
+  Re-import a later save as a fresh observation boundary.
+REQUIRED FIX / VALIDATION:
+  Acquire a precisely timed same-campaign no-action save; compare every mapped row;
+  implement and test only the automatic transitions supported by the difference.
+REGRESSION TEST / VALIDATION:
+  v0.86 proves direct one-hour versus two half-hour export/resume identity and rejects
+  actions outside the declared universe.
+
+
+2026-09-06 — v0.86 SAVE-ROOTED PLAYALONG RELEVANT ISSUE REVIEW
+- ISSUE-0050 is FIXED for the declared first real vertical slice. The supplied save
+  now yields a canonical complete Playalong owner for that slice and enters search.
+- ISSUE-0051 is new/CONFIRMED. The 38 healthy state MIL and 50 assigned production
+  MIL observations do not reconcile, so factory allocation changes fail closed.
+- ISSUE-0052 is new/CONFIRMED. Widening past one represented hour requires a timed
+  differential save to establish automatic transition ordering and rate changes.
+- ISSUE-0049 remains split: current observed operational-air ingestion is FIXED;
+  future reinforcement/exercise/accident/transfer/readiness/combat remains OPEN.
+- ISSUE-0042 remains CONFIRMED/OPEN and NO_MODEL_SWITCH.
+- ISSUE-0036 remains CONFIRMED/OPEN; the unsafe historical cache remains disabled.
+- The three unresolved token names remain unknown. Their exact structures are
+  identity-carried and proven immaterial only to the bounded first-slice action.
+- Portable validation is 608 PASS / 55 source-gated SKIP / 0 FAIL. The v0.86
+  real-melt gate and deterministic artifact regeneration pass. The already-complete
+  v0.81 six-line gate passed all 46,512 continuations.
+- EXACT serialization/transition and PARETO-EXACT bounded enumeration claims are
+  explicit; no HEURISTIC gameplay arithmetic is introduced.
+- Every frozen predecessor identity is preserved. Shared and all specialist Project
+  sources remain byte-identical.
+
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0053
+STATUS: FIXED
+SEVERITY: HIGH
+SCOPE: SAVE_ROOT / EXECUTABLE_VALIDATION / SUBDAILY_PROGRESS_COUNTERS
+DISCOVERED: 2026-09-06 v0.87 +1-hour real-save differential
+FIXED: 2026-09-06 v0.87 tick-aligned executable slice
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator v0.86 ExactSaveRootedSliceEngine prediction; superseded by
+  v0.87 ExactObservedTickAlignedSliceEngine for current advice.
+COUNTRY / SCENARIO:
+  Same-campaign ENG observations at 1940-03-07 hours 14 and 15, HOI4 1.19.2.
+OBSERVED BEHAVIOUR:
+  The v0.86 engine continuously advanced save-reported research, construction and
+  production progress. The real +1-hour save preserves all five research, ten
+  construction and eighteen production counters. Twenty-five nonzero predictions
+  disagree with observation; zero timestamp fields disagree.
+EXPECTED BEHAVIOUR:
+  An exact continuation must reproduce the executable save boundary for every
+  declared dependency, including serialization tick timing.
+PRIMARY EVIDENCE:
+  v087threepointacceptance-34a59dfe009d603a0dc99e9b68acf446d26fb814e6cefcd496a6106ea77b3c59;
+  raw +1 SHA f3638b52ea731701e4f2175ff4410d80ada2e20133eaf80a713ca5d1f256b730.
+DOWNSTREAM IMPACT:
+  The old v0.86 terminal must not be used as executable advice. The exact externally
+  validated horizon remains one hour and daily transitions remain fail-closed.
+FIX:
+  Rebuild the endpoint from the immutable observed root, advance the timestamp and
+  preserve declared counters through this proven tick-free interval.
+REGRESSION TEST / VALIDATION:
+  Zero dependency mismatches against the real +1 owner; direct one hour equals two
+  exported/resumed half-hours; stale owners and unsupported actions reject.
+NOTES:
+  The v0.86 implementation and fingerprints remain frozen as historical evidence.
+
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0054
+STATUS: FIXED
+SEVERITY: MEDIUM
+SCOPE: SAVE_DIFFERENTIAL / OPERATIONAL_AIR / CHANGE_CLASSIFICATION
+DISCOVERED: 2026-09-06 v0.87 three-save comparator review
+FIXED: 2026-09-06 v0.87
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator v0.87 observed_save_differential comparator before release.
+COUNTRY / SCENARIO:
+  Seventeen ENG air-superiority wings across 14:00→15:00→next-day 15:00.
+OBSERVED BEHAVIOUR:
+  `executing_mission` is present at baseline, absent at +1 hour and present again at
+  +25 hours while the assigned mission type and region are unchanged. The initial
+  comparator incorrectly labelled it as an apparent player action.
+EXPECTED BEHAVIOUR:
+  Runtime mission execution must be distinguished from player-assigned mission
+  orders so no-action interval validation does not produce a false contradiction.
+FIX:
+  Classify `executing_mission` as automatic discrete runtime state. Continue treating
+  mission assignment as player-sensitive.
+REGRESSION TEST / VALIDATION:
+  Both controlled intervals contain zero apparent player-action rows. Seventeen
+  affected rows in each interval are classified as automatic discrete changes.
+
+
+2026-09-06 — v0.87 SAME-CAMPAIGN DIFFERENTIAL RELEVANT ISSUE REVIEW
+- ISSUE-0036 remains CONFIRMED/OPEN and the unsafe broad cache remains disabled.
+- ISSUE-0042 remains CONFIRMED/OPEN and NO_MODEL_SWITCH.
+- ISSUE-0049 remains split: current observed operational air is FIXED; future
+  reinforcement, transfer, exercise, accidents, XP/readiness and combat are OPEN.
+- ISSUE-0050 remains FIXED for a canonical Playalong owner complete for the declared
+  real-save action dependencies; it enters replanning/search.
+- ISSUE-0051 is OPEN_PARTIALLY_RECONCILED_FAIL_CLOSED. Five visible usable MIL and
+  five visible CIV remain unexplained; factory reassignment exposes no legal action.
+- ISSUE-0052 is PARTIALLY_FIXED for the externally validated one-hour endpoint and
+  remains OPEN for daily and wartime transitions.
+- ISSUE-0053 is FIXED by tick-aligned endpoint semantics; the v0.86 result remains
+  preserved as a failed prediction diagnostic.
+- ISSUE-0054 is FIXED by separating automatic `executing_mission` runtime state from
+  player-assigned air mission orders.
+- Portable validation is 626 PASS / 60 source-gated SKIP / 0 FAIL. Four available
+  v0.87 raw/melt source gates pass; the previously passed screenshot gate source-
+  gates when the external PNGs are absent. The accepted v0.81 six-line gate remains
+  46,512/46,512 and was not rerun.
+- EXACT, PARETO-EXACT, BOUNDED and HEURISTIC boundaries are explicit. Every frozen
+  predecessor identity is preserved. Shared and all specialist sources are unchanged.
+
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0055
+STATUS: FIXED
+SEVERITY: HIGH
+SCOPE: SAVE_IMPORT / CLOCK / OBSERVATION_SCHEMA / EXPORT_RESUME
+DISCOVERED: 2026-09-19 Save & State Foundation recovery from v0.87
+FIXED: 2026-09-19 v0.88 Save & State Foundation
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator v0.87 save-import/root/differential timestamp boundary.
+COUNTRY / SCENARIO:
+  Generic HOI4 1.19.2 single-player saves; exposed by the supplied UK midnight
+  23→24→next-date-1→2 micro-series and daily-XP serialization review.
+OBSERVED BEHAVIOUR:
+  v0.87 schema-1 state modeled conventional hours and could not authoritatively retain
+  the raw serialized hour-24 label as a first-class clock identity. Naive ISO formatting
+  could create invalid T24 timestamps. Daily-XP source absence was not machine-visible
+  as a separate presence state. Observation phase evidence had no fixed schema.
+EXPECTED BEHAVIOUR:
+  Campaign must own one clock that preserves raw one-based hours 1..24, maps raw hour H to same-date conventional hour H-1, supplies valid normalized time and serial-hour chronology, keeps absent/zero/nonzero XP distinct,
+  and carries observation metadata through import/root/horizon/export-resume without
+  changing domain transitions. Frozen schema-1 artifacts must remain readable unchanged.
+PRIMARY EVIDENCE:
+  v088savestate-39214d4a5c3fb3c5a35c8bae35382617c644fdb5e3bc351edd048346aa0eaca1;
+  raw SHA series b2ca4f74... / 9d98fb58... / b71fee2d... / 48dd1b11....
+DOWNSTREAM IMPACT:
+  Without the fix, daily-tick experiments can be misordered around midnight and source
+  absence can be mistaken for numeric zero, contaminating later v0.89 inference.
+FIX:
+  Add schema-2 Hoi4SerializedClock and Foundation import/root/slice/horizon envelopes,
+  explicit schema-1 legacy adapter, XP presence enum and fixed observation-only phases.
+  The v0.88 engine wraps/delegates to the frozen v0.87 one-hour engine; it does not add
+  any daily Research/Macro/Force/Air/Strategic transition.
+REGRESSION TEST / VALIDATION:
+  test_save_state_foundation_v088.py covers 23→24→1→2, hour 0/25 and bad-date rejection,
+  mixed-schema rejection, XP ABSENT/PRESENT_ZERO/PRESENT_NONZERO round trips, phase
+  non-mutation, stale-root rejection and split/export/resume. v0.86/v0.87 predecessor
+  regressions remain passing. The Linux-musl decoder/source gate is 9/9 PASS; the four supplied raw saves are SHA/magic-bound, decode to 1940.3.8.23 → 1940.3.8.24 → 1940.3.9.1 → 1940.3.9.2, normalize to 22:00 → 23:00 → next-date 00:00 → 01:00, and have exact serial-hour deltas 1,1,1.
+NOTES:
+  The midnight series is BYTE/DECODE/OBSERVED-EXACT for clock/import evidence only under the separately pinned Rakaly 0.8.19 Linux-musl provenance. Exit code 1 contains only tracked unresolved 0x0000, 0x3f75 and 0x49d0. This does not widen the one-hour exact future prediction horizon and does not implement v0.89 daily mechanics.
+
+2026-09-19 — v0.88 SAVE & STATE FOUNDATION RELEVANT ISSUE REVIEW
+- ISSUE-0055 is FIXED at the serialization/observation boundary.
+- ISSUE-0052 remains OPEN beyond the existing one-hour externally validated endpoint;
+  v0.88 does not implement daily transitions.
+- ISSUE-0051 remains OPEN_PARTIALLY_RECONCILED_FAIL_CLOSED; factory reassignment stays illegal.
+- ISSUE-0049 remains FIXED for current observed air and OPEN for future automation.
+- ISSUE-0042 remains OPEN / NO_MODEL_SWITCH.
+- ISSUE-0036 remains OPEN; the unsafe broad cache stays disabled.
+- Shared and every specialist Project source remain byte-for-byte unchanged.
+
+
+2026-09-19 — v0.89 BOUNDED PHASE-AWARE DATE-TURN RELEVANT ISSUE REVIEW
+- ISSUE-0052 remains CONFIRMED/PARTIALLY_FIXED: the four-save midnight series now supports a bounded exact Research/Strategic/Macro date-turn and Research-lock housekeeping subset, but the general daily/wartime transition remains open and the ordinary general horizon is not widened into a full daily engine.
+- ISSUE-0051 remains OPEN_PARTIALLY_RECONCILED_FAIL_CLOSED; no factory reassignment/allocation action is exposed.
+- ISSUE-0049 remains FIXED for current observed air and OPEN for future Air transitions; v0.89 does not mutate Air.
+- ISSUE-0042 remains OPEN / NO_MODEL_SWITCH.
+- ISSUE-0036 remains OPEN and the unsafe broad transition cache stays disabled.
+- Radar Basic Research binding, PP/country-XP, production-efficiency restoration, delayed speed-cache recomputation, automatic line-1199 dockyard activation, stock routing/conservation destinations and Force daily mutation remain explicit fail-closed surfaces.
+- Acceptance `v089dateturn-c6b5d775938ef0a4edd3d6f4502317a6f813cd805a26c08de9d80d73b2584b07` reports zero mismatch for all implemented 24->1 and 1->2 dependencies and preserves unresolved rows separately.
+
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0056
+STATUS: FIXED
+SEVERITY: HIGH
+SCOPE: CROSS_COMPONENT / RELEASE_PACKAGING / SHARED_COMPLETE_SOURCE
+DISCOVERED: 2026-10-28 HUB review of v0.89 candidate packaging
+FIXED: 2026-10-28 v0.89 HUB Shared-byte-preservation repair
+AFFECTED COMPONENT / VERSION:
+  Shared Context v0.89 complete-source packaging and derived Project release identities.
+OBSERVED BEHAVIOUR:
+  The rejected v0.89 Shared complete-source candidate omitted pyproject.toml and carried four delimiter bytes (CRLF + LF + LF) inside each of 48 untouched inherited payloads, so those files were not byte-identical to authoritative v0.88. The defective Shared bundle SHA-256 was 445dc240f1b613d951b420addbb1717e753c4eb50d1088e4fb02503c4763798e.
+EXPECTED BEHAVIOUR:
+  Untouched inherited payload bytes must be exactly authoritative v0.88 bytes. Complete-source delimiters must be outside declared payload byte counts/hashes. pyproject.toml must be present at 308 bytes / SHA-256 b2efbdcbfdc30c88027a4986178b6839d44aa5a614875e57fe7e3318ae04d4ea.
+FIX:
+  Rebuild Shared from authoritative v0.88 payload byte counts/hashes; reapply only the three semantic edits; add only the eight v0.89 owner artifacts; restore pyproject.toml; regenerate Shared manifest/bundle and provenance-bound v0.89 acceptance.
+REGRESSION TEST / VALIDATION:
+  48/48 untouched inherited paths are byte-identical to v0.88; all 51 inherited paths are retained; eight additional paths only; Shared manifest declares 60 files and reconstructs every payload with zero byte/hash mismatch; corrected Shared bundle SHA-256 8ab6d98820456c7656bb33f437c5d0fce02cd258dfd1499cf68f550f139e9024; acceptance v089dateturn-c6b5d775938ef0a4edd3d6f4502317a6f813cd805a26c08de9d80d73b2584b07 retains zero represented mismatch at 24->1 and 1->2.
+NOTES:
+  This repair changes packaging/provenance identities only. The accepted v0.89 equations, 30 integrated owner transitions, blockers and v0.90 fail-closed boundaries are unchanged.
+
+
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0057
+STATUS: FIXED
+SEVERITY: HIGH
+SCOPE: CAMPAIGN_ORCHESTRATOR / EXACTNESS / ROOT_IDENTITY / RELEASE_INTEGRITY
+DISCOVERED: 2026-10-28 HUB audit of v0.89 bounded date-turn exactness promotion
+FIXED: 2026-10-28 v0.89 HUB root-identity / exactness-promotion repair
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator v0.89 V089BoundedDateTurnRoot and bounded owner-result exactness promotion.
+OBSERVED BEHAVIOUR:
+  V089BoundedDateTurnRoot admitted structurally compatible but unaccepted roots because raw_save_sha256 was checked only for 64-character length and mechanically relevant root payload fields were not bound to the frozen accepted fixture. Campaign _audit_result could then promote successful owner execution to BOUNDED_ROOT_EXACT whenever a call site passed promoted=True. HUB/auditor reproductions included: altered Research input accepted; altered construction input accepted; an all-zero 64-hex raw-save SHA accepted; and altered roots incorrectly emitted BOUNDED_ROOT_EXACT.
+EXPECTED BEHAVIOUR:
+  v0.89 BOUNDED_ROOT_EXACT is evidence-bound only to the frozen real pre-date-turn root. The root must match raw save SHA-256 9d98fb58837ce881ae5ec6d4e9c2ed86e85ff759edca0479cd4f88da56402bd3, recomputed fingerprint v089root-c4adae098e248ab9a4268427, and full canonical root payload SHA-256 c4adae098e248ab9a4268427585caceb0dc183739243143df823459fa02e634e. Any mechanically relevant Research, Strategic focus, construction, MIL, naval, raw-save or evidence mutation must cease to qualify as that exact root.
+PRIMARY EVIDENCE:
+  Canonical fixture reference/V089_BOUNDED_DATE_TURN_CURRENT_ROOT_FIXTURE_1.19.2.json; raw pre-date-turn save SHA-256 9d98fb58837ce881ae5ec6d4e9c2ed86e85ff759edca0479cd4f88da56402bd3; canonical zero-mismatch terminal v089state-3de169e8108b67508e344dfd.
+DOWNSTREAM IMPACT:
+  The rejected implementation overstated root-scoped exactness by allowing arbitrary structurally compatible inputs to inherit evidence established only for one real root. Owner arithmetic itself remained BOUNDED_EXECUTABLE_CANDIDATE and the accepted equations/30 transitions were not disproved.
+FIX:
+  Bind V089BoundedDateTurnRoot construction to exact accepted raw-save SHA, recomputed accepted root fingerprint, and full canonical root payload SHA-256. Add an independently recomputed accepted_root_eligible predicate to the Campaign exactness-promotion path; promoted=True is insufficient unless the internally verified root predicate is true and the owner result executed successfully. Current v0.89 policy rejects every constructor root other than the frozen accepted fixture. Shared is unchanged.
+REGRESSION TEST / VALIDATION:
+  Named v0.89 regressions prove: canonical root admission/exactness; all-zero raw SHA rejection; Research saved_effective_daily_points tamper rejection; construction line 2696 progress tamper rejection; MIL and naval input tamper rejection; focus-state tamper rejection; evidence tamper rejection; and defence-in-depth post-admission root mutation where call sites still pass promoted=True but zero BOUNDED_ROOT_EXACT rows are emitted. Canonical 24->1 and 1->2 execution retains zero represented mismatches, 30 root-exact rows and terminal v089state-3de169e8108b67508e344dfd.
+NOTES:
+  This is a Campaign-owned release-integrity repair only. Research, Strategic, Macro equations, sequencing, blockers and all v0.90 fail-closed boundaries are unchanged.
+
+
+2026-10-28 — v0.89 HUB ROOT-IDENTITY / EXACTNESS-PROMOTION REPAIR REVIEW
+- ISSUE-0057 is FIXED. The current v0.89 exact-root class admits only the frozen real pre-date-turn root: raw SHA-256 9d98fb58837ce881ae5ec6d4e9c2ed86e85ff759edca0479cd4f88da56402bd3, recomputed fingerprint v089root-c4adae098e248ab9a4268427, canonical payload SHA-256 c4adae098e248ab9a4268427585caceb0dc183739243143df823459fa02e634e.
+- Exactness promotion has an independent accepted-root predicate; a caller `promoted=True` cannot force BOUNDED_ROOT_EXACT on a tampered root. Named tamper regressions emit zero root-exact rows for altered Research, construction, MIL/naval, focus, raw-save or evidence state.
+- Canonical mechanics are unchanged: 30 BOUNDED_ROOT_EXACT rows, zero represented mismatch for 24->1 and 1->2, direct/split/export-resume equivalence, terminal v089state-3de169e8108b67508e344dfd.
+- Shared remains byte-identical to the accepted repair at SHA-256 8ab6d98820456c7656bb33f437c5d0fce02cd258dfd1499cf68f550f139e9024 with 49 unchanged / 3 intentionally changed / 8 added payloads.
+- New acceptance: v089dateturn-db55ea810ebe06c4e8ca1891452c71d142c9bb4a14e58841e2a121aca438167d; acceptance artifact SHA-256 99d28da7c2f7c4a7c33e57eadacb17a844ce163f23fc1ff2751c4b7bea756ab1.
+- Campaign portable validation: 666 PASS / 68 source-gated SKIP / 1 inherited v0.81 monolithic node deselected / 0 FAIL. Focused v0.85-v0.88 predecessor barrier: 62/62 PASS. No v0.90 mechanic was started.

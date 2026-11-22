@@ -1,0 +1,405 @@
+
+
+{
+  "cases": [
+    {
+      "air": {
+        "enemy_ic_lost": 686.6750140929876,
+        "enemy_remaining": 324.2356763493235,
+        "enemy_starting_planes": 360,
+        "enemy_superiority_score": 324.2356763493235,
+        "friendly_ic_lost": 666.8090696644997,
+        "friendly_remaining": 211.25822975584057,
+        "friendly_starting_planes": 240,
+        "friendly_superiority_score": 211.25822975584057
+      },
+      "case_id": "balanced_breakthrough",
+      "coupling": {
+        "aa_penalty_reduction_fraction": 0.0,
+        "defense_breakthrough_penalty_before_aa": 0.12195482851528448,
+        "division_air_attack": 0.0,
+        "effect_multiplier": 1.0,
+        "enemy_air_defense_penalty": 0.12195482851528448,
+        "enemy_air_pressure": 0.3484423671865271,
+        "land_side_modifiers": {
+          "enemy_air_defense_penalty": 0.12195482851528448
+        },
+        "pressure_semantics": "NORMALIZED_SCORE_DEFICIT_PROXY_EXECUTABLE_VALIDATION_PENDING",
+        "speed_multiplier": 0.8954672898440419,
+        "speed_penalty": 0.10453271015595812
+      },
+      "effect_boundaries": [
+        {
+          "action_id": "v022-effect-balanced_breakthrough",
+          "boundary_id": "land-air-pressure",
+          "category": "model_boundary",
+          "detail": "The source-backed coupling accepts an explicit 0..1 enemy-air pressure. If only friendly/enemy superiority scores are supplied, v0.22 uses a normalized score-deficit proxy; that score-to-pressure mapping is not claimed to match the executable.",
+          "source": null,
+          "status": "EXPLICIT_PRESSURE_AUTHORITATIVE_SCORE_DEFICIT_PROXY_EXECUTABLE_VALIDATION_PENDING"
+        },
+        {
+          "action_id": "v022-effect-balanced_breakthrough",
+          "boundary_id": "land-air-aa",
+          "category": "model_boundary",
+          "detail": "Division AA mitigation uses the exact 1.19.2 define constants and source-comment diminishing-return curve for the defense/breakthrough penalty.",
+          "source": null,
+          "status": "SOURCE_COMMENT_AA_DIMINISHING_RETURN_CURVE_DEFENSE_BREAKTHROUGH"
+        },
+        {
+          "action_id": "v022-effect-balanced_breakthrough",
+          "boundary_id": "land-air-speed",
+          "category": "model_boundary",
+          "detail": "The maximum enemy-air speed impact is source-backed. Combat localization explicitly documents AA countering defense/breakthrough; v0.22 therefore does not apply the AA curve to speed.",
+          "source": null,
+          "status": "SOURCE_BACKED_MAX_SPEED_IMPACT_NO_AA_COUNTER_IN_COMBAT_LOCALIZATION"
+        },
+        {
+          "action_id": "v022-effect-balanced_breakthrough",
+          "boundary_id": "land-air-modifier-stack",
+          "category": "scenario_assumption",
+          "detail": "Doctrine/terrain/country air-superiority effect modifiers are not re-stacked here; callers may supply an already-resolved net effect_multiplier.",
+          "source": null,
+          "status": "CALLER_RESOLVED_AIR_SUPERIORITY_EFFECT_MULTIPLIER"
+        }
+      ],
+      "ground": {
+        "action_applicable_probability": {
+          "breach": 1.0
+        },
+        "action_success_probability": {
+          "breach": 1.0
+        },
+        "all_objectives_control_probability": 1.0,
+        "boundaries": [
+          "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+          "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+          "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+          "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+          "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+          "CONDITIONAL_ACTIONS_USE_OBSERVED_SAME_TRAJECTORY_STATE_WITH_FAIL_CLOSED_PREDICATES",
+          "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+          "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+        ],
+        "mean_action_end_hour": {
+          "breach": 161.64494688269934
+        },
+        "mean_attacker_equipment_ic_loss": 28.63321635673416,
+        "mean_attacker_manpower_loss": 636.4410211267607,
+        "mean_attacker_org_fraction": 0.9132706166294643,
+        "mean_attacker_strength_fraction": 0.9867408120598586,
+        "mean_completion_hour_on_success": 161.64494688269934,
+        "mean_defender_equipment_ic_loss": 68.57323150104257,
+        "mean_defender_manpower_loss": 1411.4319098441615,
+        "mean_objective_value_controlled": 1.0,
+        "mean_surviving_attacker_divisions": 5.0,
+        "objective_by_horizon_probability": 0.4296875,
+        "objective_control_probability": 1.0,
+        "objective_segment": "front",
+        "plan_id": "balanced_breakthrough",
+        "race_attacker_first_probability": {},
+        "race_defender_first_probability": {},
+        "replacement_demand_mean": {
+          "attacker_equipment_ic": 28.63321635673416,
+          "attacker_manpower": 636.4410211267607,
+          "defender_equipment_ic": 68.57323150104257,
+          "defender_manpower": 1411.4319098441615
+        },
+        "runs": 128,
+        "seed_start": 22000,
+        "segment_control_probability": {
+          "front": 1.0,
+          "start": 1.0
+        },
+        "status": "PERSISTENT_MULTI_SEGMENT_CONTINGENT_THEATRE_MONTE_CARLO",
+        "supply_hub_control_probability": {}
+      }
+    },
+    {
+      "air": {
+        "enemy_ic_lost": 1052.4855727332922,
+        "enemy_remaining": 305.1830430868076,
+        "enemy_starting_planes": 360,
+        "enemy_superiority_score": 305.1830430868076,
+        "friendly_ic_lost": 648.7057781028188,
+        "friendly_remaining": 332.03854404729225,
+        "friendly_starting_planes": 360,
+        "friendly_superiority_score": 332.03854404729225
+      },
+      "case_id": "focused_breakthrough",
+      "coupling": {
+        "aa_penalty_reduction_fraction": 0.0,
+        "defense_breakthrough_penalty_before_aa": 0.0,
+        "division_air_attack": 0.0,
+        "effect_multiplier": 1.0,
+        "enemy_air_defense_penalty": 0.0,
+        "enemy_air_pressure": 0.0,
+        "land_side_modifiers": {
+          "enemy_air_defense_penalty": 0.0
+        },
+        "pressure_semantics": "NORMALIZED_SCORE_DEFICIT_PROXY_EXECUTABLE_VALIDATION_PENDING",
+        "speed_multiplier": 1.0,
+        "speed_penalty": 0.0
+      },
+      "effect_boundaries": [
+        {
+          "action_id": "v022-effect-focused_breakthrough",
+          "boundary_id": "land-air-pressure",
+          "category": "model_boundary",
+          "detail": "The source-backed coupling accepts an explicit 0..1 enemy-air pressure. If only friendly/enemy superiority scores are supplied, v0.22 uses a normalized score-deficit proxy; that score-to-pressure mapping is not claimed to match the executable.",
+          "source": null,
+          "status": "EXPLICIT_PRESSURE_AUTHORITATIVE_SCORE_DEFICIT_PROXY_EXECUTABLE_VALIDATION_PENDING"
+        },
+        {
+          "action_id": "v022-effect-focused_breakthrough",
+          "boundary_id": "land-air-aa",
+          "category": "model_boundary",
+          "detail": "Division AA mitigation uses the exact 1.19.2 define constants and source-comment diminishing-return curve for the defense/breakthrough penalty.",
+          "source": null,
+          "status": "SOURCE_COMMENT_AA_DIMINISHING_RETURN_CURVE_DEFENSE_BREAKTHROUGH"
+        },
+        {
+          "action_id": "v022-effect-focused_breakthrough",
+          "boundary_id": "land-air-speed",
+          "category": "model_boundary",
+          "detail": "The maximum enemy-air speed impact is source-backed. Combat localization explicitly documents AA countering defense/breakthrough; v0.22 therefore does not apply the AA curve to speed.",
+          "source": null,
+          "status": "SOURCE_BACKED_MAX_SPEED_IMPACT_NO_AA_COUNTER_IN_COMBAT_LOCALIZATION"
+        },
+        {
+          "action_id": "v022-effect-focused_breakthrough",
+          "boundary_id": "land-air-modifier-stack",
+          "category": "scenario_assumption",
+          "detail": "Doctrine/terrain/country air-superiority effect modifiers are not re-stacked here; callers may supply an already-resolved net effect_multiplier.",
+          "source": null,
+          "status": "CALLER_RESOLVED_AIR_SUPERIORITY_EFFECT_MULTIPLIER"
+        }
+      ],
+      "ground": {
+        "action_applicable_probability": {
+          "breach": 1.0
+        },
+        "action_success_probability": {
+          "breach": 1.0
+        },
+        "all_objectives_control_probability": 1.0,
+        "boundaries": [
+          "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+          "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+          "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+          "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+          "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+          "CONDITIONAL_ACTIONS_USE_OBSERVED_SAME_TRAJECTORY_STATE_WITH_FAIL_CLOSED_PREDICATES",
+          "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+          "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+        ],
+        "mean_action_end_hour": {
+          "breach": 158.0703125
+        },
+        "mean_attacker_equipment_ic_loss": 26.755445800781256,
+        "mean_attacker_manpower_loss": 594.7031250000001,
+        "mean_attacker_org_fraction": 0.9184048881138392,
+        "mean_attacker_strength_fraction": 0.9876103515624995,
+        "mean_completion_hour_on_success": 158.0703125,
+        "mean_defender_equipment_ic_loss": 68.2758671394864,
+        "mean_defender_manpower_loss": 1405.3113065188763,
+        "mean_objective_value_controlled": 1.0,
+        "mean_surviving_attacker_divisions": 5.0,
+        "objective_by_horizon_probability": 0.7265625,
+        "objective_control_probability": 1.0,
+        "objective_segment": "front",
+        "plan_id": "focused_breakthrough",
+        "race_attacker_first_probability": {},
+        "race_defender_first_probability": {},
+        "replacement_demand_mean": {
+          "attacker_equipment_ic": 26.755445800781256,
+          "attacker_manpower": 594.7031250000001,
+          "defender_equipment_ic": 68.2758671394864,
+          "defender_manpower": 1405.3113065188763
+        },
+        "runs": 128,
+        "seed_start": 22000,
+        "segment_control_probability": {
+          "front": 1.0,
+          "start": 1.0
+        },
+        "status": "PERSISTENT_MULTI_SEGMENT_CONTINGENT_THEATRE_MONTE_CARLO",
+        "supply_hub_control_probability": {}
+      }
+    }
+  ],
+  "confidence": {
+    "aa_curve": "SOURCE_COMMENT_FORMULA_AND_COMBAT_LOCALIZATION",
+    "air_campaign": "AIR_COMBAT_V2.4_EXPECTED_VALUE",
+    "cas": "NOT_MODELLED",
+    "country_doctrine_terrain_modifier_stacking": "NEUTRAL_EFFECT_MULTIPLIER_1.0_IN_ACCEPTANCE; GENERAL_STACKING_NOT_RESOLVED_HERE",
+    "effect_magnitudes": "SOURCE_BACKED_HOI4_1.19.2_DEFINES",
+    "land_combat": "LAND_COMBAT_V2.9_STOCHASTIC_MONTE_CARLO",
+    "regional_score_to_pressure": "NORMALIZED_SCORE_DEFICIT_PROXY_EXECUTABLE_VALIDATION_PENDING"
+  },
+  "declared_input": {
+    "air_campaign": "Air Combat v2.4, 14 days, 3 combats/day, 90% mission efficiency, 80% detection",
+    "division_air_attack": 0.0,
+    "enemy_breakthrough_allocation": 360,
+    "enemy_fighter": "frozen Basic Fighter reference",
+    "friendly_allocation_cases": {
+      "balanced_breakthrough": 240,
+      "focused_breakthrough": 360
+    },
+    "friendly_fighter": "v0.15 source-generated >=600 km UK fighter",
+    "ground_breach": "five v0.15 UK infantry divisions attack one frozen 9/1 reference defender on Plains after a 100 km approach",
+    "ground_deadline_hours": 160
+  },
+  "findings": {
+    "balanced_breakthrough_defense_penalty": 0.12195482851528448,
+    "balanced_enemy_air_pressure_proxy": 0.3484423671865271,
+    "balanced_ground_by_160h": 0.4296875,
+    "balanced_mean_completion_hour": 161.64494688269934,
+    "balanced_mean_manpower_loss": 636.4410211267607,
+    "balanced_speed_penalty": 0.10453271015595812,
+    "focused_enemy_air_pressure_proxy": 0.0,
+    "focused_ground_by_160h": 0.7265625,
+    "focused_mean_completion_hour": 158.0703125,
+    "focused_mean_manpower_loss": 594.7031250000001
+  },
+  "fingerprint": "landair-907e22f0fc3abd92e088",
+  "game_version": "1.19.2",
+  "orchestrator_version": "0.22.0",
+  "schema_version": 1,
+  "source_backed_pressure_aa_envelope": [
+    {
+      "aa_penalty_reduction_fraction": 0.0,
+      "defense_breakthrough_penalty_before_aa": 0.0875,
+      "division_air_attack": 0.0,
+      "effect_multiplier": 1.0,
+      "enemy_air_defense_penalty": 0.0875,
+      "enemy_air_pressure": 0.25,
+      "land_side_modifiers": {
+        "enemy_air_defense_penalty": 0.0875
+      },
+      "pressure_semantics": "EXPLICIT_SCENARIO_INPUT",
+      "speed_multiplier": 0.925,
+      "speed_penalty": 0.075
+    },
+    {
+      "aa_penalty_reduction_fraction": 0.1561319619090106,
+      "defense_breakthrough_penalty_before_aa": 0.0875,
+      "division_air_attack": 30.0,
+      "effect_multiplier": 1.0,
+      "enemy_air_defense_penalty": 0.07383845333296157,
+      "enemy_air_pressure": 0.25,
+      "land_side_modifiers": {
+        "enemy_air_defense_penalty": 0.07383845333296157
+      },
+      "pressure_semantics": "EXPLICIT_SCENARIO_INPUT",
+      "speed_multiplier": 0.925,
+      "speed_penalty": 0.075
+    },
+    {
+      "aa_penalty_reduction_fraction": 0.46153846153846156,
+      "defense_breakthrough_penalty_before_aa": 0.0875,
+      "division_air_attack": 100.0,
+      "effect_multiplier": 1.0,
+      "enemy_air_defense_penalty": 0.04711538461538461,
+      "enemy_air_pressure": 0.25,
+      "land_side_modifiers": {
+        "enemy_air_defense_penalty": 0.04711538461538461
+      },
+      "pressure_semantics": "EXPLICIT_SCENARIO_INPUT",
+      "speed_multiplier": 0.925,
+      "speed_penalty": 0.075
+    },
+    {
+      "aa_penalty_reduction_fraction": 0.0,
+      "defense_breakthrough_penalty_before_aa": 0.175,
+      "division_air_attack": 0.0,
+      "effect_multiplier": 1.0,
+      "enemy_air_defense_penalty": 0.175,
+      "enemy_air_pressure": 0.5,
+      "land_side_modifiers": {
+        "enemy_air_defense_penalty": 0.175
+      },
+      "pressure_semantics": "EXPLICIT_SCENARIO_INPUT",
+      "speed_multiplier": 0.85,
+      "speed_penalty": 0.15
+    },
+    {
+      "aa_penalty_reduction_fraction": 0.1561319619090106,
+      "defense_breakthrough_penalty_before_aa": 0.175,
+      "division_air_attack": 30.0,
+      "effect_multiplier": 1.0,
+      "enemy_air_defense_penalty": 0.14767690666592315,
+      "enemy_air_pressure": 0.5,
+      "land_side_modifiers": {
+        "enemy_air_defense_penalty": 0.14767690666592315
+      },
+      "pressure_semantics": "EXPLICIT_SCENARIO_INPUT",
+      "speed_multiplier": 0.85,
+      "speed_penalty": 0.15
+    },
+    {
+      "aa_penalty_reduction_fraction": 0.46153846153846156,
+      "defense_breakthrough_penalty_before_aa": 0.175,
+      "division_air_attack": 100.0,
+      "effect_multiplier": 1.0,
+      "enemy_air_defense_penalty": 0.09423076923076922,
+      "enemy_air_pressure": 0.5,
+      "land_side_modifiers": {
+        "enemy_air_defense_penalty": 0.09423076923076922
+      },
+      "pressure_semantics": "EXPLICIT_SCENARIO_INPUT",
+      "speed_multiplier": 0.85,
+      "speed_penalty": 0.15
+    },
+    {
+      "aa_penalty_reduction_fraction": 0.0,
+      "defense_breakthrough_penalty_before_aa": 0.35,
+      "division_air_attack": 0.0,
+      "effect_multiplier": 1.0,
+      "enemy_air_defense_penalty": 0.35,
+      "enemy_air_pressure": 1.0,
+      "land_side_modifiers": {
+        "enemy_air_defense_penalty": 0.35
+      },
+      "pressure_semantics": "EXPLICIT_SCENARIO_INPUT",
+      "speed_multiplier": 0.7,
+      "speed_penalty": 0.3
+    },
+    {
+      "aa_penalty_reduction_fraction": 0.1561319619090106,
+      "defense_breakthrough_penalty_before_aa": 0.35,
+      "division_air_attack": 30.0,
+      "effect_multiplier": 1.0,
+      "enemy_air_defense_penalty": 0.2953538133318463,
+      "enemy_air_pressure": 1.0,
+      "land_side_modifiers": {
+        "enemy_air_defense_penalty": 0.2953538133318463
+      },
+      "pressure_semantics": "EXPLICIT_SCENARIO_INPUT",
+      "speed_multiplier": 0.7,
+      "speed_penalty": 0.3
+    },
+    {
+      "aa_penalty_reduction_fraction": 0.46153846153846156,
+      "defense_breakthrough_penalty_before_aa": 0.35,
+      "division_air_attack": 100.0,
+      "effect_multiplier": 1.0,
+      "enemy_air_defense_penalty": 0.18846153846153843,
+      "enemy_air_pressure": 1.0,
+      "land_side_modifiers": {
+        "enemy_air_defense_penalty": 0.18846153846153843
+      },
+      "pressure_semantics": "EXPLICIT_SCENARIO_INPUT",
+      "speed_multiplier": 0.7,
+      "speed_penalty": 0.3
+    }
+  ],
+  "source_constants": {
+    "ENEMY_AIR_SUPERIORITY_DEFENSE": 0.75,
+    "ENEMY_AIR_SUPERIORITY_DEFENSE_STEEPNESS": 625,
+    "ENEMY_AIR_SUPERIORITY_IMPACT": -0.35,
+    "ENEMY_AIR_SUPERIORITY_SPEED_IMPACT": -0.3,
+    "aa_curve": "0.75 * (AA^1.5) / ((AA^1.5) + 625)"
+  },
+  "status": "SOURCE_BACKED_AIR_SUPERIORITY_LAND_COUPLING_ACCEPTANCE"
+}
+

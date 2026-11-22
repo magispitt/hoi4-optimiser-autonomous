@@ -1,0 +1,76 @@
+{
+  "artifact_acceptance": [
+    {
+      "command": "plan",
+      "elapsed_seconds_diagnostic": 35.00985220000439,
+      "plan_fingerprint": "checkpointartifact-ce964f42cc64a0c8316f537ce5a396df727672f6a264ff5dd2bdefab1da4d066",
+      "root_count": 6,
+      "wall_seconds": 35.34233120000863
+    },
+    {
+      "command": "run",
+      "elapsed_seconds_diagnostic": 57.216751200001454,
+      "evaluated_roots": 1,
+      "missing_root_indices": [
+        1
+      ],
+      "reused_roots": 0,
+      "status": "PARTIAL",
+      "wall_seconds": 57.60272110000369
+    },
+    {
+      "command": "run",
+      "elapsed_seconds_diagnostic": 56.62825399999565,
+      "evaluated_roots": 1,
+      "missing_root_indices": [],
+      "reused_roots": 1,
+      "status": "COMPLETE",
+      "wall_seconds": 57.17450550000649
+    },
+    {
+      "command": "run",
+      "elapsed_seconds_diagnostic": 65.69236909999745,
+      "evaluated_roots": 2,
+      "missing_root_indices": [],
+      "reused_roots": 0,
+      "status": "COMPLETE",
+      "wall_seconds": 66.2026310999936
+    },
+    {
+      "command": "run",
+      "elapsed_seconds_diagnostic": 56.93613119999645,
+      "evaluated_roots": 2,
+      "missing_root_indices": [],
+      "reused_roots": 0,
+      "status": "COMPLETE",
+      "wall_seconds": 57.38841010001488
+    },
+    {
+      "command": "run",
+      "elapsed_seconds_diagnostic": 1.2583808999916073,
+      "evaluated_roots": 0,
+      "missing_root_indices": [],
+      "reused_roots": 2,
+      "status": "COMPLETE",
+      "wall_seconds": 1.6544739000091795
+    },
+    {
+      "all_nodes_roundtrip": true,
+      "combined_frontier_count": 24,
+      "command": "merge",
+      "complete_root_count": 6,
+      "elapsed_seconds_diagnostic": 0.4141368999844417,
+      "local_frontier_count": 64,
+      "owner_transition_cache": "DISABLED_HOI4_ISSUE_0036",
+      "segment_evaluations": 514,
+      "semantic_fingerprint": "checkpointfrontier-92fdd3c17f65db67125bd678163e5765169c74a0c7ca9c21788807d0f0c5bdd6",
+      "wall_seconds": 0.8343228999874555
+    }
+  ],
+  "conclusion": "Completed-root reuse avoids all repeated segment evaluation. Cold source setup dominates small shards; sharding/resume improves work recovery and placement, not total serial CPU cost. No parallel speedup is claimed.",
+  "direct_v076": {
+    "search_seconds_diagnostic": 68.36542309998185,
+    "total_seconds_diagnostic": 113.08695229998557
+  },
+  "scope": "Measured Windows run; timing is diagnostic, not semantic identity. The direct v0.76 timing overlapped the predecessor guard process; this is not a controlled throughput comparison."
+}

@@ -1,0 +1,58 @@
+
+HOI4 CAMPAIGN ORCHESTRATOR — v0.69 CONTINUOUS-PLAY ALPHA DEVELOPMENT CHECKPOINT
+
+STATUS
+EARLY_UK_CONTINUOUS_PLAY_ALPHA_SOURCE_BACKED_LATE_CLICK_REPLAN
+
+AUTHORITATIVE BASE
+- Campaign Orchestrator v0.63.0 remains the current packaged Project source.
+- This v0.69 artifact is an additive development layer over v0.64 checkpoint recovery,
+  v0.67 strategic removed-idea/law continuity, and v0.68 event-boundary checkpoints.
+- Do not describe it as a fully merged/repackaged authoritative Orchestrator until the
+  v0.63 source bundle is rebuilt with these patches and its release gate is rerun.
+
+WHAT CROSSED THE THRESHOLD
+The tested UK early-game workflow can now recover from a real timing divergence without
+reusing stale future advice.
+
+Frozen test:
+1. Follow the selected UK integrated path through the Scottish Highlands MIL on 1936-04-23.
+2. Do NOT click Limited Conscription on 1936-05-30.
+3. Report the live game on 1936-05-31.
+4. Trusted owner-state recovery identifies the missed law boundary.
+5. Source-backed Strategic applies Limited Conscription on 1936-05-31 at 151 PP -> 1 PP.
+6. Force policy begins on the actual 1936-05-31 date; it is not backdated.
+7. A fresh integrated search reevaluates all 10 declared construction x law x production leaves to 1936-09-01.
+8. Six Pareto survivors remain.
+9. Unique fieldability winner remains:
+   construction:arms_factory:state120 | law:limited_conscription | production:infantry_equipment_1
+10. July-16 Scottish Lowlands CIV + new-MIL -> Infantry Equipment I are freshly recertified.
+11. 11 target divisions remain deployed by 1936-09-01; the 11th deploys 1936-08-27.
+
+FROZEN FRESH IDENTITIES
+- May-31 integrated frontier: integratedplayalongsearch-b965328a907e7d219b784a6f
+- May-31 law context: integratedlawcontext-040457701ef90e4dee635c8f
+- May-31 fresh advisor: livealphaadvisor-8808353de1dc3a787af84a8c
+- Root remains: unifiedbranchnode-1a6b80b0d127e69d73f110b9
+
+VALIDATION
+- Local reconstructed development suite: 326 passed / 37 source-gated skipped.
+- Targeted fresh-advisor + live-session tests: 13/13 PASS.
+- Additive observed-date replan wrapper independently reproduces the frozen May-31 source result.
+- One observed cold source-backed replan: ~35.85 s including source/catalog setup; timing is non-semantic and environment-specific.
+
+PLAYABILITY RIGHT NOW
+ALPHA: Britain, 1936-01-01 through 1936-09-01, inside the declared bounded action universe.
+- On-time play: use the dated adviser.
+- Already-evaluated branch deviations: filter/reselect within the frozen frontier.
+- Tested missed May-30 conscription click: exact replay + fresh complete integrated replan now works.
+- Unsupported choices/numeric divergences: fail closed until a trusted owner-state replay and fresh search exist.
+- Beyond 1936-09-01: not yet validated; do not blindly continue old instructions.
+
+NEXT DEVELOPMENT PRIORITY
+1. Merge v0.64-v0.69 into the actual authoritative v0.63 complete source and rerun the full source release gate.
+2. Generalize fresh replan from the special observed-law-date wrapper to arbitrary player-relevant checkpoints while conditioning away impossible past branches.
+3. Extend the validated horizon beyond 1936-09-01, first toward 1936-12-31.
+4. Recursively widen later focus/research/construction/production choices.
+5. Begin the first real optimiser-assisted UK campaign once the merged package is installed.
+

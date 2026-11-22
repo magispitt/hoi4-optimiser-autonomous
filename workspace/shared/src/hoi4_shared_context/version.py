@@ -1,0 +1,3 @@
+__version__='0.12.0'
+GAME_VERSION='1.19.2'
+SCHEMA_VERSION=5

@@ -1,0 +1,3575 @@
+
+
+{
+  "boundaries": [
+    "The 1936-1938 strategic/research/economic prefix is frozen from the v0.14 acceptance; v0.28 searches the 1939 production allocation, not the complete 1936 strategic policy.",
+    "Training uses existing ContinuousForceLedger executable-validation boundaries.",
+    "World-market partner availability remains an explicit scenario assumption.",
+    "Land and fighter combats are separate capability tests; assets are not claimed to perform simultaneous missions.",
+    "No CAS or naval allocation is included in this first dated-production acceptance; both remain supported future program components."
+  ],
+  "confidence": {
+    "air": "DATED_PRODUCED_FIGHTER_QUANTITY_TO_AIR_COMBAT_V2.7_10_DAY_CAPABILITY_TEST",
+    "cross_domain_score": "NONE; independent metrics Pareto-pruned",
+    "force": "CONTINUOUS_FORCE_LEDGER_V0.2_EXACT_MACRO_DAILY_FLOW_HANDOFF",
+    "land": "LAND_DESIGNER_V0.14_FROZEN_STATS_TO_ADAPTER_V1.0_TO_LAND_COMBAT_V2.9_24_RUN_COMMON_SEED",
+    "prewar_prefix": "FROZEN_V014_1936_TO_1938_12_31_SHARED_RESEARCH_MACRO_STRATEGIC_PREFIX",
+    "production": "MACRO_V0.5_EXACT_DAILY_HISTORY_WITH_PRODUCTION_EFFICIENCY_RESOURCES_TRADE_AND_FACTORY_CAPS",
+    "research_unlock": "EXPLICIT_DATED_UNLOCK_GATE; ENDOGENOUS_RESEARCH_SCHEDULE_SEARCH_NOT_YET_INCLUDED"
+  },
+  "declared_universe": {
+    "allocations": [
+      {
+        "armour": 0,
+        "fighter": 5,
+        "infantry": 15
+      },
+      {
+        "armour": 5,
+        "fighter": 5,
+        "infantry": 10
+      },
+      {
+        "armour": 0,
+        "fighter": 10,
+        "infantry": 10
+      },
+      {
+        "armour": 5,
+        "fighter": 10,
+        "infantry": 5
+      },
+      {
+        "armour": 0,
+        "fighter": 15,
+        "infantry": 5
+      },
+      {
+        "armour": 10,
+        "fighter": 5,
+        "infantry": 5
+      }
+    ],
+    "enemy_fighter_scenarios": [
+      180,
+      360
+    ],
+    "military_factory_budget": 20,
+    "programs": 6
+  },
+  "fingerprint": "datedprod-641bc75c309d3d5c4f3c",
+  "game_version": "1.19.2",
+  "orchestrator_version": "0.28.0",
+  "pareto_ids": [
+    "uk-f5-i15-a0",
+    "uk-f10-i10-a0",
+    "uk-f15-i5-a0"
+  ],
+  "result": {
+    "boundary": "DECLARED_PROGRAM_UNIVERSE_WITH_EXACT_MACRO_DAILY_FLOW_HANDOFF",
+    "fingerprint": "datedproduction-0d3e244d916de641c9d7190a",
+    "metrics": [
+      {
+        "direction": "maximize",
+        "metric_id": "land_own_remaining_org_fraction",
+        "precision": 4,
+        "source_key": null
+      },
+      {
+        "direction": "minimize",
+        "metric_id": "land_enemy_remaining_org_fraction",
+        "precision": 4,
+        "source_key": null
+      },
+      {
+        "direction": "minimize",
+        "metric_id": "land_attacker_manpower_lost",
+        "precision": 1,
+        "source_key": null
+      },
+      {
+        "direction": "minimize",
+        "metric_id": "enemy_remaining_fraction",
+        "precision": 4,
+        "source_key": null
+      },
+      {
+        "direction": "maximize",
+        "metric_id": "own_remaining_fraction",
+        "precision": 4,
+        "source_key": null
+      },
+      {
+        "direction": "minimize",
+        "metric_id": "fighter_ic_lost",
+        "precision": 1,
+        "source_key": null
+      },
+      {
+        "direction": "maximize",
+        "metric_id": "fighters_produced_and_unassigned",
+        "precision": null,
+        "source_key": null
+      },
+      {
+        "direction": "maximize",
+        "metric_id": "infantry_deployed",
+        "precision": null,
+        "source_key": null
+      },
+      {
+        "direction": "maximize",
+        "metric_id": "armour_deployed",
+        "precision": null,
+        "source_key": null
+      },
+      {
+        "direction": "minimize",
+        "metric_id": "resource_shortage_unit_days",
+        "precision": 3,
+        "source_key": null
+      },
+      {
+        "direction": "minimize",
+        "metric_id": "trade_civ_days",
+        "precision": 1,
+        "source_key": null
+      }
+    ],
+    "model_version": "0.1.0",
+    "pareto_frontier": [
+      {
+        "armour_deployed": 0.0,
+        "enemy_remaining_fraction": 0.9485,
+        "fighter_ic_lost": 488.4,
+        "fighters_produced_and_unassigned": 174.0,
+        "force_result": {
+          "demand_log": [],
+          "deployed_forces": 9,
+          "deployment_log": [
+            {
+              "date": "1939-05-14",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.7046222101027,
+              "unit_id": "infantry#1"
+            },
+            {
+              "date": "1939-06-02",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.04582371175954,
+              "unit_id": "infantry#2"
+            },
+            {
+              "date": "1939-06-18",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.43255442340687,
+              "unit_id": "infantry#3"
+            },
+            {
+              "date": "1939-07-02",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.66539355192963,
+              "unit_id": "infantry#4"
+            },
+            {
+              "date": "1939-07-14",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.0713378322806,
+              "unit_id": "infantry#5"
+            },
+            {
+              "date": "1939-07-27",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.96113378513436,
+              "unit_id": "infantry#6"
+            },
+            {
+              "date": "1939-08-08",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.86813378513436,
+              "unit_id": "infantry#7"
+            },
+            {
+              "date": "1939-08-20",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.77513378513436,
+              "unit_id": "infantry#8"
+            },
+            {
+              "date": "1939-09-01",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.68213378513437,
+              "unit_id": "infantry#9"
+            }
+          ],
+          "end_date": "1939-09-03",
+          "final_fielded_manpower": 522420.0,
+          "final_free_manpower": 0.0,
+          "final_mobilized_recruitable_manpower": 736966.5329758052,
+          "final_population": 128289904.12266389,
+          "final_stockpile": {
+            "aircraft-9d10882155e4c275": 174.63541457523124,
+            "fighter_pool": 1179.3382358827564,
+            "infantry_equipment_1": 22401.9958762278
+          },
+          "final_target_recruitable_manpower": 736966.5329758052,
+          "final_training_manpower": 214546.53297580522,
+          "fingerprint": "forceledger-21a9b818e234956e90fb3a8c",
+          "initial_population": 121406331.0,
+          "initial_target_recruitable_manpower": 697423.5693,
+          "milestones": [
+            {
+              "date": "1939-05-14",
+              "deployed_forces": 1,
+              "fielded_manpower": 445620.0,
+              "free_manpower": 0.0,
+              "training_manpower": 287962.33164904115
+            },
+            {
+              "date": "1939-06-02",
+              "deployed_forces": 2,
+              "fielded_manpower": 455220.0,
+              "free_manpower": 0.0,
+              "training_manpower": 278935.34071793826
+            },
+            {
+              "date": "1939-06-18",
+              "deployed_forces": 3,
+              "fielded_manpower": 464820.0,
+              "free_manpower": 0.0,
+              "training_manpower": 269818.22181265056
+            },
+            {
+              "date": "1939-07-02",
+              "deployed_forces": 4,
+              "fielded_manpower": 474420.0,
+              "free_manpower": 0.0,
+              "training_manpower": 260641.00330180314
+            },
+            {
+              "date": "1939-07-14",
+              "deployed_forces": 5,
+              "fielded_manpower": 484020.0,
+              "free_manpower": 0.0,
+              "training_manpower": 251403.5810842628
+            },
+            {
+              "date": "1939-07-27",
+              "deployed_forces": 6,
+              "fielded_manpower": 493620.0,
+              "free_manpower": 0.0,
+              "training_manpower": 242196.575507325
+            },
+            {
+              "date": "1939-08-08",
+              "deployed_forces": 7,
+              "fielded_manpower": 503220.0,
+              "free_manpower": 0.0,
+              "training_manpower": 232959.52598496736
+            },
+            {
+              "date": "1939-08-20",
+              "deployed_forces": 8,
+              "fielded_manpower": 512820.0,
+              "free_manpower": 0.0,
+              "training_manpower": 223722.655492348
+            },
+            {
+              "date": "1939-09-01",
+              "deployed_forces": 9,
+              "fielded_manpower": 522420.0,
+              "free_manpower": 0.0,
+              "training_manpower": 214485.96411777625
+            }
+          ],
+          "policy_changes": [
+            {
+              "conscription_law": "volunteer_only",
+              "date": "1936-01-01",
+              "effective_recruitable_fraction": 0.015,
+              "mobilization_speed_factor": 0.0
+            }
+          ],
+          "queued_forces": 31,
+          "replacement_equipment_filled": {},
+          "replacement_equipment_outstanding": {},
+          "replacement_manpower_filled": 0.0,
+          "replacement_manpower_outstanding": 0.0,
+          "start_date": "1936-01-01",
+          "status": "CONTINUOUS_MANPOWER_TRAINING_REPLACEMENT_WITH_EXACT_MACRO_FLOW_HANDOFF",
+          "unstarted_forces": 0
+        },
+        "infantry_deployed": 9.0,
+        "land_attacker_manpower_lost": 3114.6,
+        "land_enemy_remaining_org_fraction": 0.8226,
+        "land_own_remaining_org_fraction": 0.848,
+        "macro_summary": {
+          "end_date": "1939-09-03",
+          "final_civ": 46,
+          "final_dockyards": 19,
+          "final_mil": 22,
+          "minimum_line_resource_factor": 1.0,
+          "resource_shortage_days": 0.0,
+          "resource_shortage_unit_days": 0.0,
+          "start_date": "1939-01-01",
+          "stockpiles": {
+            "aircraft-9d10882155e4c275": 174.63541457523124,
+            "artillery_equipment_1": 463.03332778804065,
+            "fighter_pool": 1179.3382358827564,
+            "infantry_equipment_1": 58801.99587622775,
+            "support_equipment_1": 607.731242721804
+          },
+          "trade_civ_days": 984.0
+        },
+        "own_remaining_fraction": 0.879,
+        "program": {
+          "demand_events": [],
+          "initial_stockpile": {
+            "fighter_pool": 1179.3382358827564,
+            "infantry_equipment_1": 42595.829403646305
+          },
+          "macro_payload": {
+            "construction": [],
+            "consumer_goods_ratio": 0.2,
+            "end_date": "1939-09-03",
+            "fuel_consumption_per_day": 0.0,
+            "oil_for_fuel": 0.0,
+            "production_lines": [
+              {
+                "equipment_id": "aircraft-9d10882155e4c275",
+                "factories": 5,
+                "factory_type": "mil",
+                "line_id": "p5-15-0-fighter-aircraft-9d10882155e4c275",
+                "resources_per_unit": {
+                  "aluminium": 3.0,
+                  "rubber": 1.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 23.2
+              },
+              {
+                "equipment_id": "artillery_equipment_1",
+                "factories": 2,
+                "factory_type": "mil",
+                "line_id": "p5-15-0-inf-1-artillery_equipment_1",
+                "resources_per_unit": {
+                  "steel": 2.0,
+                  "tungsten": 1.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 3.5
+              },
+              {
+                "equipment_id": "infantry_equipment_1",
+                "factories": 10,
+                "factory_type": "mil",
+                "line_id": "p5-15-0-inf-2-infantry_equipment_1",
+                "resources_per_unit": {
+                  "steel": 2.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 0.5
+              },
+              {
+                "equipment_id": "support_equipment_1",
+                "factories": 3,
+                "factory_type": "mil",
+                "line_id": "p5-15-0-inf-3-support_equipment_1",
+                "resources_per_unit": {
+                  "aluminium": 1.0,
+                  "steel": 2.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 4.0
+              }
+            ],
+            "start_date": "1939-01-01",
+            "stockpiles": {},
+            "trade_imports": [
+              {
+                "civilian_factories": 2,
+                "delivery_factor": 1.0,
+                "end_date": "1939-09-03",
+                "partner": "EXPLICIT_SCENARIO_MARKET",
+                "requested_amount": 16.0,
+                "resource": "aluminium",
+                "start_date": "1939-01-01",
+                "trade_id": "v028-aluminium"
+              },
+              {
+                "civilian_factories": 1,
+                "delivery_factor": 1.0,
+                "end_date": "1939-09-03",
+                "partner": "EXPLICIT_SCENARIO_MARKET",
+                "requested_amount": 8.0,
+                "resource": "tungsten",
+                "start_date": "1939-01-01",
+                "trade_id": "v028-tungsten"
+              },
+              {
+                "civilian_factories": 1,
+                "delivery_factor": 1.0,
+                "end_date": "1939-09-03",
+                "partner": "EXPLICIT_SCENARIO_MARKET",
+                "requested_amount": 8.0,
+                "resource": "rubber",
+                "start_date": "1939-01-01",
+                "trade_id": "v028-rubber"
+              }
+            ]
+          },
+          "metadata": {
+            "armour_mils": 0,
+            "fighter_mils": 5,
+            "infantry_mils": 15,
+            "total_mils": 20
+          },
+          "policy_changes": [],
+          "program_id": "uk-f5-i15-a0",
+          "tracked_equipment_ids": [
+            "aircraft-9d10882155e4c275",
+            "artillery_equipment_1",
+            "infantry_equipment_1",
+            "support_equipment_1"
+          ],
+          "training_orders": [
+            {
+              "deployment_training_fraction": 1.0,
+              "equipment_per_force": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower_per_force": 9600.0,
+              "order_id": "infantry",
+              "priority": 0,
+              "quantity": 40,
+              "start_date": "1939-01-01",
+              "training_time_days": 120.0
+            }
+          ],
+          "unlock_dates": {
+            "aircraft-9d10882155e4c275": "1936-01-01",
+            "artillery_equipment_1": "1936-01-01",
+            "infantry_equipment_1": "1938-12-31",
+            "motorized_equipment_1": "1938-12-31",
+            "support_equipment_1": "1936-01-01",
+            "tank-aa52755f020ac42e": "1938-12-31"
+          }
+        },
+        "program_id": "uk-f5-i15-a0",
+        "resource_shortage_unit_days": 0.0,
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "enemy_remaining_fraction": 0.9485,
+          "fighter_ic_lost": 488.4,
+          "fighters_produced_and_unassigned": 174.0,
+          "infantry_deployed": 9.0,
+          "land_attacker_manpower_lost": 3114.6,
+          "land_enemy_remaining_org_fraction": 0.8226,
+          "land_own_remaining_org_fraction": 0.848,
+          "own_remaining_fraction": 0.879,
+          "resource_shortage_unit_days": 0.0,
+          "trade_civ_days": 984.0
+        },
+        "trade_civ_days": 984.0,
+        "variants": [
+          {
+            "armour_deployed": 0,
+            "enemy_remaining_fraction": 0.8937693959542099,
+            "fighter_ic_lost": 237.56053293160983,
+            "fighters_produced_and_unassigned": 174,
+            "infantry_deployed": 9,
+            "land_attacker_manpower_lost": 3114.6338028169025,
+            "land_enemy_remaining_org_fraction": 0.8225658586309527,
+            "land_own_remaining_org_fraction": 0.8479567851828231,
+            "own_remaining_fraction": 0.9411512750367593,
+            "resource_shortage_unit_days": 0.0,
+            "scenario_id": "enemy180",
+            "trade_civ_days": 984.0
+          },
+          {
+            "armour_deployed": 0,
+            "enemy_remaining_fraction": 0.9485265156471919,
+            "fighter_ic_lost": 488.376445004434,
+            "fighters_produced_and_unassigned": 174,
+            "infantry_deployed": 9,
+            "land_attacker_manpower_lost": 3114.6338028169025,
+            "land_enemy_remaining_org_fraction": 0.8225658586309527,
+            "land_own_remaining_org_fraction": 0.8479567851828231,
+            "own_remaining_fraction": 0.8790189147333447,
+            "resource_shortage_unit_days": 0.0,
+            "scenario_id": "enemy360",
+            "trade_civ_days": 984.0
+          }
+        ]
+      },
+      {
+        "armour_deployed": 0.0,
+        "enemy_remaining_fraction": 0.8935,
+        "fighter_ic_lost": 475.0,
+        "fighters_produced_and_unassigned": 349.0,
+        "force_result": {
+          "demand_log": [],
+          "deployed_forces": 6,
+          "deployment_log": [
+            {
+              "date": "1939-05-19",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.56065352558905,
+              "unit_id": "infantry#1"
+            },
+            {
+              "date": "1939-06-14",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.22801337125702,
+              "unit_id": "infantry#2"
+            },
+            {
+              "date": "1939-07-05",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.48085966109537,
+              "unit_id": "infantry#3"
+            },
+            {
+              "date": "1939-07-24",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.98438378513436,
+              "unit_id": "infantry#4"
+            },
+            {
+              "date": "1939-08-11",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.84488378513436,
+              "unit_id": "infantry#5"
+            },
+            {
+              "date": "1939-08-29",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.70538378513436,
+              "unit_id": "infantry#6"
+            }
+          ],
+          "end_date": "1939-09-03",
+          "final_fielded_manpower": 493620.0,
+          "final_free_manpower": 0.0,
+          "final_mobilized_recruitable_manpower": 736966.5329758052,
+          "final_population": 128289904.12266389,
+          "final_stockpile": {
+            "aircraft-9d10882155e4c275": 349.2708291504625,
+            "fighter_pool": 1179.3382358827564,
+            "infantry_equipment_1": 15919.529287195166
+          },
+          "final_target_recruitable_manpower": 736966.5329758052,
+          "final_training_manpower": 243346.53297580522,
+          "fingerprint": "forceledger-89523473bb23da43040443aa",
+          "initial_population": 121406331.0,
+          "initial_target_recruitable_manpower": 697423.5693,
+          "milestones": [
+            {
+              "date": "1939-05-19",
+              "deployed_forces": 1,
+              "fielded_manpower": 445620.0,
+              "free_manpower": 0.0,
+              "training_manpower": 288113.08013436245
+            },
+            {
+              "date": "1939-06-14",
+              "deployed_forces": 2,
+              "fielded_manpower": 455220.0,
+              "free_manpower": 0.0,
+              "training_manpower": 279297.47177131067
+            },
+            {
+              "date": "1939-07-05",
+              "deployed_forces": 3,
+              "fielded_manpower": 464820.0,
+              "free_manpower": 0.0,
+              "training_manpower": 270331.63098543766
+            },
+            {
+              "date": "1939-07-24",
+              "deployed_forces": 4,
+              "fielded_manpower": 474420.0,
+              "free_manpower": 0.0,
+              "training_manpower": 261305.86585096677
+            },
+            {
+              "date": "1939-08-11",
+              "deployed_forces": 5,
+              "fielded_manpower": 484020.0,
+              "free_manpower": 0.0,
+              "training_manpower": 252250.29157432576
+            },
+            {
+              "date": "1939-08-29",
+              "deployed_forces": 6,
+              "fielded_manpower": 493620.0,
+              "free_manpower": 0.0,
+              "training_manpower": 243195.1201642712
+            }
+          ],
+          "policy_changes": [
+            {
+              "conscription_law": "volunteer_only",
+              "date": "1936-01-01",
+              "effective_recruitable_fraction": 0.015,
+              "mobilization_speed_factor": 0.0
+            }
+          ],
+          "queued_forces": 34,
+          "replacement_equipment_filled": {},
+          "replacement_equipment_outstanding": {},
+          "replacement_manpower_filled": 0.0,
+          "replacement_manpower_outstanding": 0.0,
+          "start_date": "1936-01-01",
+          "status": "CONTINUOUS_MANPOWER_TRAINING_REPLACEMENT_WITH_EXACT_MACRO_FLOW_HANDOFF",
+          "unstarted_forces": 0
+        },
+        "infantry_deployed": 6.0,
+        "land_attacker_manpower_lost": 3113.4,
+        "land_enemy_remaining_org_fraction": 0.8232,
+        "land_own_remaining_org_fraction": 0.8066,
+        "macro_summary": {
+          "end_date": "1939-09-03",
+          "final_civ": 46,
+          "final_dockyards": 19,
+          "final_mil": 22,
+          "minimum_line_resource_factor": 1.0,
+          "resource_shortage_days": 0.0,
+          "resource_shortage_unit_days": 0.0,
+          "start_date": "1939-01-01",
+          "stockpiles": {
+            "aircraft-9d10882155e4c275": 349.2708291504625,
+            "artillery_equipment_1": 463.03332778804065,
+            "fighter_pool": 1179.3382358827564,
+            "infantry_equipment_1": 52319.529287195466,
+            "support_equipment_1": 405.1541618145349
+          },
+          "trade_civ_days": 984.0
+        },
+        "own_remaining_fraction": 0.9413,
+        "program": {
+          "demand_events": [],
+          "initial_stockpile": {
+            "fighter_pool": 1179.3382358827564,
+            "infantry_equipment_1": 42595.829403646305
+          },
+          "macro_payload": {
+            "construction": [],
+            "consumer_goods_ratio": 0.2,
+            "end_date": "1939-09-03",
+            "fuel_consumption_per_day": 0.0,
+            "oil_for_fuel": 0.0,
+            "production_lines": [
+              {
+                "equipment_id": "aircraft-9d10882155e4c275",
+                "factories": 10,
+                "factory_type": "mil",
+                "line_id": "p10-10-0-fighter-aircraft-9d10882155e4c275",
+                "resources_per_unit": {
+                  "aluminium": 3.0,
+                  "rubber": 1.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 23.2
+              },
+              {
+                "equipment_id": "artillery_equipment_1",
+                "factories": 2,
+                "factory_type": "mil",
+                "line_id": "p10-10-0-inf-1-artillery_equipment_1",
+                "resources_per_unit": {
+                  "steel": 2.0,
+                  "tungsten": 1.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 3.5
+              },
+              {
+                "equipment_id": "infantry_equipment_1",
+                "factories": 6,
+                "factory_type": "mil",
+                "line_id": "p10-10-0-inf-2-infantry_equipment_1",
+                "resources_per_unit": {
+                  "steel": 2.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 0.5
+              },
+              {
+                "equipment_id": "support_equipment_1",
+                "factories": 2,
+                "factory_type": "mil",
+                "line_id": "p10-10-0-inf-3-support_equipment_1",
+                "resources_per_unit": {
+                  "aluminium": 1.0,
+                  "steel": 2.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 4.0
+              }
+            ],
+            "start_date": "1939-01-01",
+            "stockpiles": {},
+            "trade_imports": [
+              {
+                "civilian_factories": 2,
+                "delivery_factor": 1.0,
+                "end_date": "1939-09-03",
+                "partner": "EXPLICIT_SCENARIO_MARKET",
+                "requested_amount": 16.0,
+                "resource": "aluminium",
+                "start_date": "1939-01-01",
+                "trade_id": "v028-aluminium"
+              },
+              {
+                "civilian_factories": 1,
+                "delivery_factor": 1.0,
+                "end_date": "1939-09-03",
+                "partner": "EXPLICIT_SCENARIO_MARKET",
+                "requested_amount": 8.0,
+                "resource": "tungsten",
+                "start_date": "1939-01-01",
+                "trade_id": "v028-tungsten"
+              },
+              {
+                "civilian_factories": 1,
+                "delivery_factor": 1.0,
+                "end_date": "1939-09-03",
+                "partner": "EXPLICIT_SCENARIO_MARKET",
+                "requested_amount": 8.0,
+                "resource": "rubber",
+                "start_date": "1939-01-01",
+                "trade_id": "v028-rubber"
+              }
+            ]
+          },
+          "metadata": {
+            "armour_mils": 0,
+            "fighter_mils": 10,
+            "infantry_mils": 10,
+            "total_mils": 20
+          },
+          "policy_changes": [],
+          "program_id": "uk-f10-i10-a0",
+          "tracked_equipment_ids": [
+            "aircraft-9d10882155e4c275",
+            "artillery_equipment_1",
+            "infantry_equipment_1",
+            "support_equipment_1"
+          ],
+          "training_orders": [
+            {
+              "deployment_training_fraction": 1.0,
+              "equipment_per_force": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower_per_force": 9600.0,
+              "order_id": "infantry",
+              "priority": 0,
+              "quantity": 40,
+              "start_date": "1939-01-01",
+              "training_time_days": 120.0
+            }
+          ],
+          "unlock_dates": {
+            "aircraft-9d10882155e4c275": "1936-01-01",
+            "artillery_equipment_1": "1936-01-01",
+            "infantry_equipment_1": "1938-12-31",
+            "motorized_equipment_1": "1938-12-31",
+            "support_equipment_1": "1936-01-01",
+            "tank-aa52755f020ac42e": "1938-12-31"
+          }
+        },
+        "program_id": "uk-f10-i10-a0",
+        "resource_shortage_unit_days": 0.0,
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "enemy_remaining_fraction": 0.8935,
+          "fighter_ic_lost": 475.0,
+          "fighters_produced_and_unassigned": 349.0,
+          "infantry_deployed": 6.0,
+          "land_attacker_manpower_lost": 3113.4,
+          "land_enemy_remaining_org_fraction": 0.8232,
+          "land_own_remaining_org_fraction": 0.8066,
+          "own_remaining_fraction": 0.9413,
+          "resource_shortage_unit_days": 0.0,
+          "trade_civ_days": 984.0
+        },
+        "trade_civ_days": 984.0,
+        "variants": [
+          {
+            "armour_deployed": 0,
+            "enemy_remaining_fraction": 0.7836257643878668,
+            "fighter_ic_lost": 224.2289734505033,
+            "fighters_produced_and_unassigned": 349,
+            "infantry_deployed": 6,
+            "land_attacker_manpower_lost": 3113.4401408450717,
+            "land_enemy_remaining_org_fraction": 0.8232442901785718,
+            "land_own_remaining_org_fraction": 0.8066186160714287,
+            "own_remaining_fraction": 0.9723064700313082,
+            "resource_shortage_unit_days": 0.0,
+            "scenario_id": "enemy180",
+            "trade_civ_days": 984.0
+          },
+          {
+            "armour_deployed": 0,
+            "enemy_remaining_fraction": 0.8934546998640204,
+            "fighter_ic_lost": 475.04488552332754,
+            "fighters_produced_and_unassigned": 349,
+            "infantry_deployed": 6,
+            "land_attacker_manpower_lost": 3113.4401408450717,
+            "land_enemy_remaining_org_fraction": 0.8232442901785718,
+            "land_own_remaining_org_fraction": 0.8066186160714287,
+            "own_remaining_fraction": 0.9413293047224426,
+            "resource_shortage_unit_days": 0.0,
+            "scenario_id": "enemy360",
+            "trade_civ_days": 984.0
+          }
+        ]
+      },
+      {
+        "armour_deployed": 0.0,
+        "enemy_remaining_fraction": 0.8557,
+        "fighter_ic_lost": 465.9,
+        "fighters_produced_and_unassigned": 469.0,
+        "force_result": {
+          "demand_log": [],
+          "deployed_forces": 3,
+          "deployment_log": [
+            {
+              "date": "1939-06-02",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.13559136675173,
+              "unit_id": "infantry#1"
+            },
+            {
+              "date": "1939-07-17",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.31048016797345,
+              "unit_id": "infantry#2"
+            },
+            {
+              "date": "1939-08-25",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.99954040675968,
+              "unit_id": "infantry#3"
+            }
+          ],
+          "end_date": "1939-09-03",
+          "final_fielded_manpower": 464820.0,
+          "final_free_manpower": 0.0,
+          "final_mobilized_recruitable_manpower": 736966.5329758052,
+          "final_population": 128289904.12266389,
+          "final_stockpile": {
+            "aircraft-9d10882155e4c275": 469.5073120855105,
+            "fighter_pool": 1179.3382358827564,
+            "infantry_equipment_1": 11057.679345420782
+          },
+          "final_target_recruitable_manpower": 736966.5329758052,
+          "final_training_manpower": 272146.5329758052,
+          "fingerprint": "forceledger-4af72c415480e35b40b6cab4",
+          "initial_population": 121406331.0,
+          "initial_target_recruitable_manpower": 697423.5693,
+          "milestones": [
+            {
+              "date": "1939-06-02",
+              "deployed_forces": 1,
+              "fielded_manpower": 445620.0,
+              "free_manpower": 0.0,
+              "training_manpower": 288535.34071793826
+            },
+            {
+              "date": "1939-07-17",
+              "deployed_forces": 2,
+              "fielded_manpower": 455220.0,
+              "free_manpower": 0.0,
+              "training_manpower": 280294.25347110466
+            },
+            {
+              "date": "1939-08-25",
+              "deployed_forces": 3,
+              "fielded_manpower": 464820.0,
+              "free_manpower": 0.0,
+              "training_manpower": 271874.01231338887
+            }
+          ],
+          "policy_changes": [
+            {
+              "conscription_law": "volunteer_only",
+              "date": "1936-01-01",
+              "effective_recruitable_fraction": 0.015,
+              "mobilization_speed_factor": 0.0
+            }
+          ],
+          "queued_forces": 37,
+          "replacement_equipment_filled": {},
+          "replacement_equipment_outstanding": {},
+          "replacement_manpower_filled": 0.0,
+          "replacement_manpower_outstanding": 0.0,
+          "start_date": "1936-01-01",
+          "status": "CONTINUOUS_MANPOWER_TRAINING_REPLACEMENT_WITH_EXACT_MACRO_FLOW_HANDOFF",
+          "unstarted_forces": 0
+        },
+        "infantry_deployed": 3.0,
+        "land_attacker_manpower_lost": 3150.8,
+        "land_enemy_remaining_org_fraction": 0.8264,
+        "land_own_remaining_org_fraction": 0.7309,
+        "macro_summary": {
+          "end_date": "1939-09-03",
+          "final_civ": 46,
+          "final_dockyards": 19,
+          "final_mil": 22,
+          "minimum_line_resource_factor": 0.8961666666666666,
+          "resource_shortage_days": 246.0,
+          "resource_shortage_unit_days": 1778.580000000004,
+          "start_date": "1939-01-01",
+          "stockpiles": {
+            "aircraft-9d10882155e4c275": 469.5073120855105,
+            "artillery_equipment_1": 231.51666389402033,
+            "fighter_pool": 1179.3382358827564,
+            "infantry_equipment_1": 47457.679345420875,
+            "support_equipment_1": 192.44822686190471
+          },
+          "trade_civ_days": 984.0
+        },
+        "own_remaining_fraction": 0.9572,
+        "program": {
+          "demand_events": [],
+          "initial_stockpile": {
+            "fighter_pool": 1179.3382358827564,
+            "infantry_equipment_1": 42595.829403646305
+          },
+          "macro_payload": {
+            "construction": [],
+            "consumer_goods_ratio": 0.2,
+            "end_date": "1939-09-03",
+            "fuel_consumption_per_day": 0.0,
+            "oil_for_fuel": 0.0,
+            "production_lines": [
+              {
+                "equipment_id": "aircraft-9d10882155e4c275",
+                "factories": 15,
+                "factory_type": "mil",
+                "line_id": "p15-5-0-fighter-aircraft-9d10882155e4c275",
+                "resources_per_unit": {
+                  "aluminium": 3.0,
+                  "rubber": 1.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 23.2
+              },
+              {
+                "equipment_id": "artillery_equipment_1",
+                "factories": 1,
+                "factory_type": "mil",
+                "line_id": "p15-5-0-inf-1-artillery_equipment_1",
+                "resources_per_unit": {
+                  "steel": 2.0,
+                  "tungsten": 1.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 3.5
+              },
+              {
+                "equipment_id": "infantry_equipment_1",
+                "factories": 3,
+                "factory_type": "mil",
+                "line_id": "p15-5-0-inf-2-infantry_equipment_1",
+                "resources_per_unit": {
+                  "steel": 2.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 0.5
+              },
+              {
+                "equipment_id": "support_equipment_1",
+                "factories": 1,
+                "factory_type": "mil",
+                "line_id": "p15-5-0-inf-3-support_equipment_1",
+                "resources_per_unit": {
+                  "aluminium": 1.0,
+                  "steel": 2.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 4.0
+              }
+            ],
+            "start_date": "1939-01-01",
+            "stockpiles": {},
+            "trade_imports": [
+              {
+                "civilian_factories": 2,
+                "delivery_factor": 1.0,
+                "end_date": "1939-09-03",
+                "partner": "EXPLICIT_SCENARIO_MARKET",
+                "requested_amount": 16.0,
+                "resource": "aluminium",
+                "start_date": "1939-01-01",
+                "trade_id": "v028-aluminium"
+              },
+              {
+                "civilian_factories": 1,
+                "delivery_factor": 1.0,
+                "end_date": "1939-09-03",
+                "partner": "EXPLICIT_SCENARIO_MARKET",
+                "requested_amount": 8.0,
+                "resource": "tungsten",
+                "start_date": "1939-01-01",
+                "trade_id": "v028-tungsten"
+              },
+              {
+                "civilian_factories": 1,
+                "delivery_factor": 1.0,
+                "end_date": "1939-09-03",
+                "partner": "EXPLICIT_SCENARIO_MARKET",
+                "requested_amount": 8.0,
+                "resource": "rubber",
+                "start_date": "1939-01-01",
+                "trade_id": "v028-rubber"
+              }
+            ]
+          },
+          "metadata": {
+            "armour_mils": 0,
+            "fighter_mils": 15,
+            "infantry_mils": 5,
+            "total_mils": 20
+          },
+          "policy_changes": [],
+          "program_id": "uk-f15-i5-a0",
+          "tracked_equipment_ids": [
+            "aircraft-9d10882155e4c275",
+            "artillery_equipment_1",
+            "infantry_equipment_1",
+            "support_equipment_1"
+          ],
+          "training_orders": [
+            {
+              "deployment_training_fraction": 1.0,
+              "equipment_per_force": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower_per_force": 9600.0,
+              "order_id": "infantry",
+              "priority": 0,
+              "quantity": 40,
+              "start_date": "1939-01-01",
+              "training_time_days": 120.0
+            }
+          ],
+          "unlock_dates": {
+            "aircraft-9d10882155e4c275": "1936-01-01",
+            "artillery_equipment_1": "1936-01-01",
+            "infantry_equipment_1": "1938-12-31",
+            "motorized_equipment_1": "1938-12-31",
+            "support_equipment_1": "1936-01-01",
+            "tank-aa52755f020ac42e": "1938-12-31"
+          }
+        },
+        "program_id": "uk-f15-i5-a0",
+        "resource_shortage_unit_days": 1778.58,
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "enemy_remaining_fraction": 0.8557,
+          "fighter_ic_lost": 465.9,
+          "fighters_produced_and_unassigned": 469.0,
+          "infantry_deployed": 3.0,
+          "land_attacker_manpower_lost": 3150.8,
+          "land_enemy_remaining_org_fraction": 0.8264,
+          "land_own_remaining_org_fraction": 0.7309,
+          "own_remaining_fraction": 0.9572,
+          "resource_shortage_unit_days": 1778.58,
+          "trade_civ_days": 984.0
+        },
+        "trade_civ_days": 984.0,
+        "variants": [
+          {
+            "armour_deployed": 0,
+            "enemy_remaining_fraction": 0.761201558211693,
+            "fighter_ic_lost": 220.28325445283204,
+            "fighters_produced_and_unassigned": 469,
+            "infantry_deployed": 3,
+            "land_attacker_manpower_lost": 3150.7922535211273,
+            "land_enemy_remaining_org_fraction": 0.8264282336309527,
+            "land_own_remaining_org_fraction": 0.7309085202752978,
+            "own_remaining_fraction": 0.9797548659608822,
+            "resource_shortage_unit_days": 1778.580000000004,
+            "scenario_id": "enemy180",
+            "trade_civ_days": 984.0
+          },
+          {
+            "armour_deployed": 0,
+            "enemy_remaining_fraction": 0.8556911690412741,
+            "fighter_ic_lost": 465.90324473628306,
+            "fighters_produced_and_unassigned": 469,
+            "infantry_deployed": 3,
+            "land_attacker_manpower_lost": 3150.7922535211273,
+            "land_enemy_remaining_org_fraction": 0.8264282336309527,
+            "land_own_remaining_org_fraction": 0.7309085202752978,
+            "own_remaining_fraction": 0.9571811590382799,
+            "resource_shortage_unit_days": 1778.580000000004,
+            "scenario_id": "enemy360",
+            "trade_civ_days": 984.0
+          }
+        ]
+      }
+    ],
+    "program_count": 6,
+    "rows": [
+      {
+        "armour_deployed": 0.0,
+        "enemy_remaining_fraction": 0.9485,
+        "fighter_ic_lost": 488.4,
+        "fighters_produced_and_unassigned": 174.0,
+        "force_result": {
+          "demand_log": [],
+          "deployed_forces": 9,
+          "deployment_log": [
+            {
+              "date": "1939-05-14",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.7046222101027,
+              "unit_id": "infantry#1"
+            },
+            {
+              "date": "1939-06-02",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.04582371175954,
+              "unit_id": "infantry#2"
+            },
+            {
+              "date": "1939-06-18",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.43255442340687,
+              "unit_id": "infantry#3"
+            },
+            {
+              "date": "1939-07-02",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.66539355192963,
+              "unit_id": "infantry#4"
+            },
+            {
+              "date": "1939-07-14",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.0713378322806,
+              "unit_id": "infantry#5"
+            },
+            {
+              "date": "1939-07-27",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.96113378513436,
+              "unit_id": "infantry#6"
+            },
+            {
+              "date": "1939-08-08",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.86813378513436,
+              "unit_id": "infantry#7"
+            },
+            {
+              "date": "1939-08-20",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.77513378513436,
+              "unit_id": "infantry#8"
+            },
+            {
+              "date": "1939-09-01",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.68213378513437,
+              "unit_id": "infantry#9"
+            }
+          ],
+          "end_date": "1939-09-03",
+          "final_fielded_manpower": 522420.0,
+          "final_free_manpower": 0.0,
+          "final_mobilized_recruitable_manpower": 736966.5329758052,
+          "final_population": 128289904.12266389,
+          "final_stockpile": {
+            "aircraft-9d10882155e4c275": 174.63541457523124,
+            "fighter_pool": 1179.3382358827564,
+            "infantry_equipment_1": 22401.9958762278
+          },
+          "final_target_recruitable_manpower": 736966.5329758052,
+          "final_training_manpower": 214546.53297580522,
+          "fingerprint": "forceledger-21a9b818e234956e90fb3a8c",
+          "initial_population": 121406331.0,
+          "initial_target_recruitable_manpower": 697423.5693,
+          "milestones": [
+            {
+              "date": "1939-05-14",
+              "deployed_forces": 1,
+              "fielded_manpower": 445620.0,
+              "free_manpower": 0.0,
+              "training_manpower": 287962.33164904115
+            },
+            {
+              "date": "1939-06-02",
+              "deployed_forces": 2,
+              "fielded_manpower": 455220.0,
+              "free_manpower": 0.0,
+              "training_manpower": 278935.34071793826
+            },
+            {
+              "date": "1939-06-18",
+              "deployed_forces": 3,
+              "fielded_manpower": 464820.0,
+              "free_manpower": 0.0,
+              "training_manpower": 269818.22181265056
+            },
+            {
+              "date": "1939-07-02",
+              "deployed_forces": 4,
+              "fielded_manpower": 474420.0,
+              "free_manpower": 0.0,
+              "training_manpower": 260641.00330180314
+            },
+            {
+              "date": "1939-07-14",
+              "deployed_forces": 5,
+              "fielded_manpower": 484020.0,
+              "free_manpower": 0.0,
+              "training_manpower": 251403.5810842628
+            },
+            {
+              "date": "1939-07-27",
+              "deployed_forces": 6,
+              "fielded_manpower": 493620.0,
+              "free_manpower": 0.0,
+              "training_manpower": 242196.575507325
+            },
+            {
+              "date": "1939-08-08",
+              "deployed_forces": 7,
+              "fielded_manpower": 503220.0,
+              "free_manpower": 0.0,
+              "training_manpower": 232959.52598496736
+            },
+            {
+              "date": "1939-08-20",
+              "deployed_forces": 8,
+              "fielded_manpower": 512820.0,
+              "free_manpower": 0.0,
+              "training_manpower": 223722.655492348
+            },
+            {
+              "date": "1939-09-01",
+              "deployed_forces": 9,
+              "fielded_manpower": 522420.0,
+              "free_manpower": 0.0,
+              "training_manpower": 214485.96411777625
+            }
+          ],
+          "policy_changes": [
+            {
+              "conscription_law": "volunteer_only",
+              "date": "1936-01-01",
+              "effective_recruitable_fraction": 0.015,
+              "mobilization_speed_factor": 0.0
+            }
+          ],
+          "queued_forces": 31,
+          "replacement_equipment_filled": {},
+          "replacement_equipment_outstanding": {},
+          "replacement_manpower_filled": 0.0,
+          "replacement_manpower_outstanding": 0.0,
+          "start_date": "1936-01-01",
+          "status": "CONTINUOUS_MANPOWER_TRAINING_REPLACEMENT_WITH_EXACT_MACRO_FLOW_HANDOFF",
+          "unstarted_forces": 0
+        },
+        "infantry_deployed": 9.0,
+        "land_attacker_manpower_lost": 3114.6,
+        "land_enemy_remaining_org_fraction": 0.8226,
+        "land_own_remaining_org_fraction": 0.848,
+        "macro_summary": {
+          "end_date": "1939-09-03",
+          "final_civ": 46,
+          "final_dockyards": 19,
+          "final_mil": 22,
+          "minimum_line_resource_factor": 1.0,
+          "resource_shortage_days": 0.0,
+          "resource_shortage_unit_days": 0.0,
+          "start_date": "1939-01-01",
+          "stockpiles": {
+            "aircraft-9d10882155e4c275": 174.63541457523124,
+            "artillery_equipment_1": 463.03332778804065,
+            "fighter_pool": 1179.3382358827564,
+            "infantry_equipment_1": 58801.99587622775,
+            "support_equipment_1": 607.731242721804
+          },
+          "trade_civ_days": 984.0
+        },
+        "own_remaining_fraction": 0.879,
+        "program": {
+          "demand_events": [],
+          "initial_stockpile": {
+            "fighter_pool": 1179.3382358827564,
+            "infantry_equipment_1": 42595.829403646305
+          },
+          "macro_payload": {
+            "construction": [],
+            "consumer_goods_ratio": 0.2,
+            "end_date": "1939-09-03",
+            "fuel_consumption_per_day": 0.0,
+            "oil_for_fuel": 0.0,
+            "production_lines": [
+              {
+                "equipment_id": "aircraft-9d10882155e4c275",
+                "factories": 5,
+                "factory_type": "mil",
+                "line_id": "p5-15-0-fighter-aircraft-9d10882155e4c275",
+                "resources_per_unit": {
+                  "aluminium": 3.0,
+                  "rubber": 1.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 23.2
+              },
+              {
+                "equipment_id": "artillery_equipment_1",
+                "factories": 2,
+                "factory_type": "mil",
+                "line_id": "p5-15-0-inf-1-artillery_equipment_1",
+                "resources_per_unit": {
+                  "steel": 2.0,
+                  "tungsten": 1.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 3.5
+              },
+              {
+                "equipment_id": "infantry_equipment_1",
+                "factories": 10,
+                "factory_type": "mil",
+                "line_id": "p5-15-0-inf-2-infantry_equipment_1",
+                "resources_per_unit": {
+                  "steel": 2.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 0.5
+              },
+              {
+                "equipment_id": "support_equipment_1",
+                "factories": 3,
+                "factory_type": "mil",
+                "line_id": "p5-15-0-inf-3-support_equipment_1",
+                "resources_per_unit": {
+                  "aluminium": 1.0,
+                  "steel": 2.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 4.0
+              }
+            ],
+            "start_date": "1939-01-01",
+            "stockpiles": {},
+            "trade_imports": [
+              {
+                "civilian_factories": 2,
+                "delivery_factor": 1.0,
+                "end_date": "1939-09-03",
+                "partner": "EXPLICIT_SCENARIO_MARKET",
+                "requested_amount": 16.0,
+                "resource": "aluminium",
+                "start_date": "1939-01-01",
+                "trade_id": "v028-aluminium"
+              },
+              {
+                "civilian_factories": 1,
+                "delivery_factor": 1.0,
+                "end_date": "1939-09-03",
+                "partner": "EXPLICIT_SCENARIO_MARKET",
+                "requested_amount": 8.0,
+                "resource": "tungsten",
+                "start_date": "1939-01-01",
+                "trade_id": "v028-tungsten"
+              },
+              {
+                "civilian_factories": 1,
+                "delivery_factor": 1.0,
+                "end_date": "1939-09-03",
+                "partner": "EXPLICIT_SCENARIO_MARKET",
+                "requested_amount": 8.0,
+                "resource": "rubber",
+                "start_date": "1939-01-01",
+                "trade_id": "v028-rubber"
+              }
+            ]
+          },
+          "metadata": {
+            "armour_mils": 0,
+            "fighter_mils": 5,
+            "infantry_mils": 15,
+            "total_mils": 20
+          },
+          "policy_changes": [],
+          "program_id": "uk-f5-i15-a0",
+          "tracked_equipment_ids": [
+            "aircraft-9d10882155e4c275",
+            "artillery_equipment_1",
+            "infantry_equipment_1",
+            "support_equipment_1"
+          ],
+          "training_orders": [
+            {
+              "deployment_training_fraction": 1.0,
+              "equipment_per_force": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower_per_force": 9600.0,
+              "order_id": "infantry",
+              "priority": 0,
+              "quantity": 40,
+              "start_date": "1939-01-01",
+              "training_time_days": 120.0
+            }
+          ],
+          "unlock_dates": {
+            "aircraft-9d10882155e4c275": "1936-01-01",
+            "artillery_equipment_1": "1936-01-01",
+            "infantry_equipment_1": "1938-12-31",
+            "motorized_equipment_1": "1938-12-31",
+            "support_equipment_1": "1936-01-01",
+            "tank-aa52755f020ac42e": "1938-12-31"
+          }
+        },
+        "program_id": "uk-f5-i15-a0",
+        "resource_shortage_unit_days": 0.0,
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "enemy_remaining_fraction": 0.9485,
+          "fighter_ic_lost": 488.4,
+          "fighters_produced_and_unassigned": 174.0,
+          "infantry_deployed": 9.0,
+          "land_attacker_manpower_lost": 3114.6,
+          "land_enemy_remaining_org_fraction": 0.8226,
+          "land_own_remaining_org_fraction": 0.848,
+          "own_remaining_fraction": 0.879,
+          "resource_shortage_unit_days": 0.0,
+          "trade_civ_days": 984.0
+        },
+        "trade_civ_days": 984.0,
+        "variants": [
+          {
+            "armour_deployed": 0,
+            "enemy_remaining_fraction": 0.8937693959542099,
+            "fighter_ic_lost": 237.56053293160983,
+            "fighters_produced_and_unassigned": 174,
+            "infantry_deployed": 9,
+            "land_attacker_manpower_lost": 3114.6338028169025,
+            "land_enemy_remaining_org_fraction": 0.8225658586309527,
+            "land_own_remaining_org_fraction": 0.8479567851828231,
+            "own_remaining_fraction": 0.9411512750367593,
+            "resource_shortage_unit_days": 0.0,
+            "scenario_id": "enemy180",
+            "trade_civ_days": 984.0
+          },
+          {
+            "armour_deployed": 0,
+            "enemy_remaining_fraction": 0.9485265156471919,
+            "fighter_ic_lost": 488.376445004434,
+            "fighters_produced_and_unassigned": 174,
+            "infantry_deployed": 9,
+            "land_attacker_manpower_lost": 3114.6338028169025,
+            "land_enemy_remaining_org_fraction": 0.8225658586309527,
+            "land_own_remaining_org_fraction": 0.8479567851828231,
+            "own_remaining_fraction": 0.8790189147333447,
+            "resource_shortage_unit_days": 0.0,
+            "scenario_id": "enemy360",
+            "trade_civ_days": 984.0
+          }
+        ]
+      },
+      {
+        "armour_deployed": 0.0,
+        "enemy_remaining_fraction": 0.9485,
+        "fighter_ic_lost": 488.4,
+        "fighters_produced_and_unassigned": 174.0,
+        "force_result": {
+          "demand_log": [],
+          "deployed_forces": 6,
+          "deployment_log": [
+            {
+              "date": "1939-05-19",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.56065352558905,
+              "unit_id": "infantry#1"
+            },
+            {
+              "date": "1939-06-14",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.22801337125702,
+              "unit_id": "infantry#2"
+            },
+            {
+              "date": "1939-07-05",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.48085966109537,
+              "unit_id": "infantry#3"
+            },
+            {
+              "date": "1939-07-24",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.98438378513436,
+              "unit_id": "infantry#4"
+            },
+            {
+              "date": "1939-08-11",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.84488378513436,
+              "unit_id": "infantry#5"
+            },
+            {
+              "date": "1939-08-29",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.70538378513436,
+              "unit_id": "infantry#6"
+            }
+          ],
+          "end_date": "1939-09-03",
+          "final_fielded_manpower": 493620.0,
+          "final_free_manpower": 0.0,
+          "final_mobilized_recruitable_manpower": 736966.5329758052,
+          "final_population": 128289904.12266389,
+          "final_stockpile": {
+            "aircraft-9d10882155e4c275": 174.63541457523124,
+            "fighter_pool": 1179.3382358827564,
+            "infantry_equipment_1": 10340.145934453345
+          },
+          "final_target_recruitable_manpower": 736966.5329758052,
+          "final_training_manpower": 243346.53297580522,
+          "fingerprint": "forceledger-e5b6768f3c8bc1a640bff99f",
+          "initial_population": 121406331.0,
+          "initial_target_recruitable_manpower": 697423.5693,
+          "milestones": [
+            {
+              "date": "1939-05-19",
+              "deployed_forces": 1,
+              "fielded_manpower": 445620.0,
+              "free_manpower": 0.0,
+              "training_manpower": 288113.08013436245
+            },
+            {
+              "date": "1939-06-14",
+              "deployed_forces": 2,
+              "fielded_manpower": 455220.0,
+              "free_manpower": 0.0,
+              "training_manpower": 279297.47177131067
+            },
+            {
+              "date": "1939-07-05",
+              "deployed_forces": 3,
+              "fielded_manpower": 464820.0,
+              "free_manpower": 0.0,
+              "training_manpower": 270331.63098543766
+            },
+            {
+              "date": "1939-07-24",
+              "deployed_forces": 4,
+              "fielded_manpower": 474420.0,
+              "free_manpower": 0.0,
+              "training_manpower": 261305.86585096677
+            },
+            {
+              "date": "1939-08-11",
+              "deployed_forces": 5,
+              "fielded_manpower": 484020.0,
+              "free_manpower": 0.0,
+              "training_manpower": 252250.29157432576
+            },
+            {
+              "date": "1939-08-29",
+              "deployed_forces": 6,
+              "fielded_manpower": 493620.0,
+              "free_manpower": 0.0,
+              "training_manpower": 243195.1201642712
+            }
+          ],
+          "policy_changes": [
+            {
+              "conscription_law": "volunteer_only",
+              "date": "1936-01-01",
+              "effective_recruitable_fraction": 0.015,
+              "mobilization_speed_factor": 0.0
+            }
+          ],
+          "queued_forces": 46,
+          "replacement_equipment_filled": {},
+          "replacement_equipment_outstanding": {},
+          "replacement_manpower_filled": 0.0,
+          "replacement_manpower_outstanding": 0.0,
+          "start_date": "1936-01-01",
+          "status": "CONTINUOUS_MANPOWER_TRAINING_REPLACEMENT_WITH_EXACT_MACRO_FLOW_HANDOFF",
+          "unstarted_forces": 0
+        },
+        "infantry_deployed": 6.0,
+        "land_attacker_manpower_lost": 3113.4,
+        "land_enemy_remaining_org_fraction": 0.8232,
+        "land_own_remaining_org_fraction": 0.8066,
+        "macro_summary": {
+          "end_date": "1939-09-03",
+          "final_civ": 46,
+          "final_dockyards": 19,
+          "final_mil": 22,
+          "minimum_line_resource_factor": 1.0,
+          "resource_shortage_days": 0.0,
+          "resource_shortage_unit_days": 0.0,
+          "start_date": "1939-01-01",
+          "stockpiles": {
+            "aircraft-9d10882155e4c275": 174.63541457523124,
+            "artillery_equipment_1": 463.03332778804065,
+            "fighter_pool": 1179.3382358827564,
+            "infantry_equipment_1": 53940.14593445365,
+            "motorized_equipment_1": 648.2466589032606,
+            "support_equipment_1": 405.1541618145349,
+            "tank-aa52755f020ac42e": 295.73296482812935
+          },
+          "trade_civ_days": 984.0
+        },
+        "own_remaining_fraction": 0.879,
+        "program": {
+          "demand_events": [],
+          "initial_stockpile": {
+            "fighter_pool": 1179.3382358827564,
+            "infantry_equipment_1": 42595.829403646305
+          },
+          "macro_payload": {
+            "construction": [],
+            "consumer_goods_ratio": 0.2,
+            "end_date": "1939-09-03",
+            "fuel_consumption_per_day": 0.0,
+            "oil_for_fuel": 0.0,
+            "production_lines": [
+              {
+                "equipment_id": "aircraft-9d10882155e4c275",
+                "factories": 5,
+                "factory_type": "mil",
+                "line_id": "p5-10-5-fighter-aircraft-9d10882155e4c275",
+                "resources_per_unit": {
+                  "aluminium": 3.0,
+                  "rubber": 1.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 23.2
+              },
+              {
+                "equipment_id": "artillery_equipment_1",
+                "factories": 2,
+                "factory_type": "mil",
+                "line_id": "p5-10-5-inf-1-artillery_equipment_1",
+                "resources_per_unit": {
+                  "steel": 2.0,
+                  "tungsten": 1.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 3.5
+              },
+              {
+                "equipment_id": "infantry_equipment_1",
+                "factories": 6,
+                "factory_type": "mil",
+                "line_id": "p5-10-5-inf-2-infantry_equipment_1",
+                "resources_per_unit": {
+                  "steel": 2.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 0.5
+              },
+              {
+                "equipment_id": "support_equipment_1",
+                "factories": 2,
+                "factory_type": "mil",
+                "line_id": "p5-10-5-inf-3-support_equipment_1",
+                "resources_per_unit": {
+                  "aluminium": 1.0,
+                  "steel": 2.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 4.0
+              },
+              {
+                "equipment_id": "infantry_equipment_1",
+                "factories": 1,
+                "factory_type": "mil",
+                "line_id": "p5-10-5-arm-1-infantry_equipment_1",
+                "resources_per_unit": {
+                  "steel": 2.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 0.5
+              },
+              {
+                "equipment_id": "motorized_equipment_1",
+                "factories": 2,
+                "factory_type": "mil",
+                "line_id": "p5-10-5-arm-2-motorized_equipment_1",
+                "resources_per_unit": {
+                  "rubber": 1.0,
+                  "steel": 1.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 2.5
+              },
+              {
+                "equipment_id": "tank-aa52755f020ac42e",
+                "factories": 2,
+                "factory_type": "mil",
+                "line_id": "p5-10-5-arm-3-tank-aa52755f020ac42e",
+                "resources_per_unit": {
+                  "steel": 1.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 5.48
+              }
+            ],
+            "start_date": "1939-01-01",
+            "stockpiles": {},
+            "trade_imports": [
+              {
+                "civilian_factories": 2,
+                "delivery_factor": 1.0,
+                "end_date": "1939-09-03",
+                "partner": "EXPLICIT_SCENARIO_MARKET",
+                "requested_amount": 16.0,
+                "resource": "aluminium",
+                "start_date": "1939-01-01",
+                "trade_id": "v028-aluminium"
+              },
+              {
+                "civilian_factories": 1,
+                "delivery_factor": 1.0,
+                "end_date": "1939-09-03",
+                "partner": "EXPLICIT_SCENARIO_MARKET",
+                "requested_amount": 8.0,
+                "resource": "tungsten",
+                "start_date": "1939-01-01",
+                "trade_id": "v028-tungsten"
+              },
+              {
+                "civilian_factories": 1,
+                "delivery_factor": 1.0,
+                "end_date": "1939-09-03",
+                "partner": "EXPLICIT_SCENARIO_MARKET",
+                "requested_amount": 8.0,
+                "resource": "rubber",
+                "start_date": "1939-01-01",
+                "trade_id": "v028-rubber"
+              }
+            ]
+          },
+          "metadata": {
+            "armour_mils": 5,
+            "fighter_mils": 5,
+            "infantry_mils": 10,
+            "total_mils": 20
+          },
+          "policy_changes": [],
+          "program_id": "uk-f5-i10-a5",
+          "tracked_equipment_ids": [
+            "aircraft-9d10882155e4c275",
+            "artillery_equipment_1",
+            "infantry_equipment_1",
+            "motorized_equipment_1",
+            "support_equipment_1",
+            "tank-aa52755f020ac42e"
+          ],
+          "training_orders": [
+            {
+              "deployment_training_fraction": 1.0,
+              "equipment_per_force": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower_per_force": 9600.0,
+              "order_id": "infantry",
+              "priority": 0,
+              "quantity": 40,
+              "start_date": "1939-01-01",
+              "training_time_days": 120.0
+            },
+            {
+              "deployment_training_fraction": 1.0,
+              "equipment_per_force": {
+                "infantry_equipment_1": 600.0,
+                "motorized_equipment_1": 210.0,
+                "tank-aa52755f020ac42e": 240.0
+              },
+              "manpower_per_force": 9200.0,
+              "order_id": "light_armour",
+              "priority": 1,
+              "quantity": 12,
+              "start_date": "1939-01-01",
+              "training_time_days": 180.0
+            }
+          ],
+          "unlock_dates": {
+            "aircraft-9d10882155e4c275": "1936-01-01",
+            "artillery_equipment_1": "1936-01-01",
+            "infantry_equipment_1": "1938-12-31",
+            "motorized_equipment_1": "1938-12-31",
+            "support_equipment_1": "1936-01-01",
+            "tank-aa52755f020ac42e": "1938-12-31"
+          }
+        },
+        "program_id": "uk-f5-i10-a5",
+        "resource_shortage_unit_days": 0.0,
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "enemy_remaining_fraction": 0.9485,
+          "fighter_ic_lost": 488.4,
+          "fighters_produced_and_unassigned": 174.0,
+          "infantry_deployed": 6.0,
+          "land_attacker_manpower_lost": 3113.4,
+          "land_enemy_remaining_org_fraction": 0.8232,
+          "land_own_remaining_org_fraction": 0.8066,
+          "own_remaining_fraction": 0.879,
+          "resource_shortage_unit_days": 0.0,
+          "trade_civ_days": 984.0
+        },
+        "trade_civ_days": 984.0,
+        "variants": [
+          {
+            "armour_deployed": 0,
+            "enemy_remaining_fraction": 0.8937693959542099,
+            "fighter_ic_lost": 237.56053293160983,
+            "fighters_produced_and_unassigned": 174,
+            "infantry_deployed": 6,
+            "land_attacker_manpower_lost": 3113.4401408450717,
+            "land_enemy_remaining_org_fraction": 0.8232442901785718,
+            "land_own_remaining_org_fraction": 0.8066186160714287,
+            "own_remaining_fraction": 0.9411512750367593,
+            "resource_shortage_unit_days": 0.0,
+            "scenario_id": "enemy180",
+            "trade_civ_days": 984.0
+          },
+          {
+            "armour_deployed": 0,
+            "enemy_remaining_fraction": 0.9485265156471919,
+            "fighter_ic_lost": 488.376445004434,
+            "fighters_produced_and_unassigned": 174,
+            "infantry_deployed": 6,
+            "land_attacker_manpower_lost": 3113.4401408450717,
+            "land_enemy_remaining_org_fraction": 0.8232442901785718,
+            "land_own_remaining_org_fraction": 0.8066186160714287,
+            "own_remaining_fraction": 0.8790189147333447,
+            "resource_shortage_unit_days": 0.0,
+            "scenario_id": "enemy360",
+            "trade_civ_days": 984.0
+          }
+        ]
+      },
+      {
+        "armour_deployed": 0.0,
+        "enemy_remaining_fraction": 0.8935,
+        "fighter_ic_lost": 475.0,
+        "fighters_produced_and_unassigned": 349.0,
+        "force_result": {
+          "demand_log": [],
+          "deployed_forces": 6,
+          "deployment_log": [
+            {
+              "date": "1939-05-19",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.56065352558905,
+              "unit_id": "infantry#1"
+            },
+            {
+              "date": "1939-06-14",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.22801337125702,
+              "unit_id": "infantry#2"
+            },
+            {
+              "date": "1939-07-05",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.48085966109537,
+              "unit_id": "infantry#3"
+            },
+            {
+              "date": "1939-07-24",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.98438378513436,
+              "unit_id": "infantry#4"
+            },
+            {
+              "date": "1939-08-11",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.84488378513436,
+              "unit_id": "infantry#5"
+            },
+            {
+              "date": "1939-08-29",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.70538378513436,
+              "unit_id": "infantry#6"
+            }
+          ],
+          "end_date": "1939-09-03",
+          "final_fielded_manpower": 493620.0,
+          "final_free_manpower": 0.0,
+          "final_mobilized_recruitable_manpower": 736966.5329758052,
+          "final_population": 128289904.12266389,
+          "final_stockpile": {
+            "aircraft-9d10882155e4c275": 349.2708291504625,
+            "fighter_pool": 1179.3382358827564,
+            "infantry_equipment_1": 15919.529287195166
+          },
+          "final_target_recruitable_manpower": 736966.5329758052,
+          "final_training_manpower": 243346.53297580522,
+          "fingerprint": "forceledger-89523473bb23da43040443aa",
+          "initial_population": 121406331.0,
+          "initial_target_recruitable_manpower": 697423.5693,
+          "milestones": [
+            {
+              "date": "1939-05-19",
+              "deployed_forces": 1,
+              "fielded_manpower": 445620.0,
+              "free_manpower": 0.0,
+              "training_manpower": 288113.08013436245
+            },
+            {
+              "date": "1939-06-14",
+              "deployed_forces": 2,
+              "fielded_manpower": 455220.0,
+              "free_manpower": 0.0,
+              "training_manpower": 279297.47177131067
+            },
+            {
+              "date": "1939-07-05",
+              "deployed_forces": 3,
+              "fielded_manpower": 464820.0,
+              "free_manpower": 0.0,
+              "training_manpower": 270331.63098543766
+            },
+            {
+              "date": "1939-07-24",
+              "deployed_forces": 4,
+              "fielded_manpower": 474420.0,
+              "free_manpower": 0.0,
+              "training_manpower": 261305.86585096677
+            },
+            {
+              "date": "1939-08-11",
+              "deployed_forces": 5,
+              "fielded_manpower": 484020.0,
+              "free_manpower": 0.0,
+              "training_manpower": 252250.29157432576
+            },
+            {
+              "date": "1939-08-29",
+              "deployed_forces": 6,
+              "fielded_manpower": 493620.0,
+              "free_manpower": 0.0,
+              "training_manpower": 243195.1201642712
+            }
+          ],
+          "policy_changes": [
+            {
+              "conscription_law": "volunteer_only",
+              "date": "1936-01-01",
+              "effective_recruitable_fraction": 0.015,
+              "mobilization_speed_factor": 0.0
+            }
+          ],
+          "queued_forces": 34,
+          "replacement_equipment_filled": {},
+          "replacement_equipment_outstanding": {},
+          "replacement_manpower_filled": 0.0,
+          "replacement_manpower_outstanding": 0.0,
+          "start_date": "1936-01-01",
+          "status": "CONTINUOUS_MANPOWER_TRAINING_REPLACEMENT_WITH_EXACT_MACRO_FLOW_HANDOFF",
+          "unstarted_forces": 0
+        },
+        "infantry_deployed": 6.0,
+        "land_attacker_manpower_lost": 3113.4,
+        "land_enemy_remaining_org_fraction": 0.8232,
+        "land_own_remaining_org_fraction": 0.8066,
+        "macro_summary": {
+          "end_date": "1939-09-03",
+          "final_civ": 46,
+          "final_dockyards": 19,
+          "final_mil": 22,
+          "minimum_line_resource_factor": 1.0,
+          "resource_shortage_days": 0.0,
+          "resource_shortage_unit_days": 0.0,
+          "start_date": "1939-01-01",
+          "stockpiles": {
+            "aircraft-9d10882155e4c275": 349.2708291504625,
+            "artillery_equipment_1": 463.03332778804065,
+            "fighter_pool": 1179.3382358827564,
+            "infantry_equipment_1": 52319.529287195466,
+            "support_equipment_1": 405.1541618145349
+          },
+          "trade_civ_days": 984.0
+        },
+        "own_remaining_fraction": 0.9413,
+        "program": {
+          "demand_events": [],
+          "initial_stockpile": {
+            "fighter_pool": 1179.3382358827564,
+            "infantry_equipment_1": 42595.829403646305
+          },
+          "macro_payload": {
+            "construction": [],
+            "consumer_goods_ratio": 0.2,
+            "end_date": "1939-09-03",
+            "fuel_consumption_per_day": 0.0,
+            "oil_for_fuel": 0.0,
+            "production_lines": [
+              {
+                "equipment_id": "aircraft-9d10882155e4c275",
+                "factories": 10,
+                "factory_type": "mil",
+                "line_id": "p10-10-0-fighter-aircraft-9d10882155e4c275",
+                "resources_per_unit": {
+                  "aluminium": 3.0,
+                  "rubber": 1.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 23.2
+              },
+              {
+                "equipment_id": "artillery_equipment_1",
+                "factories": 2,
+                "factory_type": "mil",
+                "line_id": "p10-10-0-inf-1-artillery_equipment_1",
+                "resources_per_unit": {
+                  "steel": 2.0,
+                  "tungsten": 1.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 3.5
+              },
+              {
+                "equipment_id": "infantry_equipment_1",
+                "factories": 6,
+                "factory_type": "mil",
+                "line_id": "p10-10-0-inf-2-infantry_equipment_1",
+                "resources_per_unit": {
+                  "steel": 2.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 0.5
+              },
+              {
+                "equipment_id": "support_equipment_1",
+                "factories": 2,
+                "factory_type": "mil",
+                "line_id": "p10-10-0-inf-3-support_equipment_1",
+                "resources_per_unit": {
+                  "aluminium": 1.0,
+                  "steel": 2.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 4.0
+              }
+            ],
+            "start_date": "1939-01-01",
+            "stockpiles": {},
+            "trade_imports": [
+              {
+                "civilian_factories": 2,
+                "delivery_factor": 1.0,
+                "end_date": "1939-09-03",
+                "partner": "EXPLICIT_SCENARIO_MARKET",
+                "requested_amount": 16.0,
+                "resource": "aluminium",
+                "start_date": "1939-01-01",
+                "trade_id": "v028-aluminium"
+              },
+              {
+                "civilian_factories": 1,
+                "delivery_factor": 1.0,
+                "end_date": "1939-09-03",
+                "partner": "EXPLICIT_SCENARIO_MARKET",
+                "requested_amount": 8.0,
+                "resource": "tungsten",
+                "start_date": "1939-01-01",
+                "trade_id": "v028-tungsten"
+              },
+              {
+                "civilian_factories": 1,
+                "delivery_factor": 1.0,
+                "end_date": "1939-09-03",
+                "partner": "EXPLICIT_SCENARIO_MARKET",
+                "requested_amount": 8.0,
+                "resource": "rubber",
+                "start_date": "1939-01-01",
+                "trade_id": "v028-rubber"
+              }
+            ]
+          },
+          "metadata": {
+            "armour_mils": 0,
+            "fighter_mils": 10,
+            "infantry_mils": 10,
+            "total_mils": 20
+          },
+          "policy_changes": [],
+          "program_id": "uk-f10-i10-a0",
+          "tracked_equipment_ids": [
+            "aircraft-9d10882155e4c275",
+            "artillery_equipment_1",
+            "infantry_equipment_1",
+            "support_equipment_1"
+          ],
+          "training_orders": [
+            {
+              "deployment_training_fraction": 1.0,
+              "equipment_per_force": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower_per_force": 9600.0,
+              "order_id": "infantry",
+              "priority": 0,
+              "quantity": 40,
+              "start_date": "1939-01-01",
+              "training_time_days": 120.0
+            }
+          ],
+          "unlock_dates": {
+            "aircraft-9d10882155e4c275": "1936-01-01",
+            "artillery_equipment_1": "1936-01-01",
+            "infantry_equipment_1": "1938-12-31",
+            "motorized_equipment_1": "1938-12-31",
+            "support_equipment_1": "1936-01-01",
+            "tank-aa52755f020ac42e": "1938-12-31"
+          }
+        },
+        "program_id": "uk-f10-i10-a0",
+        "resource_shortage_unit_days": 0.0,
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "enemy_remaining_fraction": 0.8935,
+          "fighter_ic_lost": 475.0,
+          "fighters_produced_and_unassigned": 349.0,
+          "infantry_deployed": 6.0,
+          "land_attacker_manpower_lost": 3113.4,
+          "land_enemy_remaining_org_fraction": 0.8232,
+          "land_own_remaining_org_fraction": 0.8066,
+          "own_remaining_fraction": 0.9413,
+          "resource_shortage_unit_days": 0.0,
+          "trade_civ_days": 984.0
+        },
+        "trade_civ_days": 984.0,
+        "variants": [
+          {
+            "armour_deployed": 0,
+            "enemy_remaining_fraction": 0.7836257643878668,
+            "fighter_ic_lost": 224.2289734505033,
+            "fighters_produced_and_unassigned": 349,
+            "infantry_deployed": 6,
+            "land_attacker_manpower_lost": 3113.4401408450717,
+            "land_enemy_remaining_org_fraction": 0.8232442901785718,
+            "land_own_remaining_org_fraction": 0.8066186160714287,
+            "own_remaining_fraction": 0.9723064700313082,
+            "resource_shortage_unit_days": 0.0,
+            "scenario_id": "enemy180",
+            "trade_civ_days": 984.0
+          },
+          {
+            "armour_deployed": 0,
+            "enemy_remaining_fraction": 0.8934546998640204,
+            "fighter_ic_lost": 475.04488552332754,
+            "fighters_produced_and_unassigned": 349,
+            "infantry_deployed": 6,
+            "land_attacker_manpower_lost": 3113.4401408450717,
+            "land_enemy_remaining_org_fraction": 0.8232442901785718,
+            "land_own_remaining_org_fraction": 0.8066186160714287,
+            "own_remaining_fraction": 0.9413293047224426,
+            "resource_shortage_unit_days": 0.0,
+            "scenario_id": "enemy360",
+            "trade_civ_days": 984.0
+          }
+        ]
+      },
+      {
+        "armour_deployed": 0.0,
+        "enemy_remaining_fraction": 0.8935,
+        "fighter_ic_lost": 475.0,
+        "fighters_produced_and_unassigned": 349.0,
+        "force_result": {
+          "demand_log": [],
+          "deployed_forces": 3,
+          "deployment_log": [
+            {
+              "date": "1939-06-01",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.39433344842304,
+              "unit_id": "infantry#1"
+            },
+            {
+              "date": "1939-07-14",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.23262172311487,
+              "unit_id": "infantry#2"
+            },
+            {
+              "date": "1939-08-20",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.77513378513439,
+              "unit_id": "infantry#3"
+            }
+          ],
+          "end_date": "1939-09-03",
+          "final_fielded_manpower": 464820.0,
+          "final_free_manpower": 0.0,
+          "final_mobilized_recruitable_manpower": 736966.5329758052,
+          "final_population": 128289904.12266389,
+          "final_stockpile": {
+            "aircraft-9d10882155e4c275": 349.2708291504625,
+            "fighter_pool": 1179.3382358827564,
+            "infantry_equipment_1": 5478.295992678874
+          },
+          "final_target_recruitable_manpower": 736966.5329758052,
+          "final_training_manpower": 272146.5329758052,
+          "fingerprint": "forceledger-f32955427e4c859ca6e91409",
+          "initial_population": 121406331.0,
+          "initial_target_recruitable_manpower": 697423.5693,
+          "milestones": [
+            {
+              "date": "1939-06-01",
+              "deployed_forces": 1,
+              "fielded_manpower": 445620.0,
+              "free_manpower": 0.0,
+              "training_manpower": 288505.1711903552
+            },
+            {
+              "date": "1939-07-14",
+              "deployed_forces": 2,
+              "fielded_manpower": 455220.0,
+              "free_manpower": 0.0,
+              "training_manpower": 280203.5810842628
+            },
+            {
+              "date": "1939-08-20",
+              "deployed_forces": 3,
+              "fielded_manpower": 464820.0,
+              "free_manpower": 0.0,
+              "training_manpower": 271722.655492348
+            }
+          ],
+          "policy_changes": [
+            {
+              "conscription_law": "volunteer_only",
+              "date": "1936-01-01",
+              "effective_recruitable_fraction": 0.015,
+              "mobilization_speed_factor": 0.0
+            }
+          ],
+          "queued_forces": 49,
+          "replacement_equipment_filled": {},
+          "replacement_equipment_outstanding": {},
+          "replacement_manpower_filled": 0.0,
+          "replacement_manpower_outstanding": 0.0,
+          "start_date": "1936-01-01",
+          "status": "CONTINUOUS_MANPOWER_TRAINING_REPLACEMENT_WITH_EXACT_MACRO_FLOW_HANDOFF",
+          "unstarted_forces": 0
+        },
+        "infantry_deployed": 3.0,
+        "land_attacker_manpower_lost": 3150.8,
+        "land_enemy_remaining_org_fraction": 0.8264,
+        "land_own_remaining_org_fraction": 0.7309,
+        "macro_summary": {
+          "end_date": "1939-09-03",
+          "final_civ": 46,
+          "final_dockyards": 19,
+          "final_mil": 22,
+          "minimum_line_resource_factor": 1.0,
+          "resource_shortage_days": 0.0,
+          "resource_shortage_unit_days": 0.0,
+          "start_date": "1939-01-01",
+          "stockpiles": {
+            "aircraft-9d10882155e4c275": 349.2708291504625,
+            "artillery_equipment_1": 231.51666389402033,
+            "fighter_pool": 1179.3382358827564,
+            "infantry_equipment_1": 49078.29599267906,
+            "motorized_equipment_1": 648.2466589032606,
+            "support_equipment_1": 202.57708090726746,
+            "tank-aa52755f020ac42e": 295.73296482812935
+          },
+          "trade_civ_days": 984.0
+        },
+        "own_remaining_fraction": 0.9413,
+        "program": {
+          "demand_events": [],
+          "initial_stockpile": {
+            "fighter_pool": 1179.3382358827564,
+            "infantry_equipment_1": 42595.829403646305
+          },
+          "macro_payload": {
+            "construction": [],
+            "consumer_goods_ratio": 0.2,
+            "end_date": "1939-09-03",
+            "fuel_consumption_per_day": 0.0,
+            "oil_for_fuel": 0.0,
+            "production_lines": [
+              {
+                "equipment_id": "aircraft-9d10882155e4c275",
+                "factories": 10,
+                "factory_type": "mil",
+                "line_id": "p10-5-5-fighter-aircraft-9d10882155e4c275",
+                "resources_per_unit": {
+                  "aluminium": 3.0,
+                  "rubber": 1.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 23.2
+              },
+              {
+                "equipment_id": "artillery_equipment_1",
+                "factories": 1,
+                "factory_type": "mil",
+                "line_id": "p10-5-5-inf-1-artillery_equipment_1",
+                "resources_per_unit": {
+                  "steel": 2.0,
+                  "tungsten": 1.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 3.5
+              },
+              {
+                "equipment_id": "infantry_equipment_1",
+                "factories": 3,
+                "factory_type": "mil",
+                "line_id": "p10-5-5-inf-2-infantry_equipment_1",
+                "resources_per_unit": {
+                  "steel": 2.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 0.5
+              },
+              {
+                "equipment_id": "support_equipment_1",
+                "factories": 1,
+                "factory_type": "mil",
+                "line_id": "p10-5-5-inf-3-support_equipment_1",
+                "resources_per_unit": {
+                  "aluminium": 1.0,
+                  "steel": 2.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 4.0
+              },
+              {
+                "equipment_id": "infantry_equipment_1",
+                "factories": 1,
+                "factory_type": "mil",
+                "line_id": "p10-5-5-arm-1-infantry_equipment_1",
+                "resources_per_unit": {
+                  "steel": 2.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 0.5
+              },
+              {
+                "equipment_id": "motorized_equipment_1",
+                "factories": 2,
+                "factory_type": "mil",
+                "line_id": "p10-5-5-arm-2-motorized_equipment_1",
+                "resources_per_unit": {
+                  "rubber": 1.0,
+                  "steel": 1.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 2.5
+              },
+              {
+                "equipment_id": "tank-aa52755f020ac42e",
+                "factories": 2,
+                "factory_type": "mil",
+                "line_id": "p10-5-5-arm-3-tank-aa52755f020ac42e",
+                "resources_per_unit": {
+                  "steel": 1.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 5.48
+              }
+            ],
+            "start_date": "1939-01-01",
+            "stockpiles": {},
+            "trade_imports": [
+              {
+                "civilian_factories": 2,
+                "delivery_factor": 1.0,
+                "end_date": "1939-09-03",
+                "partner": "EXPLICIT_SCENARIO_MARKET",
+                "requested_amount": 16.0,
+                "resource": "aluminium",
+                "start_date": "1939-01-01",
+                "trade_id": "v028-aluminium"
+              },
+              {
+                "civilian_factories": 1,
+                "delivery_factor": 1.0,
+                "end_date": "1939-09-03",
+                "partner": "EXPLICIT_SCENARIO_MARKET",
+                "requested_amount": 8.0,
+                "resource": "tungsten",
+                "start_date": "1939-01-01",
+                "trade_id": "v028-tungsten"
+              },
+              {
+                "civilian_factories": 1,
+                "delivery_factor": 1.0,
+                "end_date": "1939-09-03",
+                "partner": "EXPLICIT_SCENARIO_MARKET",
+                "requested_amount": 8.0,
+                "resource": "rubber",
+                "start_date": "1939-01-01",
+                "trade_id": "v028-rubber"
+              }
+            ]
+          },
+          "metadata": {
+            "armour_mils": 5,
+            "fighter_mils": 10,
+            "infantry_mils": 5,
+            "total_mils": 20
+          },
+          "policy_changes": [],
+          "program_id": "uk-f10-i5-a5",
+          "tracked_equipment_ids": [
+            "aircraft-9d10882155e4c275",
+            "artillery_equipment_1",
+            "infantry_equipment_1",
+            "motorized_equipment_1",
+            "support_equipment_1",
+            "tank-aa52755f020ac42e"
+          ],
+          "training_orders": [
+            {
+              "deployment_training_fraction": 1.0,
+              "equipment_per_force": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower_per_force": 9600.0,
+              "order_id": "infantry",
+              "priority": 0,
+              "quantity": 40,
+              "start_date": "1939-01-01",
+              "training_time_days": 120.0
+            },
+            {
+              "deployment_training_fraction": 1.0,
+              "equipment_per_force": {
+                "infantry_equipment_1": 600.0,
+                "motorized_equipment_1": 210.0,
+                "tank-aa52755f020ac42e": 240.0
+              },
+              "manpower_per_force": 9200.0,
+              "order_id": "light_armour",
+              "priority": 1,
+              "quantity": 12,
+              "start_date": "1939-01-01",
+              "training_time_days": 180.0
+            }
+          ],
+          "unlock_dates": {
+            "aircraft-9d10882155e4c275": "1936-01-01",
+            "artillery_equipment_1": "1936-01-01",
+            "infantry_equipment_1": "1938-12-31",
+            "motorized_equipment_1": "1938-12-31",
+            "support_equipment_1": "1936-01-01",
+            "tank-aa52755f020ac42e": "1938-12-31"
+          }
+        },
+        "program_id": "uk-f10-i5-a5",
+        "resource_shortage_unit_days": 0.0,
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "enemy_remaining_fraction": 0.8935,
+          "fighter_ic_lost": 475.0,
+          "fighters_produced_and_unassigned": 349.0,
+          "infantry_deployed": 3.0,
+          "land_attacker_manpower_lost": 3150.8,
+          "land_enemy_remaining_org_fraction": 0.8264,
+          "land_own_remaining_org_fraction": 0.7309,
+          "own_remaining_fraction": 0.9413,
+          "resource_shortage_unit_days": 0.0,
+          "trade_civ_days": 984.0
+        },
+        "trade_civ_days": 984.0,
+        "variants": [
+          {
+            "armour_deployed": 0,
+            "enemy_remaining_fraction": 0.7836257643878668,
+            "fighter_ic_lost": 224.2289734505033,
+            "fighters_produced_and_unassigned": 349,
+            "infantry_deployed": 3,
+            "land_attacker_manpower_lost": 3150.7922535211273,
+            "land_enemy_remaining_org_fraction": 0.8264282336309527,
+            "land_own_remaining_org_fraction": 0.7309085202752978,
+            "own_remaining_fraction": 0.9723064700313082,
+            "resource_shortage_unit_days": 0.0,
+            "scenario_id": "enemy180",
+            "trade_civ_days": 984.0
+          },
+          {
+            "armour_deployed": 0,
+            "enemy_remaining_fraction": 0.8934546998640204,
+            "fighter_ic_lost": 475.04488552332754,
+            "fighters_produced_and_unassigned": 349,
+            "infantry_deployed": 3,
+            "land_attacker_manpower_lost": 3150.7922535211273,
+            "land_enemy_remaining_org_fraction": 0.8264282336309527,
+            "land_own_remaining_org_fraction": 0.7309085202752978,
+            "own_remaining_fraction": 0.9413293047224426,
+            "resource_shortage_unit_days": 0.0,
+            "scenario_id": "enemy360",
+            "trade_civ_days": 984.0
+          }
+        ]
+      },
+      {
+        "armour_deployed": 0.0,
+        "enemy_remaining_fraction": 0.8557,
+        "fighter_ic_lost": 465.9,
+        "fighters_produced_and_unassigned": 469.0,
+        "force_result": {
+          "demand_log": [],
+          "deployed_forces": 3,
+          "deployment_log": [
+            {
+              "date": "1939-06-02",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.13559136675173,
+              "unit_id": "infantry#1"
+            },
+            {
+              "date": "1939-07-17",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.31048016797345,
+              "unit_id": "infantry#2"
+            },
+            {
+              "date": "1939-08-25",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.99954040675968,
+              "unit_id": "infantry#3"
+            }
+          ],
+          "end_date": "1939-09-03",
+          "final_fielded_manpower": 464820.0,
+          "final_free_manpower": 0.0,
+          "final_mobilized_recruitable_manpower": 736966.5329758052,
+          "final_population": 128289904.12266389,
+          "final_stockpile": {
+            "aircraft-9d10882155e4c275": 469.5073120855105,
+            "fighter_pool": 1179.3382358827564,
+            "infantry_equipment_1": 11057.679345420782
+          },
+          "final_target_recruitable_manpower": 736966.5329758052,
+          "final_training_manpower": 272146.5329758052,
+          "fingerprint": "forceledger-4af72c415480e35b40b6cab4",
+          "initial_population": 121406331.0,
+          "initial_target_recruitable_manpower": 697423.5693,
+          "milestones": [
+            {
+              "date": "1939-06-02",
+              "deployed_forces": 1,
+              "fielded_manpower": 445620.0,
+              "free_manpower": 0.0,
+              "training_manpower": 288535.34071793826
+            },
+            {
+              "date": "1939-07-17",
+              "deployed_forces": 2,
+              "fielded_manpower": 455220.0,
+              "free_manpower": 0.0,
+              "training_manpower": 280294.25347110466
+            },
+            {
+              "date": "1939-08-25",
+              "deployed_forces": 3,
+              "fielded_manpower": 464820.0,
+              "free_manpower": 0.0,
+              "training_manpower": 271874.01231338887
+            }
+          ],
+          "policy_changes": [
+            {
+              "conscription_law": "volunteer_only",
+              "date": "1936-01-01",
+              "effective_recruitable_fraction": 0.015,
+              "mobilization_speed_factor": 0.0
+            }
+          ],
+          "queued_forces": 37,
+          "replacement_equipment_filled": {},
+          "replacement_equipment_outstanding": {},
+          "replacement_manpower_filled": 0.0,
+          "replacement_manpower_outstanding": 0.0,
+          "start_date": "1936-01-01",
+          "status": "CONTINUOUS_MANPOWER_TRAINING_REPLACEMENT_WITH_EXACT_MACRO_FLOW_HANDOFF",
+          "unstarted_forces": 0
+        },
+        "infantry_deployed": 3.0,
+        "land_attacker_manpower_lost": 3150.8,
+        "land_enemy_remaining_org_fraction": 0.8264,
+        "land_own_remaining_org_fraction": 0.7309,
+        "macro_summary": {
+          "end_date": "1939-09-03",
+          "final_civ": 46,
+          "final_dockyards": 19,
+          "final_mil": 22,
+          "minimum_line_resource_factor": 0.8961666666666666,
+          "resource_shortage_days": 246.0,
+          "resource_shortage_unit_days": 1778.580000000004,
+          "start_date": "1939-01-01",
+          "stockpiles": {
+            "aircraft-9d10882155e4c275": 469.5073120855105,
+            "artillery_equipment_1": 231.51666389402033,
+            "fighter_pool": 1179.3382358827564,
+            "infantry_equipment_1": 47457.679345420875,
+            "support_equipment_1": 192.44822686190471
+          },
+          "trade_civ_days": 984.0
+        },
+        "own_remaining_fraction": 0.9572,
+        "program": {
+          "demand_events": [],
+          "initial_stockpile": {
+            "fighter_pool": 1179.3382358827564,
+            "infantry_equipment_1": 42595.829403646305
+          },
+          "macro_payload": {
+            "construction": [],
+            "consumer_goods_ratio": 0.2,
+            "end_date": "1939-09-03",
+            "fuel_consumption_per_day": 0.0,
+            "oil_for_fuel": 0.0,
+            "production_lines": [
+              {
+                "equipment_id": "aircraft-9d10882155e4c275",
+                "factories": 15,
+                "factory_type": "mil",
+                "line_id": "p15-5-0-fighter-aircraft-9d10882155e4c275",
+                "resources_per_unit": {
+                  "aluminium": 3.0,
+                  "rubber": 1.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 23.2
+              },
+              {
+                "equipment_id": "artillery_equipment_1",
+                "factories": 1,
+                "factory_type": "mil",
+                "line_id": "p15-5-0-inf-1-artillery_equipment_1",
+                "resources_per_unit": {
+                  "steel": 2.0,
+                  "tungsten": 1.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 3.5
+              },
+              {
+                "equipment_id": "infantry_equipment_1",
+                "factories": 3,
+                "factory_type": "mil",
+                "line_id": "p15-5-0-inf-2-infantry_equipment_1",
+                "resources_per_unit": {
+                  "steel": 2.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 0.5
+              },
+              {
+                "equipment_id": "support_equipment_1",
+                "factories": 1,
+                "factory_type": "mil",
+                "line_id": "p15-5-0-inf-3-support_equipment_1",
+                "resources_per_unit": {
+                  "aluminium": 1.0,
+                  "steel": 2.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 4.0
+              }
+            ],
+            "start_date": "1939-01-01",
+            "stockpiles": {},
+            "trade_imports": [
+              {
+                "civilian_factories": 2,
+                "delivery_factor": 1.0,
+                "end_date": "1939-09-03",
+                "partner": "EXPLICIT_SCENARIO_MARKET",
+                "requested_amount": 16.0,
+                "resource": "aluminium",
+                "start_date": "1939-01-01",
+                "trade_id": "v028-aluminium"
+              },
+              {
+                "civilian_factories": 1,
+                "delivery_factor": 1.0,
+                "end_date": "1939-09-03",
+                "partner": "EXPLICIT_SCENARIO_MARKET",
+                "requested_amount": 8.0,
+                "resource": "tungsten",
+                "start_date": "1939-01-01",
+                "trade_id": "v028-tungsten"
+              },
+              {
+                "civilian_factories": 1,
+                "delivery_factor": 1.0,
+                "end_date": "1939-09-03",
+                "partner": "EXPLICIT_SCENARIO_MARKET",
+                "requested_amount": 8.0,
+                "resource": "rubber",
+                "start_date": "1939-01-01",
+                "trade_id": "v028-rubber"
+              }
+            ]
+          },
+          "metadata": {
+            "armour_mils": 0,
+            "fighter_mils": 15,
+            "infantry_mils": 5,
+            "total_mils": 20
+          },
+          "policy_changes": [],
+          "program_id": "uk-f15-i5-a0",
+          "tracked_equipment_ids": [
+            "aircraft-9d10882155e4c275",
+            "artillery_equipment_1",
+            "infantry_equipment_1",
+            "support_equipment_1"
+          ],
+          "training_orders": [
+            {
+              "deployment_training_fraction": 1.0,
+              "equipment_per_force": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower_per_force": 9600.0,
+              "order_id": "infantry",
+              "priority": 0,
+              "quantity": 40,
+              "start_date": "1939-01-01",
+              "training_time_days": 120.0
+            }
+          ],
+          "unlock_dates": {
+            "aircraft-9d10882155e4c275": "1936-01-01",
+            "artillery_equipment_1": "1936-01-01",
+            "infantry_equipment_1": "1938-12-31",
+            "motorized_equipment_1": "1938-12-31",
+            "support_equipment_1": "1936-01-01",
+            "tank-aa52755f020ac42e": "1938-12-31"
+          }
+        },
+        "program_id": "uk-f15-i5-a0",
+        "resource_shortage_unit_days": 1778.58,
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "enemy_remaining_fraction": 0.8557,
+          "fighter_ic_lost": 465.9,
+          "fighters_produced_and_unassigned": 469.0,
+          "infantry_deployed": 3.0,
+          "land_attacker_manpower_lost": 3150.8,
+          "land_enemy_remaining_org_fraction": 0.8264,
+          "land_own_remaining_org_fraction": 0.7309,
+          "own_remaining_fraction": 0.9572,
+          "resource_shortage_unit_days": 1778.58,
+          "trade_civ_days": 984.0
+        },
+        "trade_civ_days": 984.0,
+        "variants": [
+          {
+            "armour_deployed": 0,
+            "enemy_remaining_fraction": 0.761201558211693,
+            "fighter_ic_lost": 220.28325445283204,
+            "fighters_produced_and_unassigned": 469,
+            "infantry_deployed": 3,
+            "land_attacker_manpower_lost": 3150.7922535211273,
+            "land_enemy_remaining_org_fraction": 0.8264282336309527,
+            "land_own_remaining_org_fraction": 0.7309085202752978,
+            "own_remaining_fraction": 0.9797548659608822,
+            "resource_shortage_unit_days": 1778.580000000004,
+            "scenario_id": "enemy180",
+            "trade_civ_days": 984.0
+          },
+          {
+            "armour_deployed": 0,
+            "enemy_remaining_fraction": 0.8556911690412741,
+            "fighter_ic_lost": 465.90324473628306,
+            "fighters_produced_and_unassigned": 469,
+            "infantry_deployed": 3,
+            "land_attacker_manpower_lost": 3150.7922535211273,
+            "land_enemy_remaining_org_fraction": 0.8264282336309527,
+            "land_own_remaining_org_fraction": 0.7309085202752978,
+            "own_remaining_fraction": 0.9571811590382799,
+            "resource_shortage_unit_days": 1778.580000000004,
+            "scenario_id": "enemy360",
+            "trade_civ_days": 984.0
+          }
+        ]
+      },
+      {
+        "armour_deployed": 0.0,
+        "enemy_remaining_fraction": 0.9485,
+        "fighter_ic_lost": 488.4,
+        "fighters_produced_and_unassigned": 174.0,
+        "force_result": {
+          "demand_log": [],
+          "deployed_forces": 3,
+          "deployment_log": [
+            {
+              "date": "1939-06-01",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.39433344842304,
+              "unit_id": "infantry#1"
+            },
+            {
+              "date": "1939-07-14",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.23262172311487,
+              "unit_id": "infantry#2"
+            },
+            {
+              "date": "1939-08-20",
+              "equipment": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower": 9600.0,
+              "order_id": "infantry",
+              "training_progress_days": 120.77513378513439,
+              "unit_id": "infantry#3"
+            }
+          ],
+          "end_date": "1939-09-03",
+          "final_fielded_manpower": 464820.0,
+          "final_free_manpower": 0.0,
+          "final_mobilized_recruitable_manpower": 736966.5329758052,
+          "final_population": 128289904.12266389,
+          "final_stockpile": {
+            "aircraft-9d10882155e4c275": 174.63541457523124,
+            "fighter_pool": 1179.3382358827564,
+            "infantry_equipment_1": 7098.912639937057
+          },
+          "final_target_recruitable_manpower": 736966.5329758052,
+          "final_training_manpower": 272146.5329758052,
+          "fingerprint": "forceledger-c12e59943aea99e5fbaafec1",
+          "initial_population": 121406331.0,
+          "initial_target_recruitable_manpower": 697423.5693,
+          "milestones": [
+            {
+              "date": "1939-06-01",
+              "deployed_forces": 1,
+              "fielded_manpower": 445620.0,
+              "free_manpower": 0.0,
+              "training_manpower": 288505.1711903552
+            },
+            {
+              "date": "1939-07-14",
+              "deployed_forces": 2,
+              "fielded_manpower": 455220.0,
+              "free_manpower": 0.0,
+              "training_manpower": 280203.5810842628
+            },
+            {
+              "date": "1939-08-20",
+              "deployed_forces": 3,
+              "fielded_manpower": 464820.0,
+              "free_manpower": 0.0,
+              "training_manpower": 271722.655492348
+            }
+          ],
+          "policy_changes": [
+            {
+              "conscription_law": "volunteer_only",
+              "date": "1936-01-01",
+              "effective_recruitable_fraction": 0.015,
+              "mobilization_speed_factor": 0.0
+            }
+          ],
+          "queued_forces": 49,
+          "replacement_equipment_filled": {},
+          "replacement_equipment_outstanding": {},
+          "replacement_manpower_filled": 0.0,
+          "replacement_manpower_outstanding": 0.0,
+          "start_date": "1936-01-01",
+          "status": "CONTINUOUS_MANPOWER_TRAINING_REPLACEMENT_WITH_EXACT_MACRO_FLOW_HANDOFF",
+          "unstarted_forces": 0
+        },
+        "infantry_deployed": 3.0,
+        "land_attacker_manpower_lost": 3150.8,
+        "land_enemy_remaining_org_fraction": 0.8264,
+        "land_own_remaining_org_fraction": 0.7309,
+        "macro_summary": {
+          "end_date": "1939-09-03",
+          "final_civ": 46,
+          "final_dockyards": 19,
+          "final_mil": 22,
+          "minimum_line_resource_factor": 1.0,
+          "resource_shortage_days": 0.0,
+          "resource_shortage_unit_days": 0.0,
+          "start_date": "1939-01-01",
+          "stockpiles": {
+            "aircraft-9d10882155e4c275": 174.63541457523124,
+            "artillery_equipment_1": 231.51666389402033,
+            "fighter_pool": 1179.3382358827564,
+            "infantry_equipment_1": 50698.91263993732,
+            "motorized_equipment_1": 972.3699883548849,
+            "support_equipment_1": 202.57708090726746,
+            "tank-aa52755f020ac42e": 739.3324120703212
+          },
+          "trade_civ_days": 984.0
+        },
+        "own_remaining_fraction": 0.879,
+        "program": {
+          "demand_events": [],
+          "initial_stockpile": {
+            "fighter_pool": 1179.3382358827564,
+            "infantry_equipment_1": 42595.829403646305
+          },
+          "macro_payload": {
+            "construction": [],
+            "consumer_goods_ratio": 0.2,
+            "end_date": "1939-09-03",
+            "fuel_consumption_per_day": 0.0,
+            "oil_for_fuel": 0.0,
+            "production_lines": [
+              {
+                "equipment_id": "aircraft-9d10882155e4c275",
+                "factories": 5,
+                "factory_type": "mil",
+                "line_id": "p5-5-10-fighter-aircraft-9d10882155e4c275",
+                "resources_per_unit": {
+                  "aluminium": 3.0,
+                  "rubber": 1.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 23.2
+              },
+              {
+                "equipment_id": "artillery_equipment_1",
+                "factories": 1,
+                "factory_type": "mil",
+                "line_id": "p5-5-10-inf-1-artillery_equipment_1",
+                "resources_per_unit": {
+                  "steel": 2.0,
+                  "tungsten": 1.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 3.5
+              },
+              {
+                "equipment_id": "infantry_equipment_1",
+                "factories": 3,
+                "factory_type": "mil",
+                "line_id": "p5-5-10-inf-2-infantry_equipment_1",
+                "resources_per_unit": {
+                  "steel": 2.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 0.5
+              },
+              {
+                "equipment_id": "support_equipment_1",
+                "factories": 1,
+                "factory_type": "mil",
+                "line_id": "p5-5-10-inf-3-support_equipment_1",
+                "resources_per_unit": {
+                  "aluminium": 1.0,
+                  "steel": 2.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 4.0
+              },
+              {
+                "equipment_id": "infantry_equipment_1",
+                "factories": 2,
+                "factory_type": "mil",
+                "line_id": "p5-5-10-arm-1-infantry_equipment_1",
+                "resources_per_unit": {
+                  "steel": 2.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 0.5
+              },
+              {
+                "equipment_id": "motorized_equipment_1",
+                "factories": 3,
+                "factory_type": "mil",
+                "line_id": "p5-5-10-arm-2-motorized_equipment_1",
+                "resources_per_unit": {
+                  "rubber": 1.0,
+                  "steel": 1.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 2.5
+              },
+              {
+                "equipment_id": "tank-aa52755f020ac42e",
+                "factories": 5,
+                "factory_type": "mil",
+                "line_id": "p5-5-10-arm-3-tank-aa52755f020ac42e",
+                "resources_per_unit": {
+                  "steel": 1.0
+                },
+                "start_date": "1939-01-01",
+                "unit_ic": 5.48
+              }
+            ],
+            "start_date": "1939-01-01",
+            "stockpiles": {},
+            "trade_imports": [
+              {
+                "civilian_factories": 2,
+                "delivery_factor": 1.0,
+                "end_date": "1939-09-03",
+                "partner": "EXPLICIT_SCENARIO_MARKET",
+                "requested_amount": 16.0,
+                "resource": "aluminium",
+                "start_date": "1939-01-01",
+                "trade_id": "v028-aluminium"
+              },
+              {
+                "civilian_factories": 1,
+                "delivery_factor": 1.0,
+                "end_date": "1939-09-03",
+                "partner": "EXPLICIT_SCENARIO_MARKET",
+                "requested_amount": 8.0,
+                "resource": "tungsten",
+                "start_date": "1939-01-01",
+                "trade_id": "v028-tungsten"
+              },
+              {
+                "civilian_factories": 1,
+                "delivery_factor": 1.0,
+                "end_date": "1939-09-03",
+                "partner": "EXPLICIT_SCENARIO_MARKET",
+                "requested_amount": 8.0,
+                "resource": "rubber",
+                "start_date": "1939-01-01",
+                "trade_id": "v028-rubber"
+              }
+            ]
+          },
+          "metadata": {
+            "armour_mils": 10,
+            "fighter_mils": 5,
+            "infantry_mils": 5,
+            "total_mils": 20
+          },
+          "policy_changes": [],
+          "program_id": "uk-f5-i5-a10",
+          "tracked_equipment_ids": [
+            "aircraft-9d10882155e4c275",
+            "artillery_equipment_1",
+            "infantry_equipment_1",
+            "motorized_equipment_1",
+            "support_equipment_1",
+            "tank-aa52755f020ac42e"
+          ],
+          "training_orders": [
+            {
+              "deployment_training_fraction": 1.0,
+              "equipment_per_force": {
+                "artillery_equipment_1": 12.0,
+                "infantry_equipment_1": 910.0,
+                "support_equipment_1": 30.0
+              },
+              "manpower_per_force": 9600.0,
+              "order_id": "infantry",
+              "priority": 0,
+              "quantity": 40,
+              "start_date": "1939-01-01",
+              "training_time_days": 120.0
+            },
+            {
+              "deployment_training_fraction": 1.0,
+              "equipment_per_force": {
+                "infantry_equipment_1": 600.0,
+                "motorized_equipment_1": 210.0,
+                "tank-aa52755f020ac42e": 240.0
+              },
+              "manpower_per_force": 9200.0,
+              "order_id": "light_armour",
+              "priority": 1,
+              "quantity": 12,
+              "start_date": "1939-01-01",
+              "training_time_days": 180.0
+            }
+          ],
+          "unlock_dates": {
+            "aircraft-9d10882155e4c275": "1936-01-01",
+            "artillery_equipment_1": "1936-01-01",
+            "infantry_equipment_1": "1938-12-31",
+            "motorized_equipment_1": "1938-12-31",
+            "support_equipment_1": "1936-01-01",
+            "tank-aa52755f020ac42e": "1938-12-31"
+          }
+        },
+        "program_id": "uk-f5-i5-a10",
+        "resource_shortage_unit_days": 0.0,
+        "robust_metrics": {
+          "armour_deployed": 0.0,
+          "enemy_remaining_fraction": 0.9485,
+          "fighter_ic_lost": 488.4,
+          "fighters_produced_and_unassigned": 174.0,
+          "infantry_deployed": 3.0,
+          "land_attacker_manpower_lost": 3150.8,
+          "land_enemy_remaining_org_fraction": 0.8264,
+          "land_own_remaining_org_fraction": 0.7309,
+          "own_remaining_fraction": 0.879,
+          "resource_shortage_unit_days": 0.0,
+          "trade_civ_days": 984.0
+        },
+        "trade_civ_days": 984.0,
+        "variants": [
+          {
+            "armour_deployed": 0,
+            "enemy_remaining_fraction": 0.8937693959542099,
+            "fighter_ic_lost": 237.56053293160983,
+            "fighters_produced_and_unassigned": 174,
+            "infantry_deployed": 3,
+            "land_attacker_manpower_lost": 3150.7922535211273,
+            "land_enemy_remaining_org_fraction": 0.8264282336309527,
+            "land_own_remaining_org_fraction": 0.7309085202752978,
+            "own_remaining_fraction": 0.9411512750367593,
+            "resource_shortage_unit_days": 0.0,
+            "scenario_id": "enemy180",
+            "trade_civ_days": 984.0
+          },
+          {
+            "armour_deployed": 0,
+            "enemy_remaining_fraction": 0.9485265156471919,
+            "fighter_ic_lost": 488.376445004434,
+            "fighters_produced_and_unassigned": 174,
+            "infantry_deployed": 3,
+            "land_attacker_manpower_lost": 3150.7922535211273,
+            "land_enemy_remaining_org_fraction": 0.8264282336309527,
+            "land_own_remaining_org_fraction": 0.7309085202752978,
+            "own_remaining_fraction": 0.8790189147333447,
+            "resource_shortage_unit_days": 0.0,
+            "scenario_id": "enemy360",
+            "trade_civ_days": 984.0
+          }
+        ]
+      }
+    ],
+    "scenario_count": 2,
+    "status": "DATED_MACRO_INTEGRATED_CROSS_DOMAIN_PRODUCTION_SEARCH"
+  },
+  "schema_version": 1,
+  "status": "DATED_MACRO_INTEGRATED_CROSS_DOMAIN_PRODUCTION_SEARCH",
+  "summary_rows": [
+    {
+      "armour_deployed": 0.0,
+      "factory_allocation": {
+        "armour_mils": 0,
+        "fighter_mils": 5,
+        "infantry_mils": 15,
+        "total_mils": 20
+      },
+      "fighters": 174.0,
+      "infantry_deployed": 9.0,
+      "land_enemy_org": 0.8226,
+      "land_own_org": 0.848,
+      "program_id": "uk-f5-i15-a0",
+      "resource_shortage_unit_days": 0.0,
+      "trade_civ_days": 984.0,
+      "worst_enemy_fighter_remaining": 0.9485,
+      "worst_own_fighter_remaining": 0.879
+    },
+    {
+      "armour_deployed": 0.0,
+      "factory_allocation": {
+        "armour_mils": 5,
+        "fighter_mils": 5,
+        "infantry_mils": 10,
+        "total_mils": 20
+      },
+      "fighters": 174.0,
+      "infantry_deployed": 6.0,
+      "land_enemy_org": 0.8232,
+      "land_own_org": 0.8066,
+      "program_id": "uk-f5-i10-a5",
+      "resource_shortage_unit_days": 0.0,
+      "trade_civ_days": 984.0,
+      "worst_enemy_fighter_remaining": 0.9485,
+      "worst_own_fighter_remaining": 0.879
+    },
+    {
+      "armour_deployed": 0.0,
+      "factory_allocation": {
+        "armour_mils": 0,
+        "fighter_mils": 10,
+        "infantry_mils": 10,
+        "total_mils": 20
+      },
+      "fighters": 349.0,
+      "infantry_deployed": 6.0,
+      "land_enemy_org": 0.8232,
+      "land_own_org": 0.8066,
+      "program_id": "uk-f10-i10-a0",
+      "resource_shortage_unit_days": 0.0,
+      "trade_civ_days": 984.0,
+      "worst_enemy_fighter_remaining": 0.8935,
+      "worst_own_fighter_remaining": 0.9413
+    },
+    {
+      "armour_deployed": 0.0,
+      "factory_allocation": {
+        "armour_mils": 5,
+        "fighter_mils": 10,
+        "infantry_mils": 5,
+        "total_mils": 20
+      },
+      "fighters": 349.0,
+      "infantry_deployed": 3.0,
+      "land_enemy_org": 0.8264,
+      "land_own_org": 0.7309,
+      "program_id": "uk-f10-i5-a5",
+      "resource_shortage_unit_days": 0.0,
+      "trade_civ_days": 984.0,
+      "worst_enemy_fighter_remaining": 0.8935,
+      "worst_own_fighter_remaining": 0.9413
+    },
+    {
+      "armour_deployed": 0.0,
+      "factory_allocation": {
+        "armour_mils": 0,
+        "fighter_mils": 15,
+        "infantry_mils": 5,
+        "total_mils": 20
+      },
+      "fighters": 469.0,
+      "infantry_deployed": 3.0,
+      "land_enemy_org": 0.8264,
+      "land_own_org": 0.7309,
+      "program_id": "uk-f15-i5-a0",
+      "resource_shortage_unit_days": 1778.580000000004,
+      "trade_civ_days": 984.0,
+      "worst_enemy_fighter_remaining": 0.8557,
+      "worst_own_fighter_remaining": 0.9572
+    },
+    {
+      "armour_deployed": 0.0,
+      "factory_allocation": {
+        "armour_mils": 10,
+        "fighter_mils": 5,
+        "infantry_mils": 5,
+        "total_mils": 20
+      },
+      "fighters": 174.0,
+      "infantry_deployed": 3.0,
+      "land_enemy_org": 0.8264,
+      "land_own_org": 0.7309,
+      "program_id": "uk-f5-i5-a10",
+      "resource_shortage_unit_days": 0.0,
+      "trade_civ_days": 984.0,
+      "worst_enemy_fighter_remaining": 0.9485,
+      "worst_own_fighter_remaining": 0.879
+    }
+  ],
+  "window": {
+    "fixed_prewar_prefix_through": "1938-12-31",
+    "production_search_start": "1939-01-01",
+    "war_entry": "1939-09-03"
+  }
+}
+

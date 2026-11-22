@@ -1,0 +1,108 @@
+HOI4 1.19.2 v0.89 — HUB ROOT-IDENTITY / EXACTNESS-PROMOTION REPAIR HANDOFF
+Date: 2026-10-28
+Status: REPAIRED / REVALIDATED
+Scope: Campaign-owned root evidence and BOUNDED_ROOT_EXACT promotion only. No v0.90 work.
+
+RELEASE IDENTITY
+Acceptance: v089dateturn-db55ea810ebe06c4e8ca1891452c71d142c9bb4a14e58841e2a121aca438167d
+Acceptance artifact SHA-256: 99d28da7c2f7c4a7c33e57eadacb17a844ce163f23fc1ff2751c4b7bea756ab1
+Terminal bounded state: v089state-3de169e8108b67508e344dfd
+Predecessor: v088savestate-39214d4a5c3fb3c5a35c8bae35382617c644fdb5e3bc351edd048346aa0eaca1
+
+1. HOI4-ISSUE-0057 — EXACT LEDGER ENTRY
+-------------------------------------------------------------------------------
+ID: HOI4-ISSUE-0057
+STATUS: FIXED
+SEVERITY: HIGH
+SCOPE: CAMPAIGN_ORCHESTRATOR / EXACTNESS / ROOT_IDENTITY / RELEASE_INTEGRITY
+DISCOVERED: 2026-10-28 HUB audit of v0.89 bounded date-turn exactness promotion
+FIXED: 2026-10-28 v0.89 HUB root-identity / exactness-promotion repair
+AFFECTED COMPONENT / VERSION:
+  Campaign Orchestrator v0.89 V089BoundedDateTurnRoot and bounded owner-result exactness promotion.
+OBSERVED BEHAVIOUR:
+  V089BoundedDateTurnRoot admitted structurally compatible but unaccepted roots because raw_save_sha256 was checked only for 64-character length and mechanically relevant root payload fields were not bound to the frozen accepted fixture. Campaign _audit_result could then promote successful owner execution to BOUNDED_ROOT_EXACT whenever a call site passed promoted=True. HUB/auditor reproductions included: altered Research input accepted; altered construction input accepted; an all-zero 64-hex raw-save SHA accepted; and altered roots incorrectly emitted BOUNDED_ROOT_EXACT.
+EXPECTED BEHAVIOUR:
+  v0.89 BOUNDED_ROOT_EXACT is evidence-bound only to the frozen real pre-date-turn root. The root must match raw save SHA-256 9d98fb58837ce881ae5ec6d4e9c2ed86e85ff759edca0479cd4f88da56402bd3, recomputed fingerprint v089root-c4adae098e248ab9a4268427, and full canonical root payload SHA-256 c4adae098e248ab9a4268427585caceb0dc183739243143df823459fa02e634e. Any mechanically relevant Research, Strategic focus, construction, MIL, naval, raw-save or evidence mutation must cease to qualify as that exact root.
+PRIMARY EVIDENCE:
+  Canonical fixture reference/V089_BOUNDED_DATE_TURN_CURRENT_ROOT_FIXTURE_1.19.2.json; raw pre-date-turn save SHA-256 9d98fb58837ce881ae5ec6d4e9c2ed86e85ff759edca0479cd4f88da56402bd3; canonical zero-mismatch terminal v089state-3de169e8108b67508e344dfd.
+DOWNSTREAM IMPACT:
+  The rejected implementation overstated root-scoped exactness by allowing arbitrary structurally compatible inputs to inherit evidence established only for one real root. Owner arithmetic itself remained BOUNDED_EXECUTABLE_CANDIDATE and the accepted equations/30 transitions were not disproved.
+FIX:
+  Bind V089BoundedDateTurnRoot construction to exact accepted raw-save SHA, recomputed accepted root fingerprint, and full canonical root payload SHA-256. Add an independently recomputed accepted_root_eligible predicate to the Campaign exactness-promotion path; promoted=True is insufficient unless the internally verified root predicate is true and the owner result executed successfully. Current v0.89 policy rejects every constructor root other than the frozen accepted fixture. Shared is unchanged.
+REGRESSION TEST / VALIDATION:
+  Named v0.89 regressions prove: canonical root admission/exactness; all-zero raw SHA rejection; Research saved_effective_daily_points tamper rejection; construction line 2696 progress tamper rejection; MIL and naval input tamper rejection; focus-state tamper rejection; evidence tamper rejection; and defence-in-depth post-admission root mutation where call sites still pass promoted=True but zero BOUNDED_ROOT_EXACT rows are emitted. Canonical 24->1 and 1->2 execution retains zero represented mismatches, 30 root-exact rows and terminal v089state-3de169e8108b67508e344dfd.
+NOTES:
+  This is a Campaign-owned release-integrity repair only. Research, Strategic, Macro equations, sequencing, blockers and all v0.90 fail-closed boundaries are unchanged.
+
+2. ACCEPTED-ROOT VALIDATION DESIGN
+V089BoundedDateTurnRoot is now evidence-bound, not merely shape-bound. __post_init__ requires:
+- raw_save_sha256 == 9d98fb58837ce881ae5ec6d4e9c2ed86e85ff759edca0479cd4f88da56402bd3;
+- recomputed root fingerprint == v089root-c4adae098e248ab9a4268427;
+- full deterministic canonical root payload SHA-256 == c4adae098e248ab9a4268427585caceb0dc183739243143df823459fa02e634e.
+The canonical digest is SHA-256 over the canonical root payload produced by root.to_dict(include_fingerprint=False), with canonical key ordering/JSON separators already used by Campaign. The fingerprint is recomputed from that digest; caller-supplied claimed fingerprints are not evidence.
+Any mechanically relevant Research, focus, construction, MIL, naval, raw-save or evidence mutation changes the canonical identity and is rejected by current v0.89 policy.
+
+3. EXACTNESS-PROMOTION DEFENCE IN DEPTH
+Owner arithmetic remains BOUNDED_EXECUTABLE_CANDIDATE. Campaign _audit_result now computes root_exactness_eligible from self.root.accepted_root_eligible. BOUNDED_ROOT_EXACT is emitted only when:
+- owner status is EXECUTED;
+- the mechanic call site is in the accepted promoted subset; and
+- the independently recomputed accepted-root predicate is true.
+A caller promoted=True is therefore insufficient. The predicate is recomputed at promotion time, so a future constructor-check regression or a post-admission nested mutation still cannot make arbitrary roots root-exact.
+
+4. NAMED ROOT-TAMPER REGRESSIONS
+PASS — test_v089_root_identity_canonical_frozen_root_is_admitted_and_exact
+PASS — test_v089_root_identity_all_zero_raw_sha_is_rejected_and_emits_no_root_exact_rows
+PASS — test_v089_root_identity_research_input_tamper_is_rejected_and_emits_no_root_exact_rows
+PASS — test_v089_root_identity_construction_input_tamper_is_rejected_and_emits_no_root_exact_rows
+PASS — test_v089_root_identity_military_and_naval_input_tampers_are_rejected_and_emit_no_root_exact_rows
+PASS — test_v089_root_identity_focus_input_tamper_is_rejected_and_emits_no_root_exact_rows
+PASS — test_v089_root_identity_evidence_tamper_is_rejected_and_emits_no_root_exact_rows
+PASS — test_v089_exactness_promotion_cannot_be_forced_by_promoted_boolean_on_unaccepted_root
+PASS — test_v089_canonical_24_to_1_and_1_to_2_terminal_semantics_remain_zero_mismatch_equivalent
+Campaign v0.89 module total: 14 PASS / 0 FAIL.
+Mechanical tamper audit: canonical exact rows 30; altered-root exact rows total 0.
+The defence-in-depth post-admission mutation executes 30 owner rows as BOUNDED_EXECUTABLE_CANDIDATE and emits 0 BOUNDED_ROOT_EXACT rows.
+
+5. CANONICAL ACCEPTANCE SEMANTICS
+24->1 implemented mismatch count: 0.
+1->2 implemented mismatch count: 0.
+Integrated BOUNDED_ROOT_EXACT rows: 30.
+Direct/split/export-resume: equivalent PASS.
+Stale-root / foreign-campaign / mixed-schema gates: PASS.
+Terminal: v089state-3de169e8108b67508e344dfd (verified, not forced).
+Research/Strategic/Macro equations, phase sequencing, typed blockers and all v0.90 fail-closed mechanics are unchanged.
+
+6. VALIDATION TOTALS
+Shared owner-focused: 38 PASS / 0 FAIL.
+Campaign v0.89 focused/root-integrity: 14 PASS / 0 FAIL.
+Combined owner/integration focused barrier: 52 PASS / 0 FAIL.
+Real raw-save + daily-tick evidence gates: 2 PASS / 0 FAIL.
+Focused v0.85-v0.88 predecessor barrier: 62 PASS / 0 FAIL.
+Campaign portable regression: 666 PASS / 68 source-gated SKIP / 1 inherited v0.81 monolithic node deselected / 0 FAIL.
+Campaign complete-source reconstruction: 572/572 declared payloads, 0 byte/hash mismatches.
+Shared complete-source reconstruction: 60/60 declared payloads, 0 byte/hash mismatches.
+Project packaging/hash/document-role gate: PASS — 16 Project files / 15 hashed / distinct document roles.
+Clean 16-file recovery: PASS.
+Deterministic v0.89 acceptance regeneration from clean recovered source: byte-identical PASS.
+
+7. SHARED — UNCHANGED
+Shared complete-source SHA-256: 8ab6d98820456c7656bb33f437c5d0fce02cd258dfd1499cf68f550f139e9024
+Shared SOURCE_MANIFEST SHA-256: 2bf883c9646bf2c9262c00d00f0904c7625de867a8cc20ef474f1480af3fa2c1
+pyproject.toml: 308 bytes / SHA-256 b2efbdcbfdc30c88027a4986178b6839d44aa5a614875e57fe7e3318ae04d4ea
+Structure retained: 49 inherited payloads byte-identical to v0.88 / 3 intentionally changed inherited payloads / 8 added v0.89 owner artifacts.
+
+8. NEW CAMPAIGN / PROJECT IDENTITIES
+Campaign complete-source SHA-256: 0163c3d025285698459e0a781e6b2aedfdec4ee4deb771bf579e0d827236e63d
+Campaign SNAPSHOT_MANIFEST SHA-256: 10093d4fa164c5da8e67438c1262f107547c7c8c3b96fc643b68f56d5172e3d4
+Acceptance artifact SHA-256: 99d28da7c2f7c4a7c33e57eadacb17a844ce163f23fc1ff2751c4b7bea756ab1
+Project source-manifest SHA-256: 61f44e4c0dc8324188885928bfb56757e39c204e3f741a1f8c7eb9e49cde42b2
+Release identity: v089dateturn-db55ea810ebe06c4e8ca1891452c71d142c9bb4a14e58841e2a121aca438167d
+
+9. PACKAGES
+Replacement ZIP is relative to the already accepted HUB Shared-byte-preservation v0.89 build and therefore intentionally omits Shared. It contains exactly five changed Project files: START_HERE, Campaign complete source, CODEX, issue ledger, Project manifest.
+Replacement ZIP SHA-256: 4e4da4e52028e4d2e2deb620136db8231f28abc6bfb583d9b1cbe5c8b8bb2c9b
+Complete 16-file recovery ZIP SHA-256: 307e2b66c17b6a70c707a6e5b7afa993a506b17875b00bfe0433edb67f159774
+Both ZIPs regenerate deterministically to the same hashes.
+
+10. STOP BOUNDARY
+No v0.90 production-efficiency, factory-allocation, stock-routing, Force, Air, completion/refill, model-switch or other new mechanic was implemented.

@@ -1,0 +1,4981 @@
+{
+  "applied_history_blocks": [
+    "baseline",
+    "1939-01-01@L333",
+    "1939-01-01@L1647"
+  ],
+  "capital": 126,
+  "command_power": 120.0,
+  "completed_focuses": [
+    "limited_rearmament_focus",
+    "air_defense_focus",
+    "radar_focus",
+    "shadow_scheme_focus",
+    "uk_empire_focus",
+    "uk_service_focus",
+    "uk_colonial_focus",
+    "uk_mediterranean_focus",
+    "uk_asia_focus",
+    "uk_commonwealth_focus",
+    "uk_industrial_focus",
+    "ENG_vickers_experimental_facility_focus",
+    "ENG_steady_as_she_goes"
+  ],
+  "convoys": 200,
+  "country_tag": "ENG",
+  "doctrine_mastery": {
+    "air_subdoctrine_dogfighting_mastery": 75.0,
+    "air_subdoctrine_flying_artillery": 25.0,
+    "convoy_escort": 100.0,
+    "defensive_postures": 100.0,
+    "floating_airfields": 25.0,
+    "grand_assault": 50.0,
+    "line_of_battle": 50.0
+  },
+  "effect_summary": {
+    "modifier_consumers": {
+      "air_oracle": 4,
+      "domain_designer": 14,
+      "land_oracle": 19,
+      "macro_oracle": 40,
+      "naval_oracle": 13,
+      "research_oracle": 3,
+      "shared_orchestrator": 17
+    },
+    "modifier_families": {
+      "air_combat": 4,
+      "construction": 15,
+      "consumer_goods": 1,
+      "generic_country": 11,
+      "intelligence": 2,
+      "land_combat": 19,
+      "naval_combat": 10,
+      "naval_design_constraint": 3,
+      "political_society": 4,
+      "production": 18,
+      "research": 3,
+      "resources_fuel_trade": 6,
+      "unit_or_equipment": 14
+    },
+    "modifier_patches": 110,
+    "research_bonus_patches": 4,
+    "resolver_unresolved": 29,
+    "state_effect_patches": 16
+  },
+  "effect_warnings": [],
+  "enabled_dlcs": [
+    "By Blood Alone",
+    "Gotterdammerung",
+    "Graveyard of Empires",
+    "La Resistance",
+    "Man the Guns",
+    "No Compromise, No Surrender",
+    "No Step Back",
+    "Together for Victory"
+  ],
+  "equipment_add_stats": {},
+  "equipment_stat_factors": {},
+  "fingerprint": "countryctx-479987297b28028ce0edac1a",
+  "flags": [
+    "MTG_naval_treaty_signatories"
+  ],
+  "focus_effect_reports": [],
+  "game_version": "1.19.2",
+  "grand_doctrines": [
+    "grand_battleplan",
+    "new_fleet_in_being",
+    "new_strategic_destruction"
+  ],
+  "ideas": [
+    "ENG_ernest_bevin",
+    "ENG_george_vi",
+    "ENG_the_war_to_end_all_wars",
+    "MTG_naval_treaty_adherent_reduced",
+    "archibald_wavell",
+    "bernard_montgomery",
+    "charles_portal",
+    "english_electric",
+    "limited_conscription",
+    "partial_economic_mobilisation",
+    "rsaf_enfield",
+    "stiff_upper_lip"
+  ],
+  "mio_selection": null,
+  "modifier_patches": [
+    {
+      "consumer": "air_oracle",
+      "family": "air_combat",
+      "key": "air_night_penalty",
+      "line": 16029,
+      "note": "active via advisor/idea token charles_portal",
+      "operation": "add",
+      "origin_id": "air_chief_night_operations_2",
+      "origin_kind": "advisor_trait",
+      "patch_id": "modpatch-bee01d5dd6f5b3039686",
+      "scope": [
+        "advisor",
+        "charles_portal"
+      ],
+      "selector": null,
+      "source": "common/country_leader/00_traits.txt",
+      "temporal_semantics": "while_source_active",
+      "value": -0.2
+    },
+    {
+      "consumer": "shared_orchestrator",
+      "family": "generic_country",
+      "key": "command_cap_increase",
+      "line": 16032,
+      "note": "active via advisor/idea token charles_portal",
+      "operation": "add",
+      "origin_id": "air_chief_night_operations_2",
+      "origin_kind": "advisor_trait",
+      "patch_id": "modpatch-0be354c93cce9fc9d82d",
+      "scope": [
+        "advisor",
+        "charles_portal"
+      ],
+      "selector": null,
+      "source": "common/country_leader/00_traits.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 20.0
+    },
+    {
+      "consumer": "shared_orchestrator",
+      "family": "generic_country",
+      "key": "experience_gain_air",
+      "line": 16030,
+      "note": "active via advisor/idea token charles_portal",
+      "operation": "add",
+      "origin_id": "air_chief_night_operations_2",
+      "origin_kind": "advisor_trait",
+      "patch_id": "modpatch-aa0365ed0688ed3b4ed8",
+      "scope": [
+        "advisor",
+        "charles_portal"
+      ],
+      "selector": null,
+      "source": "common/country_leader/00_traits.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.3
+    },
+    {
+      "consumer": "land_oracle",
+      "family": "land_combat",
+      "key": "army_morale_factor",
+      "line": 15665,
+      "note": "active via advisor/idea token archibald_wavell",
+      "operation": "add",
+      "origin_id": "army_regrouping_2",
+      "origin_kind": "advisor_trait",
+      "patch_id": "modpatch-66166ea3f59e86cb959d",
+      "scope": [
+        "advisor",
+        "archibald_wavell"
+      ],
+      "selector": null,
+      "source": "common/country_leader/00_traits.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.08
+    },
+    {
+      "consumer": "shared_orchestrator",
+      "family": "generic_country",
+      "key": "command_cap_increase",
+      "line": 15668,
+      "note": "active via advisor/idea token archibald_wavell",
+      "operation": "add",
+      "origin_id": "army_regrouping_2",
+      "origin_kind": "advisor_trait",
+      "patch_id": "modpatch-2168b8c8f7a455e02e95",
+      "scope": [
+        "advisor",
+        "archibald_wavell"
+      ],
+      "selector": null,
+      "source": "common/country_leader/00_traits.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 20.0
+    },
+    {
+      "consumer": "shared_orchestrator",
+      "family": "generic_country",
+      "key": "grand_battleplan_mastery_gain_factor",
+      "line": 10599,
+      "note": "active via advisor/idea token bernard_montgomery",
+      "operation": "add",
+      "origin_id": "grand_battle_plan_expert",
+      "origin_kind": "advisor_trait",
+      "patch_id": "modpatch-5f3192df759fcd998b35",
+      "scope": [
+        "advisor",
+        "bernard_montgomery"
+      ],
+      "selector": null,
+      "source": "common/country_leader/00_traits.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.15
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "construction",
+      "key": "production_speed_air_base_factor",
+      "line": 8527,
+      "note": "active via advisor/idea token ENG_ernest_bevin",
+      "operation": "add",
+      "origin_id": "quartermaster_general",
+      "origin_kind": "advisor_trait",
+      "patch_id": "modpatch-2fc1ff1ad72a5934106a",
+      "scope": [
+        "advisor",
+        "ENG_ernest_bevin"
+      ],
+      "selector": null,
+      "source": "common/country_leader/00_traits.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.15
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "construction",
+      "key": "production_speed_naval_base_factor",
+      "line": 8528,
+      "note": "active via advisor/idea token ENG_ernest_bevin",
+      "operation": "add",
+      "origin_id": "quartermaster_general",
+      "origin_kind": "advisor_trait",
+      "patch_id": "modpatch-d6717cbda2a493570a12",
+      "scope": [
+        "advisor",
+        "ENG_ernest_bevin"
+      ],
+      "selector": null,
+      "source": "common/country_leader/00_traits.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.15
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "construction",
+      "key": "production_speed_nuclear_reactor_factor",
+      "line": 8531,
+      "note": "active via advisor/idea token ENG_ernest_bevin",
+      "operation": "add",
+      "origin_id": "quartermaster_general",
+      "origin_kind": "advisor_trait",
+      "patch_id": "modpatch-3f0c6a873d5e0d0081a2",
+      "scope": [
+        "advisor",
+        "ENG_ernest_bevin"
+      ],
+      "selector": null,
+      "source": "common/country_leader/00_traits.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.15
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "construction",
+      "key": "production_speed_radar_station_factor",
+      "line": 8530,
+      "note": "active via advisor/idea token ENG_ernest_bevin",
+      "operation": "add",
+      "origin_id": "quartermaster_general",
+      "origin_kind": "advisor_trait",
+      "patch_id": "modpatch-44aa6f383257cfb46aec",
+      "scope": [
+        "advisor",
+        "ENG_ernest_bevin"
+      ],
+      "selector": null,
+      "source": "common/country_leader/00_traits.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.15
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "construction",
+      "key": "production_speed_rocket_site_factor",
+      "line": 8529,
+      "note": "active via advisor/idea token ENG_ernest_bevin",
+      "operation": "add",
+      "origin_id": "quartermaster_general",
+      "origin_kind": "advisor_trait",
+      "patch_id": "modpatch-e7b4a8606c0bd7a37da1",
+      "scope": [
+        "advisor",
+        "ENG_ernest_bevin"
+      ],
+      "selector": null,
+      "source": "common/country_leader/00_traits.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.15
+    },
+    {
+      "consumer": "shared_orchestrator",
+      "family": "political_society",
+      "key": "command_power_gain",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "grand_battleplan",
+      "origin_kind": "grand_doctrine",
+      "patch_id": "modpatch-f06dd8b6a2377b18df46",
+      "scope": [],
+      "selector": null,
+      "source": "common/doctrines/grand_doctrines/land_grand_doctrines.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.25
+    },
+    {
+      "consumer": "land_oracle",
+      "family": "land_combat",
+      "key": "max_planning",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "grand_battleplan",
+      "origin_kind": "grand_doctrine",
+      "patch_id": "modpatch-5ffa009afd62ecc96122",
+      "scope": [],
+      "selector": null,
+      "source": "common/doctrines/grand_doctrines/land_grand_doctrines.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "naval_oracle",
+      "family": "naval_combat",
+      "key": "navy_capital_ship_defence_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "new_fleet_in_being",
+      "origin_kind": "grand_doctrine",
+      "patch_id": "modpatch-5f8bbf10517ee1d14c13",
+      "scope": [],
+      "selector": null,
+      "source": "common/doctrines/grand_doctrines/sea_grand_doctrines.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "domain_designer",
+      "family": "unit_or_equipment",
+      "key": "max_organisation",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "new_fleet_in_being",
+      "origin_kind": "grand_doctrine",
+      "patch_id": "modpatch-45f1d6bafbb3c7d32bad",
+      "scope": [
+        "battleship"
+      ],
+      "selector": null,
+      "source": "common/doctrines/grand_doctrines/sea_grand_doctrines.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 15.0
+    },
+    {
+      "consumer": "air_oracle",
+      "family": "air_combat",
+      "key": "air_escort_efficiency",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "new_strategic_destruction",
+      "origin_kind": "grand_doctrine",
+      "patch_id": "modpatch-99efba889b79a0d5978e",
+      "scope": [],
+      "selector": null,
+      "source": "common/doctrines/grand_doctrines/air_grand_doctrines.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.25
+    },
+    {
+      "consumer": "air_oracle",
+      "family": "air_combat",
+      "key": "air_strategic_bomber_bombing_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "new_strategic_destruction",
+      "origin_kind": "grand_doctrine",
+      "patch_id": "modpatch-4a243239019ecf43d991",
+      "scope": [],
+      "selector": null,
+      "source": "common/doctrines/grand_doctrines/air_grand_doctrines.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.2
+    },
+    {
+      "consumer": "shared_orchestrator",
+      "family": "political_society",
+      "key": "conscription_factor",
+      "line": 129,
+      "note": null,
+      "operation": "add",
+      "origin_id": "ENG_the_war_to_end_all_wars",
+      "origin_kind": "idea",
+      "patch_id": "modpatch-5f8b2a1594d188de29b9",
+      "scope": [
+        "modifier"
+      ],
+      "selector": null,
+      "source": "common/ideas/britain.txt",
+      "temporal_semantics": "while_source_active",
+      "value": -0.3
+    },
+    {
+      "consumer": "naval_oracle",
+      "family": "naval_design_constraint",
+      "key": "production_cost_max_ship_hull_carrier",
+      "line": 1344,
+      "note": null,
+      "operation": "add",
+      "origin_id": "MTG_naval_treaty_adherent_reduced",
+      "origin_kind": "idea",
+      "patch_id": "modpatch-96fe64d66320a301731f",
+      "scope": [
+        "modifier"
+      ],
+      "selector": null,
+      "source": "common/ideas/zzz_generic.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 10500.0
+    },
+    {
+      "consumer": "naval_oracle",
+      "family": "naval_design_constraint",
+      "key": "production_cost_max_ship_hull_cruiser",
+      "line": 1342,
+      "note": null,
+      "operation": "add",
+      "origin_id": "MTG_naval_treaty_adherent_reduced",
+      "origin_kind": "idea",
+      "patch_id": "modpatch-1f0dcf2091772cbe042b",
+      "scope": [
+        "modifier"
+      ],
+      "selector": null,
+      "source": "common/ideas/zzz_generic.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 6000.0
+    },
+    {
+      "consumer": "naval_oracle",
+      "family": "naval_design_constraint",
+      "key": "production_cost_max_ship_hull_heavy",
+      "line": 1343,
+      "note": null,
+      "operation": "add",
+      "origin_id": "MTG_naval_treaty_adherent_reduced",
+      "origin_kind": "idea",
+      "patch_id": "modpatch-0206e8146ac812bcaa4b",
+      "scope": [
+        "modifier"
+      ],
+      "selector": null,
+      "source": "common/ideas/zzz_generic.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 12000.0
+    },
+    {
+      "consumer": "shared_orchestrator",
+      "family": "political_society",
+      "key": "conscription",
+      "line": 323,
+      "note": null,
+      "operation": "add",
+      "origin_id": "limited_conscription",
+      "origin_kind": "idea",
+      "patch_id": "modpatch-6bef76f6e81e087fcce1",
+      "scope": [
+        "modifier"
+      ],
+      "selector": null,
+      "source": "common/ideas/_manpower.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.025
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "consumer_goods",
+      "key": "consumer_goods_expected_value",
+      "line": 398,
+      "note": null,
+      "operation": "add",
+      "origin_id": "partial_economic_mobilisation",
+      "origin_kind": "idea",
+      "patch_id": "modpatch-07819ec852e6a819a2a7",
+      "scope": [
+        "modifier"
+      ],
+      "selector": null,
+      "source": "common/ideas/_economic.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.25
+    },
+    {
+      "consumer": "shared_orchestrator",
+      "family": "generic_country",
+      "key": "conversion_cost_civ_to_mil_factor",
+      "line": 400,
+      "note": null,
+      "operation": "add",
+      "origin_id": "partial_economic_mobilisation",
+      "origin_kind": "idea",
+      "patch_id": "modpatch-60fe4aad4d998725bd83",
+      "scope": [
+        "modifier"
+      ],
+      "selector": null,
+      "source": "common/ideas/_economic.txt",
+      "temporal_semantics": "while_source_active",
+      "value": -0.1
+    },
+    {
+      "consumer": "shared_orchestrator",
+      "family": "generic_country",
+      "key": "conversion_cost_mil_to_civ_factor",
+      "line": 401,
+      "note": null,
+      "operation": "add",
+      "origin_id": "partial_economic_mobilisation",
+      "origin_kind": "idea",
+      "patch_id": "modpatch-5cdd2c120c7c04396dd4",
+      "scope": [
+        "modifier"
+      ],
+      "selector": null,
+      "source": "common/ideas/_economic.txt",
+      "temporal_semantics": "while_source_active",
+      "value": -0.1
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "resources_fuel_trade",
+      "key": "fuel_gain_factor",
+      "line": 402,
+      "note": null,
+      "operation": "add",
+      "origin_id": "partial_economic_mobilisation",
+      "origin_kind": "idea",
+      "patch_id": "modpatch-ea1dfbfc40e15faa89e4",
+      "scope": [
+        "modifier"
+      ],
+      "selector": null,
+      "source": "common/ideas/_economic.txt",
+      "temporal_semantics": "while_source_active",
+      "value": -0.1
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "construction",
+      "key": "production_speed_arms_factory_factor",
+      "line": 399,
+      "note": null,
+      "operation": "add",
+      "origin_id": "partial_economic_mobilisation",
+      "origin_kind": "idea",
+      "patch_id": "modpatch-7ae78cea914c87976fd6",
+      "scope": [
+        "modifier"
+      ],
+      "selector": null,
+      "source": "common/ideas/_economic.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "shared_orchestrator",
+      "family": "political_society",
+      "key": "drift_defence_factor",
+      "line": 147,
+      "note": null,
+      "operation": "add",
+      "origin_id": "stiff_upper_lip",
+      "origin_kind": "idea",
+      "patch_id": "modpatch-e019a1b37f7bf528f2a3",
+      "scope": [
+        "modifier"
+      ],
+      "selector": null,
+      "source": "common/ideas/britain.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.5
+    },
+    {
+      "consumer": "air_oracle",
+      "family": "air_combat",
+      "key": "air_ace_generation_chance_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "air_subdoctrine_dogfighting_mastery",
+      "origin_kind": "subdoctrine",
+      "patch_id": "modpatch-cecf66024aca45d208ce",
+      "scope": [],
+      "selector": null,
+      "source": "common/doctrines/subdoctrines/air/air_fighter_aircraft_subdoctrines.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "domain_designer",
+      "family": "unit_or_equipment",
+      "key": "air_defence",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "air_subdoctrine_flying_artillery",
+      "origin_kind": "subdoctrine",
+      "patch_id": "modpatch-5833170620d688719598",
+      "scope": [
+        "category_cas"
+      ],
+      "selector": null,
+      "source": "common/doctrines/subdoctrines/air/air_strike_aircraft_subdoctrines.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.15
+    },
+    {
+      "consumer": "naval_oracle",
+      "family": "naval_combat",
+      "key": "convoy_escort_efficiency",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "convoy_escort",
+      "origin_kind": "subdoctrine",
+      "patch_id": "modpatch-e785313799d138eff65c",
+      "scope": [],
+      "selector": null,
+      "source": "common/doctrines/subdoctrines/sea/navy_screen_doctrines.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "naval_oracle",
+      "family": "naval_combat",
+      "key": "convoy_retreat_speed",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "convoy_escort",
+      "origin_kind": "subdoctrine",
+      "patch_id": "modpatch-0230601edabe630a772f",
+      "scope": [],
+      "selector": null,
+      "source": "common/doctrines/subdoctrines/sea/navy_screen_doctrines.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "domain_designer",
+      "family": "unit_or_equipment",
+      "key": "entrenchment",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "defensive_postures",
+      "origin_kind": "subdoctrine",
+      "patch_id": "modpatch-b1587ab4a921592bedd7",
+      "scope": [
+        "category_all_infantry"
+      ],
+      "selector": null,
+      "source": "common/doctrines/subdoctrines/land/infantry_subdoctrines.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.2
+    },
+    {
+      "consumer": "domain_designer",
+      "family": "unit_or_equipment",
+      "key": "supply_consumption",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "defensive_postures",
+      "origin_kind": "subdoctrine",
+      "patch_id": "modpatch-72ac45832a3f1404e900",
+      "scope": [
+        "category_cavalry"
+      ],
+      "selector": null,
+      "source": "common/doctrines/subdoctrines/land/infantry_subdoctrines.txt",
+      "temporal_semantics": "while_source_active",
+      "value": -0.01
+    },
+    {
+      "consumer": "naval_oracle",
+      "family": "naval_combat",
+      "key": "sortie_efficiency",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "floating_airfields",
+      "origin_kind": "subdoctrine",
+      "patch_id": "modpatch-95f71a99937132040e6c",
+      "scope": [],
+      "selector": null,
+      "source": "common/doctrines/subdoctrines/sea/navy_carrier_doctrines.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "land_oracle",
+      "family": "land_combat",
+      "key": "max_planning",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "grand_assault",
+      "origin_kind": "subdoctrine",
+      "patch_id": "modpatch-ff656f3affa4861c5eb8",
+      "scope": [],
+      "selector": null,
+      "source": "common/doctrines/subdoctrines/land/operations_subdoctrines.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "domain_designer",
+      "family": "unit_or_equipment",
+      "key": "breakthrough",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "grand_assault",
+      "origin_kind": "subdoctrine",
+      "patch_id": "modpatch-642d098da2dcbbc54df9",
+      "scope": [
+        "category_army"
+      ],
+      "selector": null,
+      "source": "common/doctrines/subdoctrines/land/operations_subdoctrines.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "domain_designer",
+      "family": "unit_or_equipment",
+      "key": "soft_attack",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "grand_assault",
+      "origin_kind": "subdoctrine",
+      "patch_id": "modpatch-3ff381556ddc272ab12d",
+      "scope": [
+        "category_army"
+      ],
+      "selector": null,
+      "source": "common/doctrines/subdoctrines/land/operations_subdoctrines.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.05
+    },
+    {
+      "consumer": "naval_oracle",
+      "family": "naval_combat",
+      "key": "naval_has_potf_in_combat_attack",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "line_of_battle",
+      "origin_kind": "subdoctrine",
+      "patch_id": "modpatch-72544dfde113b7b18ac6",
+      "scope": [],
+      "selector": null,
+      "source": "common/doctrines/subdoctrines/sea/navy_capital_subdoctrines.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "naval_oracle",
+      "family": "naval_combat",
+      "key": "navy_fuel_consumption_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "line_of_battle",
+      "origin_kind": "subdoctrine",
+      "patch_id": "modpatch-4efdc6ccf98073a267ca",
+      "scope": [],
+      "selector": null,
+      "source": "common/doctrines/subdoctrines/sea/navy_capital_subdoctrines.txt",
+      "temporal_semantics": "while_source_active",
+      "value": -0.05
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "production",
+      "key": "equipment_conversion_speed",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "advanced_machine_tools",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-ffef993e67b26bff90f8",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.2
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "production",
+      "key": "production_factory_max_efficiency_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "advanced_machine_tools",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-49b5f94b24fb6c1df6b4",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "shared_orchestrator",
+      "family": "intelligence",
+      "key": "decryption",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "basic_decryption",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-1129e8bbf410f31330a9",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/electronic_mechanical_engineering.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 1.0
+    },
+    {
+      "consumer": "shared_orchestrator",
+      "family": "intelligence",
+      "key": "encryption",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "basic_encryption",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-dfe7dea52bb14b9626ed",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/electronic_mechanical_engineering.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 1.0
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "production",
+      "key": "equipment_conversion_speed",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "basic_machine_tools",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-c51a3de26395c47e8246",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.2
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "production",
+      "key": "production_factory_max_efficiency_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "basic_machine_tools",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-44a7ebb0aa6c6b4f3506",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "land_oracle",
+      "family": "land_combat",
+      "key": "coordination_bonus",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "cavity_magnatron",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-58cc0ac70bb0ff1713da",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/electronic_mechanical_engineering.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.01
+    },
+    {
+      "consumer": "land_oracle",
+      "family": "land_combat",
+      "key": "coordination_bonus",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "centimetric_radar",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-600fb80e90a5aa223e37",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/electronic_mechanical_engineering.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.02
+    },
+    {
+      "consumer": "shared_orchestrator",
+      "family": "generic_country",
+      "key": "static_anti_air_hit_chance_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "centimetric_radar",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-c521d69ac9d339a2b614",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/electronic_mechanical_engineering.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.2
+    },
+    {
+      "consumer": "research_oracle",
+      "family": "research",
+      "key": "research_speed_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "computing_machine",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-b450fc85abee4f8f2d44",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/electronic_mechanical_engineering.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.05
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "construction",
+      "key": "industry_repair_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "construction1",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-8b29c3a836cb3812f68b",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "construction",
+      "key": "production_speed_buildings_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "construction1",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-59a9a5c53906dfb93a71",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "construction",
+      "key": "industry_repair_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "construction2",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-b783300ed5106e677c29",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "construction",
+      "key": "production_speed_buildings_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "construction2",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-12762137bac80a2fce24",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "construction",
+      "key": "industry_repair_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "construction3",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-a0648f033842bf9eb8be",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "construction",
+      "key": "production_speed_buildings_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "construction3",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-734ed64f27f6a2df29d8",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "construction",
+      "key": "global_building_slots_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "dispersed_industry",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-521b40f6c5acfef22a01",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.2
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "production",
+      "key": "industrial_capacity_dockyard",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "dispersed_industry",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-7fd71d7aaf0f5e8ad88b",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "production",
+      "key": "industrial_capacity_factory",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "dispersed_industry",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-5f4ac856b06069da2705",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "shared_orchestrator",
+      "family": "generic_country",
+      "key": "industry_air_damage_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "dispersed_industry",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-d1bdd5b7c4baf018372e",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": -0.15
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "production",
+      "key": "line_change_production_efficiency_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "dispersed_industry",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-a60a22dac9ad530e40ff",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "production",
+      "key": "production_factory_start_efficiency_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "dispersed_industry",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-57fee01a00828ae23442",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.05
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "construction",
+      "key": "global_building_slots_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "dispersed_industry2",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-b637b9a208d464acbc73",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.2
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "production",
+      "key": "industrial_capacity_dockyard",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "dispersed_industry2",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-3dfa6e326952dd408400",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "production",
+      "key": "industrial_capacity_factory",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "dispersed_industry2",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-31157be8da5c094bedd4",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "shared_orchestrator",
+      "family": "generic_country",
+      "key": "industry_air_damage_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "dispersed_industry2",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-a837e444239be8ee0290",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": -0.1
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "production",
+      "key": "line_change_production_efficiency_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "dispersed_industry2",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-9bb567f46f5a60888220",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "production",
+      "key": "production_factory_start_efficiency_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "dispersed_industry2",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-986e4bacf4217d796ea9",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.05
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "construction",
+      "key": "global_building_slots_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "dispersed_industry3",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-e59fe11e29884ee160c4",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.2
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "production",
+      "key": "industrial_capacity_dockyard",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "dispersed_industry3",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-a57bac36d124313f3bbe",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "production",
+      "key": "industrial_capacity_factory",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "dispersed_industry3",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-6351ee0fa163e7e6a1eb",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "shared_orchestrator",
+      "family": "generic_country",
+      "key": "industry_air_damage_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "dispersed_industry3",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-0546e57964f2879518a2",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": -0.1
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "production",
+      "key": "line_change_production_efficiency_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "dispersed_industry3",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-d25c60ae4446f0bcc99f",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "production",
+      "key": "production_factory_start_efficiency_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "dispersed_industry3",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-c41206c8dc1dea14c571",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.05
+    },
+    {
+      "consumer": "research_oracle",
+      "family": "research",
+      "key": "research_speed_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "electronic_mechanical_engineering",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-463e36c00f7a3f409d4f",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/electronic_mechanical_engineering.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.03
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "resources_fuel_trade",
+      "key": "fuel_gain_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "fuel_refining",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-5de3b9a2ea85bd54b7d3",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.2
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "resources_fuel_trade",
+      "key": "fuel_gain_factor_from_states",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "fuel_refining",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-70fda8e771f55553c1f4",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "resources_fuel_trade",
+      "key": "fuel_gain_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "fuel_refining2",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-0d51d8e6499aae99fd05",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.2
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "resources_fuel_trade",
+      "key": "fuel_gain_factor_from_states",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "fuel_refining2",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-a9da9ce6f7c3f36d2574",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "domain_designer",
+      "family": "unit_or_equipment",
+      "key": "soft_attack",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "gw_artillery",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-a5c2dcc3a294ab66ae4f",
+      "scope": [
+        "armored_car"
+      ],
+      "selector": null,
+      "source": "common/technologies/artillery.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "production",
+      "key": "equipment_conversion_speed",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "improved_machine_tools",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-9b0367b7a1aa1f238c24",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.2
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "production",
+      "key": "production_factory_max_efficiency_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "improved_machine_tools",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-203d1277a57464060c3f",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "domain_designer",
+      "family": "unit_or_equipment",
+      "key": "soft_attack",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "infantry_weapons2",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-9ee0fd522a8780fbd695",
+      "scope": [
+        "category_cavalry"
+      ],
+      "selector": null,
+      "source": "common/technologies/infantry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.05
+    },
+    {
+      "consumer": "domain_designer",
+      "family": "unit_or_equipment",
+      "key": "soft_attack",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "infantry_weapons2",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-c912679a65d4dd8f7c2f",
+      "scope": [
+        "category_light_infantry"
+      ],
+      "selector": null,
+      "source": "common/technologies/infantry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.05
+    },
+    {
+      "consumer": "domain_designer",
+      "family": "unit_or_equipment",
+      "key": "soft_attack",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "infantry_weapons2",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-1a6c9e35d530588ae1d3",
+      "scope": [
+        "category_vehicle_infantry"
+      ],
+      "selector": null,
+      "source": "common/technologies/infantry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.05
+    },
+    {
+      "consumer": "domain_designer",
+      "family": "unit_or_equipment",
+      "key": "hard_attack",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "interwar_antiair",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-51bdf8adb12af7879747",
+      "scope": [
+        "armored_car"
+      ],
+      "selector": null,
+      "source": "common/technologies/artillery.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "domain_designer",
+      "family": "unit_or_equipment",
+      "key": "ap_attack",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "interwar_antitank",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-28ed0cb1dae57c17182e",
+      "scope": [
+        "armored_car"
+      ],
+      "selector": null,
+      "source": "common/technologies/artillery.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "domain_designer",
+      "family": "unit_or_equipment",
+      "key": "soft_attack",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "interwar_artillery",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-a8ef3cb2b072a2aabad0",
+      "scope": [
+        "artillery"
+      ],
+      "selector": null,
+      "source": "common/technologies/artillery.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.05
+    },
+    {
+      "consumer": "land_oracle",
+      "family": "land_combat",
+      "key": "soft_attack",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "interwar_artillery",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-29821206552cd7da5aa0",
+      "scope": [
+        "artillery_brigade"
+      ],
+      "selector": null,
+      "source": "common/technologies/artillery.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "domain_designer",
+      "family": "unit_or_equipment",
+      "key": "soft_attack",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "interwar_artillery",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-b2e8888c01f13085995a",
+      "scope": [
+        "category_self_propelled_artillery"
+      ],
+      "selector": null,
+      "source": "common/technologies/artillery.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.15
+    },
+    {
+      "consumer": "land_oracle",
+      "family": "land_combat",
+      "key": "soft_attack",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "interwar_artillery",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-a092bb034f24c29684ed",
+      "scope": [
+        "mot_artillery_brigade"
+      ],
+      "selector": null,
+      "source": "common/technologies/artillery.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "research_oracle",
+      "family": "research",
+      "key": "research_speed_factor",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "mechanical_computing",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-5a6cc350cf69b3044bf6",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/electronic_mechanical_engineering.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.04
+    },
+    {
+      "consumer": "land_oracle",
+      "family": "land_combat",
+      "key": "breakthrough",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "motorised_infantry",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-83a8842660d397c4781a",
+      "scope": [
+        "mot_fire_support"
+      ],
+      "selector": null,
+      "source": "common/technologies/infantry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "naval_oracle",
+      "family": "naval_combat",
+      "key": "naval_invasion_division_cap",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "mtg_transport",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-45af04377f555c3225f9",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/MTG_naval_Support.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 2.0
+    },
+    {
+      "consumer": "naval_oracle",
+      "family": "naval_combat",
+      "key": "naval_invasion_plan_cap",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "mtg_transport",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-832169fde109637ede19",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/MTG_naval_Support.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 1.0
+    },
+    {
+      "consumer": "naval_oracle",
+      "family": "naval_combat",
+      "key": "naval_invasion_prep_days",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "mtg_transport",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-03078cdeadcf91e192e9",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/MTG_naval_Support.txt",
+      "temporal_semantics": "while_source_active",
+      "value": -10.0
+    },
+    {
+      "consumer": "shared_orchestrator",
+      "family": "generic_country",
+      "key": "transport_capacity",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "mtg_transport",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-ad1335505d1b78cecb9e",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/MTG_naval_Support.txt",
+      "temporal_semantics": "while_source_active",
+      "value": -0.33
+    },
+    {
+      "consumer": "macro_oracle",
+      "family": "resources_fuel_trade",
+      "key": "fuel_gain_factor_from_states",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "oil_processing",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-8611c790c39f819c9072",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/industry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.5
+    },
+    {
+      "consumer": "land_oracle",
+      "family": "land_combat",
+      "key": "coordination_bonus",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "radio",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-dd98df9abf41a3915c0b",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/electronic_mechanical_engineering.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.02
+    },
+    {
+      "consumer": "land_oracle",
+      "family": "land_combat",
+      "key": "land_reinforce_rate",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "radio",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-ba5044f3ae04963da1a4",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/electronic_mechanical_engineering.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.02
+    },
+    {
+      "consumer": "land_oracle",
+      "family": "land_combat",
+      "key": "coordination_bonus",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "radio_detection",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-9c96aeaebf162745d72c",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/electronic_mechanical_engineering.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.01
+    },
+    {
+      "consumer": "naval_oracle",
+      "family": "naval_combat",
+      "key": "naval_retreat_speed",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "smoke_generator",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-3e57fc737cf7123e69c7",
+      "scope": [],
+      "selector": null,
+      "source": "common/technologies/MTG_naval.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.2
+    },
+    {
+      "consumer": "land_oracle",
+      "family": "land_combat",
+      "key": "defense",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "support_weapons2",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-4505b965faac861c9bfa",
+      "scope": [
+        "field_guns"
+      ],
+      "selector": null,
+      "source": "common/technologies/infantry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "land_oracle",
+      "family": "land_combat",
+      "key": "soft_attack",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "support_weapons2",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-1bddd8b1cdcca439c08a",
+      "scope": [
+        "field_guns"
+      ],
+      "selector": null,
+      "source": "common/technologies/infantry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "land_oracle",
+      "family": "land_combat",
+      "key": "breakthrough",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "support_weapons2",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-5c0620c28e12ff88ec6f",
+      "scope": [
+        "fire_support"
+      ],
+      "selector": null,
+      "source": "common/technologies/infantry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.15
+    },
+    {
+      "consumer": "land_oracle",
+      "family": "land_combat",
+      "key": "defense",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "support_weapons2",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-e5b716845956c181ccf9",
+      "scope": [
+        "fire_support"
+      ],
+      "selector": null,
+      "source": "common/technologies/infantry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.15
+    },
+    {
+      "consumer": "land_oracle",
+      "family": "land_combat",
+      "key": "soft_attack",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "support_weapons2",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-f1f25733e4986c2a10ad",
+      "scope": [
+        "fire_support"
+      ],
+      "selector": null,
+      "source": "common/technologies/infantry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    },
+    {
+      "consumer": "land_oracle",
+      "family": "land_combat",
+      "key": "breakthrough",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "support_weapons2",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-eb3c7d60bbff2bceb009",
+      "scope": [
+        "mot_fire_support"
+      ],
+      "selector": null,
+      "source": "common/technologies/infantry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.05
+    },
+    {
+      "consumer": "land_oracle",
+      "family": "land_combat",
+      "key": "defense",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "support_weapons2",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-53b2371b2936696fa743",
+      "scope": [
+        "mot_fire_support"
+      ],
+      "selector": null,
+      "source": "common/technologies/infantry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.15
+    },
+    {
+      "consumer": "land_oracle",
+      "family": "land_combat",
+      "key": "soft_attack",
+      "line": null,
+      "note": null,
+      "operation": "add",
+      "origin_id": "support_weapons2",
+      "origin_kind": "technology",
+      "patch_id": "modpatch-87020ad74e463ad08d72",
+      "scope": [
+        "mot_fire_support"
+      ],
+      "selector": null,
+      "source": "common/technologies/infantry.txt",
+      "temporal_semantics": "while_source_active",
+      "value": 0.1
+    }
+  ],
+  "oob_refs": {
+    "set_air_oob": "ENG_1939_air_bba",
+    "set_naval_oob": "ENG_1939_Naval",
+    "set_oob": "ENG_1939_nsb"
+  },
+  "political_power": 1198.0,
+  "research_bonus_patches": [
+    {
+      "ahead_reduction": null,
+      "bonus": 1.0,
+      "categories": [
+        "radar_tech"
+      ],
+      "consumption_state": "unknown_without_research_timeline",
+      "kind": "consumable_tech_bonus",
+      "line": 650,
+      "name": "radar_focus",
+      "origin_id": "radar_focus",
+      "origin_kind": "focus",
+      "source": "common/national_focus/uk.txt",
+      "temporal_semantics": "granted_on_focus_completion_consumption_unknown",
+      "uses": 1
+    },
+    {
+      "ahead_reduction": null,
+      "bonus": 1.0,
+      "categories": [
+        "industry"
+      ],
+      "consumption_state": "unknown_without_research_timeline",
+      "kind": "consumable_tech_bonus",
+      "line": 742,
+      "name": "industrial_bonus",
+      "origin_id": "uk_industrial_focus",
+      "origin_kind": "focus",
+      "source": "common/national_focus/uk.txt",
+      "temporal_semantics": "granted_on_focus_completion_consumption_unknown",
+      "uses": 2
+    },
+    {
+      "ahead_reduction": null,
+      "bonus": 0.15,
+      "categories": [
+        "electronics"
+      ],
+      "consumption_state": "not_consumable",
+      "kind": "persistent_category_factor",
+      "line": 2198,
+      "name": null,
+      "origin_id": "english_electric",
+      "origin_kind": "idea",
+      "source": "common/ideas/britain.txt",
+      "temporal_semantics": "while_source_active",
+      "uses": null
+    },
+    {
+      "ahead_reduction": null,
+      "bonus": 0.15,
+      "categories": [
+        "infantry_weapons"
+      ],
+      "consumption_state": "not_consumable",
+      "kind": "persistent_category_factor",
+      "line": 2080,
+      "name": null,
+      "origin_id": "rsaf_enfield",
+      "origin_kind": "idea",
+      "source": "common/ideas/britain.txt",
+      "temporal_semantics": "while_source_active",
+      "uses": null
+    }
+  ],
+  "research_slots": 4,
+  "resolver_unresolved_effects": [
+    {
+      "key": "add_timed_idea",
+      "line": 9353,
+      "origin_id": "ENG_steady_as_she_goes",
+      "origin_kind": "focus",
+      "reason": "unsupported_or_runtime_dependent_effect",
+      "source": "common/national_focus/uk.txt",
+      "value": {
+        "days": 365,
+        "idea": "ENG_steady_as_she_goes_idea"
+      }
+    },
+    {
+      "key": "if",
+      "line": 9355,
+      "origin_id": "ENG_steady_as_she_goes",
+      "origin_kind": "focus",
+      "reason": "condition_not_provable_from_country_state",
+      "source": "common/national_focus/uk.txt",
+      "value": {
+        "limit": {
+          "has_dlc": "Man the Guns",
+          "has_game_rule": {
+            "option": "HIDE",
+            "rule": "obsolete_focus_branches_visibility"
+          }
+        },
+        "mark_focus_tree_layout_dirty": true
+      }
+    },
+    {
+      "key": "IF",
+      "line": 790,
+      "origin_id": "ENG_vickers_experimental_facility_focus",
+      "origin_kind": "focus",
+      "reason": "condition_not_provable_from_country_state",
+      "source": "common/national_focus/uk.txt",
+      "value": {
+        "126": {
+          "add_building_construction": {
+            "instant_build": true,
+            "level": 1,
+            "province": 11333,
+            "type": "air_facility"
+          }
+        },
+        "limit": {
+          "126": {
+            "air_facility": 1,
+            "is_fully_controlled_by": "ROOT",
+            "land_facility": 1,
+            "naval_facility": 1,
+            "nuclear_facility": 1
+          }
+        }
+      }
+    },
+    {
+      "key": "if",
+      "line": 428,
+      "origin_id": "air_defense_focus",
+      "origin_kind": "focus",
+      "reason": "condition_not_provable_from_country_state",
+      "source": "common/national_focus/uk.txt",
+      "value": {
+        "limit": {
+          "NOT": [
+            {
+              "OR": {
+                "123": {
+                  "free_building_slots": {
+                    "building": "anti_air_building",
+                    "size": 1
+                  }
+                },
+                "125": {
+                  "free_building_slots": {
+                    "building": "anti_air_building",
+                    "size": 1
+                  }
+                },
+                "127": {
+                  "free_building_slots": {
+                    "building": "anti_air_building",
+                    "size": 1
+                  }
+                }
+              }
+            },
+            {
+              "any_owned_state": {
+                "OR": {
+                  "region": [
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "free_building_slots": {
+                  "building": "anti_air_building",
+                  "size": 1
+                }
+              }
+            }
+          ]
+        },
+        "random_owned_controlled_state": [
+          {
+            "add_building_construction": {
+              "instant_build": true,
+              "level": 2,
+              "type": "anti_air_building"
+            },
+            "limit": {
+              "free_building_slots": {
+                "building": "anti_air_building",
+                "size": 1
+              }
+            },
+            "set_state_flag": "ENG_air_defense_focus_built_2"
+          },
+          {
+            "add_building_construction": {
+              "instant_build": true,
+              "level": 2,
+              "type": "anti_air_building"
+            },
+            "limit": {
+              "free_building_slots": {
+                "building": "anti_air_building",
+                "size": 1
+              }
+            },
+            "set_state_flag": "ENG_air_defense_focus_built_2"
+          }
+        ]
+      }
+    },
+    {
+      "key": "if",
+      "line": 495,
+      "origin_id": "air_defense_focus",
+      "origin_kind": "focus",
+      "reason": "condition_not_provable_from_country_state",
+      "source": "common/national_focus/uk.txt",
+      "value": {
+        "limit": {
+          "NOT": {
+            "OR": {
+              "123": {
+                "free_building_slots": {
+                  "building": "anti_air_building",
+                  "size": 1
+                }
+              },
+              "125": {
+                "free_building_slots": {
+                  "building": "anti_air_building",
+                  "size": 1
+                }
+              },
+              "127": {
+                "free_building_slots": {
+                  "building": "anti_air_building",
+                  "size": 1
+                }
+              }
+            }
+          }
+        },
+        "random_owned_controlled_state": [
+          {
+            "add_building_construction": {
+              "instant_build": true,
+              "level": 2,
+              "type": "anti_air_building"
+            },
+            "limit": {
+              "OR": {
+                "region": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "free_building_slots": {
+                "building": "anti_air_building",
+                "size": 1
+              }
+            },
+            "set_state_flag": "ENG_air_defense_focus_built_2"
+          },
+          {
+            "add_building_construction": {
+              "instant_build": true,
+              "level": 2,
+              "type": "anti_air_building"
+            },
+            "limit": {
+              "OR": {
+                "region": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "free_building_slots": {
+                "building": "anti_air_building",
+                "size": 1
+              }
+            },
+            "set_state_flag": "ENG_air_defense_focus_built_2"
+          },
+          {
+            "add_building_construction": {
+              "instant_build": true,
+              "level": 2,
+              "type": "anti_air_building"
+            },
+            "limit": {
+              "OR": {
+                "region": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "free_building_slots": {
+                "building": "anti_air_building",
+                "size": 1
+              }
+            },
+            "set_state_flag": "ENG_air_defense_focus_built_2"
+          }
+        ]
+      }
+    },
+    {
+      "key": "if",
+      "line": 578,
+      "origin_id": "air_defense_focus",
+      "origin_kind": "focus",
+      "reason": "condition_not_provable_from_country_state",
+      "source": "common/national_focus/uk.txt",
+      "value": {
+        "custom_effect_tooltip": "air_defense_focus_tt",
+        "hidden_effect": {
+          "123": {
+            "add_building_construction": {
+              "instant_build": true,
+              "level": 5,
+              "type": "anti_air_building"
+            }
+          },
+          "125": {
+            "add_building_construction": {
+              "instant_build": true,
+              "level": 5,
+              "type": "anti_air_building"
+            }
+          },
+          "127": {
+            "add_building_construction": {
+              "instant_build": true,
+              "level": 5,
+              "type": "anti_air_building"
+            }
+          },
+          "set_country_flag": "air_defense_focus_built_max"
+        },
+        "limit": {
+          "OR": {
+            "123": {
+              "free_building_slots": {
+                "building": "anti_air_building",
+                "size": 1
+              }
+            },
+            "125": {
+              "free_building_slots": {
+                "building": "anti_air_building",
+                "size": 1
+              }
+            },
+            "127": {
+              "free_building_slots": {
+                "building": "anti_air_building",
+                "size": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "random_owned_controlled_state",
+      "line": 228,
+      "origin_id": "limited_rearmament_focus",
+      "origin_kind": "focus",
+      "reason": "scope_or_random_state_required",
+      "source": "common/national_focus/uk.txt",
+      "value": {
+        "add_building_construction": {
+          "instant_build": true,
+          "level": 2,
+          "type": "industrial_complex"
+        },
+        "add_extra_state_shared_building_slots": 2,
+        "limit": {
+          "free_building_slots": {
+            "building": "industrial_complex",
+            "include_locked": true,
+            "size": 1
+          },
+          "is_core_of": "ROOT"
+        },
+        "set_state_flag": "ENG_limited_rearmament_focus_2IC"
+      }
+    },
+    {
+      "key": "random_owned_controlled_state",
+      "line": 245,
+      "origin_id": "limited_rearmament_focus",
+      "origin_kind": "focus",
+      "reason": "scope_or_random_state_required",
+      "source": "common/national_focus/uk.txt",
+      "value": {
+        "add_building_construction": {
+          "instant_build": true,
+          "level": 2,
+          "type": "industrial_complex"
+        },
+        "add_extra_state_shared_building_slots": 2,
+        "limit": {
+          "free_building_slots": {
+            "building": "industrial_complex",
+            "include_locked": true,
+            "size": 1
+          },
+          "is_core_of": "ROOT"
+        },
+        "set_state_flag": "ENG_limited_rearmament_focus_2IC"
+      }
+    },
+    {
+      "key": "ELSE",
+      "line": 716,
+      "origin_id": "shadow_scheme_focus",
+      "origin_kind": "focus",
+      "reason": "unsupported_or_runtime_dependent_effect",
+      "source": "common/national_focus/uk.txt",
+      "value": {
+        "custom_effect_tooltip": "generic_skip_one_line_tt",
+        "swap_ideas": {
+          "add_idea": "ENG_prepare_for_the_inevitable_and_wartime_industry_idea",
+          "remove_idea": "ENG_prepare_for_the_inevitable_idea"
+        }
+      }
+    },
+    {
+      "key": "1021",
+      "line": 5932,
+      "origin_id": "uk_asia_focus",
+      "origin_kind": "focus",
+      "reason": "scope_or_random_state_required",
+      "source": "common/national_focus/uk.txt",
+      "value": {
+        "if": {
+          "add_building_construction": {
+            "instant_build": true,
+            "level": 1,
+            "type": "dockyard"
+          },
+          "add_extra_state_shared_building_slots": 1,
+          "limit": {
+            "CONTROLLER": {
+              "OR": {
+                "is_subject_of": "ENG",
+                "tag": "ENG"
+              }
+            },
+            "OWNER": {
+              "OR": {
+                "is_subject_of": "ENG",
+                "tag": "ENG"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "326",
+      "line": 5908,
+      "origin_id": "uk_asia_focus",
+      "origin_kind": "focus",
+      "reason": "scope_or_random_state_required",
+      "source": "common/national_focus/uk.txt",
+      "value": {
+        "if": {
+          "add_building_construction": {
+            "instant_build": true,
+            "level": 1,
+            "type": "industrial_complex"
+          },
+          "add_extra_state_shared_building_slots": 1,
+          "limit": {
+            "CONTROLLER": {
+              "OR": {
+                "is_subject_of": "ENG",
+                "tag": "ENG"
+              }
+            },
+            "OWNER": {
+              "OR": {
+                "is_subject_of": "ENG",
+                "tag": "ENG"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "336",
+      "line": 5884,
+      "origin_id": "uk_asia_focus",
+      "origin_kind": "focus",
+      "reason": "scope_or_random_state_required",
+      "source": "common/national_focus/uk.txt",
+      "value": {
+        "if": {
+          "add_building_construction": {
+            "instant_build": true,
+            "level": 1,
+            "type": "arms_factory"
+          },
+          "add_extra_state_shared_building_slots": 1,
+          "limit": {
+            "CONTROLLER": {
+              "OR": {
+                "is_subject_of": "ENG",
+                "tag": "ENG"
+              }
+            },
+            "OWNER": {
+              "OR": {
+                "is_subject_of": "ENG",
+                "tag": "ENG"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "if",
+      "line": 5867,
+      "origin_id": "uk_asia_focus",
+      "origin_kind": "focus",
+      "reason": "condition_not_provable_from_country_state",
+      "source": "common/national_focus/uk.txt",
+      "value": {
+        "limit": {
+          "has_idea": "ENG_fortify_the_empire_1"
+        },
+        "swap_ideas": {
+          "add_idea": "ENG_fortify_the_empire_2",
+          "remove_idea": "ENG_fortify_the_empire_1"
+        }
+      }
+    },
+    {
+      "key": "random_country",
+      "line": 7504,
+      "origin_id": "uk_commonwealth_focus",
+      "origin_kind": "focus",
+      "reason": "scope_or_random_state_required",
+      "source": "common/national_focus/uk.txt",
+      "value": {
+        "add_opinion_modifier": {
+          "modifier": "ENG_commonwealth_ties",
+          "target": "ENG"
+        },
+        "add_political_power": 50,
+        "limit": {
+          "exists": true,
+          "is_in_faction_with": "ROOT",
+          "original_tag": "CAN"
+        }
+      }
+    },
+    {
+      "key": "random_country",
+      "line": 7513,
+      "origin_id": "uk_commonwealth_focus",
+      "origin_kind": "focus",
+      "reason": "scope_or_random_state_required",
+      "source": "common/national_focus/uk.txt",
+      "value": {
+        "add_opinion_modifier": {
+          "modifier": "ENG_commonwealth_ties",
+          "target": "ENG"
+        },
+        "add_political_power": 50,
+        "limit": {
+          "exists": true,
+          "is_in_faction_with": "ROOT",
+          "original_tag": "AST"
+        }
+      }
+    },
+    {
+      "key": "random_country",
+      "line": 7522,
+      "origin_id": "uk_commonwealth_focus",
+      "origin_kind": "focus",
+      "reason": "scope_or_random_state_required",
+      "source": "common/national_focus/uk.txt",
+      "value": {
+        "add_opinion_modifier": {
+          "modifier": "ENG_commonwealth_ties",
+          "target": "ENG"
+        },
+        "add_political_power": 50,
+        "limit": {
+          "exists": true,
+          "is_in_faction_with": "ROOT",
+          "original_tag": "RAJ"
+        }
+      }
+    },
+    {
+      "key": "random_country",
+      "line": 7531,
+      "origin_id": "uk_commonwealth_focus",
+      "origin_kind": "focus",
+      "reason": "scope_or_random_state_required",
+      "source": "common/national_focus/uk.txt",
+      "value": {
+        "add_opinion_modifier": {
+          "modifier": "ENG_commonwealth_ties",
+          "target": "ENG"
+        },
+        "add_political_power": 50,
+        "limit": {
+          "exists": true,
+          "is_in_faction_with": "ROOT",
+          "original_tag": "NZL"
+        }
+      }
+    },
+    {
+      "key": "random_country",
+      "line": 7540,
+      "origin_id": "uk_commonwealth_focus",
+      "origin_kind": "focus",
+      "reason": "scope_or_random_state_required",
+      "source": "common/national_focus/uk.txt",
+      "value": {
+        "add_opinion_modifier": {
+          "modifier": "ENG_commonwealth_ties",
+          "target": "ENG"
+        },
+        "add_political_power": 50,
+        "limit": {
+          "exists": true,
+          "is_in_faction_with": "ROOT",
+          "original_tag": "SAF"
+        }
+      }
+    },
+    {
+      "key": "random_country",
+      "line": 7549,
+      "origin_id": "uk_commonwealth_focus",
+      "origin_kind": "focus",
+      "reason": "scope_or_random_state_required",
+      "source": "common/national_focus/uk.txt",
+      "value": {
+        "add_opinion_modifier": {
+          "modifier": "ENG_commonwealth_ties",
+          "target": "ENG"
+        },
+        "add_political_power": 50,
+        "limit": {
+          "exists": true,
+          "is_in_faction_with": "ROOT",
+          "original_tag": "MAL"
+        }
+      }
+    },
+    {
+      "key": "random_country",
+      "line": 7558,
+      "origin_id": "uk_commonwealth_focus",
+      "origin_kind": "focus",
+      "reason": "scope_or_random_state_required",
+      "source": "common/national_focus/uk.txt",
+      "value": {
+        "add_opinion_modifier": {
+          "modifier": "ENG_commonwealth_ties",
+          "target": "ENG"
+        },
+        "add_political_power": 50,
+        "limit": {
+          "exists": true,
+          "is_in_faction_with": "ROOT",
+          "original_tag": "PAL"
+        }
+      }
+    },
+    {
+      "key": "random_country",
+      "line": 7567,
+      "origin_id": "uk_commonwealth_focus",
+      "origin_kind": "focus",
+      "reason": "scope_or_random_state_required",
+      "source": "common/national_focus/uk.txt",
+      "value": {
+        "add_opinion_modifier": {
+          "modifier": "ENG_commonwealth_ties",
+          "target": "ENG"
+        },
+        "add_political_power": 50,
+        "limit": {
+          "exists": true,
+          "is_in_faction_with": "ROOT",
+          "original_tag": "JOR"
+        }
+      }
+    },
+    {
+      "key": "random_country",
+      "line": 7576,
+      "origin_id": "uk_commonwealth_focus",
+      "origin_kind": "focus",
+      "reason": "scope_or_random_state_required",
+      "source": "common/national_focus/uk.txt",
+      "value": {
+        "add_opinion_modifier": {
+          "modifier": "ENG_commonwealth_ties",
+          "target": "ENG"
+        },
+        "add_political_power": 50,
+        "limit": {
+          "exists": true,
+          "is_in_faction_with": "ROOT",
+          "original_tag": "KUW"
+        }
+      }
+    },
+    {
+      "key": "random_country",
+      "line": 7585,
+      "origin_id": "uk_commonwealth_focus",
+      "origin_kind": "focus",
+      "reason": "scope_or_random_state_required",
+      "source": "common/national_focus/uk.txt",
+      "value": {
+        "add_opinion_modifier": {
+          "modifier": "ENG_commonwealth_ties",
+          "target": "ENG"
+        },
+        "add_political_power": 50,
+        "limit": {
+          "exists": true,
+          "is_in_faction_with": "ROOT",
+          "original_tag": "BRM"
+        }
+      }
+    },
+    {
+      "key": "if",
+      "line": 2121,
+      "origin_id": "uk_empire_focus",
+      "origin_kind": "focus",
+      "reason": "condition_not_provable_from_country_state",
+      "source": "common/national_focus/uk.txt",
+      "value": {
+        "limit": {
+          "has_dlc": "Man the Guns",
+          "has_game_rule": {
+            "option": "HIDE",
+            "rule": "obsolete_focus_branches_visibility"
+          }
+        },
+        "mark_focus_tree_layout_dirty": true
+      }
+    },
+    {
+      "key": "447",
+      "line": 2210,
+      "origin_id": "uk_mediterranean_focus",
+      "origin_kind": "focus",
+      "reason": "scope_or_random_state_required",
+      "source": "common/national_focus/uk.txt",
+      "value": {
+        "IF": [
+          {
+            "add_building_construction": {
+              "instant_build": true,
+              "level": 3,
+              "province": 4076,
+              "type": "coastal_bunker"
+            },
+            "limit": {
+              "447": {
+                "free_building_slots": {
+                  "building": "coastal_bunker",
+                  "province": 4076,
+                  "size": 2
+                }
+              }
+            }
+          },
+          {
+            "add_building_construction": {
+              "instant_build": true,
+              "level": 2,
+              "province": 4076,
+              "type": "naval_base"
+            },
+            "limit": {
+              "447": {
+                "free_building_slots": {
+                  "building": "naval_base",
+                  "province": 4076,
+                  "size": 1
+                }
+              }
+            }
+          },
+          {
+            "add_building_construction": {
+              "instant_build": true,
+              "level": 3,
+              "type": "air_base"
+            },
+            "limit": {
+              "447": {
+                "free_building_slots": {
+                  "building": "air_base",
+                  "size": 3
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "if",
+      "line": 2193,
+      "origin_id": "uk_mediterranean_focus",
+      "origin_kind": "focus",
+      "reason": "condition_not_provable_from_country_state",
+      "source": "common/national_focus/uk.txt",
+      "value": {
+        "limit": {
+          "has_idea": "ENG_fortify_the_empire_1"
+        },
+        "swap_ideas": {
+          "add_idea": "ENG_fortify_the_empire_2",
+          "remove_idea": "ENG_fortify_the_empire_1"
+        }
+      }
+    },
+    {
+      "key": "on_add",
+      "line": null,
+      "origin_id": "limited_conscription",
+      "origin_kind": "idea",
+      "reason": "runtime_or_target_dependent_idea_effect",
+      "source": "common/ideas/_manpower.txt",
+      "value": {
+        "if": [
+          {
+            "SIA_refresh_nsb_spirit": true,
+            "add_ideas": "idea_SIA_nsb_limited_conscription",
+            "limit": {
+              "SIA_should_add_national_savings_bond": true
+            }
+          },
+          {
+            "else": {
+              "SIA_decrease_civilian_approval": true,
+              "SIA_increase_military_approval": true
+            },
+            "if": {
+              "SIA_decrease_military_approval": true,
+              "SIA_increase_civilian_approval": true,
+              "limit": {
+                "check_variable": {
+                  "SIA_current_manpower_law": 1
+                }
+              }
+            },
+            "limit": {
+              "NOT": {
+                "has_idea": "limited_conscription"
+              },
+              "has_dlc": "Thunder at Our Gates",
+              "original_tag": "SIA"
+            },
+            "set_variable": {
+              "SIA_current_manpower_law": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "on_add",
+      "line": null,
+      "origin_id": "partial_economic_mobilisation",
+      "origin_kind": "idea",
+      "reason": "runtime_or_target_dependent_idea_effect",
+      "source": "common/ideas/_economic.txt",
+      "value": {
+        "if": [
+          {
+            "USA_congress_large_opposition": true,
+            "limit": {
+              "has_completed_focus": "USA_limited_intervention",
+              "has_defensive_war": false,
+              "tag": "USA"
+            }
+          },
+          {
+            "else": {
+              "SIA_decrease_civilian_approval": true,
+              "SIA_increase_military_approval": true
+            },
+            "if": {
+              "SIA_decrease_military_approval": true,
+              "SIA_increase_civilian_approval": true,
+              "limit": {
+                "check_variable": {
+                  "SIA_current_economy_law": 2
+                }
+              }
+            },
+            "limit": {
+              "NOT": {
+                "has_idea": "partial_economic_mobilisation"
+              },
+              "has_dlc": "Thunder at Our Gates",
+              "original_tag": "SIA"
+            },
+            "set_variable": {
+              "SIA_current_economy_law": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "add_design_template_bonus",
+      "line": 1951,
+      "origin_id": "sp_naval_torpedo_cruiser",
+      "origin_kind": "special_project",
+      "reason": "unsupported_or_runtime_dependent_effect",
+      "source": "common/special_projects/projects/naval_projects.txt",
+      "value": {
+        "cost_factor": 1,
+        "equipment": "ship_hull_torpedo_cruiser",
+        "name": "sp_naval_torpedo_cruiser_free_design",
+        "uses": 1
+      }
+    }
+  ],
+  "resource_additions": {},
+  "scenario_start": "1936-01-01",
+  "schema_version": 2,
+  "source_set_sha256": "e9ec0dba0cdbcf2218ad45ae0763950944ca52622313a2c69e69770b66218a1d",
+  "special_projects": [
+    "sp_air_radar",
+    "sp_naval_torpedo_cruiser"
+  ],
+  "stability": 0.6,
+  "state_effect_patches": [
+    {
+      "applied_by_context_compiler": false,
+      "consumer": "research_oracle",
+      "deterministic": true,
+      "effect": "add_breakthrough_progress",
+      "family": "research",
+      "line": 777,
+      "origin_id": "ENG_vickers_experimental_facility_focus",
+      "origin_kind": "focus",
+      "payload": {
+        "specialization": "specialization_air",
+        "value": 0.5
+      },
+      "source": "common/national_focus/uk.txt"
+    },
+    {
+      "applied_by_context_compiler": false,
+      "consumer": "research_oracle",
+      "deterministic": true,
+      "effect": "add_breakthrough_progress",
+      "family": "research",
+      "line": 781,
+      "origin_id": "ENG_vickers_experimental_facility_focus",
+      "origin_kind": "focus",
+      "payload": {
+        "specialization": "specialization_land",
+        "value": 0.5
+      },
+      "source": "common/national_focus/uk.txt"
+    },
+    {
+      "applied_by_context_compiler": false,
+      "consumer": "shared_orchestrator",
+      "deterministic": true,
+      "effect": "air_experience",
+      "family": "political_state",
+      "line": 427,
+      "origin_id": "air_defense_focus",
+      "origin_kind": "focus",
+      "payload": 25,
+      "source": "common/national_focus/uk.txt"
+    },
+    {
+      "applied_by_context_compiler": false,
+      "consumer": "research_oracle",
+      "deterministic": true,
+      "effect": "add_breakthrough_progress",
+      "family": "research",
+      "line": 646,
+      "origin_id": "radar_focus",
+      "origin_kind": "focus",
+      "payload": {
+        "specialization": "specialization_air",
+        "value": 0.75
+      },
+      "source": "common/national_focus/uk.txt"
+    },
+    {
+      "applied_by_context_compiler": false,
+      "consumer": "shared_orchestrator",
+      "deterministic": true,
+      "effect": "air_experience",
+      "family": "political_state",
+      "line": 645,
+      "origin_id": "radar_focus",
+      "origin_kind": "focus",
+      "payload": 25,
+      "source": "common/national_focus/uk.txt"
+    },
+    {
+      "applied_by_context_compiler": true,
+      "consumer": "shared_orchestrator",
+      "deterministic": true,
+      "effect": "add_ideas",
+      "family": "political_state",
+      "line": 714,
+      "origin_id": "shadow_scheme_focus",
+      "origin_kind": "focus",
+      "payload": "wartime_industry_focus",
+      "source": "common/national_focus/uk.txt"
+    },
+    {
+      "applied_by_context_compiler": true,
+      "consumer": "shared_orchestrator",
+      "deterministic": true,
+      "effect": "add_ideas",
+      "family": "political_state",
+      "line": 5881,
+      "origin_id": "uk_asia_focus",
+      "origin_kind": "focus",
+      "payload": "ENG_fortify_the_empire_1",
+      "source": "common/national_focus/uk.txt"
+    },
+    {
+      "applied_by_context_compiler": true,
+      "consumer": "shared_orchestrator",
+      "deterministic": true,
+      "effect": "add_ideas",
+      "family": "political_state",
+      "line": 5797,
+      "origin_id": "uk_colonial_focus",
+      "origin_kind": "focus",
+      "payload": [
+        "ENG_colonial_elite"
+      ],
+      "source": "common/national_focus/uk.txt"
+    },
+    {
+      "applied_by_context_compiler": true,
+      "consumer": "shared_orchestrator",
+      "deterministic": true,
+      "effect": "add_stability",
+      "family": "political_state",
+      "line": 2118,
+      "origin_id": "uk_empire_focus",
+      "origin_kind": "focus",
+      "payload": 0.1,
+      "source": "common/national_focus/uk.txt"
+    },
+    {
+      "applied_by_context_compiler": true,
+      "consumer": "shared_orchestrator",
+      "deterministic": true,
+      "effect": "add_ideas",
+      "family": "political_state",
+      "line": 2207,
+      "origin_id": "uk_mediterranean_focus",
+      "origin_kind": "focus",
+      "payload": "ENG_fortify_the_empire_1",
+      "source": "common/national_focus/uk.txt"
+    },
+    {
+      "applied_by_context_compiler": true,
+      "consumer": "shared_orchestrator",
+      "deterministic": true,
+      "effect": "add_ideas",
+      "family": "political_state",
+      "line": 2170,
+      "origin_id": "uk_service_focus",
+      "origin_kind": "focus",
+      "payload": "ENG_service_overseas_idea",
+      "source": "common/national_focus/uk.txt"
+    },
+    {
+      "applied_by_context_compiler": false,
+      "consumer": "shared_orchestrator",
+      "deterministic": true,
+      "effect": "air_experience",
+      "family": "political_state",
+      "line": 2168,
+      "origin_id": "uk_service_focus",
+      "origin_kind": "focus",
+      "payload": 25,
+      "source": "common/national_focus/uk.txt"
+    },
+    {
+      "applied_by_context_compiler": false,
+      "consumer": "shared_orchestrator",
+      "deterministic": true,
+      "effect": "army_experience",
+      "family": "political_state",
+      "line": 2166,
+      "origin_id": "uk_service_focus",
+      "origin_kind": "focus",
+      "payload": 5,
+      "source": "common/national_focus/uk.txt"
+    },
+    {
+      "applied_by_context_compiler": false,
+      "consumer": "shared_orchestrator",
+      "deterministic": true,
+      "effect": "navy_experience",
+      "family": "political_state",
+      "line": 2167,
+      "origin_id": "uk_service_focus",
+      "origin_kind": "focus",
+      "payload": 25,
+      "source": "common/national_focus/uk.txt"
+    },
+    {
+      "applied_by_context_compiler": false,
+      "consumer": "shared_orchestrator",
+      "deterministic": true,
+      "effect": "rule",
+      "family": "rules",
+      "line": 151,
+      "origin_id": "stiff_upper_lip",
+      "origin_kind": "idea",
+      "payload": {
+        "key": "can_create_factions",
+        "value": true
+      },
+      "source": "common/ideas/britain.txt"
+    },
+    {
+      "applied_by_context_compiler": false,
+      "consumer": "shared_context",
+      "deterministic": true,
+      "effect": "set_technology",
+      "family": "capability_state",
+      "line": 44,
+      "origin_id": "sp_air_radar",
+      "origin_kind": "special_project",
+      "payload": {
+        "radio_detection": 1
+      },
+      "source": "common/special_projects/projects/radar_projects.txt"
+    }
+  ],
+  "subdoctrines": [
+    "air_subdoctrine_dogfighting_mastery",
+    "air_subdoctrine_flying_artillery",
+    "convoy_escort",
+    "defensive_postures",
+    "floating_airfields",
+    "grand_assault",
+    "line_of_battle"
+  ],
+  "target_date": "1939-01-01",
+  "technologies": [
+    "aa_cannon_1",
+    "aa_lmg",
+    "advanced_dp_light_battery",
+    "advanced_machine_tools",
+    "air_torpedoe_1",
+    "aircraft_construction",
+    "armor_tech_1",
+    "armored_car1",
+    "basic_battery",
+    "basic_cruiser_armor_scheme",
+    "basic_decryption",
+    "basic_depth_charges",
+    "basic_dp_light_battery",
+    "basic_encryption",
+    "basic_fire_control_system",
+    "basic_heavy_armor_scheme",
+    "basic_heavy_battery",
+    "basic_heavy_tank_chassis",
+    "basic_large_airframe",
+    "basic_light_battery",
+    "basic_light_tank_chassis",
+    "basic_machine_tools",
+    "basic_medium_airframe",
+    "basic_medium_tank_chassis",
+    "basic_naval_mines",
+    "basic_ship_hull_carrier",
+    "basic_ship_hull_cruiser",
+    "basic_ship_hull_heavy",
+    "basic_ship_hull_light",
+    "basic_ship_hull_submarine",
+    "basic_small_airframe",
+    "basic_torpedo",
+    "basic_train",
+    "bba_early_transport_plane",
+    "cavity_magnatron",
+    "centimetric_radar",
+    "coastal_defense_ships",
+    "computing_machine",
+    "construction1",
+    "construction2",
+    "construction3",
+    "dispersed_industry",
+    "dispersed_industry2",
+    "dispersed_industry3",
+    "early_bombs",
+    "early_ship_hull_carrier",
+    "early_ship_hull_cruiser",
+    "early_ship_hull_heavy",
+    "early_ship_hull_light",
+    "early_ship_hull_submarine",
+    "electronic_mechanical_engineering",
+    "engine_tech_1",
+    "engines_1",
+    "engines_2",
+    "engines_3",
+    "fuel_refining",
+    "fuel_refining2",
+    "fuel_silos",
+    "gw_artillery",
+    "gwtank_chassis",
+    "improved_light_tank_chassis",
+    "improved_machine_tools",
+    "improved_ship_hull_carrier",
+    "improved_ship_hull_cruiser",
+    "improved_ship_hull_light",
+    "improved_ship_hull_submarine",
+    "improved_small_airframe",
+    "improved_sonar",
+    "infantry_weapons",
+    "infantry_weapons1",
+    "infantry_weapons2",
+    "interwar_antiair",
+    "interwar_antitank",
+    "interwar_artillery",
+    "iw_large_airframe",
+    "iw_medium_airframe",
+    "iw_small_airframe",
+    "mechanical_computing",
+    "motorised_infantry",
+    "mtg_transport",
+    "oil_processing",
+    "radio",
+    "radio_detection",
+    "range_improvements",
+    "smoke_generator",
+    "sonar",
+    "submarine_mine_laying",
+    "support_weapons",
+    "support_weapons2",
+    "synth_oil_experiments",
+    "tech_engineers",
+    "tech_recon",
+    "tech_support",
+    "tech_trucks"
+  ],
+  "technology_years": {
+    "aa_cannon_1": 1939,
+    "aa_lmg": 1922,
+    "advanced_dp_light_battery": 1944,
+    "advanced_machine_tools": 1939,
+    "air_torpedoe_1": 1936,
+    "aircraft_construction": 1936,
+    "armor_tech_1": 1936,
+    "armored_car1": 1914,
+    "basic_battery": 1922,
+    "basic_cruiser_armor_scheme": 1922,
+    "basic_decryption": 1938,
+    "basic_depth_charges": 1922,
+    "basic_dp_light_battery": 1939,
+    "basic_encryption": 1938,
+    "basic_fire_control_system": null,
+    "basic_heavy_armor_scheme": 1936,
+    "basic_heavy_battery": 1936,
+    "basic_heavy_tank_chassis": 1934,
+    "basic_large_airframe": 1936,
+    "basic_light_battery": 1936,
+    "basic_light_tank_chassis": 1934,
+    "basic_machine_tools": 1936,
+    "basic_medium_airframe": 1936,
+    "basic_medium_tank_chassis": 1938,
+    "basic_naval_mines": 1922,
+    "basic_ship_hull_carrier": 1936,
+    "basic_ship_hull_cruiser": 1936,
+    "basic_ship_hull_heavy": 1936,
+    "basic_ship_hull_light": 1936,
+    "basic_ship_hull_submarine": 1936,
+    "basic_small_airframe": 1936,
+    "basic_torpedo": 1922,
+    "basic_train": 1910,
+    "bba_early_transport_plane": 1933,
+    "cavity_magnatron": 1938,
+    "centimetric_radar": 1940,
+    "coastal_defense_ships": 1936,
+    "computing_machine": 1938,
+    "construction1": 1936,
+    "construction2": 1937,
+    "construction3": 1939,
+    "dispersed_industry": null,
+    "dispersed_industry2": 1937,
+    "dispersed_industry3": 1939,
+    "early_bombs": 1922,
+    "early_ship_hull_carrier": 1922,
+    "early_ship_hull_cruiser": 1922,
+    "early_ship_hull_heavy": 1922,
+    "early_ship_hull_light": 1922,
+    "early_ship_hull_submarine": 1922,
+    "electronic_mechanical_engineering": 1936,
+    "engine_tech_1": 1934,
+    "engines_1": 1922,
+    "engines_2": 1936,
+    "engines_3": 1940,
+    "fuel_refining": 1936,
+    "fuel_refining2": 1937,
+    "fuel_silos": 1936,
+    "gw_artillery": null,
+    "gwtank_chassis": 1918,
+    "improved_light_tank_chassis": 1936,
+    "improved_machine_tools": 1937,
+    "improved_ship_hull_carrier": 1939,
+    "improved_ship_hull_cruiser": 1939,
+    "improved_ship_hull_light": 1939,
+    "improved_ship_hull_submarine": 1939,
+    "improved_small_airframe": 1940,
+    "improved_sonar": 1936,
+    "infantry_weapons": 1918,
+    "infantry_weapons1": 1936,
+    "infantry_weapons2": 1938,
+    "interwar_antiair": 1936,
+    "interwar_antitank": 1936,
+    "interwar_artillery": 1936,
+    "iw_large_airframe": 1926,
+    "iw_medium_airframe": 1926,
+    "iw_small_airframe": 1926,
+    "mechanical_computing": null,
+    "motorised_infantry": 1936,
+    "mtg_transport": 1922,
+    "oil_processing": 1937,
+    "radio": null,
+    "radio_detection": null,
+    "range_improvements": 1936,
+    "smoke_generator": 1922,
+    "sonar": 1922,
+    "submarine_mine_laying": 1922,
+    "support_weapons": 1918,
+    "support_weapons2": 1938,
+    "synth_oil_experiments": 1936,
+    "tech_engineers": 1936,
+    "tech_recon": 1936,
+    "tech_support": 1918,
+    "tech_trucks": 1936
+  },
+  "unresolved_effects": [
+    {
+      "key": "add_faction_goal_slot",
+      "line": 610,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "category": "long_term",
+        "value": 1
+      }
+    },
+    {
+      "key": "create_operative_leader",
+      "line": 749,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "GFX": "GFX_portrait_nancy_wake",
+        "available_to_spy_master": true,
+        "bypass_recruitment": false,
+        "female": true,
+        "name": "Nancy Wake",
+        "nationalities": [
+          "ENG"
+        ],
+        "traits": [
+          "operative_escape_artist"
+        ]
+      }
+    },
+    {
+      "key": "create_operative_leader",
+      "line": 759,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "GFX": "GFX_portrait_diana_rowden",
+        "available_to_spy_master": true,
+        "bypass_recruitment": false,
+        "female": true,
+        "name": "Diana Rowden",
+        "nationalities": [
+          "ENG"
+        ],
+        "traits": []
+      }
+    },
+    {
+      "key": "create_operative_leader",
+      "line": 769,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "GFX": "GFX_portrait_juan_pujol",
+        "available_to_spy_master": true,
+        "bypass_recruitment": false,
+        "name": "Juan Pujol",
+        "nationalities": [
+          "ENG",
+          "GER"
+        ],
+        "traits": [
+          "operative_double_agent"
+        ]
+      }
+    },
+    {
+      "key": "create_operative_leader",
+      "line": 778,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "GFX": "GFX_portrait_dusko_popov",
+        "available_to_spy_master": true,
+        "bypass_recruitment": false,
+        "name": "Dusko Popov",
+        "nationalities": [
+          "ENG",
+          "GER",
+          "YUG"
+        ],
+        "traits": [
+          "operative_double_agent"
+        ]
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 921,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_vauxhall_organization",
+        "icon": "GFX_ENG_basic_light_tank_medium",
+        "modules": {
+          "armor_type_slot": "tank_riveted_armor",
+          "engine_type_slot": "tank_gasoline_engine",
+          "main_armament_slot": "tank_heavy_machine_gun",
+          "suspension_type_slot": "tank_christie_suspension",
+          "turret_type_slot": "tank_light_one_man_tank_turret"
+        },
+        "name": "Light Tank Mk. IV",
+        "obsolete": true,
+        "parent_version": 0,
+        "show_position": false,
+        "type": "light_tank_chassis_1",
+        "upgrades": {
+          "tank_nsb_armor_upgrade": 1,
+          "tank_nsb_engine_upgrade": 2
+        }
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 941,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_vauxhall_organization",
+        "icon": "GFX_ENG_basic_light_tank_medium",
+        "modules": {
+          "armor_type_slot": "tank_riveted_armor",
+          "engine_type_slot": "tank_gasoline_engine",
+          "main_armament_slot": "tank_heavy_machine_gun",
+          "special_type_slot_1": "tank_radio_1",
+          "special_type_slot_2": "smoke_launchers",
+          "suspension_type_slot": "tank_bogie_suspension",
+          "turret_type_slot": "tank_light_two_man_tank_turret"
+        },
+        "name": "Light Tank Mk. VI",
+        "parent_version": 1,
+        "show_position": false,
+        "type": "light_tank_chassis_1",
+        "upgrades": {
+          "tank_nsb_armor_upgrade": 2,
+          "tank_nsb_engine_upgrade": 2
+        }
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 963,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_vickers_armstrong_eng_organization",
+        "icon": "GFX_ENG_basic_light_tank_medium",
+        "modules": {
+          "armor_type_slot": "tank_riveted_armor",
+          "engine_type_slot": "tank_gasoline_engine",
+          "main_armament_slot": "tank_small_cannon",
+          "special_type_slot_1": "tank_radio_1",
+          "suspension_type_slot": "tank_bogie_suspension",
+          "turret_type_slot": "tank_medium_three_man_tank_turret"
+        },
+        "name": "Medium Mk. II",
+        "parent_version": 0,
+        "show_position": false,
+        "type": "medium_tank_chassis_0",
+        "upgrades": {
+          "tank_nsb_armor_upgrade": 1,
+          "tank_nsb_engine_upgrade": 2
+        }
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 984,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_vauxhall_organization",
+        "icon": "GFX_ENG_light_BAB_camo",
+        "modules": {
+          "armor_type_slot": "tank_riveted_armor",
+          "engine_type_slot": "tank_gasoline_engine",
+          "main_armament_slot": "tank_heavy_machine_gun",
+          "special_type_slot_1": "secondary_turret_hmg",
+          "suspension_type_slot": "tank_bogie_suspension",
+          "turret_type_slot": "tank_light_one_man_tank_turret"
+        },
+        "name": "Vickers 6 ton A",
+        "obsolete": true,
+        "parent_version": 0,
+        "type": "light_tank_chassis_0",
+        "upgrades": {
+          "tank_nsb_armor_upgrade": 3,
+          "tank_nsb_engine_upgrade": 2
+        }
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1005,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_vauxhall_organization",
+        "icon": "GFX_ENG_light_BAB_camo",
+        "modules": {
+          "armor_type_slot": "tank_riveted_armor",
+          "engine_type_slot": "tank_gasoline_engine",
+          "main_armament_slot": "tank_small_cannon",
+          "suspension_type_slot": "tank_bogie_suspension",
+          "turret_type_slot": "tank_light_two_man_tank_turret"
+        },
+        "name": "Vickers 6 ton B",
+        "obsolete": true,
+        "parent_version": 1,
+        "type": "light_tank_chassis_0",
+        "upgrades": {
+          "tank_nsb_armor_upgrade": 3,
+          "tank_nsb_engine_upgrade": 2
+        }
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1029,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_john_brown_organization",
+        "modules": {
+          "fixed_ship_engine_slot": "sub_ship_engine_2",
+          "fixed_ship_torpedo_slot": "ship_torpedo_sub_1",
+          "rear_1_custom_slot": "empty"
+        },
+        "name": "O/P/R Class",
+        "name_group": "ENG_SS_HISTORICAL",
+        "parent_version": 0,
+        "type": "ship_hull_submarine_1"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1041,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_john_brown_organization",
+        "modules": {
+          "fixed_ship_engine_slot": "sub_ship_engine_1",
+          "fixed_ship_torpedo_slot": "ship_torpedo_sub_1",
+          "rear_1_custom_slot": "ship_torpedo_sub_1"
+        },
+        "name": "S Class",
+        "name_group": "ENG_SS_HISTORICAL",
+        "parent_version": 0,
+        "type": "ship_hull_submarine_1"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1054,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_yarrow_shipbuilders_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "empty",
+          "fixed_ship_battery_slot": "dp_light_battery_2",
+          "fixed_ship_engine_slot": "light_ship_engine_2",
+          "fixed_ship_fire_control_system_slot": "ship_fire_control_system_0",
+          "fixed_ship_radar_slot": "ship_sonar_1",
+          "fixed_ship_torpedo_slot": "ship_torpedo_1",
+          "mid_1_custom_slot": "ship_torpedo_1",
+          "rear_1_custom_slot": "ship_depth_charge_1"
+        },
+        "name": "A/B/C/D Class",
+        "name_group": "ENG_DD_HISTORICAL",
+        "obsolete": true,
+        "parent_version": 0,
+        "type": "ship_hull_light_1"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1072,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_yarrow_shipbuilders_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "ship_anti_air_1",
+          "fixed_ship_battery_slot": "dp_light_battery_2",
+          "fixed_ship_engine_slot": "light_ship_engine_2",
+          "fixed_ship_fire_control_system_slot": "ship_fire_control_system_0",
+          "fixed_ship_radar_slot": "ship_sonar_1",
+          "fixed_ship_torpedo_slot": "ship_torpedo_1",
+          "mid_1_custom_slot": "ship_torpedo_1",
+          "rear_1_custom_slot": "ship_depth_charge_1"
+        },
+        "name": "E/F/G/H Class",
+        "name_group": "ENG_DD_HISTORICAL",
+        "parent_version": 0,
+        "type": "ship_hull_light_2"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1089,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_cammell_laird_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "ship_anti_air_1",
+          "fixed_ship_battery_slot": "dp_light_battery_1",
+          "fixed_ship_engine_slot": "light_ship_engine_1",
+          "fixed_ship_fire_control_system_slot": "ship_fire_control_system_0",
+          "fixed_ship_radar_slot": "empty",
+          "fixed_ship_torpedo_slot": "ship_torpedo_1",
+          "mid_1_custom_slot": "empty",
+          "rear_1_custom_slot": "ship_depth_charge_1"
+        },
+        "name": "V/W Class",
+        "name_group": "ENG_DD_HISTORICAL",
+        "obsolete": true,
+        "optional_assets": [
+          {
+            "icon": "GFX_commonwealth_destroyer_vampire",
+            "model": "commonwealth_gfx_destroyer_1_entity"
+          }
+        ],
+        "parent_version": 0,
+        "type": "ship_hull_light_1"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1113,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_cammell_laird_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "empty",
+          "fixed_ship_battery_slot": "ship_light_battery_1",
+          "fixed_ship_engine_slot": "light_ship_engine_1",
+          "fixed_ship_fire_control_system_slot": "ship_fire_control_system_0",
+          "fixed_ship_radar_slot": "empty",
+          "fixed_ship_torpedo_slot": "ship_torpedo_1",
+          "mid_1_custom_slot": "empty",
+          "rear_1_custom_slot": "ship_depth_charge_1"
+        },
+        "name": "S Class",
+        "name_group": "ENG_DD_HISTORICAL",
+        "obsolete": true,
+        "parent_version": 0,
+        "type": "ship_hull_light_1"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1132,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_cammell_laird_organization",
+        "modules": {
+          "fixed_ship_armor_slot": "ship_armor_cruiser_1",
+          "fixed_ship_battery_slot": "ship_light_medium_battery_1",
+          "fixed_ship_engine_slot": "cruiser_ship_engine_1",
+          "fixed_ship_fire_control_system_slot": "ship_fire_control_system_0",
+          "fixed_ship_radar_slot": "empty",
+          "fixed_ship_secondaries_slot": "dp_ship_secondaries_1",
+          "mid_1_custom_slot": "ship_torpedo_1",
+          "mid_2_custom_slot": "empty",
+          "rear_1_custom_slot": "empty"
+        },
+        "name": "C-Class",
+        "name_group": "ENG_CL_HISTORICAL",
+        "obsolete": true,
+        "parent_version": 0,
+        "type": "ship_hull_cruiser_1"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1151,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_cammell_laird_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "ship_anti_air_1",
+          "fixed_ship_armor_slot": "ship_armor_cruiser_1",
+          "fixed_ship_battery_slot": "ship_light_medium_battery_1",
+          "fixed_ship_engine_slot": "cruiser_ship_engine_1",
+          "fixed_ship_fire_control_system_slot": "ship_fire_control_system_0",
+          "fixed_ship_radar_slot": "empty",
+          "mid_1_custom_slot": "ship_torpedo_1",
+          "mid_2_custom_slot": "ship_torpedo_1",
+          "rear_1_custom_slot": "empty"
+        },
+        "name": "Danae Class",
+        "name_group": "ENG_CL_HISTORICAL",
+        "obsolete": true,
+        "parent_version": 0,
+        "type": "ship_hull_cruiser_1"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1170,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_john_brown_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "ship_anti_air_1",
+          "fixed_ship_armor_slot": "ship_armor_cruiser_1",
+          "fixed_ship_battery_slot": "ship_light_medium_battery_1",
+          "fixed_ship_engine_slot": "cruiser_ship_engine_2",
+          "fixed_ship_fire_control_system_slot": "ship_fire_control_system_0",
+          "fixed_ship_radar_slot": "empty",
+          "fixed_ship_secondaries_slot": "dp_ship_secondaries_1",
+          "mid_1_custom_slot": "ship_torpedo_1",
+          "mid_2_custom_slot": "ship_torpedo_1",
+          "rear_1_custom_slot": "ship_light_medium_battery_1"
+        },
+        "name": "Emerald Class",
+        "name_group": "ENG_CL_HISTORICAL",
+        "obsolete": true,
+        "parent_version": 0,
+        "type": "ship_hull_cruiser_2"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1190,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_cammell_laird_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "ship_anti_air_2",
+          "fixed_ship_armor_slot": "ship_armor_cruiser_1",
+          "fixed_ship_battery_slot": "ship_light_medium_battery_2",
+          "fixed_ship_engine_slot": "cruiser_ship_engine_2",
+          "fixed_ship_fire_control_system_slot": "ship_fire_control_system_0",
+          "fixed_ship_radar_slot": "empty",
+          "fixed_ship_secondaries_slot": "dp_ship_secondaries_1",
+          "front_1_custom_slot": "empty",
+          "mid_1_custom_slot": "ship_torpedo_1",
+          "mid_2_custom_slot": "ship_airplane_launcher_1",
+          "rear_1_custom_slot": "ship_light_medium_battery_2"
+        },
+        "name": "Leander Class",
+        "name_group": "ENG_CL_HISTORICAL",
+        "optional_assets": [
+          {
+            "icon": "GFX_commonwealth_light_cruiser_hobart",
+            "model": "commonwealth_gfx_light_cruiser_entity"
+          }
+        ],
+        "parent_version": 0,
+        "type": "ship_hull_cruiser_2"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1216,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_john_brown_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "ship_anti_air_1",
+          "fixed_ship_armor_slot": "empty",
+          "fixed_ship_battery_slot": "ship_light_medium_battery_1",
+          "fixed_ship_engine_slot": "cruiser_ship_engine_1",
+          "fixed_ship_fire_control_system_slot": "ship_fire_control_system_0",
+          "fixed_ship_radar_slot": "empty",
+          "fixed_ship_secondaries_slot": "dp_ship_secondaries_2",
+          "mid_1_custom_slot": "ship_mine_layer_1",
+          "mid_2_custom_slot": "ship_mine_layer_1",
+          "rear_1_custom_slot": "ship_mine_layer_1"
+        },
+        "name": "Adventure Class",
+        "name_group": "ENG_MINELAYERS_HISTORICAL",
+        "parent_version": 0,
+        "type": "ship_hull_cruiser_1"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1235,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_harland_wolff_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "ship_anti_air_2",
+          "fixed_ship_armor_slot": "ship_armor_cruiser_2",
+          "fixed_ship_battery_slot": "ship_light_medium_battery_2",
+          "fixed_ship_engine_slot": "cruiser_ship_engine_2",
+          "fixed_ship_fire_control_system_slot": "ship_fire_control_system_0",
+          "fixed_ship_radar_slot": "empty",
+          "fixed_ship_secondaries_slot": "dp_ship_secondaries_2",
+          "front_1_custom_slot": "ship_anti_air_2",
+          "mid_1_custom_slot": "ship_torpedo_1",
+          "mid_2_custom_slot": "ship_secondaries_2",
+          "rear_1_custom_slot": "ship_light_medium_battery_2"
+        },
+        "name": "Town Class",
+        "name_group": "ENG_CL_HISTORICAL",
+        "parent_version": 0,
+        "type": "ship_hull_cruiser_2"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1256,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_john_brown_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "ship_anti_air_1",
+          "fixed_ship_armor_slot": "ship_armor_cruiser_1",
+          "fixed_ship_battery_slot": "ship_medium_battery_2",
+          "fixed_ship_engine_slot": "cruiser_ship_engine_2",
+          "fixed_ship_fire_control_system_slot": "ship_fire_control_system_0",
+          "fixed_ship_radar_slot": "empty",
+          "fixed_ship_secondaries_slot": "dp_ship_secondaries_1",
+          "mid_1_custom_slot": "ship_airplane_launcher_1",
+          "mid_2_custom_slot": "ship_torpedo_1",
+          "rear_1_custom_slot": "ship_medium_battery_2"
+        },
+        "name": "County Class",
+        "name_group": "ENG_CA_HISTORICAL",
+        "optional_assets": [
+          {
+            "icon": "GFX_commonwealth_heavy_cruiser_australia",
+            "model": "commonwealth_gfx_heavy_cruiser_entity"
+          }
+        ],
+        "parent_version": 0,
+        "type": "ship_hull_cruiser_1"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1281,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_cammell_laird_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "ship_anti_air_1",
+          "fixed_ship_armor_slot": "ship_armor_cruiser_1",
+          "fixed_ship_battery_slot": "ship_medium_battery_2",
+          "fixed_ship_engine_slot": "cruiser_ship_engine_2",
+          "fixed_ship_fire_control_system_slot": "ship_fire_control_system_0",
+          "fixed_ship_radar_slot": "empty",
+          "fixed_ship_secondaries_slot": "dp_ship_secondaries_1",
+          "mid_1_custom_slot": "empty",
+          "mid_2_custom_slot": "ship_torpedo_1",
+          "rear_1_custom_slot": "ship_airplane_launcher_1"
+        },
+        "name": "York Class",
+        "name_group": "ENG_CA_HISTORICAL",
+        "parent_version": 0,
+        "type": "ship_hull_cruiser_1"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1300,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_harland_wolff_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "ship_anti_air_2",
+          "fixed_ship_armor_slot": "ship_armor_cruiser_1",
+          "fixed_ship_battery_slot": "ship_medium_battery_1",
+          "fixed_ship_engine_slot": "cruiser_ship_engine_1",
+          "fixed_ship_fire_control_system_slot": "ship_fire_control_system_0",
+          "fixed_ship_radar_slot": "empty",
+          "fixed_ship_secondaries_slot": "ship_secondaries_1",
+          "mid_2_custom_slot": "ship_torpedo_1",
+          "rear_1_custom_slot": "empty"
+        },
+        "name": "Hawkins Class",
+        "name_group": "ENG_CA_HISTORICAL",
+        "obsolete": true,
+        "parent_version": 0,
+        "type": "ship_hull_cruiser_1"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1320,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_cammell_laird_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "ship_anti_air_1",
+          "fixed_ship_armor_slot": "ship_armor_bc_1",
+          "fixed_ship_battery_slot": "ship_heavy_battery_1",
+          "fixed_ship_engine_slot": "heavy_ship_engine_2",
+          "fixed_ship_fire_control_system_slot": "ship_fire_control_system_1",
+          "fixed_ship_radar_slot": "empty",
+          "fixed_ship_secondaries_slot": "dp_ship_secondaries_2",
+          "front_1_custom_slot": "ship_anti_air_1",
+          "mid_1_custom_slot": "ship_airplane_launcher_1",
+          "mid_2_custom_slot": "ship_secondaries_1",
+          "rear_1_custom_slot": "empty"
+        },
+        "name": "Renown Class",
+        "name_group": "ENG_BC_HISTORICAL",
+        "obsolete": true,
+        "parent_version": 0,
+        "type": "ship_hull_heavy_1"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1342,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_harland_wolff_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "ship_anti_air_1",
+          "fixed_ship_armor_slot": "ship_armor_bc_2",
+          "fixed_ship_battery_slot": "ship_heavy_battery_1",
+          "fixed_ship_engine_slot": "heavy_ship_engine_2",
+          "fixed_ship_fire_control_system_slot": "ship_fire_control_system_1",
+          "fixed_ship_radar_slot": "empty",
+          "fixed_ship_secondaries_slot": "dp_ship_secondaries_2",
+          "front_1_custom_slot": "ship_anti_air_1",
+          "mid_1_custom_slot": "empty",
+          "mid_2_custom_slot": "ship_secondaries_1",
+          "rear_1_custom_slot": "ship_heavy_battery_1"
+        },
+        "name": "Admiral Class",
+        "name_group": "ENG_BC_HISTORICAL",
+        "parent_version": 0,
+        "type": "ship_hull_heavy_1"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1363,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_harland_wolff_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "ship_anti_air_1",
+          "fixed_ship_armor_slot": "ship_armor_bc_2",
+          "fixed_ship_battery_slot": "ship_heavy_battery_2",
+          "fixed_ship_engine_slot": "heavy_ship_engine_2",
+          "fixed_ship_fire_control_system_slot": "ship_fire_control_system_1",
+          "fixed_ship_radar_slot": "empty",
+          "fixed_ship_secondaries_slot": "ship_secondaries_2",
+          "front_1_custom_slot": "ship_heavy_battery_2",
+          "mid_1_custom_slot": "dp_ship_secondaries_1",
+          "mid_2_custom_slot": "ship_anti_air_1",
+          "rear_1_custom_slot": "empty"
+        },
+        "name": "G3 Design",
+        "name_group": "ENG_BC_HISTORICAL",
+        "parent_version": 0,
+        "type": "ship_hull_heavy_1"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1385,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_harland_wolff_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "empty",
+          "fixed_ship_armor_slot": "ship_armor_cruiser_2",
+          "fixed_ship_battery_slot": "ship_heavy_battery_1",
+          "fixed_ship_engine_slot": "cruiser_ship_engine_1",
+          "fixed_ship_fire_control_system_slot": "ship_fire_control_system_0",
+          "fixed_ship_radar_slot": "empty",
+          "fixed_ship_secondaries_slot": "empty",
+          "mid_1_custom_slot": "empty",
+          "mid_2_custom_slot": "empty",
+          "rear_1_custom_slot": "empty"
+        },
+        "name": "Erebus Class",
+        "name_group": "ENG_BM_HISTORICAL",
+        "obsolete": true,
+        "optional_assets": [
+          {
+            "icon": "GFX_commonwealth_heavy_cruiser_erebus",
+            "model": "commonwealth_gfx_heavy_cruiser_2_entity"
+          }
+        ],
+        "parent_version": 0,
+        "type": "ship_hull_cruiser_coastal_defense_ship"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1413,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_cammell_laird_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "ship_anti_air_1",
+          "fixed_ship_armor_slot": "ship_armor_bb_2",
+          "fixed_ship_battery_slot": "ship_heavy_battery_2",
+          "fixed_ship_engine_slot": "heavy_ship_engine_1",
+          "fixed_ship_fire_control_system_slot": "ship_fire_control_system_1",
+          "fixed_ship_radar_slot": "empty",
+          "fixed_ship_secondaries_slot": "ship_secondaries_2",
+          "front_1_custom_slot": "ship_heavy_battery_2",
+          "mid_1_custom_slot": "dp_ship_secondaries_1",
+          "mid_2_custom_slot": "empty",
+          "rear_1_custom_slot": "empty"
+        },
+        "name": "Nelson Class",
+        "name_group": "ENG_BB_HISTORICAL",
+        "obsolete": true,
+        "parent_version": 0,
+        "type": "ship_hull_heavy_1"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1434,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_cammell_laird_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "ship_anti_air_1",
+          "fixed_ship_armor_slot": "ship_armor_bb_1",
+          "fixed_ship_battery_slot": "ship_heavy_battery_1",
+          "fixed_ship_engine_slot": "heavy_ship_engine_1",
+          "fixed_ship_fire_control_system_slot": "ship_fire_control_system_1",
+          "fixed_ship_radar_slot": "empty",
+          "fixed_ship_secondaries_slot": "dp_ship_secondaries_1",
+          "front_1_custom_slot": "empty",
+          "mid_1_custom_slot": "ship_airplane_launcher_1",
+          "mid_2_custom_slot": "ship_secondaries_1",
+          "rear_1_custom_slot": "ship_heavy_battery_1"
+        },
+        "name": "Queen Elizabeth Class",
+        "name_group": "ENG_BB_HISTORICAL",
+        "obsolete": true,
+        "optional_assets": [
+          {
+            "icon": "GFX_commonwealth_battleship_warspite",
+            "model": "commonwealth_gfx_battleship_entity"
+          }
+        ],
+        "parent_version": 0,
+        "type": "ship_hull_heavy_1"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1461,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_cammell_laird_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "ship_anti_air_1",
+          "fixed_ship_armor_slot": "ship_armor_bb_1",
+          "fixed_ship_battery_slot": "ship_heavy_battery_1",
+          "fixed_ship_engine_slot": "heavy_ship_engine_1",
+          "fixed_ship_fire_control_system_slot": "ship_fire_control_system_1",
+          "fixed_ship_radar_slot": "empty",
+          "fixed_ship_secondaries_slot": "ship_secondaries_1",
+          "front_1_custom_slot": "empty",
+          "mid_1_custom_slot": "empty",
+          "mid_2_custom_slot": "ship_secondaries_1",
+          "rear_1_custom_slot": "ship_heavy_battery_1"
+        },
+        "name": "Revenge Class",
+        "name_group": "ENG_BB_HISTORICAL",
+        "obsolete": true,
+        "parent_version": 0,
+        "type": "ship_hull_heavy_1"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1482,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_harland_wolff_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "ship_anti_air_1",
+          "fixed_ship_deck_slot_1": "ship_deck_space",
+          "fixed_ship_deck_slot_2": "ship_deck_space",
+          "fixed_ship_engine_slot": "heavy_ship_engine_1",
+          "fixed_ship_radar_slot": "empty",
+          "fixed_ship_secondaries_slot": "dp_ship_secondaries_1",
+          "mid_1_custom_slot": "empty"
+        },
+        "name": "Eagle Class",
+        "name_group": "ENG_CV_HISTORICAL",
+        "obsolete": true,
+        "parent_version": 0,
+        "type": "ship_hull_carrier_conversion_bb"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1500,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_harland_wolff_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "ship_anti_air_1",
+          "fixed_ship_deck_slot_1": "ship_deck_space",
+          "fixed_ship_deck_slot_2": "empty",
+          "fixed_ship_engine_slot": "cruiser_ship_engine_1",
+          "fixed_ship_radar_slot": "empty",
+          "fixed_ship_secondaries_slot": "ship_secondaries_1"
+        },
+        "name": "Hermes Class",
+        "name_group": "ENG_CVL_HISTORICAL",
+        "obsolete": true,
+        "parent_version": 0,
+        "type": "ship_hull_carrier_conversion_ca"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1516,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_harland_wolff_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "ship_anti_air_1",
+          "fixed_ship_deck_slot_1": "ship_deck_space",
+          "fixed_ship_deck_slot_2": "ship_deck_space",
+          "fixed_ship_engine_slot": "heavy_ship_engine_2",
+          "fixed_ship_radar_slot": "empty",
+          "fixed_ship_secondaries_slot": "dp_ship_secondaries_1",
+          "mid_1_custom_slot": "ship_deck_space"
+        },
+        "name": "Courageous Class",
+        "name_group": "ENG_CV_HISTORICAL",
+        "obsolete": true,
+        "parent_version": 0,
+        "type": "ship_hull_carrier_conversion_bb"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1533,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_harland_wolff_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "ship_anti_air_1",
+          "fixed_ship_deck_slot_1": "ship_deck_space",
+          "fixed_ship_deck_slot_2": "ship_deck_space",
+          "fixed_ship_engine_slot": "carrier_ship_engine_2",
+          "fixed_ship_radar_slot": "empty",
+          "fixed_ship_secondaries_slot": "dp_ship_secondaries_2",
+          "front_1_custom_slot": "ship_deck_space"
+        },
+        "name": "Ark Royal Class",
+        "name_group": "ENG_CV_HISTORICAL",
+        "parent_version": 0,
+        "type": "ship_hull_carrier_1"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1554,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_hawker_organization",
+        "modules": {
+          "engine_type_slot": "engine_1_1x",
+          "fixed_main_weapon_slot": "light_mg_2x",
+          "special_type_slot_1": "empty"
+        },
+        "name": "Hawker Fury",
+        "obsolete": true,
+        "type": "small_plane_airframe_0"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1566,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_hawker_organization",
+        "modules": {
+          "engine_type_slot": "engine_1_1x",
+          "fixed_main_weapon_slot": "light_mg_2x",
+          "special_type_slot_1": "empty"
+        },
+        "name": "Hawker Nimrod",
+        "obsolete": true,
+        "type": "cv_small_plane_airframe_0"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1578,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_supermarine_organization",
+        "modules": {
+          "engine_type_slot": "engine_1_1x",
+          "fixed_main_weapon_slot": "light_mg_4x",
+          "special_type_slot_1": "empty"
+        },
+        "name": "Gloster Gladiator",
+        "type": "small_plane_airframe_0"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1589,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_hawker_organization",
+        "icon": "GFX_ENG_CAS1_medium",
+        "modules": {
+          "engine_type_slot": "engine_1_1x",
+          "fixed_main_weapon_slot": "bomb_locks",
+          "special_type_slot_1": "empty"
+        },
+        "name": "Fairey Gordon",
+        "obsolete": true,
+        "type": "small_plane_cas_airframe_0"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1601,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_fairey_aviation_organization",
+        "icon": "GFX_ENG_naval_bomber1_medium",
+        "modules": {
+          "engine_type_slot": "engine_1_1x",
+          "fixed_main_weapon_slot": "torpedo_mounting",
+          "special_type_slot_1": "empty"
+        },
+        "name": "Vickers Vildebeest",
+        "type": "small_plane_naval_bomber_airframe_0"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1612,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_fairey_aviation_organization",
+        "icon": "GFX_ENG_naval_bomber1_medium",
+        "modules": {
+          "engine_type_slot": "engine_1_1x",
+          "fixed_main_weapon_slot": "torpedo_mounting",
+          "special_type_slot_1": "empty"
+        },
+        "name": "Blackburn Shark",
+        "type": "cv_small_plane_naval_bomber_airframe_0"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1623,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_de_havilland_organization",
+        "icon": "GFX_ENG_early_bomber_medium",
+        "modules": {
+          "engine_type_slot": "engine_1_2x",
+          "fixed_main_weapon_slot": "medium_bomb_bay",
+          "special_type_slot_1": "empty"
+        },
+        "name": "Handley Page Heyford",
+        "obsolete": true,
+        "type": "medium_plane_airframe_0"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1635,
+      "origin": "history:history/countries/ENG - Britain.txt:baseline:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_de_havilland_organization",
+        "icon": "GFX_ENG_heavy_fighter1_medium",
+        "modules": {
+          "engine_type_slot": "engine_2_2x",
+          "fixed_main_weapon_slot": "medium_bomb_bay",
+          "special_type_slot_1": "lmg_defense_turret"
+        },
+        "name": "Bristol Blenheim",
+        "type": "medium_plane_airframe_1"
+      }
+    },
+    {
+      "key": "if",
+      "line": 428,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L333",
+      "reason": "condition_requires_non_DLC_state"
+    },
+    {
+      "key": "modify_global_flag",
+      "line": 586,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L333:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "flag": "MTG_naval_treaty_signatories",
+        "value": -2
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1680,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L1647:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_harland_wolff_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "ship_anti_air_1",
+          "fixed_ship_deck_slot_1": "ship_deck_space",
+          "fixed_ship_deck_slot_2": "ship_deck_space",
+          "fixed_ship_engine_slot": "carrier_ship_engine_2",
+          "fixed_ship_radar_slot": "empty",
+          "fixed_ship_secondaries_slot": "dp_ship_secondaries_2",
+          "front_1_custom_slot": "ship_deck_space",
+          "mid_1_custom_slot": "ship_armor_carrier_deck"
+        },
+        "name": "Illustrious Class",
+        "name_group": "ENG_CV_HISTORICAL",
+        "optional_assets": [
+          {
+            "icon": "GFX_commonwealth_carrier_illustrious",
+            "model": "commonwealth_gfx_carrier_entity"
+          }
+        ],
+        "parent_version": 0,
+        "type": "ship_hull_carrier_2"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1703,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L1647:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_harland_wolff_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "ship_anti_air_1",
+          "fixed_ship_armor_slot": "ship_armor_cruiser_1",
+          "fixed_ship_battery_slot": "dp_light_battery_3",
+          "fixed_ship_engine_slot": "cruiser_ship_engine_2",
+          "fixed_ship_fire_control_system_slot": "ship_fire_control_system_1",
+          "fixed_ship_radar_slot": "empty",
+          "fixed_ship_secondaries_slot": "dp_ship_secondaries_3",
+          "front_1_custom_slot": "empty",
+          "mid_1_custom_slot": "ship_anti_air_1",
+          "mid_2_custom_slot": "ship_torpedo_1",
+          "rear_1_custom_slot": "dp_light_battery_3"
+        },
+        "name": "Dido Class",
+        "name_group": "ENG_CLAA_HISTORICAL",
+        "optional_assets": [
+          {
+            "icon": "GFX_commonwealth_light_cruiser_dido",
+            "model": "commonwealth_gfx_light_cruiser_1_entity"
+          }
+        ],
+        "parent_version": 1,
+        "type": "ship_hull_cruiser_2"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1729,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L1647:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_cammell_laird_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "ship_anti_air_1",
+          "fixed_ship_armor_slot": "ship_armor_cruiser_2",
+          "fixed_ship_battery_slot": "ship_light_medium_battery_2",
+          "fixed_ship_engine_slot": "cruiser_ship_engine_2",
+          "fixed_ship_fire_control_system_slot": "ship_fire_control_system_1",
+          "fixed_ship_radar_slot": "empty",
+          "front_1_custom_slot": "ship_anti_air_1",
+          "mid_1_custom_slot": "ship_torpedo_1",
+          "mid_2_custom_slot": "dp_ship_secondaries_2",
+          "rear_1_custom_slot": "ship_light_medium_battery_2",
+          "rear_2_custom_slot": "ship_anti_air_1"
+        },
+        "name": "Crown Colony Class",
+        "name_group": "ENG_CL_HISTORICAL",
+        "parent_version": 0,
+        "type": "ship_hull_cruiser_3"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1749,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L1647:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_yarrow_shipbuilders_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "ship_anti_air_1",
+          "fixed_ship_battery_slot": "dp_light_battery_2",
+          "fixed_ship_engine_slot": "light_ship_engine_2",
+          "fixed_ship_fire_control_system_slot": "ship_fire_control_system_0",
+          "fixed_ship_radar_slot": "ship_sonar_2",
+          "fixed_ship_torpedo_slot": "ship_torpedo_1",
+          "mid_1_custom_slot": "ship_light_battery_2",
+          "rear_1_custom_slot": "ship_depth_charge_2"
+        },
+        "name": "Tribal Class",
+        "name_group": "ENG_DD_HISTORICAL",
+        "type": "ship_hull_light_2"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1765,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L1647:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_cammell_laird_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "ship_anti_air_1",
+          "fixed_ship_battery_slot": "dp_light_battery_2",
+          "fixed_ship_engine_slot": "light_ship_engine_2",
+          "fixed_ship_fire_control_system_slot": "ship_fire_control_system_0",
+          "fixed_ship_radar_slot": "ship_sonar_2",
+          "fixed_ship_torpedo_slot": "ship_torpedo_1",
+          "front_1_custom_slot": "empty",
+          "mid_1_custom_slot": "ship_torpedo_2",
+          "rear_1_custom_slot": "ship_depth_charge_2"
+        },
+        "name": "J/K/N Class",
+        "name_group": "ENG_DD_HISTORICAL",
+        "type": "ship_hull_light_3"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1782,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L1647:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_cammell_laird_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "ship_anti_air_2",
+          "fixed_ship_armor_slot": "ship_armor_bb_2",
+          "fixed_ship_battery_slot": "ship_heavy_battery_2",
+          "fixed_ship_engine_slot": "heavy_ship_engine_2",
+          "fixed_ship_fire_control_system_slot": "ship_fire_control_system_2",
+          "fixed_ship_radar_slot": "ship_radar_2",
+          "fixed_ship_secondaries_slot": "dp_ship_secondaries_3",
+          "front_1_custom_slot": "ship_anti_air_2",
+          "mid_1_custom_slot": "ship_airplane_launcher_1",
+          "mid_2_custom_slot": "dp_ship_secondaries_3",
+          "rear_1_custom_slot": "ship_heavy_battery_2"
+        },
+        "name": "King George V Class",
+        "name_group": "ENG_BB_HISTORICAL",
+        "parent_version": 0,
+        "type": "ship_hull_heavy_2"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1802,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L1647:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_cammell_laird_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "ship_anti_air_2",
+          "fixed_ship_armor_slot": "ship_armor_bb_2",
+          "fixed_ship_battery_slot": "ship_heavy_battery_3",
+          "fixed_ship_engine_slot": "heavy_ship_engine_2",
+          "fixed_ship_fire_control_system_slot": "ship_fire_control_system_2",
+          "fixed_ship_radar_slot": "empty",
+          "fixed_ship_secondaries_slot": "dp_ship_secondaries_3",
+          "front_1_custom_slot": "ship_anti_air_1",
+          "mid_1_custom_slot": "ship_airplane_launcher_1",
+          "mid_2_custom_slot": "dp_ship_secondaries_3",
+          "rear_1_custom_slot": "ship_heavy_battery_3"
+        },
+        "name": "Lion Class",
+        "name_group": "ENG_BB_HISTORICAL",
+        "parent_version": 0,
+        "type": "ship_hull_heavy_2"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1823,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L1647:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_harland_wolff_organization",
+        "modules": {
+          "fixed_ship_anti_air_slot": "ship_anti_air_2",
+          "fixed_ship_armor_slot": "ship_armor_cruiser_2",
+          "fixed_ship_battery_slot": "ship_heavy_battery_1",
+          "fixed_ship_engine_slot": "cruiser_ship_engine_1",
+          "fixed_ship_fire_control_system_slot": "ship_fire_control_system_1",
+          "fixed_ship_radar_slot": "empty",
+          "fixed_ship_secondaries_slot": "ship_secondaries_1",
+          "mid_1_custom_slot": "empty",
+          "mid_2_custom_slot": "empty",
+          "rear_1_custom_slot": "empty"
+        },
+        "name": "Erebus Class",
+        "name_group": "ENG_BM_HISTORICAL",
+        "obsolete": true,
+        "optional_assets": [
+          {
+            "icon": "GFX_commonwealth_heavy_cruiser_erebus",
+            "model": "commonwealth_gfx_heavy_cruiser_2_entity"
+          }
+        ],
+        "parent_version": 0,
+        "type": "ship_hull_cruiser_coastal_defense_ship"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1850,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L1647:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_john_brown_organization",
+        "modules": {
+          "fixed_ship_engine_slot": "sub_ship_engine_2",
+          "fixed_ship_torpedo_slot": "ship_torpedo_sub_2",
+          "rear_1_custom_slot": "empty"
+        },
+        "name": "T Class",
+        "name_group": "ENG_SS_HISTORICAL",
+        "optional_assets": [
+          {
+            "icon": "GFX_commonwealth_submarine_trenchant",
+            "model": "commonwealth_gfx_submarine_entity"
+          }
+        ],
+        "parent_version": 0,
+        "type": "ship_hull_submarine_2"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1868,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L1647:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_john_brown_organization",
+        "modules": {
+          "fixed_ship_engine_slot": "sub_ship_engine_2",
+          "fixed_ship_torpedo_slot": "ship_torpedo_sub_2",
+          "rear_1_custom_slot": "ship_mine_layer_sub"
+        },
+        "name": "Grampus Class",
+        "name_group": "ENG_SS_HISTORICAL",
+        "parent_version": 0,
+        "type": "ship_hull_submarine_2"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1880,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L1647:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_john_brown_organization",
+        "modules": {
+          "fixed_ship_engine_slot": "sub_ship_engine_2",
+          "fixed_ship_torpedo_slot": "ship_torpedo_sub_2",
+          "rear_1_custom_slot": "empty"
+        },
+        "name": "U Class",
+        "name_group": "ENG_SS_HISTORICAL",
+        "parent_version": 0,
+        "type": "ship_hull_submarine_1"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1897,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L1647:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "icon": "GFX_ENG_improved_light_tank_medium",
+        "modules": {
+          "armor_type_slot": "tank_riveted_armor",
+          "engine_type_slot": "tank_gasoline_engine",
+          "main_armament_slot": "tank_heavy_machine_gun",
+          "suspension_type_slot": "tank_bogie_suspension",
+          "turret_type_slot": "tank_light_one_man_tank_turret"
+        },
+        "name": "Matilda I",
+        "obsolete": true,
+        "parent_version": 0,
+        "type": "light_tank_chassis_2",
+        "upgrades": {
+          "tank_nsb_armor_upgrade": 6,
+          "tank_nsb_engine_upgrade": 2
+        }
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1916,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L1647:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_vauxhall_organization",
+        "icon": "GFX_ENG_improved_light_tank_medium",
+        "modules": {
+          "armor_type_slot": "tank_cast_armor",
+          "engine_type_slot": "tank_diesel_engine",
+          "main_armament_slot": "tank_small_cannon_2",
+          "special_type_slot_1": "tank_radio_1",
+          "special_type_slot_2": "smoke_launchers",
+          "suspension_type_slot": "tank_bogie_suspension",
+          "turret_type_slot": "tank_heavy_three_man_tank_turret"
+        },
+        "name": "Matilda II",
+        "parent_version": 0,
+        "type": "heavy_tank_chassis_1",
+        "upgrades": {
+          "tank_nsb_armor_upgrade": 8,
+          "tank_nsb_engine_upgrade": 4
+        }
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1937,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L1647:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_vickers_armstrong_eng_organization",
+        "icon": "GFX_ENG_light_CCA_camo",
+        "modules": {
+          "armor_type_slot": "tank_riveted_armor",
+          "engine_type_slot": "tank_gasoline_engine",
+          "main_armament_slot": "tank_small_cannon_2",
+          "special_type_slot_1": "tank_radio_1",
+          "special_type_slot_2": "secondary_turret_hmg",
+          "special_type_slot_3": "secondary_turret_hmg",
+          "suspension_type_slot": "tank_bogie_suspension",
+          "turret_type_slot": "tank_medium_three_man_tank_turret"
+        },
+        "name": "Cruiser Mk. I",
+        "obsolete": true,
+        "parent_version": 0,
+        "show_position": false,
+        "type": "medium_tank_chassis_1",
+        "upgrades": {
+          "tank_nsb_armor_upgrade": 1,
+          "tank_nsb_engine_upgrade": 3
+        }
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1961,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L1647:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_vickers_armstrong_eng_organization",
+        "icon": "GFX_ENG_light_CCA_camo",
+        "modules": {
+          "armor_type_slot": "tank_riveted_armor",
+          "engine_type_slot": "tank_gasoline_engine",
+          "main_armament_slot": "tank_small_cannon_2",
+          "special_type_slot_1": "tank_radio_1",
+          "special_type_slot_2": "smoke_launchers",
+          "special_type_slot_3": "empty",
+          "special_type_slot_4": "empty",
+          "suspension_type_slot": "tank_christie_suspension",
+          "turret_type_slot": "tank_medium_three_man_tank_turret"
+        },
+        "name": "Cruiser Mk. IV",
+        "parent_version": 1,
+        "show_position": false,
+        "type": "medium_tank_chassis_1",
+        "upgrades": {
+          "tank_nsb_armor_upgrade": 3,
+          "tank_nsb_engine_upgrade": 7
+        }
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1989,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L1647:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_fairey_aviation_organization",
+        "modules": {
+          "engine_type_slot": "engine_1_1x",
+          "fixed_main_weapon_slot": "light_mg_4x",
+          "special_type_slot_1": "empty"
+        },
+        "name": "Sea Gladiator",
+        "type": "cv_small_plane_airframe_0"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 1999,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L1647:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_fairey_aviation_organization",
+        "icon": "GFX_ENG_CAS1_medium",
+        "modules": {
+          "engine_type_slot": "engine_2_1x",
+          "fixed_auxiliary_weapon_slot_1": "light_mg_4x",
+          "fixed_main_weapon_slot": "bomb_locks",
+          "special_type_slot_1": "dive_brakes_small",
+          "special_type_slot_2": "fuel_tanks_small"
+        },
+        "name": "Blackburn Skua",
+        "type": "cv_small_plane_cas_airframe_1"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 2012,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L1647:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_fairey_aviation_organization",
+        "icon": "GFX_ENG_nav_bomber1_medium",
+        "modules": {
+          "engine_type_slot": "engine_1_1x",
+          "fixed_main_weapon_slot": "torpedo_mounting",
+          "special_type_slot_1": "empty"
+        },
+        "name": "Fairey Swordfish",
+        "type": "cv_small_plane_naval_bomber_airframe_1"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 2023,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L1647:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_hawker_organization",
+        "icon": "GFX_ENG_fighter1_medium",
+        "modules": {
+          "engine_type_slot": "engine_2_1x",
+          "fixed_auxiliary_weapon_slot_1": "light_mg_4x",
+          "fixed_main_weapon_slot": "light_mg_4x",
+          "special_type_slot_1": "empty"
+        },
+        "name": "Hawker Hurricane",
+        "type": "small_plane_airframe_1"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 2035,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L1647:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_supermarine_organization",
+        "icon": "GFX_ENG_fighter2_medium",
+        "modules": {
+          "engine_type_slot": "engine_2_1x",
+          "fixed_auxiliary_weapon_slot_1": "light_mg_4x",
+          "fixed_main_weapon_slot": "light_mg_4x",
+          "special_type_slot_1": "empty"
+        },
+        "name": "Supermarine Spitfire",
+        "type": "small_plane_airframe_2"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 2047,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L1647:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_hawker_organization",
+        "icon": "GFX_ENG_light_plane_1_medium",
+        "modules": {
+          "engine_type_slot": "engine_2_1x",
+          "fixed_auxiliary_weapon_slot_1": "bomb_locks",
+          "fixed_main_weapon_slot": "small_bomb_bay",
+          "special_type_slot_1": "empty"
+        },
+        "name": "Fairey Battle",
+        "type": "small_plane_cas_airframe_1"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 2059,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L1647:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_de_havilland_organization",
+        "icon": "GFX_ENG_heavy_fighter1_medium",
+        "modules": {
+          "engine_type_slot": "engine_2_2x",
+          "fixed_main_weapon_slot": "light_mg_4x",
+          "special_type_slot_1": "lmg_defense_turret"
+        },
+        "name": "Bristol Blenheim IF",
+        "type": "medium_plane_fighter_airframe_1"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 2070,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L1647:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_de_havilland_organization",
+        "modules": {
+          "engine_type_slot": "engine_2_2x",
+          "fixed_auxiliary_weapon_slot_1": "torpedo_mounting",
+          "fixed_main_weapon_slot": "medium_bomb_bay",
+          "special_type_slot_1": "lmg_defense_turret"
+        },
+        "name": "HP Hampden",
+        "type": "medium_plane_airframe_1"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 2081,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L1647:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_de_havilland_organization",
+        "icon": "GFX_ENG_tactical_bomber1_medium",
+        "modules": {
+          "engine_type_slot": "engine_2_2x",
+          "fixed_auxiliary_weapon_slot_1": "medium_bomb_bay",
+          "fixed_main_weapon_slot": "medium_bomb_bay",
+          "special_type_slot_1": "lmg_defense_turret_2x",
+          "special_type_slot_2": "lmg_defense_turret"
+        },
+        "name": "Vickers Wellington",
+        "type": "medium_plane_airframe_1"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 2095,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L1647:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_avro_organization",
+        "icon": "GFX_ENG_heavy_plane_1_medium",
+        "modules": {
+          "engine_type_slot": "engine_2_4x",
+          "fixed_auxiliary_weapon_slot_1": "empty",
+          "fixed_main_weapon_slot": "torpedo_mounting",
+          "special_type_slot_1": "lmg_defense_turret_2x",
+          "special_type_slot_2": "lmg_defense_turret_2x",
+          "special_type_slot_3": "lmg_defense_turret_2x",
+          "special_type_slot_4": "flying_boat_large",
+          "special_type_slot_5": "self_sealing_fuel_tanks_large"
+        },
+        "name": "Short Sunderland",
+        "type": "large_plane_maritime_patrol_plane_airframe_1"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 2112,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L1647:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_avro_organization",
+        "icon": "GFX_ENG_strategic_bomber1_medium",
+        "modules": {
+          "engine_type_slot": "engine_3_4x",
+          "fixed_auxiliary_weapon_slot_1": "large_bomb_bay",
+          "fixed_main_weapon_slot": "large_bomb_bay",
+          "special_type_slot_1": "lmg_defense_turret_2x",
+          "special_type_slot_2": "lmg_defense_turret",
+          "special_type_slot_3": "empty",
+          "special_type_slot_4": "empty",
+          "special_type_slot_5": "self_sealing_fuel_tanks_large"
+        },
+        "name": "HP Halifax",
+        "type": "large_plane_airframe_1"
+      }
+    },
+    {
+      "key": "create_equipment_variant",
+      "line": 2129,
+      "origin": "history:history/countries/ENG - Britain.txt:1939-01-01@L1647:if",
+      "reason": "unsupported_effect",
+      "value": {
+        "design_team": "mio:ENG_de_havilland_organization",
+        "modules": {
+          "engine_type_slot": "engine_2_2x",
+          "fixed_main_weapon_slot": "medium_bomb_bay",
+          "special_type_slot_1": "lmg_defense_turret_2x"
+        },
+        "name": "Whitley",
+        "type": "medium_plane_airframe_0"
+      }
+    }
+  ],
+  "variables": {
+    "eng_gateway_to_europe_influence": 0.0
+  },
+  "war_support": 0.1,
+  "warnings": []
+}

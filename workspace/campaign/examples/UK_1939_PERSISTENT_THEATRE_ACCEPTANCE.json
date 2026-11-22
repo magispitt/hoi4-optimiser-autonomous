@@ -1,0 +1,792 @@
+
+
+{
+  "confidence": {
+    "local_combat": "LAND_COMBAT_V2.9_STOCHASTIC_PER_THEATRE_TRAJECTORY",
+    "optimality": "ACCEPTANCE_COMPARISON_OF_TWO_V015_SURVIVING_FORCE_PACKAGES_ONLY",
+    "replacement": "LOSSES_EMITTED_TO_FORCE_LEDGER; NO_INTRA_OPERATION_REPLACEMENT",
+    "reserve_timing": "PRE_BATTLE_RACE_TIMING; NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+    "state_carryover": "PER_RUN_SURVIVING_QUANTITY_ORG_STRENGTH_CARRIED_TO_FOLLOW_ON_BATTLES",
+    "supply": "DECLARED_EDGE_CAPACITY_PLUS_CAPTURED_HUB_STATE_NOT_FULL_HOI4_LOGISTICS",
+    "territory": "DECLARED_SEGMENT_GRAPH_NOT_FULL_PROVINCE_MAP"
+  },
+  "findings": {
+    "ample_supply": {
+      "armour_deep_by_500h_probability": 1.0,
+      "armour_deep_control_probability": 1.0,
+      "armour_junction_control_probability": 1.0,
+      "armour_manpower_loss": 915.4335172824926,
+      "armour_mean_completion_hour": 435.805264304758,
+      "armour_wins_junction_race_probability": 1.0,
+      "infantry_deep_by_500h_probability": 0.0,
+      "infantry_deep_control_probability": 1.0,
+      "infantry_junction_control_probability": 1.0,
+      "infantry_manpower_loss": 2618.180017605635,
+      "infantry_mean_completion_hour": 646.6484375,
+      "infantry_wins_junction_race_probability": 0.0
+    },
+    "tight_deep_supply": {
+      "armour_deep_control_probability": 0.0,
+      "armour_move_deep_success": 0.0,
+      "infantry_deep_control_probability": 1.0,
+      "infantry_move_deep_success": 1.0
+    }
+  },
+  "fingerprint": "theatre-33fa2adfd1417d2810d7",
+  "game_version": "1.19.2",
+  "orchestrator_version": "0.17.0",
+  "rows": [
+    {
+      "boundaries": [
+        {
+          "action_id": "v017-junction_race_ample_supply-eight_infantry",
+          "boundary_id": "operational-territory",
+          "category": "model_boundary",
+          "detail": "Territorial control is represented by the declared theatre segment graph rather than the full HOI4 province map.",
+          "source": null,
+          "status": "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP"
+        },
+        {
+          "action_id": "v017-junction_race_ample_supply-eight_infantry",
+          "boundary_id": "operational-reinforcement",
+          "category": "model_boundary",
+          "detail": "Operational reserves can relocate before a battle or race for a segment; reserves arriving during an already-started battle are not yet injected dynamically.",
+          "source": null,
+          "status": "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT"
+        },
+        {
+          "action_id": "v017-junction_race_ample_supply-eight_infantry",
+          "boundary_id": "operational-carryover",
+          "category": "model_boundary",
+          "detail": "Each stochastic theatre run carries surviving quantity, ORG and strength into subsequent battles; heterogeneous participating groups inherit the simulator side-level survivor average.",
+          "source": null,
+          "status": "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER"
+        },
+        {
+          "action_id": "v017-junction_race_ample_supply-eight_infantry",
+          "boundary_id": "operational-supply-route",
+          "category": "model_boundary",
+          "detail": "Movement uses declared connection capacity plus captured-hub state, not the complete HOI4 railway/hub/truck logistics network.",
+          "source": null,
+          "status": "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK"
+        },
+        {
+          "action_id": "v017-junction_race_ample_supply-eight_infantry",
+          "boundary_id": "operational-replacements",
+          "category": "model_boundary",
+          "detail": "The theatre accumulates manpower/equipment losses as replacement demand for the force ledger; replacements are not injected during the short operation.",
+          "source": null,
+          "status": "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT"
+        }
+      ],
+      "force_package": {
+        "infantry": 8,
+        "light_armour": 0
+      },
+      "plan_id": "eight_infantry",
+      "result": {
+        "action_success_probability": {
+          "attack_deep": 1.0,
+          "breach_front": 1.0,
+          "move_deep": 1.0,
+          "race_junction": 1.0,
+          "reserve_to_front": 1.0
+        },
+        "all_objectives_control_probability": 1.0,
+        "boundaries": [
+          "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+          "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+          "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+          "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+          "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+          "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+          "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+        ],
+        "mean_action_end_hour": {
+          "attack_deep": 646.6484375,
+          "breach_front": 133.3046875,
+          "move_deep": 416.1875,
+          "race_junction": 396.1875,
+          "reserve_to_front": 135.8046875
+        },
+        "mean_attacker_equipment_ic_loss": 117.79082808373683,
+        "mean_attacker_manpower_loss": 2618.180017605635,
+        "mean_attacker_org_fraction": 0.7763708421107701,
+        "mean_attacker_strength_fraction": 0.9659091143540921,
+        "mean_completion_hour_on_success": 646.6484375,
+        "mean_defender_equipment_ic_loss": 205.40314534405178,
+        "mean_defender_manpower_loss": 4227.780248573309,
+        "mean_objective_value_controlled": 8.0,
+        "mean_surviving_attacker_divisions": 8.0,
+        "objective_by_horizon_probability": 0.0,
+        "objective_control_probability": 1.0,
+        "objective_segment": "deep",
+        "plan_id": "eight_infantry",
+        "race_attacker_first_probability": {
+          "race_junction": 0.0
+        },
+        "race_defender_first_probability": {
+          "race_junction": 1.0
+        },
+        "replacement_demand_mean": {
+          "attacker_equipment_ic": 117.79082808373683,
+          "attacker_manpower": 2618.180017605635,
+          "defender_equipment_ic": 205.40314534405178,
+          "defender_manpower": 4227.780248573309
+        },
+        "runs": 128,
+        "seed_start": 17000,
+        "segment_control_probability": {
+          "deep": 1.0,
+          "front": 1.0,
+          "junction": 1.0,
+          "reserve_base": 0.0,
+          "staging": 1.0
+        },
+        "status": "PERSISTENT_MULTI_SEGMENT_THEATRE_MONTE_CARLO",
+        "supply_hub_control_probability": {
+          "junction": 1.0
+        }
+      },
+      "scenario_id": "junction_race_ample_supply",
+      "scenario_interpretation": "Enemy reserve and exploitation force race for the junction; captured forces then attack a second defended deep objective with persistent battle state."
+    },
+    {
+      "boundaries": [
+        {
+          "action_id": "v017-junction_race_ample_supply-five_infantry_three_light_armour",
+          "boundary_id": "operational-territory",
+          "category": "model_boundary",
+          "detail": "Territorial control is represented by the declared theatre segment graph rather than the full HOI4 province map.",
+          "source": null,
+          "status": "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP"
+        },
+        {
+          "action_id": "v017-junction_race_ample_supply-five_infantry_three_light_armour",
+          "boundary_id": "operational-reinforcement",
+          "category": "model_boundary",
+          "detail": "Operational reserves can relocate before a battle or race for a segment; reserves arriving during an already-started battle are not yet injected dynamically.",
+          "source": null,
+          "status": "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT"
+        },
+        {
+          "action_id": "v017-junction_race_ample_supply-five_infantry_three_light_armour",
+          "boundary_id": "operational-carryover",
+          "category": "model_boundary",
+          "detail": "Each stochastic theatre run carries surviving quantity, ORG and strength into subsequent battles; heterogeneous participating groups inherit the simulator side-level survivor average.",
+          "source": null,
+          "status": "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER"
+        },
+        {
+          "action_id": "v017-junction_race_ample_supply-five_infantry_three_light_armour",
+          "boundary_id": "operational-supply-route",
+          "category": "model_boundary",
+          "detail": "Movement uses declared connection capacity plus captured-hub state, not the complete HOI4 railway/hub/truck logistics network.",
+          "source": null,
+          "status": "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK"
+        },
+        {
+          "action_id": "v017-junction_race_ample_supply-five_infantry_three_light_armour",
+          "boundary_id": "operational-replacements",
+          "category": "model_boundary",
+          "detail": "The theatre accumulates manpower/equipment losses as replacement demand for the force ledger; replacements are not injected during the short operation.",
+          "source": null,
+          "status": "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT"
+        }
+      ],
+      "force_package": {
+        "infantry": 5,
+        "light_armour": 3
+      },
+      "plan_id": "five_infantry_three_light_armour",
+      "result": {
+        "action_success_probability": {
+          "attack_deep": 1.0,
+          "breach_front": 1.0,
+          "move_deep": 1.0,
+          "race_junction": 1.0,
+          "reserve_to_front": 1.0
+        },
+        "all_objectives_control_probability": 1.0,
+        "boundaries": [
+          "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+          "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+          "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+          "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+          "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+          "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+          "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+        ],
+        "mean_action_end_hour": {
+          "attack_deep": 435.805264304758,
+          "breach_front": 133.3046875,
+          "move_deep": 218.805264304758,
+          "race_junction": 205.67975158941755,
+          "reserve_to_front": 134.94537658941755
+        },
+        "mean_attacker_equipment_ic_loss": 79.23943075224041,
+        "mean_attacker_manpower_loss": 915.4335172824926,
+        "mean_attacker_org_fraction": 0.923031032406705,
+        "mean_attacker_strength_fraction": 0.9878455017468944,
+        "mean_completion_hour_on_success": 435.805264304758,
+        "mean_defender_equipment_ic_loss": 166.8149445854368,
+        "mean_defender_manpower_loss": 3433.525454071554,
+        "mean_objective_value_controlled": 8.0,
+        "mean_surviving_attacker_divisions": 8.0,
+        "objective_by_horizon_probability": 1.0,
+        "objective_control_probability": 1.0,
+        "objective_segment": "deep",
+        "plan_id": "five_infantry_three_light_armour",
+        "race_attacker_first_probability": {
+          "race_junction": 1.0
+        },
+        "race_defender_first_probability": {
+          "race_junction": 0.0
+        },
+        "replacement_demand_mean": {
+          "attacker_equipment_ic": 79.23943075224041,
+          "attacker_manpower": 915.4335172824926,
+          "defender_equipment_ic": 166.8149445854368,
+          "defender_manpower": 3433.525454071554
+        },
+        "runs": 128,
+        "seed_start": 17000,
+        "segment_control_probability": {
+          "deep": 1.0,
+          "front": 1.0,
+          "junction": 1.0,
+          "reserve_base": 0.0,
+          "staging": 1.0
+        },
+        "status": "PERSISTENT_MULTI_SEGMENT_THEATRE_MONTE_CARLO",
+        "supply_hub_control_probability": {
+          "junction": 1.0
+        }
+      },
+      "scenario_id": "junction_race_ample_supply",
+      "scenario_interpretation": "Enemy reserve and exploitation force race for the junction; captured forces then attack a second defended deep objective with persistent battle state."
+    },
+    {
+      "boundaries": [
+        {
+          "action_id": "v017-junction_race_tight_deep_supply-eight_infantry",
+          "boundary_id": "operational-territory",
+          "category": "model_boundary",
+          "detail": "Territorial control is represented by the declared theatre segment graph rather than the full HOI4 province map.",
+          "source": null,
+          "status": "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP"
+        },
+        {
+          "action_id": "v017-junction_race_tight_deep_supply-eight_infantry",
+          "boundary_id": "operational-reinforcement",
+          "category": "model_boundary",
+          "detail": "Operational reserves can relocate before a battle or race for a segment; reserves arriving during an already-started battle are not yet injected dynamically.",
+          "source": null,
+          "status": "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT"
+        },
+        {
+          "action_id": "v017-junction_race_tight_deep_supply-eight_infantry",
+          "boundary_id": "operational-carryover",
+          "category": "model_boundary",
+          "detail": "Each stochastic theatre run carries surviving quantity, ORG and strength into subsequent battles; heterogeneous participating groups inherit the simulator side-level survivor average.",
+          "source": null,
+          "status": "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER"
+        },
+        {
+          "action_id": "v017-junction_race_tight_deep_supply-eight_infantry",
+          "boundary_id": "operational-supply-route",
+          "category": "model_boundary",
+          "detail": "Movement uses declared connection capacity plus captured-hub state, not the complete HOI4 railway/hub/truck logistics network.",
+          "source": null,
+          "status": "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK"
+        },
+        {
+          "action_id": "v017-junction_race_tight_deep_supply-eight_infantry",
+          "boundary_id": "operational-replacements",
+          "category": "model_boundary",
+          "detail": "The theatre accumulates manpower/equipment losses as replacement demand for the force ledger; replacements are not injected during the short operation.",
+          "source": null,
+          "status": "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT"
+        }
+      ],
+      "force_package": {
+        "infantry": 8,
+        "light_armour": 0
+      },
+      "plan_id": "eight_infantry",
+      "result": {
+        "action_success_probability": {
+          "attack_deep": 1.0,
+          "breach_front": 1.0,
+          "move_deep": 1.0,
+          "race_junction": 1.0,
+          "reserve_to_front": 1.0
+        },
+        "all_objectives_control_probability": 1.0,
+        "boundaries": [
+          "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+          "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+          "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+          "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+          "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+          "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+          "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+        ],
+        "mean_action_end_hour": {
+          "attack_deep": 646.6484375,
+          "breach_front": 133.3046875,
+          "move_deep": 416.1875,
+          "race_junction": 396.1875,
+          "reserve_to_front": 135.8046875
+        },
+        "mean_attacker_equipment_ic_loss": 117.79082808373683,
+        "mean_attacker_manpower_loss": 2618.180017605635,
+        "mean_attacker_org_fraction": 0.7763708421107701,
+        "mean_attacker_strength_fraction": 0.9659091143540921,
+        "mean_completion_hour_on_success": 646.6484375,
+        "mean_defender_equipment_ic_loss": 205.40314534405178,
+        "mean_defender_manpower_loss": 4227.780248573309,
+        "mean_objective_value_controlled": 8.0,
+        "mean_surviving_attacker_divisions": 8.0,
+        "objective_by_horizon_probability": 0.0,
+        "objective_control_probability": 1.0,
+        "objective_segment": "deep",
+        "plan_id": "eight_infantry",
+        "race_attacker_first_probability": {
+          "race_junction": 0.0
+        },
+        "race_defender_first_probability": {
+          "race_junction": 1.0
+        },
+        "replacement_demand_mean": {
+          "attacker_equipment_ic": 117.79082808373683,
+          "attacker_manpower": 2618.180017605635,
+          "defender_equipment_ic": 205.40314534405178,
+          "defender_manpower": 4227.780248573309
+        },
+        "runs": 128,
+        "seed_start": 17000,
+        "segment_control_probability": {
+          "deep": 1.0,
+          "front": 1.0,
+          "junction": 1.0,
+          "reserve_base": 0.0,
+          "staging": 1.0
+        },
+        "status": "PERSISTENT_MULTI_SEGMENT_THEATRE_MONTE_CARLO",
+        "supply_hub_control_probability": {
+          "junction": 1.0
+        }
+      },
+      "scenario_id": "junction_race_tight_deep_supply",
+      "scenario_interpretation": "Same operational sequence, but the junction-to-deep corridor has a hard declared capacity of 3.0; three light-armour divisions exceed it while three infantry do not."
+    },
+    {
+      "boundaries": [
+        {
+          "action_id": "v017-junction_race_tight_deep_supply-five_infantry_three_light_armour",
+          "boundary_id": "operational-territory",
+          "category": "model_boundary",
+          "detail": "Territorial control is represented by the declared theatre segment graph rather than the full HOI4 province map.",
+          "source": null,
+          "status": "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP"
+        },
+        {
+          "action_id": "v017-junction_race_tight_deep_supply-five_infantry_three_light_armour",
+          "boundary_id": "operational-reinforcement",
+          "category": "model_boundary",
+          "detail": "Operational reserves can relocate before a battle or race for a segment; reserves arriving during an already-started battle are not yet injected dynamically.",
+          "source": null,
+          "status": "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT"
+        },
+        {
+          "action_id": "v017-junction_race_tight_deep_supply-five_infantry_three_light_armour",
+          "boundary_id": "operational-carryover",
+          "category": "model_boundary",
+          "detail": "Each stochastic theatre run carries surviving quantity, ORG and strength into subsequent battles; heterogeneous participating groups inherit the simulator side-level survivor average.",
+          "source": null,
+          "status": "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER"
+        },
+        {
+          "action_id": "v017-junction_race_tight_deep_supply-five_infantry_three_light_armour",
+          "boundary_id": "operational-supply-route",
+          "category": "model_boundary",
+          "detail": "Movement uses declared connection capacity plus captured-hub state, not the complete HOI4 railway/hub/truck logistics network.",
+          "source": null,
+          "status": "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK"
+        },
+        {
+          "action_id": "v017-junction_race_tight_deep_supply-five_infantry_three_light_armour",
+          "boundary_id": "operational-replacements",
+          "category": "model_boundary",
+          "detail": "The theatre accumulates manpower/equipment losses as replacement demand for the force ledger; replacements are not injected during the short operation.",
+          "source": null,
+          "status": "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT"
+        }
+      ],
+      "force_package": {
+        "infantry": 5,
+        "light_armour": 3
+      },
+      "plan_id": "five_infantry_three_light_armour",
+      "result": {
+        "action_success_probability": {
+          "attack_deep": 0.0,
+          "breach_front": 1.0,
+          "move_deep": 0.0,
+          "race_junction": 1.0,
+          "reserve_to_front": 1.0
+        },
+        "all_objectives_control_probability": 0.0,
+        "boundaries": [
+          "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+          "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+          "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+          "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+          "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+          "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+          "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+        ],
+        "mean_action_end_hour": {
+          "attack_deep": 0.0,
+          "breach_front": 133.3046875,
+          "move_deep": 205.67975158941755,
+          "race_junction": 205.67975158941755,
+          "reserve_to_front": 134.94537658941755
+        },
+        "mean_attacker_equipment_ic_loss": 35.74862804258851,
+        "mean_attacker_manpower_loss": 648.3587546242647,
+        "mean_attacker_org_fraction": 0.9409444967384709,
+        "mean_attacker_strength_fraction": 0.9906943953804345,
+        "mean_completion_hour_on_success": null,
+        "mean_defender_equipment_ic_loss": 117.81676977474758,
+        "mean_defender_manpower_loss": 2425.0038205114133,
+        "mean_objective_value_controlled": 3.0,
+        "mean_surviving_attacker_divisions": 8.0,
+        "objective_by_horizon_probability": 0.0,
+        "objective_control_probability": 0.0,
+        "objective_segment": "deep",
+        "plan_id": "five_infantry_three_light_armour",
+        "race_attacker_first_probability": {
+          "race_junction": 1.0
+        },
+        "race_defender_first_probability": {
+          "race_junction": 0.0
+        },
+        "replacement_demand_mean": {
+          "attacker_equipment_ic": 35.74862804258851,
+          "attacker_manpower": 648.3587546242647,
+          "defender_equipment_ic": 117.81676977474758,
+          "defender_manpower": 2425.0038205114133
+        },
+        "runs": 128,
+        "seed_start": 17000,
+        "segment_control_probability": {
+          "deep": 0.0,
+          "front": 1.0,
+          "junction": 1.0,
+          "reserve_base": 0.0,
+          "staging": 1.0
+        },
+        "status": "PERSISTENT_MULTI_SEGMENT_THEATRE_MONTE_CARLO",
+        "supply_hub_control_probability": {
+          "junction": 1.0
+        }
+      },
+      "scenario_id": "junction_race_tight_deep_supply",
+      "scenario_interpretation": "Same operational sequence, but the junction-to-deep corridor has a hard declared capacity of 3.0; three light-armour divisions exceed it while three infantry do not."
+    }
+  ],
+  "scenarios": {
+    "junction_race_ample_supply": {
+      "deep_supply_capacity": 5.0,
+      "plans": {
+        "eight_infantry": {
+          "action_success_probability": {
+            "attack_deep": 1.0,
+            "breach_front": 1.0,
+            "move_deep": 1.0,
+            "race_junction": 1.0,
+            "reserve_to_front": 1.0
+          },
+          "all_objectives_control_probability": 1.0,
+          "boundaries": [
+            "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+            "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+            "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+            "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+            "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+            "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+            "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+          ],
+          "mean_action_end_hour": {
+            "attack_deep": 646.6484375,
+            "breach_front": 133.3046875,
+            "move_deep": 416.1875,
+            "race_junction": 396.1875,
+            "reserve_to_front": 135.8046875
+          },
+          "mean_attacker_equipment_ic_loss": 117.79082808373683,
+          "mean_attacker_manpower_loss": 2618.180017605635,
+          "mean_attacker_org_fraction": 0.7763708421107701,
+          "mean_attacker_strength_fraction": 0.9659091143540921,
+          "mean_completion_hour_on_success": 646.6484375,
+          "mean_defender_equipment_ic_loss": 205.40314534405178,
+          "mean_defender_manpower_loss": 4227.780248573309,
+          "mean_objective_value_controlled": 8.0,
+          "mean_surviving_attacker_divisions": 8.0,
+          "objective_by_horizon_probability": 0.0,
+          "objective_control_probability": 1.0,
+          "objective_segment": "deep",
+          "plan_id": "eight_infantry",
+          "race_attacker_first_probability": {
+            "race_junction": 0.0
+          },
+          "race_defender_first_probability": {
+            "race_junction": 1.0
+          },
+          "replacement_demand_mean": {
+            "attacker_equipment_ic": 117.79082808373683,
+            "attacker_manpower": 2618.180017605635,
+            "defender_equipment_ic": 205.40314534405178,
+            "defender_manpower": 4227.780248573309
+          },
+          "runs": 128,
+          "seed_start": 17000,
+          "segment_control_probability": {
+            "deep": 1.0,
+            "front": 1.0,
+            "junction": 1.0,
+            "reserve_base": 0.0,
+            "staging": 1.0
+          },
+          "status": "PERSISTENT_MULTI_SEGMENT_THEATRE_MONTE_CARLO",
+          "supply_hub_control_probability": {
+            "junction": 1.0
+          }
+        },
+        "five_infantry_three_light_armour": {
+          "action_success_probability": {
+            "attack_deep": 1.0,
+            "breach_front": 1.0,
+            "move_deep": 1.0,
+            "race_junction": 1.0,
+            "reserve_to_front": 1.0
+          },
+          "all_objectives_control_probability": 1.0,
+          "boundaries": [
+            "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+            "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+            "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+            "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+            "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+            "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+            "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+          ],
+          "mean_action_end_hour": {
+            "attack_deep": 435.805264304758,
+            "breach_front": 133.3046875,
+            "move_deep": 218.805264304758,
+            "race_junction": 205.67975158941755,
+            "reserve_to_front": 134.94537658941755
+          },
+          "mean_attacker_equipment_ic_loss": 79.23943075224041,
+          "mean_attacker_manpower_loss": 915.4335172824926,
+          "mean_attacker_org_fraction": 0.923031032406705,
+          "mean_attacker_strength_fraction": 0.9878455017468944,
+          "mean_completion_hour_on_success": 435.805264304758,
+          "mean_defender_equipment_ic_loss": 166.8149445854368,
+          "mean_defender_manpower_loss": 3433.525454071554,
+          "mean_objective_value_controlled": 8.0,
+          "mean_surviving_attacker_divisions": 8.0,
+          "objective_by_horizon_probability": 1.0,
+          "objective_control_probability": 1.0,
+          "objective_segment": "deep",
+          "plan_id": "five_infantry_three_light_armour",
+          "race_attacker_first_probability": {
+            "race_junction": 1.0
+          },
+          "race_defender_first_probability": {
+            "race_junction": 0.0
+          },
+          "replacement_demand_mean": {
+            "attacker_equipment_ic": 79.23943075224041,
+            "attacker_manpower": 915.4335172824926,
+            "defender_equipment_ic": 166.8149445854368,
+            "defender_manpower": 3433.525454071554
+          },
+          "runs": 128,
+          "seed_start": 17000,
+          "segment_control_probability": {
+            "deep": 1.0,
+            "front": 1.0,
+            "junction": 1.0,
+            "reserve_base": 0.0,
+            "staging": 1.0
+          },
+          "status": "PERSISTENT_MULTI_SEGMENT_THEATRE_MONTE_CARLO",
+          "supply_hub_control_probability": {
+            "junction": 1.0
+          }
+        }
+      }
+    },
+    "junction_race_tight_deep_supply": {
+      "deep_supply_capacity": 2.5,
+      "plans": {
+        "eight_infantry": {
+          "action_success_probability": {
+            "attack_deep": 1.0,
+            "breach_front": 1.0,
+            "move_deep": 1.0,
+            "race_junction": 1.0,
+            "reserve_to_front": 1.0
+          },
+          "all_objectives_control_probability": 1.0,
+          "boundaries": [
+            "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+            "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+            "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+            "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+            "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+            "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+            "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+          ],
+          "mean_action_end_hour": {
+            "attack_deep": 646.6484375,
+            "breach_front": 133.3046875,
+            "move_deep": 416.1875,
+            "race_junction": 396.1875,
+            "reserve_to_front": 135.8046875
+          },
+          "mean_attacker_equipment_ic_loss": 117.79082808373683,
+          "mean_attacker_manpower_loss": 2618.180017605635,
+          "mean_attacker_org_fraction": 0.7763708421107701,
+          "mean_attacker_strength_fraction": 0.9659091143540921,
+          "mean_completion_hour_on_success": 646.6484375,
+          "mean_defender_equipment_ic_loss": 205.40314534405178,
+          "mean_defender_manpower_loss": 4227.780248573309,
+          "mean_objective_value_controlled": 8.0,
+          "mean_surviving_attacker_divisions": 8.0,
+          "objective_by_horizon_probability": 0.0,
+          "objective_control_probability": 1.0,
+          "objective_segment": "deep",
+          "plan_id": "eight_infantry",
+          "race_attacker_first_probability": {
+            "race_junction": 0.0
+          },
+          "race_defender_first_probability": {
+            "race_junction": 1.0
+          },
+          "replacement_demand_mean": {
+            "attacker_equipment_ic": 117.79082808373683,
+            "attacker_manpower": 2618.180017605635,
+            "defender_equipment_ic": 205.40314534405178,
+            "defender_manpower": 4227.780248573309
+          },
+          "runs": 128,
+          "seed_start": 17000,
+          "segment_control_probability": {
+            "deep": 1.0,
+            "front": 1.0,
+            "junction": 1.0,
+            "reserve_base": 0.0,
+            "staging": 1.0
+          },
+          "status": "PERSISTENT_MULTI_SEGMENT_THEATRE_MONTE_CARLO",
+          "supply_hub_control_probability": {
+            "junction": 1.0
+          }
+        },
+        "five_infantry_three_light_armour": {
+          "action_success_probability": {
+            "attack_deep": 0.0,
+            "breach_front": 1.0,
+            "move_deep": 0.0,
+            "race_junction": 1.0,
+            "reserve_to_front": 1.0
+          },
+          "all_objectives_control_probability": 0.0,
+          "boundaries": [
+            "DECLARED_SEGMENT_GRAPH_CONTROL_STATE_NOT_PROVINCE_MAP",
+            "PRE_BATTLE_AND_RACE_ARRIVAL_TIMING_NO_MID_BATTLE_OPERATIONAL_REINFORCEMENT",
+            "PER_RUN_AGGREGATE_GROUP_ORG_STRENGTH_AND_DESTROYED_DIVISION_CARRYOVER",
+            "DECLARED_EDGE_CAPACITY_AND_CAPTURED_HUB_STATE_NOT_FULL_HOI4_SUPPLY_NETWORK",
+            "COMBAT_LOSSES_EMITTED_AS_FORCE_LEDGER_DEMAND_NO_INTRA_OPERATION_REPLACEMENT",
+            "HETEROGENEOUS_BATTLE_CARRYOVER_USES_SIDE_LEVEL_SURVIVOR_AVERAGES",
+            "NO_ORG_RECOVERY_BETWEEN_ACTIONS_UNLESS_ENCODED_BY_FUTURE_EXTENSION"
+          ],
+          "mean_action_end_hour": {
+            "attack_deep": 0.0,
+            "breach_front": 133.3046875,
+            "move_deep": 205.67975158941755,
+            "race_junction": 205.67975158941755,
+            "reserve_to_front": 134.94537658941755
+          },
+          "mean_attacker_equipment_ic_loss": 35.74862804258851,
+          "mean_attacker_manpower_loss": 648.3587546242647,
+          "mean_attacker_org_fraction": 0.9409444967384709,
+          "mean_attacker_strength_fraction": 0.9906943953804345,
+          "mean_completion_hour_on_success": null,
+          "mean_defender_equipment_ic_loss": 117.81676977474758,
+          "mean_defender_manpower_loss": 2425.0038205114133,
+          "mean_objective_value_controlled": 3.0,
+          "mean_surviving_attacker_divisions": 8.0,
+          "objective_by_horizon_probability": 0.0,
+          "objective_control_probability": 0.0,
+          "objective_segment": "deep",
+          "plan_id": "five_infantry_three_light_armour",
+          "race_attacker_first_probability": {
+            "race_junction": 1.0
+          },
+          "race_defender_first_probability": {
+            "race_junction": 0.0
+          },
+          "replacement_demand_mean": {
+            "attacker_equipment_ic": 35.74862804258851,
+            "attacker_manpower": 648.3587546242647,
+            "defender_equipment_ic": 117.81676977474758,
+            "defender_manpower": 2425.0038205114133
+          },
+          "runs": 128,
+          "seed_start": 17000,
+          "segment_control_probability": {
+            "deep": 0.0,
+            "front": 1.0,
+            "junction": 1.0,
+            "reserve_base": 0.0,
+            "staging": 1.0
+          },
+          "status": "PERSISTENT_MULTI_SEGMENT_THEATRE_MONTE_CARLO",
+          "supply_hub_control_probability": {
+            "junction": 1.0
+          }
+        }
+      }
+    }
+  },
+  "schema_version": 1,
+  "source_force_packages": {
+    "common_breach_force": "five infantry divisions",
+    "exploitation_reserve": "three infantry versus three Basic-Light armour divisions",
+    "v015_frontier": [
+      "no_armour|no_armour",
+      "starting_light|armour_push"
+    ]
+  },
+  "status": "PERSISTENT_MULTI_SEGMENT_THEATRE_ACCEPTANCE",
+  "theatre_scope": {
+    "common_seed_start": 17000,
+    "contested_objectives": [
+      "front",
+      "junction",
+      "deep"
+    ],
+    "deep_defender": "one 9/1 reference division",
+    "enemy_operational_reserve": "one 9/1 reference division racing 60 km to junction after 10-hour response delay",
+    "junction_is_supply_hub": true,
+    "runs_per_plan_scenario": 128,
+    "segments": 5
+  }
+}
+
