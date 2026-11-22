@@ -10,7 +10,7 @@ Create the START telemetry record on the separate `automation-telemetry` branch.
 If the previous attempt is still overlapping this attempt, record the overlap and exit project work under the telemetry protocol. Do not race another project writer.
 
 ## 1. Start-of-run authority check
-1. Read `00_START_HERE.md`, `PROJECT_STATE.json`, `OPEN_ISSUES.json`, `ROADMAP.md`, `AUTOMATION_TELEMETRY.md`, and the latest immutable project receipt under `runs/`.
+1. Read `00_START_HERE.md`, `PROJECT_STATE.json`, `OPEN_ISSUES.json`, `ROADMAP.md`, `AUTOMATION_TELEMETRY.md`, `HUMAN_ESCALATION_POLICY.md`, `INDEPENDENT_AUDIT_POLICY.md`, and the latest immutable project receipt under `runs/`.
 2. Read current `autonomous-dev` HEAD and store it as `starting_commit`.
 3. Inspect GitHub Actions/CI for that exact HEAD before beginning new development.
    - If CI is **FAIL**, fixing that failure is the highest-priority task.
@@ -70,14 +70,22 @@ Project receipts record development. Telemetry records **every scheduler attempt
 ## 7. End-of-run state updates
 Update `PROJECT_STATE.json`, `OPEN_ISSUES.json`, and `ROADMAP.md` only when the increment materially changes them.
 
-## 8. Release boundary
-The recurring worker MUST NOT certify a release. When v0.90 is ready:
-1. mark it `READY_FOR_INDEPENDENT_AUDIT`;
-2. materialize the candidate and auditor instructions;
-3. commit them;
-4. stop v0.90 development.
+## 8. Release boundary and audit consumption
+The recurring worker MUST NOT certify a release.
 
-A separate auditor must certify or reject the release.
+When the current milestone is ready:
+1. mark the milestone `READY_FOR_INDEPENDENT_AUDIT`;
+2. record the exact candidate commit SHA and a precise release boundary in project state/release-candidate metadata;
+3. materialize candidate/auditor instructions;
+4. stop mechanic-changing work for that milestone while audit is pending.
+
+While audit is pending, inspect the separate `independent-audit` branch for a record bound to the exact candidate SHA.
+
+- On `PASS_CERTIFY`: perform only the administrative promotion described by `INDEPENDENT_AUDIT_POLICY.md`; update authoritative-release metadata, preserve rollback identity, move to the next repository-defined milestone, and require green CI before new mechanics work.
+- On `FAIL_RETURN_TO_DEVELOPMENT`: reopen development using the auditor findings without weakening evidence standards.
+- On `BLOCKED_HUMAN_EVIDENCE_REQUIRED` or `BLOCKED_INFRASTRUCTURE`: follow `HUMAN_ESCALATION_POLICY.md`.
+
+A separate auditor certifies or rejects the release; the development worker only consumes that attestation.
 
 ## 9. Finish telemetry
 Before returning the scheduled result, follow `AUTOMATION_TELEMETRY.md` and create the matching END record even when:
@@ -87,3 +95,9 @@ Before returning the scheduled result, follow `AUTOMATION_TELEMETRY.md` and crea
 - no project commit was made.
 
 If the process terminates before END telemetry can be written, the unmatched START intentionally remains as evidence of an incomplete attempt.
+
+
+## 10. Human interruption
+Follow `HUMAN_ESCALATION_POLICY.md`.
+
+Do not ask the user for routine debugging, CI repair, recoverable artifacts, ordinary issue reprioritization, or single-save experiments. Exhaust autonomous/static routes first. If human evidence is truly indispensable, batch the request and create `HUMAN_ACTION_REQUEST.json` before notifying the user.
