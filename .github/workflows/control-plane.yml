@@ -1,0 +1,21 @@
+name: HOI4 control-plane validation
+
+on:
+  push:
+    branches: [main, autonomous-dev]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-control-plane:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate autonomous project authority and JSON
+        run: python tools/validate_control_plane.py
