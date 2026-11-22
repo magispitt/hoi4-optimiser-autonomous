@@ -1,4 +1,4 @@
-name: HOI4 control-plane validation
+name: HOI4 repository validation
 
 on:
   push:
@@ -10,12 +10,66 @@ permissions:
   contents: read
 
 jobs:
-  validate-control-plane:
+  validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate autonomous project authority and JSON
+
+      - name: Validate autonomous control plane
         run: python tools/validate_control_plane.py
+
+      - name: Detect full seed import
+        id: seed
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os
+          state=json.load(open("PROJECT_STATE.json", encoding="utf-8"))
+          full=bool(state.get("bootstrap",{}).get("full_seed_payload_in_github"))
+          with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as f:
+              f.write(f"full={'true' if full else 'false'}\n")
+          print("full_seed_payload_in_github=", full)
+          PY
+
+      - name: Verify imported seed and workspace overlays
+        if: steps.seed.outputs.full == 'true'
+        run: python tools/verify_imported_seed.py
+
+      - name: Install test runner
+        if: steps.seed.outputs.full == 'true'
+        run: python -m pip install --disable-pip-version-check pytest
+
+      - name: Run accepted v0.90 and predecessor focused barriers
+        if: steps.seed.outputs.full == 'true'
+        env:
+          PYTHONPATH: ${{ github.workspace }}/workspace/shared/src:${{ github.workspace }}/workspace/campaign/src
+        run: |
+          pytest -q \
+            workspace/shared/tests/test_v090_macro_factory_owner.py \
+            workspace/shared/tests/test_v090_hub_factory_import.py \
+            workspace/shared/tests/test_v089_owner_transition_contract.py \
+            workspace/shared/tests/test_v089_macro_owner.py \
+            workspace/shared/tests/test_v089_research_strategic_owner.py \
+            workspace/campaign/tests/test_v090_campaign_factory_integration.py \
+            workspace/campaign/tests/test_v089_bounded_date_turn.py \
+            -k "not issue_0058_internal_source_manifest_matches_actual_working_tree_bytes"
+
+      - name: Reconstruct pristine certified v0.89 Campaign
+        if: steps.seed.outputs.full == 'true'
+        run: |
+          python tools/reconstruct_complete_source.py \
+            baseline/v089/project/16_Campaign_Orchestrator_CURRENT_WORKING_TREE_COMPLETE_SOURCE.txt \
+            "$RUNNER_TEMP/pristine_campaign"
+
+      - name: Run pristine v0.89 internal-manifest gate
+        if: steps.seed.outputs.full == 'true'
+        env:
+          PYTHONPATH: ${{ github.workspace }}/workspace/shared/src:${{ runner.temp }}/pristine_campaign/src
+        run: |
+          pytest -q \
+            "$RUNNER_TEMP/pristine_campaign/tests/test_v089_bounded_date_turn.py::test_v089_issue_0058_internal_source_manifest_matches_actual_working_tree_bytes"
