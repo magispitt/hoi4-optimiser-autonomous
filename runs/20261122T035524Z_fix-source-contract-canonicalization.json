@@ -1,0 +1,52 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-22T03:55:24.193Z",
+  "run_finished_at": "2026-11-22T03:55:24.193Z",
+  "starting_commit": "36171ff4f9b285c1f8314f90b7d446981ce0dc8d",
+  "precommit_head": "36171ff4f9b285c1f8314f90b7d446981ce0dc8d",
+  "topic": "Fix source-contract v2 deterministic byte canonicalization",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/repair_chat1_source_contract_schema_v2.py",
+    "runs/20261122T035524Z_fix-source-contract-canonicalization.json"
+  ],
+  "tests": [
+    {
+      "name": "full repository validation on starting head",
+      "status": "PASS",
+      "environment": "GitHub Actions",
+      "details": "Run 44982667582 completed successfully."
+    },
+    {
+      "name": "source-contract v2 focused regression on starting head",
+      "status": "FAIL",
+      "environment": "GitHub Actions",
+      "details": "Run 44982667633 failed at deterministic regeneration because the committed v2 used preserved insertion order while the checker re-rendered sorted keys."
+    },
+    {
+      "name": "source-contract v2 focused regression after fix",
+      "status": "NOT_RUN",
+      "environment": "GitHub Actions",
+      "details": "This commit changes only the canonical byte renderer to match the deterministic insertion order used by the generated v2; post-commit CI is authoritative."
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "36171ff4f9b285c1f8314f90b7d446981ce0dc8d",
+    "status": "FAIL",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/44982667633",
+    "details": "Focused regression failed; full repository workflow passed. Failure is limited to byte-order regeneration check."
+  },
+  "evidence_used": [
+    "working/v090/source_provenance/CHAT1_PRETURN_FACTORY_MODIFIER_SNAPSHOT_SCHEMA.json",
+    "working/v090/source_provenance/CHAT1_PRETURN_FACTORY_MODIFIER_SNAPSHOT_SCHEMA_V2.json",
+    "GitHub Actions run 44982667633 logs"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "Post-commit focused CI must pass before autonomous scheduling is re-enabled.",
+    "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED remains in force."
+  ],
+  "next_action": "Require focused and full CI PASS; then inspect dry-run commit and only then re-enable six-hour scheduling.",
+  "notes": "No schema semantics, HOI4 mechanics, evidence classifications, baseline files, or modifier ledger changed. This fixes only deterministic serialization order."
+}

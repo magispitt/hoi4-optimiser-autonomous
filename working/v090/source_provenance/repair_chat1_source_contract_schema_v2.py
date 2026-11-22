@@ -33,7 +33,7 @@ def build_v2(v1: dict) -> dict:
     return out
 
 def canonical_bytes(value: dict) -> bytes:
-    return (json.dumps(value, indent=2, sort_keys=True) + "\n").encode("utf-8")
+    return (json.dumps(value, indent=2) + "\n").encode("utf-8")
 
 def main() -> int:
     here = Path(__file__).resolve().parent
