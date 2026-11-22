@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HOI4 autonomous run receipt",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_started_at",
+    "run_finished_at",
+    "starting_commit",
+    "ending_commit",
+    "topic",
+    "status",
+    "files_changed",
+    "tests",
+    "evidence_used",
+    "issues_closed",
+    "issues_opened",
+    "blockers",
+    "next_action"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "run_started_at": {"type": "string"},
+    "run_finished_at": {"type": "string"},
+    "starting_commit": {"type": "string"},
+    "ending_commit": {"type": "string"},
+    "topic": {"type": "string"},
+    "status": {
+      "enum": [
+        "PROGRESS_COMMITTED",
+        "READY_FOR_INDEPENDENT_AUDIT",
+        "NO_SAFE_PROGRESS",
+        "FAILED_REQUIRES_REVIEW"
+      ]
+    },
+    "files_changed": {"type": "array", "items": {"type": "string"}},
+    "tests": {"type": "array", "items": {"type": "object"}},
+    "evidence_used": {"type": "array", "items": {"type": "string"}},
+    "issues_closed": {"type": "array", "items": {"type": "string"}},
+    "issues_opened": {"type": "array", "items": {"type": "string"}},
+    "blockers": {"type": "array", "items": {"type": "string"}},
+    "next_action": {"type": "string"},
+    "notes": {"type": "string"}
+  }
+}
