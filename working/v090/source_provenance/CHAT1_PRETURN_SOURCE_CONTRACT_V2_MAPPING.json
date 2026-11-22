@@ -1,0 +1,142 @@
+{
+  "contract_v2": {
+    "id": "hoi4-shared:chat1-preturn-factory-modifier-snapshot-schema-2",
+    "path": "working/v090/source_provenance/CHAT1_PRETURN_FACTORY_MODIFIER_SNAPSHOT_SCHEMA_V2.json",
+    "required_root_field_count": 18
+  },
+  "coverage": {
+    "blocked_count": 7,
+    "blocked_fields": [
+      "active_identifiers",
+      "country_state",
+      "active_dlc_ids",
+      "variable_values",
+      "mio_instances",
+      "active_persistent_effects",
+      "active_subjects"
+    ],
+    "safe_to_emit_count": 11,
+    "safe_to_emit_fields": [
+      "schema_version",
+      "root",
+      "source_zip_sha256",
+      "save_state_receipt",
+      "complete_decoded_domains",
+      "game_rules",
+      "active_dynamic_instances",
+      "active_bop_state",
+      "runtime_mio_source_id_map",
+      "line_bindings",
+      "equipment_model_types"
+    ]
+  },
+  "fail_closed_boundary": {
+    "authoritative_contract_instance_emitted": false,
+    "authoritative_modifier_ledger_emitted": false,
+    "blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
+    "real_root_factory_efficiency_execution": "UNRESOLVED_FAIL_CLOSED"
+  },
+  "next": "Add an additive presence-aware contract/typed adapter that can represent the seven blocked root fields as ABSENT/UNRESOLVED or extend Chat 1 only where source-independent exact observation is genuinely available; preserve v1/v2 unchanged as evidence.",
+  "required_root_fields": {
+    "active_bop_state": {
+      "mapping_status": "EXACT_EXPLICIT_ABSENCE",
+      "reason": "No ENG-associated balance-of-power entry is serialized; empty active BOP list is safe.",
+      "safe_to_emit": true
+    },
+    "active_dlc_ids": {
+      "mapping_status": "SERIALIZED_FORM_NOT_REPRESENTABLE",
+      "reason": "Chat 1 preserves DLC state as integer bitset 257535. v2 requires textual DLC IDs and offers no unresolved/bitset representation; converting it requires source/decoder semantics not present in the accepted observation.",
+      "safe_to_emit": false
+    },
+    "active_dynamic_instances": {
+      "mapping_status": "EXACT_SERIALIZED_DYNAMIC_MODIFIER_ABSENCE",
+      "reason": "No country dynamic_modifier is serialized and the state dynamic_modifier list is empty; targeted modifiers remain a different unresolved mechanism.",
+      "safe_to_emit": true
+    },
+    "active_identifiers": {
+      "mapping_status": "UNRESOLVED_NOT_REPRESENTABLE",
+      "reason": "The v2 field is bare arrays with no completeness/presence wrapper. Chat 1 has an unresolved active-country-leader pointer and unresolved decision/conditional semantics, so emitting arrays could falsely imply a complete active set.",
+      "safe_to_emit": false
+    },
+    "active_persistent_effects": {
+      "mapping_status": "SOURCE_BINDING_UNRESOLVED_NOT_REPRESENTABLE",
+      "reason": "Flags, decisions, focus/history and timed-idea state are observed, but v2 requires source-bound active persistent-effect containers. Source applicability/provenance is unresolved and the bare array cannot encode that unresolved state.",
+      "safe_to_emit": false
+    },
+    "active_subjects": {
+      "mapping_status": "REQUIRED_SUBJECT_FACTORY_COUNTS_ABSENT",
+      "reason": "The 11 subject/autonomy relations are exact, but v2 additionally requires per-subject military_factory_counts and civilian_factory_counts. Those inventories are not present in the accepted Chat 1 snapshot.",
+      "safe_to_emit": false
+    },
+    "complete_decoded_domains": {
+      "mapping_status": "EXACT_PRESENCE_MAPPING_WITH_UNRESOLVED_STATES",
+      "reason": "The contract explicitly supports EXPLICIT_COMPLETE/EXPLICIT_ABSENT/UNRESOLVED per domain.",
+      "safe_to_emit": true
+    },
+    "country_state": {
+      "mapping_status": "ABSENT_REQUIRED_VALUE_NOT_REPRESENTABLE",
+      "reason": "v2 requires original_tag as a string. The accepted Chat 1 snapshot does not serialize or attest original_tag; ENG target context cannot be promoted to an observed original_tag.",
+      "safe_to_emit": false
+    },
+    "equipment_model_types": {
+      "mapping_status": "EXACT_FROM_CHAT1",
+      "reason": "All 15 referenced equipment models have exact serialized archetype identities.",
+      "safe_to_emit": true
+    },
+    "game_rules": {
+      "mapping_status": "EXACT_PRESENT_EMPTY",
+      "reason": "Chat 1 preserves the serialized empty game_rules container as present-empty; adapter may normalize it to an empty object without inventing defaults.",
+      "safe_to_emit": true
+    },
+    "line_bindings": {
+      "mapping_status": "EXACT_OBSERVATION_WITH_SOURCE_VERIFICATION_FALSE",
+      "reason": "All 15 line->runtime-MIO/model bindings are exact; equipment_identity_source_verified must remain false until source-side verification.",
+      "safe_to_emit": true
+    },
+    "mio_instances": {
+      "mapping_status": "ABSENT_SELECTED_STATE_NOT_REPRESENTABLE",
+      "reason": "Every serialized MIO explicitly lacks a distinct selected-policy field. v2 requires selected_policies and selected_traits arrays with no ABSENT/UNRESOLVED state. Empty arrays would incorrectly turn absence into none; unlocked_traits are not silently relabelled selected_traits.",
+      "safe_to_emit": false
+    },
+    "root": {
+      "mapping_status": "EXACT_FROM_CHAT1",
+      "reason": "Raw SHA, certified root fingerprint, and raw .24 label are exact in snapshot.identity.",
+      "safe_to_emit": true
+    },
+    "runtime_mio_source_id_map": {
+      "mapping_status": "EXACT_FROM_CHAT1",
+      "reason": "All 16 runtime numeric MIO IDs carry exact textual source organization identities.",
+      "safe_to_emit": true
+    },
+    "save_state_receipt": {
+      "mapping_status": "EXACT_FROM_CHAT1",
+      "reason": "Current re-import receipt, decoder SHA, raw SHA and canonical snapshot digest are exact.",
+      "safe_to_emit": true
+    },
+    "schema_version": {
+      "mapping_status": "ADAPTER_CONSTANT",
+      "reason": "Contract schema version is an adapter constant, not inferred game state.",
+      "safe_to_emit": true
+    },
+    "source_zip_sha256": {
+      "mapping_status": "EXACT_FROM_PINNED_SOURCE_AUTHORITY",
+      "reason": "Pinned HOI4 1.19.2 source identity is source-side authority, not a save observation.",
+      "safe_to_emit": true
+    },
+    "variable_values": {
+      "mapping_status": "PARTIAL_VALUE_DOMAIN_NOT_REPRESENTABLE",
+      "reason": "Chat 1 country variables include the serialized random array as well as numeric values. v2 permits only number/numeric-string values and has no presence/completeness wrapper, so silently dropping incompatible serialized state would overclaim completeness.",
+      "safe_to_emit": false
+    }
+  },
+  "schema_version": 1,
+  "snapshot": {
+    "canonical_snapshot_sha256": "6f043919c81deb8446463751d1ff63f07511e6db0379634336622b0110c004e9",
+    "path": "working/v090/preturn_modifier_state/V090_ENG_1940_03_08_24_PRETURN_MODIFIER_STATE.json",
+    "raw_save_sha256": "9d98fb58837ce881ae5ec6d4e9c2ed86e85ff759edca0479cd4f88da56402bd3",
+    "receipt_fingerprint": "ironmansaveimport-9c5374bfe36b718bed907d67",
+    "root_fingerprint": "v089root-c4adae098e248ab9a4268427",
+    "snapshot_fingerprint": "v090preturn-6f043919c81deb8446463751d1ff63f07511e6db03796343"
+  },
+  "status": "V2_STRUCTURALLY_VALID_BUT_NOT_AUTHORITATIVELY_INSTANTIABLE_FROM_ACCEPTED_CHAT1_SNAPSHOT"
+}

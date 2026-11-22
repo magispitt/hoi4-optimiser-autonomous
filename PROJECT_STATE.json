@@ -20,7 +20,7 @@
   },
   "current_milestone": "v0.90",
   "next_priority": [
-    "Validate and map the accepted Chat 1 pre-turn snapshot against the repaired source-contract v2, preserving explicit ABSENT/UNRESOLVED semantics.",
+    "Introduce an additive presence-aware source contract/typed adapter for the seven v2 root fields that cannot be truthfully populated from the accepted Chat 1 snapshot; preserve v1/v2 unchanged.",
     "Recover or deterministically rebuild the missing Chat 3 source-universe resolver/catalogue package, or remain fail-closed.",
     "Complete tri-state conditional/source applicability and MIO selector resolution without using after-state endpoints as inputs.",
     "Attempt an authoritative pre-turn modifier ledger only if every required contributor instance is source-resolved."
@@ -53,9 +53,12 @@
     "stock_routing": "UNRESOLVED_FAIL_CLOSED",
     "source_contract_schema": {
       "v1_status": "PRESERVED_EVIDENCE_STRUCTURALLY_UNSATISFIABLE",
-      "v2_status": "ADDITIVE_STRUCTURAL_REPAIR_CANDIDATE",
+      "v2_status": "STRUCTURALLY_REPAIRED_BUT_SEMANTICALLY_PARTIAL_FAIL_CLOSED",
       "v2_path": "working/v090/source_provenance/CHAT1_PRETURN_FACTORY_MODIFIER_SNAPSHOT_SCHEMA_V2.json",
-      "mechanics_changed": false
+      "mechanics_changed": false,
+      "v2_mapping_report": "working/v090/source_provenance/CHAT1_PRETURN_SOURCE_CONTRACT_V2_MAPPING.json",
+      "v2_safe_root_fields": 11,
+      "v2_blocked_root_fields": 7
     }
   },
   "end_product": {

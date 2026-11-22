@@ -9,7 +9,7 @@
     },
     {
       "id": "V090-MODIFIER-PROVENANCE",
-      "next": "Map accepted Chat 1 snapshot against repaired contract v2, then recover/rebuild missing source resolver; remain fail-closed until applicability is complete.",
+      "next": "Repair the observation/source interface for the seven fail-closed v2 mapping gaps, then recover/rebuild the missing source resolver and continue applicability work.",
       "owner": "Shared/Save-State interface",
       "status": "OPEN_FAIL_CLOSED",
       "summary": "Complete root-bound pre-turn cap/gain/start modifier provenance not yet authorized."
@@ -34,6 +34,13 @@
       "owner": "Source provenance / Shared interface",
       "summary": "Chat 3 v1 observation schema placed 12 required instance fields outside root properties while root additionalProperties=false.",
       "next": "Preserve v1 unchanged as evidence; use deterministic v2 structural repair for snapshot reconciliation."
+    },
+    {
+      "id": "V090-SOURCE-CONTRACT-V2-SEMANTICS",
+      "status": "OPEN_FAIL_CLOSED",
+      "owner": "Source provenance / Shared interface",
+      "summary": "The structurally repaired v2 contract still cannot truthfully represent 7 of 18 required root fields from the accepted Chat 1 snapshot without converting ABSENT/UNRESOLVED/source-dependent state into fabricated complete values.",
+      "next": "Create an additive presence-aware contract/typed adapter; preserve v1/v2 unchanged and do not emit an authoritative real-root contract instance until every required field is truthfully representable."
     }
   ],
   "schema_version": 1

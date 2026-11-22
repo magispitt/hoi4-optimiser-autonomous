@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-22T04:58:52.483Z",
+  "run_finished_at": "2026-11-22T05:01:49.666Z",
+  "starting_commit": "e0fcdf106abc5837cef65d9fec0763a4df406950",
+  "precommit_head": "e0fcdf106abc5837cef65d9fec0763a4df406950",
+  "topic": "Deterministically reconcile accepted Chat 1 pre-turn snapshot against source-contract v2",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/reconcile_chat1_snapshot_to_source_contract_v2.py",
+    "working/v090/source_provenance/CHAT1_PRETURN_SOURCE_CONTRACT_V2_MAPPING.json",
+    "working/v090/source_provenance/test_chat1_snapshot_contract_v2_mapping.py",
+    "working/v090/source_provenance/CHAT1_SOURCE_CONTRACT_SCHEMA_RECONCILIATION.json",
+    ".github/workflows/source-contract-v2.yml",
+    "PROJECT_STATE.json",
+    "OPEN_ISSUES.json",
+    "ROADMAP.md",
+    "runs/20261122T050149Z_chat1-v2-mapping.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head HOI4 repository validation",
+      "status": "PASS",
+      "environment": "GitHub Actions",
+      "details": "Exact starting HEAD e0fcdf106abc5837cef65d9fec0763a4df406950 passed before development."
+    },
+    {
+      "name": "deterministic Chat 1->v2 mapping report check",
+      "status": "NOT_RUN",
+      "environment": "connector execution",
+      "details": "Added to GitHub Actions; this environment does not execute repository pytest."
+    },
+    {
+      "name": "source-contract mapping regressions",
+      "status": "NOT_RUN",
+      "environment": "connector execution",
+      "details": "Added to dedicated source-contract GitHub Actions workflow."
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "e0fcdf106abc5837cef65d9fec0763a4df406950",
+    "status": "PASS",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/44985772156",
+    "details": "Clean-environment repository validation passed on exact starting HEAD."
+  },
+  "evidence_used": [
+    "working/v090/preturn_modifier_state/V090_ENG_1940_03_08_24_PRETURN_MODIFIER_STATE.json",
+    "working/v090/source_provenance/CHAT1_PRETURN_FACTORY_MODIFIER_SNAPSHOT_SCHEMA_V2.json",
+    "working/v090/source_provenance/CHAT3_SOURCE_UNIVERSE_HANDOFF.md",
+    "working/v090/preturn_modifier_state/V090_ENG_1940_03_08_24_PRETURN_MODIFIER_STATE_REPORT.md"
+  ],
+  "issues_closed": [],
+  "issues_opened": [
+    "V090-SOURCE-CONTRACT-V2-SEMANTICS"
+  ],
+  "blockers": [
+    "Seven of eighteen v2 required root fields cannot be truthfully emitted from accepted Chat 1 observation under current bare schemas without fabricating completeness.",
+    "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED remains fail-closed."
+  ],
+  "next_action": "Create an additive presence-aware contract/typed adapter for the seven blocked root fields while preserving v1/v2 unchanged; then recover/rebuild the missing source resolver.",
+  "notes": "Maps the actual accepted .24 snapshot to the v2 interface boundary. Emits no authoritative contract instance, no modifier ledger, and changes no HOI4 mechanic.",
+  "automation_execution": {
+    "automation_id": "6b02613f21c08191b64c708d0b108b97",
+    "run_id": "manual-20261122T045852483Z",
+    "scheduled_for": "2026-11-22T04:58:52.483Z",
+    "started_at": "2026-11-22T04:58:52.483Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-22/manual-20261122T045852483Z.start.json",
+    "telemetry_end_path": null
+  }
+}
