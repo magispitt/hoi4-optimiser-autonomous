@@ -5,8 +5,8 @@ Effects, triggers, scripted modifiers and game applicability remain unresolved.
 """
 import re
 
-TOKEN = re.compile(r'[A-Za-z_][A-Za-z_0-9.:-]*|[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?|[{}=]|\\S')
-NUMBER = re.compile(r'[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?\\Z')
+TOKEN = re.compile(r'[A-Za-z_][A-Za-z_0-9.:-]*|[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|[{}=]|\S')
+NUMBER = re.compile(r'[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?\Z')
 
 
 def tokenize(lines):
