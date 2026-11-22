@@ -1,0 +1,1820 @@
+{
+  "$id": "hoi4-shared:chat1-preturn-factory-modifier-snapshot-schema-3-presence-aware",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Additive experimental presence-aware v3 observation interface. v1/v2 remain immutable evidence. This schema is not an authoritative root contract or source-applicability attestation; unresolved fields prohibit factory-efficiency execution.",
+  "properties": {
+    "complete_decoded_domains": {
+      "additionalProperties": false,
+      "properties": {
+        "balance_of_power": {
+          "additionalProperties": false,
+          "properties": {
+            "presence_state": {
+              "enum": [
+                "EXPLICIT_COMPLETE",
+                "EXPLICIT_ABSENT",
+                "UNRESOLVED"
+              ]
+            },
+            "root_receipt_fingerprint": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_field_paths": {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "unresolved_fields": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "source_field_paths",
+            "root_receipt_fingerprint",
+            "presence_state",
+            "unresolved_fields"
+          ],
+          "type": "object"
+        },
+        "country_leader_traits": {
+          "additionalProperties": false,
+          "properties": {
+            "presence_state": {
+              "enum": [
+                "EXPLICIT_COMPLETE",
+                "EXPLICIT_ABSENT",
+                "UNRESOLVED"
+              ]
+            },
+            "root_receipt_fingerprint": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_field_paths": {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "unresolved_fields": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "source_field_paths",
+            "root_receipt_fingerprint",
+            "presence_state",
+            "unresolved_fields"
+          ],
+          "type": "object"
+        },
+        "country_state_scopes": {
+          "additionalProperties": false,
+          "properties": {
+            "presence_state": {
+              "enum": [
+                "EXPLICIT_COMPLETE",
+                "EXPLICIT_ABSENT",
+                "UNRESOLVED"
+              ]
+            },
+            "root_receipt_fingerprint": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_field_paths": {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "unresolved_fields": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "source_field_paths",
+            "root_receipt_fingerprint",
+            "presence_state",
+            "unresolved_fields"
+          ],
+          "type": "object"
+        },
+        "decisions": {
+          "additionalProperties": false,
+          "properties": {
+            "presence_state": {
+              "enum": [
+                "EXPLICIT_COMPLETE",
+                "EXPLICIT_ABSENT",
+                "UNRESOLVED"
+              ]
+            },
+            "root_receipt_fingerprint": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_field_paths": {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "unresolved_fields": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "source_field_paths",
+            "root_receipt_fingerprint",
+            "presence_state",
+            "unresolved_fields"
+          ],
+          "type": "object"
+        },
+        "dlc_rules": {
+          "additionalProperties": false,
+          "properties": {
+            "presence_state": {
+              "enum": [
+                "EXPLICIT_COMPLETE",
+                "EXPLICIT_ABSENT",
+                "UNRESOLVED"
+              ]
+            },
+            "root_receipt_fingerprint": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_field_paths": {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "unresolved_fields": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "source_field_paths",
+            "root_receipt_fingerprint",
+            "presence_state",
+            "unresolved_fields"
+          ],
+          "type": "object"
+        },
+        "dynamic_modifiers": {
+          "additionalProperties": false,
+          "properties": {
+            "presence_state": {
+              "enum": [
+                "EXPLICIT_COMPLETE",
+                "EXPLICIT_ABSENT",
+                "UNRESOLVED"
+              ]
+            },
+            "root_receipt_fingerprint": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_field_paths": {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "unresolved_fields": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "source_field_paths",
+            "root_receipt_fingerprint",
+            "presence_state",
+            "unresolved_fields"
+          ],
+          "type": "object"
+        },
+        "equipment_model_registry": {
+          "additionalProperties": false,
+          "properties": {
+            "presence_state": {
+              "enum": [
+                "EXPLICIT_COMPLETE",
+                "EXPLICIT_ABSENT",
+                "UNRESOLVED"
+              ]
+            },
+            "root_receipt_fingerprint": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_field_paths": {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "unresolved_fields": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "source_field_paths",
+            "root_receipt_fingerprint",
+            "presence_state",
+            "unresolved_fields"
+          ],
+          "type": "object"
+        },
+        "focus_event_persistent_effects": {
+          "additionalProperties": false,
+          "properties": {
+            "presence_state": {
+              "enum": [
+                "EXPLICIT_COMPLETE",
+                "EXPLICIT_ABSENT",
+                "UNRESOLVED"
+              ]
+            },
+            "root_receipt_fingerprint": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_field_paths": {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "unresolved_fields": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "source_field_paths",
+            "root_receipt_fingerprint",
+            "presence_state",
+            "unresolved_fields"
+          ],
+          "type": "object"
+        },
+        "ideas_laws_spirits": {
+          "additionalProperties": false,
+          "properties": {
+            "presence_state": {
+              "enum": [
+                "EXPLICIT_COMPLETE",
+                "EXPLICIT_ABSENT",
+                "UNRESOLVED"
+              ]
+            },
+            "root_receipt_fingerprint": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_field_paths": {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "unresolved_fields": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "source_field_paths",
+            "root_receipt_fingerprint",
+            "presence_state",
+            "unresolved_fields"
+          ],
+          "type": "object"
+        },
+        "line_mio_bindings": {
+          "additionalProperties": false,
+          "properties": {
+            "presence_state": {
+              "enum": [
+                "EXPLICIT_COMPLETE",
+                "EXPLICIT_ABSENT",
+                "UNRESOLVED"
+              ]
+            },
+            "root_receipt_fingerprint": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_field_paths": {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "unresolved_fields": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "source_field_paths",
+            "root_receipt_fingerprint",
+            "presence_state",
+            "unresolved_fields"
+          ],
+          "type": "object"
+        },
+        "mio_registry": {
+          "additionalProperties": false,
+          "properties": {
+            "presence_state": {
+              "enum": [
+                "EXPLICIT_COMPLETE",
+                "EXPLICIT_ABSENT",
+                "UNRESOLVED"
+              ]
+            },
+            "root_receipt_fingerprint": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_field_paths": {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "unresolved_fields": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "source_field_paths",
+            "root_receipt_fingerprint",
+            "presence_state",
+            "unresolved_fields"
+          ],
+          "type": "object"
+        },
+        "mio_selected_state": {
+          "additionalProperties": false,
+          "properties": {
+            "presence_state": {
+              "enum": [
+                "EXPLICIT_COMPLETE",
+                "EXPLICIT_ABSENT",
+                "UNRESOLVED"
+              ]
+            },
+            "root_receipt_fingerprint": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_field_paths": {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "unresolved_fields": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "source_field_paths",
+            "root_receipt_fingerprint",
+            "presence_state",
+            "unresolved_fields"
+          ],
+          "type": "object"
+        },
+        "scripted_effects_variables": {
+          "additionalProperties": false,
+          "properties": {
+            "presence_state": {
+              "enum": [
+                "EXPLICIT_COMPLETE",
+                "EXPLICIT_ABSENT",
+                "UNRESOLVED"
+              ]
+            },
+            "root_receipt_fingerprint": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_field_paths": {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "unresolved_fields": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "source_field_paths",
+            "root_receipt_fingerprint",
+            "presence_state",
+            "unresolved_fields"
+          ],
+          "type": "object"
+        },
+        "state_dynamic_modifiers": {
+          "additionalProperties": false,
+          "properties": {
+            "presence_state": {
+              "enum": [
+                "EXPLICIT_COMPLETE",
+                "EXPLICIT_ABSENT",
+                "UNRESOLVED"
+              ]
+            },
+            "root_receipt_fingerprint": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_field_paths": {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "unresolved_fields": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "source_field_paths",
+            "root_receipt_fingerprint",
+            "presence_state",
+            "unresolved_fields"
+          ],
+          "type": "object"
+        },
+        "static_modifiers_difficulty": {
+          "additionalProperties": false,
+          "properties": {
+            "presence_state": {
+              "enum": [
+                "EXPLICIT_COMPLETE",
+                "EXPLICIT_ABSENT",
+                "UNRESOLVED"
+              ]
+            },
+            "root_receipt_fingerprint": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_field_paths": {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "unresolved_fields": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "source_field_paths",
+            "root_receipt_fingerprint",
+            "presence_state",
+            "unresolved_fields"
+          ],
+          "type": "object"
+        },
+        "subject_autonomy": {
+          "additionalProperties": false,
+          "properties": {
+            "presence_state": {
+              "enum": [
+                "EXPLICIT_COMPLETE",
+                "EXPLICIT_ABSENT",
+                "UNRESOLVED"
+              ]
+            },
+            "root_receipt_fingerprint": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_field_paths": {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "unresolved_fields": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "source_field_paths",
+            "root_receipt_fingerprint",
+            "presence_state",
+            "unresolved_fields"
+          ],
+          "type": "object"
+        },
+        "technologies": {
+          "additionalProperties": false,
+          "properties": {
+            "presence_state": {
+              "enum": [
+                "EXPLICIT_COMPLETE",
+                "EXPLICIT_ABSENT",
+                "UNRESOLVED"
+              ]
+            },
+            "root_receipt_fingerprint": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_field_paths": {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "unresolved_fields": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "source_field_paths",
+            "root_receipt_fingerprint",
+            "presence_state",
+            "unresolved_fields"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "technologies",
+        "ideas_laws_spirits",
+        "country_leader_traits",
+        "dynamic_modifiers",
+        "state_dynamic_modifiers",
+        "balance_of_power",
+        "decisions",
+        "static_modifiers_difficulty",
+        "focus_event_persistent_effects",
+        "scripted_effects_variables",
+        "mio_registry",
+        "mio_selected_state",
+        "equipment_model_registry",
+        "line_mio_bindings",
+        "dlc_rules",
+        "country_state_scopes",
+        "subject_autonomy"
+      ],
+      "type": "object"
+    },
+    "country_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "presence_state": {
+          "enum": [
+            "EXPLICIT_COMPLETE",
+            "EXPLICIT_ABSENT",
+            "UNRESOLVED"
+          ]
+        },
+        "value": {
+          "properties": {
+            "controlled_states": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "difficulty_profile_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "original_tag": {
+              "type": "string"
+            },
+            "player_or_ai": {
+              "enum": [
+                "PLAYER",
+                "AI",
+                "UNKNOWN"
+              ]
+            },
+            "tag": {
+              "const": "ENG"
+            }
+          },
+          "required": [
+            "tag",
+            "original_tag"
+          ],
+          "type": "object"
+        },
+        "source_field_paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "unresolved_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "root_receipt_fingerprint": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "presence_state",
+        "source_field_paths",
+        "unresolved_fields",
+        "root_receipt_fingerprint"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "presence_state": {
+                "const": "EXPLICIT_COMPLETE"
+              }
+            },
+            "required": [
+              "presence_state"
+            ]
+          },
+          "then": {
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "unresolved_fields": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "presence_state": {
+                "enum": [
+                  "EXPLICIT_ABSENT",
+                  "UNRESOLVED"
+                ]
+              }
+            },
+            "required": [
+              "presence_state"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "value"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "presence_state": {
+                "const": "UNRESOLVED"
+              }
+            },
+            "required": [
+              "presence_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "unresolved_fields": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "root": {
+      "additionalProperties": false,
+      "properties": {
+        "raw_label": {
+          "const": "1940.3.8.24"
+        },
+        "raw_sha256": {
+          "const": "9d98fb58837ce881ae5ec6d4e9c2ed86e85ff759edca0479cd4f88da56402bd3"
+        },
+        "root_fingerprint": {
+          "const": "v089root-c4adae098e248ab9a4268427"
+        }
+      },
+      "required": [
+        "raw_sha256",
+        "root_fingerprint",
+        "raw_label"
+      ],
+      "type": "object"
+    },
+    "save_state_receipt": {
+      "additionalProperties": false,
+      "properties": {
+        "decoded_pre_turn_state_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "decoder_executable_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "evidence_kind": {
+          "const": "AUTHORITATIVE_PINNED_DECODER_SAVE"
+        },
+        "raw_save_sha256": {
+          "const": "9d98fb58837ce881ae5ec6d4e9c2ed86e85ff759edca0479cd4f88da56402bd3"
+        },
+        "receipt_data_source": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_receipt_fingerprint": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_receipt_fingerprint",
+        "decoder_executable_sha256",
+        "evidence_kind",
+        "raw_save_sha256",
+        "decoded_pre_turn_state_digest",
+        "receipt_data_source"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "const": 3
+    },
+    "source_zip_sha256": {
+      "const": "f5cda349e661ab608534f15723ecc591d890873d3221a35092412c8c52cdb845"
+    },
+    "active_bop_state": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "bop_id": {
+            "type": "string"
+          },
+          "current_score": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+                "type": "string"
+              }
+            ]
+          },
+          "scope_provenance_id": {
+            "type": "string"
+          },
+          "side_id": {
+            "type": "string"
+          },
+          "source_range_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "bop_id",
+          "side_id",
+          "source_range_id",
+          "current_score",
+          "scope_provenance_id"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "active_dlc_ids": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "presence_state": {
+          "enum": [
+            "EXPLICIT_COMPLETE",
+            "EXPLICIT_ABSENT",
+            "UNRESOLVED"
+          ]
+        },
+        "value": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "source_field_paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "unresolved_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "root_receipt_fingerprint": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "presence_state",
+        "source_field_paths",
+        "unresolved_fields",
+        "root_receipt_fingerprint"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "presence_state": {
+                "const": "EXPLICIT_COMPLETE"
+              }
+            },
+            "required": [
+              "presence_state"
+            ]
+          },
+          "then": {
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "unresolved_fields": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "presence_state": {
+                "enum": [
+                  "EXPLICIT_ABSENT",
+                  "UNRESOLVED"
+                ]
+              }
+            },
+            "required": [
+              "presence_state"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "value"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "presence_state": {
+                "const": "UNRESOLVED"
+              }
+            },
+            "required": [
+              "presence_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "unresolved_fields": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "active_dynamic_instances": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "modifier_id": {
+            "type": "string"
+          },
+          "scope": {
+            "enum": [
+              "country",
+              "state"
+            ]
+          },
+          "scope_identifier": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "source_instance_provenance_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "modifier_id",
+          "scope",
+          "scope_identifier",
+          "source_instance_provenance_id"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "active_identifiers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "presence_state": {
+          "enum": [
+            "EXPLICIT_COMPLETE",
+            "EXPLICIT_ABSENT",
+            "UNRESOLVED"
+          ]
+        },
+        "value": {
+          "additionalProperties": false,
+          "properties": {
+            "balance_of_power": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            "country_leader_traits": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            "decisions": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            "dynamic_modifiers": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            "ideas_laws_spirits": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            "static_modifiers_difficulty": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            "technologies": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "technologies",
+            "ideas_laws_spirits",
+            "country_leader_traits",
+            "dynamic_modifiers",
+            "balance_of_power",
+            "decisions",
+            "static_modifiers_difficulty"
+          ],
+          "type": "object"
+        },
+        "source_field_paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "unresolved_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "root_receipt_fingerprint": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "presence_state",
+        "source_field_paths",
+        "unresolved_fields",
+        "root_receipt_fingerprint"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "presence_state": {
+                "const": "EXPLICIT_COMPLETE"
+              }
+            },
+            "required": [
+              "presence_state"
+            ]
+          },
+          "then": {
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "unresolved_fields": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "presence_state": {
+                "enum": [
+                  "EXPLICIT_ABSENT",
+                  "UNRESOLVED"
+                ]
+              }
+            },
+            "required": [
+              "presence_state"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "value"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "presence_state": {
+                "const": "UNRESOLVED"
+              }
+            },
+            "required": [
+              "presence_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "unresolved_fields": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "active_persistent_effects": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "presence_state": {
+          "enum": [
+            "EXPLICIT_COMPLETE",
+            "EXPLICIT_ABSENT",
+            "UNRESOLVED"
+          ]
+        },
+        "value": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "active_scope": {
+                "type": "string"
+              },
+              "container_id": {
+                "type": "string"
+              },
+              "container_type": {
+                "type": "string"
+              },
+              "expires_at": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "source_provenance_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "container_type",
+              "container_id",
+              "source_provenance_id",
+              "active_scope"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "source_field_paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "unresolved_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "root_receipt_fingerprint": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "presence_state",
+        "source_field_paths",
+        "unresolved_fields",
+        "root_receipt_fingerprint"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "presence_state": {
+                "const": "EXPLICIT_COMPLETE"
+              }
+            },
+            "required": [
+              "presence_state"
+            ]
+          },
+          "then": {
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "unresolved_fields": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "presence_state": {
+                "enum": [
+                  "EXPLICIT_ABSENT",
+                  "UNRESOLVED"
+                ]
+              }
+            },
+            "required": [
+              "presence_state"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "value"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "presence_state": {
+                "const": "UNRESOLVED"
+              }
+            },
+            "required": [
+              "presence_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "unresolved_fields": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "active_subjects": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "presence_state": {
+          "enum": [
+            "EXPLICIT_COMPLETE",
+            "EXPLICIT_ABSENT",
+            "UNRESOLVED"
+          ]
+        },
+        "value": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "autonomy_id": {
+                "type": "string"
+              },
+              "civilian_factory_counts": {
+                "type": "object"
+              },
+              "control_states": {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              "military_factory_counts": {
+                "type": "object"
+              },
+              "overlord_tag": {
+                "type": "string"
+              },
+              "subject_state_provenance_id": {
+                "type": "string"
+              },
+              "subject_tag": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "subject_tag",
+              "overlord_tag",
+              "autonomy_id",
+              "subject_state_provenance_id",
+              "military_factory_counts",
+              "civilian_factory_counts"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "source_field_paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "unresolved_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "root_receipt_fingerprint": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "presence_state",
+        "source_field_paths",
+        "unresolved_fields",
+        "root_receipt_fingerprint"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "presence_state": {
+                "const": "EXPLICIT_COMPLETE"
+              }
+            },
+            "required": [
+              "presence_state"
+            ]
+          },
+          "then": {
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "unresolved_fields": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "presence_state": {
+                "enum": [
+                  "EXPLICIT_ABSENT",
+                  "UNRESOLVED"
+                ]
+              }
+            },
+            "required": [
+              "presence_state"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "value"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "presence_state": {
+                "const": "UNRESOLVED"
+              }
+            },
+            "required": [
+              "presence_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "unresolved_fields": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "equipment_model_types": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "minProperties": 15,
+      "type": "object"
+    },
+    "game_rules": {
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          }
+        ]
+      },
+      "type": "object"
+    },
+    "line_bindings": {
+      "additionalProperties": {
+        "additionalProperties": false,
+        "properties": {
+          "equipment_identity_source_verified": {
+            "type": "boolean"
+          },
+          "equipment_model_id": {
+            "type": "integer"
+          },
+          "line_provenance_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "mio_runtime_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "mio_runtime_id",
+          "equipment_model_id",
+          "equipment_identity_source_verified",
+          "line_provenance_id"
+        ],
+        "type": "object"
+      },
+      "maxProperties": 15,
+      "minProperties": 15,
+      "type": "object"
+    },
+    "mio_instances": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "presence_state": {
+          "enum": [
+            "EXPLICIT_COMPLETE",
+            "EXPLICIT_ABSENT",
+            "UNRESOLVED"
+          ]
+        },
+        "value": {
+          "additionalProperties": {
+            "additionalProperties": false,
+            "properties": {
+              "level": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "selected_policies": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "uniqueItems": true
+              },
+              "selected_traits": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "uniqueItems": true
+              },
+              "size": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "source_organization_id": {
+                "type": "string"
+              },
+              "source_provenance_id": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "source_organization_id",
+              "selected_traits",
+              "selected_policies",
+              "size",
+              "source_provenance_id"
+            ],
+            "type": "object"
+          },
+          "type": "object"
+        },
+        "source_field_paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "unresolved_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "root_receipt_fingerprint": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "presence_state",
+        "source_field_paths",
+        "unresolved_fields",
+        "root_receipt_fingerprint"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "presence_state": {
+                "const": "EXPLICIT_COMPLETE"
+              }
+            },
+            "required": [
+              "presence_state"
+            ]
+          },
+          "then": {
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "unresolved_fields": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "presence_state": {
+                "enum": [
+                  "EXPLICIT_ABSENT",
+                  "UNRESOLVED"
+                ]
+              }
+            },
+            "required": [
+              "presence_state"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "value"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "presence_state": {
+                "const": "UNRESOLVED"
+              }
+            },
+            "required": [
+              "presence_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "unresolved_fields": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "runtime_mio_source_id_map": {
+      "additionalProperties": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "variable_values": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "presence_state": {
+          "enum": [
+            "EXPLICIT_COMPLETE",
+            "EXPLICIT_ABSENT",
+            "UNRESOLVED"
+          ]
+        },
+        "value": {
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+                "type": "string"
+              }
+            ]
+          },
+          "type": "object"
+        },
+        "source_field_paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "unresolved_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "root_receipt_fingerprint": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "presence_state",
+        "source_field_paths",
+        "unresolved_fields",
+        "root_receipt_fingerprint"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "presence_state": {
+                "const": "EXPLICIT_COMPLETE"
+              }
+            },
+            "required": [
+              "presence_state"
+            ]
+          },
+          "then": {
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "unresolved_fields": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "presence_state": {
+                "enum": [
+                  "EXPLICIT_ABSENT",
+                  "UNRESOLVED"
+                ]
+              }
+            },
+            "required": [
+              "presence_state"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "value"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "presence_state": {
+                "const": "UNRESOLVED"
+              }
+            },
+            "required": [
+              "presence_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "unresolved_fields": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "root",
+    "source_zip_sha256",
+    "save_state_receipt",
+    "complete_decoded_domains",
+    "active_identifiers",
+    "country_state",
+    "active_dlc_ids",
+    "game_rules",
+    "variable_values",
+    "active_dynamic_instances",
+    "active_bop_state",
+    "runtime_mio_source_id_map",
+    "mio_instances",
+    "line_bindings",
+    "equipment_model_types",
+    "active_persistent_effects",
+    "active_subjects"
+  ],
+  "title": "Chat 1 rooted PRE-TURN factory-modifier source-side observation contract v2",
+  "type": "object"
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-22T07:03:01Z",
+  "run_finished_at": "2026-11-22T07:10:00Z",
+  "starting_commit": "855fc4422ca1bcef65035511283da5041d8eeb71",
+  "precommit_head": "855fc4422ca1bcef65035511283da5041d8eeb71",
+  "topic": "Introduce additive fail-closed presence-aware v3 source observation schema",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/CHAT1_PRETURN_FACTORY_MODIFIER_SNAPSHOT_SCHEMA_V3.json",
+    "working/v090/source_provenance/test_chat1_source_contract_schema_v3.py",
+    ".github/workflows/source-contract-v2.yml",
+    "runs/2026-11-22T071000Z_presence_aware_v3_schema.json"
+  ],
+  "tests": [
+    {
+      "name": "v3 presence contract and predecessor source-contract regressions",
+      "status": "NOT_RUN",
+      "environment": "GitHub Actions pending",
+      "details": "Local suite unavailable in connector-only environment; focused CI extended to cover new schema."
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "855fc4422ca1bcef65035511283da5041d8eeb71",
+    "status": "PASS",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions",
+    "details": "Both exact starting-HEAD workflows succeeded."
+  },
+  "evidence_used": [
+    "Committed v2 mapping of 11 safe and seven blocked fields",
+    "Preserved v2 JSON schema"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "Seven source-contract fields remain unproven; v3 is representational only, not an authoritative observation instance."
+  ],
+  "next_action": "Verify new HEAD CI; implement source-root-bound typed adapter using v3 without converting absence/unresolved to empty or exact.",
+  "automation_execution": {
+    "automation_id": "6b02613f21c08191b64c708d0b108b97",
+    "run_id": "fallback-20261122T070301Z",
+    "scheduled_for": "2026-11-22T07:00:00Z",
+    "started_at": "2026-11-22T07:03:01Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-22/fallback-20261122T070301Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-22/fallback-20261122T070301Z.end.json"
+  }
+}
