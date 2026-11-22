@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-22T06:01:02Z",
+  "run_finished_at": "2026-11-22T06:06:00Z",
+  "starting_commit": "d35a218a6f6d6167378e28101f879731becd9b7d",
+  "precommit_head": "d35a218a6f6d6167378e28101f879731becd9b7d",
+  "topic": "Repair checkout-independent source-contract v2 mapping CI",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/reconcile_chat1_snapshot_to_source_contract_v2.py",
+    "working/v090/source_provenance/test_chat1_snapshot_contract_v2_mapping.py",
+    "runs/2026-11-22T060600Z_source_contract_path_repair.json"
+  ],
+  "tests": [
+    {
+      "name": "Source-contract v2 focused regressions",
+      "status": "NOT_RUN",
+      "environment": "GitHub Actions pending",
+      "details": "No local checkout test execution; CI will verify."
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "d35a218a6f6d6167378e28101f879731becd9b7d",
+    "status": "FAIL",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/44987621758",
+    "details": "Absolute checkout paths caused committed report mismatch; full repository validation passed."
+  },
+  "evidence_used": [
+    "Committed deterministic v2 mapping report",
+    "Exact starting-HEAD GitHub Actions outcomes"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "Seven v2 root fields remain fail-closed"
+  ],
+  "next_action": "Inspect exact new HEAD CI; resume additive presence-aware contract only after green.",
+  "automation_execution": {
+    "automation_id": "6b02613f21c08191b64c708d0b108b97",
+    "run_id": "fallback-20261122T060102Z",
+    "scheduled_for": "2026-11-22T06:00:00Z",
+    "started_at": "2026-11-22T06:01:02Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-22/fallback-20261122T060102Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-22/fallback-20261122T060102Z.end.json"
+  }
+}

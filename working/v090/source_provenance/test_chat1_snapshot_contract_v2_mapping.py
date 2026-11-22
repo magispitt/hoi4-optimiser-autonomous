@@ -17,3 +17,9 @@ def test_dlc_bitset_not_invented_into_ids(): assert build()["required_root_field
 def test_subject_counts_not_invented(): assert build()["required_root_fields"]["active_subjects"]["mapping_status"]=="REQUIRED_SUBJECT_FACTORY_COUNTS_ABSENT"
 def test_no_authoritative_instance_or_ledger():
  b=build()["fail_closed_boundary"];assert b["authoritative_contract_instance_emitted"] is False;assert b["authoritative_modifier_ledger_emitted"] is False;assert b["real_root_factory_efficiency_execution"]=="UNRESOLVED_FAIL_CLOSED"
+
+def test_mapping_paths_are_checkout_independent():
+ r=build()
+ assert r['snapshot']['path']=='working/v090/preturn_modifier_state/V090_ENG_1940_03_08_24_PRETURN_MODIFIER_STATE.json'
+ assert r['contract_v2']['path']=='working/v090/source_provenance/CHAT1_PRETURN_FACTORY_MODIFIER_SNAPSHOT_SCHEMA_V2.json'
+ assert not r['snapshot']['path'].startswith('/')
