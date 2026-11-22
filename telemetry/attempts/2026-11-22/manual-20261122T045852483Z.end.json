@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "kind": "END",
+  "automation_id": "6b02613f21c08191b64c708d0b108b97",
+  "run_id": "manual-20261122T045852483Z",
+  "scheduled_for": "2026-11-22T04:58:52.483Z",
+  "started_at": "2026-11-22T04:58:52.483Z",
+  "finished_at": "2026-11-22T05:02:40.779Z",
+  "duration_seconds": 228.296,
+  "ran_over_one_hour": false,
+  "next_hour_boundary": "2026-11-22T05:58:52.483Z",
+  "overlap_into_next_slot_seconds": 0,
+  "outcome": "FAILED_REQUIRES_REVIEW",
+  "project_start_head": "e0fcdf106abc5837cef65d9fec0763a4df406950",
+  "project_end_head": "d35a218a6f6d6167378e28101f879731becd9b7d",
+  "project_commit_sha": "d35a218a6f6d6167378e28101f879731becd9b7d",
+  "ci_state_at_finish": "FAIL",
+  "recorded_at": "2026-11-22T05:02:40.779Z",
+  "notes": "Substantive mapping increment committed. Dedicated source-contract regression failed because the deterministic generator renders absolute checkout paths while the committed mapping artifact stores repository-relative paths. Full repository validation was still running when the failure was observed. Per one-increment protocol, no second project commit was stacked; next hourly invocation must repair this CI failure first."
+}
