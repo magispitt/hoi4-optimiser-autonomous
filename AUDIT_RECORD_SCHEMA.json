@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HOI4 independent release audit",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "milestone",
+    "candidate_sha",
+    "predecessor_identity",
+    "verdict",
+    "audited_at",
+    "release_boundary",
+    "checks",
+    "excluded_unresolved_mechanics",
+    "next_action"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "milestone": {
+      "type": "string"
+    },
+    "candidate_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "predecessor_identity": {
+      "type": "string"
+    },
+    "verdict": {
+      "enum": [
+        "PASS_CERTIFY",
+        "FAIL_RETURN_TO_DEVELOPMENT",
+        "BLOCKED_HUMAN_EVIDENCE_REQUIRED",
+        "BLOCKED_INFRASTRUCTURE"
+      ]
+    },
+    "audited_at": {
+      "type": "string"
+    },
+    "release_boundary": {
+      "type": "string"
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "status",
+          "evidence"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "BLOCKED"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "excluded_unresolved_mechanics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "next_action": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
