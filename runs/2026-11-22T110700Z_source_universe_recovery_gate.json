@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-22T11:03:57Z",
+  "run_finished_at": "2026-11-22T11:07:00Z",
+  "starting_commit": "5e7f29c06852633b537d83de656e491c3aab1069",
+  "precommit_head": "5e7f29c06852633b537d83de656e491c3aab1069",
+  "topic": "Add deterministic byte-verification gate for missing Chat 3 source-universe package",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/verify_source_universe_recovery.py",
+    "runs/2026-11-22T110700Z_source_universe_recovery_gate.json"
+  ],
+  "tests": [
+    {
+      "name": "Recovery gate execution and full predecessor regression",
+      "status": "NOT_RUN",
+      "environment": "GitHub connector-only",
+      "details": "No local execution; GitHub Actions on new HEAD must be checked by next invocation."
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "5e7f29c06852633b537d83de656e491c3aab1069",
+    "status": "PASS",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions",
+    "details": "Both exact starting HEAD workflows passed."
+  },
+  "evidence_used": [
+    "SOURCE_UNIVERSE_FILES_CHANGED_AND_SHA256.json",
+    "CHAT3_SOURCE_UNIVERSE_HANDOFF.md"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "SEED-MISSING-CHAT3-SOURCE-UNIVERSE",
+    "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED"
+  ],
+  "next_action": "Verify new HEAD CI; locate or reconstruct diagnostic payload and run byte gate; do not treat manifest hashes as installed files.",
+  "notes": "One diagnostic integrity-gate increment. GitHub connector lacks atomic multi-file commit; script and receipt require separate sequential commits. No source bytes recovered and no mechanic authorization.",
+  "automation_execution": {
+    "automation_id": "6b02613f21c08191b64c708d0b108b97",
+    "run_id": "fallback-20261122T110357Z",
+    "scheduled_for": "2026-11-22T11:00:00Z",
+    "started_at": "2026-11-22T11:03:57Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-22/fallback-20261122T110357Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-22/fallback-20261122T110357Z.end.json"
+  }
+}
