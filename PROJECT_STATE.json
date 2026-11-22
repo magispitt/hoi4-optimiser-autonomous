@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "project": "HOI4 1.19.2 optimizer",
+  "authoritative_release": {
+    "version": "v0.89",
+    "identity": "v089dateturn-db55ea810ebe06c4e8ca1891452c71d142c9bb4a14e58841e2a121aca438167d",
+    "root_fingerprint": "v089root-c4adae098e248ab9a4268427",
+    "root_raw_save_sha256": "9d98fb58837ce881ae5ec6d4e9c2ed86e85ff759edca0479cd4f88da56402bd3",
+    "status": "CERTIFIED_INSTALLED_BASELINE"
+  },
+  "current_milestone": "v0.90",
+  "bootstrap": {
+    "control_plane_in_github": true,
+    "full_seed_payload_in_github": false,
+    "master_seed_sha256": "434b1389260c23144c62416b109efcfb1fad425998ba8cf39e80dae655cdd50a"
+  },
+  "v090": {
+    "save_state_existing_evidence": "ACCEPTED",
+    "preturn_modifier_state_snapshot": "ACCEPTED_OBSERVATION",
+    "shared_factory_owner": "ACCEPTED_CANDIDATE",
+    "campaign_integration": "ACCEPTED_CANDIDATE",
+    "real_root_factory_efficiency_execution": "UNRESOLVED_FAIL_CLOSED",
+    "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
+    "capacity_reassignment": "UNRESOLVED_FAIL_CLOSED",
+    "speed_cache_absolute": "UNRESOLVED_FAIL_CLOSED",
+    "new_factory_activation": "UNRESOLVED_FAIL_CLOSED",
+    "automatic_mil_allocation": "UNRESOLVED_FAIL_CLOSED",
+    "model_switching": "NO_MODEL_SWITCH",
+    "stock_routing": "UNRESOLVED_FAIL_CLOSED"
+  },
+  "policy": {
+    "new_gameplay_capture_allowed": false,
+    "modify_certified_v089_in_place": false,
+    "self_certification_allowed": false,
+    "planning_approximation_may_be_promoted_to_exact_without_independent_evidence": false,
+    "frozen_specialist_designers_may_be_modified_without_concrete_defect": false
+  },
+  "next_priority": [
+    "Complete bulk import of the master autonomous seed into GitHub.",
+    "Reconcile the accepted Chat 1 pre-turn snapshot against the source-universe contract.",
+    "Complete tri-state conditional/source applicability and MIO selector resolution without using after-state endpoints as inputs.",
+    "Attempt an authoritative pre-turn modifier ledger and preserve fail-closed behavior if incomplete."
+  ],
+  "audit_gate": "A release candidate must be marked READY_FOR_INDEPENDENT_AUDIT and reviewed by a separate auditor."
+}
