@@ -1,0 +1,41 @@
+"""Non-authoritative first-stage reconstruction of the missing Chat 3 source catalogue."""
+import hashlib
+import json
+import re
+import sys
+import zipfile
+from pathlib import Path
+
+PINNED = "f5cda349e661ab608534f15723ecc591d890873d3221a35092412c8c52cdb845"
+KEYS = ("production_factory_max_efficiency_factor", "production_factory_efficiency_gain_factor", "production_factory_start_efficiency_factor")
+MATCH = re.compile(r"(?<![a-zA-Z0-9_])(?:" + "|".join(KEYS) + r")(?![a-zA-Z0-9_])")
+
+def rebuild(path, expected=PINNED):
+    data = Path(path).read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != expected:
+        raise ValueError("pinned source ZIP SHA mismatch")
+    rows, seen, count = [], set(), 0
+    with zipfile.ZipFile(path) as z:
+        for item in sorted(z.infolist(), key=lambda x: x.filename):
+            name = item.filename.replace("\\", "/")
+            if name.startswith("/") or ".." in name.split("/") or name in seen:
+                raise ValueError("unsafe or duplicate ZIP member")
+            seen.add(name)
+            if item.is_dir() or not name.lower().endswith((".txt", ".lua")):
+                continue
+            count += 1
+            raw = z.read(item)
+            filehash = hashlib.sha256(raw).hexdigest()
+            for line_no, line in enumerate(raw.decode("utf-8-sig", errors="replace").splitlines(), 1):
+                keys = sorted(set(MATCH.findall(line)))
+                if keys:
+                    rows.append(dict(path=name, sha256=filehash, line=line_no, keys=keys, text=line))
+    return dict(classification="NON_AUTHORITATIVE_LEXICAL_CENSUS", source_sha256=digest,
+                files_scanned=count, matching_lines=len(rows), rows=rows,
+                ast_proven=False, source_applicability_proven=False,
+                factory_efficiency_execution_authorized=False)
+
+if __name__ == "__main__":
+    result = rebuild(sys.argv[1])
+    Path(sys.argv[2]).write_text(json.dumps(result, indent=2) + "\n")

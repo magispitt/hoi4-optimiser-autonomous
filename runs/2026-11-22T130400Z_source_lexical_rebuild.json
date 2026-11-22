@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-22T13:00:12.641588Z",
+  "run_finished_at": "2026-11-22T13:04:00Z",
+  "starting_commit": "ce2ea6372afcb66e6347ff31e1da496910da2eaf",
+  "precommit_head": "ce2ea6372afcb66e6347ff31e1da496910da2eaf",
+  "topic": "Add pinned-source lexical reconstruction of missing Chat 3 source universe",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/rebuild_source_lexical_census.py",
+    "working/v090/source_provenance/test_rebuild_source_lexical_census.py",
+    "runs/2026-11-22T130400Z_source_lexical_rebuild.json"
+  ],
+  "tests": [
+    {
+      "name": "Synthetic lexical reconstruction fixture",
+      "status": "NOT_RUN",
+      "environment": "GitHub connector-only",
+      "details": "Synthetic test added; clean CI not yet configured for this new test."
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "ce2ea6372afcb66e6347ff31e1da496910da2eaf",
+    "status": "PASS",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions"
+  },
+  "evidence_used": [
+    "Pinned source ZIP in baseline/v089/project",
+    "Chat 3 source-universe handoff and expected manifest"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "SEED-MISSING-CHAT3-SOURCE-UNIVERSE",
+    "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED"
+  ],
+  "next_action": "Run source census on pinned ZIP, verify coverage, then reconstruct AST/parser and source applicability; do not infer AST completeness from lexical rows.",
+  "notes": "Only a reproducible lexical reconstruction stage, not recovery of missing exact Chat 3 bytes.",
+  "automation_execution": {
+    "automation_id": "6b02613f21c08191b64c708d0b108b97",
+    "run_id": "1ea03d2b-8904-8328-8e05-51b3d635382b",
+    "scheduled_for": "2026-11-22T13:00:00Z",
+    "started_at": "2026-11-22T13:00:12.641588Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-22/1ea03d2b-8904-8328-8e05-51b3d635382b.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-22/1ea03d2b-8904-8328-8e05-51b3d635382b.end.json"
+  }
+}
