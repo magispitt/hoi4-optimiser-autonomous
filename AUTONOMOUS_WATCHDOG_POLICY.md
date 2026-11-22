@@ -1,26 +1,62 @@
 # AUTONOMOUS WATCHDOG POLICY
 
-The separate auditor automation also monitors whether unattended development is healthy.
+Watchdog checks are folded into the **same hourly automation**. They are a start-of-run health gate, not a second scheduled task.
+
+## Every invocation
+
+After telemetry and before choosing ordinary development:
+- inspect CI for the exact `autonomous-dev` starting HEAD;
+- inspect recent hourly START/END telemetry;
+- inspect recent project run receipts;
+- check whether a frozen candidate is awaiting audit or audit consumption;
+- check whether a documented human blocker already exists.
+
+Ordinary health inspection must not create a project commit merely to say "healthy."
 
 ## Healthy
-No intervention is needed when:
-- the latest development HEAD has green CI; and
-- hourly telemetry continues to show attempts; and
-- the project has either recent progress or an explicit safe blocker/backlog path.
 
-## Persistent problem
-Investigate when any of these holds:
+No watchdog intervention is needed when:
+- latest development HEAD has green CI;
+- telemetry continues to show expected attempts;
+- the project has recent progress or an explicit safe blocker/backlog path;
+- no stale candidate/audit state needs handling.
+
+Proceed to the appropriate audit/development mode.
+
+## Persistent problem thresholds
+
+Treat these as watchdog conditions:
 - latest `autonomous-dev` CI remains failed across at least 3 hourly opportunities;
 - no hourly telemetry START appears for at least 3 expected slots;
 - at least 6 consecutive completed attempts make no safe progress on the same blocker while other safe repository tasks appear available;
 - a START telemetry record remains unmatched for more than 2 hourly slots;
-- the branch stops advancing for 24 hours without a documented hard blocker.
+- the branch stops advancing for 24 hours without a documented hard blocker;
+- audit-ready state persists for at least 3 eligible hourly opportunities without a valid audit record;
+- a PASS audit persists for at least 3 eligible hourly opportunities without administrative consumption.
 
-The watchdog should first diagnose from repository/CI/telemetry and permit the hourly worker to repair ordinary project failures. It may make a narrowly scoped infrastructure/control-plane repair only when mechanic/evidence semantics are untouched and project concurrency is safe.
+## Response
+
+The same hourly worker should first diagnose from repository/CI/telemetry and use the normal mode precedence:
+- repair CI when safe;
+- abort overlapping writers;
+- perform overdue AUDIT_ONLY or AUDIT_CONSUMPTION work;
+- choose another safe static/source task when a local blocker does not block the whole milestone.
+
+It may make a narrowly scoped infrastructure/control-plane repair only when mechanic/evidence semantics are untouched and project concurrency is safe.
 
 If autonomous recovery is impossible, follow `HUMAN_ESCALATION_POLICY.md`.
 
 ## User-facing behavior
-Do not notify for healthy checks.
-Do not notify for a single transient failure.
-Notify only when the policy identifies a hard human blocker, serious integrity concern, or milestone certification.
+
+Do not notify for:
+- a healthy watchdog check;
+- a single transient CI failure;
+- an ordinary repair commit;
+- a single NO_SAFE_PROGRESS result;
+- routine audit scheduling.
+
+Notify only for:
+- successful milestone certification;
+- a hard human blocker;
+- serious integrity concern;
+- persistent platform/infrastructure failure.

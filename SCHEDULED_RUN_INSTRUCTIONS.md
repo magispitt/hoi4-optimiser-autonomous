@@ -10,7 +10,7 @@ Create the START telemetry record on the separate `automation-telemetry` branch.
 If the previous attempt is still overlapping this attempt, record the overlap and exit project work under the telemetry protocol. Do not race another project writer.
 
 ## 1. Start-of-run authority check
-1. Read `00_START_HERE.md`, `PROJECT_STATE.json`, `OPEN_ISSUES.json`, `ROADMAP.md`, `AUTOMATION_TELEMETRY.md`, `HUMAN_ESCALATION_POLICY.md`, `INDEPENDENT_AUDIT_POLICY.md`, and the latest immutable project receipt under `runs/`.
+1. Read `00_START_HERE.md`, `PROJECT_STATE.json`, `OPEN_ISSUES.json`, `ROADMAP.md`, `AUTOMATION_TELEMETRY.md`, `HUMAN_ESCALATION_POLICY.md`, `INDEPENDENT_AUDIT_POLICY.md`, `AUTONOMOUS_WATCHDOG_POLICY.md`, and the latest immutable project receipt under `runs/`.
 2. Read current `autonomous-dev` HEAD and store it as `starting_commit`.
 3. Inspect GitHub Actions/CI for that exact HEAD before beginning new development.
    - If CI is **FAIL**, fixing that failure is the highest-priority task.
@@ -18,7 +18,8 @@ If the previous attempt is still overlapping this attempt, record the overlap an
    - If CI is **PASS**, proceed.
 4. If `PROJECT_STATE.json.bootstrap.full_seed_payload_in_github` is false, do **not** perform evidence-dependent development.
 5. Never rely on conversational memory over repository files.
-6. Select the highest-priority safe task that can be completed as one coherent increment.
+6. Apply `AUTONOMOUS_WATCHDOG_POLICY.md` and determine exactly one run mode using the precedence in `INDEPENDENT_AUDIT_POLICY.md`.
+7. Only if the selected mode is DEVELOPMENT, select the highest-priority safe task that can be completed as one coherent increment.
 
 ## 2. Ownership and evidence
 - Campaign owns chronology/composition/reconciliation.
@@ -70,22 +71,17 @@ Project receipts record development. Telemetry records **every scheduler attempt
 ## 7. End-of-run state updates
 Update `PROJECT_STATE.json`, `OPEN_ISSUES.json`, and `ROADMAP.md` only when the increment materially changes them.
 
-## 8. Release boundary and audit consumption
-The recurring worker MUST NOT certify a release.
+## 8. Release boundary and audit state machine
 
-When the current milestone is ready:
-1. mark the milestone `READY_FOR_INDEPENDENT_AUDIT`;
-2. record the exact candidate commit SHA and a precise release boundary in project state/release-candidate metadata;
-3. materialize candidate/auditor instructions;
-4. stop mechanic-changing work for that milestone while audit is pending.
+Follow `INDEPENDENT_AUDIT_POLICY.md` exactly.
 
-While audit is pending, inspect the separate `independent-audit` branch for a record bound to the exact candidate SHA.
+Key rule: **candidate creation, audit, and promotion must occur in three distinct scheduler invocations** when promotion is warranted.
 
-- On `PASS_CERTIFY`: perform only the administrative promotion described by `INDEPENDENT_AUDIT_POLICY.md`; update authoritative-release metadata, preserve rollback identity, move to the next repository-defined milestone, and require green CI before new mechanics work.
-- On `FAIL_RETURN_TO_DEVELOPMENT`: reopen development using the auditor findings without weakening evidence standards.
-- On `BLOCKED_HUMAN_EVIDENCE_REQUIRED` or `BLOCKED_INFRASTRUCTURE`: follow `HUMAN_ESCALATION_POLICY.md`.
+- DEVELOPMENT invocation: may freeze a candidate and mark `READY_FOR_INDEPENDENT_AUDIT`, then must stop release work.
+- Later AUDIT_ONLY invocation: may inspect the frozen candidate and write only the audit attestation to `independent-audit`; it may not modify or promote the candidate.
+- Still-later AUDIT_CONSUMPTION invocation: may consume the attestation and administratively promote/reopen/escalate according to verdict.
 
-A separate auditor certifies or rejects the release; the development worker only consumes that attestation.
+No invocation may both materially change/finalize a candidate and certify it. No invocation may both create an audit record and consume it.
 
 ## 9. Finish telemetry
 Before returning the scheduled result, follow `AUTOMATION_TELEMETRY.md` and create the matching END record even when:

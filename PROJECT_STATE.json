@@ -1,5 +1,5 @@
 {
-  "audit_gate": "A release candidate must be marked READY_FOR_INDEPENDENT_AUDIT and reviewed by a separate auditor.",
+  "audit_gate": "A release candidate must be frozen at an exact commit, then reviewed in a later AUDIT_ONLY invocation before a still-later invocation may administratively promote it.",
   "authoritative_release": {
     "identity": "v089dateturn-db55ea810ebe06c4e8ca1891452c71d142c9bb4a14e58841e2a121aca438167d",
     "root_fingerprint": "v089root-c4adae098e248ab9a4268427",
@@ -30,7 +30,11 @@
     "modify_certified_v089_in_place": false,
     "new_gameplay_capture_allowed": false,
     "planning_approximation_may_be_promoted_to_exact_without_independent_evidence": false,
-    "self_certification_allowed": false
+    "self_certification_allowed": false,
+    "single_automation_multi_role": true,
+    "audit_must_use_separate_invocation_from_candidate_creation": true,
+    "audit_invocation_may_modify_candidate_branch": false,
+    "promotion_must_use_later_invocation_than_audit": true
   },
   "project": "HOI4 1.19.2 optimizer",
   "schema_version": 1,
