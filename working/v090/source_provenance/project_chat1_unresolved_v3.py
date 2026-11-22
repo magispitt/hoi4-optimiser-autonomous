@@ -36,7 +36,18 @@ def project(snapshot, mapping, schema):
         require(not mapping["required_root_fields"][field]["safe_to_emit"], "v3 projection precondition 8 failed")
         require(all(domain in snapshot for domain in domains), "v3 projection precondition 9 failed")
         wrapper = schema["properties"][field]
-        require("UNRESOLVED" in wrapper["properties"]["presence_state"]["enum"], "v3 projection precondition 10 failed")
+        require(wrapper.get("type") == "object" and wrapper.get("additionalProperties") is False, "v3 projection wrapper must be closed")
+        require(set(wrapper.get("required", [])) == {"presence_state", "source_field_paths", "unresolved_fields", "root_receipt_fingerprint"}, "v3 projection wrapper required fields changed")
+        require(wrapper["properties"]["presence_state"]["enum"] == ["EXPLICIT_COMPLETE", "EXPLICIT_ABSENT", "UNRESOLVED"], "v3 projection presence states changed")
+        require(wrapper["properties"]["source_field_paths"].get("type") == "array", "v3 projection source paths shape changed")
+        require(wrapper["properties"]["unresolved_fields"].get("type") == "array", "v3 projection unresolved fields shape changed")
+        require(wrapper["properties"]["root_receipt_fingerprint"].get("minLength") == 1, "v3 projection receipt binding weakened")
+        clauses = wrapper.get("allOf", [])
+        require(len(clauses) == 3, "v3 projection presence guards changed")
+        complete, absent, unresolved = clauses
+        require(complete["if"]["properties"]["presence_state"]["const"] == "EXPLICIT_COMPLETE" and complete["then"]["required"] == ["value"] and complete["then"]["properties"]["unresolved_fields"]["maxItems"] == 0, "v3 projection complete guard changed")
+        require(absent["if"]["properties"]["presence_state"]["enum"] == ["EXPLICIT_ABSENT", "UNRESOLVED"] and absent["then"]["not"]["required"] == ["value"], "v3 projection absent guard changed")
+        require(unresolved["if"]["properties"]["presence_state"]["const"] == "UNRESOLVED" and unresolved["then"]["properties"]["unresolved_fields"]["minItems"] == 1, "v3 projection unresolved guard changed")
         fields[field] = {
             "presence_state": "UNRESOLVED",
             "source_field_paths": domains,

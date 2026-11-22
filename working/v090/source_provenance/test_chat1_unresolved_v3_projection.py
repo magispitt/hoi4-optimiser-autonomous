@@ -48,3 +48,20 @@ sys.exit(1)
 """
     result = subprocess.run([sys.executable, "-O", "-c", script, str(SNAPSHOT.parent.parent / "source_provenance")], capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
+
+@pytest.mark.parametrize("mutation", ["open_wrapper", "missing_required", "missing_absence_guard", "weak_unresolved_guard", "missing_receipt_constraint"])
+def test_rejects_weakened_v3_wrapper_contract(mutation):
+    s, m, v = inputs()
+    wrapper = v["properties"]["active_identifiers"]
+    if mutation == "open_wrapper":
+        wrapper["additionalProperties"] = True
+    elif mutation == "missing_required":
+        wrapper["required"].remove("root_receipt_fingerprint")
+    elif mutation == "missing_absence_guard":
+        wrapper["allOf"][1]["then"]["not"]["required"] = []
+    elif mutation == "weak_unresolved_guard":
+        wrapper["allOf"][2]["then"]["properties"]["unresolved_fields"]["minItems"] = 0
+    else:
+        wrapper["properties"]["root_receipt_fingerprint"]["minLength"] = 0
+    with pytest.raises(ValueError):
+        project(s, m, v)

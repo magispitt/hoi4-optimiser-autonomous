@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-22T09:58:45.773596Z",
+  "run_finished_at": "2026-11-22T10:00:00Z",
+  "starting_commit": "1387cee8cff0433e8b2c0b605d2511c03c8f7061",
+  "precommit_head": "1387cee8cff0433e8b2c0b605d2511c03c8f7061",
+  "topic": "Reject weakened v3 presence-wrapper contracts at projection boundary",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/project_chat1_unresolved_v3.py",
+    "working/v090/source_provenance/test_chat1_unresolved_v3_projection.py",
+    "runs/2026-11-22T100000Z_v3_wrapper_guard_validation.json"
+  ],
+  "tests": [
+    {
+      "name": "v3 projection and schema-focused regressions",
+      "status": "NOT_RUN",
+      "environment": "GitHub Actions",
+      "details": "Connector-only environment; CI must validate new HEAD."
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "1387cee8cff0433e8b2c0b605d2511c03c8f7061",
+    "status": "PASS",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions",
+    "details": "Both exact-starting-HEAD workflows completed successfully."
+  },
+  "evidence_used": [
+    "Pinned accepted Chat 1 snapshot",
+    "Committed v3 JSON Schema",
+    "Existing fail-closed partial projection"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
+    "Seven fields remain unresolved; no authoritative ledger emitted."
+  ],
+  "next_action": "Verify new HEAD CI, then prioritize source-universe resolver reconstruction and genuine source-path provenance.",
+  "automation_execution": {
+    "automation_id": "6b02613f21c08191b64c708d0b108b97",
+    "run_id": "bfd5ae13-8f34-832f-8510-89f3943c6015",
+    "scheduled_for": "2026-11-22T10:00:00Z",
+    "started_at": "2026-11-22T09:58:45.773596Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-22/bfd5ae13-8f34-832f-8510-89f3943c6015.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-22/bfd5ae13-8f34-832f-8510-89f3943c6015.end.json"
+  }
+}
