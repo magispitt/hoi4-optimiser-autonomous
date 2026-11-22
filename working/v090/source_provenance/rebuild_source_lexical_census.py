@@ -10,6 +10,7 @@ PINNED = "f5cda349e661ab608534f15723ecc591d890873d3221a35092412c8c52cdb845"
 KEYS = ("production_factory_max_efficiency_factor", "production_factory_efficiency_gain_factor", "production_factory_start_efficiency_factor")
 MATCH = re.compile(r"(?<![a-zA-Z0-9_])(?:" + "|".join(KEYS) + r")(?![a-zA-Z0-9_])")
 ASSIGNMENT = re.compile(r"^\s*(" + "|".join(KEYS) + r")\s*=")
+INLINE_ASSIGNMENT = re.compile(r"\{\s*(" + "|".join(KEYS) + r")\s*=")
 
 def strip_comment(line):
     """Remove # comments outside quoted strings, preserving escaped quotes."""

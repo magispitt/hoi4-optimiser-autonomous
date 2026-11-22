@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-22T18:57:24Z",
+  "run_finished_at": "2026-11-22T18:59:00Z",
+  "starting_commit": "a752c7447da721b1f869f3d6b59ba7c0aafdf181",
+  "precommit_head": "a752c7447da721b1f869f3d6b59ba7c0aafdf181",
+  "topic": "Repair inline-brace census CI regression",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/rebuild_source_lexical_census.py",
+    "working/v090/source_provenance/test_rebuild_source_lexical_census.py",
+    "runs/2026-11-22T185724Z_inline_brace_ci_repair.json"
+  ],
+  "tests": [
+    {
+      "name": "source-contract v2 regression at starting HEAD",
+      "status": "FAIL",
+      "environment": "GitHub Actions",
+      "details": "Failure in source-contract regression step; undefined INLINE_ASSIGNMENT and malformed synthetic fixture identified by static inspection."
+    },
+    {
+      "name": "focused local regression",
+      "status": "NOT_RUN",
+      "environment": "connector-only"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "a752c7447da721b1f869f3d6b59ba7c0aafdf181",
+    "status": "FAIL",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/45052417737"
+  },
+  "evidence_used": [
+    "Exact starting HEAD source files",
+    "GitHub Actions source-contract v2 failed run"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "Missing source-universe AST catalogue and factory-efficiency modifier provenance remain unresolved."
+  ],
+  "next_action": "Verify both workflows on repair commit; inspect source census results before further development.",
+  "automation_execution": {
+    "automation_id": "6b02613f21c08191b64c708d0b108b97",
+    "run_id": "fallback-2026-11-22T185724Z",
+    "scheduled_for": "2026-11-22T18:00:00Z",
+    "started_at": "2026-11-22T18:57:24Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-22/fallback-2026-11-22T185724Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-22/fallback-2026-11-22T185724Z.end.json"
+  }
+}
