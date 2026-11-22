@@ -9,7 +9,7 @@
     },
     {
       "id": "V090-MODIFIER-PROVENANCE",
-      "next": "Bind accepted pre-turn snapshot to a complete source applicability resolver.",
+      "next": "Map accepted Chat 1 snapshot against repaired contract v2, then recover/rebuild missing source resolver; remain fail-closed until applicability is complete.",
       "owner": "Shared/Save-State interface",
       "status": "OPEN_FAIL_CLOSED",
       "summary": "Complete root-bound pre-turn cap/gain/start modifier provenance not yet authorized."
@@ -27,6 +27,13 @@
       "owner": "Packaging",
       "status": "OPEN_ARTIFACT_GAP",
       "summary": "Latest Chat 3 source-universe diagnostic ZIP bytes were not attached when the master seed was built."
+    },
+    {
+      "id": "V090-SOURCE-CONTRACT-SCHEMA-V1",
+      "status": "CLOSED_WITH_ADDITIVE_V2",
+      "owner": "Source provenance / Shared interface",
+      "summary": "Chat 3 v1 observation schema placed 12 required instance fields outside root properties while root additionalProperties=false.",
+      "next": "Preserve v1 unchanged as evidence; use deterministic v2 structural repair for snapshot reconciliation."
     }
   ],
   "schema_version": 1

@@ -1,0 +1,29 @@
+name: HOI4 source-contract v2 regression
+
+on:
+  push:
+    branches: [autonomous-dev]
+    paths:
+      - "working/v090/source_provenance/**"
+      - ".github/workflows/source-contract-v2.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "working/v090/source_provenance/**"
+
+permissions:
+  contents: read
+
+jobs:
+  source-contract-v2:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --disable-pip-version-check pytest
+      - name: Verify deterministic schema repair
+        run: python working/v090/source_provenance/repair_chat1_source_contract_schema_v2.py --check
+      - name: Run source-contract regression
+        run: pytest -q working/v090/source_provenance/test_chat1_source_contract_schema_v2.py

@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-22T03:53:41.654Z",
+  "run_finished_at": "2026-11-22T03:53:41.654Z",
+  "starting_commit": "7a8b95a7e30c3121e681cae0536240587b6d84bf",
+  "precommit_head": "7a8b95a7e30c3121e681cae0536240587b6d84bf",
+  "topic": "Repair Chat 3 pre-turn observation contract schema structurally as additive v2",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/CHAT1_PRETURN_FACTORY_MODIFIER_SNAPSHOT_SCHEMA_V2.json",
+    "working/v090/source_provenance/repair_chat1_source_contract_schema_v2.py",
+    "working/v090/source_provenance/test_chat1_source_contract_schema_v2.py",
+    "working/v090/source_provenance/CHAT1_SOURCE_CONTRACT_SCHEMA_RECONCILIATION.json",
+    ".github/workflows/source-contract-v2.yml",
+    "PROJECT_STATE.json",
+    "OPEN_ISSUES.json",
+    "ROADMAP.md",
+    "runs/20261122T035341Z_source-contract-schema-v2.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head full repository validation",
+      "status": "PASS",
+      "environment": "GitHub Actions",
+      "details": "Run 44982429627 passed imported-seed verification, accepted v0.90/predecessor focused barriers, and pristine certified v0.89 manifest gate."
+    },
+    {
+      "name": "new source-contract v2 focused regression",
+      "status": "NOT_RUN",
+      "environment": "current connector-only dry-run environment",
+      "details": "Dedicated GitHub Actions workflow added in this commit; post-commit CI is authoritative."
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "7a8b95a7e30c3121e681cae0536240587b6d84bf",
+    "status": "PASS",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/44982429627",
+    "details": "Full repository validation completed successfully before this increment."
+  },
+  "evidence_used": [
+    "working/v090/source_provenance/CHAT1_PRETURN_FACTORY_MODIFIER_SNAPSHOT_SCHEMA.json",
+    "working/v090/source_provenance/SOURCE_UNIVERSE_FILES_CHANGED_AND_SHA256.json",
+    "working/v090/source_provenance/CHAT3_SOURCE_UNIVERSE_HANDOFF.md",
+    "working/v090/preturn_modifier_state/V090_ENG_1940_03_08_24_PRETURN_MODIFIER_STATE.json"
+  ],
+  "issues_closed": [
+    "V090-SOURCE-CONTRACT-SCHEMA-V1"
+  ],
+  "issues_opened": [],
+  "blockers": [
+    "Chat 3 source-universe resolver/catalogue implementation bytes remain absent.",
+    "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED remains in force."
+  ],
+  "next_action": "Require both full-repository and focused source-contract CI PASS, then map actual Chat 1 snapshot into repaired v2 without inventing missing semantics.",
+  "notes": "No HOI4 mechanic, certified v0.89 baseline file, accepted transition equation, or authoritative ledger changed."
+}

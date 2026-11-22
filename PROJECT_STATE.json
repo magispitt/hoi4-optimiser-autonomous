@@ -16,13 +16,14 @@
     "superseded_seed_reason": "First seed contained a non-authoritative Campaign complete-source snapshot; do not use.",
     "superseded_seed_sha256": "434b1389260c23144c62416b109efcfb1fad425998ba8cf39e80dae655cdd50a",
     "workspace_materialized": true,
-    "full_seed_ci_status": "PENDING_CONNECTOR_TRIGGER"
+    "full_seed_ci_status": "PASS"
   },
   "current_milestone": "v0.90",
   "next_priority": [
-    "Reconcile the accepted Chat 1 pre-turn snapshot against the source-universe contract.",
+    "Validate and map the accepted Chat 1 pre-turn snapshot against the repaired source-contract v2, preserving explicit ABSENT/UNRESOLVED semantics.",
+    "Recover or deterministically rebuild the missing Chat 3 source-universe resolver/catalogue package, or remain fail-closed.",
     "Complete tri-state conditional/source applicability and MIO selector resolution without using after-state endpoints as inputs.",
-    "Attempt an authoritative pre-turn modifier ledger and preserve fail-closed behavior if incomplete."
+    "Attempt an authoritative pre-turn modifier ledger only if every required contributor instance is source-resolved."
   ],
   "policy": {
     "frozen_specialist_designers_may_be_modified_without_concrete_defect": false,
@@ -45,6 +46,12 @@
     "save_state_existing_evidence": "ACCEPTED",
     "shared_factory_owner": "ACCEPTED_CANDIDATE",
     "speed_cache_absolute": "UNRESOLVED_FAIL_CLOSED",
-    "stock_routing": "UNRESOLVED_FAIL_CLOSED"
+    "stock_routing": "UNRESOLVED_FAIL_CLOSED",
+    "source_contract_schema": {
+      "v1_status": "PRESERVED_EVIDENCE_STRUCTURALLY_UNSATISFIABLE",
+      "v2_status": "ADDITIVE_STRUCTURAL_REPAIR_CANDIDATE",
+      "v2_path": "working/v090/source_provenance/CHAT1_PRETURN_FACTORY_MODIFIER_SNAPSHOT_SCHEMA_V2.json",
+      "mechanics_changed": false
+    }
   }
 }

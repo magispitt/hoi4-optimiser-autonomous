@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_CONTRACT_V1_STRUCTURAL_DEFECT_REPAIRED_ADDITIVELY",
+  "source_contract_v1": {
+    "path": "working/v090/source_provenance/CHAT1_PRETURN_FACTORY_MODIFIER_SNAPSHOT_SCHEMA.json",
+    "sha256": "4d048efede0f9dc7279100d533e7eaa682c6d080f34a1122a77957fd27f31d12",
+    "preserved_unchanged": true,
+    "required_instance_fields": 18,
+    "required_fields_declared_under_properties": 6,
+    "required_fields_misplaced_at_schema_root": [
+      "active_bop_state",
+      "active_dlc_ids",
+      "active_dynamic_instances",
+      "active_identifiers",
+      "active_persistent_effects",
+      "active_subjects",
+      "equipment_model_types",
+      "game_rules",
+      "line_bindings",
+      "mio_instances",
+      "runtime_mio_source_id_map",
+      "variable_values"
+    ],
+    "defect": "Root additionalProperties=false conflicts with 12 required instance fields absent from root properties; those field schemas were emitted as unknown top-level schema keywords."
+  },
+  "repair_v2": {
+    "path": "working/v090/source_provenance/CHAT1_PRETURN_FACTORY_MODIFIER_SNAPSHOT_SCHEMA_V2.json",
+    "method": "Move the 12 misplaced field schemas into root properties; remove accidental properties.additionalProperties instance-property declaration; preserve root additionalProperties=false and all existing field schemas/constants.",
+    "exactness_effect": "NONE",
+    "game_mechanics_changed": false,
+    "authoritative_modifier_ledger_emitted": false,
+    "resolver_installed": false
+  },
+  "current_boundary": {
+    "source_resolver_package_present": false,
+    "real_root_factory_efficiency_execution": "UNRESOLVED_FAIL_CLOSED",
+    "blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
+    "next": "Map accepted Chat 1 observation into v2 with explicit ABSENT/UNRESOLVED semantics; recover/rebuild missing source resolver before any ledger authorization."
+  }
+}
