@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HOI4 automation attempt start telemetry",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "automation_id",
+    "run_id",
+    "scheduled_for",
+    "started_at",
+    "start_delay_seconds",
+    "project_start_head",
+    "previous_attempt",
+    "recorded_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "const": "START"
+    },
+    "automation_id": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "scheduled_for": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "start_delay_seconds": {
+      "type": "number"
+    },
+    "project_start_head": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "previous_attempt": {
+      "type": "object",
+      "required": [
+        "run_id",
+        "end_record_present",
+        "overlap_at_start"
+      ],
+      "properties": {
+        "run_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "end_record_present": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "finished_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "overlap_at_start": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
