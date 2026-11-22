@@ -18,3 +18,22 @@ def test_wrong_zip_rejected(tmp_path):
     p.write_bytes(b"wrong")
     with pytest.raises(ValueError, match="SHA mismatch"):
         rebuild(p)
+
+
+def test_syntax_candidates_distinguish_comments_strings_and_nested_assignments(tmp_path):
+    p = tmp_path / "source.zip"
+    key = "production_factory_max_efficiency_factor"
+    lines = [
+        "# " + key + " = 1",
+        'label = "' + key + ' = 2"',
+        "  " + key + " = 0.3 # actual assignment",
+        "modifier = { " + key + " = 0.4 }",
+        "other = 1 # " + key + " = 5",
+    ]
+    with zipfile.ZipFile(p, "w") as z:
+        z.writestr("common/ideas/example.txt", "\n".join(lines) + "\n")
+    r = rebuild(p, hashlib.sha256(p.read_bytes()).hexdigest())
+    assert r["matching_lines"] == 5
+    assert [row["syntax_candidate_key"] for row in r["rows"]] == [None, None, key, None, None]
+    assert not r["ast_proven"]
+    assert not r["source_applicability_proven"]

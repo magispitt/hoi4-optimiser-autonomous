@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-22T17:02:04Z",
+  "run_finished_at": "2026-11-22T17:07:00Z",
+  "starting_commit": "63b504ef76de2630e1312636da1a2e082f7c6306",
+  "precommit_head": "63b504ef76de2630e1312636da1a2e082f7c6306",
+  "topic": "Annotate pinned-source lexical census with fail-closed syntax assignment candidates",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/rebuild_source_lexical_census.py",
+    "working/v090/source_provenance/test_rebuild_source_lexical_census.py",
+    "runs/2026-11-22T170700Z_source_assignment_candidates.json"
+  ],
+  "tests": [
+    {
+      "name": "Source lexical census synthetic regressions",
+      "status": "NOT_RUN",
+      "environment": "GitHub Actions pending"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "63b504ef76de2630e1312636da1a2e082f7c6306",
+    "status": "PASS",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/45035677446",
+    "details": "Both exact starting-HEAD push workflows completed successfully; pinned census scanned 4722 files and found 441 matching lines."
+  },
+  "evidence_used": [
+    "Pinned HOI4 1.19.2 source census log from GitHub Actions on exact starting HEAD",
+    "Existing source lexical census and regression fixtures"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "SEED-MISSING-CHAT3-SOURCE-UNIVERSE",
+    "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED"
+  ],
+  "next_action": "Verify CI and examine assignment-candidate counts, then reconstruct nested syntax/context and applicability without authorizing execution.",
+  "notes": "Additive classification only. Inline brace assignments deliberately remain unclassified; no AST or source applicability claims.",
+  "automation_execution": {
+    "automation_id": "6b02613f21c08191b64c708d0b108b97",
+    "run_id": "fallback-2026-11-22T170204Z",
+    "scheduled_for": "2026-11-22T17:00:00Z",
+    "started_at": "2026-11-22T17:02:04Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-22/fallback-2026-11-22T170204Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-22/fallback-2026-11-22T170204Z.end.json"
+  }
+}

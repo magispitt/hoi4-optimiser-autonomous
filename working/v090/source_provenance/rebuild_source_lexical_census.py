@@ -9,6 +9,22 @@ from pathlib import Path
 PINNED = "f5cda349e661ab608534f15723ecc591d890873d3221a35092412c8c52cdb845"
 KEYS = ("production_factory_max_efficiency_factor", "production_factory_efficiency_gain_factor", "production_factory_start_efficiency_factor")
 MATCH = re.compile(r"(?<![a-zA-Z0-9_])(?:" + "|".join(KEYS) + r")(?![a-zA-Z0-9_])")
+ASSIGNMENT = re.compile(r"^\s*(" + "|".join(KEYS) + r")\s*=")
+
+def strip_comment(line):
+    """Remove # comments outside quoted strings, preserving escaped quotes."""
+    quoted, escaped = False, False
+    for i, char in enumerate(line):
+        if escaped:
+            escaped = False
+        elif char == "\\" and quoted:
+            escaped = True
+        elif char == '"':
+            quoted = not quoted
+        elif char == "#" and not quoted:
+            return line[:i]
+    return line
+
 
 def rebuild(path, expected=PINNED):
     data = Path(path).read_bytes()
@@ -30,7 +46,10 @@ def rebuild(path, expected=PINNED):
             for line_no, line in enumerate(raw.decode("utf-8-sig", errors="replace").splitlines(), 1):
                 keys = sorted(set(MATCH.findall(line)))
                 if keys:
-                    rows.append(dict(path=name, sha256=filehash, line=line_no, keys=keys, text=line))
+                    code_line = strip_comment(line)
+                    assignment = ASSIGNMENT.match(code_line)
+                    rows.append(dict(path=name, sha256=filehash, line=line_no, keys=keys, text=line,
+                                     syntax_candidate_key=assignment.group(1) if assignment else None))
     return dict(classification="NON_AUTHORITATIVE_LEXICAL_CENSUS", source_sha256=digest,
                 files_scanned=count, matching_lines=len(rows), rows=rows,
                 ast_proven=False, source_applicability_proven=False,
