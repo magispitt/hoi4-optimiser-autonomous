@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-22T07:58:32.692899Z",
+  "run_finished_at": "2026-11-22T08:00:00Z",
+  "starting_commit": "589aeb0cf531d3b4e83fd169a8c23a3e0ed14c4e",
+  "precommit_head": "589aeb0cf531d3b4e83fd169a8c23a3e0ed14c4e",
+  "topic": "Add fail-closed root-bound partial v3 projection",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/project_chat1_unresolved_v3.py",
+    "working/v090/source_provenance/test_chat1_unresolved_v3_projection.py",
+    ".github/workflows/source-contract-v2.yml",
+    "runs/2026-11-22T080000Z_v3_unresolved_projection.json"
+  ],
+  "tests": [
+    {
+      "name": "Source-contract v3 projection and predecessor regressions",
+      "status": "NOT_RUN",
+      "environment": "GitHub Actions pending"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "589aeb0cf531d3b4e83fd169a8c23a3e0ed14c4e",
+    "status": "PASS",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions",
+    "details": "Both exact starting-HEAD workflows passed."
+  },
+  "evidence_used": [
+    "Accepted Chat 1 pre-turn snapshot",
+    "v2 deterministic mapping report",
+    "v3 schema"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "Seven source-contract fields remain UNRESOLVED",
+    "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED"
+  ],
+  "next_action": "Verify exact new HEAD CI, then implement exact safe-field adapter without treating unresolved source data as complete.",
+  "automation_execution": {
+    "automation_id": "6b02613f21c08191b64c708d0b108b97",
+    "run_id": "85b9ae14-18e0-832b-92c8-c38ee2216dd6",
+    "scheduled_for": "2026-11-22T08:00:00Z",
+    "started_at": "2026-11-22T07:58:32.692899Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-22/85b9ae14-18e0-832b-92c8-c38ee2216dd6.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-22/85b9ae14-18e0-832b-92c8-c38ee2216dd6.end.json"
+  }
+}

@@ -28,4 +28,4 @@ jobs:
       - name: Verify deterministic Chat 1 to v2 mapping report
         run: python working/v090/source_provenance/reconcile_chat1_snapshot_to_source_contract_v2.py --check
       - name: Run source-contract regressions
-        run: pytest -q working/v090/source_provenance/test_chat1_source_contract_schema_v2.py working/v090/source_provenance/test_chat1_snapshot_contract_v2_mapping.py working/v090/source_provenance/test_chat1_source_contract_schema_v3.py
+        run: pytest -q working/v090/source_provenance/test_chat1_source_contract_schema_v2.py working/v090/source_provenance/test_chat1_snapshot_contract_v2_mapping.py working/v090/source_provenance/test_chat1_source_contract_schema_v3.py working/v090/source_provenance/test_chat1_unresolved_v3_projection.py

@@ -1,0 +1,31 @@
+import copy
+import json
+import pytest
+from project_chat1_unresolved_v3 import SNAPSHOT, MAPPING, SCHEMA, DOMAINS, project
+
+def inputs():
+    return json.loads(SNAPSHOT.read_text()), json.loads(MAPPING.read_text()), json.loads(SCHEMA.read_text())
+
+def test_projection_is_bound_and_fail_closed():
+    s, m, v = inputs()
+    p = project(s, m, v)
+    assert set(p["fields"]) == set(DOMAINS)
+    assert p["classification"] == "NON_AUTHORITATIVE_PARTIAL_V3_PROJECTION"
+    assert not p["authoritative_contract_instance_emitted"]
+    assert not p["factory_efficiency_execution_authorized"]
+    for name, entry in p["fields"].items():
+        assert entry["presence_state"] == "UNRESOLVED"
+        assert entry["unresolved_fields"] == [name]
+        assert "value" not in entry
+        assert entry["root_receipt_fingerprint"] == s["identity"]["current_reimport_receipt_fingerprint"]
+
+@pytest.mark.parametrize("mutation", ["receipt", "raw", "root", "canonical", "domain", "coverage"])
+def test_rejects_mismatched_or_incomplete_roots(mutation):
+    s, m, v = inputs()
+    if mutation == "receipt": s["identity"]["current_reimport_receipt_fingerprint"] = "wrong"
+    elif mutation == "raw": s["identity"]["raw_save"]["sha256"] = "wrong"
+    elif mutation == "root": s["identity"]["certified_v089_root_fingerprint"] = "wrong"
+    elif mutation == "canonical": s["canonical_snapshot_sha256"] = "wrong"
+    elif mutation == "domain": del s["mio_industrial_manufacturer_state"]
+    else: m["coverage"]["blocked_fields"].remove("mio_instances")
+    with pytest.raises(AssertionError): project(s, m, v)
