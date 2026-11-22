@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-22T14:02:12.728892Z",
+  "run_finished_at": "2026-11-22T14:08:00Z",
+  "starting_commit": "2691b70027a18c92876ae51fb554f6eb5454a99d",
+  "precommit_head": "2691b70027a18c92876ae51fb554f6eb5454a99d",
+  "topic": "Execute pinned-source lexical census in CI and preserve diagnostic artifact",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    ".github/workflows/source-contract-v2.yml",
+    "runs/2026-11-22T140800Z_pinned_source_census_ci.json"
+  ],
+  "tests": [
+    {
+      "name": "Pinned-source census and focused regressions",
+      "status": "NOT_RUN",
+      "environment": "GitHub Actions pending",
+      "details": "Workflow now runs the lexical census against the checked-out pinned 55MB source ZIP and uploads a diagnostic JSON artifact; results must be checked at new HEAD."
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "2691b70027a18c92876ae51fb554f6eb5454a99d",
+    "status": "PASS",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions",
+    "details": "Both exact starting-HEAD workflows passed."
+  },
+  "evidence_used": [
+    "Pinned source ZIP at baseline/v089/project/HOI4 basic information.zip",
+    "Source ZIP SHA-256 fixed in rebuild_source_lexical_census.py",
+    "Existing non-authoritative lexical census script and synthetic tests"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "Missing full Chat 3 source-universe AST catalogue",
+    "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED"
+  ],
+  "next_action": "Verify CI execution and inspect uploaded lexical census artifact; continue AST/source-applicability reconstruction.",
+  "notes": "This schedules genuine pinned-source census execution in clean CI; it does not claim that the source census has already run or proves executable applicability.",
+  "automation_execution": {
+    "automation_id": "6b02613f21c08191b64c708d0b108b97",
+    "run_id": "76e0a655-5aac-8333-9354-e36f5c494f1a",
+    "scheduled_for": "2026-11-22T14:00:00Z",
+    "started_at": "2026-11-22T14:02:12.728892Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-22/76e0a655-5aac-8333-9354-e36f5c494f1a.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-22/76e0a655-5aac-8333-9354-e36f5c494f1a.end.json"
+  }
+}

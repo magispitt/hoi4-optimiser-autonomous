@@ -28,4 +28,16 @@ jobs:
       - name: Verify deterministic Chat 1 to v2 mapping report
         run: python working/v090/source_provenance/reconcile_chat1_snapshot_to_source_contract_v2.py --check
       - name: Run source-contract regressions
-        run: pytest -q working/v090/source_provenance/test_chat1_source_contract_schema_v2.py working/v090/source_provenance/test_chat1_snapshot_contract_v2_mapping.py working/v090/source_provenance/test_chat1_source_contract_schema_v3.py working/v090/source_provenance/test_chat1_unresolved_v3_projection.py working/v090/source_provenance/test_source_universe_recovery.py
+        run: pytest -q working/v090/source_provenance/test_chat1_source_contract_schema_v2.py working/v090/source_provenance/test_chat1_snapshot_contract_v2_mapping.py working/v090/source_provenance/test_chat1_source_contract_schema_v3.py working/v090/source_provenance/test_chat1_unresolved_v3_projection.py working/v090/source_provenance/test_source_universe_recovery.py working/v090/source_provenance/test_rebuild_source_lexical_census.py
+      - name: Rebuild pinned-source lexical census (non-authoritative)
+        run: |
+          python working/v090/source_provenance/rebuild_source_lexical_census.py \
+            "baseline/v089/project/HOI4 basic information.zip" \
+            "$RUNNER_TEMP/source-lexical-census.json"
+          python -c 'import json,os; p=os.environ["RUNNER_TEMP"]+"/source-lexical-census.json"; x=json.load(open(p)); assert x["classification"]=="NON_AUTHORITATIVE_LEXICAL_CENSUS" and x["files_scanned"]>0 and x["matching_lines"]>0 and not x["factory_efficiency_execution_authorized"]; print("Pinned-source lexical census:",x["files_scanned"],"files;",x["matching_lines"],"matching lines")'
+      - name: Upload non-authoritative lexical census
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-lexical-census-${{ github.sha }}
+          path: ${{ runner.temp }}/source-lexical-census.json
+          retention-days: 14
