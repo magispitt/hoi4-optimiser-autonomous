@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-22T12:04:39.480393Z",
+  "run_finished_at": "2026-11-22T12:05:28.949Z",
+  "starting_commit": "48c7fd4f7d773d063d9e365f4b6a064b59f33142",
+  "precommit_head": "48c7fd4f7d773d063d9e365f4b6a064b59f33142",
+  "topic": "Reject symlinked ancestor and duplicate entries in source-universe recovery verification",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/verify_source_universe_recovery.py",
+    "working/v090/source_provenance/test_source_universe_recovery.py",
+    ".github/workflows/source-contract-v2.yml",
+    "runs/2026-11-22T120500Z_source_recovery_symlink_safety.json"
+  ],
+  "tests": [
+    {
+      "name": "Source-universe verifier security regressions",
+      "status": "NOT_RUN",
+      "environment": "GitHub Actions",
+      "details": "No local repository checkout; focused tests added to dedicated workflow; new HEAD CI pending."
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "48c7fd4f7d773d063d9e365f4b6a064b59f33142",
+    "status": "PASS",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions",
+    "details": "Exact starting HEAD repository validation succeeded; source-contract workflow not triggered by prior receipt-only commit. Predecessor implementation commit 300c236 had both workflows green."
+  },
+  "evidence_used": [
+    "Pinned Chat 3 diagnostic manifest and source-universe recovery verifier",
+    "Prior recovery-gate receipt and exact starting-HEAD CI"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "SEED-MISSING-CHAT3-SOURCE-UNIVERSE",
+    "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED"
+  ],
+  "next_action": "Verify new HEAD CI, then prioritize actual source-universe recovery/reconstruction; do not count hashes as installed evidence.",
+  "notes": "Security defect: a symlinked ancestor directory could previously make an outside file appear byte-verified. This does not recover source-universe bytes or authorize mechanics.",
+  "automation_execution": {
+    "automation_id": "6b02613f21c08191b64c708d0b108b97",
+    "run_id": "62ee04b9-eb74-8331-925f-95fe4a98233d",
+    "scheduled_for": "2026-11-22T12:00:00Z",
+    "started_at": "2026-11-22T12:04:39.480393Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-22/62ee04b9-eb74-8331-925f-95fe4a98233d.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-22/62ee04b9-eb74-8331-925f-95fe4a98233d.end.json"
+  }
+}
