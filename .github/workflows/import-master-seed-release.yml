@@ -1,0 +1,75 @@
+name: Import corrected HOI4 master seed
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  import-seed:
+    if: github.event.release.tag_name == 'autonomous-seed-v090-bootstrap'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out autonomous development branch
+        uses: actions/checkout@v4
+        with:
+          ref: autonomous-dev
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Record starting branch head
+        id: start
+        shell: bash
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Download exact release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        shell: bash
+        run: |
+          mkdir -p /tmp/hoi4-seed
+          gh release download "$TAG"             --repo "$GITHUB_REPOSITORY"             --pattern "HOI4_OPTIMIZER_AUTONOMOUS_MASTER_v090_2026-11-21_v2.zip"             --dir /tmp/hoi4-seed
+          test -f /tmp/hoi4-seed/HOI4_OPTIMIZER_AUTONOMOUS_MASTER_v090_2026-11-21_v2.zip
+
+      - name: Verify outer seed SHA-256
+        shell: bash
+        run: |
+          echo "54b367c6b791bcfd0f9df32f0d0a23d15513190095c0ab4294b34f19a5c21ccb  /tmp/hoi4-seed/HOI4_OPTIMIZER_AUTONOMOUS_MASTER_v090_2026-11-21_v2.zip" | sha256sum -c -
+
+      - name: Import and materialize seed
+        shell: bash
+        run: |
+          python tools/import_master_seed.py             /tmp/hoi4-seed/HOI4_OPTIMIZER_AUTONOMOUS_MASTER_v090_2026-11-21_v2.zip             --expected-master-sha256 54b367c6b791bcfd0f9df32f0d0a23d15513190095c0ab4294b34f19a5c21ccb
+          python tools/verify_imported_seed.py
+
+      - name: Refuse concurrent branch overwrite
+        env:
+          START_SHA: ${{ steps.start.outputs.sha }}
+        shell: bash
+        run: |
+          git fetch origin autonomous-dev
+          REMOTE_SHA="$(git rev-parse origin/autonomous-dev)"
+          test "$REMOTE_SHA" = "$START_SHA" || {
+            echo "autonomous-dev moved during import: $START_SHA -> $REMOTE_SHA"
+            exit 1
+          }
+
+      - name: Commit imported seed
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && {
+            echo "No import changes to commit."
+            exit 0
+          }
+          git commit -m "Import corrected autonomous v0.90 master seed"
+          git push origin HEAD:autonomous-dev
