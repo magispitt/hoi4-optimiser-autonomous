@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HOI4 automation attempt end telemetry",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "automation_id",
+    "run_id",
+    "scheduled_for",
+    "started_at",
+    "finished_at",
+    "duration_seconds",
+    "ran_over_one_hour",
+    "next_hour_boundary",
+    "overlap_into_next_slot_seconds",
+    "outcome",
+    "project_start_head",
+    "project_end_head",
+    "project_commit_sha",
+    "ci_state_at_finish",
+    "recorded_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "const": "END"
+    },
+    "automation_id": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "scheduled_for": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finished_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "duration_seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "ran_over_one_hour": {
+      "type": "boolean"
+    },
+    "next_hour_boundary": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "overlap_into_next_slot_seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "outcome": {
+      "enum": [
+        "PROGRESS_COMMITTED",
+        "READY_FOR_INDEPENDENT_AUDIT",
+        "NO_SAFE_PROGRESS",
+        "FAILED_REQUIRES_REVIEW",
+        "CI_PENDING_NO_DEVELOPMENT",
+        "CI_FAILURE_REPAIR",
+        "CONCURRENCY_ABORT",
+        "TELEMETRY_ONLY",
+        "UNKNOWN"
+      ]
+    },
+    "project_start_head": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "project_end_head": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "project_commit_sha": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ci_state_at_finish": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "PENDING",
+        "NOT_AVAILABLE",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
