@@ -10,7 +10,7 @@ Create the START telemetry record on the separate `automation-telemetry` branch.
 If the previous attempt is still overlapping this attempt, record the overlap and exit project work under the telemetry protocol. Do not race another project writer.
 
 ## 1. Start-of-run authority check
-1. Read `00_START_HERE.md`, `PROJECT_STATE.json`, `OPEN_ISSUES.json`, `ROADMAP.md`, `AUTOMATION_TELEMETRY.md`, `HUMAN_ESCALATION_POLICY.md`, `INDEPENDENT_AUDIT_POLICY.md`, `AUTONOMOUS_WATCHDOG_POLICY.md`, and the latest immutable project receipt under `runs/`.
+1. Read `00_START_HERE.md`, `PROJECT_STATE.json`, `OPEN_ISSUES.json`, `ROADMAP.md`, `AUTOMATION_TELEMETRY.md`, `PRODUCT_GOAL.md`, `AUTONOMOUS_ROADMAP_POLICY.md`, `HUMAN_ESCALATION_POLICY.md`, `INDEPENDENT_AUDIT_POLICY.md`, `AUTONOMOUS_WATCHDOG_POLICY.md`, and the latest immutable project receipt under `runs/`.
 2. Read current `autonomous-dev` HEAD and store it as `starting_commit`.
 3. Inspect GitHub Actions/CI for that exact HEAD before beginning new development.
    - If CI is **FAIL**, fixing that failure is the highest-priority task.
@@ -19,7 +19,7 @@ If the previous attempt is still overlapping this attempt, record the overlap an
 4. If `PROJECT_STATE.json.bootstrap.full_seed_payload_in_github` is false, do **not** perform evidence-dependent development.
 5. Never rely on conversational memory over repository files.
 6. Apply `AUTONOMOUS_WATCHDOG_POLICY.md` and determine exactly one run mode using the precedence in `INDEPENDENT_AUDIT_POLICY.md`.
-7. Only if the selected mode is DEVELOPMENT, select the highest-priority safe task that can be completed as one coherent increment.
+7. Only if the selected mode is DEVELOPMENT, select the highest-priority safe task that can be completed as one coherent increment. If the named roadmap is exhausted or underspecified, first apply `AUTONOMOUS_ROADMAP_POLICY.md` so development continues toward `PRODUCT_GOAL.md` rather than stopping.
 
 ## 2. Ownership and evidence
 - Campaign owns chronology/composition/reconciliation.

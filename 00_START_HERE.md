@@ -3,7 +3,7 @@
 This repository is the mutable source of truth for the autonomous HOI4 optimizer workflow.
 
 ## Authority order
-1. `PROJECT_STATE.json` and this file.
+1. `PRODUCT_GOAL.md`, `PROJECT_STATE.json`, and this file.
 2. Certified v0.89 baseline material once bulk-imported.
 3. Accepted v0.90 candidate/evidence material once bulk-imported.
 4. `OPEN_ISSUES.json`, `ROADMAP.md`, manifests and run receipts.
@@ -21,6 +21,8 @@ If chat memory conflicts with repository state, the repository wins.
 - Frozen Land/Air/Naval designers and simulators change only for a demonstrated defect.
 - No new gameplay/save harvesting while `policy.new_gameplay_capture_allowed=false`.
 - The development worker cannot certify its own release.
+- The current ENG root is evidence/validation, not the product boundary; generalization to arbitrary compatible countries/objectives is required by `PRODUCT_GOAL.md`.
+- If the named roadmap runs out before the product goal is met, follow `AUTONOMOUS_ROADMAP_POLICY.md` rather than stopping.
 
 ## Current v0.90 frontier
 Shared factory-owner integration and Campaign integration are accepted development candidates. The exact existing .24 pre-turn Save/State snapshot exists. Real-root efficiency execution remains blocked by `FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED`.

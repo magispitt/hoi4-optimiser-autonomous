@@ -23,6 +23,8 @@ The first supervised autonomous increment found a source-interface defect before
 - v0.91 equipment identity / production conservation
 - v0.92 Force allocation and consumption
 - v0.93 operational Air
-- v0.94+ search/frontier work
+- v0.94+ progressively integrate country-general state/action interpretation, world-state/diplomacy, remaining land/air/naval operational ownership, legal-action enumeration, objective representation, search/frontier expansion, playalong sequencing, and cross-country validation.
+
+The exact v0.94+ decomposition is intentionally refinable under `AUTONOMOUS_ROADMAP_POLICY.md`. The roadmap does **not** end when the prewritten version list ends; work continues until the acceptance boundary in `PRODUCT_GOAL.md` is met or a hard human blocker is established.
 
 No piecemeal gameplay capture requests. Accumulate unresolved empirical questions for one future consolidated desktop session.
