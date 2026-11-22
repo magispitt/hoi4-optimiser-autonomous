@@ -21,12 +21,26 @@
     "next_action"
   ],
   "properties": {
-    "schema_version": {"const": 2},
-    "run_started_at": {"type": "string"},
-    "run_finished_at": {"type": "string"},
-    "starting_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
-    "precommit_head": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
-    "topic": {"type": "string"},
+    "schema_version": {
+      "const": 2
+    },
+    "run_started_at": {
+      "type": "string"
+    },
+    "run_finished_at": {
+      "type": "string"
+    },
+    "starting_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "precommit_head": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "topic": {
+      "type": "string"
+    },
     "status": {
       "enum": [
         "PROGRESS_COMMITTED",
@@ -35,38 +49,141 @@
         "FAILED_REQUIRES_REVIEW"
       ]
     },
-    "files_changed": {"type": "array", "items": {"type": "string"}},
+    "files_changed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "tests": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["name", "status", "environment"],
+        "required": [
+          "name",
+          "status",
+          "environment"
+        ],
         "properties": {
-          "name": {"type": "string"},
-          "status": {"enum": ["PASS", "FAIL", "SKIP", "NOT_RUN"]},
-          "environment": {"type": "string"},
-          "details": {"type": "string"}
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "SKIP",
+              "NOT_RUN"
+            ]
+          },
+          "environment": {
+            "type": "string"
+          },
+          "details": {
+            "type": "string"
+          }
         },
         "additionalProperties": true
       }
     },
     "ci_observation": {
       "type": "object",
-      "required": ["checked_head", "status"],
+      "required": [
+        "checked_head",
+        "status"
+      ],
       "properties": {
-        "checked_head": {"type": "string"},
-        "status": {"enum": ["PASS", "FAIL", "PENDING", "NOT_AVAILABLE", "NOT_APPLICABLE"]},
-        "workflow_run_url": {"type": ["string", "null"]},
-        "details": {"type": "string"}
+        "checked_head": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "PENDING",
+            "NOT_AVAILABLE",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "workflow_run_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "details": {
+          "type": "string"
+        }
       },
       "additionalProperties": false
     },
-    "evidence_used": {"type": "array", "items": {"type": "string"}},
-    "issues_closed": {"type": "array", "items": {"type": "string"}},
-    "issues_opened": {"type": "array", "items": {"type": "string"}},
-    "blockers": {"type": "array", "items": {"type": "string"}},
-    "next_action": {"type": "string"},
-    "notes": {"type": "string"}
+    "evidence_used": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "issues_closed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "issues_opened": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "next_action": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "automation_execution": {
+      "type": "object",
+      "required": [
+        "automation_id",
+        "run_id",
+        "scheduled_for",
+        "started_at",
+        "telemetry_start_path"
+      ],
+      "properties": {
+        "automation_id": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "scheduled_for": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "started_at": {
+          "type": "string"
+        },
+        "telemetry_start_path": {
+          "type": "string"
+        },
+        "telemetry_end_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
   },
   "additionalProperties": false
 }
