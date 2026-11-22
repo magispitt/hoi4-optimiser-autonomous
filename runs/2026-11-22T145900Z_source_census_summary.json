@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-22T14:57:31.876298Z",
+  "run_finished_at": "2026-11-22T14:59:00Z",
+  "starting_commit": "477987d9574461a5582c9daa5f1ef1024acdbb9d",
+  "precommit_head": "477987d9574461a5582c9daa5f1ef1024acdbb9d",
+  "topic": "Expose deterministic non-authoritative pinned-source census summary in CI logs",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/summarize_source_lexical_census.py",
+    "working/v090/source_provenance/test_summarize_source_lexical_census.py",
+    ".github/workflows/source-contract-v2.yml",
+    "runs/2026-11-22T145900Z_source_census_summary.json"
+  ],
+  "tests": [
+    {
+      "name": "Source census summary synthetic regression",
+      "status": "NOT_RUN",
+      "environment": "GitHub Actions pending"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "477987d9574461a5582c9daa5f1ef1024acdbb9d",
+    "status": "PASS",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/45030702368",
+    "details": "Both exact starting HEAD workflows green; source census artifact exists but binary ZIP contents not accessible through connector."
+  },
+  "evidence_used": [
+    "Pinned-source lexical census workflow and its completed artifact metadata",
+    "Committed lexical census generator"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "SEED-MISSING-CHAT3-SOURCE-UNIVERSE",
+    "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED"
+  ],
+  "next_action": "Verify new CI; inspect actual logged source counts and proceed to source syntax/AST reconstruction, retaining fail-closed classifications.",
+  "automation_execution": {
+    "automation_id": "6b02613f21c08191b64c708d0b108b97",
+    "run_id": "e41d88d2-5860-832a-985d-4e01aa06af7e",
+    "scheduled_for": "2026-11-22T15:00:00Z",
+    "started_at": "2026-11-22T14:57:31.876298Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-22/e41d88d2-5860-832a-985d-4e01aa06af7e.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-22/e41d88d2-5860-832a-985d-4e01aa06af7e.end.json"
+  }
+}
