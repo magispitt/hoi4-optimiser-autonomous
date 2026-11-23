@@ -26,7 +26,7 @@ def link_conditions(ancestry, inventory):
             raise ValueError("condition applicability must remain unresolved")
         if block.get("status") not in ("STRUCTURALLY_COMPILED", "UNSUPPORTED"):
             raise ValueError("unrecognized condition status")
-        key = _key(block, "line", "wrapper")
+        key = _key(block, "opening_brace_line", "wrapper")
         lookup.setdefault(key, []).append(block["status"])
 
     rows = []

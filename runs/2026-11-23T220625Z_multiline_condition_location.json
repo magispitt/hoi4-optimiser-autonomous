@@ -1,0 +1,53 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-23T22:03:23Z",
+  "run_finished_at": "2026-11-23T22:06:25Z",
+  "starting_commit": "8c6257a7cf33315710de273d4ae7e6bbdd352f66",
+  "precommit_head": "6847170cb0d12bc3e9b0abc374aafc96ac668bbe",
+  "topic": "multiline source wrapper location consistency",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/source_condition_block_inventory.py",
+    "working/v090/source_provenance/source_modifier_condition_links.py",
+    "working/v090/source_provenance/test_source_modifier_condition_links.py",
+    "working/v090/source_provenance/test_source_condition_block_inventory.py",
+    "working/v090/source_provenance/SOURCE_MODIFIER_CONDITION_LINKS_BOUNDARY.md",
+    "runs/2026-11-23T220625Z_multiline_condition_location.json"
+  ],
+  "tests": [
+    {
+      "name": "multiline wrapper and lexical join regressions",
+      "status": "NOT_RUN",
+      "environment": "local unavailable; GitHub Actions pending"
+    },
+    {
+      "name": "first same-objective commit source-contract and validation workflows",
+      "status": "PASS",
+      "environment": "GitHub Actions exact SHA 6847170"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "6847170cb0d12bc3e9b0abc374aafc96ac668bbe",
+    "status": "PASS",
+    "details": "Both required exact-SHA Actions completed success."
+  },
+  "evidence_used": [
+    "Pinned-source lexical token brace line convention",
+    "Source-condition inventory wrapper token locations"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "HOI4 source scope and pre-turn applicability unresolved"
+  ],
+  "next_action": "Verify new exact-SHA CI and inspect real pinned-source joined artifact.",
+  "notes": "Follow-up correction: wrapper key token line and opening brace line may differ. First receipt run_finished_at was an advance estimate; actual first commit occurred before 22:06Z. Neither is the invocation completion time.",
+  "automation_execution": {
+    "automation_id": "6b02613f21c08191b64c708d0b108b97",
+    "run_id": "fallback-20261123T220323Z",
+    "scheduled_for": "2026-11-23T22:00:00Z",
+    "started_at": "2026-11-23T22:03:23Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-23/fallback-20261123T220323Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-23/fallback-20261123T220323Z.end.json"
+  }
+}

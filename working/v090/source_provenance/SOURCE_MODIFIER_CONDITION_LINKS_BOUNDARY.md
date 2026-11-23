@@ -11,3 +11,8 @@ The report is non-authoritative and cannot authorize factory-efficiency
 execution. An independently authenticated pre-turn state, scope semantics,
 complete source-universe reconstruction and contributor resolution are still
 required before activation may be claimed.
+
+When a wrapper keyword and its opening brace are on different lines, the
+join uses the opening **brace** line from the token inventory, matching the
+container ancestry convention. The wrapper keyword line remains separately
+available for diagnostics.

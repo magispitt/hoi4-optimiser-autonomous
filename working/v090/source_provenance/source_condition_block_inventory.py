@@ -76,7 +76,8 @@ def inventory(path, expected_sha256=PINNED):
                         tree = compile_source_condition(" ".join(values[i:end+1]))
                         status = "STRUCTURALLY_COMPILED" if _fully_supported(tree) else "UNSUPPORTED"
                 rows.append({"path": name, "file_sha256": filehash,
-                             "line": tokens[i][1], "wrapper": values[i],
+                             "line": tokens[i][1], "opening_brace_line": tokens[i+2][1],
+                             "wrapper": values[i],
                              "status": status, "applicability": "UNRESOLVED"})
     counts = Counter(row["status"] for row in rows)
     return {"classification": CLASSIFICATION, "source_sha256": digest,

@@ -20,10 +20,10 @@ def fixtures():
         "source_sha256": "archive", "source_applicability_proven": False,
         "factory_efficiency_execution_authorized": False,
         "rows": [{"path": "common/ideas/x.txt", "file_sha256": "file",
-                  "line": 3, "wrapper": "trigger", "status": "STRUCTURALLY_COMPILED",
+                  "line": 3, "opening_brace_line": 3, "wrapper": "trigger", "status": "STRUCTURALLY_COMPILED",
                   "applicability": "UNRESOLVED"},
                  {"path": "common/ideas/x.txt", "file_sha256": "file",
-                  "line": 5, "wrapper": "limit", "status": "UNSUPPORTED",
+                  "line": 5, "opening_brace_line": 5, "wrapper": "limit", "status": "UNSUPPORTED",
                   "applicability": "UNRESOLVED"}]}
     return ancestry, inventory
 
@@ -53,7 +53,7 @@ def test_rejects_invalid_provenance_or_authority(field, value):
 
 def test_missing_file_hash_line_or_wrapper_does_not_link():
     a, b = fixtures()
-    for field, value in [("file_sha256", "other"), ("line", 4), ("wrapper", "potential")]:
+    for field, value in [("file_sha256", "other"), ("opening_brace_line", 4), ("wrapper", "potential")]:
         altered = copy.deepcopy(b)
         altered["rows"][0][field] = value
         out = link_conditions(a, altered)
@@ -81,3 +81,11 @@ def test_rejects_upstream_claims_and_malformed_locations():
     b["rows"][0]["applicability"] = "ACTIVE"
     with pytest.raises(ValueError):
         link_conditions(a, b)
+
+def test_multiline_wrapper_uses_brace_location_not_keyword_location():
+    a, b = fixtures()
+    b["rows"][0]["line"] = 2
+    b["rows"][0]["opening_brace_line"] = 3
+    assert link_conditions(a, b)["rows"][0]["condition_ancestors"][0]["link_status"] == "STRUCTURALLY_COMPILED"
+    b["rows"][0]["opening_brace_line"] = 2
+    assert link_conditions(a, b)["rows"][0]["condition_ancestors"][0]["link_status"] == "NO_MATCH"
