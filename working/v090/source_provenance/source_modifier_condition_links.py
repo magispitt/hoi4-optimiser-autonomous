@@ -77,4 +77,8 @@ def _key(row, line_field, wrapper_field):
     if (not isinstance(line, int) or isinstance(line, bool) or line < 1
             or not isinstance(wrapper, str) or not wrapper):
         raise ValueError("invalid condition block location")
+    keyword_line = row.get("line")
+    if (not isinstance(keyword_line, int) or isinstance(keyword_line, bool)
+            or keyword_line < 1 or keyword_line > line):
+        raise ValueError("invalid condition wrapper keyword line")
     return path, digest, line, wrapper

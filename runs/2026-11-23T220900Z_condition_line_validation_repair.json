@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-23T22:03:23Z",
+  "run_finished_at": "2026-11-23T22:09:00Z",
+  "starting_commit": "8c6257a7cf33315710de273d4ae7e6bbdd352f66",
+  "precommit_head": "5889378afb83f787061d6766fbb395fe21f55038",
+  "topic": "repair condition keyword-line validation",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/source_modifier_condition_links.py",
+    "runs/2026-11-23T220900Z_condition_line_validation_repair.json"
+  ],
+  "tests": [
+    {
+      "name": "previous exact-SHA source-contract regression",
+      "status": "FAIL",
+      "environment": "GitHub Actions run 45276684044: 1 failed, 96 passed"
+    },
+    {
+      "name": "corrected source line validation",
+      "status": "NOT_RUN",
+      "environment": "GitHub Actions pending"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "5889378afb83f787061d6766fbb395fe21f55038",
+    "status": "FAIL",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/45276684044",
+    "details": "One regression revealed that the wrapper keyword line was no longer validated after changing join identity to brace line."
+  },
+  "evidence_used": [
+    "GitHub Actions exact-SHA job logs",
+    "source condition block inventory location schema"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "Country/scope activation and source-universe completeness remain unresolved"
+  ],
+  "next_action": "Verify exact-SHA repair CI and pinned-source artifact, continue semantic applicability reconstruction.",
+  "notes": "Fourth same-objective commit solely repairs failing own CI introduced by earlier commit; preserves negative regression. No unrelated development.",
+  "automation_execution": {
+    "automation_id": "6b02613f21c08191b64c708d0b108b97",
+    "run_id": "fallback-20261123T220323Z",
+    "scheduled_for": "2026-11-23T22:00:00Z",
+    "started_at": "2026-11-23T22:03:23Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-23/fallback-20261123T220323Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-23/fallback-20261123T220323Z.end.json"
+  }
+}
