@@ -88,12 +88,17 @@ Rules:
 Do not sacrifice an hourly slot because one GitHub helper cannot see Actions data.
 
 For an exact SHA, exhaust available repository-native routes before calling CI unverified:
-1. exact-head workflow-run lookup;
-2. GitHub Actions REST: `GET /repos/magispitt/hoi4-optimiser-autonomous/actions/runs?head_sha=<SHA>&per_page=100`;
-3. recent branch workflow runs filtered locally to exact `head_sha`;
-4. exact workflow-run IDs/URLs already recorded in immutable repository receipts for that SHA.
+1. **Preferred:** use the connected GitHub connector's generic REST fetch action (`mcp__GitHub__fetch` / the GitHub tool whose description accepts an arbitrary GitHub API URL) with:
+   `https://api.github.com/repos/magispitt/hoi4-optimiser-autonomous/actions/runs?head_sha=<SHA>&per_page=100`
+2. If needed, use that same GitHub connector generic fetch action on:
+   `https://api.github.com/repos/magispitt/hoi4-optimiser-autonomous/actions/runs?branch=autonomous-dev&per_page=100`
+   and filter the returned `workflow_runs` locally to the exact `head_sha`.
+3. Use any specialized exact-head workflow-run lookup only as an additional source, not the sole source when it is PR-scoped.
+4. Use exact workflow-run IDs/URLs already recorded in immutable repository receipts for that SHA when they establish applicability and result.
 
-Do not use a PR-only or combined-status endpoint returning an empty result as evidence that Actions are unavailable.
+Do **not** route private repository Actions verification through ordinary web search/browser or a networkless container. Do **not** use a PR-only workflow helper or combined commit-status endpoint returning an empty result as evidence that GitHub Actions are unavailable.
+
+If the generic GitHub connector REST fetch succeeds and returns an empty `workflow_runs` array, inspect workflow path/branch filters to determine whether no workflow is applicable. If an applicable required workflow should have run but no run exists, treat that as an infrastructure anomaly, not PASS.
 
 Determine which workflows are applicable from repository workflow configuration/path filters. PASS requires all applicable required workflows for the exact SHA to have completed successfully.
 

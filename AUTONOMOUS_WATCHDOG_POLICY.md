@@ -28,6 +28,7 @@ Proceed to the appropriate audit/development mode.
 Treat these as watchdog conditions:
 - the last 6 completed DEVELOPMENT attempts have median duration below 10 minutes, no concurrency/overlap constraint, and safe same-objective backlog remains (UNDERUTILIZATION);
 - latest `autonomous-dev` CI remains failed across at least 3 hourly opportunities;
+- exact-SHA CI visibility is genuinely unavailable across at least 3 hourly opportunities **after the generic connected GitHub REST fetch route required by `CAPACITY_UTILIZATION_POLICY.md` has itself failed or been permission-denied each time**; empty PR-only helper results do not satisfy this threshold;
 - no hourly telemetry START appears for at least 3 expected slots;
 - at least 6 consecutive completed attempts make no safe progress on the same blocker while other safe repository tasks appear available;
 - a START telemetry record remains unmatched for more than 2 hourly slots;
@@ -47,6 +48,8 @@ The same hourly worker should first diagnose from repository/CI/telemetry and us
 It may make a narrowly scoped infrastructure/control-plane repair only when mechanic/evidence semantics are untouched and project concurrency is safe.
 
 If autonomous recovery is impossible, follow `HUMAN_ESCALATION_POLICY.md`.
+
+Do not pause the scheduled automation merely because a specialized/PR-scoped CI helper returns no runs. Self-pausing for CI visibility is permitted only after the genuine generic-GitHub-fetch failure threshold above is met and the user-facing `HOI4 AUTOMATION FAILURE` notice explains the exact failed connector route.
 
 ## User-facing behavior
 
