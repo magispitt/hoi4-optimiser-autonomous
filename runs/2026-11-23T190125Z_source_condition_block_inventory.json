@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-23T19:01:25Z",
+  "run_finished_at": "2026-11-23T19:02:37.060Z",
+  "starting_commit": "6fe7a36496d3db5a2fbfb31f9a5f9dafa64a70d4",
+  "precommit_head": "6fe7a36496d3db5a2fbfb31f9a5f9dafa64a70d4",
+  "topic": "Pinned-source literal condition block inventory",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/source_condition_block_inventory.py",
+    "working/v090/source_provenance/test_source_condition_block_inventory.py",
+    ".github/workflows/source-contract-v2.yml",
+    "runs/2026-11-23T190125Z_source_condition_block_inventory.json"
+  ],
+  "tests": [
+    {
+      "name": "source condition block inventory focused regressions",
+      "status": "NOT_RUN",
+      "environment": "connector-only; GitHub Actions pending"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "6fe7a36496d3db5a2fbfb31f9a5f9dafa64a70d4",
+    "status": "PASS",
+    "details": "Both exact-SHA applicable workflows succeeded on starting HEAD; new commit CI must be checked separately."
+  },
+  "evidence_used": [
+    "Pinned v0.89 source archive with enforced SHA256",
+    "Existing lexical tokenizer and restricted source condition compiler"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "Source semantics and preturn country/scope facts remain unresolved",
+    "Chat 3 source universe catalogue remains missing"
+  ],
+  "next_action": "Verify exact-SHA CI; inspect pinned source condition inventory distribution, refine lexical coverage and tie relevant blocks to modifier ancestry without claiming applicability.",
+  "notes": "Stages: inspect source tokenizer/compiler and workflow; implement pinned archive condition block extraction; add negative/positive regressions; integrate diagnostic into CI artifact. Fail-closed lexical classification only.",
+  "automation_execution": {
+    "automation_id": "6b02613f21c08191b64c708d0b108b97",
+    "run_id": "fallback-20261123T190125Z",
+    "scheduled_for": "2026-11-23T19:00:00Z",
+    "started_at": "2026-11-23T19:01:25Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-23/fallback-20261123T190125Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-23/fallback-20261123T190125Z.end.json"
+  }
+}
