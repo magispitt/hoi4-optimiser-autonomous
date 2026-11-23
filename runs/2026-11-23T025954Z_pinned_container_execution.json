@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-23T02:59:54Z",
+  "run_finished_at": "2026-11-23T03:00:25Z",
+  "starting_commit": "743c33db521ff879a3c675e24c4394e7f1950a28",
+  "precommit_head": "743c33db521ff879a3c675e24c4394e7f1950a28",
+  "topic": "Execute existing source-container index on pinned HOI4 source in CI and expose source-domain diagnostics",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    ".github/workflows/source-contract-v2.yml",
+    "runs/2026-11-23T025954Z_pinned_container_execution.json"
+  ],
+  "tests": [
+    {
+      "name": "test_source_container_index.py",
+      "status": "NOT_RUN",
+      "environment": "GitHub Actions queued by commit",
+      "details": "Added to source-contract regression command; no local execution environment with pinned repository checkout."
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "743c33db521ff879a3c675e24c4394e7f1950a28",
+    "status": "PASS",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/45097541791",
+    "details": "Both exact starting HEAD workflows succeeded."
+  },
+  "evidence_used": [
+    "Existing source-location inventory and container index on starting HEAD",
+    "Pinned HOI4 1.19.2 source ZIP referenced by source-contract workflow"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "Missing Chat 3 AST catalogue",
+    "Factory-efficiency modifier applicability unresolved"
+  ],
+  "next_action": "Verify CI and inspect pinned-source container-domain counts and artifact; proceed toward source-semantic applicability, not lexical-only polish.",
+  "notes": "Only workflow execution/instrumentation of existing index. No source applicability, certified mechanics, or release-boundary claims.",
+  "automation_execution": {
+    "automation_id": "6b02613f21c08191b64c708d0b108b97",
+    "run_id": "fallback-20261123T025954Z",
+    "scheduled_for": "2026-11-23T02:00:00Z",
+    "started_at": "2026-11-23T02:59:54Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-23/fallback-20261123T025954Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-23/fallback-20261123T025954Z.end.json"
+  }
+}
