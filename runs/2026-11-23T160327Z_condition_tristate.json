@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-23T16:03:27Z",
+  "run_finished_at": "2026-11-23T16:10:00Z",
+  "starting_commit": "bb3106f5fd4553c63f1481538225e43bb884cb54",
+  "precommit_head": "bb3106f5fd4553c63f1481538225e43bb884cb54",
+  "topic": "restricted tri-state source condition semantics",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/source_condition_tristate.py",
+    "working/v090/source_provenance/test_source_condition_tristate.py",
+    ".github/workflows/source-contract-v2.yml",
+    "working/v090/source_provenance/SOURCE_CONDITION_TRISTATE_BOUNDARY.md",
+    "runs/2026-11-23T160327Z_condition_tristate.json"
+  ],
+  "tests": [
+    {
+      "name": "restricted source condition positive and fail-closed regressions",
+      "status": "NOT_RUN",
+      "environment": "connector-only; GitHub Actions required"
+    },
+    {
+      "name": "pinned source-contract regression suite",
+      "status": "NOT_RUN",
+      "environment": "GitHub Actions after commit"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "bb3106f5fd4553c63f1481538225e43bb884cb54",
+    "status": "PASS",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/45200282081",
+    "details": "Both exact starting SHA workflows completed success (repository validation and source-contract)."
+  },
+  "evidence_used": [
+    "Pinned source ancestry and Chat 3 source-universe handoff; no runtime applicability proof",
+    "Source-contract workflow and v0.90 fail-closed provenance policies"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "V090-MODIFIER-PROVENANCE",
+    "SEED-MISSING-CHAT3-SOURCE-UNIVERSE",
+    "V090-SOURCE-CONTRACT-V2-SEMANTICS"
+  ],
+  "next_action": "Verify exact-SHA CI, then compile real pinned-source conditional ASTs into normalized tri-state predicates with explicit unresolved scope and scripted-trigger cases.",
+  "notes": "Stages: inspect source ancestry and pinned handoff; implement bounded strong-Kleene evaluator; add positive/negative scoped regressions; document strict trust boundary and wire CI. No source predicates compiled yet, no active modifiers inferred.",
+  "automation_execution": {
+    "automation_id": "6b02613f21c08191b64c708d0b108b97",
+    "run_id": "fallback-20261123T160327Z",
+    "scheduled_for": "2026-11-23T16:00:00Z",
+    "started_at": "2026-11-23T16:03:27Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-23/fallback-20261123T160327Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-23/fallback-20261123T160327Z.end.json"
+  }
+}
