@@ -8,8 +8,7 @@ import re
 from source_semantic_candidates import tokenize
 from source_condition_tristate import diagnose_condition
 
-IDENT = re.compile(r"[A-Za-z_][A-Za-z_0-9.:-]*\\Z")
-SCALARS = re.compile(r"[A-Za-z_][A-Za-z_0-9.:-]*|[+-]?[0-9]+(?:\\.[0-9]+)?")
+IDENT = re.compile(r"[A-Za-z_][A-Za-z_0-9.:-]*\Z")
 WRAPPERS = frozenset(("trigger", "limit", "potential", "allow", "available", "visible", "visible_trigger"))
 MAX_TOKENS = 8192
 MAX_DEPTH = 64
