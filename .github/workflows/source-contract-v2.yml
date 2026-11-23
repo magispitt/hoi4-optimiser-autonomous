@@ -28,7 +28,7 @@ jobs:
       - name: Verify deterministic Chat 1 to v2 mapping report
         run: python working/v090/source_provenance/reconcile_chat1_snapshot_to_source_contract_v2.py --check
       - name: Run source-contract regressions
-        run: pytest -q working/v090/source_provenance/test_chat1_source_contract_schema_v2.py working/v090/source_provenance/test_chat1_snapshot_contract_v2_mapping.py working/v090/source_provenance/test_chat1_source_contract_schema_v3.py working/v090/source_provenance/test_chat1_unresolved_v3_projection.py working/v090/source_provenance/test_source_universe_recovery.py working/v090/source_provenance/test_rebuild_source_lexical_census.py working/v090/source_provenance/test_source_scope_context.py working/v090/source_provenance/test_source_semantic_candidates.py working/v090/source_provenance/test_source_assignment_inventory.py working/v090/source_provenance/test_source_container_index.py working/v090/source_provenance/test_source_container_semantics.py working/v090/source_provenance/test_source_container_context_ancestry.py working/v090/source_provenance/test_source_condition_tristate.py working/v090/source_provenance/test_source_condition_compiler.py working/v090/source_provenance/test_source_condition_block_inventory.py working/v090/source_provenance/test_summarize_source_lexical_census.py
+        run: pytest -q working/v090/source_provenance/test_chat1_source_contract_schema_v2.py working/v090/source_provenance/test_chat1_snapshot_contract_v2_mapping.py working/v090/source_provenance/test_chat1_source_contract_schema_v3.py working/v090/source_provenance/test_chat1_unresolved_v3_projection.py working/v090/source_provenance/test_source_universe_recovery.py working/v090/source_provenance/test_rebuild_source_lexical_census.py working/v090/source_provenance/test_source_scope_context.py working/v090/source_provenance/test_source_semantic_candidates.py working/v090/source_provenance/test_source_assignment_inventory.py working/v090/source_provenance/test_source_container_index.py working/v090/source_provenance/test_source_container_semantics.py working/v090/source_provenance/test_source_container_context_ancestry.py working/v090/source_provenance/test_source_condition_tristate.py working/v090/source_provenance/test_source_condition_compiler.py working/v090/source_provenance/test_source_condition_block_inventory.py working/v090/source_provenance/test_source_modifier_condition_links.py working/v090/source_provenance/test_summarize_source_lexical_census.py
       - name: Rebuild pinned-source lexical census (non-authoritative)
         run: |
           python working/v090/source_provenance/rebuild_source_lexical_census.py \
@@ -56,6 +56,10 @@ jobs:
         run: |
           python working/v090/source_provenance/source_condition_block_inventory.py "baseline/v089/project/HOI4 basic information.zip" "$RUNNER_TEMP/source-condition-block-inventory.json"
           python -c 'import json,os; x=json.load(open(os.environ["RUNNER_TEMP"]+"/source-condition-block-inventory.json")); assert x["classification"]=="NON_AUTHORITATIVE_SOURCE_CONDITION_BLOCK_INVENTORY" and not x["source_applicability_proven"] and not x["factory_efficiency_execution_authorized"]; print("Pinned-source condition block statuses:",json.dumps(x["status_counts"],sort_keys=True))'
+      - name: Join modifier ancestry to pinned-source condition blocks (non-authoritative)
+        run: |
+          python working/v090/source_provenance/source_modifier_condition_links_cli.py "$RUNNER_TEMP/source-context-ancestry.json" "$RUNNER_TEMP/source-condition-block-inventory.json" "$RUNNER_TEMP/source-modifier-condition-links.json"
+          python -c 'import json,os; x=json.load(open(os.environ["RUNNER_TEMP"]+"/source-modifier-condition-links.json")); assert x["classification"]=="NON_AUTHORITATIVE_MODIFIER_CONDITION_LEXICAL_LINKS" and x["source_applicability_proven"] is False and x["factory_efficiency_execution_authorized"] is False; print("Modifier-condition lexical links:",json.dumps(x["condition_link_counts"],sort_keys=True))'
       - name: Upload non-authoritative lexical census
         uses: actions/upload-artifact@v4
         with:
@@ -67,4 +71,5 @@ jobs:
             ${{ runner.temp }}/source-container-roles.json
             ${{ runner.temp }}/source-context-ancestry.json
             ${{ runner.temp }}/source-condition-block-inventory.json
+            ${{ runner.temp }}/source-modifier-condition-links.json
           retention-days: 14
