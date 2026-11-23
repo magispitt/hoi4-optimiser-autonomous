@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-23T00:59:52.811Z",
+  "run_finished_at": "2026-11-23T01:00:04.552Z",
+  "starting_commit": "45c6e4256c0de895c4103a25d0f02255cebfc2e9",
+  "precommit_head": "45c6e4256c0de895c4103a25d0f02255cebfc2e9",
+  "topic": "Repair malformed Actions artifact upload path YAML",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    ".github/workflows/source-contract-v2.yml",
+    "runs/2026-11-23T005952Z_repair_workflow_yaml.json"
+  ],
+  "tests": [
+    {
+      "name": "YAML upload path newline correction",
+      "status": "NOT_RUN",
+      "environment": "GitHub connector only",
+      "details": "Corrected literal backslash-n characters to YAML block scalar newlines; clean Actions execution required."
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "45c6e4256c0de895c4103a25d0f02255cebfc2e9",
+    "status": "FAIL",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/45086200336",
+    "details": "Source-contract workflow failed with zero jobs; malformed path block scalar introduced by previous commit."
+  },
+  "evidence_used": [
+    "Exact starting-HEAD source-contract workflow YAML",
+    "GitHub Actions failed run 45086200336 with zero jobs"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "Source-universe and modifier-applicability provenance unresolved"
+  ],
+  "next_action": "Verify source-contract and repository validation CI for repair commit before development.",
+  "automation_execution": {
+    "automation_id": "6b02613f21c08191b64c708d0b108b97",
+    "run_id": "fallback-20261123T005952Z",
+    "scheduled_for": "2026-11-23T00:00:00Z",
+    "started_at": "2026-11-23T00:59:52.811Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-23/fallback-20261123T005952Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-23/fallback-20261123T005952Z.end.json"
+  }
+}

@@ -44,5 +44,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: source-lexical-census-${{ github.sha }}
-          path: |\n            ${{ runner.temp }}/source-lexical-census.json\n            ${{ runner.temp }}/source-location-inventory.json
+          path: |
+            ${{ runner.temp }}/source-lexical-census.json
+            ${{ runner.temp }}/source-location-inventory.json
           retention-days: 14
