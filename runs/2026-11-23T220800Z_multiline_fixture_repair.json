@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-23T22:03:23Z",
+  "run_finished_at": "2026-11-23T22:08:00Z",
+  "starting_commit": "8c6257a7cf33315710de273d4ae7e6bbdd352f66",
+  "precommit_head": "d75ecc543ed8a76d423b03dd19c280cf55b29a02",
+  "topic": "repair multiline fixture newline escape",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/test_source_condition_block_inventory.py",
+    "runs/2026-11-23T220800Z_multiline_fixture_repair.json"
+  ],
+  "tests": [
+    {
+      "name": "source-contract regression on previous commit",
+      "status": "FAIL",
+      "environment": "GitHub Actions run 45276453602"
+    },
+    {
+      "name": "corrected newline fixture regression",
+      "status": "NOT_RUN",
+      "environment": "pending GitHub Actions"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "d75ecc543ed8a76d423b03dd19c280cf55b29a02",
+    "status": "FAIL",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/45276453602",
+    "details": "Source-contract regression failed; inspected fixture and corrected literal backslash-n to newline escape. Repository validation passed."
+  },
+  "evidence_used": [
+    "GitHub Actions exact-SHA failed regression step",
+    "Inspected multiline test fixture"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "Source-semantic activation and full source universe remain unresolved"
+  ],
+  "next_action": "Verify repair CI, inspect pinned-source lexical-link distribution.",
+  "notes": "Third same-objective commit repairs own intermediate failed regression without weakening it.",
+  "automation_execution": {
+    "automation_id": "6b02613f21c08191b64c708d0b108b97",
+    "run_id": "fallback-20261123T220323Z",
+    "scheduled_for": "2026-11-23T22:00:00Z",
+    "started_at": "2026-11-23T22:03:23Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-23/fallback-20261123T220323Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-23/fallback-20261123T220323Z.end.json"
+  }
+}

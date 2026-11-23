@@ -44,7 +44,7 @@ def test_unbalanced_source_never_compiles(tmp_path):
 
 def test_multiline_wrapper_tracks_opening_brace_line(tmp_path):
     path, digest = make_archive(tmp_path, {
-        "common/ideas/multiline.txt": "trigger =\\n{ a = yes }\\n"
+        "common/ideas/multiline.txt": "trigger =\n{ a = yes }\n"
     })
     rows = inventory(path, digest)["rows"]
     assert len(rows) == 1
