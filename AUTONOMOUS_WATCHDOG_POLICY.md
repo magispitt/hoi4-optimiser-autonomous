@@ -26,6 +26,7 @@ Proceed to the appropriate audit/development mode.
 ## Persistent problem thresholds
 
 Treat these as watchdog conditions:
+- the last 6 completed DEVELOPMENT attempts have median duration below 10 minutes, no concurrency/overlap constraint, and safe same-objective backlog remains (UNDERUTILIZATION);
 - latest `autonomous-dev` CI remains failed across at least 3 hourly opportunities;
 - no hourly telemetry START appears for at least 3 expected slots;
 - at least 6 consecutive completed attempts make no safe progress on the same blocker while other safe repository tasks appear available;
@@ -37,6 +38,7 @@ Treat these as watchdog conditions:
 ## Response
 
 The same hourly worker should first diagnose from repository/CI/telemetry and use the normal mode precedence:
+- for UNDERUTILIZATION, apply `CAPACITY_UTILIZATION_POLICY.md`: widen the same-objective work packet, use continuation checks, and use CI-gated iterative commits rather than adding unrelated work;
 - repair CI when safe;
 - abort overlapping writers;
 - perform overdue AUDIT_ONLY or AUDIT_CONSUMPTION work;

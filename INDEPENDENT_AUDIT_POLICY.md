@@ -17,7 +17,9 @@ At the start of every hourly invocation, after telemetry and basic health checks
 5. **DEVELOPMENT** — normal bounded work.
 6. **HUMAN_BLOCKED** — repository policy proves no safe autonomous path remains.
 
-Do not mix modes merely because time remains in the invocation.
+Do not mix release/audit roles merely because time remains in the invocation.
+
+Narrow exception for capacity use: if the invocation starts in `CI_REPAIR_OR_WAIT` only because the **unchanged starting HEAD** is PENDING or temporarily unobservable, and resilient exact-SHA lookup later proves that same untouched starting HEAD PASS before any project mutation, the invocation may transition once to DEVELOPMENT. Record the transition. A repair commit does not qualify for this exception; after mutating a failed starting HEAD, remain in CI_REPAIR_OR_WAIT for project mutation.
 
 ## Development mode
 

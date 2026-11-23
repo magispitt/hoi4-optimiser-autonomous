@@ -71,6 +71,15 @@ After enough attempts, derive at least:
 - count and share above 1 hour;
 - total overlap seconds into next slots;
 - mean/median scheduler start delay;
-- useful progress commits per day.
+- useful progress commits per day;
+- DEVELOPMENT median/p90 duration;
+- share of DEVELOPMENT attempts under 10 and under 15 minutes;
+- substantive stages completed per DEVELOPMENT attempt when recorded in notes/receipt;
+- CI cycles consumed within an invocation;
+- early-stop reasons;
+- underutilization streaks.
 
-This will tell us whether hourly cadence produces more useful work than a slower schedule.
+For DEVELOPMENT END telemetry, include in `notes` when practical:
+`capacity_stop_reason=<reason>; substantive_stages=<n>; project_commits=<n>; ci_cycles=<n>`.
+
+This will tell us whether hourly cadence and work-packet sizing are actually using the available capacity.
