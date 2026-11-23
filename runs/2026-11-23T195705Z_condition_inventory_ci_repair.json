@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-23T19:57:05Z",
+  "run_finished_at": "2026-11-23T19:59:00Z",
+  "starting_commit": "f90be13bd4e5831daba2665ca31067630261e8e6",
+  "precommit_head": "f90be13bd4e5831daba2665ca31067630261e8e6",
+  "topic": "Repair nested unsupported condition inventory classification",
+  "status": "CI_REPAIR_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/source_condition_block_inventory.py",
+    "runs/2026-11-23T195705Z_condition_inventory_ci_repair.json"
+  ],
+  "tests": [
+    {
+      "name": "source-contract v2 regression",
+      "status": "FAILED_ON_STARTING_HEAD",
+      "environment": "GitHub Actions run 45244749382; 1 failed, 86 passed; repair CI pending"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "f90be13bd4e5831daba2665ca31067630261e8e6",
+    "status": "FAIL",
+    "details": "Source-contract v2 workflow fails test_pinned_archive_condition_inventory_is_fail_closed; repository validation PASS."
+  },
+  "evidence_used": [
+    "Exact-SHA GitHub Actions job 137938458215 log",
+    "Existing conservative restricted AST compiler and inventory fixture"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "Factory efficiency provenance and source-universe reconstruction remain unresolved"
+  ],
+  "next_action": "Verify exact-SHA CI for repair; resume pinned-source condition inventory work only after green.",
+  "notes": "Repair classification logic rather than weaken regression: a nested UNSUPPORTED AST descendant makes the entire condition block UNSUPPORTED. No source applicability or activation asserted. No local tests.",
+  "automation_execution": {
+    "automation_id": "6b02613f21c08191b64c708d0b108b97",
+    "run_id": "fallback-20261123T195705Z",
+    "scheduled_for": "2026-11-23T19:00:00Z",
+    "started_at": "2026-11-23T19:57:05Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-23/fallback-20261123T195705Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-23/fallback-20261123T195705Z.end.json"
+  }
+}

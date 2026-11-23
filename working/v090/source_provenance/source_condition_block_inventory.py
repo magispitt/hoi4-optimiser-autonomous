@@ -17,6 +17,19 @@ CLASSIFICATION = "NON_AUTHORITATIVE_SOURCE_CONDITION_BLOCK_INVENTORY"
 MAX_FILE_BYTES = 8_000_000
 
 
+def _fully_supported(tree):
+    """A partial AST is not a structurally supported condition block."""
+    if not isinstance(tree, dict):
+        return False
+    op = tree.get("op")
+    if op == "ATOM":
+        return True
+    if op in ("AND", "OR", "NOT"):
+        args = tree.get("args")
+        return isinstance(args, list) and bool(args) and all(_fully_supported(arg) for arg in args)
+    return False
+
+
 def inventory(path, expected_sha256=PINNED):
     data = Path(path).read_bytes()
     digest = hashlib.sha256(data).hexdigest()
@@ -61,7 +74,7 @@ def inventory(path, expected_sha256=PINNED):
                     # A quoted source file is conservatively excluded from compilation.
                     if b'"' not in raw and end - i <= 8192:
                         tree = compile_source_condition(" ".join(values[i:end+1]))
-                        status = "STRUCTURALLY_COMPILED" if tree["op"] != "UNSUPPORTED" else "UNSUPPORTED"
+                        status = "STRUCTURALLY_COMPILED" if _fully_supported(tree) else "UNSUPPORTED"
                 rows.append({"path": name, "file_sha256": filehash,
                              "line": tokens[i][1], "wrapper": values[i],
                              "status": status, "applicability": "UNRESOLVED"})
