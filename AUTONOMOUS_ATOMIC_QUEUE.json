@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "project": "HOI4 optimizer autonomous atomic queue",
+  "branch": "autonomous-dev",
+  "milestone": "v0.90",
+  "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
+  "cursor": 0,
+  "queue_rules": {
+    "one_task_per_scheduled_invocation": true,
+    "one_project_commit_max_per_invocation": true,
+    "cursor_advances_only_in_same_commit_as_completed_task": true,
+    "failed_starting_ci_means_repair_only_no_cursor_advance": true,
+    "no_task_planning_during_normal_run": true,
+    "certified_v089_immutable": true,
+    "no_new_gameplay_capture": true,
+    "fail_closed_on_unknown_evidence": true
+  },
+  "accepted_inputs": {
+    "preturn_snapshot": "working/v090/preturn_modifier_state/V090_ENG_1940_03_08_24_PRETURN_MODIFIER_STATE.json",
+    "active_idea_ids_path": "ideas_laws_national_spirits.active_idea_ids",
+    "active_idea_count": 26,
+    "source_idea_candidate_module": "working/v090/source_provenance/source_idea_contributor_candidates.py",
+    "source_idea_candidate_test": "working/v090/source_provenance/test_source_idea_contributor_candidates.py"
+  },
+  "tasks": [
+    {
+      "id": "A001",
+      "title": "Join idea contributor IDs to exact active-save idea IDs",
+      "objective": "Implement a pure fail-closed mapper that consumes source-defined idea contributor candidates plus the accepted pre-turn snapshot and classifies each candidate only at identity/activation level.",
+      "required_changes": [
+        "Add working/v090/source_provenance/source_idea_save_activation.py",
+        "Add working/v090/source_provenance/test_source_idea_save_activation.py"
+      ],
+      "required_semantics": [
+        "ACTIVE_EXACT_ID_MATCH only when the candidate source idea ID exactly appears in the snapshot's complete serialized active_idea_ids list.",
+        "INACTIVE_EXACT_ID_ABSENT only when the snapshot field is PRESENT and explicitly attests a complete serialized active idea list, and the exact candidate ID is absent.",
+        "UNRESOLVED for malformed/missing candidate identity or any snapshot presence/completeness mismatch.",
+        "Never claim source applicability, condition truth, modifier execution, or authoritative ledger."
+      ],
+      "done_when": "Module and focused positive/negative regressions exist; queue cursor is advanced to 1 in the same commit."
+    },
+    {
+      "id": "A002",
+      "title": "Execute idea activation join in source-contract CI",
+      "objective": "Add a CLI/diagnostic artifact for A001 and run it against the pinned source idea candidates plus accepted pre-turn snapshot in source-contract CI.",
+      "required_changes": [
+        "Add source_idea_save_activation_cli.py or equivalent deterministic CLI.",
+        "Wire the focused regression and diagnostic artifact into .github/workflows/source-contract-v2.yml.",
+        "Print activation-status counts without authorizing factory execution."
+      ],
+      "done_when": "CI wiring and deterministic artifact generation are committed; queue cursor advances to 2."
+    },
+    {
+      "id": "A003",
+      "title": "Extract active idea factory-efficiency scalar rows",
+      "objective": "For exact ACTIVE idea matches only, join their source containers to factory-efficiency assignment inventory and emit diagnostic contributor rows.",
+      "required_semantics": [
+        "Preserve exact source path/hash/line/key/value provenance.",
+        "Scalar literal candidate may be carried as a candidate value; non-scalar/ambiguous assignments stay UNRESOLVED.",
+        "Condition/scope applicability remains UNRESOLVED unless independently proven.",
+        "authoritative_modifier_ledger remains null/false."
+      ],
+      "done_when": "Implementation and focused regressions are committed; queue cursor advances to 3."
+    },
+    {
+      "id": "A004",
+      "title": "Classify unconditional versus conditioned active idea rows",
+      "objective": "Use existing container/condition diagnostics to distinguish only structurally unconditional active-idea modifier rows from rows whose condition/scope semantics remain unresolved.",
+      "required_semantics": [
+        "Do not infer a condition is absent merely because the failed lexical join found no CONDITION_LEXICAL link.",
+        "Only promote UNCONDITIONAL when source structure positively proves it under the supported parser.",
+        "Everything else remains CONDITION_OR_SCOPE_UNRESOLVED."
+      ],
+      "done_when": "Classifier and focused regressions are committed; queue cursor advances to 4."
+    },
+    {
+      "id": "A005",
+      "title": "Identify technology contributor candidates",
+      "objective": "Build the source-defined technology contributor identity diagnostic for factory-efficiency modifiers using the established container inventory.",
+      "done_when": "Technology candidate extractor plus tests are committed; queue cursor advances to 5."
+    },
+    {
+      "id": "A006",
+      "title": "Join technology candidates to completed-tech save evidence",
+      "objective": "Map technology contributor IDs against the accepted pre-turn completed technology list with exact-match/absent/unresolved states; do not infer conditional applicability.",
+      "done_when": "Technology save join plus tests are committed; queue cursor advances to 6."
+    },
+    {
+      "id": "A007",
+      "title": "Resolve dynamic-modifier contributor presence",
+      "objective": "Identify factory-efficiency dynamic-modifier contributor candidates and reconcile them against the accepted exact country/state dynamic-modifier absence while keeping active_targeted_modifier as a separate unresolved mechanism.",
+      "done_when": "Dynamic-modifier presence diagnostic plus tests are committed; queue cursor advances to 7."
+    },
+    {
+      "id": "A008",
+      "title": "Resolve balance-of-power contributor presence",
+      "objective": "Identify BOP factory-efficiency contributor candidates and reconcile them against the accepted pre-turn ENG BOP absence without generalizing beyond ENG.",
+      "done_when": "BOP diagnostic plus tests are committed; queue cursor advances to 8."
+    },
+    {
+      "id": "A009",
+      "title": "Resolve decision contributor identity candidates",
+      "objective": "Identify decision-owned factory-efficiency contributors and join exact source IDs to serialized decision status/taken IDs while leaving timing/effect persistence semantics unresolved.",
+      "done_when": "Decision identity diagnostic plus tests are committed; queue cursor advances to 9."
+    },
+    {
+      "id": "A010",
+      "title": "Resolve leader and adviser contributor identities",
+      "objective": "Use accepted numeric-character records, appointed slots, advisor idea tokens and traits to map source leader/adviser factory-efficiency contributors without assuming the unresolved active-country-leader pointer.",
+      "done_when": "Leader/adviser identity diagnostic plus tests are committed; queue cursor advances to 10."
+    },
+    {
+      "id": "A011",
+      "title": "Resolve MIO contributor identities without selection inference",
+      "objective": "Use exact runtime numeric MIO to textual source-organization bindings and line bindings to identify candidate MIO contributors while preserving selected-policy/trait absence as UNRESOLVED rather than empty.",
+      "done_when": "MIO identity diagnostic plus tests are committed; queue cursor advances to 11."
+    },
+    {
+      "id": "A012",
+      "title": "Assemble contributor-resolution coverage matrix",
+      "objective": "Combine the independently built contributor diagnostics into a machine-readable coverage matrix for cap/gain/start provenance, explicitly listing resolved-active, resolved-inactive and unresolved contributor instances.",
+      "required_semantics": [
+        "No authoritative modifier ledger unless every required contributor is independently source-resolved.",
+        "No after-state fitting.",
+        "Keep real-root factory-efficiency execution fail-closed if any required contributor remains unresolved."
+      ],
+      "done_when": "Coverage matrix builder plus tests are committed; queue cursor advances to 12."
+    },
+    {
+      "id": "A013",
+      "title": "Refill the atomic queue from current evidence",
+      "objective": "Read PROJECT_STATE.json, OPEN_ISSUES.json and the A012 coverage matrix. Append 6-12 smallest evidence-honest atomic tasks that most directly reduce the remaining v0.90 blocker. Do not change product goal or exactness standards.",
+      "done_when": "New atomic tasks are appended after A013 and queue cursor advances to 13 in the same queue-only commit."
+    }
+  ]
+}
