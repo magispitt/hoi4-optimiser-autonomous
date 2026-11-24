@@ -65,3 +65,5 @@ Notify only for:
 - a hard human blocker;
 - serious integrity concern;
 - persistent platform/infrastructure failure.
+
+A single scheduler invocation that terminates before completing START/CI/mode/END protocol is a transient incomplete attempt, not by itself an `HOI4 AUTOMATION FAILURE`. Do not self-pause for one such attempt; allow the next hourly invocation to retry through `SCHEDULED_WORKER_ENTRYPOINT.md`.

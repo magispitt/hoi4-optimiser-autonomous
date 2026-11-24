@@ -3,14 +3,14 @@
 Every scheduled run follows `CAPACITY_UTILIZATION_POLICY.md`. DEVELOPMENT is a same-objective work session, not a one-edit transaction. Use the invocation's available safe capacity to reduce the highest-value blocker as far as practical, with separate operational telemetry.
 
 ## 0. Record the attempt before project work
-Follow `AUTOMATION_TELEMETRY.md` first.
+Follow `SCHEDULED_WORKER_ENTRYPOINT.md` first, then the telemetry details in `AUTOMATION_TELEMETRY.md` as needed.
 
 Create the START telemetry record on the separate `automation-telemetry` branch. The telemetry branch is never project authority and must never change `autonomous-dev` HEAD.
 
 If the previous attempt is still overlapping this attempt, record the overlap and exit project work under the telemetry protocol. Do not race another project writer.
 
 ## 1. Start-of-run authority check
-1. Read `00_START_HERE.md`, `PROJECT_STATE.json`, `OPEN_ISSUES.json`, `ROADMAP.md`, `AUTOMATION_TELEMETRY.md`, `PRODUCT_GOAL.md`, `AUTONOMOUS_ROADMAP_POLICY.md`, `CAPACITY_UTILIZATION_POLICY.md`, `HUMAN_ESCALATION_POLICY.md`, `INDEPENDENT_AUDIT_POLICY.md`, `AUTONOMOUS_WATCHDOG_POLICY.md`, and the latest immutable project receipt under `runs/`.
+1. Follow `SCHEDULED_WORKER_ENTRYPOINT.md` as the compact startup path. Do not re-read every unchanged policy file each hour.
 2. Read current `autonomous-dev` HEAD and store it as `starting_commit`.
 3. Inspect GitHub Actions/CI for that exact HEAD before beginning new development. Follow the resilient exact-SHA lookup sequence in `CAPACITY_UTILIZATION_POLICY.md`; an empty result from one helper is not enough to declare CI unavailable.
    - If CI is **FAIL**, fixing that failure is the highest-priority task.
