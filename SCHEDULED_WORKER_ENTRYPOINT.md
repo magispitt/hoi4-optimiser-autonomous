@@ -6,26 +6,44 @@ The full repository policies remain binding, but **do not re-read every policy f
 
 ## Fast startup
 
-Use the smallest safe number of connector calls.
+Use the smallest safe number of connector calls. **Reading state is not completion. Do not return after startup.**
 
-1. Read current `autonomous-dev` HEAD.
-2. Read the latest START/END telemetry sufficient to determine overlap.
-3. Create this invocation's START telemetry immediately. Do not postpone START telemetry until after broad repository inspection.
-4. Verify exact-starting-HEAD CI using the connected GitHub generic REST fetch route:
+1. Read current `autonomous-dev` HEAD and store it as `starting_commit` / `lease_head`.
+2. Best-effort read the latest START/END telemetry and write this invocation's START telemetry early. Telemetry is important instrumentation, but a transient telemetry read/write problem must not consume the whole invocation. Branch safety is enforced independently by non-forced expected-HEAD writes against `lease_head`.
+3. Verify exact-starting-HEAD CI using the connected GitHub generic REST fetch route:
    `https://api.github.com/repos/magispitt/hoi4-optimiser-autonomous/actions/runs?head_sha=<SHA>&per_page=100`
    If that exact query is unexpectedly empty, fetch branch runs and filter locally to the SHA. Do not substitute PR-only helpers, ordinary web, or container networking.
-5. Read only:
+4. Read only:
    - `PROJECT_STATE.json`;
    - `OPEN_ISSUES.json`;
    - the latest immutable project receipt;
    - any task-specific source/code/evidence required for the selected objective.
    Read `ROADMAP.md` only if priority is unclear. Read other policy documents only when their detailed rule is relevant.
-6. Select mode:
+5. Select mode:
    - starting CI FAIL -> `CI_REPAIR_OR_WAIT`;
    - starting CI PENDING -> read-only preparation + poll; if unchanged HEAD becomes PASS, continue to DEVELOPMENT;
    - audit-ready state -> audit modes per `INDEPENDENT_AUDIT_POLICY.md`;
    - otherwise -> `DEVELOPMENT`.
-7. Execute the mode. DEVELOPMENT follows `CAPACITY_UTILIZATION_POLICY.md`: maximize safe progress on one primary objective, continue through related stages, and use CI-gated iterative commits where useful.
+6. **Execute the mode immediately.** DEVELOPMENT follows `CAPACITY_UTILIZATION_POLICY.md`: maximize safe progress on one primary objective, continue through related stages, and use CI-gated iterative commits where useful.
+
+## Completion contract
+
+A scheduler invocation must **not** end merely because it:
+- retrieved the entrypoint;
+- read branch heads;
+- inspected prior telemetry;
+- verified CI;
+- identified or designed the next task;
+- wrote START telemetry.
+
+For DEVELOPMENT, continue until at least one of these is true:
+1. **PROGRESS_COMMITTED:** at least one coherent project commit was made and the continuation rules say further same-objective work should stop for a concrete reason;
+2. **REAL_BOUNDARY:** after substantive implementation/analysis, a specific evidence, audit/release, concurrency, or human boundary prevents safe mutation;
+3. **PERSISTENT_TOOL_FAILURE_THIS_RUN:** a required connector/tool operation failed, was retried once through the appropriate route, and no safe alternative path exists.
+
+A run that only says “next invocation should implement X” when X is implementable now is invalid. Implement X now.
+
+For the current source-provenance phase, if the starting HEAD contains the idea-contributor candidate work and CI is green, the preferred objective is to connect source-defined contributor identities to accepted pre-turn save-state identities/activation evidence, beginning with ideas, while preserving UNRESOLVED for any identity/activation mismatch. Then continue into directly related condition/scope evaluation if capacity remains.
 
 ## Do not stall on bookkeeping
 
@@ -39,9 +57,12 @@ A **single** invocation that cannot complete startup because of a transient conn
 
 When possible:
 - retry the failed connector route once;
-- create START/END telemetry if the telemetry branch is still writable;
+- use a repository-native alternative when one exists;
+- create START/END telemetry if the telemetry branch is writable;
 - make no unsafe project mutation;
 - leave the automation enabled for the next hourly retry.
+
+Do not call a run failed merely because optional telemetry bookkeeping could not be written. Expected-HEAD project writes remain the hard concurrency guard.
 
 Do **not** emit `HOI4 AUTOMATION FAILURE` or self-pause for one incomplete invocation. Use that prefix/self-pause only when the persistent infrastructure threshold in `AUTONOMOUS_WATCHDOG_POLICY.md` is actually met.
 

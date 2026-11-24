@@ -1,6 +1,6 @@
 # CAPACITY UTILIZATION POLICY
 
-The hourly automation should maximize safe progress toward `PRODUCT_GOAL.md` within each invocation. The scarce resource is scheduled reasoning/tool capacity, not commit count.
+The hourly automation should maximize safe progress toward `PRODUCT_GOAL.md` within each invocation. The scarce resource is scheduled reasoning/tool capacity, not commit count. **Repository/status inspection is startup overhead, not a deliverable.**
 
 ## Core rule
 
@@ -43,7 +43,7 @@ Continue if all are true:
 - Git concurrency remains safe;
 - enough execution budget remains to finish cleanly.
 
-`PACKET_COMPLETE` is not a valid reason to stop early if obvious same-objective work remains.
+`PACKET_COMPLETE` is not a valid reason to stop early if obvious same-objective work remains. Neither `ANALYSIS_COMPLETE`, `NEXT_STEP_IDENTIFIED`, nor `STARTUP_COMPLETE` is a valid stop reason when the identified implementation can safely be attempted in the same invocation.
 
 For DEVELOPMENT attempts ending in under 15 minutes of actual execution, record a concrete hard stop reason. Acceptable early-stop reasons are:
 - `CI_PENDING_BUDGET_BOUNDARY`;
