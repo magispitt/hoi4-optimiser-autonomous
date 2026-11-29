@@ -77,6 +77,26 @@ The route to it comes from the focus-path planner. If no candidate fixes the ide
 
 ### Output formats
 
-All three commands accept `--format text` (the default), `json` (the full tagged report) or `markdown` (tables).
+All four commands accept `--format text` (the default), `json` (the full tagged report) or `markdown` (tables).
+
+## Country start summary (`country_start.py`)
+
+```
+python -m tools.approx.country_start --tag ROM [--date 1936.1.1] [--format text|json|markdown]
+```
+
+It summarises a tag's start from `history/countries/<TAG>*.txt` and `history/states/*.txt`, with idea categories from `common/ideas/`, characters from `common/characters/` and ideology groups from `common/ideologies/`.
+
+- **History dates.** Undated effects apply first, then dated blocks (`YYYY.M.D = { ... }`) on or before `--date`, in chronological order. Later blocks are listed in `excluded_dated_blocks`. This ordering is a named simplification.
+- **Conditions.** `if` / `else_if` / `else` blocks (any case), including every `has_dlc` condition, are never applied. They are listed as `UNRESOLVED` with their lexical conditions and effect keys. Country-scope blocks (`TAG = { ... }`) are also `UNRESOLVED`. Other effects outside the interpreted set appear in `not_interpreted_effects`.
+- **States.** Owner, controller (the owner unless `controller` is set), cores, raw state `manpower`, and state-level buildings are `SOURCE_DERIVED`. Province-level buildings (`<province> = { naval_base = 3 }`) are reported separately in `province_buildings` and are not counted in the state totals. Province controllers set in a country scope are `UNRESOLVED`. Transfers made by country-history effects are not followed.
+- **Totals.** Civilian (`industrial_complex`), military (`arms_factory`) and dockyard counts, and state manpower, are summed over owned and over controlled states. State manpower is the raw history value, not available in-game manpower.
+- **Ideas and laws.** `add_ideas` / `remove_ideas` give the idea list, each with its `common/ideas` category (`UNRESOLVED` if not found). For each law category (`law = yes`), an idea set by history is `SOURCE_DERIVED`. Otherwise the category's `default = yes` idea is reported as `APPROXIMATED`.
+- **Technologies.** Unconditional `set_technology` entries only.
+- **Politics.** `set_politics` and `set_popularities` (the last applied one wins).
+- **Country leader.** An unconditional `promote_character` is `SOURCE_DERIVED`. Otherwise the leader is the first recruited character whose `country_leader` sub-ideology belongs to the ruling party's group, tagged `APPROXIMATED` (other candidates are named). Recruited characters are resolved against `common/characters`; an id with no entry is reported raw as `UNRESOLVED`.
+- **Fail-closed errors** (CLI exit 2, `FAILED_CLOSED`): no history file for the tag, or an invalid tag or date.
+
+`clausewitz.py` re-joins dates that the owner tokenizer splits (`1939.1` + `.1` → `1939.1.1`) when the fragments are directly adjacent.
 
 Tests: `python -m pytest -q tools/approx/tests` (CI workflow `.github/workflows/approx-tools.yml`).

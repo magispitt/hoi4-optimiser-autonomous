@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T10:05:30Z",
+  "run_finished_at": "2026-11-29T10:16:00Z",
+  "starting_commit": "546b604a92d78c0642c58411253fa38a6f5aba0b",
+  "precommit_head": "546b604a92d78c0642c58411253fa38a6f5aba0b",
+  "topic": "X004 Country start summary for any tag at the 1936 start",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "tools/approx/country_start.py",
+    "tools/approx/clausewitz.py",
+    "tools/approx/tests/test_country_start.py",
+    "tools/approx/README.md",
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261129T101500Z_X004_country_start.json"
+  ],
+  "tests": [
+    {"name": "exact-SHA CI 546b604 (starting HEAD): HOI4 repository validation", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "python -m pytest -q tools/approx/tests (45 tests, real pinned zip)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "tools/validate_control_plane.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {
+    "checked_head": "546b604a92d78c0642c58411253fa38a6f5aba0b",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Starting HEAD: HOI4 repository validation success; approx-tools and source-contract v2 NOT_APPLICABLE (path filters). This commit's exact-SHA CI is observed after push and recorded in END telemetry."
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (history/countries, history/states, common/ideas, common/characters, common/ideologies; read-only)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "After exact-SHA CI PASS: tasks[7] (X005).",
+  "notes": "PLANNING_APPROXIMATION only; never exactness evidence. Local sweep at 1936.1.1 (owned civ/mil/dock): ROM 11/7/2, GER 35/28/10, SOV 46/33/6, ENG 32/14/19, USA 129/10/22. DLC/if-conditioned blocks (any case) are UNRESOLVED and not applied; dated blocks after --date excluded (ROM 1939.1.1 verified to apply at --date 1939.1.1). Defect found and fixed in the track's own reader: the owner tokenizer splits dates (1939.1 + .1); clausewitz.py now re-joins directly adjacent fragments (owner tokenizer unmodified; existing 32 focus tests still pass). Country leader is APPROXIMATED (first recruited country_leader in the ruling group). Laws with no history idea use the category default = yes idea, APPROXIMATED. Cursor 6 -> 7.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVyUp75Xgcx1U5esdzj",
+    "scheduled_for": "2026-11-29T10:00:00Z",
+    "started_at": "2026-11-29T10:05:30Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/session_015GHZVyUp75Xgcx1U5esdzj.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/session_015GHZVyUp75Xgcx1U5esdzj.end.json"
+  }
+}

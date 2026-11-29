@@ -32,6 +32,23 @@ _spec.loader.exec_module(_tok)
 tokenize = _tok.tokenize
 
 IDENT = re.compile(r"[A-Za-z_][A-Za-z_0-9.:-]*\Z")
+_DATE_HEAD = re.compile(r"\d+\.\d+\Z")
+_DATE_TAIL = re.compile(r"\.\d+\Z")
+
+
+def merge_date_tokens(tokens):
+    """Re-join Clausewitz dates (``1939.1.1``) that the owner tokenizer splits into
+    ``1939.1`` + ``.1``. Only directly adjacent fragments on the same line are joined."""
+    out = []
+    for tok in tokens:
+        if out and _DATE_TAIL.match(tok[0]):
+            prev = out[-1]
+            if (_DATE_HEAD.match(prev[0]) and prev[1] == tok[1]
+                    and prev[2] + len(prev[0]) == tok[2]):
+                out[-1] = (prev[0] + tok[0], prev[1], prev[2])
+                continue
+        out.append(tok)
+    return out
 _PLACEHOLDER = re.compile(r"__q(\d+)__\Z")
 
 
@@ -85,6 +102,7 @@ def parse_text(text):
     """Parse Clausewitz text. Returns (block, errors)."""
     lines, strings, unterminated = _protect_quotes(text)
     tokens, malformed = tokenize(lines)
+    tokens = merge_date_tokens(tokens)
     errors = []
     if unterminated or malformed:
         errors.append({"line": None, "error": "UNTERMINATED_QUOTED_STRING"})

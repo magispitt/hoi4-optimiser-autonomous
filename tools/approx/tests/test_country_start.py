@@ -1,0 +1,193 @@
+"""Focused regressions for the PLANNING_APPROXIMATION country start summary (real pinned zip)."""
+import io
+import json
+import re
+from contextlib import redirect_stdout
+
+import pytest
+
+from tools.approx.clausewitz import open_pinned, parse_text, read_member
+from tools.approx.country_start import CountryStartError, build_summary, country_files, main
+
+
+@pytest.fixture(scope="module")
+def zf():
+    with open_pinned() as z:
+        yield z
+
+
+@pytest.fixture(scope="module")
+def rom(zf):
+    return build_summary(zf, "ROM")
+
+
+def _raw_state(zf, name):
+    """Independent re-read of a state file's undated, unconditional state-level buildings
+    and owner with plain regexes (not via the module under test)."""
+    text = re.sub(r"#[^\n]*", "", read_member(zf, name))
+    owner = re.search(r"^\s*owner\s*=\s*([A-Z0-9]{3})", text, re.M).group(1)
+    start = re.search(r"buildings\s*=\s*\{", text).end()
+    depth, i = 1, start
+    while depth:
+        depth += {"{": 1, "}": -1}.get(text[i], 0)
+        i += 1
+    bblock = text[start:i - 1]
+    bblock = re.sub(r"\d+\s*=\s*\{[^}]*\}", "", bblock)  # province-level entries
+    builds = {k: int(v) for k, v in re.findall(r"(\w+)\s*=\s*(\d+)", bblock)}
+    manpower = int(re.search(r"manpower\s*=\s*(\d+)", text).group(1))
+    return owner, builds, manpower
+
+
+def test_labelled_planning_approximation(rom):
+    assert rom["classification"] == "PLANNING_APPROXIMATION"
+    assert rom["exactness_evidence"] is False
+    assert rom["country_files"] == ["history/countries/ROM - Romania.txt"]
+    assert rom["malformed_files"] == []
+
+
+def test_major_tag_state_and_factory_totals_reproduced_from_source(zf):
+    ger = build_summary(zf, "GER")
+    owned = {s["id"]: s for s in ger["owned_states"]}
+    expected_ids, civ, mil, dock, mp = [], 0, 0, 0, 0
+    for name in sorted(n for n in zf.namelist() if n.startswith("history/states/") and n.endswith(".txt")):
+        text = read_member(zf, name)
+        if not re.search(r"^\s*owner\s*=\s*GER\b", text, re.M):
+            continue
+        sid = int(re.search(r"\bid\s*=\s*(\d+)", text).group(1))
+        owner, builds, manpower = _raw_state(zf, name)
+        # re-derived independently: states with no conditional blocks and no dated block on or
+        # before the 1936.1.1 start, whose (first) buildings block precedes any dated block
+        dates = [m for m in re.finditer(r"(\d{4})\.(\d+)\.(\d+)\s*=\s*\{", text)]
+        if owner != "GER" or re.search(r"\b(?:if|IF)\s*=", text):
+            continue
+        if any(tuple(map(int, m.groups())) <= (1936, 1, 1) for m in dates):
+            continue
+        if dates and text.find("buildings") > dates[0].start():
+            continue
+        expected_ids.append(sid)
+        assert owned[sid]["buildings"]["value"] == builds, name
+        assert owned[sid]["manpower"]["value"] == manpower
+        civ += builds.get("industrial_complex", 0)
+        mil += builds.get("arms_factory", 0)
+        dock += builds.get("dockyard", 0)
+        mp += manpower
+    assert len(expected_ids) > 20
+    # every owned state was either re-derived above or carries dated/conditional history
+    f = ger["owned_totals"]["factories"]
+    assert f["status"] == "SOURCE_DERIVED"
+    assert f["value"]["industrial_complex"] >= civ and f["value"]["arms_factory"] >= mil
+    plain = [owned[i] for i in expected_ids]
+    assert sum(s["buildings"]["value"].get("arms_factory", 0) for s in plain) == mil
+    assert sum(s["buildings"]["value"].get("dockyard", 0) for s in plain) == dock
+    assert f["value"]["total_factories"] == sum(
+        f["value"][k] for k in ("industrial_complex", "arms_factory", "dockyard"))
+
+
+def test_rom_totals_match_independent_reread(zf, rom):
+    civ = mil = dock = mp = 0
+    for s in rom["owned_states"]:
+        owner, builds, manpower = _raw_state(zf, s["file"])
+        assert owner == "ROM"
+        assert s["buildings"]["value"] == builds
+        civ += builds.get("industrial_complex", 0)
+        mil += builds.get("arms_factory", 0)
+        dock += builds.get("dockyard", 0)
+        mp += manpower
+    f = rom["owned_totals"]["factories"]["value"]
+    assert (f["industrial_complex"], f["arms_factory"], f["dockyard"]) == (civ, mil, dock)
+    assert rom["owned_totals"]["manpower"]["value"] == mp
+    assert rom["capital"]["value"] == 46 and rom["capital"]["status"] == "SOURCE_DERIVED"
+
+
+def test_province_buildings_counted_separately(rom):
+    s971 = next(s for s in rom["owned_states"] if s["id"] == 971)
+    assert "naval_base" not in s971["buildings"]["value"]
+    assert s971["province_buildings"]["value"]["657"]["naval_base"] == 8
+    assert "province-level" in s971["province_buildings"]["note"]
+
+
+def test_conditioned_blocks_are_unresolved_not_applied(rom):
+    techs = rom["technologies"]["value"]
+    assert "infantry_weapons1" in techs
+    # DLC-conditioned set_technology entries are not applied
+    for dlc_tech in ("gwtank", "gwtank_chassis", "early_fighter", "iw_small_airframe", "early_submarine"):
+        assert dlc_tech not in techs
+    blocks = rom["unresolved_country_blocks"]
+    assert all(b["status"] == "UNRESOLVED" for b in blocks)
+    dlc = [b for b in blocks if any("has_dlc=" in c for c in b.get("conditions", []))]
+    assert any("set_technology" in b["effects"] for b in dlc)
+    # the DoD-conditioned idea is not applied
+    assert "ROM_king_carol_ii_hedonist" not in [i["id"] for i in rom["ideas"]]
+    assert [i["id"] for i in rom["ideas"]] == ["neutrality_idea"]
+
+
+def test_politics_leader_and_laws(rom):
+    assert rom["ruling_ideology"] == {"value": "democratic", "status": "SOURCE_DERIVED"}
+    assert rom["popularities"]["value"] == {"democratic": 60, "fascism": 18, "communism": 2, "neutrality": 20}
+    leader = rom["country_leader"]
+    assert leader["value"] == "ROM_gheorghe_tatarescu" and leader["status"] == "APPROXIMATED"
+    rec = {r["id"]: r for r in rom["recruited_characters"]}
+    tat = rec["ROM_gheorghe_tatarescu"]["character"]
+    assert tat["status"] == "SOURCE_DERIVED"
+    assert {"ideology": "conservatism", "group": "democratic"} in tat["value"]["leader_ideologies"]
+    # history sets no law ideas: category defaults are APPROXIMATED, not SOURCE_DERIVED
+    assert rom["laws"]["economy"] == {
+        "value": "civilian_economy", "status": "APPROXIMATED",
+        "note": "category default (default = yes) assumed; history sets no idea of this law category"}
+
+
+def test_history_set_laws_are_source_derived(zf):
+    ger = build_summary(zf, "GER")
+    assert ger["laws"]["economy"]["value"] == "partial_economic_mobilisation"
+    assert ger["laws"]["economy"]["status"] == "SOURCE_DERIVED"
+
+
+def test_dated_blocks_after_date_are_excluded(rom, zf):
+    assert {b["date"] for b in rom["excluded_dated_blocks"]} == {"1939.1.1"}
+    assert "interwar_artillery" not in rom["technologies"]["value"]
+    late = build_summary(zf, "ROM", "1939.1.1")
+    assert late["excluded_dated_blocks"] == []
+    assert late["ruling_ideology"]["value"] == "neutrality"
+    assert "interwar_artillery" in late["technologies"]["value"]
+    assert "neutrality_idea" not in [i["id"] for i in late["ideas"]]
+
+
+def test_state_dated_ownership_change(zf):
+    # history/states/1033: owner GXC, 1938.10.25 = { owner = CHI }; the 1936.1.1 transfer is DLC-conditioned
+    early = build_summary(zf, "GXC")
+    late = build_summary(zf, "GXC", "1938.12.1")
+    assert 1033 in [s["id"] for s in early["owned_states"]]
+    assert 1033 not in [s["id"] for s in late["owned_states"]]
+    cond = [u for u in early["unresolved_state_blocks"] if u["state"] == 1033]
+    assert cond and "transfer_state_to" in cond[0]["effects"] and cond[0]["status"] == "UNRESOLVED"
+
+
+def test_unknown_tag_fails_closed(zf):
+    with pytest.raises(CountryStartError):
+        build_summary(zf, "QQQ")
+    with pytest.raises(CountryStartError):
+        build_summary(zf, "ROM", "1936-01-01")
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        assert main(["--tag", "QQQ"]) == 2
+    assert json.loads(buf.getvalue())["status"] == "FAILED_CLOSED"
+
+
+def test_country_file_match_is_exact_tag(zf):
+    assert country_files(zf, "ROM") == ["history/countries/ROM - Romania.txt"]
+    assert all(n.startswith("history/countries/GER") for n in country_files(zf, "GER"))
+
+
+def test_date_tokens_are_merged():
+    block, errors = parse_text("1939.1.1 = { a = 1 }\nlast = \"1933.12.20\"\nd > 1936.1.1\nx = 44.5")
+    assert errors == []
+    assert [e["key"] for e in block] == ["1939.1.1", "last", "d", "x"]
+    assert block[2]["value"] == "1936.1.1" and block[3]["value"] == "44.5"
+
+
+def test_cli_formats(zf):
+    for fmt in ("text", "markdown", "json"):
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            assert main(["--tag", "ROM", "--format", fmt]) == 0
+        assert "PLANNING_APPROXIMATION" in buf.getvalue()
