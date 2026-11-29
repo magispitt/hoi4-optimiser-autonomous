@@ -165,3 +165,28 @@ A daily-step simulation from the country start (X004), using the construction ta
 - **Capacity:** the free shared slots of resolved owned states. The plan reports the date they run out.
 - **Policies:** `civ-first-until <date>`, `mil-only`, or `split <civ ratio>`. A split starts a civilian factory while the civilian share of started projects stays at or below the ratio.
 - **Ignored:** trade and exports, infrastructure, state modifiers, and law, idea and technology construction modifiers. The economy law's other modifiers are listed as UNRESOLVED.
+
+## Opening-years plan (`opening_plan.py`)
+
+```
+python -m tools.approx.opening_plan --tag <TAG> --goal branch:communism \
+    --research-targets advanced_machine_tools \
+    --construction-policy civ-first-until 1937.1.1 [--format markdown|json|text]
+python -m tools.approx.opening_plan --tag <TAG> --goal <focus_id> --construction-policy split 0.5
+```
+
+This combines three existing planners into one dated plan for 1936.1.1 to 1938.12.31. It adds no mechanics of its own:
+
+- **Focus sequence:** from the focus-path planner (a focus id) or branch mode (`branch:<ideology>`). Dates are the start date plus cumulative base days. A focus that completes after 1938.12.31 is marked `after_horizon`.
+- **Research schedule:** the research-slot schedule for `--research-targets`, with both ahead-of-time penalty bounds.
+- **Factories by month:** the construction simulation over 36 months.
+
+All three sections, and the aggregated UNRESOLVED list, are `PLANNING_APPROXIMATION`. Interactions between the tracks are listed as UNRESOLVED and are not applied, for example focus rewards that grant factories, research slots or bonuses, or that change laws. Nothing in the tool is specific to a country.
+
+**Example: a generic communist-path request.** For any tag, `--goal branch:communism` routes to the earliest focus whose reward lexically sets the communist ruling party, then dates it next to the research and construction tracks. For instance, `--tag ROM --goal branch:communism --research-targets advanced_machine_tools` gives:
+
+- a six-focus route of 385 base days;
+- `advanced_machine_tools` completing between 1938.10.12 and 1939.8.9 on 3 slots;
+- monthly factory counts from 11 civilian and 7 military factories.
+
+Any component's fail-closed error (unknown tag, focus, ideology or technology; infeasible route) stops the whole plan with exit 2.

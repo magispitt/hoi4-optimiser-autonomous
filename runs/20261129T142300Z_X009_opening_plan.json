@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T14:05:43Z",
+  "run_finished_at": "2026-11-29T14:23:00Z",
+  "starting_commit": "89ec897bb6c7efc0d20a98db04b5e862d3e1ac5f",
+  "precommit_head": "5497310cfe1106c6805e3611e7a6cdf86c2242fd",
+  "topic": "X009 Opening-years plan 1936-1938 combining focus, research and construction",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "tools/approx/opening_plan.py",
+    "tools/approx/tests/test_opening_plan.py",
+    "tools/approx/README.md",
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261129T142300Z_X009_opening_plan.json"
+  ],
+  "tests": [
+    {"name": "exact-SHA CI 5497310 (previous chain commit): HOI4 repository validation + HOI4 approximation tools", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "python -m pytest -q tools/approx/tests (114 tests, real pinned zip)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "tools/validate_control_plane.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "python -m tools.approx.opening_plan --tag ROM --goal branch:communism --research-targets advanced_machine_tools", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {
+    "checked_head": "5497310cfe1106c6805e3611e7a6cdf86c2242fd",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation run 46271854224 success; approx-tools run 46271854173 success; source-contract v2 NOT_APPLICABLE."
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (via the focus, research and construction planners; read-only)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "After exact-SHA CI PASS: tasks[12] (A004).",
+  "notes": "PLANNING_APPROXIMATION only; never exactness evidence. Combiner adds no mechanics; cross-track interactions (focus rewards granting factories/research slots/bonuses, law changes) are listed UNRESOLVED. End-to-end regression on ROM: focus dates contiguous and monotonic, research lower <= upper and monotonic, 36 monthly factory snapshots non-decreasing, every section labelled PLANNING_APPROXIMATION, UNRESOLVED aggregated from focus/research/construction/interaction. Cursor 11 -> 12. Third and final chain commit of this invocation.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVz9CBDfs6yQQPVz81C",
+    "scheduled_for": "2026-11-29T14:00:00Z",
+    "started_at": "2026-11-29T14:05:43Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/session_015GHZVz9CBDfs6yQQPVz81C.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/session_015GHZVz9CBDfs6yQQPVz81C.end.json"
+  }
+}

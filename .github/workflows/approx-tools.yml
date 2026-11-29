@@ -42,3 +42,5 @@ jobs:
         run: python -m tools.approx.construction_table --tag ROM
       - name: Construction plan smoke run (PLANNING_APPROXIMATION)
         run: python -m tools.approx.construction_plan --tag ROM --months 24 --policy civ-first-until 1937.1.1
+      - name: Opening plan smoke run (PLANNING_APPROXIMATION)
+        run: python -m tools.approx.opening_plan --tag ROM --goal branch:communism --research-targets advanced_machine_tools
