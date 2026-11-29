@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T21:05:26Z",
+  "run_finished_at": "2026-11-29T21:10:54Z",
+  "starting_commit": "c21502085c28ebbbf5b894ac616d75957247e2b7",
+  "precommit_head": "ab557d336c9274b06c2b2d8fbb96dfcce8b9d13c",
+  "topic": "A008 Resolve balance-of-power contributor presence",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/source_bop_presence.py",
+    "working/v090/source_provenance/source_bop_presence_cli.py",
+    "working/v090/source_provenance/test_source_bop_presence.py",
+    ".github/workflows/source-contract-v2.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261129T211054Z_A008_bop_presence.json"
+  ],
+  "tests": [
+    {"name": "exact-SHA CI ab557d3 (previous chain commit A007): HOI4 repository validation + HOI4 source-contract v2 regression", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "pytest on the full source-contract-v2 workflow test list (279 tests incl. 28 new A008 regressions)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "new workflow step executed locally: real pinned-source BOP candidates reconciled to accepted ENG pre-turn snapshot", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "tools/validate_control_plane.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {
+    "checked_head": "ab557d336c9274b06c2b2d8fbb96dfcce8b9d13c",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation run 46310496142 success; source-contract v2 run 46310496223 success."
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (pinned source, read-only, via CI/local pipeline)",
+    "working/v090/preturn_modifier_state/V090_ENG_1940_03_08_24_PRETURN_MODIFIER_STATE.json (accepted pre-turn snapshot, read-only; dynamic_conditional_state.balance_of_power ABSENT)",
+    "working/v090/preturn_modifier_state/V090_ENG_1940_03_08_24_PRETURN_MODIFIER_STATE_REPORT.md (no ENG-associated entry in the global power_balance set; ABSENT is not a zero balance)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "After exact-SHA CI PASS: tasks[17] (A009).",
+  "notes": "Candidates: only common/bop/*.txt containers whose full brace ancestry is exactly <bop_id> > side > range > modifier with only factory-efficiency keys; identity = BOP ID plus side/range opening lines (side/range id values are not parsed or claimed); a BOP ID declared in more than one file is UNRESOLVED. Reconciliation is ENG-only: NOT_ACTIVE_FOR_ENG_EXACT_BOP_ABSENCE requires balance_of_power presence ABSENT with null value; any other shape (incl. a zero or empty value) leaves all candidates UNRESOLVED. No claim about other countries, BOP owners, thresholds, triggers or execution; scope_country=ENG, generalized_beyond_scope_country=false. Accepted ENG result: 10 of 10 BOP containers are candidates (CZE_bop_army_readiness x2, DEN_balance_of_power x8); all 10 NOT_ACTIVE_FOR_ENG_EXACT_BOP_ABSENCE. Ledger stays null. Task done_when says cursor 8 (pre-reprioritization numbering); actual cursor 16 -> 17. Second chain commit of this invocation.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVxFZ7oRC7WNcPg8V1p",
+    "scheduled_for": "2026-11-29T21:00:00Z",
+    "started_at": "2026-11-29T21:05:26Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/session_015GHZVxFZ7oRC7WNcPg8V1p.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/session_015GHZVxFZ7oRC7WNcPg8V1p.end.json"
+  }
+}
