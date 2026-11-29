@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T22:05:37Z",
+  "run_finished_at": "2026-11-29T22:10:27Z",
+  "starting_commit": "69ec20216c848374cd0ee56689d80f804a1b13dc",
+  "precommit_head": "69ec20216c848374cd0ee56689d80f804a1b13dc",
+  "topic": "A010 Resolve leader and adviser contributor identities",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/source_leader_adviser_identity.py",
+    "working/v090/source_provenance/source_leader_adviser_identity_cli.py",
+    "working/v090/source_provenance/test_source_leader_adviser_identity.py",
+    ".github/workflows/source-contract-v2.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261129T221027Z_A010_leader_adviser_identity.json"
+  ],
+  "tests": [
+    {"name": "exact-SHA CI 69ec202 (starting HEAD): HOI4 repository validation + HOI4 source-contract v2 regression", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "every run step of the updated source-contract-v2 workflow, incl. pytest on its full test list (354 tests incl. 41 new A010 regressions)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "new workflow step executed locally: real pinned-source leader-trait candidates joined to accepted ENG pre-turn characters", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "tools/validate_control_plane.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "tools/verify_imported_seed.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {
+    "checked_head": "69ec20216c848374cd0ee56689d80f804a1b13dc",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Starting HEAD: HOI4 repository validation success; HOI4 source-contract v2 regression success. This commit's exact-SHA CI is checked by the chain/next run."
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (pinned source, read-only, via CI/local pipeline)",
+    "working/v090/preturn_modifier_state/V090_ENG_1940_03_08_24_PRETURN_MODIFIER_STATE.json (accepted pre-turn snapshot, read-only; leaders_advisers_traits: appointed_advisors, referenced_character_records, serialized_ruling_party_leader_refs; active_country_leader is PRESENT_SEMANTICS_UNRESOLVED)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Verify exact-SHA CI of this commit, then tasks[19] (A011).",
+  "notes": "Candidates: only common/country_leader/*.txt containers whose full brace ancestry is exactly leader_traits > <trait_id> with only factory-efficiency keys; other shapes, duplicates, reserved/non-identifier names stay UNRESOLVED; common/characters inline modifiers are listed but never candidates (none exist in pinned source). Save side: appointed advisors joined by exact numeric character ID plus exact slot to one advisor role (idea_token + traits); ruling-party country_leader refs joined by exact ID to country_leader_traits, never assuming the first ref is the active leader (active_leader UNRESOLVED on every leader instance). Statuses: APPOINTED_ADVISOR_TRAIT_MATCH, RULING_PARTY_LEADER_REF_TRAIT_MATCH_ACTIVE_POINTER_UNRESOLVED, or UNRESOLVED (not-found is not read as not-held; trait serialization completeness unattested). activation/applicability UNRESOLVED on every row; ledger null. Accepted ENG result: 49 of 49 country_leader containers are trait candidates; all 8 save character instances (6 appointed advisors, 2 ruling-party leader refs: 12659 Chamberlain, 1391 Churchill) RESOLVED; their serialized traits (air_chief_night_operations_2, army_chief_maneuver_3, backroom_backstabber, british_bulldog, chamberlain_appeaser, navy_chief_maneuver_2, rearmer, silent_workhorse, war_industrialist) contain no lexical factory-efficiency trait candidate, so all 49 rows stay UNRESOLVED (not-found). This does not assert that ENG leaders/advisers contribute zero factory efficiency. Task done_when says cursor 10 (pre-reprioritization numbering); actual cursor 18 -> 19.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVxvG2kSfKAE7YR8Y9a",
+    "scheduled_for": "2026-11-29T22:00:00Z",
+    "started_at": "2026-11-29T22:05:37Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/session_015GHZVxvG2kSfKAE7YR8Y9a.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/session_015GHZVxvG2kSfKAE7YR8Y9a.end.json"
+  }
+}
