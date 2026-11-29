@@ -77,7 +77,7 @@ The route to it comes from the focus-path planner. If no candidate fixes the ide
 
 ### Output formats
 
-All four commands accept `--format text` (the default), `json` (the full tagged report) or `markdown` (tables).
+All the commands accept `--format text` (the default), `json` (the full tagged report) or `markdown` (tables).
 
 ## Country start summary (`country_start.py`)
 
@@ -98,5 +98,25 @@ It summarises a tag's start from `history/countries/<TAG>*.txt` and `history/sta
 - **Fail-closed errors** (CLI exit 2, `FAILED_CLOSED`): no history file for the tag, or an invalid tag or date.
 
 `clausewitz.py` re-joins dates that the owner tokenizer splits (`1939.1` + `.1` → `1939.1.1`) when the fragments are directly adjacent.
+
+## Research-path planner (`tech_index.py`, `tech_path.py`)
+
+```
+python -m tools.approx.tech_index [--tech ID] [--format json|text]
+python -m tools.approx.tech_path --target advanced_machine_tools [--target ...] [--tag ROM] [--date 1936.1.1] [--format text|json|markdown]
+```
+
+`tech_index.py` indexes `common/technologies/*.txt`. For each technology it records `research_cost`, `start_year`, folder, categories, outgoing `path` edges (`leads_to_tech`, `research_cost_coeff`), the reverse edges (`parents`), `XOR` partners (made symmetric in `xor_all`), `dependencies`, `sub_technologies`, and whether `allow` / `allow_branch` are present (their logic is `UNRESOLVED`). A missing or negative `research_cost` is `UNRESOLVED`.
+
+- **Base days** = `research_cost` × `NTechnology.BASE_TECH_COST` (110 in 1.19.2) from `common/defines/00_defines.lua`. This is the duration at one research point per day. Research-speed modifiers, ahead-of-time penalties and bonuses are not applied.
+
+`tech_path.py` computes the prerequisite closure and a dependency-first order for one or more targets.
+
+- **Parents.** The technologies whose `path` leads to a technology are treated as an OR-group: any one parent unlocks it. This is `APPROXIMATED`, and every choice is recorded in `or_choices`. The preference order is: a parent already granted at start, then an option that adds no XOR conflict, then the least closure base days, then the earlier parent in the source.
+- **Dependencies.** `dependencies` entries are ANDed.
+- **With `--tag`.** Technologies granted by the country's unconditional history `set_technology` at `--date` (from `country_start`) are excluded and listed in `excluded_granted`. DLC- or `if`-conditioned grants are `UNRESOLVED`, so they are not excluded.
+- **Days.** `cumulative_base_days` / `total_base_days` are a single-slot sequential sum (`APPROXIMATED`).
+- **XOR.** Conflicts inside the route (or with granted technologies) set the status to `XOR_CONFLICT`. Technologies the route locks out are listed in `locked_out_by_route`.
+- **Fail-closed errors** (CLI exit 2, `FAILED_CLOSED`): unknown technology or tag, a prerequisite cycle, or no resolvable parent.
 
 Tests: `python -m pytest -q tools/approx/tests` (CI workflow `.github/workflows/approx-tools.yml`).

@@ -34,3 +34,5 @@ jobs:
         run: python -m tools.approx.focus_branch --tag ROM --branch communism --format markdown
       - name: Country start smoke run (PLANNING_APPROXIMATION)
         run: python -m tools.approx.country_start --tag ROM
+      - name: Research route smoke run (PLANNING_APPROXIMATION)
+        run: python -m tools.approx.tech_path --target advanced_machine_tools --tag ROM
