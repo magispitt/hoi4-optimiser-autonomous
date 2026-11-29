@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T18:05:29Z",
+  "run_finished_at": "2026-11-29T18:08:38Z",
+  "starting_commit": "db8dea53e92f40b71fef786b3048f96115531331",
+  "precommit_head": "db8dea53e92f40b71fef786b3048f96115531331",
+  "topic": "A004 Classify unconditional versus conditioned active idea rows",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/source_idea_row_condition_class.py",
+    "working/v090/source_provenance/test_source_idea_row_condition_class.py",
+    ".github/workflows/source-contract-v2.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261129T180838Z_A004_idea_row_condition_class.json"
+  ],
+  "tests": [
+    {"name": "exact-SHA CI db8dea5 (starting HEAD): HOI4 repository validation + HOI4 approximation tools", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "pytest -q on the full source-contract-v2 workflow test list (172 tests incl. 29 new A004 regressions)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "repair_chat1_source_contract_schema_v2.py --check; reconcile_chat1_snapshot_to_source_contract_v2.py --check", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "tools/validate_control_plane.py; tools/verify_imported_seed.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "real pinned-source smoke: census -> inventory -> index -> roles -> idea candidates -> accepted ENG activation -> A003 rows -> A004 classes", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {
+    "checked_head": "db8dea53e92f40b71fef786b3048f96115531331",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation run 46272497803 success; approx-tools run 46272497916 success; source-contract v2 NOT_APPLICABLE at starting HEAD (this commit makes it applicable)."
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (pinned source, read-only, local smoke only)",
+    "working/v090/preturn_modifier_state/V090_ENG_1940_03_08_24_PRETURN_MODIFIER_STATE.json (read-only, local smoke only)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "After exact-SHA CI PASS: tasks[13] (A005).",
+  "notes": "Classifier promotes a row to UNCONDITIONAL only when its site ancestry is exactly ideas/<category>/<exact active idea_id>/modifier, no ancestor is a condition/effect/iteration wrapper, the condition-block inventory skipped no oversized file, the file is a scanned .txt, and the inventory records no condition block of any kind anywhere in that exact file (path+SHA; no block extents exist, so any condition in the file keeps the row unresolved). A missing CONDITION_LEXICAL link is never treated as absence of a condition. Everything else is CONDITION_OR_SCOPE_UNRESOLVED with an explicit reason. Real pinned-source smoke: 0 ACTIVE_EXACT_ID_MATCH idea containers (122 inactive, 157 unresolved), so 0 rows classified; condition inventory reports oversized files skipped, so it would be incomplete anyway. Outputs keep source_applicability_proven=false, execution unauthorized, ledger null. Task done_when text says cursor 4 (pre-reprioritization numbering); actual cursor 12 -> 13. No CLI/CI artifact step added (not required by the task).",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVyLGuNP91VwL27biZs",
+    "scheduled_for": "2026-11-29T18:00:00Z",
+    "started_at": "2026-11-29T18:05:29Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/session_015GHZVyLGuNP91VwL27biZs.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/session_015GHZVyLGuNP91VwL27biZs.end.json"
+  }
+}
