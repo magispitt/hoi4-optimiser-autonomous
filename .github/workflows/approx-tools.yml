@@ -1,0 +1,30 @@
+name: HOI4 approximation tools
+
+on:
+  push:
+    branches: [autonomous-dev]
+    paths:
+      - "tools/approx/**"
+      - ".github/workflows/approx-tools.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "tools/approx/**"
+
+permissions:
+  contents: read
+
+jobs:
+  approx-tools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --disable-pip-version-check pytest
+      - name: Run approximation-tool regressions against pinned game files
+        run: python -m pytest -q tools/approx/tests
+      - name: Focus index smoke run (PLANNING_APPROXIMATION)
+        run: python -m tools.approx.focus_index --tag ROM | head -5

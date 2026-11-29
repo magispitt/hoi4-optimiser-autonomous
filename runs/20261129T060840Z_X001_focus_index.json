@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T06:05:31Z",
+  "run_finished_at": "2026-11-29T06:08:40Z",
+  "starting_commit": "1f907ef5aac123c4fc157e744d99997b91804f67",
+  "precommit_head": "1f907ef5aac123c4fc157e744d99997b91804f67",
+  "topic": "X001 Focus-path planner (1/3): focus-tree index, CLI scaffold and approximation CI",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "tools/approx/clausewitz.py",
+    "tools/approx/focus_index.py",
+    "tools/approx/README.md",
+    "tools/approx/tests/test_focus_index.py",
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261129T060840Z_X001_focus_index.json"
+  ],
+  "tests": [
+    {"name": "starting-head HOI4 repository validation", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "python -m pytest -q tools/approx/tests (14 tests, real pinned zip)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "python -m tools.approx.focus_index --tag ROM (text and json)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "tools/validate_control_plane.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {
+    "checked_head": "1f907ef5aac123c4fc157e744d99997b91804f67",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation success for exact starting HEAD; source-contract v2 NOT_APPLICABLE (starting commit touched only AUTOMATION_PROVIDER.md and a receipt). approx-tools workflow result for this commit pending at receipt time."
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (common/national_focus/*.txt, common/defines/00_defines.lua; read-only)",
+    "working/v090/source_provenance/source_semantic_candidates.py (tokenizer, imported unmodified)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "After exact-SHA CI (repository validation + approx-tools) PASS: tasks[4].",
+  "notes": "PLANNING_APPROXIMATION only; never exactness evidence. Pinned 1.19.2: 81 focus files, 67 trees, 607 shared/joint focus blocks; FOCUS_POINT_DAYS=7 read from defines. TSR_lingguang_incident_joint_branch.txt reported malformed (extra closing brace), not skipped. Tree matching lexical tag only; has_dlc/factor/other country conditions listed UNRESOLVED. Cursor 3 -> 4.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "fallback-20261129T060531Z",
+    "scheduled_for": "2026-11-29T06:00:00Z",
+    "started_at": "2026-11-29T06:05:31Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/fallback-20261129T060531Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/fallback-20261129T060531Z.end.json"
+  }
+}
