@@ -148,3 +148,20 @@ python -m tools.approx.construction_table --tag ROM [--date 1936.1.1] [--format 
 - **Defines** (`common/defines/00_defines.lua`): `NProduction` factory speeds (base and powered), per-line caps, `INFRA_MAX_CONSTRUCTION_COST_EFFECT`, the consumer-goods minimum defines, and `NBuildings.MAX_BUILDING_LEVELS` / `MAX_SHARED_SLOTS`, each with its source comment. A missing or conflicting define is UNRESOLVED.
 - **Free shared slots per owned state** (with `--tag`, using the country start summary): category `local_building_slots` (capped at `MAX_SHARED_SLOTS`) minus unconditional state-level buildings with `shares_slots = yes`. `APPROXIMATED`: slot modifiers from technologies, ideas and state modifiers are not applied. A state with an unknown category, or with conditional history blocks carrying building effects, is UNRESOLVED.
 - **Not resolved:** the construction points a civilian factory produces per day (the source gives speed multipliers without the construction mapping), infrastructure's construction-speed effect, and law/idea/technology construction modifiers. These are listed as UNRESOLVED, never invented.
+
+## Construction plan (`construction_plan.py`)
+
+```
+python -m tools.approx.construction_plan --tag ROM --months 24 --policy mil-only
+python -m tools.approx.construction_plan --tag ROM --months 36 --policy civ-first-until 1937.6.1
+python -m tools.approx.construction_plan --tag ROM --months 36 --policy split 0.5 [--cp-per-factory 5] [--consumer-goods 0.3]
+```
+
+A daily-step simulation from the country start (X004), using the construction table (X007). It reports civilian and military factory counts at each month start, and each completion date.
+
+- **Consumer goods:** `ceil(max(MIN_VALUE, MIN_PERCENT × civ, fraction × civ))` factories, using the `NProduction` minimum defines. The fraction is `--consumer-goods`, or else the economy law's consumer-goods modifier (`APPROXIMATED`: it is read as a fraction of civilian factories). If neither is resolved, the plan fails closed.
+- **Output per factory:** `--cp-per-factory`, or else `NProduction.BASE_FACTORY_SPEED` (`APPROXIMATED`: the source does not state the construction mapping; the powered value is noted).
+- **Lines:** available factories fill lines in a fixed order, at most `MAX_CIV_FACTORIES_PER_LINE` per line, one level per line at `base_cost`. Progress beyond the cost on the completion day is discarded. A completed factory joins the pool the next day.
+- **Capacity:** the free shared slots of resolved owned states. The plan reports the date they run out.
+- **Policies:** `civ-first-until <date>`, `mil-only`, or `split <civ ratio>`. A split starts a civilian factory while the civilian share of started projects stays at or below the ratio.
+- **Ignored:** trade and exports, infrastructure, state modifiers, and law, idea and technology construction modifiers. The economy law's other modifiers are listed as UNRESOLVED.

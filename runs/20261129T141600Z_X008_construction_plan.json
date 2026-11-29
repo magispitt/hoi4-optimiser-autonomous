@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T14:05:43Z",
+  "run_finished_at": "2026-11-29T14:16:00Z",
+  "starting_commit": "89ec897bb6c7efc0d20a98db04b5e862d3e1ac5f",
+  "precommit_head": "89a6deb99d81d09c4bfff109a45adf2e3870cb2c",
+  "topic": "X008 Construction planner (2/2): N-month civilian/military factory build-order simulation",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "tools/approx/construction_plan.py",
+    "tools/approx/tests/test_construction_plan.py",
+    "tools/approx/README.md",
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261129T141600Z_X008_construction_plan.json"
+  ],
+  "tests": [
+    {"name": "exact-SHA CI 89a6deb (previous chain commit): HOI4 repository validation + HOI4 approximation tools", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "python -m pytest -q tools/approx/tests (103 tests, real pinned zip)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "tools/validate_control_plane.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "python -m tools.approx.construction_plan --tag ROM --months 24 --policy civ-first-until 1937.1.1", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {
+    "checked_head": "89a6deb99d81d09c4bfff109a45adf2e3870cb2c",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation run 46271471365 success; approx-tools run 46271471252 success; source-contract v2 NOT_APPLICABLE."
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (common/buildings, common/defines NProduction/NBuildings, common/ideas/_economic.txt, history via country_start; read-only)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "After exact-SHA CI PASS: tasks[11] (X009).",
+  "notes": "PLANNING_APPROXIMATION only; never exactness evidence. Output per factory defaults to NProduction.BASE_FACTORY_SPEED (APPROXIMATED, mapping not stated by the source; --cp-per-factory overrides). Consumer-goods fraction: --consumer-goods, else the economy law's consumer_goods_expected_value (civilian_economy 0.35 for ROM, APPROXIMATED, read as a fraction); other economy-law modifiers listed UNRESOLVED and not applied. Hand-computed regression: 16 civ, 2 on consumer goods, 14*4 = 56/day, military factory at day index 128, civilian at 192. Monotonicity checked over 5..59 civilian factories. ROM civ-first-until 1937.1.1 over 24 months: first civilian factory 1937, first military 1937.10 under these simplifications. Cursor 10 -> 11.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVz9CBDfs6yQQPVz81C",
+    "scheduled_for": "2026-11-29T14:00:00Z",
+    "started_at": "2026-11-29T14:05:43Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/session_015GHZVz9CBDfs6yQQPVz81C.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/session_015GHZVz9CBDfs6yQQPVz81C.end.json"
+  }
+}
