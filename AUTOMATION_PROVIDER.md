@@ -32,6 +32,13 @@ Two scheduled tasks share this repository. They never run at the same minute, an
   - **Estimates** are labelled `ESTIMATE`. They are derived from measured throughput (completed tasks per day from receipts and telemetry) and the active cadence, with the stated assumptions and a range for distant items. They are never presented as commitments.
   - **Actual completion** is recorded only with evidence: a date plus the commit SHA, whose exact-SHA CI passed. A milestone or feature counts as complete only when the repository's own status (`PROJECT_STATE.json`, an audit or a certification) says so. Planner judgement alone never marks a feature complete.
   - The timeline is planning information, never HOI4 evidence or project authority.
+- **Planner: usefulness-first ordering (owner decision 2026-11-29).** Refills order work across the exactness track and the planning-approximation track, using the ordering rule in `ROADMAP.md` ("Usefulness-first approximation track"). If `AUTONOMOUS_ATOMIC_QUEUE.json` contains `pending_owner_reprioritization`, the planner's next run makes that one queue-only commit before anything else:
+  - insert the requested approximation-track tasks at the cursor, ahead of the remaining tasks;
+  - keep every existing task unchanged and in its original order after them;
+  - leave the cursor value unchanged, so it points at the first inserted task;
+  - remove the `pending_owner_reprioritization` key.
+  The refill-task semantics of the queue's last entry stay the same.
+  While that key is present, the worker treats the queue as awaiting the planner: no task commit, END notes `AWAITING_PLANNER: reprioritization`. A CI repair is still allowed.
 - Both roles follow every other rule unchanged: expected-HEAD lease, the atomic policy's commit limits (the planner makes at most one project commit), receipts, v0.89 immutability, fail-closed evidence, no self-certification, and no writes to `main`.
 
 **Cadence interpretation (no rule weakened):** policies written for hourly runs count "hourly opportunities/slots" for watchdog and escalation thresholds. These mean *scheduled invocations of the active cadence*, so the same number of opportunities is required before any threshold is met. Wall-clock limits (e.g. "24 hours without advancing") stay as written. Telemetry fields such as `next_hour_boundary` and `ran_over_one_hour` keep their hourly definitions for schema compatibility; at a longer cadence they are stricter, not looser.

@@ -1,0 +1,53 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T03:14:23Z",
+  "run_finished_at": "2026-11-29T03:15:10Z",
+  "starting_commit": "14e633cec1fda46af8f0606eadf588c80251e087",
+  "precommit_head": "14e633cec1fda46af8f0606eadf588c80251e087",
+  "topic": "Roadmap: usefulness-first planning-approximation track; one-time planner reprioritization",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTOMATION_PROVIDER.md",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "ROADMAP.md",
+    "runs/20261129T031510Z_usefulness_first_approximation_track.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head HOI4 repository validation",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "tools/validate_control_plane.py; queue JSON parse",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "14e633cec1fda46af8f0606eadf588c80251e087",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation success; source-contract v2 NOT_APPLICABLE."
+  },
+  "evidence_used": [
+    "PRODUCT_GOAL.md",
+    "AUTONOMOUS_ROADMAP_POLICY.md",
+    "baseline/v089/project/HOI4 basic information.zip (inventory only: 5815 files incl. 82 national_focus files)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED remains fail-closed (unchanged)."
+  ],
+  "next_action": "Planner: consume pending_owner_reprioritization (insert approximation-track tasks at cursor), then update FEATURE_TIMELINE.md on a later run.",
+  "notes": "Owner input under AUTONOMOUS_ROADMAP_POLICY (priority change). PRODUCT_GOAL unchanged (it permits clearly labelled planning approximations). Exactness standards unchanged: approximation outputs are labelled PLANNING_APPROXIMATION and never feed exact owners, evidence or audits. ROADMAP item 3 updated for recovered Chat 3 bytes. Cursor unchanged (3).",
+  "automation_execution": {
+    "automation_id": "owner-session",
+    "run_id": "fallback-20261129T031423Z",
+    "scheduled_for": null,
+    "started_at": "2026-11-29T03:14:23Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/fallback-20261129T031423Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/fallback-20261129T031423Z.end.json"
+  }
+}
