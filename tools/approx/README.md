@@ -52,4 +52,31 @@ It computes the prerequisite route to a target focus, using the index above.
 - **Locked out.** The direct `mutually_exclusive` partners of route focuses, in either direction.
 - **Fail-closed errors** (CLI exit 2, `FAILED_CLOSED`): unknown target, prerequisite cycle, a group with no resolvable option, or an ambiguous tree. Empty prerequisite groups and missing ids are recorded in `unresolved_references`.
 
+## Ideology-branch mode (`focus_branch.py`)
+
+```
+python -m tools.approx.focus_branch --tag ROM --branch communism [--tree ID] [--format json|markdown|text]
+```
+
+Branch mode finds route focuses whose `completion_reward` lexically contains an ideology-changing effect for the requested ideology. Ideology names come from `common/ideologies/*.txt`. An unknown ideology fails closed.
+
+Each candidate names its matched effects (`APPROXIMATED`, lexical only):
+
+- `set_politics.ruling_party` and `start_civil_war.ideology` are **FIXES**.
+- `add_popularity.ideology` and `set_political_party.ideology` are **SUPPORTS**.
+
+An effect nested under `if` / `else_if` / `else` / `random_list` / `random` / `limit` is marked `conditional`; the condition itself is UNRESOLVED. Calls to scripted effects defined in `common/scripted_effects/` are listed in `scripted_effects_not_followed` (UNRESOLVED).
+
+The target is the first routable **FIXES** candidate, ranked by:
+
+1. unconditional before conditional;
+2. then the least base-speed total days;
+3. then focus id.
+
+The route to it comes from the focus-path planner. If no candidate fixes the ideology, the status is `NO_FIXING_CANDIDATE` and the supporting candidates are still listed.
+
+### Output formats
+
+All three commands accept `--format text` (the default), `json` (the full tagged report) or `markdown` (tables).
+
 Tests: `python -m pytest -q tools/approx/tests` (CI workflow `.github/workflows/approx-tools.yml`).

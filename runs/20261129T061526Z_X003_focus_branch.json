@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T06:05:31Z",
+  "run_finished_at": "2026-11-29T06:15:26Z",
+  "starting_commit": "1f907ef5aac123c4fc157e744d99997b91804f67",
+  "precommit_head": "e283893ddd4060e37efda7f2af67c8e2d51172a6",
+  "topic": "X003 Focus-path planner (3/3): ideology-branch targets and JSON/markdown output",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "tools/approx/focus_branch.py",
+    "tools/approx/focus_index.py",
+    "tools/approx/focus_path.py",
+    "tools/approx/tests/test_focus_branch.py",
+    "tools/approx/README.md",
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261129T061526Z_X003_focus_branch.json"
+  ],
+  "tests": [
+    {"name": "exact-SHA CI e283893: HOI4 repository validation + HOI4 approximation tools", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "python -m pytest -q tools/approx/tests (32 tests, real pinned zip)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "tools/validate_control_plane.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {
+    "checked_head": "e283893ddd4060e37efda7f2af67c8e2d51172a6",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation and approx-tools success for previous chain commit; source-contract v2 NOT_APPLICABLE."
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (common/national_focus, common/ideologies, common/scripted_effects, common/defines; read-only)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "After exact-SHA CI PASS: tasks[6].",
+  "notes": "PLANNING_APPROXIMATION only. Ideologies read from common/ideologies/00_ideologies.txt (communism, democratic, fascism, neutrality). Local sweep: ROM communism -> ROUTE (conditional FIXES), GER democratic -> ROUTE, SOV fascism -> ROUTE, USA fascism and ENG communism -> NO_FIXING_CANDIDATE (supporting candidates listed). focus_index.build_index gains keep_raw (unserialised) for reward scanning; markdown output added to index/path/branch CLIs. Cursor 5 -> 6. Third and final chain commit of this invocation.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "fallback-20261129T060531Z",
+    "scheduled_for": "2026-11-29T06:00:00Z",
+    "started_at": "2026-11-29T06:05:31Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/fallback-20261129T060531Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/fallback-20261129T060531Z.end.json"
+  }
+}

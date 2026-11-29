@@ -13,7 +13,7 @@ Route semantics (see README "Focus-path planner" for tie-breaking):
   * available / bypass / allow_branch on route focuses are listed UNRESOLVED;
   * a closure containing a mutually exclusive pair is INFEASIBLE.
 
-CLI:  python -m tools.approx.focus_path --tag ROM --target ROM_join_comintern [--tree ID] [--format json|text]
+CLI:  python -m tools.approx.focus_path --tag ROM --target ROM_join_comintern [--tree ID] [--format json|markdown|text]
 """
 from __future__ import annotations
 
@@ -265,12 +265,36 @@ def _text(r):
     return "\n".join(out)
 
 
+def _markdown(r):
+    out = [f"# {r['tag']}: route to `{r['target']}`", "",
+           f"`{r['classification']}` — not exactness evidence. Tree `{r['tree']['value']}` "
+           f"({r['tree']['status']}). Status: **{r['status']}**.", "",
+           "| # | focus | base days | cumulative days | unresolved conditions |", "|---|---|---|---|---|"]
+    for i, s in enumerate(r["steps"], 1):
+        out.append(f"| {i} | {s['id']} | {s['base_days']['value']} | {s['cumulative_days']['value']} | "
+                   f"{', '.join(s['conditions_unresolved']['value']) or '-'} |")
+    out += ["", f"Total days: {r['total_days']['value']} ({r['total_days']['status']}: base speed, "
+                "no focus-speed modifiers)."]
+    if r["mutually_exclusive_pairs_in_route"]["value"]:
+        out.append(f"Mutually exclusive pairs in route: {r['mutually_exclusive_pairs_in_route']['value']}")
+    for c in r["or_choices"]["value"]:
+        out.append(f"- OR at {c['focus']}: chose {c['chosen']} from {', '.join(c['group'])} (APPROXIMATED)")
+    out.append(f"\nLocked out: {', '.join(r['locked_out']['value']) or '-'}")
+    return "\n".join(out)
+
+
+def render(r, fmt):
+    if fmt == "json":
+        return json.dumps(r, indent=1, sort_keys=True)
+    return _markdown(r) if fmt == "markdown" else _text(r)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="PLANNING_APPROXIMATION focus route planner")
     ap.add_argument("--tag", required=True)
     ap.add_argument("--target", required=True)
     ap.add_argument("--tree", default=None)
-    ap.add_argument("--format", choices=("json", "text"), default="text")
+    ap.add_argument("--format", choices=("json", "markdown", "text"), default="text")
     ap.add_argument("--zip", default=None)
     a = ap.parse_args(argv)
     with open_pinned(a.zip) as zf:
@@ -280,7 +304,7 @@ def main(argv=None):
     except RouteError as e:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(e)}))
         return 2
-    print(json.dumps(r, indent=1, sort_keys=True) if a.format == "json" else _text(r))
+    print(render(r, a.format))
     return 0
 
 

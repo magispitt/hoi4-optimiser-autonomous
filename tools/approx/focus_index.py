@@ -14,7 +14,7 @@ Tree-to-country matching uses only lexical ``tag = X`` assignments inside a tree
 ``country`` block. Every other condition in that block (has_dlc, factor weights,
 NOT/OR logic, ...) is listed as UNRESOLVED and never evaluated.
 
-CLI:  python -m tools.approx.focus_index --tag ROM [--format json|text] [--zip PATH]
+CLI:  python -m tools.approx.focus_index --tag ROM [--format json|markdown|text] [--zip PATH]
 """
 from __future__ import annotations
 
@@ -120,11 +120,12 @@ def _country_conditions(tree_block):
     return tags, unresolved
 
 
-def build_index(zf):
+def build_index(zf, keep_raw=False):
     focus_point_days = read_focus_point_days(zf)
     files = sorted(n for n in zf.namelist()
                    if n.startswith(FOCUS_DIR) and n.endswith(".txt") and not n.endswith("/"))
     trees, shared, malformed = [], [], []
+    raw = {}
     for path in files:
         block, errors = parse_text(read_member(zf, path))
         if errors:
@@ -136,6 +137,8 @@ def build_index(zf):
         def mk(fb, kind):
             f = index_focus(fb["value"], kind, path, constants)
             f["line"] = fb["line"]
+            if keep_raw:
+                raw[(path, fb["line"])] = fb["value"]
             c = f["cost"]["value"]
             f["base_days"] = (tagged(c * focus_point_days, "SOURCE_DERIVED", BASE_DAYS_NOTE)
                               if c is not None else tagged(None, "UNRESOLVED", "cost unresolved"))
@@ -160,7 +163,7 @@ def build_index(zf):
                 })
             elif top["key"] in ("shared_focus", "joint_focus") and isinstance(top["value"], list):
                 shared.append(mk(top, top["key"]))
-    return {
+    index = {
         "classification": CLASSIFICATION,
         "exactness_evidence": False,
         "source": "baseline/v089/project/HOI4 basic information.zip",
@@ -170,6 +173,9 @@ def build_index(zf):
         "trees": trees,
         "shared_focuses": shared,
     }
+    if keep_raw:
+        index["raw_focus_blocks"] = raw  # (file, line) -> parsed focus block; not serialised
+    return index
 
 
 def candidate_trees(index, tag):
@@ -215,15 +221,40 @@ def _text(report):
     return "\n".join(lines)
 
 
+def _markdown(report):
+    out = [f"# Focus trees for {report['tag']}", "", f"`{report['classification']}` — not exactness evidence.", "",
+           f"- focus_point_days: {report['focus_point_days']['value']} (SOURCE_DERIVED)",
+           f"- default trees: {', '.join(report['default_trees']['value'])} (APPROXIMATED fallback)"]
+    if report["malformed_files"]:
+        out.append(f"- malformed files: {', '.join(m['file'] for m in report['malformed_files'])}")
+    for t in report["lexical_tag_matches"]:
+        out += ["", f"## {t['id']} (`{t['file']}`:{t['line']})", "",
+                f"Unresolved country conditions: {len(t['country_conditions_unresolved']['value'])}", "",
+                "| focus | cost | base days | prerequisites | mutually exclusive | unresolved conditions |",
+                "|---|---|---|---|---|---|"]
+        for f in t["focuses"]:
+            pre = " AND ".join("(" + " OR ".join(g) + ")" for g in f["prerequisite_groups"]["value"]) or "-"
+            conds = ",".join(k[4:] for k in ("has_available", "has_bypass", "has_allow_branch") if f[k]["value"])
+            out.append(f"| {f['id']} | {f['cost']['value']} | {f['base_days']['value']} | {pre} | "
+                       f"{', '.join(f['mutually_exclusive']['value']) or '-'} | {conds or '-'} |")
+    return "\n".join(out)
+
+
+def render(report, fmt):
+    if fmt == "json":
+        return json.dumps(report, indent=1, sort_keys=True)
+    return _markdown(report) if fmt == "markdown" else _text(report)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="PLANNING_APPROXIMATION focus-tree index")
     ap.add_argument("--tag", required=True, help="country tag, e.g. ROM")
-    ap.add_argument("--format", choices=("json", "text"), default="text")
+    ap.add_argument("--format", choices=("json", "markdown", "text"), default="text")
     ap.add_argument("--zip", default=None, help="override pinned game-file zip path")
     a = ap.parse_args(argv)
     with open_pinned(a.zip) as zf:
         report = tag_report(build_index(zf), a.tag.upper())
-    print(json.dumps(report, indent=1, sort_keys=True) if a.format == "json" else _text(report))
+    print(render(report, a.format))
     return 0
 
 
