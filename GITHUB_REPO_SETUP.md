@@ -18,4 +18,4 @@ SHA-256:
 
 The earlier seed SHA `434b1389260c23144c62416b109efcfb1fad425998ba8cf39e80dae655cdd50a` is superseded and must not be used.
 
-A connector smoke test successfully created, fetched, and deleted a file on `autonomous-dev`. GitHub Actions control-plane validation has also succeeded.
+A ChatGPT GitHub-connector smoke test successfully created, fetched, and deleted a file on `autonomous-dev`. GitHub Actions control-plane validation has also succeeded.

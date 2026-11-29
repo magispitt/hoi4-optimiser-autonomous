@@ -28,7 +28,7 @@ Proceed to the appropriate audit/development mode.
 Treat these as watchdog conditions:
 - the last 6 completed DEVELOPMENT attempts have median duration below 10 minutes, no concurrency/overlap constraint, and safe same-objective backlog remains (UNDERUTILIZATION);
 - latest `autonomous-dev` CI remains failed across at least 3 hourly opportunities;
-- exact-SHA CI visibility is genuinely unavailable across at least 3 hourly opportunities **after the generic connected GitHub REST fetch route required by `CAPACITY_UTILIZATION_POLICY.md` has itself failed or been permission-denied each time**; empty PR-only helper results do not satisfy this threshold;
+- exact-SHA CI visibility is genuinely unavailable across at least 3 hourly opportunities **after the generic authenticated GitHub REST route required by `CAPACITY_UTILIZATION_POLICY.md` (connector generic fetch or `gh api`) has itself failed or been permission-denied each time**; empty PR-only helper results do not satisfy this threshold;
 - no hourly telemetry START appears for at least 3 expected slots;
 - at least 6 consecutive completed attempts make no safe progress on the same blocker while other safe repository tasks appear available;
 - a START telemetry record remains unmatched for more than 2 hourly slots;
@@ -49,7 +49,7 @@ It may make a narrowly scoped infrastructure/control-plane repair only when mech
 
 If autonomous recovery is impossible, follow `HUMAN_ESCALATION_POLICY.md`.
 
-Do not pause the scheduled automation merely because a specialized/PR-scoped CI helper returns no runs. Self-pausing for CI visibility is permitted only after the genuine generic-GitHub-fetch failure threshold above is met and the user-facing `HOI4 AUTOMATION FAILURE` notice explains the exact failed connector route.
+Do not pause the scheduled automation merely because a specialized/PR-scoped CI helper returns no runs. Self-pausing for CI visibility is permitted only after the genuine generic-GitHub-fetch failure threshold above is met and the user-facing `HOI4 AUTOMATION FAILURE` notice explains the exact failed GitHub route (connector action or command).
 
 ## User-facing behavior
 

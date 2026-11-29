@@ -79,7 +79,7 @@ Rules:
 5. Before another project commit in the same invocation, the previous commit must have completed all applicable required GitHub Actions successfully.
 6. Poll exact-SHA Actions while useful capacity remains; do not automatically defer validation to the next hour.
 7. If the invocation's own intermediate commit fails CI, diagnose and repair it in the same invocation when safe and time permits. The repair remains part of the same objective.
-8. Normally cap at **three project commits per invocation**. Exceed this only for trivial mechanically necessary receipt/control separation where the connector cannot make the desired atomic write; never use extra commits to inflate activity.
+8. Normally cap at **three project commits per invocation**. Exceed this only for trivial mechanically necessary receipt/control separation where the GitHub tool in use cannot make the desired atomic write (a native `git` checkout can always make one atomic multi-file commit); never use extra commits to inflate activity.
 9. Every project commit gets an immutable receipt. For later commits in the same invocation, `starting_commit` remains the invocation start and `precommit_head` records the current moving lease.
 10. If a commit freezes a release candidate or marks `READY_FOR_INDEPENDENT_AUDIT`, stop development for that invocation immediately. Audit still requires a later scheduler invocation.
 
@@ -88,9 +88,9 @@ Rules:
 Do not sacrifice an hourly slot because one GitHub helper cannot see Actions data.
 
 For an exact SHA, exhaust available repository-native routes before calling CI unverified:
-1. **Preferred:** use the connected GitHub connector's generic REST fetch action (`mcp__GitHub__fetch` / the GitHub tool whose description accepts an arbitrary GitHub API URL) with:
+1. **Preferred:** use a generic authenticated GitHub REST route — the GitHub connector's generic REST fetch action (`mcp__GitHub__fetch` / the GitHub tool whose description accepts an arbitrary GitHub API URL), or in a native checkout `gh api "<URL path>"` (e.g. Claude Code; GraphQL may be unavailable there, REST is required) — with:
    `https://api.github.com/repos/magispitt/hoi4-optimiser-autonomous/actions/runs?head_sha=<SHA>&per_page=100`
-2. If needed, use that same GitHub connector generic fetch action on:
+2. If needed, use that same generic REST route on:
    `https://api.github.com/repos/magispitt/hoi4-optimiser-autonomous/actions/runs?branch=autonomous-dev&per_page=100`
    and filter the returned `workflow_runs` locally to the exact `head_sha`.
 3. Use any specialized exact-head workflow-run lookup only as an additional source, not the sole source when it is PR-scoped.
@@ -98,7 +98,7 @@ For an exact SHA, exhaust available repository-native routes before calling CI u
 
 Do **not** route private repository Actions verification through ordinary web search/browser or a networkless container. Do **not** use a PR-only workflow helper or combined commit-status endpoint returning an empty result as evidence that GitHub Actions are unavailable.
 
-If the generic GitHub connector REST fetch succeeds and returns an empty `workflow_runs` array, inspect workflow path/branch filters to determine whether no workflow is applicable. If an applicable required workflow should have run but no run exists, treat that as an infrastructure anomaly, not PASS.
+If the generic GitHub REST route succeeds and returns an empty `workflow_runs` array, inspect workflow path/branch filters to determine whether no workflow is applicable. If an applicable required workflow should have run but no run exists, treat that as an infrastructure anomaly, not PASS.
 
 Determine which workflows are applicable from repository workflow configuration/path filters. PASS requires all applicable required workflows for the exact SHA to have completed successfully.
 

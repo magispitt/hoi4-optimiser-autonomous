@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T01:32:00Z",
+  "run_finished_at": "2026-11-29T01:48:29Z",
+  "starting_commit": "8a3acb0b2c092f8d82a5c0ef06b772b25459bb1d",
+  "precommit_head": "8a3acb0b2c092f8d82a5c0ef06b772b25459bb1d",
+  "topic": "Owner-authorized control-plane migration: provider-neutral scheduler wording, Claude provider notes, CLAUDE.md",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTOMATION_PROVIDER.md",
+    "AUTOMATION_TELEMETRY.md",
+    "AUTONOMOUS_WATCHDOG_POLICY.md",
+    "BULK_IMPORT_CHECKLIST.md",
+    "CAPACITY_UTILIZATION_POLICY.md",
+    "CLAUDE.md",
+    "GITHUB_REPO_SETUP.md",
+    "SCHEDULED_WORKER_ENTRYPOINT.md",
+    "runs/2026-11-29T014800Z_provider_neutral_migration.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head HOI4 repository validation",
+      "status": "PASS",
+      "environment": "GitHub Actions",
+      "details": "Exact starting HEAD 8a3acb0 push run success."
+    },
+    {
+      "name": "starting-head HOI4 source-contract v2 regression",
+      "status": "PASS",
+      "environment": "GitHub Actions",
+      "details": "Exact starting HEAD 8a3acb0 push run success."
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "tools/verify_imported_seed.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "IMPORTED_SEED_OK checked=81 overlays=7"
+    },
+    {
+      "name": "control-plane.yml focused v0.90/v0.89 pytest barriers",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "118 passed, 1 skipped, 1 deselected (same -k filter as workflow)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "8a3acb0b2c092f8d82a5c0ef06b772b25459bb1d",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Both applicable workflows completed success for exact starting HEAD (gh api actions/runs?head_sha). New HEAD CI pending at commit time."
+  },
+  "evidence_used": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "SCHEDULED_AUTOMATION_PROMPT.txt",
+    "SCHEDULED_WORKER_ENTRYPOINT.md",
+    "CAPACITY_UTILIZATION_POLICY.md",
+    "AUTONOMOUS_WATCHDOG_POLICY.md",
+    "AUTOMATION_TELEMETRY.md"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED remains fail-closed (unchanged)."
+  ],
+  "next_action": "Next scheduled run: verify this commit's CI, then execute queue task A003 (cursor 2) unchanged.",
+  "notes": "Interactive owner-authorized migration from the paused ChatGPT automation to a Claude cloud scheduled task. Wording only: every gate (exact-SHA CI, expected-HEAD lease, telemetry START/END and overlap abort, one-task atomic queue, independent audit separation, no main writes, v0.89 immutability, fail-closed evidence) is unchanged; connector-specific routes now name the equivalent native git / gh api routes. Queue cursor not advanced; no mechanic, evidence or test changed. Immutable historical receipts left as written."
+}

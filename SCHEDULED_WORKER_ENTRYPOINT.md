@@ -1,18 +1,18 @@
 # SCHEDULED WORKER ENTRYPOINT
 
-This is the compact startup path for hourly automation `6b02613f21c08191b64c708d0b108b97`.
+This is the compact startup path for the single active scheduled automation recorded in `AUTOMATION_PROVIDER.md`, whichever AI provider runs it (the former ChatGPT automation ID was `6b02613f21c08191b64c708d0b108b97`).
 
 The full repository policies remain binding, but **do not re-read every policy file on every invocation**. Read this file first. Re-open a referenced policy only when the current mode/task actually needs its details or when that policy changed since the previous project receipt.
 
 ## Fast startup
 
-Use the smallest safe number of connector calls. **Reading state is not completion. Do not return after startup.**
+Use the smallest safe number of GitHub tool calls (connector calls, or `git`/`gh api` commands in a native checkout). **Reading state is not completion. Do not return after startup.**
 
 1. Read current `autonomous-dev` HEAD and store it as `starting_commit` / `lease_head`.
 2. Best-effort read the latest START/END telemetry and write this invocation's START telemetry early. Telemetry is important instrumentation, but a transient telemetry read/write problem must not consume the whole invocation. Branch safety is enforced independently by non-forced expected-HEAD writes against `lease_head`.
-3. Verify exact-starting-HEAD CI using the connected GitHub generic REST fetch route:
+3. Verify exact-starting-HEAD CI using a generic authenticated GitHub REST route (the connector's generic REST fetch, or `gh api` in a native checkout; see `CAPACITY_UTILIZATION_POLICY.md`):
    `https://api.github.com/repos/magispitt/hoi4-optimiser-autonomous/actions/runs?head_sha=<SHA>&per_page=100`
-   If that exact query is unexpectedly empty, fetch branch runs and filter locally to the SHA. Do not substitute PR-only helpers, ordinary web, or container networking.
+   If that exact query is unexpectedly empty, fetch branch runs and filter locally to the SHA. Do not substitute PR-only helpers, ordinary web search/browsing, or unauthenticated or networkless container requests.
 4. Read only:
    - `PROJECT_STATE.json`;
    - `OPEN_ISSUES.json`;
@@ -39,7 +39,7 @@ A scheduler invocation must **not** end merely because it:
 For DEVELOPMENT, continue until at least one of these is true:
 1. **PROGRESS_COMMITTED:** at least one coherent project commit was made and the continuation rules say further same-objective work should stop for a concrete reason;
 2. **REAL_BOUNDARY:** after substantive implementation/analysis, a specific evidence, audit/release, concurrency, or human boundary prevents safe mutation;
-3. **PERSISTENT_TOOL_FAILURE_THIS_RUN:** a required connector/tool operation failed, was retried once through the appropriate route, and no safe alternative path exists.
+3. **PERSISTENT_TOOL_FAILURE_THIS_RUN:** a required GitHub connector/tool/command operation failed, was retried once through the appropriate route, and no safe alternative path exists.
 
 A run that only says “next invocation should implement X” when X is implementable now is invalid. Implement X now.
 
@@ -53,10 +53,10 @@ Do not spend the invocation repeatedly proving facts already established by an u
 
 ## Transient tool/protocol failure
 
-A **single** invocation that cannot complete startup because of a transient connector/tool/platform error is not a persistent HOI4 automation failure.
+A **single** invocation that cannot complete startup because of a transient connector/tool/command/platform error is not a persistent HOI4 automation failure.
 
 When possible:
-- retry the failed connector route once;
+- retry the failed tool route (connector call, `git` or `gh api` command) once;
 - use a repository-native alternative when one exists;
 - create START/END telemetry if the telemetry branch is writable;
 - make no unsafe project mutation;

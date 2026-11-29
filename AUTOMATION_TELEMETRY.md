@@ -1,6 +1,6 @@
 # AUTOMATION TELEMETRY PROTOCOL
 
-Automation ID: `6b02613f21c08191b64c708d0b108b97`
+Automation ID: the active scheduler's identifier recorded in `AUTOMATION_PROVIDER.md` (ChatGPT era: `6b02613f21c08191b64c708d0b108b97`)
 
 Development branch: `autonomous-dev`  
 Telemetry branch: `automation-telemetry`
@@ -11,7 +11,7 @@ The telemetry branch is operational instrumentation only. It never supplies HOI4
 
 At the very beginning of every scheduled attempt:
 
-1. Use the Automations task state for this automation ID to obtain the current run's scheduler metadata when available: run ID, `scheduled_for`, and actual `started_at`.
+1. Use the active scheduler's own run metadata for this automation (e.g. ChatGPT Automations task state, or the Claude scheduled-task trigger/session identity) to obtain the current run's scheduler metadata when available: run ID, `scheduled_for`, and actual `started_at`.
 2. If scheduler metadata is unavailable, use a fallback run ID of `fallback-<UTC-start-timestamp>`, set `scheduled_for` to the current hourly slot if it can be established safely, and explain the fallback in `notes`.
 3. Read `autonomous-dev` HEAD as `project_start_head`.
 4. On `automation-telemetry`, find the chronologically latest prior START record from today or yesterday and its matching END record.

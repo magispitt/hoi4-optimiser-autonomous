@@ -19,6 +19,6 @@ Use GitHub Desktop or ordinary Git on your computer.
 6. Review the resulting changes. Expected large additions include `baseline/`, `evidence/`, `working/`, `workspace/`, `archive/`, and `bootstrap/original_seed_control/`.
 7. Commit the import to `autonomous-dev` and push it.
 8. Do not merge it to `main` yet.
-9. Tell ChatGPT the push is complete. ChatGPT will verify the remote hashes/CI and run one manual autonomous dry run before enabling the six-hour schedule.
+9. Tell the active AI provider (see `AUTOMATION_PROVIDER.md`) the push is complete. It will verify the remote hashes/CI and run one manual autonomous dry run before enabling the schedule. (This import was completed in 2026-11 with ChatGPT; `PROJECT_STATE.json` on `autonomous-dev` records `full_seed_payload_in_github: true`.)
 
 All current seed files are under GitHub's 100 MiB per-file hard limit, so ordinary Git is sufficient. Do not add Git LFS unless a later artifact actually requires it.
