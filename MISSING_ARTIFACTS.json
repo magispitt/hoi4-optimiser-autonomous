@@ -4,8 +4,16 @@
     {
       "name": "CHAT3_HOI4_1_19_2_FACTORY_SOURCE_UNIVERSE_NOT_RELEASE.zip",
       "reported_sha256": "b8e2ac34cc87bfb859a676dfbf1417c7e7c61fc95dbef2663909dbb39c48cebd",
-      "status": "NOT_ATTACHED_TO_HUB_AT_SEED_BUILD",
-      "rule": "Do not claim its code/catalogues are installed. Recover exact bytes or deterministically rebuild and hash-verify them."
+      "status": "RECOVERED_EXACT_BYTES",
+      "rule": "Do not claim its code/catalogues are installed. Recover exact bytes or deterministically rebuild and hash-verify them.",
+      "recovered": {
+        "date": "2026-11-29",
+        "supplied_by": "repository owner (upload to Claude session)",
+        "path": "evidence/recovered_artifacts/CHAT3_HOI4_1_19_2_FACTORY_SOURCE_UNIVERSE_NOT_RELEASE.zip",
+        "sha256_verified": true,
+        "recovery_gate": "working/v090/source_provenance/verify_source_universe_recovery.py on the unpacked ZIP: BYTE_VERIFIED_DIAGNOSTIC_PAYLOAD, 19/19 VERIFIED",
+        "still_applies": "Bytes recovered only. Its code/catalogues are not installed, not executed by the project, and are not mechanics or provenance proof; integrate only through fail-closed tasks."
+      }
     }
   ]
 }

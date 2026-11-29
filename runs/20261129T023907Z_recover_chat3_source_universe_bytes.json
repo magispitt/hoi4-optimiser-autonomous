@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T02:38:23Z",
+  "run_finished_at": "2026-11-29T02:39:07Z",
+  "starting_commit": "6c0d1596dfb8bf2ecd2f06e4cc1660c67838a8ae",
+  "precommit_head": "6c0d1596dfb8bf2ecd2f06e4cc1660c67838a8ae",
+  "topic": "Recover exact bytes of the missing Chat 3 source-universe diagnostic ZIP (owner-supplied)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "MISSING_ARTIFACTS.json",
+    "OPEN_ISSUES.json",
+    "PROJECT_STATE.json",
+    "evidence/recovered_artifacts/CHAT3_HOI4_1_19_2_FACTORY_SOURCE_UNIVERSE_NOT_RELEASE.zip",
+    "runs/20261129T023907Z_recover_chat3_source_universe_bytes.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head HOI4 repository validation",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "outer ZIP SHA-256 equals MISSING_ARTIFACTS.reported_sha256",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "b8e2ac34cc87bfb859a676dfbf1417c7e7c61fc95dbef2663909dbb39c48cebd"
+    },
+    {
+      "name": "verify_source_universe_recovery.py on unpacked ZIP",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "BYTE_VERIFIED_DIAGNOSTIC_PAYLOAD; 19/19 VERIFIED against SOURCE_UNIVERSE_FILES_CHANGED_AND_SHA256.json; ZIP testzip clean; no path traversal; payload code not executed"
+    },
+    {
+      "name": "tools/validate_control_plane.py + verify_imported_seed.py + control-plane pytest barriers",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "CONTROL_PLANE_OK; IMPORTED_SEED_OK checked=81 overlays=7; 118 passed, 1 skipped, 1 deselected"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "6c0d1596dfb8bf2ecd2f06e4cc1660c67838a8ae",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation success for exact starting HEAD; source-contract v2 NOT_APPLICABLE."
+  },
+  "evidence_used": [
+    "MISSING_ARTIFACTS.json",
+    "working/v090/source_provenance/SOURCE_UNIVERSE_FILES_CHANGED_AND_SHA256.json",
+    "working/v090/source_provenance/verify_source_universe_recovery.py"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED remains fail-closed; recovered catalogues are diagnostics, not proof."
+  ],
+  "next_action": "Planner: queue a CI recovery-gate check of the committed ZIP and fail-closed integration tasks for the resolver/catalogues. Worker: queue task A004.",
+  "notes": "Owner-supplied exact bytes; SEED-MISSING-CHAT3-SOURCE-UNIVERSE moved to BYTES_RECOVERED_INTEGRATION_PENDING. No code from the payload installed or executed; no mechanic, v0.89 or exactness change; queue cursor unchanged.",
+  "automation_execution": {
+    "automation_id": "owner-session",
+    "run_id": "fallback-20261129T023823Z",
+    "scheduled_for": null,
+    "started_at": "2026-11-29T02:38:23Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/fallback-20261129T023823Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/fallback-20261129T023823Z.end.json"
+  }
+}
