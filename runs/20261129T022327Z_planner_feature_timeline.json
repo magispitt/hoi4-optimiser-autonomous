@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T02:20:27Z",
+  "run_finished_at": "2026-11-29T02:23:27Z",
+  "starting_commit": "fd689b85193f9cad8a7b37aecd336d5e2234de81",
+  "precommit_head": "fd689b85193f9cad8a7b37aecd336d5e2234de81",
+  "topic": "Planner: create FEATURE_TIMELINE.md (estimated vs actual delivery timeline)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": ["FEATURE_TIMELINE.md", "runs/20261129T022327Z_planner_feature_timeline.json"],
+  "tests": [
+    {"name": "starting-head HOI4 repository validation", "status": "PASS", "environment": "GitHub Actions", "details": "run 46215252428 success at fd689b8; source-contract v2 NOT_APPLICABLE (path filter)."},
+    {"name": "tools/validate_control_plane.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "receipt JSON Schema validation (RUN_RECEIPT_SCHEMA.json)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {
+    "checked_head": "fd689b85193f9cad8a7b37aecd336d5e2234de81",
+    "status": "PASS",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/46215252428",
+    "details": "HOI4 repository validation success at exact starting SHA; source-contract v2 not applicable."
+  },
+  "evidence_used": ["AUTOMATION_PROVIDER.md", "PRODUCT_GOAL.md", "ROADMAP.md", "PROJECT_STATE.json", "AUTONOMOUS_ATOMIC_QUEUE.json", "runs/", "automation-telemetry telemetry/attempts END records", "GitHub Actions exact-SHA runs for 71ac77f, 8a3acb0, 09b501a, d35a218, e8f5648"],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": ["FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED remains fail-closed (unchanged)."],
+  "next_action": "Worker: queue task A004 (cursor 3). Planner: update timeline after the next queue task completes or a refill occurs.",
+  "notes": "Planner option (b): tasks[cursor]=A004 is not a queue-refill task and FEATURE_TIMELINE.md was missing. Docs-only; queue cursor unchanged; no code, evidence, product goal or exactness standard changed. Actuals recorded only for A001-A003 (exact-SHA CI success, cursor past them). Roadmap item 1 and bootstrap left without actuals because their exact-SHA CI was not fully passing / not found. All other dates labelled ESTIMATE with assumptions.",
+  "automation_execution": {
+    "automation_id": "trig_01WSGzeErnP3qAhNzpWovbt7",
+    "run_id": "session_015GHZVztJWFHVTifsRmKUDA",
+    "scheduled_for": null,
+    "started_at": "2026-11-29T02:20:27Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/session_015GHZVztJWFHVTifsRmKUDA.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/session_015GHZVztJWFHVTifsRmKUDA.end.json"
+  }
+}
