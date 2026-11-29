@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T02:15:21Z",
+  "run_finished_at": "2026-11-29T02:15:46Z",
+  "starting_commit": "baa9b15c91895bcf68c1ee26b7435d010941f4b6",
+  "precommit_head": "baa9b15c91895bcf68c1ee26b7435d010941f4b6",
+  "topic": "Control plane: worker (Sonnet) / planner (Opus) scheduled-task roles",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTOMATION_PROVIDER.md",
+    "runs/20261129T021546Z_worker_planner_roles.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head HOI4 repository validation",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "baa9b15c91895bcf68c1ee26b7435d010941f4b6",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation success; source-contract v2 NOT_APPLICABLE (docs-only commit)."
+  },
+  "evidence_used": [
+    "ATOMIC_HOURLY_DEVELOPMENT_POLICY.md",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "AUTOMATION_TELEMETRY.md"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED remains fail-closed (unchanged)."
+  ],
+  "next_action": "Worker: verify this commit's CI, then queue task A004 (cursor 3).",
+  "notes": "Owner-authorized docs-only change; assigns queue-refill tasks to the Opus planner. No queue, mechanic or evidence change.",
+  "automation_execution": {
+    "automation_id": "owner-session",
+    "run_id": "fallback-20261129T021521Z",
+    "scheduled_for": null,
+    "started_at": "2026-11-29T02:15:21Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/fallback-20261129T021521Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/fallback-20261129T021521Z.end.json"
+  }
+}

@@ -8,9 +8,26 @@ This file records **which** scheduler runs this repository and the provider-spec
 |---|---|
 | Provider | Claude (Anthropic) — cloud scheduled task, Claude Code environment |
 | Automation ID | `trig_01Nxo12TXL9z1As9xKnfs1bB` (Claude scheduled task "HOI4 optimiser — scheduled atomic task", created 2026-11-29T02:01Z; automatic approval). The server may start minute-00 runs a few minutes late. |
-| Cadence | Every 6 hours at minute 00, America/Regina (UTC−06:00, no DST): 00:00, 06:00, 12:00, 18:00. The owner intends to move to hourly once usage is understood. |
+| Cadence | Worker: every 6 hours at minute 00, America/Regina (UTC−06:00, no DST): 00:00, 06:00, 12:00, 18:00. Planner: daily at 03:00. The owner may raise the worker's frequency once usage is understood. |
 | Active since | 2026-11-28 (owner-authorized migration) |
 | Single scheduler | Exactly one scheduler may run this repository. The former ChatGPT automation `6b02613f21c08191b64c708d0b108b97` is paused and must stay off while another provider is active. |
+
+## Scheduled task roles (owner decision 2026-11-28)
+
+Two scheduled tasks share this repository. They never run at the same minute, and the START-telemetry overlap check (`AUTOMATION_TELEMETRY.md`) still aborts any attempt that overlaps another. Between them they execute the queue exactly as `ATOMIC_HOURLY_DEVELOPMENT_POLICY.md` defines. The only change is **which** task executes a queue-refill task.
+
+| Role | Scheduled task | Model | Does |
+|---|---|---|---|
+| **Worker** | `trig_01Nxo12TXL9z1As9xKnfs1bB` "HOI4 optimiser — scheduled atomic task" | Claude Sonnet | Every normal invocation: starting-CI gate, then exactly one atomic queued task or one CI repair, per the atomic policy. |
+| **Planner** | "HOI4 optimiser — queue planner" (ID recorded below when created) | Claude Opus | Only queue-refill tasks. |
+
+**Queue-refill task:** a task whose title begins "Refill the atomic queue" (currently `A013`).
+
+- **Worker at a queue-refill task:** make no project commit and do not advance the cursor. Write START and END telemetry, with END `outcome: "NO_SAFE_PROGRESS"` and notes `AWAITING_PLANNER: <task id>`. This is an expected wait, not a blocker: it does not count toward watchdog or escalation thresholds.
+- **Planner:** write START telemetry and apply the overlap check as usual, then:
+  - If `tasks[cursor]` is **not** a queue-refill task, or starting-HEAD CI is not PASS, make no commit and write END with `outcome: "NO_SAFE_PROGRESS"` and notes `PLANNER_IDLE` or the CI state. The planner never repairs CI or implements code: those stay with the worker.
+  - Otherwise, execute the refill task exactly as the atomic policy's "Queue exhaustion" rule and the task's own objective define, in one queue-only commit. Append 6–12 small, evidence-honest tasks, each sized for one worker run. Then append one new queue-refill task as the final entry, so the cycle continues. Advance the cursor by exactly one. Product goal, exactness standards and existing tasks are unchanged.
+- Both roles follow every other rule unchanged: expected-HEAD lease, one project commit at most, receipts, v0.89 immutability, fail-closed evidence, no self-certification, and no writes to `main`.
 
 **Cadence interpretation (no rule weakened):** policies written for hourly runs count "hourly opportunities/slots" for watchdog and escalation thresholds. These mean *scheduled invocations of the active cadence*, so the same number of opportunities is required before any threshold is met. Wall-clock limits (e.g. "24 hours without advancing") stay as written. Telemetry fields such as `next_hour_boundary` and `ran_over_one_hour` keep their hourly definitions for schema compatibility; at a longer cadence they are stricter, not looser.
 
