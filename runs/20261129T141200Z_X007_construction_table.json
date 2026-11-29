@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T14:05:43Z",
+  "run_finished_at": "2026-11-29T14:12:00Z",
+  "starting_commit": "89ec897bb6c7efc0d20a98db04b5e862d3e1ac5f",
+  "precommit_head": "89ec897bb6c7efc0d20a98db04b5e862d3e1ac5f",
+  "topic": "X007 Construction planner (1/2): building cost and capacity table",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "tools/approx/construction_table.py",
+    "tools/approx/tests/test_construction_table.py",
+    "tools/approx/README.md",
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261129T141200Z_X007_construction_table.json"
+  ],
+  "tests": [
+    {"name": "exact-SHA CI 89ec897 (starting HEAD): HOI4 repository validation + HOI4 approximation tools", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "python -m pytest -q tools/approx/tests (88 tests, real pinned zip)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "tools/validate_control_plane.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "python -m tools.approx.construction_table --tag ROM / --tag XXX (exit 2 FAILED_CLOSED)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {
+    "checked_head": "89ec897bb6c7efc0d20a98db04b5e862d3e1ac5f",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation run 46252084919 success; approx-tools run 46252084934 success; source-contract v2 NOT_APPLICABLE."
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (common/buildings, common/state_category, common/defines NProduction/NBuildings, history via country_start; read-only)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "After exact-SHA CI PASS: tasks[10] (X008).",
+  "notes": "PLANNING_APPROXIMATION only; never exactness evidence. industrial_complex base_cost 10800, arms_factory 7200, dockyard 6400 (shares_slots, state_max 20); NProduction BASE_FACTORY_SPEED 4 / _MIL 3.5, POWERED 5 / 4.5, MAX_CIV_FACTORIES_PER_LINE 15, consumer-goods minimums 1 and 0.1; NBuildings.MAX_SHARED_SLOTS 25. The construction-points-per-civilian-factory mapping is not stated by the source and is reported UNRESOLVED (X008 must take it as a named input). ROM 1936.1.1: 20 free shared slots over 9 owned states (APPROXIMATED, slot modifiers not applied). Cursor 9 -> 10.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVz9CBDfs6yQQPVz81C",
+    "scheduled_for": "2026-11-29T14:00:00Z",
+    "started_at": "2026-11-29T14:05:43Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/session_015GHZVz9CBDfs6yQQPVz81C.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/session_015GHZVz9CBDfs6yQQPVz81C.end.json"
+  }
+}

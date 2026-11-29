@@ -136,3 +136,15 @@ It schedules the route across N parallel research slots from `--start` (default 
   Here y is the number of years before 1 January of the technology's `start_year`. Without ahead-of-time research both bounds equal the base-day schedule, and more slots never finish later than one slot.
 
 Tests: `python -m pytest -q tools/approx/tests` (CI workflow `.github/workflows/approx-tools.yml`).
+
+## Construction table (`construction_table.py`)
+
+```
+python -m tools.approx.construction_table                    # building/define table only
+python -m tools.approx.construction_table --tag ROM [--date 1936.1.1] [--format json|markdown|text]
+```
+
+- **Buildings** (`common/buildings/*.txt`): per building `base_cost`, `base_cost_conversion`, `per_level_extra_cost`, `per_controlled_building_extra_cost`, `level_cap` (`state_max`, `province_max`, `shares_slots`, `group_by`, `exclusive_with`) and flags, all `SOURCE_DERIVED`. `dlc_allowed` is listed as UNRESOLVED.
+- **Defines** (`common/defines/00_defines.lua`): `NProduction` factory speeds (base and powered), per-line caps, `INFRA_MAX_CONSTRUCTION_COST_EFFECT`, the consumer-goods minimum defines, and `NBuildings.MAX_BUILDING_LEVELS` / `MAX_SHARED_SLOTS`, each with its source comment. A missing or conflicting define is UNRESOLVED.
+- **Free shared slots per owned state** (with `--tag`, using the country start summary): category `local_building_slots` (capped at `MAX_SHARED_SLOTS`) minus unconditional state-level buildings with `shares_slots = yes`. `APPROXIMATED`: slot modifiers from technologies, ideas and state modifiers are not applied. A state with an unknown category, or with conditional history blocks carrying building effects, is UNRESOLVED.
+- **Not resolved:** the construction points a civilian factory produces per day (the source gives speed multipliers without the construction mapping), infrastructure's construction-speed effect, and law/idea/technology construction modifiers. These are listed as UNRESOLVED, never invented.
