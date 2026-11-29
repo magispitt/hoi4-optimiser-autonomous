@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T04:03:00Z",
+  "run_finished_at": "2026-11-29T04:03:03Z",
+  "starting_commit": "135e2f9f05eba9d018eaccddd1c2be4b086cc5ae",
+  "precommit_head": "135e2f9f05eba9d018eaccddd1c2be4b086cc5ae",
+  "topic": "Control plane: worker and planner scheduled on the hour",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTOMATION_PROVIDER.md",
+    "runs/20261129T040303Z_cadence_on_the_hour.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head HOI4 repository validation",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "135e2f9f05eba9d018eaccddd1c2be4b086cc5ae",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation success for exact starting HEAD."
+  },
+  "evidence_used": [
+    "AUTOMATION_PROVIDER.md"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker ~00:00: chain from X001 (focus-path planner).",
+  "notes": "Owner request; docs-only cadence record. Cursor unchanged (3, X001).",
+  "automation_execution": {
+    "automation_id": "owner-session",
+    "run_id": "fallback-20261129T040300Z",
+    "scheduled_for": null,
+    "started_at": "2026-11-29T04:03:00Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/fallback-20261129T040300Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/fallback-20261129T040300Z.end.json"
+  }
+}
