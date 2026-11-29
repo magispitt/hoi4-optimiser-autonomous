@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T09:02:24Z",
+  "run_finished_at": "2026-11-29T09:05:18Z",
+  "starting_commit": "8842bf13508877321d52c9cab805cdae8c7da77a",
+  "precommit_head": "8842bf13508877321d52c9cab805cdae8c7da77a",
+  "topic": "Planner: update FEATURE_TIMELINE.md for both tracks (reprioritization, cadence change, X001-X003 completion)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": ["FEATURE_TIMELINE.md", "runs/20261129T090518Z_planner_feature_timeline_update.json"],
+  "tests": [
+    {"name": "starting-head exact-SHA CI", "status": "PASS", "environment": "GitHub Actions", "details": "HOI4 repository validation run 46232663646 success and HOI4 approximation tools run 46232663657 success at 8842bf1."},
+    {"name": "tools/validate_control_plane.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "receipt JSON Schema validation (RUN_RECEIPT_SCHEMA.json)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "first-estimate immutability check (old vs new FEATURE_TIMELINE.md first-estimate columns)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {
+    "checked_head": "8842bf13508877321d52c9cab805cdae8c7da77a",
+    "status": "PASS",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/46232663646",
+    "details": "Both workflows success at the exact starting SHA."
+  },
+  "evidence_used": ["AUTOMATION_PROVIDER.md", "PRODUCT_GOAL.md", "ROADMAP.md", "PROJECT_STATE.json", "AUTONOMOUS_ATOMIC_QUEUE.json", "runs/", "automation-telemetry telemetry/attempts/2026-11-29 END records", "scheduler listing (worker CRON_TZ=America/Regina 0 0,4,8,12,16,20; planner 0 3)", "GitHub Actions exact-SHA runs for af19093, e283893, 8842bf1, 49ea3f4"],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": ["FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED remains fail-closed (unchanged)."],
+  "next_action": "Worker: queue task X004 (cursor 6). Planner: refill when the cursor reaches A013; otherwise update the timeline after further tasks complete.",
+  "notes": "Planner option (b): no pending_owner_reprioritization; tasks[6]=X004 is not a queue-refill task; FEATURE_TIMELINE.md was out of date (refill/reprioritization and X001-X003 completed since its recorded HEAD fd689b8). Docs-only; queue cursor unchanged; no code, evidence, product goal or exactness standard changed. First estimates unchanged (checked programmatically); X rows added with first estimates set now; actuals only for X001-X003 with exact-SHA CI success and cursor past them. Throughput basis: one Claude-era scheduled worker chain (3 tasks, n=1) plus cadence; ranges stated.",
+  "automation_execution": {
+    "automation_id": "trig_01WSGzeErnP3qAhNzpWovbt7",
+    "run_id": "session_015GHZVzwCtfQ7cJaE5joagB",
+    "scheduled_for": "2026-11-29T09:00:00Z",
+    "started_at": "2026-11-29T09:02:24Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/session_015GHZVzwCtfQ7cJaE5joagB.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/session_015GHZVzwCtfQ7cJaE5joagB.end.json"
+  }
+}
