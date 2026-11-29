@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T03:57:59Z",
+  "run_finished_at": "2026-11-29T04:00:57Z",
+  "starting_commit": "53629a36ee3e8f9596f7c8debf059650242bb6c8",
+  "precommit_head": "53629a36ee3e8f9596f7c8debf059650242bb6c8",
+  "topic": "Planner (a0): consume pending_owner_reprioritization; insert approximation-track tasks X001-X009 at cursor",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261129T040057Z_planner_approximation_reprioritization.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head HOI4 repository validation",
+      "status": "PASS",
+      "environment": "GitHub Actions",
+      "details": "completed/success at exact SHA 53629a3; source-contract v2 NOT_APPLICABLE (path filter)."
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "queue invariants: existing 13 tasks byte-identical (sorted-key JSON) and in original order after inserted tasks; cursor unchanged at 3; pending key removed; ids unique",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "53629a36ee3e8f9596f7c8debf059650242bb6c8",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "HOI4 repository validation success at exact starting SHA."
+  },
+  "evidence_used": [
+    "AUTOMATION_PROVIDER.md (Scheduled task roles; usefulness-first planner rule)",
+    "ROADMAP.md (Usefulness-first approximation track)",
+    "AUTONOMOUS_ATOMIC_QUEUE.json pending_owner_reprioritization",
+    "baseline/v089/project/HOI4 basic information.zip (inventory only: 81 national_focus, 13 technologies, 2 buildings files, history/countries 364, history/states 1081; 00_defines.lua FOCUS_POINT_DAYS=7, BASE_RESEARCH_SLOTS=2, BASE_FACTORY_SPEED=4, BASE_FACTORY_SPEED_MIL=3.5 observed by lexical read)",
+    "working/v090/source_provenance/source_semantic_candidates.py (existing tokenizer to reuse)",
+    ".github/workflows/control-plane.yml (fixed pytest list; hence a new path-filtered approx workflow in X001)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED remains fail-closed (unchanged)."
+  ],
+  "next_action": "Worker: queue task X001 (cursor 3). Planner: update FEATURE_TIMELINE.md on its next run (reprioritization changed the queue).",
+  "notes": "Order by usefulness/effort: focus-path planner first as the owner instructed and because it is the single most-asked planning question with the smallest source surface (one directory, one define); split into index+CI (X001), route (X002), ideology branch/output (X003) to keep each 15-25 min and testable. Country start summary (X004) next: cheap, directly useful, and a dependency of research (start techs) and construction (start factories). Research index/route (X005) then slot schedule (X006). Construction table (X007) then simulation (X008), higher effort and more approximation. Opening-years combiner (X009) last as it depends on all. Candidate 6 (save-state summary for arbitrary saves) deferred to a later refill: higher effort and limited save-format evidence. Exactness track A004-A012 and refill A013 follow unchanged; nothing in the approximation track blocks or is blocked by them. Note: existing tasks' done_when texts state pre-insertion cursor targets (e.g. A004 'advances to 4'); they were kept unchanged as instructed, so their effective rule is 'advance the cursor by exactly one' (A004 now at index 12, A013 at index 21). Product goal and exactness standards unchanged.",
+  "automation_execution": {
+    "automation_id": "trig_01WSGzeErnP3qAhNzpWovbt7",
+    "run_id": "session_015GHZVyMFvunzrh1RpqwQPy",
+    "scheduled_for": null,
+    "started_at": "2026-11-29T03:57:59Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/session_015GHZVyMFvunzrh1RpqwQPy.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/session_015GHZVyMFvunzrh1RpqwQPy.end.json"
+  }
+}
