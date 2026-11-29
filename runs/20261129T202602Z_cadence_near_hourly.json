@@ -1,0 +1,52 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T20:25:42Z",
+  "run_finished_at": "2026-11-29T20:26:02Z",
+  "starting_commit": "fa0830f3ed040b162bc624b48f607a6396434fe6",
+  "precommit_head": "fa0830f3ed040b162bc624b48f607a6396434fe6",
+  "topic": "Control plane: near-hourly worker, planner every 8 hours",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTOMATION_PROVIDER.md",
+    "runs/20261129T202602Z_cadence_near_hourly.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head HOI4 repository validation",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "starting-head HOI4 source-contract v2 regression",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "fa0830f3ed040b162bc624b48f607a6396434fe6",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "All applicable workflows success for exact starting HEAD."
+  },
+  "evidence_used": [
+    "AUTOMATION_PROVIDER.md"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker 16:00: chain from A007.",
+  "notes": "Owner request to raise pace toward weekly usage capacity. Docs-only; cursor unchanged (15, A007).",
+  "automation_execution": {
+    "automation_id": "owner-session",
+    "run_id": "fallback-20261129T202542Z",
+    "scheduled_for": null,
+    "started_at": "2026-11-29T20:25:42Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/fallback-20261129T202542Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/fallback-20261129T202542Z.end.json"
+  }
+}
