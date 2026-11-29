@@ -164,14 +164,39 @@ def plan(index, targets, granted=()):
     }
 
 
-def granted_technologies(zf, tag, date):
+def country_context(zf, tag, date):
+    """(granted techs, conditional set_technology blocks, research slots tagged) from country_start."""
     from tools.approx.country_start import CountryStartError, build_summary
     try:
         rep = build_summary(zf, tag, date)
     except CountryStartError as exc:
         raise TechPathError(str(exc)) from exc
-    return rep["technologies"]["value"], [u for u in rep["unresolved_country_blocks"]
-                                          if "set_technology" in u.get("effects", [])]
+    cond = [u for u in rep["unresolved_country_blocks"] if "set_technology" in u.get("effects", [])]
+    slots = rep["scalars"].get("set_research_slots")
+    cond_slots = [u for u in rep["unresolved_country_blocks"] if "set_research_slots" in u.get("effects", [])
+                  or "add_research_slot" in u.get("effects", [])]
+    return rep["technologies"]["value"], cond, slots, cond_slots
+
+
+def granted_technologies(zf, tag, date):
+    granted, cond, _, _ = country_context(zf, tag, date)
+    return granted, cond
+
+
+def resolve_slots(index, user_slots, country_slots, cond_slots):
+    if user_slots is not None:
+        return tagged(user_slots, "APPROXIMATED", "user-supplied --slots value")
+    if country_slots is not None and country_slots.get("status") == "SOURCE_DERIVED" \
+            and isinstance(country_slots["value"], int) and not cond_slots:
+        return tagged(country_slots["value"], "SOURCE_DERIVED",
+                      f"country history set_research_slots ({country_slots['file']}:{country_slots['line']})")
+    base = index["defines"]["BASE_RESEARCH_SLOTS"]
+    if base["status"] != "SOURCE_DERIVED":
+        raise TechPathError("research slots unresolved: pass --slots")
+    note = "NCountry.BASE_RESEARCH_SLOTS"
+    if cond_slots:
+        note += "; conditional slot changes in country history are UNRESOLVED and not applied"
+    return tagged(base["value"], "SOURCE_DERIVED", note)
 
 
 def render_text(rep):
@@ -192,6 +217,16 @@ def render_text(rep):
         L.append(f"  locked out by route (XOR): {rep['locked_out_by_route']}")
     for u in rep["unresolved_conditions"]:
         L.append(f"  UNRESOLVED conditions on {u['id']}: {u['value']}")
+    sc = rep.get("schedule")
+    if sc:
+        L.append(f"  schedule: {sc['slots']} slots [{rep['research_slots']['status']}] from {sc['start']} "
+                 "(list scheduling APPROXIMATED; no research-speed bonuses; ahead-of-time penalty "
+                 "form UNRESOLVED, lower/upper bounds)")
+        for lo, up in zip(sc["lower"]["rows"], sc["upper"]["rows"]):
+            L.append(f"    {lo['id']:<40} slot {lo['slot']} start {lo['start']:<10} complete "
+                     f"{lo['complete']} .. {up['complete']} (ahead {lo['years_ahead_at_start']:.2f} y)")
+        L.append(f"  completion: {sc['lower']['completion_date']} (lower, {sc['lower']['total_days']} d) .. "
+                 f"{sc['upper']['completion_date']} (upper, {sc['upper']['total_days']} d)")
     return "\n".join(L)
 
 
@@ -211,17 +246,26 @@ def main(argv=None):
     ap.add_argument("--target", action="append", required=True)
     ap.add_argument("--tag")
     ap.add_argument("--date", default="1936.1.1")
+    ap.add_argument("--slots", type=int, default=None,
+                    help="research slots (default: tag's set_research_slots, else NCountry.BASE_RESEARCH_SLOTS)")
+    ap.add_argument("--start", default=None, help="schedule start date YYYY.M.D (enables slot schedule)")
     ap.add_argument("--format", choices=("text", "json", "markdown"), default="text")
     ap.add_argument("--zip", default=None)
     a = ap.parse_args(argv)
+    from tools.approx.tech_schedule import ScheduleError, schedule
     try:
         with open_pinned(a.zip) as zf:
             index = build_index(zf)
-            granted, cond = ([], [])
+            granted, cond, cslots, cond_slots = ([], [], None, [])
             if a.tag:
-                granted, cond = granted_technologies(zf, a.tag.upper(), a.date)
+                granted, cond, cslots, cond_slots = country_context(zf, a.tag.upper(), a.date)
             rep = plan(index, a.target, granted)
-    except TechPathError as exc:
+            if a.start is not None or a.slots is not None:
+                n = resolve_slots(index, a.slots, cslots, cond_slots)
+                rep["research_slots"] = n
+                rep["schedule"] = schedule(index, [r["id"] for r in rep["route"]], granted, n["value"],
+                                           a.start or a.date)
+    except (TechPathError, ScheduleError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2
     if a.tag:

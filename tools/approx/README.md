@@ -117,6 +117,22 @@ python -m tools.approx.tech_path --target advanced_machine_tools [--target ...] 
 - **With `--tag`.** Technologies granted by the country's unconditional history `set_technology` at `--date` (from `country_start`) are excluded and listed in `excluded_granted`. DLC- or `if`-conditioned grants are `UNRESOLVED`, so they are not excluded.
 - **Days.** `cumulative_base_days` / `total_base_days` are a single-slot sequential sum (`APPROXIMATED`).
 - **XOR.** Conflicts inside the route (or with granted technologies) set the status to `XOR_CONFLICT`. Technologies the route locks out are listed in `locked_out_by_route`.
-- **Fail-closed errors** (CLI exit 2, `FAILED_CLOSED`): unknown technology or tag, a prerequisite cycle, or no resolvable parent.
+- **Fail-closed errors** (CLI exit 2, `FAILED_CLOSED`): unknown technology or tag, a prerequisite cycle, no resolvable parent, an invalid `--start` date or `--slots` < 1.
+
+### Research-slot schedule (`tech_schedule.py`, via `tech_path --slots/--start`)
+
+```
+python -m tools.approx.tech_path --target advanced_machine_tools --tag ROM --start 1936.1.1 [--slots N]
+```
+
+It schedules the route across N parallel research slots from `--start` (default `--date`).
+
+- **Slots.** `--slots` if given (`APPROXIMATED`, user value). Otherwise the tag's unconditional history `set_research_slots` (`SOURCE_DERIVED`). Otherwise `NCountry.BASE_RESEARCH_SLOTS` (`SOURCE_DERIVED`, 2 in 1.19.2). Conditional slot changes are `UNRESOLVED` and not applied.
+- **Heuristic** (`APPROXIMATED`). List scheduling: route order, each technology onto the earliest-free slot, starting once its in-route dependencies and one parent are complete. Calendar years are 365 days. No research-speed bonuses are applied; they are reported as `UNRESOLVED`.
+- **Ahead-of-time penalty.** F = `NTechnology.BASE_YEAR_AHEAD_PENALTY_FACTOR` (2) and `BASE_TECH_COST` is "multiplied with tech cost and ahead of time penalties". The source does not state the time measure, so the penalty is `UNRESOLVED` and two bounds are reported:
+  - **lower:** progress per day = 1 / (1 + F·y(t)), with y re-evaluated continuously;
+  - **upper:** duration = base days × (1 + F·⌈y(start)⌉), fixed at start. The start may wait for a year boundary when that finishes earlier.
+
+  Here y is the number of years before 1 January of the technology's `start_year`. Without ahead-of-time research both bounds equal the base-day schedule, and more slots never finish later than one slot.
 
 Tests: `python -m pytest -q tools/approx/tests` (CI workflow `.github/workflows/approx-tools.yml`).

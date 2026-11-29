@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T10:05:30Z",
+  "run_finished_at": "2026-11-29T10:24:00Z",
+  "starting_commit": "546b604a92d78c0642c58411253fa38a6f5aba0b",
+  "precommit_head": "95dcdc57f2ab5c119d3e33c4707d39ca93c1cb84",
+  "topic": "X006 Research-path planner (2/2): research slots schedule with ahead-of-time penalty",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "tools/approx/tech_schedule.py",
+    "tools/approx/tech_path.py",
+    "tools/approx/tech_index.py",
+    "tools/approx/tests/test_tech_schedule.py",
+    "tools/approx/README.md",
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261129T102400Z_X006_tech_schedule.json"
+  ],
+  "tests": [
+    {"name": "exact-SHA CI 95dcdc5 (previous chain commit): HOI4 repository validation + HOI4 approximation tools", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "python -m pytest -q tools/approx/tests (67 tests, real pinned zip)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "tools/validate_control_plane.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {
+    "checked_head": "95dcdc57f2ab5c119d3e33c4707d39ca93c1cb84",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation run 46251750024 success; approx-tools run 46251750019 success; source-contract v2 NOT_APPLICABLE."
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (common/technologies, common/defines NTechnology/NCountry, history/countries via country_start; read-only)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "After exact-SHA CI PASS: tasks[9] (X007).",
+  "notes": "PLANNING_APPROXIMATION only; never exactness evidence. Slots: --slots (APPROXIMATED) else unconditional set_research_slots (ROM 3, SOURCE_DERIVED) else NCountry.BASE_RESEARCH_SLOTS (2; tech_index now reads it from NCountry, where it is defined, instead of reporting it UNRESOLVED). Ahead-of-time penalty: F = NTechnology.BASE_YEAR_AHEAD_PENALTY_FACTOR = 2; the source does not state the time measure, so the penalty is UNRESOLVED and lower (continuous) / upper (ceil years fixed at start, optional wait) bounds are both reported. ROM advanced_machine_tools from 1936.1.1 on 3 slots: 1013.1-1315 days vs 550 base days. Research-speed bonuses omitted and stated UNRESOLVED. Cursor 8 -> 9. Third and final chain commit of this invocation.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVyUp75Xgcx1U5esdzj",
+    "scheduled_for": "2026-11-29T10:00:00Z",
+    "started_at": "2026-11-29T10:05:30Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/session_015GHZVyUp75Xgcx1U5esdzj.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/session_015GHZVyUp75Xgcx1U5esdzj.end.json"
+  }
+}

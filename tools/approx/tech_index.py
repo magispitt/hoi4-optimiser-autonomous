@@ -45,24 +45,28 @@ def _num(s):
     return int(v) if v.is_integer() else v
 
 
-def read_technology_defines(zf):
-    """NTechnology defines used by the planners: BASE_TECH_COST, BASE_YEAR_AHEAD_PENALTY_FACTOR,
-    BASE_RESEARCH_SLOTS (first occurrence inside the NTechnology block)."""
-    text = read_member(zf, DEFINES)
-    m = re.search(r"\bNTechnology\s*=\s*\{(.*?)\n\}", text, re.S)
+def _define(text, block, key):
+    m = re.search(r"\b" + block + r"\s*=\s*\{(.*?)\n\}", text, re.S)
     if not m:
-        raise ValueError("NTechnology block not found in " + DEFINES)
+        return tagged(None, "UNRESOLVED", f"{block} block not found in {DEFINES}")
     body = re.sub(r"--[^\n]*", "", m.group(1))
-    out = {}
-    for key in ("BASE_TECH_COST", "BASE_YEAR_AHEAD_PENALTY_FACTOR", "BASE_RESEARCH_SLOTS"):
-        vals = re.findall(r"\b" + key + r"\s*=\s*([0-9.]+)", body)
-        if not vals:
-            out[key] = tagged(None, "UNRESOLVED", f"NTechnology.{key} not found in {DEFINES}")
-        elif len(set(vals)) > 1:
-            out[key] = tagged(None, "UNRESOLVED", f"NTechnology.{key} defined with conflicting values {vals}")
-        else:
-            out[key] = tagged(_num(vals[0]), "SOURCE_DERIVED", f"{DEFINES} NTechnology.{key}")
-    return out
+    vals = re.findall(r"\b" + key + r"\s*=\s*([0-9.]+)", body)
+    if not vals:
+        return tagged(None, "UNRESOLVED", f"{block}.{key} not found in {DEFINES}")
+    if len(set(vals)) > 1:
+        return tagged(None, "UNRESOLVED", f"{block}.{key} defined with conflicting values {vals}")
+    return tagged(_num(vals[0]), "SOURCE_DERIVED", f"{DEFINES} {block}.{key}")
+
+
+def read_technology_defines(zf):
+    """Defines used by the planners: NTechnology.BASE_TECH_COST,
+    NTechnology.BASE_YEAR_AHEAD_PENALTY_FACTOR and NCountry.BASE_RESEARCH_SLOTS."""
+    text = read_member(zf, DEFINES)
+    if not re.search(r"\bNTechnology\s*=\s*\{", text):
+        raise ValueError("NTechnology block not found in " + DEFINES)
+    return {"BASE_TECH_COST": _define(text, "NTechnology", "BASE_TECH_COST"),
+            "BASE_YEAR_AHEAD_PENALTY_FACTOR": _define(text, "NTechnology", "BASE_YEAR_AHEAD_PENALTY_FACTOR"),
+            "BASE_RESEARCH_SLOTS": _define(text, "NCountry", "BASE_RESEARCH_SLOTS")}
 
 
 def _bare_items(block):
