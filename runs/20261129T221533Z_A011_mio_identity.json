@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T22:05:37Z",
+  "run_finished_at": "2026-11-29T22:15:33Z",
+  "starting_commit": "69ec20216c848374cd0ee56689d80f804a1b13dc",
+  "precommit_head": "d3030ac776b643501f3091681d7ad2b4240fdbad",
+  "topic": "A011 Resolve MIO contributor identities without selection inference",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/source_mio_identity.py",
+    "working/v090/source_provenance/source_mio_identity_cli.py",
+    "working/v090/source_provenance/test_source_mio_identity.py",
+    ".github/workflows/source-contract-v2.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261129T221533Z_A011_mio_identity.json"
+  ],
+  "tests": [
+    {"name": "exact-SHA CI d3030ac (previous chain commit A010): HOI4 repository validation + HOI4 source-contract v2 regression", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "every run step of the updated source-contract-v2 workflow, incl. pytest on its full test list (377 tests incl. 23 new A011 regressions)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "new workflow step executed locally: pinned-source MIO scan joined to accepted ENG pre-turn organizations", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "tools/validate_control_plane.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "tools/verify_imported_seed.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {
+    "checked_head": "d3030ac776b643501f3091681d7ad2b4240fdbad",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "A010 commit: HOI4 repository validation success; HOI4 source-contract v2 regression success."
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (pinned source, read-only; common/military_industrial_organization/organizations/*.txt and policies/*.txt scanned directly)",
+    "working/v090/preturn_modifier_state/V090_ENG_1940_03_08_24_PRETURN_MODIFIER_STATE.json (accepted pre-turn snapshot, read-only; mio_industrial_manufacturer_state: all_serialized_organizations from ENG.production.industrial_organisations, line_to_manufacturer_binding; selected_policies and initial_traits serialized ABSENT)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Verify exact-SHA CI of this commit, then tasks[20] (A012 coverage matrix).",
+  "notes": "Finding: MIO efficiency bonuses use line-scoped production_bonus keys production_efficiency_gain_factor / production_efficiency_cap_factor, which the country-wide factory-efficiency lexical census (production_factory_*) does not cover, so this diagnostic scans the pinned MIO source directly with a small comment/string-aware brace parser. Candidates: trait/add_trait with exactly one identifier token, initial_trait, and policies, whose production_bonus (incl. nested same_as_mio) carries those keys; trait tokens are scoped per organization block (generic templates reuse tokens) and resolved through exact include chains; any other efficiency-key position (e.g. DEN override_trait, mio_policy_land_heavy_gantry_cranes equipment_bonus sub-blocks), duplicate names/tokens and the unparseable BRA_organization.txt (unbalanced braces) stay UNRESOLVED and are listed. Save join: org textual identity -> exactly one source block; lines attached only when numeric manufacturer ID and textual identity agree. Accepted ENG result: 119 source candidates (104 trait, 12 initial_trait, 3 policy); all 16 ENG organizations source-BOUND; 53 instances: 8 UNLOCKED_TRAIT_EXACT_MATCH (orgs 31, 37, 38, 41 x2, 43 x2, 45; tokens adaptable_chassis, selectional_construction, narrow_build, advanced_barrel_forging, mass_rifle_production, gun_mass_production, joint_stock_scheme) bound to lines 12/1630, 364, 16, 9, 10/706, 11; 45 UNRESOLVED (21 trait tokens not in unlocked list, completeness unattested; 3 initial traits, serialization absent; 12 allowed efficiency policies, selected-policy serialization absent, never read as not selected; 9 unresolved source sites). An unlocked match is identity only: equipment-type limits, line application and magnitudes are not evaluated; activation/applicability UNRESOLVED; ledger null. Task done_when says cursor 11 (pre-reprioritization numbering); actual cursor 19 -> 20. Second chain commit of this invocation.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVxvG2kSfKAE7YR8Y9a",
+    "scheduled_for": "2026-11-29T22:00:00Z",
+    "started_at": "2026-11-29T22:05:37Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/session_015GHZVxvG2kSfKAE7YR8Y9a.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/session_015GHZVxvG2kSfKAE7YR8Y9a.end.json"
+  }
+}
