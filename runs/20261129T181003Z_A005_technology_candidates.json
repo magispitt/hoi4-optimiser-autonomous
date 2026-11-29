@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T18:05:29Z",
+  "run_finished_at": "2026-11-29T18:10:03Z",
+  "starting_commit": "db8dea53e92f40b71fef786b3048f96115531331",
+  "precommit_head": "f6249d7eb2d611e7c528a620fcb4038572ed48f9",
+  "topic": "A005 Identify technology contributor candidates",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/source_technology_contributor_candidates.py",
+    "working/v090/source_provenance/source_technology_contributor_candidates_cli.py",
+    "working/v090/source_provenance/test_source_technology_contributor_candidates.py",
+    ".github/workflows/source-contract-v2.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261129T181003Z_A005_technology_candidates.json"
+  ],
+  "tests": [
+    {"name": "exact-SHA CI f6249d7 (previous chain commit A004): HOI4 repository validation + HOI4 source-contract v2 regression", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "pytest on the full source-contract-v2 workflow test list (193 tests incl. 21 new A005 regressions)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "new workflow step executed locally against real pinned-source role diagnostics (11 of 11 technology containers are candidates)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {
+    "checked_head": "f6249d7eb2d611e7c528a620fcb4038572ed48f9",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation run 46293536226 success; source-contract v2 run 46293536185 success."
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (pinned source, read-only, via CI/local pipeline)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "After exact-SHA CI PASS: tasks[14] (A006).",
+  "notes": "A technology candidate requires complete brace ancestry exactly technologies/<identifier technology_id>, only factory-efficiency keys, a .txt file under common/technologies, and a unique ID across the pinned source (duplicates become DUPLICATE_TECHNOLOGY_ID, no identity). Deeper nesting (on_research_complete, modifier, conditions) and unnamed scopes stay unresolved. Real pinned source: 11 candidates (basic/improved/advanced_machine_tools, assembly_line_production, flexible_line, streamlined_line, dispersed_industry..dispersed_industry5). No completion, ownership, DLC or execution inferred; ledger null. CLI + CI artifact step added. Task done_when says cursor 5 (pre-reprioritization numbering); actual cursor 13 -> 14.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVyLGuNP91VwL27biZs",
+    "scheduled_for": "2026-11-29T18:00:00Z",
+    "started_at": "2026-11-29T18:05:29Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/session_015GHZVyLGuNP91VwL27biZs.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/session_015GHZVyLGuNP91VwL27biZs.end.json"
+  }
+}
