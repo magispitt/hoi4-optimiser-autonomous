@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T22:05:37Z",
+  "run_finished_at": "2026-11-29T22:18:30Z",
+  "starting_commit": "69ec20216c848374cd0ee56689d80f804a1b13dc",
+  "precommit_head": "2b8d514a88397f96f30607770a38512fa8aa2c6e",
+  "topic": "A012 Assemble contributor-resolution coverage matrix",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/source_contributor_coverage_matrix.py",
+    "working/v090/source_provenance/source_contributor_coverage_matrix_cli.py",
+    "working/v090/source_provenance/test_source_contributor_coverage_matrix.py",
+    ".github/workflows/source-contract-v2.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261129T221830Z_A012_contributor_coverage_matrix.json"
+  ],
+  "tests": [
+    {"name": "exact-SHA CI 2b8d514 (previous chain commit A011): HOI4 repository validation + HOI4 source-contract v2 regression", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "every run step of the updated source-contract-v2 workflow, incl. pytest on its full test list (395 tests incl. 18 new A012 regressions)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "new workflow step executed locally: coverage matrix assembled from the real pipeline diagnostics", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "tools/validate_control_plane.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "tools/verify_imported_seed.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {
+    "checked_head": "2b8d514a88397f96f30607770a38512fa8aa2c6e",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "A011 commit: HOI4 repository validation run 46316788226 success; HOI4 source-contract v2 regression run 46316788236 success."
+  },
+  "evidence_used": [
+    "Outputs of the committed non-authoritative diagnostics (idea save activation, technology save completion, dynamic-modifier presence, BOP presence, decision identity, leader/adviser identity, MIO identity), regenerated deterministically from the pinned source zip and the accepted pre-turn snapshot (sha256 6f043919...) by the source-contract-v2 workflow"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "tasks[21] is A013 (queue refill) for the planner; the coverage matrix is its input.",
+  "notes": "Matrix categories record presence resolution only, by a fixed whitelist over each owning diagnostic's own status: idea ACTIVE_EXACT_ID_MATCH / technology COMPLETED_EXACT_ID_MATCH -> RESOLVED_ACTIVE; idea INACTIVE_EXACT_ID_ABSENT, technology NOT_COMPLETED_EXACT_ID_ABSENT, dynamic-modifier and BOP exact absences -> RESOLVED_INACTIVE; every other status (incl. decision/leader/MIO identity matches whose timing/activation is unresolved, unknown statuses, containers missing from their diagnostic, and domains with no diagnostic) -> UNRESOLVED. Applicability stays UNRESOLVED on every instance; RESOLVED_ACTIVE is not applicability. Accepted ENG result: 332 instances = 6 RESOLVED_ACTIVE (completed industry technologies) + 208 RESOLVED_INACTIVE + 118 UNRESOLVED. UNRESOLVED by domain: country_leader 49, MIO 53 (incl. 8 unlocked-trait identity matches), decisions 7, ideas 3 (unresolved scope), common/modifiers 5 and common/national_focus 1 (no contributor diagnostic yet). Component matrix (country containers): cap 3/136/48, gain 0/125/30, start 3/53/11 (active/inactive/unresolved); MIO line-scoped cap 26 and gain 34 unresolved, 9 unresolved MIO source sites unclassified. all_required_contributors_resolved=false; real_root_factory_efficiency_execution=FAIL_CLOSED; ledger null. Task done_when says cursor 12 (pre-reprioritization numbering); actual cursor 20 -> 21. Third and final chain commit of this invocation.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVxvG2kSfKAE7YR8Y9a",
+    "scheduled_for": "2026-11-29T22:00:00Z",
+    "started_at": "2026-11-29T22:05:37Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/session_015GHZVxvG2kSfKAE7YR8Y9a.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/session_015GHZVxvG2kSfKAE7YR8Y9a.end.json"
+  }
+}
