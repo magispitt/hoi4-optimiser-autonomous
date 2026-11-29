@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T06:05:31Z",
+  "run_finished_at": "2026-11-29T06:12:35Z",
+  "starting_commit": "1f907ef5aac123c4fc157e744d99997b91804f67",
+  "precommit_head": "af1909344c8e425324d4d47cc71f13c26ce910d3",
+  "topic": "X002 Focus-path planner (2/3): prerequisite route to a target focus with cumulative days",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "tools/approx/focus_path.py",
+    "tools/approx/tests/test_focus_path.py",
+    "tools/approx/README.md",
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261129T061235Z_X002_focus_path.json"
+  ],
+  "tests": [
+    {"name": "exact-SHA CI af19093: HOI4 repository validation + HOI4 approximation tools", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "python -m pytest -q tools/approx/tests (25 tests, real pinned zip)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "python -m tools.approx.focus_path --tag ROM --target ROM_join_comintern", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "tools/validate_control_plane.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {
+    "checked_head": "af1909344c8e425324d4d47cc71f13c26ce910d3",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation and approx-tools success for previous chain commit; source-contract v2 NOT_APPLICABLE."
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (common/national_focus/*.txt, common/defines/00_defines.lua; read-only via tools/approx/focus_index.py)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "After exact-SHA CI PASS: tasks[5].",
+  "notes": "PLANNING_APPROXIMATION only. Diagnostic sweep (local): every focus of GER, SOV, ITA, JAP, ENG and french_focus routes without fail-closed errors after bounded exclusion search; greedy OR choice and base-speed days tagged APPROXIMATED; available/bypass/allow_branch listed UNRESOLVED. Cursor 4 -> 5.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "fallback-20261129T060531Z",
+    "scheduled_for": "2026-11-29T06:00:00Z",
+    "started_at": "2026-11-29T06:05:31Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/fallback-20261129T060531Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/fallback-20261129T060531Z.end.json"
+  }
+}

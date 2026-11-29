@@ -28,3 +28,5 @@ jobs:
         run: python -m pytest -q tools/approx/tests
       - name: Focus index smoke run (PLANNING_APPROXIMATION)
         run: python -m tools.approx.focus_index --tag ROM | head -5
+      - name: Focus route smoke run (PLANNING_APPROXIMATION)
+        run: python -m tools.approx.focus_path --tag ROM --target ROM_join_comintern

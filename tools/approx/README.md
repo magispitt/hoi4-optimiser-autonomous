@@ -29,4 +29,27 @@ Malformed or unparseable files are reported in `malformed_files`, never silently
 
 Tokenising reuses `working/v090/source_provenance/source_semantic_candidates.py` by import, unmodified. `clausewitz.py` protects quoted strings and builds the nested structure.
 
+## Focus-path planner (`focus_path.py`)
+
+```
+python -m tools.approx.focus_path --tag ROM --target ROM_join_comintern
+python -m tools.approx.focus_path --tag FRA --tree french_focus --target <focus_id> --format json
+```
+
+It computes the prerequisite route to a target focus, using the index above.
+
+- **Tree selection.** The planner uses the lexically matched tree for the tag. If several trees match, it keeps the ones that contain the target. If that still leaves more than one, it stops with `AMBIGUOUS_TREE`; pass `--tree` to choose. If no tree matches, the `default = yes` tree is used and tagged `APPROXIMATED`.
+- **Shared and joint focuses.** A shared or joint focus is attached to the tree when the tree references it (`shared_focus = X`), or when one of its prerequisites is already in the tree. This is a fixed point.
+- **Closure.** Prerequisite groups are ANDed. For each OR-group the planner picks one option. The choice is `APPROXIMATED` (greedy), and every alternative is recorded in `or_choices`.
+- **OR-group tie-breaking** (deterministic):
+  1. an option that adds no mutually exclusive pair;
+  2. then the least total base days of the option's own closure;
+  3. then the earlier option in the source.
+- **Exclusion search.** The greedy closure may contain a mutually exclusive pair. The planner then runs a breadth-first re-plan, excluding one focus of each such pair, with at most 64 re-plans. The feasible plan with the least total days wins; ties go to the sorted exclusion list. If no feasible plan is found, the route is `INFEASIBLE`, and the pairs are listed.
+- **Order.** Dependencies come first, one focus at a time. Ties are broken by (source file, source line, id).
+- **Days.** `cumulative_days` / `total_days` are `APPROXIMATED`: base speed only, with no focus-speed modifiers.
+- **Conditions.** `available` / `bypass` / `allow_branch` on route focuses are listed as `UNRESOLVED`. They are neither assumed met nor failed.
+- **Locked out.** The direct `mutually_exclusive` partners of route focuses, in either direction.
+- **Fail-closed errors** (CLI exit 2, `FAILED_CLOSED`): unknown target, prerequisite cycle, a group with no resolvable option, or an ambiguous tree. Empty prerequisite groups and missing ids are recorded in `unresolved_references`.
+
 Tests: `python -m pytest -q tools/approx/tests` (CI workflow `.github/workflows/approx-tools.yml`).
