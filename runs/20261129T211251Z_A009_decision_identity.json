@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T21:05:26Z",
+  "run_finished_at": "2026-11-29T21:12:51Z",
+  "starting_commit": "c21502085c28ebbbf5b894ac616d75957247e2b7",
+  "precommit_head": "ea556e07df2a90d3e86d2d819300af5d4b593369",
+  "topic": "A009 Resolve decision contributor identity candidates",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/source_decision_identity.py",
+    "working/v090/source_provenance/source_decision_identity_cli.py",
+    "working/v090/source_provenance/test_source_decision_identity.py",
+    ".github/workflows/source-contract-v2.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261129T211251Z_A009_decision_identity.json"
+  ],
+  "tests": [
+    {"name": "exact-SHA CI ea556e0 (previous chain commit A008): HOI4 repository validation + HOI4 source-contract v2 regression", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "pytest on the full source-contract-v2 workflow test list (313 tests incl. 34 new A009 regressions)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "new workflow step executed locally: real pinned-source decision candidates joined to accepted ENG pre-turn decision_status", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "tools/validate_control_plane.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {
+    "checked_head": "ea556e07df2a90d3e86d2d819300af5d4b593369",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation run 46310682815 success; source-contract v2 run 46310682772 success."
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (pinned source, read-only, via CI/local pipeline)",
+    "working/v090/preturn_modifier_state/V090_ENG_1940_03_08_24_PRETURN_MODIFIER_STATE.json (accepted pre-turn snapshot, read-only; dynamic_conditional_state.decision_status from ENG.decision_status)",
+    "working/v090/preturn_modifier_state/extract_v090_preturn_modifier_state.py (decision_status copied from converted ENG JSON; no completeness attestation, so not-found is not read as not-taken)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Next invocation: verify exact-SHA CI of this commit, then tasks[18] (A010).",
+  "notes": "Candidates: only common/decisions/*.txt (excluding categories/) containers whose full brace ancestry is exactly <category> > <decision_id> > modifier with only factory-efficiency keys; duplicates, targeted_modifier, effect/condition nesting, reserved/non-identifier names stay UNRESOLVED. Join: SERIALIZED_EXACT_ID_MATCH lists every matching serialized field (decisions_taken and the decision of decision_to_remove / decision_to_re_enable / active_targeted_decision / random_item, single or list); not-found is UNRESOLVED (EXACT_ID_NOT_FOUND_SERIALIZATION_COMPLETENESS_UNATTESTED) because decision_status completeness is not attested. timing_semantics and effect_persistence are UNRESOLVED on every row. Accepted ENG result: 7 of 7 decision containers are candidates (5 NOR, 1 SWE, 1 SWI); none appears in serialized ENG decision_status, so all 7 UNRESOLVED. Serialized ENG decisions_taken (give_refuge_ger, give_refuge_ita, war_bonds, ENG_utilize_home_guard_in_factories) contain no lexical decision-modifier factory-efficiency candidate; any factory-efficiency effect they carry would arrive through another mechanism and is not inferred here. Ledger stays null. Task done_when says cursor 9 (pre-reprioritization numbering); actual cursor 17 -> 18. Third and final chain commit of this invocation.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVxFZ7oRC7WNcPg8V1p",
+    "scheduled_for": "2026-11-29T21:00:00Z",
+    "started_at": "2026-11-29T21:05:26Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/session_015GHZVxFZ7oRC7WNcPg8V1p.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/session_015GHZVxFZ7oRC7WNcPg8V1p.end.json"
+  }
+}
