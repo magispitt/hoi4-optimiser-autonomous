@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T18:05:29Z",
+  "run_finished_at": "2026-11-29T18:11:47Z",
+  "starting_commit": "db8dea53e92f40b71fef786b3048f96115531331",
+  "precommit_head": "0d52f8f1baf37e2273e505e2c90a3eb60b099840",
+  "topic": "A006 Join technology candidates to completed-tech save evidence",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/source_technology_save_completion.py",
+    "working/v090/source_provenance/source_technology_save_completion_cli.py",
+    "working/v090/source_provenance/test_source_technology_save_completion.py",
+    ".github/workflows/source-contract-v2.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261129T181147Z_A006_technology_save_completion.json"
+  ],
+  "tests": [
+    {"name": "exact-SHA CI 0d52f8f (previous chain commit A005): HOI4 repository validation + HOI4 source-contract v2 regression", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "pytest on the full source-contract-v2 workflow test list (215 tests incl. 22 new A006 regressions)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "new workflow steps executed locally: real pinned-source technology candidates joined to accepted ENG pre-turn snapshot", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {
+    "checked_head": "0d52f8f1baf37e2273e505e2c90a3eb60b099840",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation run 46293667122 success; source-contract v2 run 46293667139 success."
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (pinned source, read-only, via CI/local pipeline)",
+    "working/v090/preturn_modifier_state/V090_ENG_1940_03_08_24_PRETURN_MODIFIER_STATE.json (accepted pre-turn snapshot, read-only)",
+    "workspace/campaign/src/hoi4_campaign_orchestrator/binary_save_import.py (existing convention: serialized technology entries with 'level' are completed)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "After exact-SHA CI PASS: tasks[15] (A007).",
+  "notes": "COMPLETED_EXACT_ID_MATCH requires the exact ID as a key of the complete serialized ENG.technology.technologies map with integer level >= 1; NOT_COMPLETED_EXACT_ID_ABSENT requires a PRESENT map attested OBSERVED EXACT AND COMPLETE with completed_count == len(map) and the exact ID absent; everything else UNRESOLVED (incl. present entries without a completion level such as the 5 in-progress research records, which are never read as not-completed). Accepted ENG result: COMPLETED 6 (basic/improved/advanced_machine_tools, dispersed_industry 1-3; equals the snapshot's industry_relevant_serialized_ids), NOT_COMPLETED 5 (assembly_line_production, flexible_line, streamlined_line, dispersed_industry4/5). No conditional applicability, value semantics or ledger. Task done_when says cursor 6 (pre-reprioritization numbering); actual cursor 14 -> 15. Third and final chain commit of this invocation.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVyLGuNP91VwL27biZs",
+    "scheduled_for": "2026-11-29T18:00:00Z",
+    "started_at": "2026-11-29T18:05:29Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/session_015GHZVyLGuNP91VwL27biZs.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/session_015GHZVyLGuNP91VwL27biZs.end.json"
+  }
+}
