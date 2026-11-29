@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T02:19:05Z",
+  "run_finished_at": "2026-11-29T02:19:27Z",
+  "starting_commit": "338751a29a060a094cefa96763aea1f822656f17",
+  "precommit_head": "338751a29a060a094cefa96763aea1f822656f17",
+  "topic": "Control plane: planner maintains FEATURE_TIMELINE.md (estimated vs actual delivery)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTOMATION_PROVIDER.md",
+    "runs/20261129T021927Z_planner_feature_timeline_role.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head HOI4 repository validation",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "338751a29a060a094cefa96763aea1f822656f17",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation success; source-contract v2 NOT_APPLICABLE."
+  },
+  "evidence_used": [
+    "AUTOMATION_PROVIDER.md",
+    "PRODUCT_GOAL.md"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED remains fail-closed (unchanged)."
+  ],
+  "next_action": "Planner first run: create FEATURE_TIMELINE.md. Worker: queue task A004 (cursor 3).",
+  "notes": "Owner-authorized docs-only change.",
+  "automation_execution": {
+    "automation_id": "owner-session",
+    "run_id": "fallback-20261129T021905Z",
+    "scheduled_for": null,
+    "started_at": "2026-11-29T02:19:05Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/fallback-20261129T021905Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/fallback-20261129T021905Z.end.json"
+  }
+}
