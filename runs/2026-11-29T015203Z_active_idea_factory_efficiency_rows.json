@@ -1,0 +1,83 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T01:48:46Z",
+  "run_finished_at": "2026-11-29T01:52:03Z",
+  "starting_commit": "ca3e350e5420623925fae34b68364d0aea0d8a48",
+  "precommit_head": "ca3e350e5420623925fae34b68364d0aea0d8a48",
+  "topic": "A003: factory-efficiency assignment rows for exactly-active ideas (fail-closed)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    ".github/workflows/source-contract-v2.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/2026-11-29T015203Z_active_idea_factory_efficiency_rows.json",
+    "working/v090/source_provenance/source_idea_factory_efficiency_rows.py",
+    "working/v090/source_provenance/test_source_idea_factory_efficiency_rows.py"
+  ],
+  "tests": [
+    {
+      "name": "starting-head HOI4 repository validation",
+      "status": "PASS",
+      "environment": "GitHub Actions",
+      "details": "Exact starting HEAD ca3e350 push run completed success."
+    },
+    {
+      "name": "starting-head HOI4 source-contract v2 regression",
+      "status": "SKIP",
+      "environment": "GitHub Actions",
+      "details": "NOT_APPLICABLE: ca3e350 changed no working/v090/source_provenance/** or workflow file."
+    },
+    {
+      "name": "test_source_idea_factory_efficiency_rows.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "21 passed (synthetic fixtures)."
+    },
+    {
+      "name": "source-contract-v2.yml full pytest list incl. new test",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "143 passed."
+    },
+    {
+      "name": "source-contract-v2.yml --check scripts",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "CHAT1_SOURCE_CONTRACT_SCHEMA_V2_OK; CHAT1_V2_MAPPING_FAIL_CLOSED_OK safe=11 blocked=7"
+    },
+    {
+      "name": "A003 on pinned source + accepted ENG .24 snapshot",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "Pipeline census->inventory->containers->roles->idea candidates->save activation->A003 rebuilt locally from baseline/v089/project/HOI4 basic information.zip (source sha f5cda349...). Result: 0 active idea containers, 0 rows; activation counts INACTIVE_EXACT_ID_ABSENT=122, UNRESOLVED=157; unresolved_containers_naming_active_id=0."
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "ca3e350e5420623925fae34b68364d0aea0d8a48",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "All applicable workflows for the exact starting HEAD completed success (gh api actions/runs?head_sha). New HEAD CI pending at commit; next run must verify."
+  },
+  "evidence_used": [
+    "working/v090/source_provenance/source_idea_save_activation.py",
+    "working/v090/source_provenance/source_assignment_inventory.py",
+    "working/v090/source_provenance/source_container_index.py",
+    "working/v090/preturn_modifier_state/V090_ENG_1940_03_08_24_PRETURN_MODIFIER_STATE.json",
+    "baseline/v089/project/HOI4 basic information.zip"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED remains fail-closed.",
+    "On the accepted ENG snapshot no exactly-active idea declares a factory-efficiency key under the supported idea structure; 157 containers remain UNRESOLVED structures, so idea contribution is not proven absent."
+  ],
+  "next_action": "Next run: verify this commit's CI (source-contract v2 now applicable), then queue task A004 (cursor 3). Note for A004: on real data the A003 row set is empty, so A004's classifier will be exercised by synthetic regressions only.",
+  "notes": "Interactive Claude migration test run under the scheduled protocol. Workflow change limited to adding the new test file to the existing pytest step so A003's regressions execute in CI (A001's did not until A002). No CLI/CI diagnostic step added (not named by A003). No mechanic, v0.89 or evidence change; no applicability or ledger claimed.",
+  "automation_execution": {
+    "automation_id": "claude-interactive-migration-test (scheduled task not yet created)",
+    "run_id": "fallback-20261129T014846Z",
+    "scheduled_for": null,
+    "started_at": "2026-11-29T01:48:46Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/fallback-20261129T014846Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/fallback-20261129T014846Z.end.json"
+  }
+}
