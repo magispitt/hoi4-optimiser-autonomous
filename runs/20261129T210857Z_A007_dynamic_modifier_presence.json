@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T21:05:26Z",
+  "run_finished_at": "2026-11-29T21:08:57Z",
+  "starting_commit": "c21502085c28ebbbf5b894ac616d75957247e2b7",
+  "precommit_head": "c21502085c28ebbbf5b894ac616d75957247e2b7",
+  "topic": "A007 Resolve dynamic-modifier contributor presence",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "working/v090/source_provenance/source_dynamic_modifier_presence.py",
+    "working/v090/source_provenance/source_dynamic_modifier_presence_cli.py",
+    "working/v090/source_provenance/test_source_dynamic_modifier_presence.py",
+    ".github/workflows/source-contract-v2.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261129T210857Z_A007_dynamic_modifier_presence.json"
+  ],
+  "tests": [
+    {"name": "exact-SHA CI c215020 (starting HEAD): HOI4 repository validation", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "pytest on the full source-contract-v2 workflow test list (251 tests incl. 36 new A007 regressions)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "new workflow step executed locally: real pinned-source dynamic-modifier candidates reconciled to accepted ENG pre-turn snapshot", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "tools/validate_control_plane.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {
+    "checked_head": "c21502085c28ebbbf5b894ac616d75957247e2b7",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Starting HEAD changed only AUTOMATION_PROVIDER.md and a run receipt: HOI4 repository validation success; source-contract v2 NOT_APPLICABLE."
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (pinned source, read-only, via CI/local pipeline)",
+    "working/v090/preturn_modifier_state/V090_ENG_1940_03_08_24_PRETURN_MODIFIER_STATE.json (accepted pre-turn snapshot, read-only)",
+    "working/v090/preturn_modifier_state/V090_ENG_1940_03_08_24_PRETURN_MODIFIER_STATE_REPORT.md (dynamic/conditional state section: no ENG country dynamic_modifier; none on the 94 ENG owned/controlled states; active_targeted_modifier on 125/126/127/129/338 retained, semantics not generalized)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "After exact-SHA CI PASS: tasks[16] (A008).",
+  "notes": "Candidates: only common/dynamic_modifiers/*.txt containers whose full brace ancestry is exactly <id> = { factory-efficiency keys } (duplicates, deeper nesting, non-factory keys, reserved/non-identifier names stay UNRESOLVED). Reconciliation: NOT_APPLIED_EXACT_COUNTRY_AND_STATE_ABSENCE requires country_dynamic_modifier ABSENT for source_path ENG with null value AND state_dynamic_modifiers PRESENT with an exactly empty list over a PRESENT, non-empty, duplicate-free ENG owned/controlled state-ID list; any other shape (incl. a non-empty serialized set, which is not parsed) leaves all candidates UNRESOLVED. Statement is serialized-presence only; no trigger, variable, scope or execution inference. active_targeted_modifier reported separately (5 entries, states 125/126/127/129/338) as UNRESOLVED and never affects candidate status. Accepted ENG result: 71 of 71 dynamic-modifier containers are candidates; all 71 NOT_APPLIED_EXACT_COUNTRY_AND_STATE_ABSENCE. Ledger stays null. Task done_when says cursor 7 (pre-reprioritization numbering); actual cursor 15 -> 16. First chain commit of this invocation.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVxFZ7oRC7WNcPg8V1p",
+    "scheduled_for": "2026-11-29T21:00:00Z",
+    "started_at": "2026-11-29T21:05:26Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/session_015GHZVxFZ7oRC7WNcPg8V1p.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/session_015GHZVxFZ7oRC7WNcPg8V1p.end.json"
+  }
+}
