@@ -7,7 +7,7 @@ This file records **which** scheduler runs this repository and the provider-spec
 | Field | Value |
 |---|---|
 | Provider | Claude (Anthropic) — cloud scheduled task, Claude Code environment |
-| Automation ID | The Claude scheduled-task ID, recorded here when the task is created |
+| Automation ID | `trig_01Nxo12TXL9z1As9xKnfs1bB` (Claude scheduled task "HOI4 optimiser — scheduled atomic task", created 2026-11-29T02:01Z; automatic approval). The server may start minute-00 runs a few minutes late. |
 | Cadence | Every 6 hours at minute 00, America/Regina (UTC−06:00, no DST): 00:00, 06:00, 12:00, 18:00. The owner intends to move to hourly once usage is understood. |
 | Active since | 2026-11-28 (owner-authorized migration) |
 | Single scheduler | Exactly one scheduler may run this repository. The former ChatGPT automation `6b02613f21c08191b64c708d0b108b97` is paused and must stay off while another provider is active. |
@@ -32,7 +32,7 @@ The task prompt itself is `SCHEDULED_AUTOMATION_PROMPT.txt` on `autonomous-dev`.
 Verified in the 2026-11-28 migration session unless marked otherwise:
 
 - A real `git` checkout is available (repository ≈ 95 MB on GitHub). Use `git clone --depth 1 --branch autonomous-dev` and a depth-bounded `git fetch` for other branches (`automation-telemetry`, `independent-audit`, `main`).
-- **Expected-HEAD lease with native Git:** record `lease_head`; immediately before writing run `git fetch origin autonomous-dev` and require `origin/autonomous-dev == lease_head`; commit; then `git push origin HEAD:autonomous-dev` with **no** `--force`. GitHub accepts a non-forced push only if the remote branch is still the parent commit, so a rejected push is the expected-HEAD failure → `CONCURRENCY_ABORT`. A native `git` commit is always atomic across many files.
+- **Expected-HEAD lease with native Git:** record `lease_head`; immediately before writing read the remote tip with `git ls-remote origin refs/heads/autonomous-dev` and require it to equal `lease_head` and your commit's parent (in a clone of another branch, a shallow `git fetch origin autonomous-dev` without an explicit refspec leaves `origin/autonomous-dev` stale and causes a false abort); commit; then `git push origin HEAD:autonomous-dev` with **no** `--force`. GitHub accepts a non-forced push only if the remote branch is still the parent commit, so a rejected push is the expected-HEAD failure → `CONCURRENCY_ABORT`. A native `git` commit is always atomic across many files.
 - **Telemetry:** write the `.start.json`/`.end.json` files on `automation-telemetry` the same way (fetch, add only the new file, non-forced push; on rejection refetch and retry the distinct file once). Run ID: the Claude session identity or `fallback-<UTC start>` as `AUTOMATION_TELEMETRY.md` allows.
 - **CI lookup:** `gh api "repos/magispitt/hoi4-optimiser-autonomous/actions/runs?head_sha=<SHA>&per_page=100"` (generic REST route). GitHub GraphQL is unavailable from these sessions, so GraphQL-backed `gh` commands such as `gh pr create` fail; use `gh api` REST endpoints.
 - **Local tests:** Python 3.11, 3.12 and 3.13 are installed, but `pytest` only for Python 3.13 (package installs may be blocked by the account's network setting). Run the workflows' commands and focused tests locally with `python3` (3.13) and record them as executed with environment `local Claude Code checkout (Python 3.13)`; CI uses Python 3.12 and remains the clean-environment authority, so a local pass never substitutes for exact-SHA CI.

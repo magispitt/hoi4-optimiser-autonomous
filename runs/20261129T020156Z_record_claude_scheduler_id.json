@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T02:01:54Z",
+  "run_finished_at": "2026-11-29T02:01:56Z",
+  "starting_commit": "09b501aecb761c1598d2524699b834e741d5a76f",
+  "precommit_head": "09b501aecb761c1598d2524699b834e741d5a76f",
+  "topic": "Control plane: record Claude scheduled-task ID; git ls-remote lease note",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTOMATION_PROVIDER.md",
+    "runs/20261129T020156Z_record_claude_scheduler_id.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head HOI4 repository validation",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "starting-head HOI4 source-contract v2 regression",
+      "status": "PASS",
+      "environment": "GitHub Actions",
+      "details": "applicable to 09b501a; success"
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "09b501aecb761c1598d2524699b834e741d5a76f",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Both workflows success for exact starting HEAD."
+  },
+  "evidence_used": [
+    "AUTOMATION_PROVIDER.md"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED remains fail-closed (unchanged)."
+  ],
+  "next_action": "First Claude scheduled run: verify this commit's CI, then queue task A004 (cursor 3).",
+  "notes": "Docs-only control-plane commit; queue cursor unchanged.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "fallback-20261129T020154Z",
+    "scheduled_for": null,
+    "started_at": "2026-11-29T02:01:54Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/fallback-20261129T020154Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/fallback-20261129T020154Z.end.json"
+  }
+}
