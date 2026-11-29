@@ -11,8 +11,8 @@ First verify applicable CI for the exact starting HEAD:
 - `HOI4 repository validation` is required on every autonomous-dev push.
 - `HOI4 source-contract v2 regression` is required only when the starting commit changed `working/v090/source_provenance/**` or `.github/workflows/source-contract-v2.yml`.
 - Path-filtered workflows are NOT_APPLICABLE.
-If applicable CI failed, make one repair commit only and do NOT advance the cursor. If pending, do not stack work.
+If applicable CI failed, make one repair commit and do NOT advance the cursor in it; continue to queued tasks only after the repair's exact-SHA CI is green. If pending, do not stack work.
 
-If CI is green, implement the current queued task, add its focused regressions, and make exactly one non-forced expected-HEAD commit that also increments queue.cursor by exactly 1. Then stop. Do not attempt the next task this hour.
+If CI is green, implement the current queued task, add its focused regressions, and make one non-forced expected-HEAD commit that also increments queue.cursor by exactly 1. Then continue the CI-gated chain under "Multi-task invocations" in `ATOMIC_HOURLY_DEVELOPMENT_POLICY.md`: up to three task commits per run, each started only after your previous commit's exact-SHA CI is green, and stopping at a queue-refill task, a failure, pending CI after 15 minutes, or the time limit.
 
 Preserve certified v0.89 and all fail-closed evidence rules. Never invent evidence, convert unknown to zero/false, fit pre-state from after-state, weaken tests, force-push, or request piecemeal gameplay captures.

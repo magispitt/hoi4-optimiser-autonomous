@@ -6,8 +6,11 @@
   "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
   "cursor": 3,
   "queue_rules": {
-    "one_task_per_scheduled_invocation": true,
-    "one_project_commit_max_per_invocation": true,
+    "one_task_per_scheduled_invocation": false,
+    "max_task_commits_per_invocation": 3,
+    "next_task_requires_own_previous_commit_exact_sha_ci_pass": true,
+    "multi_task_rule_source": "ATOMIC_HOURLY_DEVELOPMENT_POLICY.md#multi-task-invocations-owner-decision-2026-11-29",
+    "one_project_commit_max_per_invocation": false,
     "cursor_advances_only_in_same_commit_as_completed_task": true,
     "failed_starting_ci_means_repair_only_no_cursor_advance": true,
     "no_task_planning_during_normal_run": true,
@@ -129,7 +132,7 @@
     {
       "id": "A013",
       "title": "Refill the atomic queue from current evidence",
-      "objective": "Read PROJECT_STATE.json, OPEN_ISSUES.json and the A012 coverage matrix. Append 6-12 smallest evidence-honest atomic tasks that most directly reduce the remaining v0.90 blocker. Do not change product goal or exactness standards.",
+      "objective": "Read PROJECT_STATE.json, OPEN_ISSUES.json and the A012 coverage matrix. Append 6-12 evidence-honest atomic tasks (each a substantial but independently testable increment) that most directly reduce the remaining v0.90 blocker. Do not change product goal or exactness standards.",
       "done_when": "New atomic tasks are appended after A013 and queue cursor advances to 13 in the same queue-only commit."
     }
   ]

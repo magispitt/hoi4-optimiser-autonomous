@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-29T02:40:10Z",
+  "run_finished_at": "2026-11-29T02:41:10Z",
+  "starting_commit": "49ea3f442bee5bb493101556348a5fe72ca352d7",
+  "precommit_head": "49ea3f442bee5bb493101556348a5fe72ca352d7",
+  "topic": "Control plane: CI-gated chains of up to 3 queued tasks per worker invocation; substantial task sizing",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "ATOMIC_HOURLY_DEVELOPMENT_POLICY.md",
+    "AUTOMATION_PROVIDER.md",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "SCHEDULED_AUTOMATION_PROMPT.txt",
+    "runs/20261129T024110Z_multi_task_invocations.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head HOI4 repository validation",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "tools/validate_control_plane.py; queue JSON parse",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "49ea3f442bee5bb493101556348a5fe72ca352d7",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation success for exact starting HEAD; source-contract v2 NOT_APPLICABLE."
+  },
+  "evidence_used": [
+    "ATOMIC_HOURLY_DEVELOPMENT_POLICY.md",
+    "CAPACITY_UTILIZATION_POLICY.md",
+    "AUTONOMOUS_ATOMIC_QUEUE.json"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED remains fail-closed (unchanged)."
+  ],
+  "next_action": "Worker (every 4 h, Sonnet): verify this commit's CI, then chain from queue task A004.",
+  "notes": "Owner decision (maximize progress within usage limits). Each task remains one atomic commit with cursor+1; next link only after own previous commit's exact-SHA CI is all PASS; max 3 commits; stop at refill task, failure, CI pending >15 min or <15 min left. Expected-HEAD lease, receipts, telemetry, v0.89 and fail-closed rules unchanged. Cursor unchanged (3).",
+  "automation_execution": {
+    "automation_id": "owner-session",
+    "run_id": "fallback-20261129T024010Z",
+    "scheduled_for": null,
+    "started_at": "2026-11-29T02:40:10Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-29/fallback-20261129T024010Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-29/fallback-20261129T024010Z.end.json"
+  }
+}

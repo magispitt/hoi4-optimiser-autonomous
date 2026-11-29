@@ -8,7 +8,7 @@ This file records **which** scheduler runs this repository and the provider-spec
 |---|---|
 | Provider | Claude (Anthropic) — cloud scheduled task, Claude Code environment |
 | Automation ID | `trig_01Nxo12TXL9z1As9xKnfs1bB` (Claude scheduled task "HOI4 optimiser — scheduled atomic task", created 2026-11-29T02:01Z; automatic approval). The server may start minute-00 runs a few minutes late. |
-| Cadence | Worker: every 6 hours at minute 00, America/Regina (UTC−06:00, no DST): 00:00, 06:00, 12:00, 18:00. Planner: daily at 03:00. The owner may raise the worker's frequency once usage is understood. |
+| Cadence | Worker: every 4 hours at minute 07, America/Regina (UTC−06:00, no DST): 00:07, 04:07, 08:07, 12:07, 16:07, 20:07, each a CI-gated chain of up to 3 tasks. Planner: daily at 03:03. Owner goal: maximum progress within Claude Pro usage limits; cadence is tuned from observed usage. |
 | Active since | 2026-11-28 (owner-authorized migration) |
 | Single scheduler | Exactly one scheduler may run this repository. The former ChatGPT automation `6b02613f21c08191b64c708d0b108b97` is paused and must stay off while another provider is active. |
 
@@ -18,21 +18,21 @@ Two scheduled tasks share this repository. They never run at the same minute, an
 
 | Role | Scheduled task | Model | Does |
 |---|---|---|---|
-| **Worker** | `trig_01Nxo12TXL9z1As9xKnfs1bB` "HOI4 optimiser — scheduled atomic task" | Claude Sonnet | Every normal invocation: starting-CI gate, then exactly one atomic queued task or one CI repair, per the atomic policy. |
-| **Planner** | "HOI4 optimiser — queue planner" (ID recorded below when created) | Claude Opus | Queue-refill tasks, and the feature timeline (`FEATURE_TIMELINE.md`). |
+| **Worker** | `trig_01Nxo12TXL9z1As9xKnfs1bB` "HOI4 optimiser — worker (Sonnet)" | Claude Sonnet | Every normal invocation: starting-CI gate, then a CI-gated chain of up to three queued tasks (or a CI repair), per the atomic policy. |
+| **Planner** | `trig_01WSGzeErnP3qAhNzpWovbt7` "HOI4 optimiser — planner (Opus)" | Claude Opus | Queue-refill tasks, and the feature timeline (`FEATURE_TIMELINE.md`). |
 
 **Queue-refill task:** a task whose title begins "Refill the atomic queue" (currently `A013`).
 
 - **Worker at a queue-refill task:** make no project commit and do not advance the cursor. Write START and END telemetry, with END `outcome: "NO_SAFE_PROGRESS"` and notes `AWAITING_PLANNER: <task id>`. This is an expected wait, not a blocker: it does not count toward watchdog or escalation thresholds.
 - **Planner:** write START telemetry and apply the overlap check as usual, then:
   - If `tasks[cursor]` is **not** a queue-refill task, or starting-HEAD CI is not PASS, make no commit and write END with `outcome: "NO_SAFE_PROGRESS"` and notes `PLANNER_IDLE` or the CI state. The planner never repairs CI or implements code: those stay with the worker.
-  - Otherwise, execute the refill task exactly as the atomic policy's "Queue exhaustion" rule and the task's own objective define, in one queue-only commit. Append 6–12 small, evidence-honest tasks, each sized for one worker run. Then append one new queue-refill task as the final entry, so the cycle continues. Advance the cursor by exactly one. Product goal, exactness standards and existing tasks are unchanged.
+  - Otherwise, execute the refill task exactly as the atomic policy's "Queue exhaustion" rule and the task's own objective define, in one queue-only commit. Append 6–12 evidence-honest tasks, each a substantial but independently testable increment (about 15–25 minutes of worker implementation and testing; not the smallest possible step). Then append one new queue-refill task as the final entry, so the cycle continues. Advance the cursor by exactly one. Product goal, exactness standards and existing tasks are unchanged.
 - **Planner — feature timeline (owner request 2026-11-28):** the planner maintains `FEATURE_TIMELINE.md`, the project's estimated and actual delivery timeline. If `tasks[cursor]` is not a queue-refill task and starting CI is PASS, the planner updates the timeline in one docs-only commit when it is missing or out of date: a queue task completed, a milestone changed status, or a refill happened since its recorded `Last updated` HEAD. Otherwise it is idle. A refill commit stays queue-only, so the timeline catches up on the next planner run. The worker never edits the timeline. Timeline rules:
   - **Features and milestones** come from `PRODUCT_GOAL.md`, `ROADMAP.md`, `PROJECT_STATE.json` and the queue (current milestone first, then the v1.0 product properties). Each row keeps its **first estimate** unchanged and has a **current estimate** that may move, so any slippage stays visible.
   - **Estimates** are labelled `ESTIMATE`. They are derived from measured throughput (completed tasks per day from receipts and telemetry) and the active cadence, with the stated assumptions and a range for distant items. They are never presented as commitments.
   - **Actual completion** is recorded only with evidence: a date plus the commit SHA, whose exact-SHA CI passed. A milestone or feature counts as complete only when the repository's own status (`PROJECT_STATE.json`, an audit or a certification) says so. Planner judgement alone never marks a feature complete.
   - The timeline is planning information, never HOI4 evidence or project authority.
-- Both roles follow every other rule unchanged: expected-HEAD lease, one project commit at most, receipts, v0.89 immutability, fail-closed evidence, no self-certification, and no writes to `main`.
+- Both roles follow every other rule unchanged: expected-HEAD lease, the atomic policy's commit limits (the planner makes at most one project commit), receipts, v0.89 immutability, fail-closed evidence, no self-certification, and no writes to `main`.
 
 **Cadence interpretation (no rule weakened):** policies written for hourly runs count "hourly opportunities/slots" for watchdog and escalation thresholds. These mean *scheduled invocations of the active cadence*, so the same number of opportunities is required before any threshold is met. Wall-clock limits (e.g. "24 hours without advancing") stay as written. Telemetry fields such as `next_hour_boundary` and `ran_over_one_hour` keep their hourly definitions for schema compatibility; at a longer cadence they are stricter, not looser.
 
