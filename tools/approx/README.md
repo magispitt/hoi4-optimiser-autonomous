@@ -8,6 +8,38 @@ Each value carries a status:
 - `APPROXIMATED`: a named simplification was applied (the note names it).
 - `UNRESOLVED`: the source has logic the tool does not evaluate. It is listed, never assumed true or false.
 
+## Trust status (trusted-tool bar, `ROADMAP.md`)
+
+A tool is `TRUSTED` only when it has been checked against a real reference, has written known limitations, and no reference contradicts its output. At most three fix tasks are spent per tool; a tool still contradicted after them stays `EXPERIMENTAL`. Every tool is `EXPERIMENTAL` until a check says otherwise.
+
+| Tool | Status | Reference check | Known limitations |
+|---|---|---|---|
+| `focus_index` | EXPERIMENTAL | none yet | Tree selection is lexical; `available` / `bypass` / `allow_branch` and weights are not evaluated. |
+| `focus_path` | EXPERIMENTAL | none yet | Greedy OR-group choice; base days only, no focus-speed modifiers; conditions UNRESOLVED. |
+| `focus_branch` | EXPERIMENTAL | none yet | Ideology effects matched lexically; conditional and scripted effects not followed. |
+| `country_start` | EXPERIMENTAL | none yet | `if` / DLC blocks and country-scope blocks not applied; default laws APPROXIMATED; transfers by effects not followed. |
+| `tech_index` / `tech_path` | EXPERIMENTAL | none yet | Parent OR-choice greedy; base days without research-speed modifiers; `allow` UNRESOLVED. |
+| `tech_schedule` | EXPERIMENTAL | none yet | No research-speed bonuses; ahead-of-time penalty given only as two bounds. |
+| `construction_table` | EXPERIMENTAL | none yet | Slot modifiers not applied; construction output per factory UNRESOLVED. |
+| `construction_plan` | EXPERIMENTAL (fix 1/3 done) | `construction_check` against the frozen UK midnight-tick saves: **tick, line cap, fill order and cost PASS; speed CONTRADICTED** | Applies no construction-speed multiplier: the evidence's implied multiplier over `BASE_FACTORY_SPEED` is 4.25 (arms_factory) and 3.1 (coastal_bunker) in that 1940 UK save. Trade, infrastructure and state modifiers are ignored; building placement not modelled. |
+| `opening_plan` | EXPERIMENTAL | none yet | Inherits its three components' limitations; cross-track interactions UNRESOLVED. |
+
+## Construction-plan check (`construction_check.py`)
+
+```
+python -m tools.approx.construction_check [--format text|json|markdown] [--evidence PATH]
+```
+
+It checks `construction_plan`'s model against the frozen construction lines in `working/v090/save_state_evidence/V090_EXISTING_EVIDENCE_FREEZE_1.19.2.json` (boundaries `pre_midnight`, `midnight`, `post_plus1`, `post_plus2`). The evidence is read only; nothing is fitted into exact owners, and the output is never exactness evidence.
+
+- **tick:** a line's `produced_progress` changes only across the date change, and then by exactly its `speed` (for example arms_factory line 2696: 3750.75 → 4005.75 at speed 255.0).
+- **line_cap:** no line exceeds `NProduction.MAX_CIV_FACTORIES_PER_LINE`.
+- **fill_order:** active factories per line, by priority, equal the plan's `min(cap, remaining)` fill of the assigned civilian factories.
+- **cost:** for civilian and military factories, `unit_cost` equals the source `base_cost`. Other building types in the evidence are listed as not modelled (UNRESOLVED).
+- **speed:** observed `speed` against the plan's `active × output per factory`. The ratio `speed / (active × BASE_FACTORY_SPEED)` is the implied construction-speed multiplier, reported per line and per building type as `APPROXIMATED`.
+
+Each check is PASS or CONTRADICTION; any contradiction makes the tool's status `EXPERIMENTAL`. A missing or malformed evidence file fails closed (exit 2).
+
 ## Focus-tree index (`focus_index.py`)
 
 ```

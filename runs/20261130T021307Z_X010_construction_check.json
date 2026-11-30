@@ -1,0 +1,62 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T02:05:25Z",
+  "run_finished_at": "2026-11-30T02:13:07Z",
+  "starting_commit": "ddec6fac47175934a313883268ab0d286e445e69",
+  "precommit_head": "ddec6fac47175934a313883268ab0d286e445e69",
+  "topic": "X010 Construction plan trust (fix 1/3): calibrate against UK midnight-tick construction evidence",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "tools/approx/construction_check.py",
+    "tools/approx/tests/test_construction_check.py",
+    "tools/approx/README.md",
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261130T021307Z_X010_construction_check.json"
+  ],
+  "tests": [
+    {
+      "name": "exact-SHA CI ddec6fa (starting HEAD): HOI4 repository validation",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "python -m pytest -q tools/approx/tests (123 tests incl. 9 new, real pinned zip)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python -m tools.approx.construction_check (text/json/markdown)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "ddec6fac47175934a313883268ab0d286e445e69",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation success on starting HEAD; approx-tools and source-contract v2 NOT_APPLICABLE (path-filtered, not touched by the queue-only starting commit)."
+  },
+  "evidence_used": [
+    "working/v090/save_state_evidence/V090_EXISTING_EVIDENCE_FREEZE_1.19.2.json (construction_lines, capacity_observation, certified_clock; read-only check)",
+    "baseline/v089/project/HOI4 basic information.zip (defines and building base costs via construction_table; read-only)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "After exact-SHA CI PASS: tasks[22] (X011, construction_plan fix 2/3: source-resolved construction-speed modifiers).",
+  "notes": "PLANNING_APPROXIMATION only; never exactness evidence. Results against the frozen UK saves (1940.3.8.23 -> 1940.3.9.2): tick PASS (progress moves only across the date change, by exactly speed: line 2696 3750.75 -> 4005.75 at 255.0), line cap 15 PASS, fixed-order fill [15,15,12,0...] of 42 assigned PASS, arms_factory unit_cost 7200 = base_cost PASS; speed CONTRADICTION: plan gives active x BASE_FACTORY_SPEED(4), implied multiplier 4.25 for arms_factory and 3.1 for coastal_bunker (APPROXIMATED). construction_plan remains EXPERIMENTAL; README trust-status table added listing every approx tool as EXPERIMENTAL with known limitations. Cursor 21 -> 22.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "fallback-20261130T020525Z",
+    "scheduled_for": "2026-11-30T02:00:00Z",
+    "started_at": "2026-11-30T02:05:25Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-30/fallback-20261130T020525Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-30/fallback-20261130T020525Z.end.json"
+  }
+}
