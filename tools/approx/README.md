@@ -24,6 +24,7 @@ A tool is `TRUSTED` only when it has been checked against a real reference, has 
 | `construction_plan` | EXPERIMENTAL (fix 2/3 done) | `construction_check` against the frozen UK midnight-tick saves: **tick, line cap, fill order and cost PASS; speed CONTRADICTED** (re-run after fix 2: unchanged) | Fix 2 applies start idea/law/technology construction-speed modifiers, but the evidence's implied multiplier over `BASE_FACTORY_SPEED` (4.25 arms_factory, 3.1 coastal_bunker in the 1940 UK save) is far above any start multiplier, so the output-per-factory mapping itself is still unexplained. Modifiers gained after the start, infrastructure, leader traits and state modifiers are ignored; additive stacking assumed; trade ignored; building placement not modelled. |
 | `opening_plan` | EXPERIMENTAL | none yet | Inherits its three components' limitations; cross-track interactions UNRESOLVED. |
 | `tech_at_date` | EXPERIMENTAL | none yet | Inherits `country_start` and `tech_schedule` limitations; only the given research targets are scheduled (idle slots not modelled); technologies from focuses, events, decisions, sharing or capture not added. |
+| `designer_bridge` / `air_designs` | EXPERIMENTAL | Air Designer v0.8 golden suite (10 + 1) passes through the bridge on the verified compiled data, and the bundle's own 86-test suite passes on the reconstruction. Ranking itself has no reference. | Inherits `tech_at_date` limitations; DLC set assumed (default By Blood Alone); generation bounded by `--limit` (Pareto over the generated prefix when the bound is hit); ranking objective is a single named stat, not a combat model; MIO, doctrine and other equipment modifiers not applied. |
 
 ## Construction-plan check (`construction_check.py`)
 
@@ -242,3 +243,43 @@ All three sections, and the aggregated UNRESOLVED list, are `PLANNING_APPROXIMAT
 - monthly factory counts from 11 civilian and 7 military factories.
 
 Any component's fail-closed error (unknown tag, focus, ideology or technology; infeasible route) stops the whole plan with exit 2.
+
+## Designer bridge and air designs (`designer_bridge.py`, `air_designs.py`)
+
+```
+python -m tools.approx.air_designs --tag <TAG> --date 1938.1.1 --mission fighter|cas|naval|heavy \
+    [--objective air_attack | air_attack/ic] [--top 5] [--limit 300] \
+    [--research-targets ID ...] [--priority-file F] [--assume-technologies ID ...] \
+    [--dlc "By Blood Alone" ...] [--format json|text]
+```
+
+`designer_bridge` runs a certified designer without changing it:
+
+- **Bundle check:** the bundle file's sha256 must equal its row in `PROJECT_SOURCE_MANIFEST.txt`.
+- **File check:** each `BEGIN FILE` record is rebuilt into a private temporary directory, and its sha256 must equal the hash embedded in the bundle.
+- **Import:** only then is the designer package imported from that directory.
+- **Compiled data:** the compiled game data (bundle 04) is checked against the manifest. Each of its provenance file hashes is checked against the pinned zip, and its `source_set_sha256` is recomputed.
+
+Any mismatch fails closed. Only the Air Designer (bundle 11) is bridged so far.
+
+`air_designs` combines three steps:
+
+1. It takes the technology set at the date from `tech_at_date`, plus any `--assume-technologies` (`APPROXIMATED`, user-asserted).
+2. It runs the Air Designer's bounded exhaustive generation for the mission's designer role, then the designer's safe-default Pareto pruning.
+3. It ranks the Pareto designs by a named objective and lists the top N.
+
+Each value is tagged:
+
+- **Design stats and resources:** the designer's exact outputs (`SOURCE_DERIVED`).
+- **Availability at the date, DLC set, ranking objective and generation bound:** `APPROXIMATED`. When the bound stops generation, the output says the Pareto set covers only the generated prefix.
+
+Missions map to designer roles as follows:
+
+| Mission | Designer role | Mission view | Default objective |
+|---|---|---|---|
+| `fighter` | `fighter` | `air_superiority` | `air_attack` |
+| `cas` | `cas` | `cas` | `air_ground_attack` |
+| `naval` | `naval_bomber` | `naval_bomber` | `naval_strike_attack` |
+| `heavy` | `heavy_fighter` | `air_superiority` | `air_attack` |
+
+Any other mission is `UNRESOLVED` and fails closed with exit 2; no substitute mission is used. A mission with no buildable design for the technology set is reported `UNRESOLVED`. `tech_at_date` excludes DLC-gated start technologies, so a country's starting air technologies may need to be named with `--assume-technologies`.

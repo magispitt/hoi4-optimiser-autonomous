@@ -1,0 +1,215 @@
+"""Exact-stat aircraft designs available to a tag at a date (PLANNING_APPROXIMATION).
+
+Pipeline:
+  1. technology set for the tag at the date from ``tools.approx.tech_at_date`` (X013), plus any
+     ``--assume-technologies`` the user names (APPROXIMATED: user assertion, listed);
+  2. the certified Air Designer v0.8, reconstructed byte-verified and unmodified by
+     ``tools.approx.designer_bridge``, run on the verified compiled game data (bundle 04):
+     bounded exhaustive generation for the mission's designer role, then the designer's own
+     safe-default Pareto pruning;
+  3. the Pareto designs ranked by a named objective, top N listed.
+
+Value tags:
+  * design stats and resources are the designer's exact outputs (SOURCE_DERIVED: certified
+    Air Designer v0.8 on the verified 1.19.2 compiled data);
+  * the technology set / availability at the date is APPROXIMATED (X013 schedule);
+  * the enabled-DLC set is APPROXIMATED (a user assumption; the 1.19.2 plane modules require
+    By Blood Alone, which is the default);
+  * the ranking objective and the generation bound are APPROXIMATED and named; when the bound
+    stops generation the Pareto set is over the generated prefix only;
+  * missions the designer has no role for are UNRESOLVED and fail closed (exit 2); a mission with
+    no buildable design for the technology set is reported UNRESOLVED.
+
+Never writes to or feeds back into certified v0.89, frozen designers/simulators, exact owners,
+evidence or audits, and is never exactness evidence. Nothing here is specific to a country.
+
+CLI:  python -m tools.approx.air_designs --tag <TAG> --date <YYYY.M.D>
+          --mission fighter|cas|naval|heavy [--objective STAT[/ic]] [--top N] [--limit K]
+          [--research-targets ID ...] [--priority-file F] [--assume-technologies ID ...]
+          [--dlc NAME ...] [--start 1936.1.1] [--format json|text]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+from tools.approx.clausewitz import open_pinned
+from tools.approx.tech_index import CLASSIFICATION, tagged
+
+SCHEMA = "air_designs/1"
+DEFAULT_DLCS = ("By Blood Alone",)
+DEFAULT_LIMIT = 300
+DEFAULT_TOP = 5
+# mission -> (designer role, mission view, default objective stat)
+MISSIONS = {
+    "fighter": ("fighter", "air_superiority", "air_attack"),
+    "cas": ("cas", "cas", "air_ground_attack"),
+    "naval": ("naval_bomber", "naval_bomber", "naval_strike_attack"),
+    "heavy": ("heavy_fighter", "air_superiority", "air_attack"),
+}
+
+
+class AirDesignsError(ValueError):
+    """Fail-closed error (CLI exit 2)."""
+
+
+def parse_objective(obj, mission):
+    stat = obj or MISSIONS[mission][2]
+    per_ic = stat.endswith("/ic")
+    return (stat[:-3] if per_ic else stat), per_ic
+
+
+def objective_value(stats_dict, view, stat, per_ic):
+    """Objective from the mission view when the design has it, else UNRESOLVED (None)."""
+    ms = (stats_dict.get("mission_stats") or {}).get(view)
+    if not ms or stat not in ms["stats"]:
+        return None
+    v = ms["stats"][stat]
+    if per_ic:
+        ic = ms["stats"].get("build_cost_ic")
+        return None if not ic else v / ic
+    return v
+
+
+def designs_for(mission, technologies, dlcs=DEFAULT_DLCS, objective=None, top=DEFAULT_TOP,
+                limit=DEFAULT_LIMIT, compiled=None):
+    """Run the bridged designer. Returns the 'designs' section of the report."""
+    from tools.approx.designer_bridge import load_compiled, load_designer
+    if mission not in MISSIONS:
+        raise AirDesignsError(f"mission {mission!r} is UNRESOLVED: the Air Designer v0.8 bridge supports "
+                              f"{sorted(MISSIONS)} only; no substitute mission is used")
+    if not isinstance(limit, int) or limit < 1 or not isinstance(top, int) or top < 1:
+        raise AirDesignsError("--limit and --top must be positive integers")
+    role, view, _ = MISSIONS[mission]
+    stat, per_ic = parse_objective(objective, mission)
+    air, bundle = load_designer("air")
+    if compiled is None:
+        compiled, cprov = load_compiled()
+    else:
+        cprov = {"bundle": "caller-supplied compiled data (tests)"}
+    ctx = air.AircraftDesignContext.from_dict({"game_version": "1.19.2", "enabled_dlcs": list(dlcs),
+                                               "technologies": sorted(technologies)})
+    req = air.AircraftGenerationRequest.create(roles=[role], output_limit=limit)
+    gen = air.AircraftExhaustiveGenerator.from_compiled(compiled)
+    pruner = air.AircraftParetoPruner.from_compiled(compiled, policy=air.AircraftParetoPolicy.safe_default())
+    result = pruner.generate_and_prune(gen, ctx, req)
+    gstats = gen.last_stats.to_dict()
+    rows = []
+    for c in result.candidates:
+        d = c.to_dict()
+        s = d["stats"]
+        rows.append({"design": d["design"], "design_id": s["design_id"], "resolved_role": s["resolved_role"],
+                     "objective": objective_value(s, view, stat, per_ic),
+                     "build_cost_ic": s["stats"].get("build_cost_ic"),
+                     "stats": s["stats"], "mission_stats": {k: v["stats"] for k, v in s["mission_stats"].items()},
+                     "resources": s["resources"]})
+    rows.sort(key=lambda r: (r["objective"] is None, -(r["objective"] or 0.0),
+                             r["build_cost_ic"] if r["build_cost_ic"] is not None else float("inf"), r["design_id"]))
+    listed = rows[:top]
+    for r in listed:
+        r["objective"] = (tagged(r["objective"], "APPROXIMATED", "ranking objective value")
+                          if r["objective"] is not None else
+                          tagged(None, "UNRESOLVED", f"design has no {view!r} mission view with {stat!r}"))
+        r["stats_tag"] = "SOURCE_DERIVED"
+    unresolved = []
+    if not rows:
+        unresolved.append(tagged(f"no buildable {role} design for this technology/DLC set", "UNRESOLVED"))
+    if gstats.get("stopped_by_limit"):
+        unresolved.append(tagged(f"generation stopped at --limit {limit}: the Pareto set and ranking cover only "
+                                 "the generated prefix, not every legal design", "APPROXIMATED"))
+    return {
+        "mission": mission, "designer_role": role, "mission_view": view,
+        "objective": tagged({"stat": stat, "per_ic": per_ic, "mission_view": view,
+                             "order": "objective desc, build_cost_ic asc, design_id"}, "APPROXIMATED",
+                            "named ranking objective; not a combat-value model"),
+        "search_bounds": tagged({"output_limit": limit, "pareto_policy": "AircraftParetoPolicy.safe_default",
+                                 "stopped_by_limit": bool(gstats.get("stopped_by_limit"))}, "APPROXIMATED"),
+        "generation": gstats, "pareto": dict(result.stats), "pareto_size": len(rows),
+        "designs": listed,
+        "designer": {"bundle": bundle, "compiled_data": cprov,
+                     "stats_note": "SOURCE_DERIVED: exact outputs of the certified Air Designer v0.8; "
+                                   "mission add_average_stats semantics as the designer states"},
+        "unresolved": unresolved,
+    }
+
+
+def build_report(zf, tag, date, mission, objective=None, top=DEFAULT_TOP, limit=DEFAULT_LIMIT,
+                 targets=(), assume=(), dlcs=DEFAULT_DLCS, start="1936.1.1"):
+    from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
+    if mission not in MISSIONS:  # fail before the (slow) technology schedule
+        designs_for(mission, (), dlcs)
+    try:
+        tr = tech_report(zf, tag, date, targets, start)
+    except TechAtDateError as exc:
+        raise AirDesignsError(str(exc)) from exc
+    techs = list(tr["technologies"]["value"])
+    assumed = [t for t in dict.fromkeys(assume) if t not in techs]
+    sec = designs_for(mission, techs + assumed, dlcs, objective, top, limit)
+    return {
+        "schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
+        "tag": tr["tag"], "date": date,
+        "technologies": tagged(techs, "APPROXIMATED", "tech_at_date (X013) set at the date"),
+        "assumed_technologies": tagged(assumed, "APPROXIMATED", "user-asserted, not derived") if assumed else None,
+        "enabled_dlcs": tagged(list(dlcs), "APPROXIMATED", "user assumption (default By Blood Alone)"),
+        **sec,
+        "unresolved": sec["unresolved"] + [
+            tagged("conditional (e.g. DLC-gated) start technologies are excluded by tech_at_date; name them with "
+                   "--assume-technologies if wanted", "UNRESOLVED"),
+            tagged("MIO, doctrine and other equipment modifiers are not applied", "UNRESOLVED")],
+    }
+
+
+def render_text(rep):
+    b = rep["search_bounds"]["value"]
+    o = rep["objective"]["value"]
+    L = [f"{rep['classification']} {rep['mission']} designs for {rep['tag']} at {rep['date']} "
+         f"(not exactness evidence; schema {rep['schema']})",
+         f"  designer role {rep['designer_role']}; {len(rep['technologies']['value'])} technologies; "
+         f"DLC {rep['enabled_dlcs']['value']}; limit {b['output_limit']} (stopped: {b['stopped_by_limit']}); "
+         f"Pareto {rep['pareto_size']}",
+         f"  objective [APPROXIMATED]: {o['stat']}{'/ic' if o['per_ic'] else ''} in {o['mission_view']} view"]
+    for i, r in enumerate(rep["designs"], 1):
+        L.append(f"  {i}. {r['design']['airframe_id']} {r['design']['modules']} objective={r['objective']['value']} "
+                 f"IC={r['build_cost_ic']} [stats SOURCE_DERIVED]")
+    for u in rep["unresolved"]:
+        L.append(f"  [{u['status']}] {u['value']}")
+    return "\n".join(L)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Air designs for a date (PLANNING_APPROXIMATION)")
+    ap.add_argument("--tag", required=True)
+    ap.add_argument("--date", required=True)
+    ap.add_argument("--mission", required=True, help="fighter|cas|naval|heavy")
+    ap.add_argument("--objective", default=None, help="stat in the mission view, optional /ic suffix")
+    ap.add_argument("--top", type=int, default=DEFAULT_TOP)
+    ap.add_argument("--limit", type=int, default=DEFAULT_LIMIT)
+    ap.add_argument("--research-targets", nargs="*", default=[])
+    ap.add_argument("--priority-file", default=None)
+    ap.add_argument("--assume-technologies", nargs="*", default=[])
+    ap.add_argument("--dlc", nargs="*", default=None)
+    ap.add_argument("--start", default="1936.1.1")
+    ap.add_argument("--format", choices=("json", "text"), default="json")
+    ap.add_argument("--zip", default=None)
+    a = ap.parse_args(argv)
+    from tools.approx.designer_bridge import DesignerBridgeError
+    from tools.approx.tech_at_date import TechAtDateError, read_priority_file
+    try:
+        targets = list(a.research_targets)
+        if a.priority_file:
+            targets += read_priority_file(a.priority_file)
+        dlcs = DEFAULT_DLCS if a.dlc is None else tuple(a.dlc)
+        with open_pinned(a.zip) as zf:
+            rep = build_report(zf, a.tag, a.date, a.mission, a.objective, a.top, a.limit, targets,
+                               a.assume_technologies, dlcs, a.start)
+    except (AirDesignsError, DesignerBridgeError, TechAtDateError) as exc:
+        print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED",
+                          "tag": "UNRESOLVED", "error": str(exc)}))
+        return 2
+    print(json.dumps(rep, indent=1) if a.format == "json" else render_text(rep))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T06:06:18Z",
+  "run_finished_at": "2026-11-30T06:19:19Z",
+  "starting_commit": "f532397a9c88411bca86901806e3dece5ca55090",
+  "precommit_head": "f532397a9c88411bca86901806e3dece5ca55090",
+  "topic": "X019: designer bridge (Air Designer v0.8, byte-verified) and air_designs CLI (PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "tools/approx/README.md",
+    "tools/approx/designer_bridge.py",
+    "tools/approx/air_designs.py",
+    "tools/approx/tests/test_air_designs.py",
+    "runs/20261130T061919Z_x019_air_designs.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head HOI4 repository validation",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "pytest tools/approx/tests/test_air_designs.py (17 tests: bundle/manifest/embedded-hash verification, tamper fail-closed, compiled provenance vs pinned zip, air goldens 10+1 through bridge, bundle's own 86-test suite on reconstruction, listed designs == direct designer calls for all 4 missions, limit/objective, unsupported mission fail-closed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "pytest tools/approx/tests (164 tests)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "air_designs CI smoke command",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "f532397a9c88411bca86901806e3dece5ca55090",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "HOI4 repository validation success for exact starting HEAD; source-contract v2 NOT_APPLICABLE."
+  },
+  "evidence_used": [
+    "baseline/v089/project/11_Air_Designer_v0.8_COMPLETE_SOURCE.txt (sha256 216f9a45... matches PROJECT_SOURCE_MANIFEST.txt; 42/42 embedded file hashes verified)",
+    "baseline/v089/project/04_HOI4_1.19.2_Compiled_Game_Data_Compact_JSON.txt (sha256 df043826... matches manifest; 209/209 provenance file hashes match the pinned zip; source_set_sha256 d4ca903f... recomputed and equal to the designer's EXPECTED_SOURCE_SET_SHA256)",
+    "bundled goldens/aircraft_stats_1.19.2.json"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker: X020 (Ship Designer bridge) after this commit's exact-SHA CI passes.",
+  "notes": "Designer code is called only from its byte-verified, unmodified reconstruction in a temp dir; nothing written to baseline or certified v0.89. Planning output only, never exactness evidence. The 1.19.2 plane modules require By Blood Alone, so the DLC set defaults to it (APPROXIMATED, user-overridable). tech_at_date excludes DLC-gated start technologies, so starting air techs may need --assume-technologies (listed UNRESOLVED). done_when says cursor 'advances to 31'; that number predates the 2026-11-30 reorder, so the cursor advances by exactly one (25 -> 26) as the atomic policy requires.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVyyBBY3YoGsJUgmQri",
+    "scheduled_for": "2026-11-30T06:00:00Z",
+    "started_at": "2026-11-30T06:06:18Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-30/session_015GHZVyyBBY3YoGsJUgmQri.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-30/session_015GHZVyyBBY3YoGsJUgmQri.end.json"
+  }
+}

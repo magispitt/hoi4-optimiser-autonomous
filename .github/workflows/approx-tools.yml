@@ -48,3 +48,5 @@ jobs:
         run: python -m tools.approx.opening_plan --tag ROM --goal branch:communism --research-targets advanced_machine_tools
       - name: Technology-at-date smoke run (PLANNING_APPROXIMATION)
         run: python -m tools.approx.tech_at_date --tag ROM --date 1938.1.1 --research-targets advanced_machine_tools --format text
+      - name: Air designs smoke run (PLANNING_APPROXIMATION)
+        run: python -m tools.approx.air_designs --tag ROM --date 1936.6.1 --mission fighter --top 3 --limit 100 --assume-technologies basic_small_airframe aa_lmg engines_1 --format text
