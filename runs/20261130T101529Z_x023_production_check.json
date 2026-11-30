@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T10:05:39Z",
+  "run_finished_at": "2026-11-30T10:15:29Z",
+  "starting_commit": "209280d4eb73da50d5d78cf746c80afb140c3895",
+  "precommit_head": "209280d4eb73da50d5d78cf746c80afb140c3895",
+  "topic": "X023: production_plan trust fix 1/3 — check against frozen UK military and naval line evidence",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": ["tools/approx/production_check.py", "tools/approx/tests/test_production_check.py", "tools/approx/README.md", ".github/workflows/approx-tools.yml", "AUTONOMOUS_ATOMIC_QUEUE.json", "runs/20261130T101529Z_x023_production_check.json"],
+  "tests": [
+    {"name": "starting-HEAD exact-SHA CI for 209280d: HOI4 repository validation", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "pytest tools/approx/tests/test_production_check.py (8 tests)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "pytest tools/approx/tests (204 tests)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "python -m tools.approx.production_check (text, json, markdown) exit 0; yaml.safe_load of approx-tools.yml", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {"checked_head": "209280d4eb73da50d5d78cf746c80afb140c3895", "status": "PASS", "details": "HOI4 repository validation success; approximation tools and source-contract v2 path-filtered NOT_APPLICABLE for the starting commit. Exact-SHA CI of this commit is pending at write time."},
+  "evidence_used": ["working/v090/save_state_evidence/V090_EXISTING_EVIDENCE_FREEZE_1.19.2.json (read-only check, military_lines and naval_lines)", "baseline/v089/project/HOI4 basic information.zip common/defines/00_defines.lua NProduction (read-only)"],
+  "findings": {
+    "PASS": ["tick: progress advances by pre-turn speed and wraps modulo line cost (33 units completed across the date change)", "line_cap", "efficiency_growth.functional_form: gain x efficiency constant within each of 6 multi-factory lines"],
+    "CONTRADICTION": ["speed: implied multiplier over BASE_FACTORY_SPEED_MIL 3.5 about 2.12-2.19; over BASE_FACTORY_SPEED_NAV 2.0 is 2.0 or 2.0625 (naval line 718: 10 dockyards at 100%, speed 41.25)", "efficiency_cap: observed active efficiencies up to 100% vs define cap 50%", "efficiency_growth magnitude: implied growth multiplier about 2.56-3.05 (43 growing factories, equal to the frozen date_turn_active_gains)"],
+    "UNRESOLVED": ["line unit cost vs build_cost_ic (equipment_model_id unmapped)", "start efficiency", "exact v0.90 factory-efficiency cap/gain/start provenance (not claimed)"]
+  },
+  "trust_status": "production_plan EXPERIMENTAL (fix 1/3 done)",
+  "issues_closed": [], "issues_opened": [], "blockers": [],
+  "next_action": "Worker: X024 (production_plan part 2: dockyards and allocation search) once this commit's exact-SHA CI is PASS.",
+  "notes": "All implied multipliers are APPROXIMATED planning ratios; nothing fitted into exact owners or promoted to evidence. Queue cursor 29 -> 30. The task's done_when names cursor 35 (stale numbering from before the reprioritization/top-up); the cursor advances by exactly one per the atomic policy.",
+  "automation_execution": {"automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB", "run_id": "fallback-20261130T100539Z", "scheduled_for": "2026-11-30T10:00:00Z", "started_at": "2026-11-30T10:05:39Z"}
+}

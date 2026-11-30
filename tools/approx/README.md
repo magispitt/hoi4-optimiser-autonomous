@@ -27,7 +27,7 @@ A tool is `TRUSTED` only when it has been checked against a real reference, has 
 | `designer_bridge` / `air_designs` | EXPERIMENTAL | Air Designer v0.8 golden suite (10 + 1) passes through the bridge on the verified compiled data, and the bundle's own 86-test suite passes on the reconstruction. Ranking itself has no reference. | Inherits `tech_at_date` limitations; DLC set assumed (default By Blood Alone); generation bounded by `--limit` (Pareto over the generated prefix when the bound is hit); ranking objective is a single named stat, not a combat model; MIO, doctrine and other equipment modifiers not applied. |
 | `ship_designs` | EXPERIMENTAL | Ship Designer v0.5 goldens (11/11 + 2/2) pass through the bridge on the verified compiled data; the bundle's own suite passes on the reconstruction except two tests that read the author's absolute `/mnt/data` path (their content is the golden replay above). Ranking itself has no reference. | Inherits `tech_at_date` limitations; DLC set assumed (default Man the Guns); generation bounded per hull by `--limit` and by `--max-hulls` (newest first); single-stat objective, not a combat model; MIO, doctrine and refit modifiers not applied. |
 | `production_table` | EXPERIMENTAL | `BASE_FACTORY_SPEED_MIL` = 3.5 and `BASE_FACTORY_SPEED_NAV` = 2.0 re-read independently from `00_defines.lua`; air and ship design IC equal direct designer calls. | Archetype inheritance of cost/resources assumed where a record states none; production-cost modifiers not applied; Land design rows UNRESOLVED; exact v0.90 factory-efficiency provenance not claimed. |
-| `production_plan` | EXPERIMENTAL | Hand-computed single-line cases (at cap and with two days of growth) match; a pointwise larger nondecreasing factory series never yields fewer units; report output equals the pure simulation. | Efficiency growth form and /100 scaling APPROXIMATED; output/efficiency modifiers not applied; resources and trade ignored; military factories only. |
+| `production_plan` | EXPERIMENTAL (fix 1/3 done) | Hand-computed single-line cases match; a pointwise larger nondecreasing factory series never yields fewer units; report output equals the pure simulation. `production_check` against the frozen UK 1940 military and naval lines: **tick and line cap PASS; 1/efficiency growth form PASS (gain × efficiency constant within every multi-factory line); speed, efficiency cap and efficiency-growth magnitude CONTRADICTED** (implied output multiplier over `BASE_FACTORY_SPEED_MIL` ≈ 2.12–2.19, over `BASE_FACTORY_SPEED_NAV` 2.0–2.0625; observed efficiencies up to 100% against the 50% define cap; implied growth multiplier ≈ 2.6–3.0). | Efficiency growth scaling APPROXIMATED; production-output, efficiency-cap and efficiency-growth modifiers not applied (the evidence shows they are large in a 1940 save); start efficiency not checked (unused slots at 25% are not proof of the join efficiency); one factory-weighted efficiency per line instead of per-factory efficiencies; line unit cost of save designs not mapped to source equipment (UNRESOLVED); resources and trade ignored; military factories only. |
 
 ## Construction-plan check (`construction_check.py`)
 
@@ -44,6 +44,23 @@ It checks `construction_plan`'s model against the frozen construction lines in `
 - **speed:** observed `speed` against the plan's `active × output per factory`. The ratio `speed / (active × BASE_FACTORY_SPEED)` is the implied construction-speed multiplier, reported per line and per building type as `APPROXIMATED`.
 
 Each check is PASS or CONTRADICTION; any contradiction makes the tool's status `EXPERIMENTAL`. A missing or malformed evidence file fails closed (exit 2).
+
+## Production-plan check (`production_check.py`)
+
+```
+python -m tools.approx.production_check [--format text|json|markdown] [--evidence PATH]
+```
+
+It checks `production_plan`'s model against the frozen `military_lines` and `naval_lines` in `working/v090/save_state_evidence/V090_EXISTING_EVIDENCE_FREEZE_1.19.2.json` (boundaries `pre_midnight`, `midnight`, `post_plus1`, `post_plus2`). The evidence is read only; nothing is fitted into exact owners, the output is never exactness evidence, and the exact v0.90 factory-efficiency cap/gain/start provenance stays UNRESOLVED.
+
+- **tick:** across the date change `produced_progress` advances by the pre-turn `speed` and wraps modulo the line `cost` (whole units complete; for example military line 11: 2.45536 + 5.94 → two units of 4.0, 0.39536 left; naval line 718: 622.125 → 663.375 at speed 41.25); no change within a day.
+- **line_cap:** active military factories at most `NProduction.MAX_MIL_FACTORIES_PER_LINE`.
+- **speed:** observed `speed` against `BASE_FACTORY_SPEED_MIL`/`_NAV` × the sum of active factory efficiencies. The ratio is the implied output multiplier (`APPROXIMATED`), reported per line and boundary (naval line 718: 10 dockyards at 100%, speed 41.25, implied 2.0625). A boundary's speed can lag its efficiencies after the date turn, which shows as slightly different multipliers at `post_plus1`.
+- **efficiency_cap:** no active factory above `BASE_FACTORY_MAX_EFFICIENCY_FACTOR`.
+- **efficiency_growth:** for active factories that gained across the date change, observed gain against the plan's `rate × cap² / efficiency`; the implied growth multiplier is `APPROXIMATED`. The functional-form sub-check passes when gain × efficiency is constant (relative spread ≤ 0.5%) within each multi-factory line. The count of growing factories equals the frozen summary's `date_turn_active_gains`.
+- **line costs:** observed per line; save `equipment_model_id` is not mapped to a source equipment id, so the comparison with `build_cost_ic` is UNRESOLVED.
+
+Each check is PASS or CONTRADICTION; any contradiction keeps `production_plan` `EXPERIMENTAL`. A missing or malformed evidence file fails closed (exit 2).
 
 ## Focus-tree index (`focus_index.py`)
 

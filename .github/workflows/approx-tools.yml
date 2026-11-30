@@ -57,3 +57,6 @@ jobs:
       - name: Production plan smoke run (PLANNING_APPROXIMATION)
         run: |
           python -m tools.approx.production_plan --tag ROM --war-date 1939.9.1 --allocation '{"infantry_equipment_1": 0.6, "artillery_equipment_1": 0.4}' --construction-policy civ-first-until 1937.1.1
+      - name: Production plan evidence check (PLANNING_APPROXIMATION)
+        run: |
+          python -m tools.approx.production_check
