@@ -1,0 +1,27 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T22:05:58Z",
+  "run_finished_at": "2026-11-30T22:13:22Z",
+  "starting_commit": "663fcbfccc8bfeaf18f1122f48142d5121810a2f",
+  "precommit_head": "663fcbfccc8bfeaf18f1122f48142d5121810a2f",
+  "topic": "X026: designer bridge extended to the certified Land Combat Simulator v2.9 (01) and Designer Combat Adapter v1.0 (02), byte-verified and unmodified, with their own regression subset; tools/approx/division_matchup.py two-division matchup CLI (PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": ["tools/approx/designer_bridge.py", "tools/approx/division_eval.py", "tools/approx/division_matchup.py", "tools/approx/tests/test_division_matchup.py", "tools/approx/README.md", ".github/workflows/approx-tools.yml", "AUTONOMOUS_ATOMIC_QUEUE.json", "runs/20261130T221322Z_x026_division_matchup.json"],
+  "tests": [
+    {"name": "exact-SHA CI for starting commit 663fcbf: HOI4 repository validation, HOI4 approximation tools", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "python -m tools.approx.designer_bridge --verify combat (manifest sha256 of 01 and 02; simulator self-test 65 PASS, golden test 7 PASS, controlled test PASS, adapter self-test PASS)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "pytest tools/approx/tests/test_division_matchup.py tools/approx/tests/test_division_eval.py (20 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "pytest tools/approx/tests/test_force_for_date.py (7 passed; README trust table read at run time)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "pytest tools/approx/tests/test_land_bridge.py tools/approx/tests/test_air_designs.py (26 passed; bridge module changed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "CLI smoke: division_matchup ROM vs HUN 1936.6.1 forest --runs 20/30 --format text (rc 0); GER vs FRA --attacker enemy --engine stochastic --format markdown (rc 0); ROM 9/1 vs HUN 7/2 fails closed rc 2 (subunit_not_unlocked)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK); yaml.safe_load approx-tools.yml", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "tests_not_run": ["full tools/approx/tests suite locally (left to exact-SHA CI)"],
+  "ci_observation": {"checked_head": "663fcbfccc8bfeaf18f1122f48142d5121810a2f", "status": "PASS", "details": "Starting HEAD (CI repair 663fcbf) HOI4 repository validation and HOI4 approximation tools success. Exact-SHA CI of this commit pending at write time."},
+  "evidence_used": ["baseline/v089/project/01_Land_Combat_Simulator_v2.9_SOURCE.txt and 02_Designer_Combat_Adapter_v1.0_SOURCE.txt (manifest sha256 verified, read-only, unmodified)", "Land Designer v0.14 bundle 03 via designer_bridge (examples/divisions/example_9_1_infantry_stats.json for the adapter self-test)", "baseline/v089/project/HOI4 basic information.zip (read-only: common/combat_tactics.txt, common/defines/00_defines.lua, common/terrain/00_terrain.txt for the simulator golden/controlled tests; technology data via tech_at_date)"],
+  "regressions": ["combat sources equal their manifest sha256 byte-for-byte; versions 2.9.0 / 1.0.0; unknown source kind fails closed", "the sources' own regression subset passes (simulator self/golden/controlled tests, adapter self-test)", "a matchup equals a direct simulator call on the same certified adapter output (expected engine fields and full Monte Carlo summary with identical seeds)", "swapping which side is mine with the same attacker gives identical simulator results and an exactly swapped perspective view", "mirror matchup has identical simulator inputs", "illegal template, unknown terrain, zero runs and zero divisions fail closed; CLI unknown tag and illegal template exit 2", "bounded CLI smoke run: every setup value APPROXIMATED or SOURCE_DERIVED, stats SOURCE_DERIVED, outcomes APPROXIMATED, unresolved list UNRESOLVED", "division_eval default output unchanged (designer_raw only with raw=True)"],
+  "issues_closed": [], "issues_opened": [], "blockers": [],
+  "next_action": "Worker: tasks[39] (X028, save-state country summary) once this commit's exact-SHA CI is PASS.",
+  "notes": "Output PLANNING_APPROXIMATION, exactness_evidence false. Battle outcomes are the certified simulator's exact outputs on an APPROXIMATED setup and are tagged APPROXIMATED; no outcome has an independent reference, so the tools stay EXPERIMENTAL (README trust row added). X017 templates enter as full DivisionTemplate JSON files. Cursor 38 -> 39 (task text says 'advances to 38', which predates queue reordering).",
+  "automation_execution": {"automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB", "run_id": "session_015GHZVy5oUb5tzTevYmiSFy", "scheduled_for": "2026-11-30T22:00:00Z", "started_at": "2026-11-30T22:05:58Z"}
+}

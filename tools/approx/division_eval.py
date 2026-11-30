@@ -194,8 +194,11 @@ def build_count_template(mod, compiled_catalogs, data, technologies):
     return tpl, resolutions, unresolved, layout, sorted(conditional)
 
 
-def evaluate(template_data, technologies, dlcs=(), stat_context="date", land=None):
-    """Legality + stats of a template for a technology set. Returns the evaluation section."""
+def evaluate(template_data, technologies, dlcs=(), stat_context="date", land=None, raw=False):
+    """Legality + stats of a template for a technology set. Returns the evaluation section.
+
+    ``raw=True`` also returns the designer's own ``DivisionStatResult`` and ``DivisionLegalityResult``
+    dicts under ``designer_raw`` (for the X026 combat adapter); the default output is unchanged."""
     if stat_context not in STAT_CONTEXTS:
         raise DivisionEvalError(f"--stat-context must be one of {STAT_CONTEXTS}")
     mod, report, full = land or _land()
@@ -246,6 +249,8 @@ def evaluate(template_data, technologies, dlcs=(), stat_context="date", land=Non
     try:
         res = mod.DivisionStatCalculator.from_compiled(full).calculate(tpl, dctx)
         sd = res.to_dict(include_trace=False)
+        if raw:
+            out["designer_raw"] = {"stat_result": sd, "legality_result": ld}
         out["stats"] = {"value": sd["stats"], "status": "SOURCE_DERIVED", "template_id": sd.get("template_id"),
                         "note": ("certified DivisionStatCalculator, full strength"
                                  + ("" if legal.is_legal else "; TEMPLATE IS ILLEGAL"))}

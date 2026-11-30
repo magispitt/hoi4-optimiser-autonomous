@@ -19,8 +19,10 @@ owners, evidence or audits. Using a designer through this bridge is planning too
 exactness evidence.
 
 Bundles supported: ``air`` (11, Air Designer v0.8), ``ship`` (15, Ship Designer v0.5, with its
-embedded frozen naval unlock index) and ``land`` (03, Land Designer v0.14). Others fail closed until a
-task adds them.
+embedded frozen naval unlock index) and ``land`` (03, Land Designer v0.14). Single-file sources (X026):
+the Land Combat Simulator v2.9 (01) and the Designer Combat Adapter v1.0 (02), each verified by its
+manifest sha256, copied byte-for-byte and imported unmodified; ``run_combat_tests`` runs their own
+self/golden/controlled tests. Others fail closed until a task adds them.
 
 Land (bundle 03) differs: it embeds **no per-file hashes**, so it is verified only by its bundle-level
 sha256 in the manifest; its 76 ``BEGIN FILE`` records are written verbatim plus the single terminal
@@ -36,6 +38,7 @@ from __future__ import annotations
 
 import hashlib
 import importlib
+import importlib.util
 import json
 import os
 import re
@@ -360,13 +363,116 @@ def land_examples():
     return results
 
 
+# ---------------------------------------------------------------------------------------------
+# Single-file certified sources (X026): Land Combat Simulator v2.9 (01) and the Designer Combat
+# Adapter v1.0 (02). Each is one Python file whose bundle-level sha256 is its manifest row; it is
+# copied byte-for-byte into a private temp dir and imported from there, never edited.
+COMBAT_SOURCES = {
+    "combat_simulator": {"file": "01_Land_Combat_Simulator_v2.9_SOURCE.txt", "module": "hoi4_land_combat_simulator",
+                         "filename": "hoi4_land_combat_simulator.py", "version_attr": "__version__",
+                         "version": "2.9.0"},
+    "combat_adapter": {"file": "02_Designer_Combat_Adapter_v1.0_SOURCE.txt", "module": "hoi4_designer_combat_adapter",
+                       "filename": "hoi4_designer_combat_adapter.py", "version_attr": "ADAPTER_VERSION",
+                       "version": "1.0.0"},
+}
+# files the simulator's opt-in golden/controlled tests read, extracted read-only from the pinned zip
+COMBAT_GOLDEN_FILES = ("common/combat_tactics.txt", "common/defines/00_defines.lua", "common/terrain/00_terrain.txt")
+
+
+def combat_source_path(kind):
+    """Write certified single-file source ``kind`` verbatim to a private temp dir; returns (Path, report)."""
+    if kind not in COMBAT_SOURCES:
+        raise DesignerBridgeError(f"no verified combat source {kind!r}; supported: {sorted(COMBAT_SOURCES)}")
+    if ("combat_path", kind) in _CACHE:
+        return _CACHE[("combat_path", kind)]
+    spec = COMBAT_SOURCES[kind]
+    data = verify_bundle_file(spec["file"])
+    dest = Path(tempfile.mkdtemp(prefix=f"hoi4_bridge_{kind}_")) / spec["filename"]
+    dest.write_bytes(data)
+    if _sha(dest.read_bytes()) != manifest_sha256(spec["file"]):
+        raise DesignerBridgeError(f"{spec['file']}: written copy does not match the manifest sha256")
+    report = {"source": spec["file"], "source_sha256": _sha(data),
+              "verification": "manifest sha256 of the single-file source; copied byte-for-byte, unmodified"}
+    _CACHE[("combat_path", kind)] = (dest, report)
+    return dest, report
+
+
+def load_combat_source(kind):
+    """Import a certified single-file combat source from its verified copy (version-checked)."""
+    if ("combat_module", kind) in _CACHE:
+        return _CACHE[("combat_module", kind)]
+    path, report = combat_source_path(kind)
+    spec = COMBAT_SOURCES[kind]
+    if spec["module"] in sys.modules:
+        loaded = Path(sys.modules[spec["module"]].__file__).resolve()
+        if loaded != path.resolve():
+            raise DesignerBridgeError(f"{spec['module']} already imported from {loaded}, not the verified source")
+    ispec = importlib.util.spec_from_file_location(spec["module"], path)
+    mod = importlib.util.module_from_spec(ispec)
+    sys.modules[spec["module"]] = mod  # dataclasses resolve annotations through sys.modules
+    ispec.loader.exec_module(mod)
+    if getattr(mod, spec["version_attr"], None) != spec["version"]:
+        raise DesignerBridgeError(f"{spec['module']} version {getattr(mod, spec['version_attr'], None)} != {spec['version']}")
+    report = dict(report, version=spec["version"])
+    _CACHE[("combat_module", kind)] = (mod, report)
+    return mod, report
+
+
+def _run_py(args, timeout=600):
+    return subprocess.run([sys.executable, "-I", *args], capture_output=True, text=True, timeout=timeout,
+                          env={"PATH": os.environ.get("PATH", "")})
+
+
+def run_combat_tests(zip_path=None, controlled_samples=4000):
+    """The combat sources' own regression subset on the verified copies; any failure fails closed:
+
+    * simulator ``--self-test`` (embedded regression/invariant tests);
+    * simulator ``--golden-test`` and ``--controlled-test`` against the three game files they name,
+      extracted read-only from the pinned zip into a temp data root;
+    * adapter ``--self-test`` with the Land Designer bundle's own 9/1 example stats (byte-verified bundle 03)."""
+    sim, _ = combat_source_path("combat_simulator")
+    adapter, _ = combat_source_path("combat_adapter")
+    data_root = Path(tempfile.mkdtemp(prefix="hoi4_bridge_combat_data_"))
+    with zipfile.ZipFile(zip_path or PINNED_ZIP) as zf:
+        for name in COMBAT_GOLDEN_FILES:
+            dest = data_root / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(zf.read(name))
+    land_root, _ = reconstruct("land")
+    example = land_root / "examples" / "divisions" / "example_9_1_infantry_stats.json"
+    runs = {
+        "simulator_self_test": ([str(sim), "--self-test"], r"All (\d+) self-tests passed"),
+        "simulator_golden_test": ([str(sim), "--golden-test", "--golden-data-root", str(data_root)],
+                                  r"All (\d+) HOI4 1\.19\.2 golden tests passed"),
+        "simulator_controlled_test": ([str(sim), "--controlled-test", "--golden-data-root", str(data_root),
+                                       "--controlled-samples", str(controlled_samples)],
+                                      r"All simulator-side controlled checks passed()"),
+        "adapter_self_test": ([str(adapter), "--self-test", "--example-json", str(example),
+                               "--simulator-path", str(sim)], r"Adapter self-tests: PASS()"),
+    }
+    out = {}
+    for name, (args, pattern) in runs.items():
+        res = _run_py(args)
+        m = re.search(pattern, res.stdout)
+        if res.returncode != 0 or not m:
+            raise DesignerBridgeError(f"{name} failed (exit {res.returncode}):\n{res.stdout[-1500:]}{res.stderr[-800:]}")
+        out[name] = {"status": "PASS", "tests": int(m.group(1)) if m.group(1) else None}
+    return out
+
+
 def main(argv=None):
     import argparse
     ap = argparse.ArgumentParser(description="Verify a certified designer bundle through the bridge (PLANNING_APPROXIMATION tooling).")
-    ap.add_argument("--verify", choices=sorted(BUNDLES), required=True)
+    ap.add_argument("--verify", choices=sorted(BUNDLES) + ["combat"], required=True)
     ap.add_argument("--run-tests", action="store_true", help="land: also run the bundle's own tests minus the golden suites")
     args = ap.parse_args(argv)
     try:
+        if args.verify == "combat":
+            report = {k: load_combat_source(k)[1] for k in COMBAT_SOURCES}
+            report["regressions"] = run_combat_tests()
+            print(json.dumps({"status": "VERIFIED", "classification": "PLANNING_APPROXIMATION",
+                              "exactness_evidence": False, **report}, indent=2))
+            return 0
         _, report = load_designer(args.verify)
         report = {k: v for k, v in report.items() if k != "root"}
         if args.verify == "land":
