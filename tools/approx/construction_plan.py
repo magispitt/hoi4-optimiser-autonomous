@@ -18,8 +18,11 @@ Model (every simplification is named in ``SIMPLIFICATIONS`` and in the output):
   * a completed factory joins the pool the next day; progress beyond a building's cost on
     its completion day is discarded;
   * construction is limited to the free shared slots of resolved owned states (X007);
-  * trade/exports, infrastructure, state modifiers, law/idea/technology construction-speed
-    modifiers, energy and repair are ignored.
+  * construction speed is multiplied by 1 + the production_speed_buildings_factor and
+    production_speed_<building>_factor modifiers of start ideas, laws and unconditional start
+    technologies (X011), plus an optional ``--construction-speed-bonus`` (APPROXIMATED);
+  * trade/exports, infrastructure, state modifiers, conditional modifiers, energy and repair
+    are ignored.
 
 CLI:
   python -m tools.approx.construction_plan --tag ROM --months 24 --policy mil-only
@@ -31,6 +34,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import sys
 
 from tools.approx.clausewitz import entries, open_pinned, parse_text, read_member
@@ -47,7 +51,10 @@ SIMPLIFICATIONS = [
     "..._PERCENT * civ, fraction * civ)); fraction is user-supplied or the economy law's consumer-goods "
     "modifier read as a fraction of civilian factories.",
     "Trade and exports are ignored (no factories lost to or gained from trade).",
-    "Infrastructure, state modifiers and law/idea/technology construction-speed modifiers are not applied.",
+    "Construction speed = output per factory x (1 + start idea/law/technology production_speed_buildings_factor "
+    "and production_speed_<building>_factor + optional user bonus), stacked additively. "
+    "Infrastructure, conditional, leader-trait, dynamic and state construction modifiers are not applied, "
+    "and modifiers gained after the start are ignored.",
     "Fixed build-slot order: lines are filled first to last; each line builds one level of one building "
     "at base_cost; progress beyond cost on the completion day is discarded.",
     "A completed factory joins the civilian/military pool the next day; energy, repair and conversion are ignored.",
@@ -107,7 +114,7 @@ def consumer_goods(civ, fraction, min_value, min_percent):
 
 
 def simulate(*, civ, mil, start_day, days, policy, cp_per_factory, line_cap, costs,
-             cg_fraction, cg_min_value, cg_min_percent, slots=None):
+             cg_fraction, cg_min_value, cg_min_percent, slots=None, speed_mult=None):
     """Pure daily simulation. Returns dict with monthly snapshots and completions."""
     lines = []  # each: {"type", "progress"}
     started = {CIV: 0, MIL: 0}
@@ -138,7 +145,7 @@ def simulate(*, civ, mil, start_day, days, policy, cp_per_factory, line_cap, cos
         for ln in lines:
             assigned = min(line_cap, remaining)
             remaining -= assigned
-            ln["progress"] += assigned * cp_per_factory
+            ln["progress"] += assigned * cp_per_factory * (speed_mult or {}).get(ln["type"], 1.0)
             if ln["progress"] >= costs[ln["type"]] - 1e-9:
                 done.append(ln)
         for ln in done:
@@ -156,6 +163,107 @@ def simulate(*, civ, mil, start_day, days, policy, cp_per_factory, line_cap, cos
             "final": {"civilian_factories": civ + pending[CIV], "military_factories": mil + pending[MIL]},
             "slots_exhausted_on": day_to_date(slots_exhausted_day) if slots_exhausted_day is not None else None,
             "unused_slots": free_slots}
+
+
+# ---------------------------------------------------------------- construction-speed modifiers (X011)
+
+TECH_DIR = "common/technologies/"
+SPEED_KEY = re.compile(r"^production_speed_(\w+?)_factor$")
+GENERIC_SPEED = "buildings"
+
+
+def _modifier_entries(block):
+    """Scalar entries of a ``modifier = { ... }`` block list."""
+    out = []
+    for m in entries(block, "modifier"):
+        if isinstance(m["value"], list):
+            out += [e for e in m["value"] if e["key"] and isinstance(e["value"], str)]
+    return out
+
+
+def _idea_blocks(zf, wanted):
+    found = {}
+    for name in sorted(n for n in zf.namelist() if n.startswith(IDEAS_DIR) and n.endswith(".txt")):
+        block, _ = parse_text(read_member(zf, name))
+        for top in entries(block, "ideas"):
+            if not isinstance(top["value"], list):
+                continue
+            for cat in top["value"]:
+                if not isinstance(cat["value"], list):
+                    continue
+                for idea in cat["value"]:
+                    if idea["key"] in wanted and idea["key"] not in found and isinstance(idea["value"], list):
+                        found[idea["key"]] = (f"{name}:{idea['line']}", _modifier_entries(idea["value"]))
+    return found
+
+
+def _tech_blocks(zf, wanted):
+    found = {}
+    for name in sorted(n for n in zf.namelist() if n.startswith(TECH_DIR) and n.endswith(".txt")):
+        block, _ = parse_text(read_member(zf, name))
+        for top in entries(block, "technologies"):
+            if not isinstance(top["value"], list):
+                continue
+            for tech in top["value"]:
+                if tech["key"] in wanted and tech["key"] not in found and isinstance(tech["value"], list):
+                    found[tech["key"]] = (f"{name}:{tech['line']}",
+                                          [e for e in tech["value"] if e["key"] and isinstance(e["value"], str)])
+    return found
+
+
+def resolve_speed_modifiers(zf, ideas, technologies, user_bonus=None):
+    """Construction-speed multipliers for civilian and military factories.
+
+    ``ideas``: list of (idea id, status) active at start (history ideas and laws);
+    ``technologies``: unconditional start technologies. Only ``production_speed_buildings_factor``
+    and ``production_speed_<building>_factor`` modifiers read from those source rows are applied.
+    Returns {"multipliers", "contributions", "unresolved"}.
+    """
+    contributions, unresolved = [], []
+    idea_rows = _idea_blocks(zf, {i for i, _ in ideas})
+    status_of = dict(ideas)
+    rows = [("idea", i, status_of[i]) + idea_rows[i] for i, _ in ideas if i in idea_rows]
+    tech_rows = _tech_blocks(zf, set(technologies))
+    rows += [("technology", t, "SOURCE_DERIVED") + tech_rows[t] for t in technologies if t in tech_rows]
+    missing = [i for i, _ in ideas if i not in idea_rows] + [t for t in technologies if t not in tech_rows]
+    if missing:
+        unresolved.append(tagged(sorted(set(missing)), "UNRESOLVED",
+                                 "start ideas/technologies with no source row (their modifiers are not applied)"))
+    for kind, sid, status, src, mods in rows:
+        for e in mods:
+            m = SPEED_KEY.match(e["key"])
+            if not m:
+                continue
+            target = m.group(1)
+            if target.endswith("_powered") or target not in (GENERIC_SPEED, CIV, MIL):
+                if target.startswith(GENERIC_SPEED) or target.rsplit("_powered", 1)[0] in (CIV, MIL):
+                    unresolved.append(tagged({"source": sid, "key": e["key"], "value": e["value"]}, "UNRESOLVED",
+                                             f"{src}: modifier not modelled (powered/other building)"))
+                continue
+            try:
+                v = float(e["value"])
+            except ValueError:
+                unresolved.append(tagged({"source": sid, "key": e["key"], "value": e["value"]}, "UNRESOLVED",
+                                         f"{src}: non-numeric value"))
+                continue
+            st = "SOURCE_DERIVED" if status == "SOURCE_DERIVED" else "APPROXIMATED"
+            contributions.append(tagged(v, st, f"{src} {kind} {sid}.{e['key']}" +
+                                        ("" if st == "SOURCE_DERIVED" else f" (idea/law status {status})"))
+                                 | {"applies_to": [CIV, MIL] if target == GENERIC_SPEED else [target]})
+    mult = {}
+    for t in (CIV, MIL):
+        total = 1.0 + sum(c["value"] for c in contributions if t in c["applies_to"])
+        if user_bonus is not None:
+            total += user_bonus
+        mult[t] = round(total, 10)
+        if mult[t] <= 0:
+            raise PlanError(f"construction-speed multiplier for {t} is not positive ({mult[t]})")
+    unresolved.append(tagged("infrastructure construction-speed effect", "UNRESOLVED",
+                             "common/buildings marks infrastructure_construction_effect = yes but no source value "
+                             "for the speed effect per infrastructure level is resolved; not applied"))
+    unresolved.append(tagged("conditional, scripted, country-leader-trait, dynamic and state construction "
+                             "modifiers", "UNRESOLVED", "not applied"))
+    return {"multipliers": mult, "contributions": contributions, "unresolved": unresolved}
 
 
 # ---------------------------------------------------------------- inputs from source
@@ -189,7 +297,8 @@ def economy_law_consumer_goods(zf, law_id):
     return tagged(None, "UNRESOLVED", f"economy law {law_id!r} not found under {IDEAS_DIR}"), {}
 
 
-def build_plan(zf, tag, months, policy, start="1936.1.1", cp_per_factory=None, consumer_fraction=None):
+def build_plan(zf, tag, months, policy, start="1936.1.1", cp_per_factory=None, consumer_fraction=None,
+               construction_speed_bonus=None):
     if months <= 0 or months > 240:
         raise PlanError("--months must be in 1..240")
     try:
@@ -252,8 +361,13 @@ def build_plan(zf, tag, months, policy, start="1936.1.1", cp_per_factory=None, c
     if unresolved_states:
         unresolved.append(tagged(unresolved_states, "UNRESOLVED", "owned states with unresolved free slots "
                                  "(excluded from construction capacity)"))
-    unresolved.append(tagged("construction-speed modifiers (infrastructure, laws, ideas, technologies, "
-                             "state modifiers)", "UNRESOLVED", "not applied"))
+    start_ideas = [(i["id"], "SOURCE_DERIVED") for i in summary["ideas"]]
+    have = {i for i, _ in start_ideas}
+    start_ideas += [(v["value"], v["status"]) for v in summary["laws"].values()
+                    if v.get("value") and v["value"] not in have]
+    techs = summary["technologies"]["value"] if summary["technologies"]["status"] == "SOURCE_DERIVED" else []
+    speed = resolve_speed_modifiers(zf, start_ideas, techs, construction_speed_bonus)
+    unresolved += speed["unresolved"]
     try:
         start_day = date_to_day(start)
     except ScheduleError as exc:
@@ -265,7 +379,8 @@ def build_plan(zf, tag, months, policy, start="1936.1.1", cp_per_factory=None, c
     sim = simulate(civ=f[CIV], mil=f[MIL], start_day=start_day, days=end_day - start_day, policy=policy,
                    cp_per_factory=cp["value"], line_cap=line_cap["value"], costs=costs,
                    cg_fraction=cg["value"], cg_min_value=cg_min_value["value"],
-                   cg_min_percent=cg_min_percent["value"], slots=slots["value"])
+                   cg_min_percent=cg_min_percent["value"], slots=slots["value"],
+                   speed_mult=speed["multipliers"])
     return {
         "classification": CLASSIFICATION,
         "exactness_evidence": False,
@@ -286,6 +401,12 @@ def build_plan(zf, tag, months, policy, start="1936.1.1", cp_per_factory=None, c
             "civilian_factory_cost": tagged(costs[CIV], "SOURCE_DERIVED", "common/buildings industrial_complex.base_cost"),
             "military_factory_cost": tagged(costs[MIL], "SOURCE_DERIVED", "common/buildings arms_factory.base_cost"),
             "free_shared_slots": slots,
+            "construction_speed_multiplier": tagged(
+                speed["multipliers"], "APPROXIMATED",
+                "additive stacking assumed (the source does not state the stacking rule): 1 + sum of production_speed_buildings_factor and production_speed_<building>_factor from start "
+                "ideas, laws and unconditional start technologies"
+                + ("" if construction_speed_bonus is None else f" + user bonus {construction_speed_bonus} (APPROXIMATED)")),
+            "construction_speed_contributions": speed["contributions"],
         },
         "monthly": tagged(sim["months"], "APPROXIMATED", "simulation output; see simplifications"),
         "completions": sim["completions"],
@@ -304,7 +425,8 @@ def render_text(rep):
          f"  start: civ {i['start_civilian_factories']['value']}, mil {i['start_military_factories']['value']}; "
          f"output/factory/day {i['output_per_factory_per_day']['value']} [APPROXIMATED]; "
          f"consumer goods {i['consumer_goods_fraction']['value']} [{i['consumer_goods_fraction']['status']}]; "
-         f"free slots {i['free_shared_slots']['value']}"]
+         f"free slots {i['free_shared_slots']['value']}; construction speed x"
+         f"{i['construction_speed_multiplier']['value']} [{i['construction_speed_multiplier']['status']}]"]
     for mth in rep["monthly"]["value"]:
         L.append(f"  {mth['date']}: civ {mth['civilian_factories']} mil {mth['military_factories']} "
                  f"(built civ {mth['completed_civilian']}, mil {mth['completed_military']})")
@@ -338,6 +460,8 @@ def main(argv=None):
     ap.add_argument("--start", default="1936.1.1")
     ap.add_argument("--cp-per-factory", type=float, default=None)
     ap.add_argument("--consumer-goods", type=float, default=None)
+    ap.add_argument("--construction-speed-bonus", type=float, default=None,
+                    help="additive construction-speed factor (e.g. 0.1 = +10%%), APPROXIMATED")
     ap.add_argument("--format", choices=("text", "json", "markdown"), default="text")
     ap.add_argument("--zip", default=None)
     a = ap.parse_args(argv)
@@ -346,7 +470,8 @@ def main(argv=None):
             raise PlanError(f"too many policy arguments: {a.policy}")
         policy = parse_policy(a.policy[0], a.policy[1] if len(a.policy) > 1 else None)
         with open_pinned(a.zip) as zf:
-            rep = build_plan(zf, a.tag, a.months, policy, a.start, a.cp_per_factory, a.consumer_goods)
+            rep = build_plan(zf, a.tag, a.months, policy, a.start, a.cp_per_factory, a.consumer_goods,
+                             a.construction_speed_bonus)
     except PlanError as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2

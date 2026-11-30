@@ -21,7 +21,7 @@ A tool is `TRUSTED` only when it has been checked against a real reference, has 
 | `tech_index` / `tech_path` | EXPERIMENTAL | none yet | Parent OR-choice greedy; base days without research-speed modifiers; `allow` UNRESOLVED. |
 | `tech_schedule` | EXPERIMENTAL | none yet | No research-speed bonuses; ahead-of-time penalty given only as two bounds. |
 | `construction_table` | EXPERIMENTAL | none yet | Slot modifiers not applied; construction output per factory UNRESOLVED. |
-| `construction_plan` | EXPERIMENTAL (fix 1/3 done) | `construction_check` against the frozen UK midnight-tick saves: **tick, line cap, fill order and cost PASS; speed CONTRADICTED** | Applies no construction-speed multiplier: the evidence's implied multiplier over `BASE_FACTORY_SPEED` is 4.25 (arms_factory) and 3.1 (coastal_bunker) in that 1940 UK save. Trade, infrastructure and state modifiers are ignored; building placement not modelled. |
+| `construction_plan` | EXPERIMENTAL (fix 2/3 done) | `construction_check` against the frozen UK midnight-tick saves: **tick, line cap, fill order and cost PASS; speed CONTRADICTED** (re-run after fix 2: unchanged) | Fix 2 applies start idea/law/technology construction-speed modifiers, but the evidence's implied multiplier over `BASE_FACTORY_SPEED` (4.25 arms_factory, 3.1 coastal_bunker in the 1940 UK save) is far above any start multiplier, so the output-per-factory mapping itself is still unexplained. Modifiers gained after the start, infrastructure, leader traits and state modifiers are ignored; additive stacking assumed; trade ignored; building placement not modelled. |
 | `opening_plan` | EXPERIMENTAL | none yet | Inherits its three components' limitations; cross-track interactions UNRESOLVED. |
 
 ## Construction-plan check (`construction_check.py`)
@@ -186,7 +186,7 @@ python -m tools.approx.construction_table --tag ROM [--date 1936.1.1] [--format 
 ```
 python -m tools.approx.construction_plan --tag ROM --months 24 --policy mil-only
 python -m tools.approx.construction_plan --tag ROM --months 36 --policy civ-first-until 1937.6.1
-python -m tools.approx.construction_plan --tag ROM --months 36 --policy split 0.5 [--cp-per-factory 5] [--consumer-goods 0.3]
+python -m tools.approx.construction_plan --tag ROM --months 36 --policy split 0.5 [--cp-per-factory 5] [--consumer-goods 0.3] [--construction-speed-bonus 0.1]
 ```
 
 A daily-step simulation from the country start (X004), using the construction table (X007). It reports civilian and military factory counts at each month start, and each completion date.
@@ -196,7 +196,8 @@ A daily-step simulation from the country start (X004), using the construction ta
 - **Lines:** available factories fill lines in a fixed order, at most `MAX_CIV_FACTORIES_PER_LINE` per line, one level per line at `base_cost`. Progress beyond the cost on the completion day is discarded. A completed factory joins the pool the next day.
 - **Capacity:** the free shared slots of resolved owned states. The plan reports the date they run out.
 - **Policies:** `civ-first-until <date>`, `mil-only`, or `split <civ ratio>`. A split starts a civilian factory while the civilian share of started projects stays at or below the ratio.
-- **Ignored:** trade and exports, infrastructure, state modifiers, and law, idea and technology construction modifiers. The economy law's other modifiers are listed as UNRESOLVED.
+- **Construction speed** (X011): output per factory is multiplied, per building type, by 1 + the `production_speed_buildings_factor` and `production_speed_<building>_factor` modifiers read from the start ideas, laws and unconditional start technologies (`common/ideas`, `common/technologies`), plus `--construction-speed-bonus` if given. Each contribution names its source row; one from a default-assumed law is `APPROXIMATED`, and the multiplier is `APPROXIMATED` because additive stacking is assumed. Negative source modifiers (for example a civilian-economy law) are applied as read. `_powered` and other-building modifiers, infrastructure's speed effect (no source value resolved), conditional, leader-trait, dynamic and state modifiers are listed UNRESOLVED and not applied.
+- **Ignored:** trade and exports, and modifiers gained after the start. The economy law's other modifiers are listed as UNRESOLVED.
 
 ## Opening-years plan (`opening_plan.py`)
 
