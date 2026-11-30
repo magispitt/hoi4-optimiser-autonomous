@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T04:11:58Z",
+  "run_finished_at": "2026-11-30T04:12:18Z",
+  "starting_commit": "a87e25f530f97d2e8f456553a96baa8e080481fc",
+  "precommit_head": "a87e25f530f97d2e8f456553a96baa8e080481fc",
+  "topic": "Owner response to HAR X014 (re-scope + reorder) and planner blocked-cursor rule",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTOMATION_PROVIDER.md",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "HUMAN_ACTION_REQUEST.json",
+    "runs/20261130T041218Z_owner_response_X014.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head HOI4 repository validation",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "tools/validate_control_plane.py; queue JSON parse",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "a87e25f530f97d2e8f456553a96baa8e080481fc",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation success for exact starting HEAD a87e25f."
+  },
+  "evidence_used": [
+    "HUMAN_ACTION_REQUEST.json (HAR-2026-11-30-X014-LAND-GOLDENS)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "Land Designer 19/19 tank and 27/27 division goldens absent; owner looking for HOI4_1.19.2_Land_Designer_v0.14.zip."
+  ],
+  "next_action": "Planner 23:00: consume pending_owner_reprioritization.",
+  "notes": "Owner chose 'Re-scope and reorder' and 'Add the rule' in chat. Land-derived tools stay EXPERIMENTAL until goldens pass; no golden values created. Cursor unchanged (25).",
+  "automation_execution": {
+    "automation_id": "owner-session",
+    "run_id": "fallback-20261130T041158Z",
+    "scheduled_for": null,
+    "started_at": "2026-11-30T04:11:58Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-30/fallback-20261130T041158Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-30/fallback-20261130T041158Z.end.json"
+  }
+}

@@ -35,14 +35,19 @@ Two scheduled tasks share this repository. They never run at the same minute, an
 - **Planner: top-ups and batch size (owner decision 2026-11-29).** The worker can complete up to about 50 tasks a day, so the planner keeps the queue ahead of it.
   - **Top-up:** on any planner run where fewer than **24** non-refill tasks remain from `cursor` to the final queue-refill task, the planner inserts the next batch **before** that refill task, in one queue-only commit. The refill task stays last as the fallback, and the cursor is unchanged.
   - **Batch size:** a refill or top-up adds **12–24** tasks. This overrides the "6-12" in the refill task text and in the atomic policy. Every task keeps the same sizing and evidence rules.
-  - **Order of precedence:** a pending owner reprioritization comes first, then a refill if `tasks[cursor]` is the refill task, then a top-up, then the timeline.
+  - **Blocked cursor (owner decision 2026-11-30):** one blocked task must not freeze the queue. If `tasks[cursor]` is blocked by an OPEN `HUMAN_ACTION_REQUEST.json`, the planner makes one queue-only commit:
+    - move the blocked task, and only the tasks that genuinely depend on it, behind the next tasks that do not depend on it;
+    - delete nothing, and change no done condition unless the owner has recorded that permission (in the request's `owner_response` or a pending owner reprioritization);
+    - record the dependency reasoning in the receipt.
+    If no independent work exists, the planner adds a top-up of independent tasks instead.
+  - **Order of precedence:** a pending owner reprioritization comes first, then a blocked cursor, then a refill if `tasks[cursor]` is the refill task, then a top-up, then the timeline.
 - **Planner: usefulness-first ordering (owner decision 2026-11-29).** Refills order work across the exactness track and the planning-approximation track, using the ordering rule in `ROADMAP.md` ("Usefulness-first approximation track"). If `AUTONOMOUS_ATOMIC_QUEUE.json` contains `pending_owner_reprioritization`, the planner's next run makes that one queue-only commit before anything else:
   - insert the requested approximation-track tasks at the cursor, ahead of the remaining tasks;
   - keep every existing task unchanged and in its original order after them;
   - leave the cursor value unchanged, so it points at the first inserted task;
   - remove the `pending_owner_reprioritization` key.
   The refill-task semantics of the queue's last entry stay the same.
-  While that key is present, the worker treats the queue as awaiting the planner: no task commit, END notes `AWAITING_PLANNER: reprioritization`. A CI repair is still allowed.
+  While that key is present, or while `tasks[cursor]` is blocked by an OPEN human action request, the worker treats the queue as awaiting the planner: no task commit, END notes `AWAITING_PLANNER: reprioritization`. A CI repair is still allowed.
 - Both roles follow every other rule unchanged: expected-HEAD lease, the atomic policy's commit limits (the planner makes at most one project commit), receipts, v0.89 immutability, fail-closed evidence, no self-certification, and no writes to `main`.
 
 **Cadence interpretation (no rule weakened):** policies written for hourly runs count "hourly opportunities/slots" for watchdog and escalation thresholds. These mean *scheduled invocations of the active cadence*, so the same number of opportunities is required before any threshold is met. Wall-clock limits (e.g. "24 hours without advancing") stay as written. Telemetry fields such as `next_hour_boundary` and `ran_over_one_hour` keep their hourly definitions for schema compatibility; at a longer cadence they are stricter, not looser.

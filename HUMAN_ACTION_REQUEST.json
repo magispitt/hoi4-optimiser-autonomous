@@ -1,6 +1,6 @@
 {
   "request_id": "HAR-2026-11-30-X014-LAND-GOLDENS",
-  "request_status": "OPEN",
+  "request_status": "OPEN_PARTIALLY_RESOLVED",
   "created_at": "2026-11-30T04:20:00Z",
   "last_confirmed_at": "2026-11-30T04:20:00Z",
   "created_by_run": "session_015GHZVzEdrXxqx31wyqexPK",
@@ -11,7 +11,21 @@
   "urgency": "BLOCKING_ALL_PROGRESS",
   "urgency_note": "Blocks all worker queue progress: tasks[cursor=25] is X014 and every later queued task (X015-X026) depends on the X014 designer bridge. The planner only acts when tasks[cursor] is a queue-refill task, so it will stay idle and the queue cannot move without owner action.",
   "milestone": "Usefulness-first approximation track (flagship force-for-date tasks X010-X026)",
-  "blocked_task_ids": ["X014", "X015", "X016", "X017", "X018", "X019", "X020", "X021", "X022", "X023", "X024", "X025", "X026"],
+  "blocked_task_ids": [
+    "X014",
+    "X015",
+    "X016",
+    "X017",
+    "X018",
+    "X019",
+    "X020",
+    "X021",
+    "X022",
+    "X023",
+    "X024",
+    "X025",
+    "X026"
+  ],
   "blocking_task": "X014",
   "evidence": [
     "X014 done_when requires the Land Designer's tank golden suite (19/19) and division golden suite (27/27) to pass through the bridge, and reconstructed files to be verified against the bundle's embedded per-file hashes.",
@@ -32,5 +46,12 @@
     "or: goldens/tank_stats_1.19.2.json and goldens/division_stats_1.19.2.json from that ZIP"
   ],
   "gameplay_captures_requested": false,
-  "work_possible_without_user": "None on the queue: the worker must execute tasks[cursor] and the planner is idle unless tasks[cursor] is a refill task. Worker runs will record NO_SAFE_PROGRESS until this is resolved."
+  "work_possible_without_user": "None on the queue: the worker must execute tasks[cursor] and the planner is idle unless tasks[cursor] is a refill task. Worker runs will record NO_SAFE_PROGRESS until this is resolved.",
+  "owner_response": {
+    "date": "2026-11-30",
+    "channel": "owner answered in the Claude chat session (multiple-choice question), recorded verbatim in meaning by that session",
+    "question_2": "AUTHORIZED: re-scope and reorder. The planner may re-scope X014 as the request proposes: verify bundle 03 by its bundle-level sha256, use the Land Designer's automated tests minus the two golden suites plus the bundled example JSONs as the bridge regression, and record the 19/19 tank and 27/27 division goldens as UNRESOLVED. Every Land-designer-derived approximation tool stays EXPERIMENTAL under the trusted-tool bar until the goldens pass. Work not needing the Land goldens runs first.",
+    "question_1": "STILL OPEN: original HOI4_1.19.2_Land_Designer_v0.14.zip or its two goldens files not yet supplied. When supplied, a queued task runs both golden suites through the bridge.",
+    "future_blocks": "Owner also approved the planner 'blocked cursor' rule in AUTOMATION_PROVIDER.md."
+  }
 }
