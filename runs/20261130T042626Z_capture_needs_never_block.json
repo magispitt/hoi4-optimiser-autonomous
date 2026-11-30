@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T04:25:57Z",
+  "run_finished_at": "2026-11-30T04:26:26Z",
+  "starting_commit": "16943b531dc3287a6004e10124f0473b6ce8d9bd",
+  "precommit_head": "16943b531dc3287a6004e10124f0473b6ce8d9bd",
+  "topic": "Policy: capture needs never block the queue; consolidated CAPTURE_BACKLOG.json",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTOMATION_PROVIDER.md",
+    "CAPTURE_BACKLOG.json",
+    "HUMAN_ESCALATION_POLICY.md",
+    "runs/20261130T042626Z_capture_needs_never_block.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head HOI4 repository validation",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "16943b531dc3287a6004e10124f0473b6ce8d9bd",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation success for exact starting HEAD."
+  },
+  "evidence_used": [
+    "HUMAN_ESCALATION_POLICY.md",
+    "PROJECT_STATE.json (new_gameplay_capture_allowed=false)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Planner 23:00: consume pending_owner_reprioritization.",
+  "notes": "Owner decision in chat. new_gameplay_capture_allowed stays false; backlog seeded with the Land golden reference as CAP-001. Cursor unchanged.",
+  "automation_execution": {
+    "automation_id": "owner-session",
+    "run_id": "fallback-20261130T042557Z",
+    "scheduled_for": null,
+    "started_at": "2026-11-30T04:25:57Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-30/fallback-20261130T042557Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-30/fallback-20261130T042557Z.end.json"
+  }
+}

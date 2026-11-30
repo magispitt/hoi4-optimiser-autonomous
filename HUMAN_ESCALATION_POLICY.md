@@ -42,6 +42,13 @@ Create or update `HUMAN_ACTION_REQUEST.json` on `autonomous-dev` with:
 
 For gameplay capture, accumulate related unresolved empirical questions into one consolidated capture request whenever possible. Do not request piecemeal saves.
 
+**Capture needs never block the queue (owner decision 2026-11-30).** An unresolved empirical question that only gameplay capture could answer is **not** a human blocker and never produces a `HUMAN_ACTION_REQUEST.json`. Instead:
+- append it to `CAPTURE_BACKLOG.json`: what to capture, why, which tasks or tools it would upgrade, and the date it was added;
+- keep the affected result fail-closed (exact track) or EXPERIMENTAL (approximation track);
+- move on with the queue: re-scope the task to what files and evidence can support, or let the planner reorder around it.
+
+The owner intends to answer the whole backlog in one future consolidated gameplay session, scheduled at the owner's convenience. Only the owner starts that session; runs may mention the backlog's size in their summaries, but never request a capture.
+
 ## User-visible intervention signal
 When a new hard human blocker is first established, the scheduled result must begin exactly with:
 
