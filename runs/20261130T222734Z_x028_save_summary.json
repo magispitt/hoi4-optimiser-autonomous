@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T22:05:58Z",
+  "run_finished_at": "2026-11-30T22:27:34Z",
+  "starting_commit": "663fcbfccc8bfeaf18f1122f48142d5121810a2f",
+  "precommit_head": "2a64acce928da6368c871c39860147ec34801141",
+  "topic": "X028: tools/approx/save_summary.py country summary for any tag of a plaintext/melted 1.19.2 save via the certified binary_save_import parser (imported unmodified); HOI4bin5 only through the locally supplied, verified pinned Rakaly 0.8.19 (PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": ["tools/approx/save_summary.py", "tools/approx/tests/test_save_summary.py", "tools/approx/README.md", ".github/workflows/approx-tools.yml", "AUTONOMOUS_ATOMIC_QUEUE.json", "runs/20261130T222734Z_x028_save_summary.json"],
+  "tests": [
+    {"name": "exact-SHA CI for previous commit 2a64acc (X026): HOI4 repository validation, HOI4 approximation tools", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "pytest tools/approx/tests/test_save_summary.py (6 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "pytest tools/approx/tests/test_force_for_date.py (7 passed; README trust table changed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "CLI: save_summary --save <melted fixture> --tag ENG --format text (rc 0); --tag GER (rc 2 FAILED_CLOSED); --uk-freeze-check (rc 0, SKIP: UK save not available locally)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK); yaml.safe_load approx-tools.yml", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "tests_not_run": ["full tools/approx/tests suite locally (left to exact-SHA CI)", "UK frozen-evidence line check: SKIP (neither the UK saves nor the pinned Rakaly executable are available in this environment; never fetched)"],
+  "ci_observation": {"checked_head": "2a64acce928da6368c871c39860147ec34801141", "status": "PASS", "details": "X026 commit: HOI4 repository validation and HOI4 approximation tools success (combat verification and matchup smoke steps included). Exact-SHA CI of this commit pending at write time."},
+  "evidence_used": ["workspace/campaign/src/hoi4_campaign_orchestrator/binary_save_import.py and save_state_foundation.py (imported, unmodified)", "workspace/campaign/tests/fixtures/v085_minimal_1_19_2.melted.hoi4 (read-only)", "working/v090/save_state_evidence/V090_EXISTING_EVIDENCE_FREEZE_1.19.2.json decoder_provenance and boundaries (read-only)"],
+  "regressions": ["melted fixture summarised for ENG with every field tagged; values equal the fixture text (date/hour, version, ideology, ideas, technologies, line 7 with its registry model, raw manpower field, unresolved decoder token)", "states, factories, dockyards, construction lines and available manpower listed UNRESOLVED and absent as values", "HOI4bin5 save without a decoder, and with a non-pinned decoder file, fails closed DECODER_UNAVAILABLE (exit 2)", "unknown tag, bad magic and non-1.19.2 version fail closed (exit 2)", "UK frozen-evidence check SKIPs with its reason when the save is unavailable; a non-frozen save is rejected"],
+  "issues_closed": [], "issues_opened": [], "blockers": [],
+  "next_action": "Worker: tasks[40] (X029, plan from a save) once this commit's exact-SHA CI is PASS.",
+  "notes": "Output PLANNING_APPROXIMATION, exactness_evidence false. The certified parser's private helpers (_extract_melted, _parse_country, _equipment_registry, _parse_version, _parse_game_date) are called so any tag, not only the player, can be summarised; _extract_melted still requires the save's strategic_air block. The requested owned/controlled states, factory and dockyard counts, construction lines and available manpower are not represented by that parser and are UNRESOLVED (no own parser added, per 'never defaulted'); X029 will need them from elsewhere or must keep them UNRESOLVED. UK check: a supplied save is identified by raw sha256 among freeze boundaries and its military line fields must equal that boundary; factory capacity counts are listed not checkable. Cursor 39 -> 40.",
+  "automation_execution": {"automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB", "run_id": "session_015GHZVy5oUb5tzTevYmiSFy", "scheduled_for": "2026-11-30T22:00:00Z", "started_at": "2026-11-30T22:05:58Z"}
+}

@@ -72,6 +72,10 @@ jobs:
         run: python -m tools.approx.designer_bridge --verify combat
       - name: Division matchup smoke run (PLANNING_APPROXIMATION, bounded; Land goldens UNRESOLVED)
         run: python -m tools.approx.division_matchup --tag ROM --enemy HUN --date 1936.6.1 --template infantry_9_1 --enemy-template infantry_10 --terrain forest --runs 20 --format text
+      - name: Save summary smoke run (PLANNING_APPROXIMATION; X028, melted fixture)
+        run: python -m tools.approx.save_summary --save workspace/campaign/tests/fixtures/v085_minimal_1_19_2.melted.hoi4 --tag ENG --format text
+      - name: Save summary UK frozen-evidence check (SKIP without the save and pinned decoder)
+        run: python -m tools.approx.save_summary --uk-freeze-check
       - name: Production inputs table smoke run (PLANNING_APPROXIMATION)
         run: python -m tools.approx.production_table --filter equipment_1 --tag ROM --date 1936.6.1 --air-mission fighter --ship-hull destroyer --assume-technologies basic_small_airframe aa_lmg engines_1 early_ship_hull_light basic_battery basic_torpedo --design-top 1 --design-limit 30 --format text
       - name: Production plan smoke run (PLANNING_APPROXIMATION)
