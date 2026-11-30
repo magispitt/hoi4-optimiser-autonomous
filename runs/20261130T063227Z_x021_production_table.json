@@ -1,0 +1,68 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T06:06:18Z",
+  "run_finished_at": "2026-11-30T06:32:27Z",
+  "starting_commit": "f532397a9c88411bca86901806e3dece5ca55090",
+  "precommit_head": "31d85b88d0db64784315ea4c4a479d910172b79c",
+  "topic": "X021: production cost and efficiency inputs table (PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "tools/approx/README.md",
+    "tools/approx/production_table.py",
+    "tools/approx/tests/test_production_table.py",
+    "runs/20261130T063227Z_x021_production_table.json"
+  ],
+  "tests": [
+    {
+      "name": "exact-SHA CI for previous chain commit 31d85b8 (HOI4 repository validation, HOI4 approximation tools)",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "pytest tools/approx/tests/test_production_table.py (7 tests: BASE_FACTORY_SPEED_MIL 3.5 / NAV 2.0 and all 18 listed NProduction defines re-read independently, missing define UNRESOLVED, equipment rows equal compiled records with archetype inheritance APPROXIMATED, air and ship design IC equal direct designer calls, labels, fail-closed without tag, CLI smoke)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "pytest test_production_table.py + test_ship_designs.py + test_air_designs.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "production_table CI smoke command",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "31d85b88d0db64784315ea4c4a479d910172b79c",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation and approximation tools both success for 31d85b8."
+  },
+  "evidence_used": [
+    "pinned zip common/defines/00_defines.lua NProduction block",
+    "verified compiled data bundle 04 records.equipment (308 records)",
+    "bridged Air Designer v0.8 and Ship Designer v0.5 outputs"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker: X022 (production-to-date planner 1/2) after this commit's exact-SHA CI passes.",
+  "notes": "Planning inputs only; no production simulation and no exact v0.90 factory-efficiency claim. Land design rows UNRESOLVED until X015/X017. done_when cursor number 33 predates the reorder; cursor advances by exactly one (27 -> 28).",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVyyBBY3YoGsJUgmQri",
+    "scheduled_for": "2026-11-30T06:00:00Z",
+    "started_at": "2026-11-30T06:06:18Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-30/session_015GHZVyyBBY3YoGsJUgmQri.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-30/session_015GHZVyyBBY3YoGsJUgmQri.end.json"
+  }
+}

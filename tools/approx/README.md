@@ -26,6 +26,7 @@ A tool is `TRUSTED` only when it has been checked against a real reference, has 
 | `tech_at_date` | EXPERIMENTAL | none yet | Inherits `country_start` and `tech_schedule` limitations; only the given research targets are scheduled (idle slots not modelled); technologies from focuses, events, decisions, sharing or capture not added. |
 | `designer_bridge` / `air_designs` | EXPERIMENTAL | Air Designer v0.8 golden suite (10 + 1) passes through the bridge on the verified compiled data, and the bundle's own 86-test suite passes on the reconstruction. Ranking itself has no reference. | Inherits `tech_at_date` limitations; DLC set assumed (default By Blood Alone); generation bounded by `--limit` (Pareto over the generated prefix when the bound is hit); ranking objective is a single named stat, not a combat model; MIO, doctrine and other equipment modifiers not applied. |
 | `ship_designs` | EXPERIMENTAL | Ship Designer v0.5 goldens (11/11 + 2/2) pass through the bridge on the verified compiled data; the bundle's own suite passes on the reconstruction except two tests that read the author's absolute `/mnt/data` path (their content is the golden replay above). Ranking itself has no reference. | Inherits `tech_at_date` limitations; DLC set assumed (default Man the Guns); generation bounded per hull by `--limit` and by `--max-hulls` (newest first); single-stat objective, not a combat model; MIO, doctrine and refit modifiers not applied. |
+| `production_table` | EXPERIMENTAL | `BASE_FACTORY_SPEED_MIL` = 3.5 and `BASE_FACTORY_SPEED_NAV` = 2.0 re-read independently from `00_defines.lua`; air and ship design IC equal direct designer calls. | Archetype inheritance of cost/resources assumed where a record states none; production-cost modifiers not applied; Land design rows UNRESOLVED; exact v0.90 factory-efficiency provenance not claimed. |
 
 ## Construction-plan check (`construction_check.py`)
 
@@ -316,3 +317,19 @@ Value tags and bounds work as for `air_designs`:
 - **Unresolved cases:** designs the designer cannot class-resolve, and a hull family with no unlocked hull or no buildable design, are `UNRESOLVED`.
 
 An unknown hull fails closed with exit 2. Full-data enumeration is never run in CI.
+
+## Production inputs table (`production_table.py`)
+
+```
+python -m tools.approx.production_table [--filter fighter_equipment] [--buildable-only] [--format json|text]
+python -m tools.approx.production_table --tag <TAG> --date 1938.1.1 --air-mission fighter cas \
+    --ship-hull destroyer [--assume-technologies ID ...] [--design-top 3] [--design-limit 100]
+```
+
+This lists production planning inputs. It adds no production simulation:
+
+- **Defines:** the `NProduction` defines from `common/defines/00_defines.lua` (pinned zip). These are factory speeds (base and powered, military and naval), efficiency start, cap, gain, balance and change factors, unused-day loss, and factories-per-line caps. Each is `SOURCE_DERIVED`. A define that is missing, or defined with conflicting values, is an `UNRESOLVED` required input, never zero.
+- **Equipment:** every equipment record of the verified compiled data (bundle 04) with `build_cost_ic` and `resources`. A value on the record itself is `SOURCE_DERIVED`. A value taken from its archetype is `APPROXIMATED` (archetype inheritance assumed). Neither is `UNRESOLVED`.
+- **Designs (optional):** the top air (`air_designs`) and ship (`ship_designs`) designs for the tag and date, with the designer's exact IC and resources (`SOURCE_DERIVED`). Land design rows are `UNRESOLVED` until the Land design tasks exist.
+
+Production-cost modifiers are not applied. Exact-track v0.90 factory-efficiency provenance is not claimed or modified.
