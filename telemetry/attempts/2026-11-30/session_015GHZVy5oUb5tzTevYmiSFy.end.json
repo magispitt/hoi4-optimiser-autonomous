@@ -1,0 +1,19 @@
+{
+  "run_id": "session_015GHZVy5oUb5tzTevYmiSFy",
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "role": "WORKER",
+  "scheduled_for": "2026-11-30T22:00:00Z",
+  "started_at": "2026-11-30T22:05:58Z",
+  "finished_at": "2026-11-30T22:41:21Z",
+  "duration_seconds": 2123,
+  "ran_over_one_hour": false,
+  "next_hour_boundary": "2026-11-30T23:00:00Z",
+  "overlap_into_next_slot_seconds": 0,
+  "project_start_head": "663fcbfccc8bfeaf18f1122f48142d5121810a2f",
+  "project_end_head": "dd0f945a6e19b0ad35050a05dd635df46ad01440",
+  "project_commit": "dd0f945a6e19b0ad35050a05dd635df46ad01440",
+  "project_commits": ["2a64acce928da6368c871c39860147ec34801141", "dd0f945a6e19b0ad35050a05dd635df46ad01440"],
+  "outcome": "PROGRESS_COMMITTED",
+  "ci_state_at_finish": "663fcbf (start): repository validation PASS, approx tools PASS. 2a64acc: repository validation PASS, approx tools PASS. dd0f945: repository validation PASS, approx tools PASS.",
+  "notes": "X026 (2a64acc: designer_bridge verifies and runs the unmodified Land Combat Simulator v2.9 and Designer Combat Adapter v1.0 with their own self/golden/controlled/adapter tests; tools/approx/division_matchup.py; matchup equals a direct simulator call, side swap consistent) cursor 38 -> 39. X028 (dd0f945: tools/approx/save_summary.py via the certified binary_save_import parser, unmodified; states, factories, dockyards, construction lines and available manpower UNRESOLVED because that parser does not represent them; HOI4bin5 DECODER_UNAVAILABLE without the locally supplied pinned Rakaly; UK freeze check SKIP, save not available) cursor 39 -> 40. Not started: X029 (tasks[40]) - its done condition 'a save-started plan with no elapsed time reproduces the save's own factory counts' cannot be met while X028 leaves factory counts UNRESOLVED; planner should re-scope X029 or insert a task to read state ownership/buildings from the save. Also ~35 min elapsed and approx CI takes ~14 min, so a third CI-gated commit would not fit the 50-minute limit. capacity_stop_reason=dependency_done_condition_conflict_and_time; substantive_stages=2; project_commits=2; ci_cycles=3"
+}
