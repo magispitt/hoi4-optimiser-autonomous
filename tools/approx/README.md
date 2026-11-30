@@ -19,7 +19,7 @@ A tool is `TRUSTED` only when it has been checked against a real reference, has 
 | `focus_branch` | EXPERIMENTAL | none yet | Ideology effects matched lexically; conditional and scripted effects not followed. |
 | `country_start` | EXPERIMENTAL | none yet | `if` / DLC blocks and country-scope blocks not applied; default laws APPROXIMATED; transfers by effects not followed. |
 | `tech_index` / `tech_path` | EXPERIMENTAL | none yet | Parent OR-choice greedy; base days without research-speed modifiers; `allow` UNRESOLVED. |
-| `tech_schedule` | EXPERIMENTAL | none yet | No research-speed bonuses; ahead-of-time penalty given only as two bounds. |
+| `tech_schedule` | EXPERIMENTAL (fix 1/3 done) | Documented define formula: base days = `research_cost` × `NTechnology.BASE_TECH_COST`, divided by the research-speed multiplier floored at `MIN_RESEARCH_SPEED`; a hand-computed one-technology case matches. No contradiction found, but the reference is only the define text, not observed research progress. | Applies only `research_speed_factor` of start ideas/laws (additive stacking assumed) and `--research-speed-bonus`; advisors, tech sharing, design teams, conditional/scripted bonuses and `add_tech_bonus` blocks are UNRESOLVED; ahead-of-time penalty given only as two bounds because the source does not state its time measure. |
 | `construction_table` | EXPERIMENTAL | none yet | Slot modifiers not applied; construction output per factory UNRESOLVED. |
 | `construction_plan` | EXPERIMENTAL (fix 2/3 done) | `construction_check` against the frozen UK midnight-tick saves: **tick, line cap, fill order and cost PASS; speed CONTRADICTED** (re-run after fix 2: unchanged) | Fix 2 applies start idea/law/technology construction-speed modifiers, but the evidence's implied multiplier over `BASE_FACTORY_SPEED` (4.25 arms_factory, 3.1 coastal_bunker in the 1940 UK save) is far above any start multiplier, so the output-per-factory mapping itself is still unexplained. Modifiers gained after the start, infrastructure, leader traits and state modifiers are ignored; additive stacking assumed; trade ignored; building placement not modelled. |
 | `opening_plan` | EXPERIMENTAL | none yet | Inherits its three components' limitations; cross-track interactions UNRESOLVED. |
@@ -154,13 +154,14 @@ python -m tools.approx.tech_path --target advanced_machine_tools [--target ...] 
 ### Research-slot schedule (`tech_schedule.py`, via `tech_path --slots/--start`)
 
 ```
-python -m tools.approx.tech_path --target advanced_machine_tools --tag ROM --start 1936.1.1 [--slots N]
+python -m tools.approx.tech_path --target advanced_machine_tools --tag ROM --start 1936.1.1 [--slots N] [--research-speed-bonus 0.1]
 ```
 
 It schedules the route across N parallel research slots from `--start` (default `--date`).
 
 - **Slots.** `--slots` if given (`APPROXIMATED`, user value). Otherwise the tag's unconditional history `set_research_slots` (`SOURCE_DERIVED`). Otherwise `NCountry.BASE_RESEARCH_SLOTS` (`SOURCE_DERIVED`, 2 in 1.19.2). Conditional slot changes are `UNRESOLVED` and not applied.
-- **Heuristic** (`APPROXIMATED`). List scheduling: route order, each technology onto the earliest-free slot, starting once its in-route dependencies and one parent are complete. Calendar years are 365 days. No research-speed bonuses are applied; they are reported as `UNRESOLVED`.
+- **Heuristic** (`APPROXIMATED`). List scheduling: route order, each technology onto the earliest-free slot, starting once its in-route dependencies and one parent are complete. Calendar years are 365 days.
+- **Research speed** (X012). With `--tag`, the `research_speed_factor` modifiers of the start ideas and laws are read from `common/ideas` (each contribution names its source row; a default-assumed law is `APPROXIMATED`). `--research-speed-bonus` adds a user factor (`APPROXIMATED`). The multiplier s = 1 + their sum (additive stacking assumed, so `APPROXIMATED`), floored at `NTechnology.MIN_RESEARCH_SPEED`; effective days = base days / s, before the ahead-of-time penalty. Advisors, tech sharing, design teams, conditional or scripted bonuses, focus/idea `add_tech_bonus` blocks (this planner has no focus route) and modifiers gained after the start are listed in `research_speed_bonuses` as `UNRESOLVED`. `opening_plan` does not yet pass a research-speed multiplier (it uses 1).
 - **Ahead-of-time penalty.** F = `NTechnology.BASE_YEAR_AHEAD_PENALTY_FACTOR` (2) and `BASE_TECH_COST` is "multiplied with tech cost and ahead of time penalties". The source does not state the time measure, so the penalty is `UNRESOLVED` and two bounds are reported:
   - **lower:** progress per day = 1 / (1 + F·y(t)), with y re-evaluated continuously;
   - **upper:** duration = base days × (1 + F·⌈y(start)⌉), fixed at start. The start may wait for a year boundary when that finishes earlier.

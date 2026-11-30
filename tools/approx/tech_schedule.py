@@ -8,9 +8,11 @@ Named simplifications (all APPROXIMATED):
   * list scheduling: technologies are taken in route order; each goes to the slot that
     is free earliest and starts once its prerequisites are complete (all in-route
     dependencies; any one parent, as in tech_path);
-  * no research-speed bonuses (ideas, advisors, tech sharing, design teams, ...) are
-    applied — base speed is one point per day, so base days = research_cost x
-    NTechnology.BASE_TECH_COST;
+  * base speed is one point per day, so base days = research_cost x NTechnology.BASE_TECH_COST;
+    the only research-speed effect applied is a speed multiplier s = max(MIN_RESEARCH_SPEED,
+    1 + sum of research_speed_factor of start ideas/laws + optional user bonus) (X012), giving
+    effective days = base days / s; advisors, tech sharing, design teams, conditional and
+    scripted bonuses, and focus/idea add_tech_bonus blocks are UNRESOLVED and not applied;
   * 365-day calendar years (no leap days).
 
 Ahead-of-time penalty — UNRESOLVED form, reported as two bounds:
@@ -100,8 +102,51 @@ def completion_upper(earliest, base_days, start_year, factor):
     return min(cands)
 
 
-def schedule(index, route_ids, granted, slots, start_date):
+SPEED_KEY = "research_speed_factor"
+
+
+def resolve_research_speed(zf, index, ideas, user_bonus=None):
+    """Research-speed multiplier from start ideas/laws (X012).
+
+    ``ideas``: list of (idea id, status). Only ``research_speed_factor`` in each idea's
+    unconditional ``modifier`` block is applied; additive stacking is a named simplification.
+    """
+    from tools.approx.construction_plan import _idea_blocks  # lazy: construction_plan imports this module
+    rows = _idea_blocks(zf, {i for i, _ in ideas})
+    contributions, unresolved = [], []
+    status_of = dict(ideas)
+    for iid, _ in ideas:
+        if iid not in rows:
+            unresolved.append(iid)
+            continue
+        src, mods = rows[iid]
+        for e in mods:
+            if e["key"] != SPEED_KEY:
+                continue
+            try:
+                v = float(e["value"])
+            except ValueError:
+                continue
+            st = "SOURCE_DERIVED" if status_of[iid] == "SOURCE_DERIVED" else "APPROXIMATED"
+            contributions.append(tagged(v, st, f"{src} idea {iid}.{SPEED_KEY}" +
+                                        ("" if st == "SOURCE_DERIVED" else f" (idea/law status {status_of[iid]})")))
+    total = 1.0 + sum(c["value"] for c in contributions) + (user_bonus or 0.0)
+    floor = index["defines"].get("MIN_RESEARCH_SPEED", tagged(None, "UNRESOLVED"))
+    if floor["status"] == "SOURCE_DERIVED" and total < floor["value"]:
+        total = floor["value"]
+    if total <= 0:
+        raise ScheduleError(f"research speed multiplier is not positive ({total})")
+    note = ("1 + sum of research_speed_factor from start ideas and laws, stacked additively (assumed)"
+            + ("" if user_bonus is None else f" + user bonus {user_bonus} (APPROXIMATED)")
+            + f"; floored at NTechnology.MIN_RESEARCH_SPEED={floor['value']}")
+    return {"multiplier": tagged(round(total, 10), "APPROXIMATED", note), "contributions": contributions,
+            "ideas_without_source_row": tagged(sorted(unresolved), "UNRESOLVED") if unresolved else None}
+
+
+def schedule(index, route_ids, granted, slots, start_date, speed=None):
+    """``speed``: optional result of ``resolve_research_speed`` (multiplier applied to progress)."""
     techs = index["technologies"]
+    s = speed["multiplier"]["value"] if speed else 1.0
     factor_t = index["defines"]["BASE_YEAR_AHEAD_PENALTY_FACTOR"]
     if factor_t["status"] != "SOURCE_DERIVED":
         raise ScheduleError("NTechnology.BASE_YEAR_AHEAD_PENALTY_FACTOR unresolved")
@@ -121,6 +166,8 @@ def schedule(index, route_ids, granted, slots, start_date):
             bd = t["base_days"]["value"]
             if bd is None:
                 raise ScheduleError(f"base days unresolved for {tid!r}")
+            base_days = bd
+            bd = bd / s
             deps = [d for d in t["dependencies"] if isinstance(d, str) and d in route]
             ready = max([t0] + [done[d] for d in deps])
             parents = t["parents"]
@@ -143,7 +190,8 @@ def schedule(index, route_ids, granted, slots, start_date):
             rows.append({"id": tid, "slot": slot + 1, "start_day": round(start - t0, 3),
                          "end_day": round(end - t0, 3), "start": day_to_date(start),
                          "complete": day_to_date(math.ceil(end - 1e-9)),
-                         "duration_days": round(end - start, 3), "base_days": bd,
+                         "duration_days": round(end - start, 3), "base_days": base_days,
+                         "effective_days": round(bd, 3),
                          "years_ahead_at_start": round(ahead_years, 4)})
         makespan = max([r["end_day"] for r in rows], default=0)
         out[bound] = {"rows": rows, "total_days": round(makespan, 3),
@@ -152,8 +200,13 @@ def schedule(index, route_ids, granted, slots, start_date):
         "slots": slots,
         "start": start_date,
         "heuristic": tagged("list scheduling in route order onto the earliest-free slot", "APPROXIMATED"),
-        "research_speed_bonuses": tagged(None, "UNRESOLVED",
-                                         "no research-speed bonuses applied (none supplied as source-resolved inputs)"),
+        "research_speed": (speed["multiplier"] if speed else
+                           tagged(1.0, "APPROXIMATED", "no research-speed modifiers resolved or supplied")),
+        "research_speed_contributions": speed["contributions"] if speed else [],
+        "research_speed_bonuses": tagged(
+            ["advisors", "tech sharing", "design teams", "conditional or scripted bonuses",
+             "focus/idea add_tech_bonus blocks (no focus route in this planner)", "modifiers gained after the start"],
+            "UNRESOLVED", "research-speed effects not applied"),
         "ahead_of_time_penalty": tagged(
             {"factor": factor, "lower": "progress/day = 1/(1 + F*y(t)), y re-evaluated continuously",
              "upper": "duration = base_days*(1 + F*ceil(y(start))), start may wait for a year boundary"},

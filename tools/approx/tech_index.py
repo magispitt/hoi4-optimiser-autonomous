@@ -66,7 +66,8 @@ def read_technology_defines(zf):
         raise ValueError("NTechnology block not found in " + DEFINES)
     return {"BASE_TECH_COST": _define(text, "NTechnology", "BASE_TECH_COST"),
             "BASE_YEAR_AHEAD_PENALTY_FACTOR": _define(text, "NTechnology", "BASE_YEAR_AHEAD_PENALTY_FACTOR"),
-            "BASE_RESEARCH_SLOTS": _define(text, "NCountry", "BASE_RESEARCH_SLOTS")}
+            "BASE_RESEARCH_SLOTS": _define(text, "NCountry", "BASE_RESEARCH_SLOTS"),
+            "MIN_RESEARCH_SPEED": _define(text, "NTechnology", "MIN_RESEARCH_SPEED")}
 
 
 def _bare_items(block):

@@ -1,0 +1,62 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T02:05:25Z",
+  "run_finished_at": "2026-11-30T02:28:16Z",
+  "starting_commit": "ddec6fac47175934a313883268ab0d286e445e69",
+  "precommit_head": "03cc399a1320402fa4ab860f5aa5b9c6ed467b94",
+  "topic": "X012 Research planner trust (fix 1/3): source-resolved research-speed bonuses",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "tools/approx/tech_schedule.py",
+    "tools/approx/tech_path.py",
+    "tools/approx/tech_index.py",
+    "tools/approx/tests/test_research_speed.py",
+    "tools/approx/README.md",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261130T022816Z_X012_research_speed.json"
+  ],
+  "tests": [
+    {
+      "name": "exact-SHA CI 03cc399 (previous chain commit): HOI4 repository validation + HOI4 approximation tools",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "python -m pytest -q tools/approx/tests (137 tests incl. 6 new, real pinned zip)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python -m tools.approx.tech_path --target advanced_machine_tools --tag ROM --start 1936.1.1",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "03cc399a1320402fa4ab860f5aa5b9c6ed467b94",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation run 46340486560 success; approx-tools run 46340486564 success; source-contract v2 NOT_APPLICABLE."
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (common/ideas, common/defines, history via country_start; read-only)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "After exact-SHA CI PASS: tasks[24].",
+  "notes": "PLANNING_APPROXIMATION only. tech_schedule applies research speed s = max(NTechnology.MIN_RESEARCH_SPEED, 1 + sum research_speed_factor of start ideas/laws + optional --research-speed-bonus); effective days = base days / s before the ahead-of-time bounds (which remain UNRESOLVED-form, factor from source define). Each contribution names its source row (e.g. free_trade +0.1); default-assumed laws APPROXIMATED; additive stacking assumed so s is APPROXIMATED. add_tech_bonus is not applied: tech_path has no focus route, so per the task's 'only when on the chosen route' condition it is listed UNRESOLVED with advisors, tech sharing, design teams and conditional/scripted bonuses. opening_plan still passes s=1 (documented). Check: hand-computed one-tech case (research_cost x BASE_TECH_COST / s) matches; tech_schedule recorded EXPERIMENTAL (reference is only define text). Existing tests unchanged (research_speed_bonuses stays UNRESOLVED). Cursor 23 -> 24. Third and final chain commit of this invocation.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "fallback-20261130T020525Z",
+    "scheduled_for": "2026-11-30T02:00:00Z",
+    "started_at": "2026-11-30T02:05:25Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-30/fallback-20261130T020525Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-30/fallback-20261130T020525Z.end.json"
+  }
+}

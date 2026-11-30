@@ -178,6 +178,19 @@ def country_context(zf, tag, date):
     return rep["technologies"]["value"], cond, slots, cond_slots
 
 
+def start_ideas(zf, tag, date):
+    """(idea id, status) for the tag's history ideas and laws at ``date`` (X012)."""
+    from tools.approx.country_start import CountryStartError, build_summary
+    try:
+        rep = build_summary(zf, tag, date)
+    except CountryStartError as exc:
+        raise TechPathError(str(exc)) from exc
+    out = [(i["id"], "SOURCE_DERIVED") for i in rep["ideas"]]
+    have = {i for i, _ in out}
+    out += [(v["value"], v["status"]) for v in rep["laws"].values() if v.get("value") and v["value"] not in have]
+    return out
+
+
 def granted_technologies(zf, tag, date):
     granted, cond, _, _ = country_context(zf, tag, date)
     return granted, cond
@@ -222,6 +235,8 @@ def render_text(rep):
         L.append(f"  schedule: {sc['slots']} slots [{rep['research_slots']['status']}] from {sc['start']} "
                  "(list scheduling APPROXIMATED; no research-speed bonuses; ahead-of-time penalty "
                  "form UNRESOLVED, lower/upper bounds)")
+        L.append(f"  research speed x{sc['research_speed']['value']} [{sc['research_speed']['status']}]: "
+                 f"{sc['research_speed']['note']}")
         for lo, up in zip(sc["lower"]["rows"], sc["upper"]["rows"]):
             L.append(f"    {lo['id']:<40} slot {lo['slot']} start {lo['start']:<10} complete "
                      f"{lo['complete']} .. {up['complete']} (ahead {lo['years_ahead_at_start']:.2f} y)")
@@ -249,10 +264,12 @@ def main(argv=None):
     ap.add_argument("--slots", type=int, default=None,
                     help="research slots (default: tag's set_research_slots, else NCountry.BASE_RESEARCH_SLOTS)")
     ap.add_argument("--start", default=None, help="schedule start date YYYY.M.D (enables slot schedule)")
+    ap.add_argument("--research-speed-bonus", type=float, default=None,
+                    help="additive research-speed factor (e.g. 0.1 = +10%%), APPROXIMATED")
     ap.add_argument("--format", choices=("text", "json", "markdown"), default="text")
     ap.add_argument("--zip", default=None)
     a = ap.parse_args(argv)
-    from tools.approx.tech_schedule import ScheduleError, schedule
+    from tools.approx.tech_schedule import ScheduleError, resolve_research_speed, schedule
     try:
         with open_pinned(a.zip) as zf:
             index = build_index(zf)
@@ -263,8 +280,10 @@ def main(argv=None):
             if a.start is not None or a.slots is not None:
                 n = resolve_slots(index, a.slots, cslots, cond_slots)
                 rep["research_slots"] = n
+                ideas = start_ideas(zf, a.tag.upper(), a.date) if a.tag else []
+                speed = resolve_research_speed(zf, index, ideas, a.research_speed_bonus)
                 rep["schedule"] = schedule(index, [r["id"] for r in rep["route"]], granted, n["value"],
-                                           a.start or a.date)
+                                           a.start or a.date, speed)
     except (TechPathError, ScheduleError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2
