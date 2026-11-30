@@ -376,6 +376,30 @@ Each value is tagged:
 
 An unknown role or chassis class fails closed with exit 2. A role with no buildable design for the technology set is reported `UNRESOLVED`. Roles other than `armor` can be slow to generate, because their legal designs are sparse in the walk order, so keep `--limit` small. Full enumeration is never run in CI.
 
+## Division template evaluation (`division_eval.py`)
+
+```
+python -m tools.approx.division_eval --tag <TAG> --date 1936.6.1 --template infantry_9_1|<file.json> \
+    [--stat-context date|none] [--research-targets ID ...] [--assume-technologies ID ...] \
+    [--dlc NAME ...] [--format json|text]
+```
+
+It evaluates one division template with the certified Land Designer v0.14 bridged by X014:
+
+1. It takes the technology set at the date from `tech_at_date`, plus any `--assume-technologies` (`APPROXIMATED`, user-asserted).
+2. The template is either a generic **count template** (`{"name", "line": {sub_unit: count}, "support": [sub_unit, ...]}`; bundled examples in `division_templates/`: `infantry_9_1`, `infantry_7_2`, `infantry_10`) or a full Land Designer `DivisionTemplate` JSON, whose explicit equipment is kept as given.
+3. For a count template, each battalion's equipment requirement gets the newest variant of that archetype (by source `year`, then id) that a technology in the set unlocks through `enable_equipments`. A requirement with no unlocked variant is `UNRESOLVED`, and the template is then not evaluated. This includes modular tank archetypes, which need a tank design. Equipment unlocked only inside a `limit` block is not counted and is listed.
+4. It checks legality with the certified `DivisionLegalityValidator` and computes full-strength stats with the certified `DivisionStatCalculator`.
+
+Each value is tagged:
+
+- **Legality verdict, issue codes and stats:** the designer's exact outputs (`SOURCE_DERIVED`). An illegal template is reported with the validator's own issue codes (for example `subunit_not_unlocked`) and is never repaired; its stats are labelled as an illegal template's. The Land division golden corpus is unrecoverable (`HAR-2026-11-30-X014-LAND-GOLDENS`), so the output states these values are **EXPERIMENTAL**. The only stat reference used in regressions is the bundle's own shipped example (`examples/divisions/example_9_1_infantry_stats.json`). It is reproduced exactly through the CLI from the bundled full template, and from the `infantry_9_1` count template with resolved equipment, under `--stat-context none`.
+- **Availability at the date, equipment choice, count-template layout and DLC set:** `APPROXIMATED`. Each sub-unit type fills its own columns, at most `max_line_rows` per column.
+- **Stat context:** `date` (default) passes the date's technologies to the designer's battalion context, so source technology stat bonuses apply. `none` is the designer's default empty context.
+- **Not applied, listed `UNRESOLVED`:** doctrines, ideas, MIO and design-company bonuses, and other country stat modifiers.
+
+An unknown sub-unit, a non-positive count or a missing template fails closed with exit 2.
+
 ## Production inputs table (`production_table.py`)
 
 ```

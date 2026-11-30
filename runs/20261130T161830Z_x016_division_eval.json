@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T16:05:53Z",
+  "run_finished_at": "2026-11-30T16:18:30Z",
+  "starting_commit": "1b7d4dadc8e0b50dbb06ea936f9e6a4bb01a727b",
+  "precommit_head": "1b7d4dadc8e0b50dbb06ea936f9e6a4bb01a727b",
+  "topic": "X016: division template evaluation with the technologies available at a date (tools/approx/division_eval.py, PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": ["tools/approx/division_eval.py", "tools/approx/division_templates/infantry_9_1.json", "tools/approx/division_templates/infantry_7_2.json", "tools/approx/division_templates/infantry_10.json", "tools/approx/tests/test_division_eval.py", "tools/approx/README.md", ".github/workflows/approx-tools.yml", "AUTONOMOUS_ATOMIC_QUEUE.json", "runs/20261130T161830Z_x016_division_eval.json"],
+  "tests": [
+    {"name": "exact-SHA CI for starting HEAD 1b7d4da: HOI4 repository validation", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "exact-SHA CI for starting HEAD 1b7d4da: HOI4 approximation tools", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "pytest tools/approx/tests/test_division_eval.py (11 passed, 16 s)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "pytest tools/approx/tests (241 passed in 476.66 s)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "CLI smoke: python -m tools.approx.division_eval --tag ROM --date 1936.6.1 --template infantry_9_1 --format text (7.5 s); and GER with the bundled full example template, --stat-context none", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK); yaml.safe_load approx-tools.yml", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {"checked_head": "1b7d4dadc8e0b50dbb06ea936f9e6a4bb01a727b", "status": "PASS", "details": "Starting HEAD all applicable workflows success. Exact-SHA CI of this commit pending at write time."},
+  "evidence_used": ["baseline/v089/project/03_Land_Designer_v0.14_COMPLETE_SOURCE.txt via designer_bridge (read-only, unmodified, bundle-level sha256 verified)", "full compiled data from the bundle's own compiler (technology enable_equipments, equipment year/archetype, sub-unit needs), read-only", "the bundle's own shipped example examples/divisions/example_9_1_infantry_template.json and example_9_1_infantry_stats.json (read-only; not a golden, not regenerated)", "baseline/v089/project/HOI4 basic information.zip (read-only) via tech_at_date"],
+  "regressions": ["bundled 9/1 example template reproduces the bundled example stats exactly through the CLI path (--stat-context none), labelled EXPERIMENTAL", "generic count template infantry_9_1 resolves infantry_equipment_1/artillery_equipment_1/support_equipment_1 and reproduces the same example stats exactly", "newest unlocked variant chosen (infantry_equipment_0 vs _1 by technology set)", "unavailable sub-unit (engineer without tech_engineers) fails legality with issue code subunit_not_unlocked; template not repaired; stats labelled illegal", "requirement with no unlocked variant (artillery without gw_artillery; medium_tank_chassis) is UNRESOLVED and not evaluated", "7/2 example legal with combat width 20", "bad count templates fail closed", "CLI country-general (ROM, GER), PLANNING_APPROXIMATION, exactness_evidence false, missing template exit 2"],
+  "issues_closed": [], "issues_opened": [], "blockers": [],
+  "next_action": "Worker: X017 (best division templates for a target width at a date) once this commit's exact-SHA CI is PASS.",
+  "notes": "Output PLANNING_APPROXIMATION, exactness_evidence false. Done condition is the planner-rescoped one (bundled example reproduced through the CLI path, outputs EXPERIMENTAL because Land goldens are unrecoverable, HAR-2026-11-30-X014-LAND-GOLDENS); no golden regenerated and no expectation derived from the designer beyond the bundle's own shipped example. Equipment choice is newest unlocked variant by source year (APPROXIMATED); conditional (limit-block) equipment unlocks are not counted and are listed. Stat context 'date' passes the date's technologies into the designer's BattalionContext; doctrines/ideas/MIO not applied (UNRESOLVED). The task text's 'queue cursor advances to 28' predates queue reordering; the cursor advanced by exactly one, 33 -> 34.",
+  "automation_execution": {"automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB", "run_id": "session_015GHZVycnaaNRzXdBcUGpNN", "scheduled_for": "2026-11-30T16:00:00Z", "started_at": "2026-11-30T16:05:53Z"}
+}
