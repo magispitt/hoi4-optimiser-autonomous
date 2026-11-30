@@ -1,0 +1,331 @@
+"""Best division templates for a target combat width at a date (PLANNING_APPROXIMATION).
+
+Pipeline:
+  1. technology set for the tag at the date from ``tools.approx.tech_at_date`` (X013), plus any
+     ``--assume-technologies`` (APPROXIMATED: user assertion, listed);
+  2. candidate pools: line sub-units of the role's battalion groups (or an explicit ``--line-units``
+     list) and every support sub-unit (or ``--support-units``), each equipped with the newest unlocked
+     variant per equipment requirement (``tools.approx.division_eval``, X016). A sub-unit whose
+     equipment does not resolve (e.g. modular tanks, which need a tank design) is left out and listed
+     UNRESOLVED;
+  3. the certified ``DivisionConstrainedGenerator`` (Land Designer v0.14 through
+     ``tools.approx.designer_bridge``, byte-verified and unmodified) enumerates legal templates with a
+     ``combat_width`` stat bound (``W - slack`` to ``W``), canonical layouts, at most ``--max-support``
+     support companies and ``--limit`` emitted templates; the certified ``DivisionParetoPruner``
+     (safe-default policy) prunes them;
+  4. the Pareto templates are ranked by a named objective, top N listed with exact stats.
+
+Value tags:
+  * legality and stats are the designer's exact outputs (SOURCE_DERIVED). The Land division golden
+    corpus is unrecoverable (HAR-2026-11-30-X014-LAND-GOLDENS), so they are EXPERIMENTAL with respect to
+    golden verification and are never regenerated into goldens;
+  * availability at the date, candidate pools/equipment choice, search bounds (width slack, support
+    count, template limit) and the ranking objective are APPROXIMATED and printed; when ``--limit``
+    stops generation the Pareto set covers only the generated prefix;
+  * no combat-effectiveness claim is made: the objective is a stat ratio, not a combat simulation;
+  * doctrines, ideas, MIO/design-company and other country modifiers are not applied (UNRESOLVED).
+
+Never writes to or feeds back into certified v0.89, frozen designers/simulators, exact owners,
+evidence or audits, and is never exactness evidence. Nothing here is specific to a country.
+
+CLI:  python -m tools.approx.division_designs --tag <TAG> --date <YYYY.M.D> --width W
+          [--role infantry|mobile|armor] [--line-units ID ...] [--support-units ID ...]
+          [--objective soft_attack_per_ic|defense_per_ic|breakthrough_per_ic|hard_attack|STAT[/ic]]
+          [--top N] [--limit K] [--width-slack S] [--max-support M] [--stat-context date|none]
+          [--research-targets ID ...] [--assume-technologies ID ...] [--dlc NAME ...] [--format json|text]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+from tools.approx.clausewitz import open_pinned
+from tools.approx.division_eval import GOLDEN_STATUS, STAT_CONTEXTS, _land, resolve_equipment, unlocked_equipment
+from tools.approx.tech_index import CLASSIFICATION, tagged
+
+SCHEMA = "division_designs/1"
+ROLE_GROUPS = {
+    "infantry": ("infantry", "combat_support"),
+    "mobile": ("mobile", "mobile_combat_support"),
+    "armor": ("armor", "armor_combat_support", "mobile", "mobile_combat_support"),
+}
+DEFAULT_TOP = 5
+DEFAULT_LIMIT = 2000
+DEFAULT_MAX_SUPPORT = 2
+DEFAULT_OBJECTIVE = "soft_attack_per_ic"
+NAMED_OBJECTIVES = {
+    "soft_attack_per_ic": ("soft_attack", True),
+    "defense_per_ic": ("defense", True),
+    "breakthrough_per_ic": ("breakthrough", True),
+    "hard_attack": ("hard_attack", False),
+}
+IC_STAT = "equipment_ic"
+
+
+class DivisionDesignsError(ValueError):
+    """Fail-closed error (CLI exit 2)."""
+
+
+def parse_objective(obj):
+    o = obj or DEFAULT_OBJECTIVE
+    if o in NAMED_OBJECTIVES:
+        return NAMED_OBJECTIVES[o]
+    per_ic = o.endswith("/ic")
+    return (o[:-3] if per_ic else o), per_ic
+
+
+def objective_value(stats, stat, per_ic):
+    if stat not in stats:
+        return None
+    if per_ic:
+        ic = stats.get(IC_STAT)
+        return None if not ic else stats[stat] / ic
+    return stats[stat]
+
+
+def _positive(name, v):
+    if not isinstance(v, int) or isinstance(v, bool) or v < 1:
+        raise DivisionDesignsError(f"{name} must be a positive integer")
+
+
+def candidate_pool(mod, bcat, unit_ids, unlocked):
+    """-> (DivisionUnitCandidate list, {unit: equipment ids}, unresolved items)."""
+    cands, equipment, unresolved = [], {}, []
+    for uid in unit_ids:
+        b = bcat.battalions[uid]
+        assigns, missing = [], []
+        for req in sorted(b.need_map):
+            prof, _ = resolve_equipment(req, unlocked, bcat.equipment)
+            if prof is None:
+                missing.append(req)
+            else:
+                assigns.append(mod.EquipmentAssignment(req, prof))
+        if missing:
+            unresolved.append(f"{uid}: {missing}")
+            continue
+        equipment[uid] = [a.profile.id for a in assigns]
+        cands.append(mod.DivisionUnitCandidate(mod.BattalionInstance(uid, mod.BattalionLoadout(tuple(assigns))),
+                                               label=uid))
+    return cands, equipment, unresolved
+
+
+def designs_for(technologies, width, role="infantry", line_units=None, support_units=None, dlcs=(),
+                objective=None, top=DEFAULT_TOP, limit=DEFAULT_LIMIT, width_slack=0.0,
+                max_support=DEFAULT_MAX_SUPPORT, stat_context="date", land=None):
+    """Run the bridged generator + Pareto pruner. Returns the designs section of the report."""
+    _positive("--top", top)
+    _positive("--limit", limit)
+    if not isinstance(max_support, int) or isinstance(max_support, bool) or max_support < 0:
+        raise DivisionDesignsError("--max-support must be a non-negative integer")
+    try:
+        width, width_slack = float(width), float(width_slack)
+    except (TypeError, ValueError) as exc:
+        raise DivisionDesignsError("--width and --width-slack must be numbers") from exc
+    if width <= 0 or width_slack < 0 or width_slack >= width:
+        raise DivisionDesignsError("--width must be > 0 and 0 <= --width-slack < --width")
+    if stat_context not in STAT_CONTEXTS:
+        raise DivisionDesignsError(f"--stat-context must be one of {STAT_CONTEXTS}")
+    mod, report, full = land or _land()
+    bcat = mod.BattalionCatalog.from_compiled(full)
+    if line_units:
+        unknown = [u for u in line_units if u not in bcat.battalions or bcat.battalions[u].is_support]
+        if unknown:
+            raise DivisionDesignsError(f"line unit(s) {unknown} UNRESOLVED: not line sub-units in the compiled data")
+        line_ids = list(dict.fromkeys(line_units))
+    else:
+        if role not in ROLE_GROUPS:
+            raise DivisionDesignsError(f"role {role!r} is UNRESOLVED: supported {sorted(ROLE_GROUPS)} or --line-units")
+        line_ids = sorted(k for k, v in bcat.battalions.items()
+                          if not v.is_support and v.group in ROLE_GROUPS[role] and not k.startswith("hq_"))
+    if support_units is not None:
+        unknown = [u for u in support_units if u not in bcat.battalions or not bcat.battalions[u].is_support]
+        if unknown:
+            raise DivisionDesignsError(f"support unit(s) {unknown} UNRESOLVED: not support sub-units")
+        support_ids = list(dict.fromkeys(support_units))
+    else:
+        support_ids = sorted(k for k, v in bcat.battalions.items() if v.is_support)
+    techs = sorted(set(technologies))
+    unlocked, conditional = unlocked_equipment(techs, full)
+    line_c, line_eq, line_unres = candidate_pool(mod, bcat, line_ids, unlocked)
+    sup_c, sup_eq, sup_unres = candidate_pool(mod, bcat, support_ids, unlocked)
+    stat, per_ic = parse_objective(objective)
+    lctx = mod.DivisionLegalityContext(technologies=frozenset(techs), enabled_dlcs=frozenset(dlcs))
+    dctx = (mod.DivisionContext(battalion_context=mod.BattalionContext(technologies=frozenset(techs)))
+            if stat_context == "date" else mod.DivisionContext())
+    unresolved = []
+    if line_unres or sup_unres:
+        unresolved.append(tagged(f"sub-units left out, equipment has no unlocked variant: {line_unres + sup_unres}",
+                                 "UNRESOLVED", "modular tank/plane archetypes need a design; limit-block unlocks "
+                                               "are not counted"))
+    if conditional:
+        unresolved.append(tagged(f"conditionally unlocked equipment not counted: {sorted(conditional)}",
+                                 "UNRESOLVED"))
+    gen = mod.DivisionConstrainedGenerator.from_compiled(full)
+
+    def usable(cands, line):
+        """The certified generator's own candidate-availability rule (unlock, DLC, position), unmodified."""
+        keep, dropped = [], []
+        for c in cands:
+            ok = gen._prepare_candidate(c, line=line, legality_context=lctx, division_context=dctx,
+                                        stats=mod.DivisionGenerationStats()) is not None
+            (keep if ok else dropped).append(c)
+        return keep, sorted(c.unit.battalion_id for c in dropped)
+
+    line_c, line_locked = usable(line_c, True)
+    sup_c, sup_locked = usable(sup_c, False)
+    line_eq = {c.unit.battalion_id: line_eq[c.unit.battalion_id] for c in line_c}
+    sup_eq = {c.unit.battalion_id: sup_eq[c.unit.battalion_id] for c in sup_c}
+    gstats, pstats, rows = {}, {}, []
+    if line_c:
+        req = mod.DivisionGenerationRequest(
+            line_candidates=tuple(line_c), support_candidates=tuple(sup_c),
+            max_support_companies=max_support,
+            stat_bounds=(mod.DivisionStatBound("combat_width", width - width_slack, width),),
+            max_templates=limit)
+        gs = mod.DivisionGenerationStats()
+        pruner = mod.DivisionParetoPruner.from_compiled(full, policy=mod.DivisionParetoPolicy.safe_default())
+        ps = mod.DivisionParetoStats()
+        result = pruner.prune_generated(gen.iter_divisions(lctx, dctx, req, stats=gs), lctx, dctx, stats=ps)
+        gstats, pstats = gs.to_dict(), ps.to_dict()
+        for c in result.candidates:
+            s = c.stats.to_dict(include_trace=False)
+            rows.append({"template": c.template.to_dict(), "template_id": c.template_id,
+                         "composition": dict(sorted(c.template.battalion_counts.items())),
+                         "objective": objective_value(s["stats"], stat, per_ic),
+                         "equipment_ic": s["stats"].get(IC_STAT), "stats": s["stats"],
+                         "is_legal": c.legality.is_legal})
+    else:
+        unresolved.append(tagged(f"no line sub-unit with resolvable equipment for role {role!r}", "UNRESOLVED"))
+    rows.sort(key=lambda r: (r["objective"] is None, -(r["objective"] or 0.0),
+                             r["equipment_ic"] if r["equipment_ic"] is not None else float("inf"), r["template_id"]))
+    listed = rows[:top]
+    for r in listed:
+        r["objective"] = (tagged(r["objective"], "APPROXIMATED", "ranking objective value")
+                          if r["objective"] is not None else
+                          tagged(None, "UNRESOLVED", f"template has no {stat!r} stat (or zero {IC_STAT})"))
+        r["stats_tag"] = "SOURCE_DERIVED"
+    stopped = bool(gstats.get("stopped_by_limit") or gstats.get("templates_emitted", 0) >= limit)
+    if line_c and not rows:
+        unresolved.append(tagged(f"no legal template with combat width in [{width - width_slack}, {width}] "
+                                 "from the candidate pools", "UNRESOLVED"))
+    if stopped:
+        unresolved.append(tagged(f"generation stopped at --limit {limit}: the Pareto set and ranking cover only "
+                                 "the generated prefix", "APPROXIMATED"))
+    return {
+        "role": role if not line_units else None, "width": width,
+        "line_candidates": tagged(line_eq, "APPROXIMATED", "sub-unit -> newest unlocked equipment (X016 rule)"),
+        "support_candidates": tagged(sup_eq, "APPROXIMATED", "sub-unit -> newest unlocked equipment (X016 rule)"),
+        "not_available": tagged({"line": line_locked, "support": sup_locked}, "SOURCE_DERIVED",
+                                "rejected by the certified generator's candidate rule (not unlocked by the "
+                                "technology/DLC set, or position not allowed)"),
+        "objective": tagged({"stat": stat, "per_ic": per_ic, "ic_stat": IC_STAT,
+                             "order": "objective desc, equipment_ic asc, template_id"},
+                            "APPROXIMATED", "named ranking objective; not a combat-effectiveness model"),
+        "search_bounds": tagged({"combat_width_min": width - width_slack, "combat_width_max": width,
+                                 "max_support_companies": max_support, "max_templates": limit,
+                                 "layout_mode": "canonical", "pareto_policy": "DivisionParetoPolicy.safe_default",
+                                 "stopped_by_limit": stopped}, "APPROXIMATED"),
+        "stat_context": tagged(stat_context, "APPROXIMATED",
+                               "date: the date's technologies in the designer battalion context; none: empty"),
+        "generation": gstats, "pareto": pstats, "pareto_size": len(rows), "templates": listed,
+        "designer": {"bundle": report["bundle"], "bundle_sha256": report["bundle_sha256"],
+                     "stats_note": "SOURCE_DERIVED: exact outputs of the certified Land Designer v0.14",
+                     "golden_status": GOLDEN_STATUS},
+        "unresolved": unresolved,
+    }
+
+
+def build_report(zf, tag, date, width, role="infantry", line_units=None, support_units=None, objective=None,
+                 top=DEFAULT_TOP, limit=DEFAULT_LIMIT, width_slack=0.0, max_support=DEFAULT_MAX_SUPPORT,
+                 stat_context="date", targets=(), assume=(), dlcs=(), start="1936.1.1"):
+    from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
+    land = _land()
+    if not line_units and role not in ROLE_GROUPS:
+        raise DivisionDesignsError(f"role {role!r} is UNRESOLVED: supported {sorted(ROLE_GROUPS)} or --line-units")
+    try:
+        tr = tech_report(zf, tag, date, targets, start)
+    except TechAtDateError as exc:
+        raise DivisionDesignsError(str(exc)) from exc
+    techs = list(tr["technologies"]["value"])
+    assumed = [t for t in dict.fromkeys(assume) if t not in techs]
+    sec = designs_for(techs + assumed, width, role, line_units, support_units, dlcs, objective, top, limit,
+                      width_slack, max_support, stat_context, land)
+    return {
+        "schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
+        "tag": tr["tag"], "date": date,
+        "technologies": tagged(techs, "APPROXIMATED", "tech_at_date (X013) set at the date"),
+        "assumed_technologies": tagged(assumed, "APPROXIMATED", "user-asserted, not derived") if assumed else None,
+        "enabled_dlcs": tagged(list(dlcs), "APPROXIMATED", "user assumption (default none)"),
+        **sec,
+        "unresolved": sec["unresolved"] + [
+            tagged("conditional (e.g. DLC-gated) start technologies are excluded by tech_at_date; name them with "
+                   "--assume-technologies if wanted", "UNRESOLVED"),
+            tagged("doctrines, ideas, MIO/design-company bonuses and other country stat modifiers are not applied; "
+                   "no combat-effectiveness claim is made without the combat simulator", "UNRESOLVED")],
+    }
+
+
+def render_text(rep):
+    b = rep["search_bounds"]["value"]
+    o = rep["objective"]["value"]
+    L = [f"{rep['classification']} division templates (width {rep['width']}, role {rep['role']}) for {rep['tag']} "
+         f"at {rep['date']} (not exactness evidence; schema {rep['schema']})",
+         f"  {len(rep['technologies']['value'])} technologies; line {sorted(rep['line_candidates']['value'])}; "
+         f"support {sorted(rep['support_candidates']['value'])}",
+         f"  bounds [APPROXIMATED]: width {b['combat_width_min']}..{b['combat_width_max']}, support <= "
+         f"{b['max_support_companies']}, limit {b['max_templates']} (stopped: {b['stopped_by_limit']}); "
+         f"Pareto {rep['pareto_size']}; objective {o['stat']}{'/' + o['ic_stat'] if o['per_ic'] else ''}",
+         f"  {rep['designer']['golden_status']}"]
+    for i, r in enumerate(rep["templates"], 1):
+        s = r["stats"]
+        L.append(f"  {i}. {r['composition']} width={s['combat_width']} objective={r['objective']['value']} "
+                 f"SA={s.get('soft_attack')} DEF={s.get('defense')} ORG={round(s.get('max_organisation', 0), 3)} "
+                 f"IC={s.get('equipment_ic')} [stats SOURCE_DERIVED]")
+    for u in rep["unresolved"]:
+        L.append(f"  [{u['status']}] {u['value']}")
+    return "\n".join(L)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Best division templates for a width at a date (PLANNING_APPROXIMATION)")
+    ap.add_argument("--tag", required=True)
+    ap.add_argument("--date", required=True)
+    ap.add_argument("--width", required=True, type=float)
+    ap.add_argument("--role", default="infantry", help=f"{'|'.join(ROLE_GROUPS)}")
+    ap.add_argument("--line-units", nargs="*", default=None)
+    ap.add_argument("--support-units", nargs="*", default=None)
+    ap.add_argument("--objective", default=None, help=f"{'|'.join(NAMED_OBJECTIVES)} or STAT with optional /ic")
+    ap.add_argument("--top", type=int, default=DEFAULT_TOP)
+    ap.add_argument("--limit", type=int, default=DEFAULT_LIMIT, help="maximum legal templates generated")
+    ap.add_argument("--width-slack", type=float, default=0.0)
+    ap.add_argument("--max-support", type=int, default=DEFAULT_MAX_SUPPORT)
+    ap.add_argument("--stat-context", choices=STAT_CONTEXTS, default="date")
+    ap.add_argument("--research-targets", nargs="*", default=[])
+    ap.add_argument("--priority-file", default=None)
+    ap.add_argument("--assume-technologies", nargs="*", default=[])
+    ap.add_argument("--dlc", nargs="*", default=[])
+    ap.add_argument("--start", default="1936.1.1")
+    ap.add_argument("--format", choices=("json", "text"), default="json")
+    ap.add_argument("--zip", default=None)
+    a = ap.parse_args(argv)
+    from tools.approx.designer_bridge import DesignerBridgeError
+    from tools.approx.tech_at_date import TechAtDateError, read_priority_file
+    try:
+        targets = list(a.research_targets)
+        if a.priority_file:
+            targets += read_priority_file(a.priority_file)
+        with open_pinned(a.zip) as zf:
+            rep = build_report(zf, a.tag, a.date, a.width, a.role, a.line_units, a.support_units, a.objective,
+                               a.top, a.limit, a.width_slack, a.max_support, a.stat_context, targets,
+                               a.assume_technologies, tuple(a.dlc), a.start)
+    except (DivisionDesignsError, DesignerBridgeError, TechAtDateError) as exc:
+        print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED",
+                          "tag": "UNRESOLVED", "error": str(exc)}))
+        return 2
+    print(json.dumps(rep, indent=1) if a.format == "json" else render_text(rep))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

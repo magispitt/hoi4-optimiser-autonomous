@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T16:05:53Z",
+  "run_finished_at": "2026-11-30T16:31:30Z",
+  "starting_commit": "fa8209cf454bd085638324acdceb8f0c14999594",
+  "precommit_head": "fa8209cf454bd085638324acdceb8f0c14999594",
+  "topic": "X017: best division templates for a target width at a date (tools/approx/division_designs.py, PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": ["tools/approx/division_designs.py", "tools/approx/tests/test_division_designs.py", "tools/approx/README.md", ".github/workflows/approx-tools.yml", "AUTONOMOUS_ATOMIC_QUEUE.json", "runs/20261130T163130Z_x017_division_designs.json"],
+  "tests": [
+    {"name": "exact-SHA CI for previous commit fa8209c (X016): HOI4 repository validation", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "exact-SHA CI for previous commit fa8209c (X016): HOI4 approximation tools", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "pytest tools/approx/tests/test_division_designs.py (11 passed, 20 s)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "pytest tools/approx/tests (252 passed in 488.44 s)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "CLI smoke: python -m tools.approx.division_designs --tag ROM --date 1936.6.1 --width 20 --max-support 1 --limit 200 --top 3 --format text (14 s)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK); yaml.safe_load approx-tools.yml", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {"checked_head": "fa8209cf454bd085638324acdceb8f0c14999594", "status": "PASS", "details": "Previous commit (X016) all applicable workflows success. Exact-SHA CI of this commit pending at write time."},
+  "evidence_used": ["baseline/v089/project/03_Land_Designer_v0.14_COMPLETE_SOURCE.txt via designer_bridge (read-only, unmodified): DivisionConstrainedGenerator, DivisionParetoPruner (safe_default), DivisionLegalityValidator, DivisionStatCalculator", "full compiled data from the bundle's own compiler (read-only)", "baseline/v089/project/HOI4 basic information.zip (read-only) via tech_at_date"],
+  "regressions": ["every listed template passes a direct DivisionLegalityValidator call and its stats equal a direct DivisionStatCalculator call", "width constraint honoured (exact 20; slack 2 gives 18..20)", "ranking follows the named objective (soft_attack/equipment_ic default; defense objective)", "locked sub-units listed not_available via the certified generator's own candidate rule; equipment-unresolvable units (artillery without gw_artillery, medium_armor) listed UNRESOLVED", "search bounds labelled APPROXIMATED and a limit-truncated search says it covers only the generated prefix", "bad role/unit kinds/limit/width fail closed", "bounded CLI smoke run country-general (ROM, GER), PLANNING_APPROXIMATION, exactness_evidence false; CI smoke step added"],
+  "issues_closed": [], "issues_opened": [], "blockers": [],
+  "next_action": "Worker: X018 (country-general Land force-design CLI) once this commit's exact-SHA CI is PASS.",
+  "notes": "Output PLANNING_APPROXIMATION, exactness_evidence false; stats EXPERIMENTAL vs unrecoverable Land goldens (HAR-2026-11-30-X014-LAND-GOLDENS), none regenerated. Candidate availability uses the certified generator's own _prepare_candidate rule, called unmodified (as X015 does with _chassis_available). Equipment per sub-unit is the X016 newest-unlocked rule; modular tank units need a tank design and are UNRESOLVED here (X018 combines tank designs). Objective is a stat ratio, not a combat-effectiveness model. The task text's 'queue cursor advances to 29' predates queue reordering; the cursor advanced by exactly one, 34 -> 35.",
+  "automation_execution": {"automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB", "run_id": "session_015GHZVycnaaNRzXdBcUGpNN", "scheduled_for": "2026-11-30T16:00:00Z", "started_at": "2026-11-30T16:05:53Z"}
+}

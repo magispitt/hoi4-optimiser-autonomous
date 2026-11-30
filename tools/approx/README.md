@@ -400,6 +400,31 @@ Each value is tagged:
 
 An unknown sub-unit, a non-positive count or a missing template fails closed with exit 2.
 
+## Division templates for a width (`division_designs.py`)
+
+```
+python -m tools.approx.division_designs --tag <TAG> --date 1936.6.1 --width 20 \
+    [--role infantry|mobile|armor] [--line-units ID ...] [--support-units ID ...] \
+    [--objective soft_attack_per_ic|defense_per_ic|breakthrough_per_ic|hard_attack|STAT[/ic]] \
+    [--top 5] [--limit 2000] [--width-slack 0] [--max-support 2] [--stat-context date|none] \
+    [--assume-technologies ID ...] [--dlc NAME ...] [--format json|text]
+```
+
+It searches division templates of a target combat width with the certified Land Designer v0.14:
+
+1. It takes the technology set at the date from `tech_at_date`, plus any `--assume-technologies`.
+2. It builds the candidate pools. Line sub-units come from the role's battalion groups (`infantry`: infantry and combat support; `mobile`: mobile and mobile combat support; `armor`: adds armor groups) or from `--line-units`. Support companies are every support sub-unit, or `--support-units`. Each gets the newest unlocked equipment per requirement (the `division_eval` rule). Sub-units the certified generator's own candidate rule rejects (not unlocked, DLC or position) are listed under `not_available`. Sub-units with unresolvable equipment are listed `UNRESOLVED`; this includes every modular tank unit, which needs a tank design.
+3. The certified `DivisionConstrainedGenerator` enumerates legal canonical layouts with `combat_width` between `W - slack` and `W`, at most `--max-support` support companies, stopping after `--limit` templates. The certified `DivisionParetoPruner` (safe-default policy) then prunes them.
+4. It ranks the Pareto templates by the named objective (default soft attack per `equipment_ic`) and lists the top N.
+
+Each value is tagged:
+
+- **Legality and stats:** the designer's exact outputs (`SOURCE_DERIVED`). Each listed template passes a direct `DivisionLegalityValidator` call and equals a direct `DivisionStatCalculator` call. The output states they are **EXPERIMENTAL**, because the Land division golden corpus is unrecoverable.
+- **Availability at the date, candidate pools, equipment choice, search bounds and the objective:** `APPROXIMATED` and printed. When `--limit` stops generation, the output says the Pareto set covers only the generated prefix.
+- **Not applied, listed `UNRESOLVED`:** doctrines, ideas, MIO and design-company bonuses. The objective is a stat ratio. No combat-effectiveness claim is made without the combat simulator.
+
+An unknown role, a support unit given as a line unit (or the reverse), or invalid bounds fail closed with exit 2. Keep `--limit` and `--max-support` small for wide pools. CI runs only a bounded smoke search.
+
 ## Production inputs table (`production_table.py`)
 
 ```
