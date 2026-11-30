@@ -60,3 +60,6 @@ jobs:
       - name: Production plan evidence check (PLANNING_APPROXIMATION)
         run: |
           python -m tools.approx.production_check
+      - name: Production plan allocation search smoke run (PLANNING_APPROXIMATION)
+        run: |
+          python -m tools.approx.production_plan --tag ROM --war-date 1939.9.1 --optimise weighted_units --candidates infantry_equipment_1 artillery_equipment_1 --naval-candidates ship_hull_light_2 --grid-step 0.25 --construction-policy none

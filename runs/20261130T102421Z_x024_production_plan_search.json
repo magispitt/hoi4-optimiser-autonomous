@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T10:05:39Z",
+  "run_finished_at": "2026-11-30T10:24:21Z",
+  "starting_commit": "209280d4eb73da50d5d78cf746c80afb140c3895",
+  "precommit_head": "b7c25c5e248036f89e5c709ec25efecdb25ea2e9",
+  "topic": "X024: production_plan part 2 — dockyards/naval lines and bounded allocation search (--optimise)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": ["tools/approx/production_plan.py", "tools/approx/tests/test_production_plan_search.py", "tools/approx/README.md", ".github/workflows/approx-tools.yml", "AUTONOMOUS_ATOMIC_QUEUE.json", "runs/20261130T102421Z_x024_production_plan_search.json"],
+  "tests": [
+    {"name": "exact-SHA CI for b7c25c5 (X023): HOI4 repository validation", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "exact-SHA CI for b7c25c5 (X023): HOI4 approximation tools", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "pytest tools/approx/tests/test_production_plan_search.py (8) + test_production_plan.py (11)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "pytest tools/approx/tests (212 tests)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "new CI smoke command (allocation search) exit 0; yaml.safe_load of approx-tools.yml", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {"checked_head": "b7c25c5e248036f89e5c709ec25efecdb25ea2e9", "status": "PASS", "details": "Previous chain commit (X023) all applicable workflows success. Exact-SHA CI of this commit pending at write time."},
+  "evidence_used": ["baseline/v089/project/HOI4 basic information.zip NProduction defines and history (read-only)", "verified compiled data bundle 04 via designer_bridge.load_compiled (read-only)"],
+  "regressions": ["search best is no worse than every evaluated grid point (brute force)", "single-design search equals part 1 output at share 1", "deterministic ties independent of candidate order", "naval line equals pure simulation with start dockyards, BASE_FACTORY_SPEED_NAV and DEFAULT_MAX_NAV_FACTORIES_PER_LINE", "user design IC tagged APPROXIMATED; bad cost/unknown id/unknown objective/no allocation fail closed"],
+  "issues_closed": [], "issues_opened": [], "blockers": [],
+  "next_action": "Worker: X014 (Land Designer bridge, re-scoped) once this commit's exact-SHA CI is PASS.",
+  "notes": "Output PLANNING_APPROXIMATION; objectives user-chosen and APPROXIMATED; no combat claim; dockyard construction not modelled (constant start count). production_plan stays EXPERIMENTAL. Queue cursor 30 -> 31. done_when names cursor 36 (stale numbering); cursor advances by exactly one.",
+  "automation_execution": {"automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB", "run_id": "fallback-20261130T100539Z", "scheduled_for": "2026-11-30T10:00:00Z", "started_at": "2026-11-30T10:05:39Z"}
+}

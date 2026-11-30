@@ -16,7 +16,11 @@ Value tags: SOURCE_DERIVED (read from a pinned source row), APPROXIMATED (simpli
 CLI:
   python -m tools.approx.production_plan --tag ROM --war-date 1939.9.1 \
       --allocation '{"infantry_equipment_1": 0.6, "artillery_equipment_1": 0.4}' \
+      [--naval-allocation '{"ship_hull_light_2": 1.0}'] \
       [--construction-policy mil-only | civ-first-until 1937.1.1 | split 0.5 | none] [--format text|json]
+  python -m tools.approx.production_plan --tag ROM --war-date 1939.9.1 --optimise weighted_units \
+      --candidates infantry_equipment_1 artillery_equipment_1 --weights '{"artillery_equipment_1": 3}' \
+      [--naval-candidates ship_hull_light_2] [--grid-step 0.1] [--top 3]
 """
 from __future__ import annotations
 
@@ -62,7 +66,12 @@ SIMPLIFICATIONS = [
     "with --construction-policy none.",
     "Resource shortages, trade, energy, power-grid (powered factory speed), repair, conversion and equipment "
     "switching penalties are ignored.",
-    "Military factories only; dockyards and naval lines are deferred to production_plan part 2.",
+    "Dockyards (part 2): naval lines use the constant start dockyard count (dockyard construction is not "
+    "modelled), NProduction.BASE_FACTORY_SPEED_NAV and NProduction.DEFAULT_MAX_NAV_FACTORIES_PER_LINE for every "
+    "naval line (capital-ship and convoy line caps are not distinguished); efficiency follows the same model.",
+    "Allocation search (--optimise): shares on a bounded grid (--grid-step) over the candidate equipment, "
+    "military factories and dockyards split independently (the objective is additive over lines, so the best "
+    "combined split is the best military split plus the best naval split); the objective is user-chosen.",
 ]
 
 
@@ -201,11 +210,122 @@ def factories_series(zf, tag, war_date, policy_args):
     return series, src
 
 
-def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_override=None):
-    alloc = parse_allocation(allocation)
+def parse_naval_allocation(raw):
+    """JSON object {equipment_id: share} or {key: {"share": s, "build_cost_ic": ic}} (user design cost)."""
+    if raw is None:
+        return {}, {}
+    data = raw
+    if not isinstance(raw, dict):
+        text = raw
+        if not raw.lstrip().startswith("{") and os.path.exists(raw):
+            with open(raw, encoding="utf-8") as fh:
+                text = fh.read()
+        try:
+            data = json.loads(text)
+        except json.JSONDecodeError as exc:
+            raise ProductionPlanError(f"--naval-allocation is not valid JSON: {exc}") from None
+    if not isinstance(data, dict) or not data:
+        raise ProductionPlanError("--naval-allocation must be a non-empty JSON object")
+    shares, user_costs = {}, {}
+    for k, v in data.items():
+        if isinstance(v, dict):
+            c = v.get("build_cost_ic")
+            if isinstance(c, bool) or not isinstance(c, (int, float)) or not math.isfinite(c) or c <= 0:
+                raise ProductionPlanError(f"naval {k}: build_cost_ic must be a finite number > 0, got {c!r}")
+            user_costs[k] = float(c)
+            v = v.get("share")
+        shares[k] = v
+    return parse_allocation(shares), user_costs
+
+
+def resolve_costs(alloc, rows, user_costs=None):
+    """Equipment id -> (IC per unit, tagged cost). User costs are APPROXIMATED design IC."""
+    costs, tags = {}, {}
+    for eid in alloc:
+        if user_costs and eid in user_costs:
+            tags[eid] = tagged(user_costs[eid], "APPROXIMATED",
+                               "user-supplied design IC (e.g. a ship_designs or air_designs design)")
+        else:
+            if eid not in rows:
+                raise ProductionPlanError(f"unknown equipment id {eid!r} (not in the verified compiled data)")
+            if not rows[eid]["buildable"]:
+                raise ProductionPlanError(f"{eid} is not buildable (archetype or is_buildable = no)")
+            tags[eid] = rows[eid]["build_cost_ic"]
+        costs[eid] = tags[eid]["value"]
+    return costs, tags
+
+
+def grid_allocations(candidates, step):
+    """All share vectors over ``candidates`` on a grid of ``step`` summing to exactly 1 (deterministic order)."""
+    if not candidates:
+        return [{}]
+    n = round(1 / step)
+    if n < 1 or abs(n * step - 1) > 1e-9:
+        raise ProductionPlanError(f"--grid-step {step} must divide 1 (e.g. 0.1, 0.2, 0.25, 0.5)")
+    out = []
+
+    def rec(i, left, acc):
+        if i == len(candidates) - 1:
+            out.append(dict(zip(candidates, acc + [left / n])))
+            return
+        for k in range(left, -1, -1):
+            rec(i + 1, left - k, acc + [k / n])
+    rec(0, n, [])
+    return out
+
+
+MAX_GRID_POINTS = 5000
+
+
+def objective_value(results, costs, objective, weights):
+    total = 0.0
+    for eid, r in results.items():
+        if objective == "ic":
+            total += r["ic_produced"]
+        else:
+            if r["units"] is None:
+                raise ProductionPlanError(f"objective weighted_units needs a resolved cost for {eid}")
+            total += weights.get(eid, 1.0) * math.floor(r["units"] + 1e-9)
+    return total
+
+
+def search_pool(series, candidates, costs, objective, weights, step, top, **sim):
+    grid = grid_allocations(sorted(candidates), step)
+    if len(grid) > MAX_GRID_POINTS:
+        raise ProductionPlanError(f"grid has {len(grid)} points > {MAX_GRID_POINTS}; use fewer candidates or a "
+                                  "coarser --grid-step")
+    evals = []
+    for alloc in grid:
+        res, _ = simulate_lines(series, alloc, costs, **sim)
+        evals.append((objective_value(res, costs, objective, weights), alloc))
+    # deterministic: best objective first, ties broken by the share vector (descending, candidate order)
+    evals.sort(key=lambda e: (-round(e[0], 9), [-e[1][c] for c in sorted(e[1])]))
+    return evals, len(grid)
+
+
+def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_override=None,
+                 naval_allocation=None, search=None):
+    """``search``: None or {"objective": "weighted_units"|"ic", "candidates": [...], "naval_candidates": [...],
+    "weights": {id: value per unit}, "grid_step": float, "top": int} (allocations are then searched)."""
+    if search is not None:
+        mil_c, nav_c = list(search.get("candidates") or []), list(search.get("naval_candidates") or [])
+        if not mil_c and not nav_c:
+            raise ProductionPlanError("--optimise needs --candidates and/or --naval-candidates")
+        if search.get("objective") not in ("weighted_units", "ic"):
+            raise ProductionPlanError(f"unknown objective {search.get('objective')!r} (weighted_units | ic)")
+        allocation = {c: 1.0 / len(mil_c) for c in mil_c} if mil_c else None
+        if nav_c:
+            nc = search.get("naval_costs") or {}
+            naval_allocation = {c: ({"share": 1.0 / len(nav_c), "build_cost_ic": nc[c]} if c in nc
+                                    else 1.0 / len(nav_c)) for c in nav_c}
+    alloc = parse_allocation(allocation) if allocation is not None else {}
+    nav_alloc, nav_user_costs = parse_naval_allocation(naval_allocation)
+    if not alloc and not nav_alloc:
+        raise ProductionPlanError("give --allocation and/or --naval-allocation")
     defines = read_production_defines(zf)
     need = ("BASE_FACTORY_SPEED_MIL", "BASE_FACTORY_START_EFFICIENCY_FACTOR", "BASE_FACTORY_MAX_EFFICIENCY_FACTOR",
-            "BASE_FACTORY_EFFICIENCY_GAIN", "BASE_FACTORY_EFFICIENCY_BALANCE_FACTOR", "MAX_MIL_FACTORIES_PER_LINE")
+            "BASE_FACTORY_EFFICIENCY_GAIN", "BASE_FACTORY_EFFICIENCY_BALANCE_FACTOR", "MAX_MIL_FACTORIES_PER_LINE",
+            "BASE_FACTORY_SPEED_NAV", "DEFAULT_MAX_NAV_FACTORIES_PER_LINE")
     for k in need:
         if defines[k]["status"] != "SOURCE_DERIVED":
             raise ProductionPlanError(f"NProduction.{k} is UNRESOLVED; it is a required input")
@@ -213,14 +333,8 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
     from tools.approx.designer_bridge import load_compiled
     from tools.approx.production_table import equipment_rows
     rows = {r["id"]: r for r in equipment_rows(load_compiled()[0])}
-    costs, cost_tags = {}, {}
-    for eid in alloc:
-        if eid not in rows:
-            raise ProductionPlanError(f"unknown equipment id {eid!r} (not in the verified compiled data)")
-        if not rows[eid]["buildable"]:
-            raise ProductionPlanError(f"{eid} is not buildable (archetype or is_buildable = no)")
-        cost_tags[eid] = rows[eid]["build_cost_ic"]
-        costs[eid] = cost_tags[eid]["value"]
+    costs, cost_tags = resolve_costs(alloc, rows)
+    nav_costs, nav_cost_tags = resolve_costs(nav_alloc, rows, nav_user_costs)
     if rate_override is not None:
         if rate_override < 0:
             raise ProductionPlanError("--efficiency-rate must be >= 0")
@@ -231,9 +345,52 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
     series, fsrc = factories_series(zf, tag, war_date, list(policy_args))
     start_eff = v["BASE_FACTORY_START_EFFICIENCY_FACTOR"] / 100.0
     cap_eff = v["BASE_FACTORY_MAX_EFFICIENCY_FACTOR"] / 100.0
-    res, max_unassigned = simulate_lines(series, alloc, costs, speed=v["BASE_FACTORY_SPEED_MIL"],
-                                         start_eff=start_eff, cap_eff=cap_eff, rate=rate["value"],
-                                         line_cap=v["MAX_MIL_FACTORIES_PER_LINE"])
+    common = dict(start_eff=start_eff, cap_eff=cap_eff, rate=rate["value"])
+    mil_sim = dict(common, speed=v["BASE_FACTORY_SPEED_MIL"], line_cap=v["MAX_MIL_FACTORIES_PER_LINE"])
+    nav_sim = dict(common, speed=v["BASE_FACTORY_SPEED_NAV"], line_cap=v["DEFAULT_MAX_NAV_FACTORIES_PER_LINE"])
+    nav_series, dsrc = [], None
+    if nav_alloc:
+        from tools.approx.country_start import build_summary
+        f = build_summary(zf, tag, START)["owned_totals"]["factories"]
+        if f["status"] != "SOURCE_DERIVED":
+            raise ProductionPlanError("start dockyards UNRESOLVED")
+        dock = f["value"]["dockyard"]
+        nav_series = [dock] * len(series)
+        dsrc = tagged({"start_dockyards": dock}, "APPROXIMATED",
+                      "constant start dockyards (dockyard construction not modelled)")
+    search_out = None
+    if search is not None:
+        objective, weights = search["objective"], dict(search.get("weights") or {})
+        for k, w in weights.items():
+            if isinstance(w, bool) or not isinstance(w, (int, float)) or not math.isfinite(w):
+                raise ProductionPlanError(f"weight for {k} must be a finite number")
+        step, top = float(search.get("grid_step", 0.1)), int(search.get("top", 3))
+        pools, best = {}, {}
+        for name, cands, cst, ser, sim in (("military", list(alloc), costs, series, mil_sim),
+                                           ("naval", list(nav_alloc), nav_costs, nav_series, nav_sim)):
+            if not cands:
+                continue
+            evals, n = search_pool(ser, cands, cst, objective, weights, step, top, **sim)
+            best[name] = evals[0][1]
+            pools[name] = {"grid_points": n,
+                           "best": {"allocation": evals[0][1], "objective": round(evals[0][0], 6)},
+                           "alternatives": [{"allocation": a, "objective": round(o, 6)} for o, a in evals[1:1 + top]]}
+        alloc, nav_alloc = best.get("military", {}), best.get("naval", {})
+        search_out = tagged({"objective": objective, "weights": weights, "grid_step": step, "pools": pools},
+                            "APPROXIMATED", "user-chosen objective over a bounded grid; no combat claim")
+    res, max_unassigned = simulate_lines(series, alloc, costs, **mil_sim) if alloc else ({}, 0.0)
+    nav_res, nav_unassigned = simulate_lines(nav_series, nav_alloc, nav_costs, **nav_sim) if nav_alloc else ({}, 0.0)
+    lines = []
+    for kind, al, rs, ctags in (("military", alloc, res, cost_tags), ("naval", nav_alloc, nav_res, nav_cost_tags)):
+        lines += _line_rows(kind, al, rs, ctags)
+    rep = _report(tag, war_date, series, fsrc, dsrc, v, start_eff, cap_eff, rate, lines, max_unassigned,
+                  nav_unassigned)
+    if search_out is not None:
+        rep["search"] = search_out
+    return rep
+
+
+def _line_rows(kind, alloc, res, cost_tags):
     lines = []
     for eid, share in alloc.items():
         r = res[eid]
@@ -241,12 +398,16 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
         units = (tagged(math.floor(r["units"] + 1e-9), "APPROXIMATED", "whole units completed by the war date")
                  if r["units"] is not None else
                  tagged(None, "UNRESOLVED", f"build_cost_ic of {eid} is UNRESOLVED ({ct.get('note', '')})"))
-        lines.append({"equipment": eid, "share": tagged(share, "APPROXIMATED", "user allocation"),
+        lines.append({"equipment": eid, "kind": kind, "share": tagged(share, "APPROXIMATED", "allocation share"),
                       "build_cost_ic": ct,
                       "ic_produced": tagged(round(r["ic_produced"], 6), "APPROXIMATED"),
                       "units": units,
                       "final_factories": tagged(round(r["final_factories"], 6), "APPROXIMATED"),
                       "final_efficiency": tagged(round(r["final_efficiency"], 6), "APPROXIMATED")})
+    return lines
+
+
+def _report(tag, war_date, series, fsrc, dsrc, v, start_eff, cap_eff, rate, lines, max_unassigned, nav_unassigned):
     return {
         "schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
         "tag": tag.upper(), "start": START, "war_date": war_date, "days_produced": len(series),
@@ -262,10 +423,18 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
             "efficiency_rate": rate,
             "max_factories_per_line": tagged(v["MAX_MIL_FACTORIES_PER_LINE"], "SOURCE_DERIVED",
                                              "NProduction.MAX_MIL_FACTORIES_PER_LINE"),
+            "dockyards": dsrc,
+            "factory_speed_nav": tagged(v["BASE_FACTORY_SPEED_NAV"], "SOURCE_DERIVED",
+                                        "common/defines/00_defines.lua NProduction.BASE_FACTORY_SPEED_NAV"),
+            "max_dockyards_per_line": tagged(v["DEFAULT_MAX_NAV_FACTORIES_PER_LINE"], "SOURCE_DERIVED",
+                                             "NProduction.DEFAULT_MAX_NAV_FACTORIES_PER_LINE (applied to every "
+                                             "naval line)"),
         },
         "lines": lines,
         "max_unassigned_factories": tagged(round(max_unassigned, 6), "APPROXIMATED",
                                            "factories not on any line (shares < 1 or line cap)"),
+        "max_unassigned_dockyards": tagged(round(nav_unassigned, 6), "APPROXIMATED",
+                                           "dockyards not on any line (shares < 1 or line cap)"),
         "unresolved": [
             tagged("production-output, efficiency-growth and efficiency-cap modifiers", "UNRESOLVED",
                    "not resolved from source; not applied"),
@@ -283,11 +452,23 @@ def render_text(rep):
          f"  military factories: {i['military_factories']['value']} [{i['military_factories']['status']}]",
          f"  speed {i['factory_speed_mil']['value']} IC/factory/day; efficiency {i['start_efficiency']['value']} -> "
          f"cap {i['efficiency_cap']['value']}; rate {i['efficiency_rate']['value']} [APPROXIMATED]"]
+    if i.get("dockyards"):
+        L.append(f"  dockyards: {i['dockyards']['value']} [{i['dockyards']['status']}]; speed "
+                 f"{i['factory_speed_nav']['value']} IC/dockyard/day")
     for ln in rep["lines"]:
-        L.append(f"  {ln['equipment']:<32} share {ln['share']['value']:<5} IC/unit {ln['build_cost_ic']['value']!s:<6} "
+        L.append(f"  {ln['kind']:<8} {ln['equipment']:<32} share {ln['share']['value']:<5} IC/unit {ln['build_cost_ic']['value']!s:<6} "
                  f"[{ln['build_cost_ic']['status']}] units {ln['units']['value']} [{ln['units']['status']}] "
                  f"eff {ln['final_efficiency']['value']}")
-    L.append(f"  max unassigned factories: {rep['max_unassigned_factories']['value']}")
+    L.append(f"  max unassigned factories: {rep['max_unassigned_factories']['value']}; dockyards: "
+             f"{rep['max_unassigned_dockyards']['value']}")
+    if "search" in rep:
+        sv = rep["search"]["value"]
+        L.append(f"  search [APPROXIMATED]: objective {sv['objective']}, grid step {sv['grid_step']}")
+        for pool, pr in sv["pools"].items():
+            L.append(f"    {pool}: {pr['grid_points']} grid points; best {pr['best']['allocation']} "
+                     f"-> {pr['best']['objective']}")
+            for alt in pr["alternatives"]:
+                L.append(f"      alternative {alt['allocation']} -> {alt['objective']}")
     L.append("  simplifications:")
     L += [f"    - {s}" for s in rep["simplifications"]["value"]]
     for u in rep["unresolved"]:
@@ -296,10 +477,22 @@ def render_text(rep):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Military-factory output by the war date (PLANNING_APPROXIMATION)")
+    ap = argparse.ArgumentParser(description="Military-factory and dockyard output by the war date "
+                                             "(PLANNING_APPROXIMATION)")
     ap.add_argument("--tag", required=True)
     ap.add_argument("--war-date", required=True)
-    ap.add_argument("--allocation", required=True, help="JSON object or file: {equipment_id: share}")
+    ap.add_argument("--allocation", default=None, help="JSON object or file: {equipment_id: share}")
+    ap.add_argument("--naval-allocation", default=None,
+                    help='JSON object or file: {equipment_id: share} or {key: {"share": s, "build_cost_ic": ic}}')
+    ap.add_argument("--optimise", choices=("weighted_units", "ic"), default=None,
+                    help="search allocations over --candidates / --naval-candidates")
+    ap.add_argument("--candidates", nargs="*", default=[], help="military equipment ids for --optimise")
+    ap.add_argument("--naval-candidates", nargs="*", default=[], help="naval equipment ids for --optimise")
+    ap.add_argument("--naval-costs", default=None,
+                    help='JSON {key: build_cost_ic} for naval candidates that are designs (APPROXIMATED)')
+    ap.add_argument("--weights", default=None, help="JSON {equipment_id: value per unit} (default 1)")
+    ap.add_argument("--grid-step", type=float, default=0.1)
+    ap.add_argument("--top", type=int, default=3)
     ap.add_argument("--construction-policy", nargs="+", default=["mil-only"], metavar="POLICY",
                     help="mil-only | civ-first-until <date> | split <ratio> | none")
     ap.add_argument("--efficiency-rate", type=float, default=None)
@@ -309,7 +502,21 @@ def main(argv=None):
     from tools.approx.designer_bridge import DesignerBridgeError
     try:
         with open_pinned(a.zip) as zf:
-            rep = build_report(zf, a.tag, a.war_date, a.allocation, a.construction_policy, a.efficiency_rate)
+            search, naval = None, a.naval_allocation
+            if a.optimise:
+                weights = json.loads(a.weights) if a.weights else {}
+                search = {"objective": a.optimise, "candidates": a.candidates,
+                          "naval_candidates": a.naval_candidates, "weights": weights,
+                          "grid_step": a.grid_step, "top": a.top}
+                if a.naval_costs:
+                    search["naval_costs"] = json.loads(a.naval_costs)
+            elif a.allocation is None and naval is None:
+                raise ProductionPlanError("give --allocation, --naval-allocation or --optimise")
+            rep = build_report(zf, a.tag, a.war_date, a.allocation, a.construction_policy, a.efficiency_rate,
+                               naval, search)
+    except json.JSONDecodeError as exc:
+        print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": f"bad JSON: {exc}"}))
+        return 2
     except (ProductionPlanError, DesignerBridgeError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2
