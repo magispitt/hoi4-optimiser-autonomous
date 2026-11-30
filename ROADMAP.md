@@ -37,6 +37,28 @@ The owner wants the project to be **as useful as possible as early as possible**
 5. **Opening-years plan:** combines 1–4 into a dated 1936–1938 plan for a nation and goal (e.g. communist Romania).
 6. **Save-state summary for arbitrary saves**, as far as save formats in evidence can be parsed.
 
+## Flagship: force-for-date advisor (owner direction 2026-11-29)
+
+**What the owner wants most:** "Given my country, its industry and tech, and the date I expect to fight, what army, navy and air force should I design and produce so that I am strongest on that date?" The owner plays the rest freely once that goal is set. This is the north-star deliverable of the approximation track, and the planner should order work so that each step makes it more useful. Exact-track work that feeds it, such as factory/production efficiency (v0.90) and equipment/production (v0.91), is ordered with that dependency in mind.
+
+**Pipeline** (each stage is a usable tool on its own; country-general; first versions take the war date as user input):
+1. **Industry by date:** `construction_plan`, brought to *trusted*. Calibrate against the repo's UK construction evidence: the midnight-tick saves show real daily progress.
+2. **Tech by date:** `tech_path`/`tech_schedule`, brought to *trusted*, including source-resolved research-speed bonuses.
+3. **Best designs with that tech:** division templates, tank, plane and ship designs. These come from the certified Land/Air/Ship designers in `baseline/v089/project/` (exact, golden-validated), exposed through a country-general CLI. The designers themselves are never modified (frozen-designer rule); the tools only call them, or call faithful packaging of them.
+4. **Production plan to the date:** how to split military factories and dockyards so the force fielded on the war date is strongest. It includes equipment cost and production-efficiency growth, labelled where approximated.
+5. **Against the expected enemy:** compare candidate forces with the opponent's likely force at that date, using the certified combat simulators.
+6. **Conflict-date suggestions:** likely war dates from game events and focus timings, labelled as estimates.
+
+## Trusted-tool bar (owner decision 2026-11-29)
+
+Each approximation tool is either `TRUSTED` or `EXPERIMENTAL`, and its status is recorded in `tools/approx/README.md`.
+- **TRUSTED** requires all three:
+  - at least one check against a real reference (repo evidence, an accepted owner implementation, or a documented game formula);
+  - written known limitations;
+  - no output the reference contradicts.
+- **Budget:** at most **three** fix tasks per tool to reach TRUSTED. A tool that hasn't reached it by then stays EXPERIMENTAL, is labelled so, and work moves on. There is no open-ended refinement.
+- **Balance:** fix work is at most about **one third** of the tasks in any refill or top-up. The rest is new capability toward the flagship.
+
 ## Dry-run finding
 The first supervised autonomous increment found a source-interface defect before mechanics were touched: Chat 3's v1 JSON Schema placed 12 required instance fields outside root `properties` while root `additionalProperties=false`. v1 remains frozen evidence; an additive deterministic v2 repair and focused regression are introduced.
 

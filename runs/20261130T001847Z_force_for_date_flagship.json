@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T00:17:55Z",
+  "run_finished_at": "2026-11-30T00:18:47Z",
+  "starting_commit": "72917fb29fb828b0a9b81ce9f7987cced5298afb",
+  "precommit_head": "72917fb29fb828b0a9b81ce9f7987cced5298afb",
+  "topic": "Roadmap: force-for-date advisor flagship; trusted-tool bar; one-time reprioritization",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "ROADMAP.md",
+    "runs/20261130T001847Z_force_for_date_flagship.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head HOI4 repository validation",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "tools/validate_control_plane.py; queue JSON parse",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "owner-requested smoke run of tools/approx CLIs on ROM",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "country_start, focus_branch communism, tech_path advanced_machine_tools, construction_plan 24 months all ran; construction_plan built 1 civ in 24 months (APPROXIMATED rate), focus_branch communism route ends at a conditional set_politics focus. Motivates trusted-tool bar."
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "72917fb29fb828b0a9b81ce9f7987cced5298afb",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation success for exact starting HEAD."
+  },
+  "evidence_used": [
+    "PRODUCT_GOAL.md",
+    "baseline/v089/project/03_Land_Designer_v0.14_COMPLETE_SOURCE.txt (manifest: 210/210 tests, 27/27 division, 19/19 tank goldens)",
+    "workspace/campaign/FORCE_PACKAGES.md"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Planner 19:00: consume pending_owner_reprioritization (flagship tasks ahead of A013).",
+  "notes": "Owner input under AUTONOMOUS_ROADMAP_POLICY (priority). PRODUCT_GOAL and exactness standards unchanged; frozen designers/simulators are called, never modified. Cursor unchanged (21).",
+  "automation_execution": {
+    "automation_id": "owner-session",
+    "run_id": "fallback-20261130T001755Z",
+    "scheduled_for": null,
+    "started_at": "2026-11-30T00:17:55Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-30/fallback-20261130T001755Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-30/fallback-20261130T001755Z.end.json"
+  }
+}
