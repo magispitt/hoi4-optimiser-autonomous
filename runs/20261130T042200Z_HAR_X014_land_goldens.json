@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T04:05:42Z",
+  "run_finished_at": "2026-11-30T04:22:00Z",
+  "starting_commit": "34b221b48db3901ffeb9d55e62554d0273903480",
+  "precommit_head": "34b221b48db3901ffeb9d55e62554d0273903480",
+  "topic": "Human action request: X014 blocked by missing Land Designer golden suites",
+  "status": "BLOCKED_HUMAN_ACTION_REQUESTED",
+  "files_changed": [
+    "HUMAN_ACTION_REQUEST.json",
+    "runs/20261130T042200Z_HAR_X014_land_goldens.json"
+  ],
+  "tests": [
+    {"name": "exact-SHA CI 34b221b (starting HEAD): HOI4 repository validation 46345633956 + HOI4 approximation tools 46345634013", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "tools/validate_control_plane.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "tools/verify_imported_seed.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "python3 -m json.tool HUMAN_ACTION_REQUEST.json", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {
+    "checked_head": "34b221b48db3901ffeb9d55e62554d0273903480",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation success; approx-tools success; source-contract v2 NOT_APPLICABLE."
+  },
+  "evidence_used": [
+    "baseline/v089/project/03_Land_Designer_v0.14_COMPLETE_SOURCE.txt (no BEGIN FILE for goldens/tank_stats_1.19.2.json or goldens/division_stats_1.19.2.json; sha256 f7f54213... re-verified against PROJECT_SOURCE_MANIFEST.txt)",
+    "baseline/v089/project/11_Air_Designer_v0.8_COMPLETE_SOURCE.txt and 15_Ship_Designer_v0.5_COMPLETE_SOURCE.txt (do contain goldens/*.json)",
+    "repository-wide search including all .zip members: no tank_stats_1.19.2 / division_stats_1.19.2"
+  ],
+  "issues_closed": [],
+  "issues_opened": ["HAR-2026-11-30-X014-LAND-GOLDENS"],
+  "blockers": ["X014 done_when requires Land Designer tank (19/19) and division (27/27) goldens and per-file hashes that are absent from the repository; all later queued tasks depend on X014."],
+  "next_action": "Owner supplies the original Land Designer v0.14 ZIP or its two goldens JSONs, or authorizes a planner re-scope/reorder of X014. Until then worker runs record NO_SAFE_PROGRESS without re-notifying.",
+  "notes": "No queue task implemented; cursor unchanged at 25. Escalation per HUMAN_ESCALATION_POLICY.md (categories 2 and 4), first established after two independent worker runs confirmed the same boundary.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVzEdrXxqx31wyqexPK",
+    "scheduled_for": "2026-11-30T04:00:00Z",
+    "started_at": "2026-11-30T04:05:42Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-30/session_015GHZVzEdrXxqx31wyqexPK.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-30/session_015GHZVzEdrXxqx31wyqexPK.end.json"
+  }
+}

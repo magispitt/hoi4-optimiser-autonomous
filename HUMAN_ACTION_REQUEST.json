@@ -1,0 +1,36 @@
+{
+  "request_id": "HAR-2026-11-30-X014-LAND-GOLDENS",
+  "request_status": "OPEN",
+  "created_at": "2026-11-30T04:20:00Z",
+  "last_confirmed_at": "2026-11-30T04:20:00Z",
+  "created_by_run": "session_015GHZVzEdrXxqx31wyqexPK",
+  "blocker_category": [
+    "2: external artifact indispensable and not recoverable or deterministically rebuildable",
+    "4: queue scope decision that no repository policy lets the worker or planner make"
+  ],
+  "urgency": "BLOCKING_ALL_PROGRESS",
+  "urgency_note": "Blocks all worker queue progress: tasks[cursor=25] is X014 and every later queued task (X015-X026) depends on the X014 designer bridge. The planner only acts when tasks[cursor] is a queue-refill task, so it will stay idle and the queue cannot move without owner action.",
+  "milestone": "Usefulness-first approximation track (flagship force-for-date tasks X010-X026)",
+  "blocked_task_ids": ["X014", "X015", "X016", "X017", "X018", "X019", "X020", "X021", "X022", "X023", "X024", "X025", "X026"],
+  "blocking_task": "X014",
+  "evidence": [
+    "X014 done_when requires the Land Designer's tank golden suite (19/19) and division golden suite (27/27) to pass through the bridge, and reconstructed files to be verified against the bundle's embedded per-file hashes.",
+    "Both golden loaders read package resources goldens/tank_stats_1.19.2.json and goldens/division_stats_1.19.2.json (src/hoi4_land_designer/tanks/golden.py, divisions/golden.py in bundle 03).",
+    "baseline/v089/project/03_Land_Designer_v0.14_COMPLETE_SOURCE.txt (76 BEGIN FILE records) has no BEGIN FILE record for either JSON; the only matches are the golden.py loaders and tests/test_*_goldens.py.",
+    "No file in the repository tree or in any repository .zip contains tank_stats_1.19.2 or division_stats_1.19.2 (checked 2026-11-30 by this run and by run session_015GHZW2MD3MJZKVY7WLd5TA).",
+    "Bundle 03 embeds no per-file hashes; only the original ZIP sha256 4e6bf79ffdca441c793ab77145ce47976ad505c50ec7184578156da93b1e8163 (HANDOFF_MANIFEST.json, file HOI4_1.19.2_Land_Designer_v0.14.zip) and the bundle-level sha256 f7f54213fd78e858886b3ef9c6f3b43d265024f6264b0c934f59193384546631 in PROJECT_SOURCE_MANIFEST.txt (re-verified matching on 2026-11-30).",
+    "The golden values cannot be rebuilt deterministically: generating them from the designer itself would be self-certification.",
+    "By contrast the Air Designer (bundle 11, goldens/aircraft_stats_1.19.2.json) and Ship Designer (bundle 15, goldens/ship_stats_1.19.2.json) bundles do contain their golden suites, so X019/X020 are not blocked by missing goldens, only by depending on the X014 bridge."
+  ],
+  "questions": [
+    "Can you supply the original HOI4_1.19.2_Land_Designer_v0.14.zip (sha256 4e6bf79f...8163), or at least its goldens/tank_stats_1.19.2.json and goldens/division_stats_1.19.2.json?",
+    "If not, do you authorize the planner to re-scope X014 (for example: verify bundle 03 by its bundle-level sha256 instead of per-file hashes, run the Land Designer's 210 automated tests minus the two golden suites plus the bundled example JSONs as the bridge regression, and record the 19/19 and 27/27 goldens as UNRESOLVED), and/or to reorder the queue so the air/ship bridge tasks run first?"
+  ],
+  "minimum_user_action": "Either add the original Land Designer v0.14 ZIP (or its two goldens JSON files) to the repository, or tell the planner it may re-scope X014 / reorder the queue (e.g. by adding pending_owner_reprioritization to AUTONOMOUS_ATOMIC_QUEUE.json).",
+  "requested_files": [
+    "HOI4_1.19.2_Land_Designer_v0.14.zip (sha256 4e6bf79ffdca441c793ab77145ce47976ad505c50ec7184578156da93b1e8163)",
+    "or: goldens/tank_stats_1.19.2.json and goldens/division_stats_1.19.2.json from that ZIP"
+  ],
+  "gameplay_captures_requested": false,
+  "work_possible_without_user": "None on the queue: the worker must execute tasks[cursor] and the planner is idle unless tasks[cursor] is a refill task. Worker runs will record NO_SAFE_PROGRESS until this is resolved."
+}
