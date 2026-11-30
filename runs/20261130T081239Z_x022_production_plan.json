@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T08:06:11Z",
+  "run_finished_at": "2026-11-30T08:12:39Z",
+  "starting_commit": "f0e12542dbb06aca5ad4e4b9e597462bf043429b",
+  "precommit_head": "f0e12542dbb06aca5ad4e4b9e597462bf043429b",
+  "topic": "X022: production-to-date planner part 1, military-factory output by the war date (PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "tools/approx/README.md",
+    "tools/approx/production_plan.py",
+    "tools/approx/tests/test_production_plan.py",
+    "runs/20261130T081239Z_x022_production_plan.json"
+  ],
+  "tests": [
+    {"name": "exact-SHA CI for starting HEAD f0e1254 (HOI4 repository validation)", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "pytest tools/approx/tests/test_production_plan.py (11 tests: hand-computed single line at cap 350 units and with two days of growth 7.0875 IC; efficiency and line caps; weighted-average dilution; pointwise larger nondecreasing factory series never yields fewer units; allocation fail-closed; labels/simplifications/UNRESOLVED list; report equals pure simulation; construction series nondecreasing and >= static; unknown equipment and pre-start war date fail closed; CLI smoke and exit 2)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "pytest test_production_plan.py + test_production_table.py + test_construction_plan.py (33 tests)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "production_plan CI smoke command", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {"checked_head": "f0e12542dbb06aca5ad4e4b9e597462bf043429b", "status": "PASS", "workflow_run_url": null, "details": "HOI4 repository validation success for starting HEAD; approximation tools not applicable to that docs-only commit."},
+  "evidence_used": [
+    "pinned zip common/defines/00_defines.lua NProduction (BASE_FACTORY_SPEED_MIL, start/max efficiency, efficiency gain and balance factor, MAX_MIL_FACTORIES_PER_LINE)",
+    "verified compiled data bundle 04 equipment build_cost_ic via production_table",
+    "construction_plan military-factory completions"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker: X023 (production planner trust fix 1/3) after this commit's exact-SHA CI passes.",
+  "notes": "Efficiency growth form (gain x balance / 100 x cap^2 / efficiency) and its scaling are APPROXIMATED and named, overridable with --efficiency-rate; output and efficiency modifiers UNRESOLVED; resources and trade ignored; no exact v0.90 factory-efficiency claim. The full approx test suite exceeded the local 2-minute shell limit and was not completed locally; CI runs it. done_when cursor number 34 predates the reorder; cursor advances by exactly one (28 -> 29).",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVxzWwkjKFkxH3iAV4Y",
+    "scheduled_for": "2026-11-30T08:00:00Z",
+    "started_at": "2026-11-30T08:06:11Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-30/session_015GHZVxzWwkjKFkxH3iAV4Y.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-30/session_015GHZVxzWwkjKFkxH3iAV4Y.end.json"
+  }
+}

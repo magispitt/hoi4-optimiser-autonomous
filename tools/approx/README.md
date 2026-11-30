@@ -27,6 +27,7 @@ A tool is `TRUSTED` only when it has been checked against a real reference, has 
 | `designer_bridge` / `air_designs` | EXPERIMENTAL | Air Designer v0.8 golden suite (10 + 1) passes through the bridge on the verified compiled data, and the bundle's own 86-test suite passes on the reconstruction. Ranking itself has no reference. | Inherits `tech_at_date` limitations; DLC set assumed (default By Blood Alone); generation bounded by `--limit` (Pareto over the generated prefix when the bound is hit); ranking objective is a single named stat, not a combat model; MIO, doctrine and other equipment modifiers not applied. |
 | `ship_designs` | EXPERIMENTAL | Ship Designer v0.5 goldens (11/11 + 2/2) pass through the bridge on the verified compiled data; the bundle's own suite passes on the reconstruction except two tests that read the author's absolute `/mnt/data` path (their content is the golden replay above). Ranking itself has no reference. | Inherits `tech_at_date` limitations; DLC set assumed (default Man the Guns); generation bounded per hull by `--limit` and by `--max-hulls` (newest first); single-stat objective, not a combat model; MIO, doctrine and refit modifiers not applied. |
 | `production_table` | EXPERIMENTAL | `BASE_FACTORY_SPEED_MIL` = 3.5 and `BASE_FACTORY_SPEED_NAV` = 2.0 re-read independently from `00_defines.lua`; air and ship design IC equal direct designer calls. | Archetype inheritance of cost/resources assumed where a record states none; production-cost modifiers not applied; Land design rows UNRESOLVED; exact v0.90 factory-efficiency provenance not claimed. |
+| `production_plan` | EXPERIMENTAL | Hand-computed single-line cases (at cap and with two days of growth) match; a pointwise larger nondecreasing factory series never yields fewer units; report output equals the pure simulation. | Efficiency growth form and /100 scaling APPROXIMATED; output/efficiency modifiers not applied; resources and trade ignored; military factories only. |
 
 ## Construction-plan check (`construction_check.py`)
 
@@ -333,3 +334,20 @@ This lists production planning inputs. It adds no production simulation:
 - **Designs (optional):** the top air (`air_designs`) and ship (`ship_designs`) designs for the tag and date, with the designer's exact IC and resources (`SOURCE_DERIVED`). Land design rows are `UNRESOLVED` until the Land design tasks exist.
 
 Production-cost modifiers are not applied. Exact-track v0.90 factory-efficiency provenance is not claimed or modified.
+
+## Production-to-date planner, part 1 (`production_plan.py`)
+
+```
+python -m tools.approx.production_plan --tag ROM --war-date 1939.9.1 \
+    --allocation '{"infantry_equipment_1": 0.6, "artillery_equipment_1": 0.4}' \
+    [--construction-policy mil-only | civ-first-until 1937.1.1 | split 0.5 | none] \
+    [--efficiency-rate K] [--format text|json]
+```
+
+It estimates equipment units produced by military factories from 1936.1.1 up to (not including) the war date. Output is `PLANNING_APPROXIMATION`, never exactness evidence, and never feeds the exact v0.90 factory-efficiency owner.
+
+- **Factories:** daily military-factory counts from `construction_plan` with the given policy (its simplifications apply), or the constant start count with `--construction-policy none`.
+- **Allocation:** a JSON object (inline or a file) mapping buildable equipment ids from the verified compiled data to shares of military factories (sum at most 1). Each line takes at most `NProduction.MAX_MIL_FACTORIES_PER_LINE` factories; the rest is reported as unassigned.
+- **Output:** factories × `BASE_FACTORY_SPEED_MIL` × line efficiency per day, divided by `build_cost_ic` (`SOURCE_DERIVED` or archetype-inherited `APPROXIMATED`, as in `production_table`). An unresolved cost leaves that line's units `UNRESOLVED`.
+- **Efficiency (APPROXIMATED, named):** starts at `BASE_FACTORY_START_EFFICIENCY_FACTOR`/100 and grows each day by `BASE_FACTORY_EFFICIENCY_GAIN × BASE_FACTORY_EFFICIENCY_BALANCE_FACTOR / 100 × cap² / efficiency`, up to `BASE_FACTORY_MAX_EFFICIENCY_FACTOR`/100. The source does not state this form or scaling; `--efficiency-rate` overrides the constant. New factories join at the start efficiency (factory-weighted average).
+- **Not modelled:** production-output, efficiency-growth and efficiency-cap modifiers (UNRESOLVED); start-of-game lines and stockpiles; resource shortages, trade, energy and switching penalties; dockyards (part 2, X024).
