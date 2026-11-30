@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T09:02:30Z",
+  "run_finished_at": "2026-11-30T09:06:26Z",
+  "starting_commit": "82cc501fca8533c6acc5d2719a1a72009825b16d",
+  "precommit_head": "82cc501fca8533c6acc5d2719a1a72009825b16d",
+  "topic": "Planner top-up: 19 approximation-track tasks X028-X046 inserted before the A013 refill task (10 non-refill tasks remained, below 24)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261130T090626Z_planner_topup_x028_x046.json"
+  ],
+  "tests": [
+    {"name": "starting-head CI (HOI4 repository validation, HOI4 approximation tools)", "status": "PASS", "environment": "GitHub Actions", "details": "Both workflow runs for exact SHA 82cc501 completed success."},
+    {"name": "tools/validate_control_plane.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)", "details": "CONTROL_PLANE_OK"},
+    {"name": "queue invariants (cursor 29 unchanged; tasks[0..38] and A013 byte-identical; A013 last; 19 new ids unique; non-queue keys unchanged; JSON formatting preserved)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "receipt JSON Schema validation against RUN_RECEIPT_SCHEMA.json", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {
+    "checked_head": "82cc501fca8533c6acc5d2719a1a72009825b16d",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "All workflow runs for exact starting HEAD 82cc501 completed success."
+  },
+  "evidence_used": [
+    "AUTOMATION_PROVIDER.md: planner order of precedence, top-up rule (<24 non-refill tasks), 12-24 batch size",
+    "ROADMAP.md: Flagship force-for-date pipeline stages 1-6, Usefulness-first approximation track, Trusted-tool bar",
+    "tools/approx/README.md trust table: construction_plan fix 2/3 done (speed CONTRADICTED), tech_schedule fix 1/3 done, production_plan Land rows UNRESOLVED, air_designs/ship_designs ranking without reference",
+    "HUMAN_ACTION_REQUEST.json HAR-2026-11-30-X014-LAND-GOLDENS: CLOSED_UNRECOVERABLE (cursor task X023 not blocked)",
+    "baseline/v089/project/PROJECT_SOURCE_MANIFEST.txt: 10_Air_Combat_Simulator_v2.7 and 14_Naval_Combat_Simulator_v2.2 bundles with sha256, each embedding per-file SHA256 lines",
+    "workspace/campaign/src/hoi4_campaign_orchestrator/binary_save_import.py and save_state_foundation.py (certified save parsers; HOI4bin5 decoding via pinned Rakaly 0.8.19 identity); evidence/raw_saves/*.hoi4 are HOI4bin5; no Rakaly executable is in the repository; melted fixture workspace/campaign/tests/fixtures/v085_minimal_1_19_2.melted.hoi4",
+    "working/v090/save_state_evidence/V090_EXISTING_EVIDENCE_FREEZE_1.19.2.json decoder_provenance and boundary keys",
+    "AUTONOMOUS_ATOMIC_QUEUE.json accepted_inputs (pre-turn snapshot with 26 active idea ids)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker executes X023 (cursor 29): production_plan check against UK military and naval line evidence.",
+  "notes": "Precedence: no pending_owner_reprioritization; tasks[29]=X023 is not blocked (the only human action request is CLOSED_UNRECOVERABLE) and is not a refill task; 10 non-refill tasks remained (<24), so top-up applies. Inserted 19 tasks before A013; total non-refill from cursor now 29. Order (usefulness / effort, after the existing X023-X026 chain they build on): save-state start X028-X029 first (owner plays from saves; reuses certified parsers, so effort is low); conflict-date suggestions X030-X031 (flagship stage 6, source-only, cheap); enemy force grid X032 (completes stage 5 for Land, needs X026); production_plan fix 2/3 X033 (after X023's result is known); Land equipment rows X034 and field-a-force X035 (turn the plan into divisions on the war date, needs X014/X015); air and naval matchups X036-X037 (stage 5 for the other arms; bundles byte-verifiable by per-file hashes); design-driven research X038; trust fixes X039-X042; user objective file X043; opponent-aware split X044 (needs X032/X043); dated playalong checklist X045; worked examples for three materially different countries X046 (product-goal generalization demo). Fix tasks: X033 (production_plan 2/3), X039 (air_designs 1/3), X040 (ship_designs 1/3), X041 (construction_plan 3/3, final), X042 (tech_schedule 2/3) = 5/19, within one third. Land-derived tasks carry the unrecoverable-goldens EXPERIMENTAL label per the owner's standing authorization; no done condition of an existing task changed, nothing deleted, cursor unchanged. X028 decodes HOI4bin5 only through a locally present, hash-verified Rakaly identity and otherwise fails closed (no download required, no paid service). New done conditions say 'cursor advances by exactly one' to avoid stale positional numbers. FEATURE_TIMELINE.md will catch up on the next planner run (refill/top-up commits stay queue-only).",
+  "automation_execution": {
+    "automation_id": "trig_01WSGzeErnP3qAhNzpWovbt7",
+    "run_id": "fallback-20261130T090230Z",
+    "scheduled_for": "2026-11-30T09:00:00Z",
+    "started_at": "2026-11-30T09:02:30Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-30/fallback-20261130T090230Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-30/fallback-20261130T090230Z.end.json"
+  }
+}
