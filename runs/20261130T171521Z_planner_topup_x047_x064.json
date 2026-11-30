@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T17:11:37Z",
+  "run_finished_at": "2026-11-30T17:15:21Z",
+  "starting_commit": "d63325b8ad2ebc557f454d9a718613fc91119521",
+  "precommit_head": "d63325b8ad2ebc557f454d9a718613fc91119521",
+  "topic": "Planner top-up: 20 tasks (X047-X064, A014, A015) inserted before the A013 refill task (23 non-refill tasks remained, below 24)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261130T171521Z_planner_topup_x047_x064.json"
+  ],
+  "tests": [
+    {"name": "starting-head CI (HOI4 repository validation, HOI4 approximation tools)", "status": "PASS", "environment": "GitHub Actions", "details": "Both workflow runs for exact SHA d63325b completed success."},
+    {"name": "tools/validate_control_plane.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)", "details": "CONTROL_PLANE_OK"},
+    {"name": "queue invariants (cursor 35 unchanged; tasks[0..57] and A013 identical; A013 last; 20 new ids unique; non-queue keys unchanged; JSON formatting preserved)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "receipt JSON Schema validation against RUN_RECEIPT_SCHEMA.json", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {
+    "checked_head": "d63325b8ad2ebc557f454d9a718613fc91119521",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "All workflow runs for exact starting HEAD d63325b completed success."
+  },
+  "evidence_used": [
+    "AUTOMATION_PROVIDER.md: planner order of precedence, top-up rule (<24 non-refill tasks), 12-24 batch size",
+    "ROADMAP.md: Flagship force-for-date pipeline, Usefulness-first approximation track ordering rule, Trusted-tool bar (fix budget and one-third balance)",
+    "tools/approx/README.md trust table: country_start and focus_path have no reference check; production_plan fix 1/3 done with X033 queued as 2/3; tech_schedule fix 1/3 done with X042 queued as 2/3; construction_plan budget exhausted at X041; air/ship/land design tools apply no doctrine or MIO modifiers",
+    "HUMAN_ACTION_REQUEST.json HAR-2026-11-30-X014-LAND-GOLDENS: CLOSED_UNRECOVERABLE (cursor task X018 not blocked by an OPEN request)",
+    "OPEN_ISSUES.json SEED-MISSING-CHAT3-SOURCE-UNIVERSE (next: CI recovery gate, then fail-closed integration); evidence/recovered_artifacts/CHAT3_HOI4_1_19_2_FACTORY_SOURCE_UNIVERSE_NOT_RELEASE.zip member list; working/v090/source_provenance/verify_source_universe_recovery.py not referenced by any workflow",
+    "PROJECT_STATE.json next_priority and v090 status; workspace/campaign/tests/fixtures/v085_minimal_1_19_2.melted.hoi4",
+    "Queue X018-X046 objectives (to avoid overlap: manpower already in X035, objectives in X043, playalong in X045, examples in X046)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker executes X018 (cursor 35): country-general Land force-design CLI.",
+  "notes": "Precedence: no pending_owner_reprioritization; tasks[35]=X018 is not blocked (the only human action request is CLOSED_UNRECOVERABLE) and is not a refill task; 23 non-refill tasks remained (<24), so top-up (a2) applies. Inserted 20 tasks before A013; non-refill from cursor now 43. Order (usefulness / effort, all after the existing X018-X046 chain): X047 single front door and X048 parse cache first (low effort; every user and every worker run benefits, the local suite now takes ~8 minutes); X049-X050 focus rewards feed factories and research slots into the plans (largest known gap in the opening and industry-by-date stages); X051 war-date sweep (cheap reuse of force_for_date, directly answers 'when am I strongest'); X052 country_start fix 1/3 (cheap, the start state feeds every stage and has no reference check yet); A014 Chat 3 recovery gate (exactness track: cheap, advances the open v0.90 integration issue that has no queued work); X053 law and PP route; X054-X055 resources and trade (production plans currently ignore resources); X056 save continuation of lines and stockpiles (owner plays from saves); X057 branch comparison (product-goal question 'compare two strategic branches'); X058 printable report; X059 focus_path fix 1/3; X060 production_plan fix 3/3 (final, after X033 and X056); X061 tech_schedule fix 3/3 (final, after X042); A015 Chat 3 resolver as fail-closed diagnostics; X062-X063 doctrine and MIO modifier overlay on design rankings; X064 generalization smoke across many tags (product-goal generalization). Fix tasks: X052, X059, X060, X061 = 4/20, within one third. No existing task, done condition or cursor changed; nothing deleted. Land-derived outputs remain EXPERIMENTAL under the owner's standing authorization for the unrecoverable goldens. A014/A015 keep Chat 3 catalogues as diagnostics only, never activation proof. FEATURE_TIMELINE.md will catch up on the next planner run (top-up commits stay queue-only).",
+  "automation_execution": {
+    "automation_id": "trig_01WSGzeErnP3qAhNzpWovbt7",
+    "run_id": "session_015GHZW2JhEWtVLrJM1C5ap3",
+    "scheduled_for": "2026-11-30T17:00:00Z",
+    "started_at": "2026-11-30T17:11:37Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-30/session_015GHZW2JhEWtVLrJM1C5ap3.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-30/session_015GHZW2JhEWtVLrJM1C5ap3.end.json"
+  }
+}
