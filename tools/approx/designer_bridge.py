@@ -18,7 +18,8 @@ Nothing here writes to or feeds back into certified v0.89, the frozen designers,
 owners, evidence or audits. Using a designer through this bridge is planning tooling, never
 exactness evidence.
 
-Bundles supported: ``air`` (11, Air Designer v0.8). Others fail closed until a task adds them.
+Bundles supported: ``air`` (11, Air Designer v0.8) and ``ship`` (15, Ship Designer v0.5, with its
+embedded frozen naval unlock index). Others fail closed until a task adds them.
 """
 from __future__ import annotations
 
@@ -39,6 +40,9 @@ COMPILED_BUNDLE = "04_HOI4_1.19.2_Compiled_Game_Data_Compact_JSON.txt"
 BUNDLES = {
     "air": {"file": "11_Air_Designer_v0.8_COMPLETE_SOURCE.txt", "package": "hoi4_air_designer",
             "version": "0.8.0", "golden": "goldens/aircraft_stats_1.19.2.json"},
+    "ship": {"file": "15_Ship_Designer_v0.5_COMPLETE_SOURCE.txt", "package": "hoi4_ship_designer",
+             "version": "0.5.0", "golden": "goldens/ship_stats_1.19.2.json",
+             "unlocks": "reference/naval_designer_unlocks_1.19.2.json"},
 }
 SEP = b"=" * 100
 _RECORD = re.compile(rb"BEGIN FILE: (.+?)\nSHA256: ([0-9a-f]{64})\n" + SEP + rb"\n(.*?)" + SEP
@@ -175,3 +179,14 @@ def load_compiled(zip_path=None):
 def golden_suite(kind):
     root, _ = reconstruct(kind)
     return json.loads((root / BUNDLES[kind]["golden"]).read_text(encoding="utf-8"))
+
+
+def ship_unlocks():
+    """The Ship Designer's embedded frozen naval unlock index (hash-verified with its bundle),
+    required to carry the same source_set_sha256 as the verified compiled data."""
+    root, _ = reconstruct("ship")
+    unlocks = json.loads((root / BUNDLES["ship"]["unlocks"]).read_text(encoding="utf-8"))
+    _, creport = load_compiled()
+    if unlocks.get("source_set_sha256") != creport["source_set_sha256"]:
+        raise DesignerBridgeError("naval unlock index source_set_sha256 differs from the compiled data")
+    return unlocks

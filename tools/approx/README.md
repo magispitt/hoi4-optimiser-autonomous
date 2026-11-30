@@ -25,6 +25,7 @@ A tool is `TRUSTED` only when it has been checked against a real reference, has 
 | `opening_plan` | EXPERIMENTAL | none yet | Inherits its three components' limitations; cross-track interactions UNRESOLVED. |
 | `tech_at_date` | EXPERIMENTAL | none yet | Inherits `country_start` and `tech_schedule` limitations; only the given research targets are scheduled (idle slots not modelled); technologies from focuses, events, decisions, sharing or capture not added. |
 | `designer_bridge` / `air_designs` | EXPERIMENTAL | Air Designer v0.8 golden suite (10 + 1) passes through the bridge on the verified compiled data, and the bundle's own 86-test suite passes on the reconstruction. Ranking itself has no reference. | Inherits `tech_at_date` limitations; DLC set assumed (default By Blood Alone); generation bounded by `--limit` (Pareto over the generated prefix when the bound is hit); ranking objective is a single named stat, not a combat model; MIO, doctrine and other equipment modifiers not applied. |
+| `ship_designs` | EXPERIMENTAL | Ship Designer v0.5 goldens (11/11 + 2/2) pass through the bridge on the verified compiled data; the bundle's own suite passes on the reconstruction except two tests that read the author's absolute `/mnt/data` path (their content is the golden replay above). Ranking itself has no reference. | Inherits `tech_at_date` limitations; DLC set assumed (default Man the Guns); generation bounded per hull by `--limit` and by `--max-hulls` (newest first); single-stat objective, not a combat model; MIO, doctrine and refit modifiers not applied. |
 
 ## Construction-plan check (`construction_check.py`)
 
@@ -260,7 +261,7 @@ python -m tools.approx.air_designs --tag <TAG> --date 1938.1.1 --mission fighter
 - **Import:** only then is the designer package imported from that directory.
 - **Compiled data:** the compiled game data (bundle 04) is checked against the manifest. Each of its provenance file hashes is checked against the pinned zip, and its `source_set_sha256` is recomputed.
 
-Any mismatch fails closed. Only the Air Designer (bundle 11) is bridged so far.
+Any mismatch fails closed. The Air Designer (bundle 11) and the Ship Designer (bundle 15) are bridged. For ships, the designer's embedded naval unlock index is used; its `source_set_sha256` must equal the compiled data's.
 
 `air_designs` combines three steps:
 
@@ -283,3 +284,35 @@ Missions map to designer roles as follows:
 | `heavy` | `heavy_fighter` | `air_superiority` | `air_attack` |
 
 Any other mission is `UNRESOLVED` and fails closed with exit 2; no substitute mission is used. A mission with no buildable design for the technology set is reported `UNRESOLVED`. `tech_at_date` excludes DLC-gated start technologies, so a country's starting air technologies may need to be named with `--assume-technologies`.
+
+## Ship designs (`ship_designs.py`)
+
+```
+python -m tools.approx.ship_designs --tag <TAG> --date 1938.1.1 \
+    --hull destroyer|light_cruiser|heavy_cruiser|battleship|carrier|submarine \
+    [--objective torpedo_attack | heavy_attack/ic] [--top 5] [--limit 200] [--max-hulls 2] \
+    [--research-targets ID ...] [--assume-technologies ID ...] [--dlc "Man the Guns" ...] [--format json|text]
+```
+
+This follows the same steps as `air_designs`, using the bridged Ship Designer v0.5:
+
+1. It finds the concrete hulls of the requested family that the technology set unlocks. Only the newest `--max-hulls` are searched; the older ones are listed.
+2. For each hull, it runs the designer's bounded generation (`--limit` designs per hull), then its safe-default Pareto pruning.
+3. It keeps only designs that the designer's own class resolution (`adapt_ship_stat_result`) puts in the requested class, and ranks them by a named objective.
+
+| Hull | Hull family | Class | Default objective |
+|---|---|---|---|
+| `destroyer` | `ship_hull_light` | DD | `torpedo_attack` |
+| `light_cruiser` | `ship_hull_cruiser` | CL | `light_attack` |
+| `heavy_cruiser` | `ship_hull_cruiser` | CA | `heavy_attack` |
+| `battleship` | `ship_hull_heavy` | BB | `heavy_attack` |
+| `carrier` | `ship_hull_carrier` | CV | `carrier_size` |
+| `submarine` | `ship_hull_submarine` | SS | `torpedo_attack` |
+
+Value tags and bounds work as for `air_designs`:
+
+- **Design stats and resources:** `SOURCE_DERIVED`.
+- **Availability, DLC set, objective and generation bounds:** `APPROXIMATED`. The bounds are printed.
+- **Unresolved cases:** designs the designer cannot class-resolve, and a hull family with no unlocked hull or no buildable design, are `UNRESOLVED`.
+
+An unknown hull fails closed with exit 2. Full-data enumeration is never run in CI.

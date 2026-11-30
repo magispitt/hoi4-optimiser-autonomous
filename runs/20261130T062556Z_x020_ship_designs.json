@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T06:06:18Z",
+  "run_finished_at": "2026-11-30T06:25:56Z",
+  "starting_commit": "f532397a9c88411bca86901806e3dece5ca55090",
+  "precommit_head": "277704072a107514efdf34304fb90bee222133f1",
+  "topic": "X020: Ship Designer v0.5 bridge extension and ship_designs CLI (PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "tools/approx/README.md",
+    "tools/approx/designer_bridge.py",
+    "tools/approx/ship_designs.py",
+    "tools/approx/tests/test_ship_designs.py",
+    "runs/20261130T062556Z_x020_ship_designs.json"
+  ],
+  "tests": [
+    {
+      "name": "exact-SHA CI for previous chain commit 2777040 (HOI4 repository validation, HOI4 approximation tools)",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "pytest tools/approx/tests/test_ship_designs.py (14 tests: bundle/manifest/59 embedded hashes, unlock index source set, ship goldens 11/11 + 2/2 through bridge, bundle's own suite 73 passed with 2 absolute-/mnt/data tests deselected, listed designs == direct designer calls for DD/CL/BB/SS, bounds/older-hull reporting, no-hull UNRESOLVED, unsupported hull fail-closed, bounded CLI smoke)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "pytest test_air_designs.py + test_ship_designs.py (31 tests)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "ship_designs CI smoke command",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "277704072a107514efdf34304fb90bee222133f1",
+    "status": "PASS",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/46365510305",
+    "details": "Repository validation and approximation tools both success for 2777040."
+  },
+  "evidence_used": [
+    "baseline/v089/project/15_Ship_Designer_v0.5_COMPLETE_SOURCE.txt (sha256 matches PROJECT_SOURCE_MANIFEST.txt; 59/59 embedded file hashes verified)",
+    "bundle-embedded reference/naval_designer_unlocks_1.19.2.json (source_set_sha256 d4ca903f... equal to verified compiled data)",
+    "bundle-embedded goldens/ship_stats_1.19.2.json"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker: X021 (production cost and efficiency inputs table).",
+  "notes": "Two bundle tests hard-code the author's /mnt/data compiled path and cannot run in a checkout; they are deselected by name in the reconstruction-suite regression only, and their content (full compiled data replays the positive goldens) is covered by the bridge golden test. Bundle files are unmodified. Hull families: light/cruiser/heavy/carrier/submarine; class filter uses the designer's own adapt_ship_stat_result. Full-data enumeration not run in CI. done_when cursor number 32 predates the reorder; cursor advances by exactly one (26 -> 27).",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVyyBBY3YoGsJUgmQri",
+    "scheduled_for": "2026-11-30T06:00:00Z",
+    "started_at": "2026-11-30T06:06:18Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-30/session_015GHZVyyBBY3YoGsJUgmQri.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-30/session_015GHZVyyBBY3YoGsJUgmQri.end.json"
+  }
+}
