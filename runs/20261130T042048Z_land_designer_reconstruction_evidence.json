@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T04:20:11Z",
+  "run_finished_at": "2026-11-30T04:20:48Z",
+  "starting_commit": "0489a292ba5e217b32f8368379aa9442c9b76a69",
+  "precommit_head": "0489a292ba5e217b32f8368379aa9442c9b76a69",
+  "topic": "Evidence: owner-supplied reconstructed Land Designer v0.14 ZIP (not original; no goldens)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "HUMAN_ACTION_REQUEST.json",
+    "evidence/recovered_artifacts/HOI4_1.19.2_Land_Designer_v0.14_RECONSTRUCTED_2026-11-30.zip",
+    "evidence/recovered_artifacts/README.md",
+    "runs/20261130T042048Z_land_designer_reconstruction_evidence.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head HOI4 repository validation",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "ZIP integrity, no path traversal",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "testzip clean; 78 entries"
+    },
+    {
+      "name": "76 files text-identical to bundle 03 BEGIN FILE records",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "compiled game data byte-identical to bundle 04",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "sha256 df0438267993d8838cd69ae5ea17804e7880f2d768e4c051a3579ffa8a605eed"
+    },
+    {
+      "name": "goldens present",
+      "status": "FAIL",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "goldens/tank_stats_1.19.2.json and goldens/division_stats_1.19.2.json absent; RECOVERY_NOTICE.txt confirms not recovered"
+    },
+    {
+      "name": "ZIP sha256 equals original 4e6bf79f...8163",
+      "status": "FAIL",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "actual 262c6f988025584fa06ee8f2a119085a8c773324a8cf0eca650e8f0af72bd67b; reconstruction"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "0489a292ba5e217b32f8368379aa9442c9b76a69",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation success for exact starting HEAD."
+  },
+  "evidence_used": [
+    "baseline/v089/project/03_Land_Designer_v0.14_COMPLETE_SOURCE.txt",
+    "baseline/v089/project/04_HOI4_1.19.2_Compiled_Game_Data_Compact_JSON.txt",
+    "HUMAN_ACTION_REQUEST.json"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [
+    "Land Designer goldens (19 tank, 27 division cases) still missing; HAR question 1 open."
+  ],
+  "next_action": "Planner: continue the owner-authorized re-scope; X014 may use this reconstruction as packaging.",
+  "notes": "Stored as labelled reconstruction; no payload code executed. Repo-wide scan: no other bundle has missing resources. data/HOI4_1.19.2_Compiled_Game_Data_Compact.json referenced by workspace tests is bundle 04 under another name (HOI4_COMPILED_GAME_DATA override).",
+  "automation_execution": {
+    "automation_id": "owner-session",
+    "run_id": "fallback-20261130T042011Z",
+    "scheduled_for": null,
+    "started_at": "2026-11-30T04:20:11Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-30/fallback-20261130T042011Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-30/fallback-20261130T042011Z.end.json"
+  }
+}

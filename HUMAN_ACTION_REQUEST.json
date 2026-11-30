@@ -2,7 +2,7 @@
   "request_id": "HAR-2026-11-30-X014-LAND-GOLDENS",
   "request_status": "OPEN_PARTIALLY_RESOLVED",
   "created_at": "2026-11-30T04:20:00Z",
-  "last_confirmed_at": "2026-11-30T04:20:00Z",
+  "last_confirmed_at": "2026-11-30T04:20:48Z",
   "created_by_run": "session_015GHZVzEdrXxqx31wyqexPK",
   "blocker_category": [
     "2: external artifact indispensable and not recoverable or deterministically rebuildable",
@@ -52,6 +52,13 @@
     "channel": "owner answered in the Claude chat session (multiple-choice question), recorded verbatim in meaning by that session",
     "question_2": "AUTHORIZED: re-scope and reorder. The planner may re-scope X014 as the request proposes: verify bundle 03 by its bundle-level sha256, use the Land Designer's automated tests minus the two golden suites plus the bundled example JSONs as the bridge regression, and record the 19/19 tank and 27/27 division goldens as UNRESOLVED. Every Land-designer-derived approximation tool stays EXPERIMENTAL under the trusted-tool bar until the goldens pass. Work not needing the Land goldens runs first.",
     "question_1": "STILL OPEN: original HOI4_1.19.2_Land_Designer_v0.14.zip or its two goldens files not yet supplied. When supplied, a queued task runs both golden suites through the bridge.",
-    "future_blocks": "Owner also approved the planner 'blocked cursor' rule in AUTOMATION_PROVIDER.md."
+    "future_blocks": "Owner also approved the planner 'blocked cursor' rule in AUTOMATION_PROVIDER.md.",
+    "reconstruction_supplied": {
+      "date": "2026-11-30",
+      "path": "evidence/recovered_artifacts/HOI4_1.19.2_Land_Designer_v0.14_RECONSTRUCTED_2026-11-30.zip",
+      "sha256": "262c6f988025584fa06ee8f2a119085a8c773324a8cf0eca650e8f0af72bd67b",
+      "finding": "Not the original ZIP (original sha256 4e6bf79f...8163). A reconstruction from bundle 03 plus the compiled data already in bundle 04; it does NOT contain goldens/tank_stats_1.19.2.json or goldens/division_stats_1.19.2.json. Question 1 therefore remains open.",
+      "use": "May serve as the pip-installable packaging for the re-scoped X014 bridge, after its 76 files are re-verified against bundle 03 and its compiled data against bundle 04."
+    }
   }
 }
