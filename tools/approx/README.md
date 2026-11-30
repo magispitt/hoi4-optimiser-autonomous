@@ -23,6 +23,7 @@ A tool is `TRUSTED` only when it has been checked against a real reference, has 
 | `construction_table` | EXPERIMENTAL | none yet | Slot modifiers not applied; construction output per factory UNRESOLVED. |
 | `construction_plan` | EXPERIMENTAL (fix 2/3 done) | `construction_check` against the frozen UK midnight-tick saves: **tick, line cap, fill order and cost PASS; speed CONTRADICTED** (re-run after fix 2: unchanged) | Fix 2 applies start idea/law/technology construction-speed modifiers, but the evidence's implied multiplier over `BASE_FACTORY_SPEED` (4.25 arms_factory, 3.1 coastal_bunker in the 1940 UK save) is far above any start multiplier, so the output-per-factory mapping itself is still unexplained. Modifiers gained after the start, infrastructure, leader traits and state modifiers are ignored; additive stacking assumed; trade ignored; building placement not modelled. |
 | `opening_plan` | EXPERIMENTAL | none yet | Inherits its three components' limitations; cross-track interactions UNRESOLVED. |
+| `tech_at_date` | EXPERIMENTAL | none yet | Inherits `country_start` and `tech_schedule` limitations; only the given research targets are scheduled (idle slots not modelled); technologies from focuses, events, decisions, sharing or capture not added. |
 
 ## Construction-plan check (`construction_check.py`)
 
@@ -169,6 +170,23 @@ It schedules the route across N parallel research slots from `--start` (default 
   Here y is the number of years before 1 January of the technology's `start_year`. Without ahead-of-time research both bounds equal the base-day schedule, and more slots never finish later than one slot.
 
 Tests: `python -m pytest -q tools/approx/tests` (CI workflow `.github/workflows/approx-tools.yml`).
+
+### Technologies at a date (`tech_at_date.py`)
+
+```
+python -m tools.approx.tech_at_date --tag <TAG> --date 1938.1.1 [--research-targets ID ...] \
+    [--priority-file F] [--start 1936.1.1] [--slots N] [--research-speed-bonus X] [--format json|text]
+```
+
+Returns the technology set a tag holds at a date, as JSON (schema `tech_at_date/1`) for other planners and the designer CLIs: a sorted `technologies` id list and a `per_technology` status map.
+
+- **`start`** (`SOURCE_DERIVED`): unconditional history `set_technology` at the schedule start.
+- **`scheduled`** (`APPROXIMATED`): research targets and their route completed by the date under *both* ahead-of-time penalty bounds of the research-slot schedule (list scheduling; research speed from X012). Completion dates for both bounds are given.
+- **`scheduled_bound_dependent`** (`UNRESOLVED`): done by the date only under the lower bound. Reported, but not in `technologies`.
+- **`pending`**: on the route but not done by the date.
+- DLC- or `if`-conditioned start technologies are listed separately in `conditional_start_technologies` (`UNRESOLVED`, with the block's file, line and conditions) and are never in `technologies`.
+
+A priority file holds one technology id per line (`#` comments). Without targets only the start technologies are returned. A later date never yields fewer technologies. A target date before the start, an unknown tag or technology, or an XOR-conflicting route fails closed (exit 2).
 
 ## Construction table (`construction_table.py`)
 

@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T03:05:32Z",
+  "run_finished_at": "2026-11-30T03:12:32Z",
+  "starting_commit": "6c731cde1909461c88e3749d690a1a54d8fb261e",
+  "precommit_head": "6c731cde1909461c88e3749d690a1a54d8fb261e",
+  "topic": "X013 Tech by date: researched-technology set for a tag at a target date",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "tools/approx/tech_at_date.py",
+    "tools/approx/tests/test_tech_at_date.py",
+    "tools/approx/README.md",
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261130T031232Z_X013_tech_at_date.json"
+  ],
+  "tests": [
+    {
+      "name": "exact-SHA CI 6c731cd (starting HEAD): HOI4 repository validation + HOI4 approximation tools",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "python -m pytest -q tools/approx/tests (147 tests incl. 10 new, real pinned zip)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python -m tools.approx.tech_at_date --tag ROM --date 1938.1.1 --research-targets advanced_machine_tools --format text",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "6c731cde1909461c88e3749d690a1a54d8fb261e",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation success; approx-tools success; source-contract v2 NOT_APPLICABLE."
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (history/countries, common/technologies, common/ideas, common/defines via country_start, tech_index, tech_path, tech_schedule; read-only)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "After exact-SHA CI PASS: tasks[25] (X014).",
+  "notes": "PLANNING_APPROXIMATION only, never exactness evidence. tech_at_date returns schema tech_at_date/1: sorted technologies list = unconditional history start techs (SOURCE_DERIVED) + route techs completed by the date under both ahead-of-time penalty bounds (APPROXIMATED, list-scheduling heuristic, X012 research speed). Lower-bound-only completions are UNRESOLVED (scheduled_bound_dependent) and excluded; DLC/if-conditioned start techs listed separately as UNRESOLVED with file:line and conditions, never granted. Regressions: GER start set equals an independent depth-0 text re-read of the history file; DLC techs excluded; monotone over seven dates for ROM; per-tech status consistent with both bounds; JSON key set stable; priority file; fail-closed cases. Tool recorded EXPERIMENTAL. Cursor 24 -> 25.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZW2MD3MJZKVY7WLd5TA",
+    "scheduled_for": "2026-11-30T03:00:00Z",
+    "started_at": "2026-11-30T03:05:32Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-30/session_015GHZW2MD3MJZKVY7WLd5TA.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-30/session_015GHZW2MD3MJZKVY7WLd5TA.end.json"
+  }
+}

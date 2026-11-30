@@ -46,3 +46,5 @@ jobs:
         run: python -m tools.approx.construction_check
       - name: Opening plan smoke run (PLANNING_APPROXIMATION)
         run: python -m tools.approx.opening_plan --tag ROM --goal branch:communism --research-targets advanced_machine_tools
+      - name: Technology-at-date smoke run (PLANNING_APPROXIMATION)
+        run: python -m tools.approx.tech_at_date --tag ROM --date 1938.1.1 --research-targets advanced_machine_tools --format text
