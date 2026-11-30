@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T20:05:40Z",
+  "run_finished_at": "2026-11-30T20:12:05Z",
+  "starting_commit": "950979f8ed25f3f476e320fa4e71f659ec1d5878",
+  "precommit_head": "950979f8ed25f3f476e320fa4e71f659ec1d5878",
+  "topic": "X027: Land trust fix 1/3 - battalion direct-read and compendium-documented armor/piercing checks of the Land Designer outputs (tools/approx/land_stat_check.py, PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": ["tools/approx/land_stat_check.py", "tools/approx/tests/test_land_stat_check.py", "tools/approx/README.md", ".github/workflows/approx-tools.yml", "AUTONOMOUS_ATOMIC_QUEUE.json", "runs/20261130T201205Z_x027_land_stat_check.json"],
+  "tests": [
+    {"name": "exact-SHA CI for starting commit 950979f: HOI4 repository validation, HOI4 approximation tools", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "pytest tools/approx/tests/test_land_stat_check.py (7 passed, 15 s)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "pytest test_land_stat_check + test_division_eval + test_land_bridge (27 passed, 81 s)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "CLI smoke (the new CI step): python -m tools.approx.land_stat_check --format text (rc 0, 11 s; 114 checked, 114 AGREE, 0 CONTRADICTION)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK); yaml.safe_load approx-tools.yml", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "tests_not_run": ["full tools/approx/tests suite locally (about 8 minutes; left to exact-SHA CI)"],
+  "ci_observation": {"checked_head": "950979f8ed25f3f476e320fa4e71f659ec1d5878", "status": "PASS", "details": "Starting commit (X018) HOI4 repository validation success, HOI4 approximation tools success. Exact-SHA CI of this commit pending at write time."},
+  "evidence_used": ["baseline/v089/project/HOI4 basic information.zip common/units/*.txt, common/units/equipment/*.txt, common/defines/00_defines.lua (read-only, own parser)", "baseline/v089/project/HOI4_1.19.2_Complete_Strategy_Compendium_bundle.zip members .md section 3.3 'Armor and piercing' and .txt 'Medium TD' / 'One TD battalion' (read-only)", "baseline/v089/project/03_Land_Designer_v0.14_COMPLETE_SOURCE.txt via designer_bridge (BattalionStatCalculator, DivisionStatCalculator; read-only, unmodified)"],
+  "regressions": ["sub-unit fields re-read from game files equal known source values (infantry width 2, HP 25, org 60, manpower 1000); defines ARMOR_VS_AVERAGE/PEN_VS_AVERAGE = 0.4 re-read", "compendium citations exist verbatim in the named members and sections", "three generic count templates checked (>= 2 required), no contradiction", "armor/piercing rule exercised with differing battalion values (mean < division <= max)", "a perturbed game-file value is reported as CONTRADICTION, not hidden", "undocumented aggregation rules listed UNRESOLVED", "CLI JSON round-trips; unknown case fails closed with exit 2"],
+  "issues_closed": [], "issues_opened": [], "blockers": [],
+  "next_action": "Worker: tasks[37] (X025, force-for-date advisor v0) once this commit's exact-SHA CI is PASS.",
+  "notes": "Output PLANNING_APPROXIMATION, exactness_evidence false. The compendium documents only one Land aggregation rule (armor/piercing partly weighted to the highest battalion); every other division aggregation and every equipment-derived battalion stat is UNRESOLVED and unchecked, per the task's no-invention rule. The designer's own DIVISION_STATS.md formulas were not used as a reference (not independent). Result: 114/114 AGREE; division_eval, division_designs and land_force_design stay EXPERIMENTAL (fix 1/3 done) because most stats still lack an independent reference and the Land goldens are unrecoverable; tank_designs not checked. Templates use count templates only; the AT/armored-car case asserts interwar_antitank and armored_car2 (APPROXIMATED) to unlock equipment. Cursor 36 -> 37.",
+  "automation_execution": {"automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB", "run_id": "session_015GHZVxJhs5uDPHffPUTEp9", "scheduled_for": "2026-11-30T20:00:00Z", "started_at": "2026-11-30T20:05:40Z"}
+}
