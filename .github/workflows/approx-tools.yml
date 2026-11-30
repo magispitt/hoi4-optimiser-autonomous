@@ -62,6 +62,8 @@ jobs:
         run: python -m tools.approx.division_eval --tag ROM --date 1936.6.1 --template infantry_9_1 --format text
       - name: Division templates for a width smoke run (PLANNING_APPROXIMATION, bounded; Land goldens UNRESOLVED)
         run: python -m tools.approx.division_designs --tag ROM --date 1936.6.1 --width 20 --max-support 1 --limit 200 --top 3 --format text
+      - name: Land force design smoke run (PLANNING_APPROXIMATION, bounded; Land goldens UNRESOLVED)
+        run: python -m tools.approx.land_force_design --tag ROM --date 1936.6.1 --tank-roles light medium --division-roles infantry --top 2 --tank-limit 20 --division-limit 50 --assume-technologies gwtank_chassis basic_medium_tank_chassis engine_tech_1 armor_tech_1 radio --format markdown
       - name: Production inputs table smoke run (PLANNING_APPROXIMATION)
         run: python -m tools.approx.production_table --filter equipment_1 --tag ROM --date 1936.6.1 --air-mission fighter --ship-hull destroyer --assume-technologies basic_small_airframe aa_lmg engines_1 early_ship_hull_light basic_battery basic_torpedo --design-top 1 --design-limit 30 --format text
       - name: Production plan smoke run (PLANNING_APPROXIMATION)

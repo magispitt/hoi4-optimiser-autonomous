@@ -425,6 +425,26 @@ Each value is tagged:
 
 An unknown role, a support unit given as a line unit (or the reverse), or invalid bounds fail closed with exit 2. Keep `--limit` and `--max-support` small for wide pools. CI runs only a bounded smoke search.
 
+## Land force design: tanks plus divisions (`land_force_design.py`)
+
+```
+python -m tools.approx.land_force_design --tag <TAG> --date 1936.6.1 [--width 20] \
+    [--tank-roles light medium heavy] [--division-roles infantry mobile armor] \
+    [--objective OBJ | --tank-objective OBJ --division-objective OBJ] [--top 3] \
+    [--tank-limit 100] [--division-limit 500] [--max-support 1] [--width-slack 0] [--upgrades] \
+    [--research-targets ID ...] [--priority-file F] [--assume-technologies ID ...] [--dlc NAME ...] \
+    [--format text|json|markdown]
+```
+
+This is the single country-general Land entry point. It combines `tech_at_date` (X013), `tank_designs` (X015) and `division_designs` (X017) into one report with four sections:
+
+1. **Technologies assumed:** the `tech_at_date` set at the date plus any `--assume-technologies`, the date assumption, and the research plan used (targets, slots, heuristic, speed; none when no targets are given).
+2. **Best tank designs per tank role:** `tank_designs.designs_for` for each role, unchanged. The default roles are the chassis classes light, medium and heavy. The `td`, `spg` and other designer roles are accepted, but their per-chassis limit counts legal designs only, so a role with few legal designs can search for a long time. Keep `--tank-limit` small for them.
+3. **Best division templates per division role:** `division_designs.designs_for` for each role at the target width, unchanged.
+4. **Unresolved / approximated (aggregated):** every `UNRESOLVED` and `APPROXIMATED` item from every section. Each item lists the sections it came from, and duplicates are merged.
+
+The value tags are the source tools' own tags. Design and template stats are the certified Land Designer v0.14's exact outputs (`SOURCE_DERIVED`). They are **EXPERIMENTAL**, because the Land golden corpus is unrecoverable. Availability at the date, search bounds, candidate pools and objectives are `APPROXIMATED`. The tank designs are **not** inserted into the armor division templates, and the report lists this as `UNRESOLVED`. Doctrines, ideas, MIO and design-company bonuses are also not applied. The same DLC set (default No Step Back) is used for both tanks and divisions. There are no per-tag defaults. An unknown tank or division role, or an unknown research target, fails closed with exit 2. CI runs only a bounded smoke search.
+
 ## Production inputs table (`production_table.py`)
 
 ```

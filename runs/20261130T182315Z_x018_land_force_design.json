@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T18:05:49Z",
+  "run_finished_at": "2026-11-30T18:23:15Z",
+  "starting_commit": "6869e5c9b956acbd110e752753294b4b957e7a6e",
+  "precommit_head": "6869e5c9b956acbd110e752753294b4b957e7a6e",
+  "topic": "X018: country-general Land force-design CLI combining tech_at_date, tank_designs and division_designs (tools/approx/land_force_design.py, PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": ["tools/approx/land_force_design.py", "tools/approx/tests/test_land_force_design.py", "tools/approx/README.md", ".github/workflows/approx-tools.yml", "AUTONOMOUS_ATOMIC_QUEUE.json", "runs/20261130T182315Z_x018_land_force_design.json"],
+  "tests": [
+    {"name": "exact-SHA CI for starting commit 6869e5c: HOI4 repository validation", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "pytest tools/approx/tests/test_land_force_design.py (7 passed, 30 s)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "pytest test_land_force_design + test_tank_designs + test_division_designs + test_division_eval + test_land_bridge (47 passed, 126 s)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "CLI smoke (the new CI step): python -m tools.approx.land_force_design --tag ROM --date 1936.6.1 --tank-roles light medium --division-roles infantry --top 2 --tank-limit 20 --division-limit 50 --assume-technologies ... --format markdown (rc 0, 10 s)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK); yaml.safe_load approx-tools.yml", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "tests_not_run": ["full tools/approx/tests suite locally (about 8 minutes; left to exact-SHA CI)"],
+  "ci_observation": {"checked_head": "6869e5c9b956acbd110e752753294b4b957e7a6e", "status": "PASS", "details": "Starting commit (planner top-up, queue-only) HOI4 repository validation success; approx-tools NOT_APPLICABLE by path filter. Exact-SHA CI of this commit pending at write time."},
+  "evidence_used": ["tools.approx.tech_at_date, tank_designs.designs_for and division_designs.designs_for, called unchanged", "baseline/v089/project/03_Land_Designer_v0.14_COMPLETE_SOURCE.txt via designer_bridge (read-only, unmodified)", "baseline/v089/project/HOI4 basic information.zip (read-only)"],
+  "regressions": ["report sections (technologies, tank_designs, division_templates, unresolved) present for two tags (ROM, GER) in JSON, text and markdown", "JSON report round-trips; CLI JSON output parses", "aggregated unresolved list non-empty, every item UNRESOLVED/APPROXIMATED with source sections, and contains every section's own unresolved items", "tank and division sections equal direct tank_designs/division_designs calls with the same technologies", "parameters identical across tags (no per-tag defaults)", "unknown tank role, unknown division role and unknown research target fail closed with exit 2"],
+  "issues_closed": [], "issues_opened": [], "blockers": [],
+  "next_action": "Worker: tasks[36] (X027, Land trust fix 1/3) once this commit's exact-SHA CI is PASS.",
+  "notes": "Output PLANNING_APPROXIMATION, exactness_evidence false; stats EXPERIMENTAL vs unrecoverable Land goldens (HAR-2026-11-30-X014-LAND-GOLDENS), none regenerated. Default tank roles are the chassis classes light/medium/heavy: profiling showed the designer roles td/spg can run for minutes at small --tank-limit because tank_designs' per-chassis limit counts legal designs only; they remain accepted and the README says so. Tank designs are not inserted into armor division templates (listed UNRESOLVED). The task text's 'queue cursor advances to 30' predates queue reordering; the cursor advanced by exactly one, 35 -> 36.",
+  "automation_execution": {"automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB", "run_id": "session_015GHZVzipW5pg73H8tjZbSm", "scheduled_for": "2026-11-30T18:00:00Z", "started_at": "2026-11-30T18:05:49Z"}
+}
