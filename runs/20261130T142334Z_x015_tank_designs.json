@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T14:06:58Z",
+  "run_finished_at": "2026-11-30T14:23:34Z",
+  "starting_commit": "aa840a13c2a7fe6f6dd0d695f8fdfa76bde60532",
+  "precommit_head": "aa840a13c2a7fe6f6dd0d695f8fdfa76bde60532",
+  "topic": "X015: best tank designs for the technologies available at a date (tools/approx/tank_designs.py, PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": ["tools/approx/tank_designs.py", "tools/approx/tests/test_tank_designs.py", "tools/approx/README.md", ".github/workflows/approx-tools.yml", "AUTONOMOUS_ATOMIC_QUEUE.json", "runs/20261130T142334Z_x015_tank_designs.json"],
+  "tests": [
+    {"name": "exact-SHA CI for starting HEAD aa840a1: HOI4 repository validation", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "exact-SHA CI for starting HEAD aa840a1: HOI4 approximation tools", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "pytest tools/approx/tests/test_tank_designs.py (9 passed, 23 s; an earlier draft with an unbounded-class td search exceeded a 2-minute local timeout and was re-bounded to the medium class, limit 5)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "pytest tools/approx/tests (230 passed in 431.67 s)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "CLI smoke: python -m tools.approx.tank_designs --tag ROM --date 1936.6.1 --role medium --top 3 --limit 100 --assume-technologies gwtank_chassis basic_medium_tank_chassis engine_tech_1 armor_tech_1 radio --format text (8 s)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK); yaml.safe_load approx-tools.yml", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {"checked_head": "aa840a13c2a7fe6f6dd0d695f8fdfa76bde60532", "status": "PASS", "details": "Starting HEAD all applicable workflows success. Exact-SHA CI of this commit pending at write time."},
+  "evidence_used": ["baseline/v089/project/03_Land_Designer_v0.14_COMPLETE_SOURCE.txt via designer_bridge (manifest sha256 f7f54213…6631, read-only, unmodified)", "full compiled data from the bundle's own compiler, verified equal to bundle 04 without lossless (read-only)", "baseline/v089/project/HOI4 basic information.zip (read-only) via tech_at_date"],
+  "regressions": ["every listed design is legal under TankLegalityValidator and its stats/resources/design_id equal a direct TankStatCalculator call", "ranking follows the named objective (soft_attack/IC default; armor objective for td role)", "a later (superset) technology set never offers fewer chassis, and offers improved_medium chassis the earlier set does not", "per-chassis generation bound, upgrade level 0 and EXPERIMENTAL golden status are labelled", "empty technology set reports UNRESOLVED with no designs", "unknown role / chassis class / non-positive limit fail closed; CLI exit 2", "CLI report country-general (ROM and GER), PLANNING_APPROXIMATION, exactness_evidence false"],
+  "issues_closed": [], "issues_opened": [], "blockers": [],
+  "next_action": "Worker: X016 (division template evaluation at a date) once this commit's exact-SHA CI is PASS. Its planner_note flags that the done condition may need the unrecoverable division goldens; current done_when asks the bundled 9/1 infantry example instead.",
+  "notes": "Output PLANNING_APPROXIMATION, exactness_evidence false. Design stats are the certified Land Designer v0.14's exact outputs (SOURCE_DERIVED) but EXPERIMENTAL against goldens (tank golden corpus unrecoverable, HAR-2026-11-30-X014-LAND-GOLDENS); no golden regenerated. Chassis availability uses the certified generator's own _chassis_available rule, called unmodified. Search bound is per chassis (--limit legal designs each), upgrades held at level 0 unless --upgrades; both APPROXIMATED and printed. MIO, design companies, doctrine/idea modifiers and Army-XP costs not applied (UNRESOLVED). The task text's 'queue cursor advances to 27' predates queue reordering; the cursor advanced by exactly one, 32 -> 33. Non-armor roles (td etc.) generate slowly because their legal leaves are sparse in the walk order; README says to keep --limit small.",
+  "automation_execution": {"automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB", "run_id": "session_015GHZVz3fJCREd6pmvu9si2", "scheduled_for": "2026-11-30T14:00:00Z", "started_at": "2026-11-30T14:06:58Z"}
+}

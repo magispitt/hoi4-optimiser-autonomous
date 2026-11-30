@@ -349,6 +349,33 @@ Value tags and bounds work as for `air_designs`:
 
 An unknown hull fails closed with exit 2. Full-data enumeration is never run in CI.
 
+## Tank designs (`tank_designs.py`)
+
+```
+python -m tools.approx.tank_designs --tag <TAG> --date 1938.1.1 \
+    [--role armor|td|spg|spaa|flame|amphibious|light|medium|heavy|super_heavy|modern|land_cruiser] \
+    [--chassis-class medium ...] [--objective soft_attack_per_ic|breakthrough_per_ic|hard_attack_per_ic|armor|STAT[/ic]] \
+    [--top 5] [--limit 300] [--upgrades] [--research-targets ID ...] [--assume-technologies ID ...] \
+    [--dlc "No Step Back" ...] [--format json|text]
+```
+
+This follows the same steps as `air_designs`, using the Land Designer v0.14 bridged by X014:
+
+1. It takes the technology set at the date from `tech_at_date`, plus any `--assume-technologies` (`APPROXIMATED`, user-asserted).
+2. It lists the chassis that the certified generator's own availability rule admits for that technology and DLC set. A later technology set never offers fewer chassis.
+3. For each available chassis (filtered by `--chassis-class`, or by a class given as `--role`), it runs the designer's bounded exhaustive generation (`--limit` legal designs per chassis). It then applies the designer's safe-default Pareto pruning over all generated designs.
+4. It ranks the Pareto designs by a named objective (default `soft_attack_per_ic`) and lists the top N.
+
+A class role such as `--role medium` means the `armor` role on that chassis class. `td`, `spg`, `spaa`, `flame` and `amphibious` are the designer's own role aliases.
+
+Each value is tagged:
+
+- **Design stats and resources:** the designer's exact outputs (`SOURCE_DERIVED`). They equal a direct `TankStatCalculator` call. The Land tank golden corpus is unrecoverable (`HAR-2026-11-30-X014-LAND-GOLDENS`), so the output also states these values are **EXPERIMENTAL** against golden verification. Goldens are never regenerated.
+- **Availability at the date, DLC set (default No Step Back), ranking objective, per-chassis bound and upgrade levels:** `APPROXIMATED`. Design upgrades stay at level 0 unless `--upgrades` is given. A truncated chassis is named, and the output says the Pareto set covers only the generated prefix.
+- **Not applied, listed `UNRESOLVED`:** MIO traits and policies, design-company bonuses, doctrine and idea equipment modifiers, and Army-XP costs.
+
+An unknown role or chassis class fails closed with exit 2. A role with no buildable design for the technology set is reported `UNRESOLVED`. Roles other than `armor` can be slow to generate, because their legal designs are sparse in the walk order, so keep `--limit` small. Full enumeration is never run in CI.
+
 ## Production inputs table (`production_table.py`)
 
 ```
