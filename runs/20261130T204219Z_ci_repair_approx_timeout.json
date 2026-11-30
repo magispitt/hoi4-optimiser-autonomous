@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T20:05:40Z",
+  "run_finished_at": "2026-11-30T20:42:19Z",
+  "starting_commit": "950979f8ed25f3f476e320fa4e71f659ec1d5878",
+  "precommit_head": "8eb2f4a3ab11182e90fdf3087d89f57f5b3f163f",
+  "topic": "CI repair: HOI4 approximation tools job timeout 15 -> 30 minutes (exact-SHA CI of 8eb2f4a cancelled by the job timeout)",
+  "status": "CI_REPAIR",
+  "files_changed": [".github/workflows/approx-tools.yml", "runs/20261130T204219Z_ci_repair_approx_timeout.json"],
+  "tests": [
+    {"name": "exact-SHA CI for 8eb2f4a (X025): HOI4 repository validation", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "exact-SHA CI for 8eb2f4a (X025): HOI4 approximation tools run 46506097553", "status": "FAIL", "environment": "GitHub Actions", "details": "job cancelled at 20:41:30Z after 15 min 10 s (timeout-minutes 15); every step up to and including the Force-for-date and Land stat smoke runs succeeded (regressions step 20:26:35-20:38:11Z success); cancelled in the final Land Designer bridge smoke step"},
+    {"name": "yaml.safe_load approx-tools.yml", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "tests_not_run": ["no test was changed; the repair's exact-SHA CI is pending at write time and is left for the next run to verify"],
+  "ci_observation": {"checked_head": "8eb2f4a3ab11182e90fdf3087d89f57f5b3f163f", "status": "FAIL", "details": "Timeout cancellation, not a test failure. The previous commit c32ef55 ran the same job in 12 min 29 s; X025 added its regressions (about 2 min) and a smoke step, crossing the 15-minute limit."},
+  "evidence_used": ["GitHub Actions jobs API for runs 46506097553 and 46503543701"],
+  "regressions": [],
+  "issues_closed": [], "issues_opened": [], "blockers": [],
+  "next_action": "Next worker: verify this commit's exact-SHA CI (both workflows) is PASS before tasks[38] (X026). If the approximation-tools job still fails, repair first.",
+  "notes": "Repair only: no test, assertion or step removed or weakened; only the job's wall-clock limit is raised. Queue cursor unchanged (38).",
+  "automation_execution": {"automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB", "run_id": "session_015GHZVxJhs5uDPHffPUTEp9", "scheduled_for": "2026-11-30T20:00:00Z", "started_at": "2026-11-30T20:05:40Z"}
+}
