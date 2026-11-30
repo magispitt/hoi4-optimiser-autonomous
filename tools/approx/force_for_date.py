@@ -1,0 +1,347 @@
+"""Force-for-date advisor v0: industry, technology, designs and production in one report (PLANNING_APPROXIMATION).
+
+The flagship question (ROADMAP.md "Flagship: force-for-date advisor"): given a country, its industry and
+technology, and the date it expects to fight, what should it design and produce? v0 chains the existing
+tools **unchanged** and shows each stage's own labels and trust status:
+
+  1. ``construction_plan``  factories from the start date to the war date (construction policy);
+  2. ``tech_at_date``       technologies held on the war date (research targets);
+  3. ``land_force_design``  best tank designs per role and division templates per role at the war date;
+  4. ``air_designs``        best designs per air mission at the war date;
+  5. ``ship_designs``       best designs per hull at the war date;
+  6. ``production_plan``    military-factory output by the war date; unless ``--allocation`` is given, the
+                            allocation is searched (``--objective``) over the equipment of the top-ranked
+                            template of the first division role (APPROXIMATED choice of candidates);
+  7. optional ``--goal``    focus route (``opening_plan``'s focus section) for a focus id or ``branch:<ideology>``.
+
+Every stage's values keep their SOURCE_DERIVED / APPROXIMATED / UNRESOLVED tags; the stage trust status
+(TRUSTED / EXPERIMENTAL) is read from the trust table in ``tools/approx/README.md`` so it can never drift
+from the recorded status. The war date is a user input. The aggregated UNRESOLVED list is printed.
+
+Read-only on the pinned game files; never writes to or feeds back into certified v0.89, frozen
+designers/simulators, exact owners, evidence or audits; never exactness evidence; nothing is specific
+to a country.
+
+CLI:  python -m tools.approx.force_for_date --tag <TAG> --war-date <YYYY.M.D> [--goal FOCUS|branch:IDEOLOGY]
+          [--objective weighted_units|ic] [--allocation JSON] [--construction-policy POLICY ...]
+          [--research-targets ID ...] [--assume-technologies ID ...] [--division-roles ...] [--tank-roles ...]
+          [--air-missions ...] [--ship-hulls ...] [--top N] [--tank-limit N] [--division-limit N]
+          [--air-limit N] [--ship-limit N] [--max-hulls N] [--format markdown|json|text]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+from tools.approx.clausewitz import open_pinned
+from tools.approx.tech_index import CLASSIFICATION, tagged
+from tools.approx.tech_schedule import ScheduleError, date_to_day
+
+SCHEMA = "force_for_date/1"
+START = "1936.1.1"
+README = Path(__file__).resolve().parent / "README.md"
+STAGES = ("construction", "technologies", "land", "air", "navy", "production", "focus")
+# stage -> (source tool, README trust-table row key)
+STAGE_TOOLS = {
+    "construction": ("construction_plan", "construction_plan"),
+    "technologies": ("tech_at_date", "tech_at_date"),
+    "land": ("land_force_design", "division_eval` / `division_designs` / `land_force_design"),
+    "air": ("air_designs", "designer_bridge` / `air_designs"),
+    "navy": ("ship_designs", "ship_designs"),
+    "production": ("production_plan", "production_plan"),
+    "focus": ("opening_plan", "opening_plan"),
+}
+DEFAULTS = {"construction_policy": ["mil-only"], "objective": "weighted_units", "division_roles": ["infantry"],
+            "tank_roles": ["light", "medium"], "air_missions": ["fighter"], "ship_hulls": ["destroyer"],
+            "top": 2, "tank_limit": 20, "division_limit": 60, "max_support": 1, "air_limit": 100,
+            "ship_limit": 50, "max_hulls": 1, "grid_step": 0.25}
+
+
+class ForceForDateError(ValueError):
+    """Fail-closed error (CLI exit 2)."""
+
+
+def trust_status(readme=README):
+    """{README row key: status cell} from the trust table in tools/approx/README.md."""
+    out = {}
+    for ln in readme.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"\| `(.+?)` \| ([^|]+?) \|", ln)
+        if m:
+            out[m.group(1)] = m.group(2).strip()
+    return out
+
+
+def _months_between(start, end):
+    y0, m0, _ = (int(x) for x in start.split("."))
+    y1, m1, d1 = (int(x) for x in end.split("."))
+    return max(1, (y1 - y0) * 12 + (m1 - m0) + (1 if d1 > 1 else 0))
+
+
+def template_equipment(template):
+    """Distinct equipment ids in a DivisionTemplate dict (line and support), in first-seen order."""
+    ids = []
+
+    def unit(u):
+        for a in u.get("loadout", {}).get("assignments", []):
+            pid = a.get("profile", {}).get("id")
+            if pid and pid not in ids:
+                ids.append(pid)
+    for col in template.get("regiments", []):
+        for b in col.get("battalions", []):
+            unit(b.get("unit", {}))
+    for s in template.get("support_companies", []):
+        unit(s.get("unit", {}))
+    return ids
+
+
+def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, construction_policy=None,
+                 targets=(), assume=(), division_roles=None, tank_roles=None, air_missions=None, ship_hulls=None,
+                 top=None, tank_limit=None, division_limit=None, max_support=None, air_limit=None,
+                 ship_limit=None, max_hulls=None, grid_step=None):
+    from tools.approx import air_designs as ad
+    from tools.approx import construction_plan as cp
+    from tools.approx import land_force_design as lfd
+    from tools.approx import production_plan as pp
+    from tools.approx import ship_designs as sd
+    from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
+
+    p = dict(DEFAULTS)
+    for k, v in (("construction_policy", construction_policy), ("objective", objective),
+                 ("division_roles", division_roles), ("tank_roles", tank_roles), ("air_missions", air_missions),
+                 ("ship_hulls", ship_hulls), ("top", top), ("tank_limit", tank_limit),
+                 ("division_limit", division_limit), ("max_support", max_support), ("air_limit", air_limit),
+                 ("ship_limit", ship_limit), ("max_hulls", max_hulls), ("grid_step", grid_step)):
+        if v is not None:
+            p[k] = list(v) if isinstance(v, (list, tuple)) else v
+    try:
+        if date_to_day(war_date) <= date_to_day(START):
+            raise ForceForDateError(f"--war-date {war_date} must be after the start {START}")
+    except ScheduleError as exc:
+        raise ForceForDateError(str(exc)) from exc
+    if p["objective"] not in ("weighted_units", "ic"):
+        raise ForceForDateError(f"--objective must be weighted_units or ic, got {p['objective']!r}")
+    if not p["division_roles"]:
+        raise ForceForDateError("--division-roles needs at least one role")
+    bad = [m for m in p["air_missions"] if m not in ad.MISSIONS] + [h for h in p["ship_hulls"] if h not in sd.HULLS]
+    if bad:
+        raise ForceForDateError(f"unknown air mission / ship hull {bad} (UNRESOLVED)")
+    sec = {}
+    try:
+        # 1. construction
+        policy = cp.parse_policy(p["construction_policy"][0],
+                                 p["construction_policy"][1] if len(p["construction_policy"]) > 1 else None)
+        sec["construction"] = cp.build_plan(zf, tag, _months_between(START, war_date), policy, START)
+        # 2. technologies at the war date
+        sec["technologies"] = tech_report(zf, tag, war_date, list(targets), START)
+        # 3. land
+        sec["land"] = lfd.build_report(zf, tag, war_date, tank_roles=p["tank_roles"],
+                                       division_roles=p["division_roles"], top=p["top"],
+                                       tank_limit=p["tank_limit"], division_limit=p["division_limit"],
+                                       max_support=p["max_support"], targets=list(targets), assume=list(assume))
+        # 4. air / 5. navy
+        sec["air"] = {m: ad.build_report(zf, tag, war_date, m, top=p["top"], limit=p["air_limit"],
+                                         targets=list(targets), assume=list(assume)) for m in p["air_missions"]}
+        sec["navy"] = {h: sd.build_report(zf, tag, war_date, h, top=p["top"], limit=p["ship_limit"],
+                                          max_hulls=p["max_hulls"], targets=list(targets), assume=list(assume))
+                       for h in p["ship_hulls"]}
+        # 6. production
+        extra = []
+        if allocation is not None:
+            search, alloc = None, allocation
+            cand_note = tagged("user allocation", "APPROXIMATED")
+        else:
+            role = p["division_roles"][0]
+            tpls = sec["land"]["division_templates"][role]["templates"]
+            if not tpls:
+                raise ForceForDateError(f"no legal {role} template at {war_date}: production candidates UNRESOLVED; "
+                                        "give --allocation")
+            cands = template_equipment(tpls[0]["template"])
+            search = {"objective": p["objective"], "candidates": cands, "naval_candidates": [], "weights": {},
+                      "grid_step": p["grid_step"], "top": 1}
+            alloc = None
+            cand_note = tagged({"role": role, "template_id": tpls[0]["template_id"], "candidates": cands},
+                               "APPROXIMATED", "candidates are the equipment of the top-ranked template of the first "
+                                               "division role; weights 1 per unit unless the objective is ic")
+        sec["production"] = pp.build_report(zf, tag, war_date, alloc, p["construction_policy"], None, None, search)
+        sec["production"]["candidates"] = cand_note
+        # 7. focus (optional)
+        if goal:
+            from tools.approx.opening_plan import OpeningPlanError, _focus_section
+            try:
+                focus, f_unres = _focus_section(zf, tag, goal, None)
+                sec["focus"] = {**focus, "unresolved": f_unres}
+            except OpeningPlanError as exc:
+                raise ForceForDateError(str(exc)) from exc
+    except (cp.PlanError, TechAtDateError, lfd.LandForceDesignError, ad.AirDesignsError, sd.ShipDesignsError,
+            pp.ProductionPlanError) as exc:
+        raise ForceForDateError(str(exc)) from exc
+    trust = trust_status()
+    stages = {}
+    for s in STAGES:
+        if s not in sec:
+            continue
+        tool, key = STAGE_TOOLS[s]
+        stages[s] = {"tool": tool, "trust_status": trust.get(key, "EXPERIMENTAL (no README row)")}
+    return {
+        "schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
+        "tag": sec["technologies"]["tag"], "start": START,
+        "war_date": tagged(war_date, "APPROXIMATED", "user input: the date the country expects to fight"),
+        "goal": goal, "parameters": tagged(p, "APPROXIMATED", "search bounds, roles and objective chosen by the user "
+                                                              "or this tool's defaults"),
+        "stages": stages, **sec,
+        "summary": summarise(sec),
+        "unresolved": aggregate_unresolved(sec),
+    }
+
+
+def _final_factories(c):
+    f = c["final"]["value"]
+    return {k: f.get(k) for k in ("civilian_factories", "military_factories", "date") if k in f} or f
+
+
+def summarise(sec):
+    land = sec["land"]
+    out = {"factories_on_war_date": tagged(_final_factories(sec["construction"]), "APPROXIMATED",
+                                           "construction_plan final state"),
+           "technologies_on_war_date": tagged(len(sec["technologies"]["technologies"]["value"]), "APPROXIMATED",
+                                              "count; tech_at_date"),
+           "division_templates": {r: [t["composition"] for t in v["templates"]]
+                                  for r, v in land["division_templates"].items()},
+           "tank_designs": {r: [d["chassis_id"] for d in v["designs"]] for r, v in land["tank_designs"].items()},
+           "air_designs": {m: [{"design_id": d.get("design_id"), "build_cost_ic": d.get("build_cost_ic")}
+                               for d in r["designs"]] for m, r in sec["air"].items()},
+           "ship_designs": {h: [{"design_id": d.get("design_id"), "hull_id": d.get("hull_id"),
+                                 "build_cost_ic": d.get("build_cost_ic")} for d in r["designs"]]
+                            for h, r in sec["navy"].items()},
+           "production_lines": [{"equipment": ln["equipment"], "share": ln["share"]["value"],
+                                 "units": ln["units"]["value"]} for ln in sec["production"]["lines"]]}
+    return out
+
+
+def _collect(obj, out, section):
+    if isinstance(obj, dict):
+        if set(obj) >= {"value", "status"} and obj["status"] == "UNRESOLVED":
+            key = json.dumps(obj["value"], sort_keys=True, default=str) + str(obj.get("note", ""))
+            out.setdefault(key, {"value": obj["value"], "status": "UNRESOLVED", "note": obj.get("note"),
+                                 "sections": []})
+            if section not in out[key]["sections"]:
+                out[key]["sections"].append(section)
+            return
+        for v in obj.values():
+            _collect(v, out, section)
+    elif isinstance(obj, list):
+        for v in obj:
+            _collect(v, out, section)
+
+
+def aggregate_unresolved(sec):
+    out = {}
+    for s in STAGES:
+        if s in sec:
+            _collect(sec[s], out, s)
+    return list(out.values())
+
+
+def _short(v, n=160):
+    t = v if isinstance(v, str) else json.dumps(v, default=str)
+    return t if len(t) <= n else t[: n - 3] + "..."
+
+
+def _lines(rep):
+    s = rep["summary"]
+    L = [("Stages and trust status", f"{k}: {v['tool']} -> {v['trust_status']}") for k, v in rep["stages"].items()]
+    L.append(("Industry by the war date", f"{_short(s['factories_on_war_date']['value'])} [APPROXIMATED]"))
+    L.append(("Technologies by the war date", f"{s['technologies_on_war_date']['value']} technologies [APPROXIMATED]"))
+    for r, v in s["division_templates"].items():
+        L.append(("Recommended designs", f"division {r}: {v or 'none legal [UNRESOLVED]'} [stats SOURCE_DERIVED]"))
+    for r, v in s["tank_designs"].items():
+        L.append(("Recommended designs", f"tank {r}: {v or 'none buildable [UNRESOLVED]'} [stats SOURCE_DERIVED]"))
+    for m, v in s["air_designs"].items():
+        L.append(("Recommended designs", f"air {m}: {v or 'none buildable [UNRESOLVED]'}"))
+    for h, v in s["ship_designs"].items():
+        L.append(("Recommended designs", f"ship {h}: {v or 'none buildable [UNRESOLVED]'}"))
+    L.append(("Production by the war date", f"candidates: {_short(rep['production']['candidates']['value'])}"))
+    for ln in s["production_lines"]:
+        L.append(("Production by the war date", f"{ln['equipment']}: share {ln['share']}, units {ln['units']} "
+                                                "[APPROXIMATED]"))
+    if "focus" in rep:
+        f = rep["focus"]
+        L.append(("Focus goal", f"{f['goal']} -> target {f['target']} [APPROXIMATED]"))
+    for u in rep["unresolved"]:
+        L.append(("Unresolved (aggregated)", f"[{', '.join(u['sections'])}] {_short(u['value'])}"))
+    return L
+
+
+def render_text(rep):
+    out = [f"{rep['classification']} force-for-date advisor v0: {rep['tag']}, war date {rep['war_date']['value']} "
+           f"(not exactness evidence; schema {rep['schema']})"]
+    last = None
+    for head, line in _lines(rep):
+        if head != last:
+            out.append(f"{head}:")
+            last = head
+        out.append(f"  {line}")
+    return "\n".join(out)
+
+
+def render_markdown(rep):
+    out = [f"# Force for date: {rep['tag']}, war date {rep['war_date']['value']}", "",
+           f"**{rep['classification']}**, not exactness evidence (schema `{rep['schema']}`). Every stage keeps "
+           "its own value tags; trust status is read from `tools/approx/README.md`."]
+    last = None
+    for head, line in _lines(rep):
+        if head != last:
+            out += ["", f"## {head}", ""]
+            last = head
+        out.append(f"- {line}")
+    return "\n".join(out)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Force-for-date advisor v0 (PLANNING_APPROXIMATION)")
+    ap.add_argument("--tag", required=True)
+    ap.add_argument("--war-date", required=True)
+    ap.add_argument("--goal", default=None, help="focus id or branch:<ideology> (optional focus route)")
+    ap.add_argument("--objective", choices=("weighted_units", "ic"), default=None)
+    ap.add_argument("--allocation", default=None, help="JSON {equipment_id: share}; skips the allocation search")
+    ap.add_argument("--construction-policy", nargs="+", default=None)
+    ap.add_argument("--research-targets", nargs="*", default=[])
+    ap.add_argument("--assume-technologies", nargs="*", default=[])
+    ap.add_argument("--division-roles", nargs="+", default=None)
+    ap.add_argument("--tank-roles", nargs="+", default=None)
+    ap.add_argument("--air-missions", nargs="+", default=None)
+    ap.add_argument("--ship-hulls", nargs="+", default=None)
+    for k in ("top", "tank-limit", "division-limit", "max-support", "air-limit", "ship-limit", "max-hulls"):
+        ap.add_argument(f"--{k}", type=int, default=None)
+    ap.add_argument("--grid-step", type=float, default=None)
+    ap.add_argument("--format", choices=("markdown", "json", "text"), default="markdown")
+    ap.add_argument("--zip", default=None)
+    a = ap.parse_args(argv)
+    from tools.approx.designer_bridge import DesignerBridgeError
+    try:
+        alloc = json.loads(a.allocation) if a.allocation else None
+        with open_pinned(a.zip) as zf:
+            rep = build_report(zf, a.tag, a.war_date, a.goal, a.objective, alloc, a.construction_policy,
+                               a.research_targets, a.assume_technologies, a.division_roles, a.tank_roles,
+                               a.air_missions, a.ship_hulls, a.top, a.tank_limit, a.division_limit, a.max_support,
+                               a.air_limit, a.ship_limit, a.max_hulls, a.grid_step)
+    except json.JSONDecodeError as exc:
+        print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": f"bad JSON: {exc}"}))
+        return 2
+    except (ForceForDateError, DesignerBridgeError) as exc:
+        print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
+        return 2
+    if a.format == "json":
+        print(json.dumps(rep, indent=1, default=str))
+    elif a.format == "markdown":
+        print(render_markdown(rep))
+    else:
+        print(render_text(rep))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

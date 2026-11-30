@@ -66,6 +66,8 @@ jobs:
         run: python -m tools.approx.land_force_design --tag ROM --date 1936.6.1 --tank-roles light medium --division-roles infantry --top 2 --tank-limit 20 --division-limit 50 --assume-technologies gwtank_chassis basic_medium_tank_chassis engine_tech_1 armor_tech_1 radio --format markdown
       - name: Land stat trust check (PLANNING_APPROXIMATION; X027 fix 1/3)
         run: python -m tools.approx.land_stat_check --format text
+      - name: Force-for-date advisor v0 smoke run (PLANNING_APPROXIMATION, small bounds)
+        run: python -m tools.approx.force_for_date --tag ROM --war-date 1937.6.1 --tank-roles light --top 1 --tank-limit 10 --division-limit 30 --air-limit 50 --ship-limit 20 --max-hulls 1 --assume-technologies basic_small_airframe aa_lmg engines_1 early_ship_hull_light basic_battery basic_torpedo gwtank_chassis engine_tech_1 armor_tech_1 --format markdown
       - name: Production inputs table smoke run (PLANNING_APPROXIMATION)
         run: python -m tools.approx.production_table --filter equipment_1 --tag ROM --date 1936.6.1 --air-mission fighter --ship-hull destroyer --assume-technologies basic_small_airframe aa_lmg engines_1 early_ship_hull_light basic_battery basic_torpedo --design-top 1 --design-limit 30 --format text
       - name: Production plan smoke run (PLANNING_APPROXIMATION)

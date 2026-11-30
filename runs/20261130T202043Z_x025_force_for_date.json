@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T20:05:40Z",
+  "run_finished_at": "2026-11-30T20:20:43Z",
+  "starting_commit": "950979f8ed25f3f476e320fa4e71f659ec1d5878",
+  "precommit_head": "c32ef5512a76228d8df35cb48a8d38b2f0771424",
+  "topic": "X025: force-for-date advisor v0 chaining construction_plan, tech_at_date, land_force_design, air_designs, ship_designs and production_plan (tools/approx/force_for_date.py, PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": ["tools/approx/force_for_date.py", "tools/approx/tests/test_force_for_date.py", "tools/approx/README.md", ".github/workflows/approx-tools.yml", "AUTONOMOUS_ATOMIC_QUEUE.json", "runs/20261130T202043Z_x025_force_for_date.json"],
+  "tests": [
+    {"name": "exact-SHA CI for previous commit c32ef55 (X027): HOI4 repository validation, HOI4 approximation tools", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "pytest tools/approx/tests/test_force_for_date.py (7 passed, 112 s)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "CLI smoke (the new CI step): python -m tools.approx.force_for_date --tag ROM --war-date 1937.6.1 --tank-roles light --top 1 ... --format markdown (rc 0, 27 s)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "CLI with --goal branch:communism --format text (rc 0; focus section present)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK); yaml.safe_load approx-tools.yml", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "tests_not_run": ["full tools/approx/tests suite locally (left to exact-SHA CI)"],
+  "ci_observation": {"checked_head": "c32ef5512a76228d8df35cb48a8d38b2f0771424", "status": "PASS", "details": "Previous commit (X027, this run) HOI4 repository validation and HOI4 approximation tools success before this commit was pushed. Exact-SHA CI of this commit pending at write time."},
+  "evidence_used": ["tools.approx construction_plan, tech_at_date, land_force_design, air_designs, ship_designs, production_plan and opening_plan._focus_section, called unchanged", "tools/approx/README.md trust table (read at run time for stage trust status)", "baseline/v089/project designer bundles via designer_bridge (read-only, unmodified)", "baseline/v089/project/HOI4 basic information.zip (read-only)"],
+  "regressions": ["all six sections present for two tags (ROM, GER), markdown and text render", "trust status of each stage equals the README trust-table row", "JSON round-trips; aggregated unresolved list non-empty, each item UNRESOLVED with its stages", "technologies and construction sections equal direct tech_at_date / construction_plan calls; user allocation passes through", "default production candidates are the equipment of the top-ranked template of the first division role", "invalid war date, unknown objective and unknown air mission fail closed (CLI exit 2)", "optional --goal adds the focus section"],
+  "issues_closed": [], "issues_opened": [], "blockers": [],
+  "next_action": "Worker: tasks[38] (X026, division matchup 1/2) once this commit's exact-SHA CI is PASS.",
+  "notes": "Output PLANNING_APPROXIMATION, exactness_evidence false. Interpretation of the task's CLI: --goal is the optional focus goal (opening_plan semantics, ROADMAP 'nation and goal'); --objective is the production allocation objective (weighted_units|ic). Defaults are small search bounds (one division role, light/medium tanks, fighter, destroyer). The infantry-role top template at small division limits can be non-infantry (e.g. AA/artillery), a property of division_designs' existing ranking, reported as-is. Cursor 37 -> 38 (task text says 37, which predates queue reordering).",
+  "automation_execution": {"automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB", "run_id": "session_015GHZVxJhs5uDPHffPUTEp9", "scheduled_for": "2026-11-30T20:00:00Z", "started_at": "2026-11-30T20:05:40Z"}
+}

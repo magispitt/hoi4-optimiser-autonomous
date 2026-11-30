@@ -30,6 +30,7 @@ A tool is `TRUSTED` only when it has been checked against a real reference, has 
 | `production_table` | EXPERIMENTAL | `BASE_FACTORY_SPEED_MIL` = 3.5 and `BASE_FACTORY_SPEED_NAV` = 2.0 re-read independently from `00_defines.lua`; air and ship design IC equal direct designer calls. | Archetype inheritance of cost/resources assumed where a record states none; production-cost modifiers not applied; Land design rows UNRESOLVED; exact v0.90 factory-efficiency provenance not claimed. |
 | `production_plan` | EXPERIMENTAL (fix 1/3 done) | Hand-computed single-line cases match; a pointwise larger nondecreasing factory series never yields fewer units; report output equals the pure simulation. `production_check` against the frozen UK 1940 military and naval lines: **tick and line cap PASS; 1/efficiency growth form PASS (gain × efficiency constant within every multi-factory line); speed, efficiency cap and efficiency-growth magnitude CONTRADICTED** (implied output multiplier over `BASE_FACTORY_SPEED_MIL` ≈ 2.12–2.19, over `BASE_FACTORY_SPEED_NAV` 2.0–2.0625; observed efficiencies up to 100% against the 50% define cap; implied growth multiplier ≈ 2.6–3.0). | Efficiency growth scaling APPROXIMATED; production-output, efficiency-cap and efficiency-growth modifiers not applied (the evidence shows they are large in a 1940 save); start efficiency not checked (unused slots at 25% are not proof of the join efficiency); one factory-weighted efficiency per line instead of per-factory efficiencies; line unit cost of save designs not mapped to source equipment (UNRESOLVED); resources and trade ignored; dockyards constant at the start count (part 2); search objective user-chosen over a bounded grid. |
 | `division_eval` / `division_designs` / `land_force_design` | EXPERIMENTAL (fix 1/3 done) | `land_stat_check` (X027) on three generic count templates (9/1, 7/2, 6 infantry + AT + armored car), ROM 1936.6.1: 108 battalion direct-read fields (sub-unit size fields from `common/units/*.txt` that no loadout equipment defines) and 6 division armor/piercing checks against the one compendium-documented rule (value within [mean, max], above the mean when battalion values differ; compendium `.md` §3.3) all AGREE, no contradiction. The certified designer stats themselves are otherwise unchecked. | Every other aggregation (sums, organisation/hardness averages, speed, IC, supply, terrain) and every equipment-derived battalion stat is UNRESOLVED (rule not documented in the compendium), so most stats have no independent reference; Land goldens unrecoverable (HAR-2026-11-30-X014-LAND-GOLDENS); country/doctrine modifiers not applied; equipment choice per date APPROXIMATED (newest variant). `tank_designs` not checked by X027. |
+| `force_for_date` | EXPERIMENTAL | none yet (inherits each stage's status, shown per stage in its output) | Chains its six stages unchanged; inherits all their limitations. Production candidates default to the equipment of the top-ranked template of the first division role (APPROXIMATED); default search bounds are small; no combat model links the land, air and naval sections. |
 
 ## Construction-plan check (`construction_check.py`)
 
@@ -505,3 +506,26 @@ A read-only check of the Land-designer-derived tools. It never writes to or fits
 - **Division armor/piercing.** The one aggregation rule the compendium documents is checked: "partly influenced by the highest battalion value rather than pure averaging". It is cited from `HOI4_1.19.2_Complete_Strategy_Compendium.md` §3.3 and from the `.txt` member's "Medium TD" and "One TD battalion" passages. The `DivisionStatCalculator` value must lie in [mean, max] of the battalion and company values, and strictly above the mean when those values differ. The `ARMOR_VS_AVERAGE` and `PEN_VS_AVERAGE` defines are re-read, and the formula candidates they suggest are shown as APPROXIMATED information only.
 
 Every other division aggregation rule is listed UNRESOLVED and left unchecked. A contradiction is reported per item, never hidden. Trust status is recorded in the table above.
+
+## Force-for-date advisor v0 (`force_for_date.py`, X025)
+
+```
+python -m tools.approx.force_for_date --tag ROM --war-date 1939.9.1 [--goal FOCUS|branch:IDEOLOGY] [--objective weighted_units|ic]
+    [--allocation JSON] [--construction-policy mil-only|civ-first-until DATE|split R] [--research-targets ID ...]
+    [--assume-technologies ID ...] [--division-roles ...] [--tank-roles ...] [--air-missions ...] [--ship-hulls ...]
+    [--top N] [--tank-limit N] [--division-limit N] [--air-limit N] [--ship-limit N] [--max-hulls N] [--format markdown|json|text]
+```
+
+This is the flagship's first end-to-end answer. For a tag and a user-chosen war date it chains the existing tools unchanged:
+
+1. `construction_plan`: factories on the war date under the construction policy.
+2. `tech_at_date`: technologies on the war date.
+3. `land_force_design`: tank designs per role and division templates per role.
+4. `air_designs`: designs per air mission.
+5. `ship_designs`: designs per hull.
+6. `production_plan`: military-factory output by the war date.
+7. Optionally, with `--goal`, the focus route from `opening_plan`.
+
+Production uses `--allocation` if given. Otherwise it searches allocations with `--objective` over the equipment of the top-ranked template of the first division role; that candidate choice is APPROXIMATED and printed.
+
+Every stage keeps its own SOURCE_DERIVED / APPROXIMATED / UNRESOLVED tags. Its TRUSTED / EXPERIMENTAL status is read from the trust table above, so the report cannot drift from it. The UNRESOLVED items of all stages are aggregated, each with the stages that report it. Defaults are small search bounds: one division role, light and medium tanks, fighters and destroyers. The output is a planning approximation, never exactness evidence. It does not claim combat effectiveness: no combat model links the sections yet.
