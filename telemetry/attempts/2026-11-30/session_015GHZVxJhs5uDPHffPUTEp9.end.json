@@ -1,0 +1,19 @@
+{
+  "run_id": "session_015GHZVxJhs5uDPHffPUTEp9",
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "role": "WORKER",
+  "scheduled_for": "2026-11-30T20:00:00Z",
+  "started_at": "2026-11-30T20:05:40Z",
+  "finished_at": "2026-11-30T20:43:52Z",
+  "duration_seconds": 2292,
+  "ran_over_one_hour": false,
+  "next_hour_boundary": "2026-11-30T21:00:00Z",
+  "overlap_into_next_slot_seconds": 0,
+  "project_start_head": "950979f8ed25f3f476e320fa4e71f659ec1d5878",
+  "project_end_head": "663fcbfccc8bfeaf18f1122f48142d5121810a2f",
+  "project_commit": "663fcbfccc8bfeaf18f1122f48142d5121810a2f",
+  "project_commits": ["c32ef5512a76228d8df35cb48a8d38b2f0771424", "8eb2f4a3ab11182e90fdf3087d89f57f5b3f163f", "663fcbfccc8bfeaf18f1122f48142d5121810a2f"],
+  "outcome": "PROGRESS_COMMITTED",
+  "ci_state_at_finish": "c32ef55: repository validation PASS, approx tools PASS. 8eb2f4a: repository validation PASS, approx tools FAIL (job cancelled by 15-min timeout after all regressions passed). 663fcbf (CI repair): repository validation PASS, approx tools PENDING.",
+  "notes": "X027 (c32ef55: tools/approx/land_stat_check.py; battalion direct-read fields re-read from pinned common/units and compendium-documented armor/piercing rule, 114/114 AGREE on 3 generic templates; undocumented rules UNRESOLVED; Land-designer tools stay EXPERIMENTAL fix 1/3) exact-SHA CI all PASS; cursor 36 -> 37. X025 (8eb2f4a: tools/approx/force_for_date.py, force-for-date advisor v0 chaining six tools with README trust status per stage; 7 local regressions) cursor 37 -> 38; its approx-tools CI was cancelled at the 15-minute job timeout. CI repair 663fcbf raises timeout-minutes to 30 (no test changed, cursor unchanged); its approx-tools CI is pending at finish. Next worker must verify 663fcbf CI before X026. capacity_stop_reason=time_limit_with_repair_ci_pending; substantive_stages=3; project_commits=3; ci_cycles=3"
+}
