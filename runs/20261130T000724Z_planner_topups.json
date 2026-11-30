@@ -1,0 +1,53 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T00:07:02Z",
+  "run_finished_at": "2026-11-30T00:07:24Z",
+  "starting_commit": "6bde0836923a3b36e3c6e9c45f700ae37e9ac14a",
+  "precommit_head": "6bde0836923a3b36e3c6e9c45f700ae37e9ac14a",
+  "topic": "Control plane: planner top-ups, 12-24 task batches, planner every 4 hours",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "ATOMIC_HOURLY_DEVELOPMENT_POLICY.md",
+    "AUTOMATION_PROVIDER.md",
+    "runs/20261130T000724Z_planner_topups.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head HOI4 repository validation",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "starting-head HOI4 source-contract v2 regression",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "6bde0836923a3b36e3c6e9c45f700ae37e9ac14a",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "All applicable workflows success for exact starting HEAD 6bde083."
+  },
+  "evidence_used": [
+    "automation-telemetry END records 2026-11-29 21:05Z-00:05Z (two 3-task chains, then AWAITING_PLANNER)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Planner 19:00: refill A013 with 12-24 tasks.",
+  "notes": "Owner-observed: worker exhausted the queue in two runs and waited for the planner. Docs-only; cursor unchanged (21, A013).",
+  "automation_execution": {
+    "automation_id": "owner-session",
+    "run_id": "fallback-20261130T000702Z",
+    "scheduled_for": null,
+    "started_at": "2026-11-30T00:07:02Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-30/fallback-20261130T000702Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-30/fallback-20261130T000702Z.end.json"
+  }
+}

@@ -87,7 +87,7 @@ Up to **three** queued tasks may be completed in one invocation, as a chain:
 ## Queue exhaustion
 
 When the current task is A013 (queue refill), the one atomic output is a queue-only planning commit:
-- derive 6-12 tasks from repository evidence, each a substantial but independently testable increment that one worker can implement, test and commit in about 15–25 minutes (not the smallest possible step);
+- derive 6-12 tasks (12-24 since the owner decision of 2026-11-29; the planner may also top the queue up early, see `AUTOMATION_PROVIDER.md`) from repository evidence, each a substantial but independently testable increment that one worker can implement, test and commit in about 15–25 minutes (not the smallest possible step);
 - append them after A013;
 - advance cursor once;
 - do no mechanic implementation in that invocation.

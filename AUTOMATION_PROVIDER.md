@@ -8,7 +8,7 @@ This file records **which** scheduler runs this repository and the provider-spec
 |---|---|
 | Provider | Claude (Anthropic) — cloud scheduled task, Claude Code environment |
 | Automation ID | `trig_01Nxo12TXL9z1As9xKnfs1bB` (Claude scheduled task "HOI4 optimiser — scheduled atomic task", created 2026-11-29T02:01Z; automatic approval). The server may start minute-00 runs a few minutes late. |
-| Cadence | Worker: hourly on the hour, America/Regina (UTC−06:00, no DST), except 03:00, 11:00 and 19:00 (21 runs a day), each a CI-gated chain of up to 3 tasks. Planner: 03:00, 11:00 and 19:00, so a queue refill never waits long. Owner pacing target (2026-11-29): finish each usage week (reset Friday 21:00) near, not over, the weekly limit. The scheduler may start on-the-hour runs a few minutes late. Owner goal: maximum progress within Claude Pro usage limits; cadence is tuned from observed usage. |
+| Cadence | Worker: hourly on the hour, America/Regina (UTC−06:00, no DST), except 03:00, 07:00, 11:00, 15:00, 19:00 and 23:00 (18 runs a day), each a CI-gated chain of up to 3 tasks. Planner: every 4 hours at 03:00, 07:00, 11:00, 15:00, 19:00 and 23:00, topping the queue up before the worker runs out. Owner pacing target (2026-11-29): finish each usage week (reset Friday 21:00) near, not over, the weekly limit. The scheduler may start on-the-hour runs a few minutes late. Owner goal: maximum progress within Claude Pro usage limits; cadence is tuned from observed usage. |
 | Active since | 2026-11-28 (owner-authorized migration) |
 | Single scheduler | Exactly one scheduler may run this repository. The former ChatGPT automation `6b02613f21c08191b64c708d0b108b97` is paused and must stay off while another provider is active. |
 
@@ -32,6 +32,10 @@ Two scheduled tasks share this repository. They never run at the same minute, an
   - **Estimates** are labelled `ESTIMATE`. They are derived from measured throughput (completed tasks per day from receipts and telemetry) and the active cadence, with the stated assumptions and a range for distant items. They are never presented as commitments.
   - **Actual completion** is recorded only with evidence: a date plus the commit SHA, whose exact-SHA CI passed. A milestone or feature counts as complete only when the repository's own status (`PROJECT_STATE.json`, an audit or a certification) says so. Planner judgement alone never marks a feature complete.
   - The timeline is planning information, never HOI4 evidence or project authority.
+- **Planner: top-ups and batch size (owner decision 2026-11-29).** The worker can complete up to about 50 tasks a day, so the planner keeps the queue ahead of it.
+  - **Top-up:** on any planner run where fewer than **24** non-refill tasks remain from `cursor` to the final queue-refill task, the planner inserts the next batch **before** that refill task, in one queue-only commit. The refill task stays last as the fallback, and the cursor is unchanged.
+  - **Batch size:** a refill or top-up adds **12–24** tasks. This overrides the "6-12" in the refill task text and in the atomic policy. Every task keeps the same sizing and evidence rules.
+  - **Order of precedence:** a pending owner reprioritization comes first, then a refill if `tasks[cursor]` is the refill task, then a top-up, then the timeline.
 - **Planner: usefulness-first ordering (owner decision 2026-11-29).** Refills order work across the exactness track and the planning-approximation track, using the ordering rule in `ROADMAP.md` ("Usefulness-first approximation track"). If `AUTONOMOUS_ATOMIC_QUEUE.json` contains `pending_owner_reprioritization`, the planner's next run makes that one queue-only commit before anything else:
   - insert the requested approximation-track tasks at the cursor, ahead of the remaining tasks;
   - keep every existing task unchanged and in its original order after them;
