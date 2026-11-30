@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T01:02:29Z",
+  "run_finished_at": "2026-11-30T01:06:36Z",
+  "starting_commit": "c92f77a8d3d558d4dd51a0bb35a45b569caf5d5f",
+  "precommit_head": "c92f77a8d3d558d4dd51a0bb35a45b569caf5d5f",
+  "topic": "Planner: owner reprioritization toward the force-for-date advisor (17 approximation-track tasks X010-X026 inserted at cursor)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261130T010229Z_planner_flagship_reprioritization.json"
+  ],
+  "tests": [
+    {"name": "starting-head HOI4 repository validation", "status": "PASS", "environment": "GitHub Actions", "details": "Only workflow run for exact SHA c92f77a; conclusion success."},
+    {"name": "tools/validate_control_plane.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "queue invariants (cursor 21 unchanged, X010 at cursor, A001-A013 and X001-X009 byte-identical, A013 last, key removed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "receipt JSON Schema validation against RUN_RECEIPT_SCHEMA.json", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {
+    "checked_head": "c92f77a8d3d558d4dd51a0bb35a45b569caf5d5f",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "All workflow runs for exact starting HEAD c92f77a completed success (HOI4 repository validation)."
+  },
+  "evidence_used": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json pending_owner_reprioritization (owner, 2026-11-29)",
+    "ROADMAP.md: Usefulness-first approximation track, Flagship force-for-date advisor pipeline, Trusted-tool bar",
+    "AUTOMATION_PROVIDER.md: Scheduled task roles, planner reprioritization rule, 12-24 batch size",
+    "working/v090/save_state_evidence/V090_EXISTING_EVIDENCE_FREEZE_1.19.2.json: UK construction_lines (e.g. arms_factory line speed 255.0, progress 3750.75 -> 4005.75), military_lines and naval_lines used as calibration references for X010 and X023",
+    "baseline/v089/project designer and simulator bundle headers: Land Designer v0.14 (tank 19/19, division 27/27 goldens), Air Designer v0.8 (86/86), Ship Designer v0.5 (11/11 + 2/2 goldens), Land Combat Simulator v2.9, Designer Combat Adapter v1.0",
+    "tools/approx/README.md and existing tools construction_plan, tech_schedule (no research-speed bonuses or construction-speed modifiers applied yet)",
+    "HOI4 1.19.2 common/defines/00_defines.lua: BASE_FACTORY_SPEED 4, BASE_FACTORY_SPEED_MIL 3.5, BASE_FACTORY_SPEED_NAV 2.0"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker executes X010 (cursor 21): construction_plan calibration against UK midnight-tick construction evidence.",
+  "notes": "Order follows the flagship pipeline and usefulness / effort: (1) industry by date trusted first (X010-X011) because every later stage needs factory counts, and the UK evidence makes calibration cheap; (2) research bonuses (X012) and tech-at-date (X013) because designers need the available tech set; (3) certified-designer bridge before Land designs (X014-X018), then Air (X019) and Ship (X020), as the owner specified; (4) production inputs, planner, calibration and allocation search (X021-X024); (5) flagship v0 report (X025) as soon as all stages exist; (6) first enemy-comparison stage (X026). Fix tasks: X010, X011 (construction_plan 1-2/3), X012 (tech_schedule 1/3), X023 (production_plan 1/3) = 4/17, within the one-third bound. Exactness-track tasks were not added: the owner instruction targets the flagship and A001-A012 are complete; A013 refill remains last. Existing tasks unchanged and after the inserted ones; cursor unchanged at 21; pending_owner_reprioritization removed.",
+  "automation_execution": {
+    "automation_id": "trig_01WSGzeErnP3qAhNzpWovbt7",
+    "run_id": "session_015GHZVzUsrFszdu5rwWhWp4",
+    "scheduled_for": "2026-11-30T01:00:00Z",
+    "started_at": "2026-11-30T01:02:29Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-30/session_015GHZVzUsrFszdu5rwWhWp4.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-30/session_015GHZVzUsrFszdu5rwWhWp4.end.json"
+  }
+}

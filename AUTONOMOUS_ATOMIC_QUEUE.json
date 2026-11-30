@@ -25,11 +25,6 @@
     "source_idea_candidate_module": "working/v090/source_provenance/source_idea_contributor_candidates.py",
     "source_idea_candidate_test": "working/v090/source_provenance/test_source_idea_contributor_candidates.py"
   },
-  "pending_owner_reprioritization": {
-    "requested_by": "repository owner",
-    "requested_on": "2026-11-29",
-    "instruction": "Next planner run: insert 12-24 tasks at the cursor (ahead of the A013 refill task) toward the flagship force-for-date advisor in ROADMAP.md, following its pipeline order and the trusted-tool bar. Start with: (1) construction_plan calibrated to the repo's UK construction evidence and marked TRUSTED or EXPERIMENTAL; (2) research planner with source-resolved research-speed bonuses; (3) a country-general CLI exposing the certified Land designer for the techs available at a date (best division templates and tank designs), then the Air and Ship designers; (4) a first production-to-date planner for military factories and dockyards. Fix tasks at most one third. Each task is a substantial, independently testable increment with a clear done condition. Existing tasks unchanged and after the inserted ones; cursor value unchanged; then delete this key. One queue-only commit."
-  },
   "tasks": [
     {
       "id": "A001",
@@ -262,6 +257,242 @@
         "Keep real-root factory-efficiency execution fail-closed if any required contributor remains unresolved."
       ],
       "done_when": "Coverage matrix builder plus tests are committed; queue cursor advances to 12."
+    },
+    {
+      "id": "X010",
+      "track": "APPROXIMATION",
+      "title": "Construction plan trust (fix 1/3): calibrate against UK midnight-tick construction evidence",
+      "objective": "Add tools/approx/construction_check.py and CLI that reads the frozen UK construction_lines in working/v090/save_state_evidence/V090_EXISTING_EVIDENCE_FREEZE_1.19.2.json (pre_midnight, midnight, post_plus1, post_plus2 boundaries) and checks construction_plan's model against them: progress advances once per day by the line speed (e.g. arms_factory line 126: 3750.75 -> 4005.75 with speed 255.0), active factories per line never exceed the plan's per-line cap, and speed / (active_factories x BASE_FACTORY_SPEED) gives the implied construction-speed multiplier the plan does not apply. Add a trust-status table for every existing tools/approx tool (EXPERIMENTAL by default, with known limitations).",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Trusted-tool bar (ROADMAP.md): this is fix task 1/3 for construction_plan; record the tool's TRUSTED or EXPERIMENTAL status with written known limitations in tools/approx/README.md; a tool still contradicted by its reference after 3 fix tasks stays EXPERIMENTAL.",
+        "Repository save evidence is used only as a read-only check; nothing is fitted into exact owners, and an implied multiplier is reported as APPROXIMATED, never promoted to exact evidence.",
+        "Any mismatch between the plan's tick or cap model and the evidence is reported as a contradiction, not hidden."
+      ],
+      "done_when": "Check module, CLI, README trust-status table and regressions (the evidence deltas and cap are reproduced from the frozen JSON the test re-reads; the implied multiplier is reported per building type) are committed with approx-tools CI passing; queue cursor advances to 22."
+    },
+    {
+      "id": "X011",
+      "track": "APPROXIMATION",
+      "title": "Construction plan trust (fix 2/3): source-resolved construction-speed modifiers",
+      "objective": "Extend construction_plan with source-resolved construction-speed modifiers: the infrastructure-level bonus from common/buildings or defines, and production_speed_<building>_factor / production_speed_buildings_factor modifiers in the tag's start ideas, laws and start technologies (via country_start and common/ideas, common/technologies), plus an explicit `--construction-speed-bonus` user input. Re-run the X010 check and record TRUSTED or EXPERIMENTAL with limitations.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Trusted-tool bar (ROADMAP.md): this is fix task 2/3 for construction_plan; record the tool's TRUSTED or EXPERIMENTAL status with written known limitations in tools/approx/README.md; a tool still contradicted by its reference after 3 fix tasks stays EXPERIMENTAL.",
+        "Only modifiers read from source rows are applied (SOURCE_DERIVED); conditioned modifiers are UNRESOLVED; user-supplied bonuses are APPROXIMATED."
+      ],
+      "done_when": "Modifier resolution, CLI flag, updated README status and regressions (a known start idea/tech modifier value is re-read from source; applying modifiers never lowers completions; the X010 check output is recorded) are committed with approx-tools CI passing; queue cursor advances to 23."
+    },
+    {
+      "id": "X012",
+      "track": "APPROXIMATION",
+      "title": "Research planner trust (fix 1/3): source-resolved research-speed bonuses",
+      "objective": "Extend tech_schedule/tech_path with research-speed effects read from source: research_speed_factor modifiers in the tag's start ideas/laws (country_start plus common/ideas), the ahead-of-time penalty defines, and focus/idea `add_tech_bonus` blocks only when they are on the chosen route and source-resolved; add `--research-speed-bonus` user input. Check the schedule against the documented formula in common/defines (and the Strategy Compendium text where it states the formula) and record TRUSTED or EXPERIMENTAL with limitations.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Trusted-tool bar (ROADMAP.md): this is fix task 1/3 for tech_schedule; record the tool's TRUSTED or EXPERIMENTAL status with written known limitations in tools/approx/README.md; a tool still contradicted by its reference after 3 fix tasks stays EXPERIMENTAL.",
+        "Conditional or scripted bonuses are UNRESOLVED; ahead-of-time penalty uses only source defines; a user bonus is APPROXIMATED."
+      ],
+      "done_when": "Bonus resolution, CLI flag, README status and regressions (a start-idea research_speed_factor value and the ahead-of-time define are re-read from source; a larger bonus never lengthens the schedule; a hand-computed one-tech case matches) are committed with approx-tools CI passing; queue cursor advances to 24."
+    },
+    {
+      "id": "X013",
+      "track": "APPROXIMATION",
+      "title": "Tech by date: researched-technology set for a tag at a target date",
+      "objective": "Add tools/approx/tech_at_date.py and CLI `--tag <TAG> --date <YYYY.M.D> [--research-targets ...|--priority-file F]` returning the tag's start technologies (country_start) plus technologies the research schedule completes by the date, with completion dates, in a machine-readable form the designer CLIs consume (technology id list plus per-tech status).",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Start technologies are SOURCE_DERIVED from history; scheduled completions are APPROXIMATED (named heuristic and bonuses from X012); DLC-conditioned start techs are UNRESOLVED and reported separately."
+      ],
+      "done_when": "Module, CLI, README section and regressions (start techs of a major tag reproduced from the source rows the test re-reads; a later date never yields fewer techs; JSON schema stable) are committed with approx-tools CI passing; queue cursor advances to 25."
+    },
+    {
+      "id": "X014",
+      "track": "APPROXIMATION",
+      "title": "Certified designer bridge: byte-verified reconstruction of the Land Designer and compiled game data",
+      "objective": "Add tools/approx/designer_bridge.py that reconstructs 03_Land_Designer_v0.14_COMPLETE_SOURCE.txt and 04_HOI4_1.19.2_Compiled_Game_Data_Compact_JSON.txt into a cache directory outside the repository tree (reusing tools/reconstruct_complete_source.py or the existing working/v090 extraction helpers by import), verifies every reconstructed file against the bundle's embedded hashes, and imports the designer package unmodified. CI runs the designer's own tank-golden (19/19) and division-golden (27/27) verifiers through the bridge.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Call the certified designer code only as reconstructed, byte-verified and unmodified packaging of baseline/v089/project bundles (frozen-designer rule); design stats it returns are the designer's exact outputs, while availability-at-date, ranking objective and search bounds are APPROXIMATED and named.",
+        "Hash mismatch, missing member or golden failure fails closed (exit 2); nothing is written under baseline/ or working/."
+      ],
+      "done_when": "Bridge module, CI smoke step and regressions (hashes verified; tank and division goldens pass through the bridge; a corrupted copy fails closed) are committed with approx-tools CI passing; queue cursor advances to 26."
+    },
+    {
+      "id": "X015",
+      "track": "APPROXIMATION",
+      "title": "Best tank designs for the technologies available at a date",
+      "objective": "Add tools/approx/tank_designs.py and CLI `--tag <TAG> --date <D> [--role medium|td|spg|...] [--objective soft_attack_per_ic|breakthrough_per_ic|armor] [--top N] [--limit K]`: build a TankDesignContext from the X013 technology set, run the certified tank generator and Pareto pruner through the bridge with bounded search, and list the top N designs under the named objective with their exact stats, IC and resources.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Call the certified designer code only as reconstructed, byte-verified and unmodified packaging of baseline/v089/project bundles (frozen-designer rule); design stats it returns are the designer's exact outputs, while availability-at-date, ranking objective and search bounds are APPROXIMATED and named.",
+        "MIO traits, design-company bonuses and Army-XP costs are not applied unless the designer context resolves them; omissions are listed. A truncated search is labelled APPROXIMATED with the bound."
+      ],
+      "done_when": "Module, CLI, README section and regressions (every listed design is legal and its stats equal a direct designer call; a later date never offers fewer legal chassis; CI smoke under 2 minutes) are committed with approx-tools CI passing; queue cursor advances to 27."
+    },
+    {
+      "id": "X016",
+      "track": "APPROXIMATION",
+      "title": "Division template evaluation with the technologies available at a date",
+      "objective": "Add tools/approx/division_eval.py and CLI `--tag <TAG> --date <D> --template <json>` (and a small set of generic example templates defined by sub-unit counts only): resolve each battalion's best available equipment from the X013 technology set, check legality with the certified DivisionLegalityValidator and compute full-strength stats with DivisionStatCalculator through the bridge.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Call the certified designer code only as reconstructed, byte-verified and unmodified packaging of baseline/v089/project bundles (frozen-designer rule); design stats it returns are the designer's exact outputs, while availability-at-date, ranking objective and search bounds are APPROXIMATED and named.",
+        "Equipment choice per battalion is APPROXIMATED (newest available model by source unlock); illegal templates are reported with the validator's issue codes, never repaired silently."
+      ],
+      "done_when": "Module, CLI, README section and regressions (a frozen division golden is reproduced through the CLI path; an unavailable sub-unit fails legality with its issue code) are committed with approx-tools CI passing; queue cursor advances to 28."
+    },
+    {
+      "id": "X017",
+      "track": "APPROXIMATION",
+      "title": "Best division templates for a target width at a date",
+      "objective": "Add tools/approx/division_designs.py and CLI `--tag <TAG> --date <D> --width W [--role infantry|armor|...] [--objective ...] [--top N] [--limit K]`: run the certified DivisionConstrainedGenerator and DivisionParetoPruner through the bridge over the sub-units and equipment available at the date, and list the top N templates under the named objective with exact stats.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Call the certified designer code only as reconstructed, byte-verified and unmodified packaging of baseline/v089/project bundles (frozen-designer rule); design stats it returns are the designer's exact outputs, while availability-at-date, ranking objective and search bounds are APPROXIMATED and named.",
+        "Search bounds, candidate equipment pools and the ranking objective are APPROXIMATED and printed; no combat-effectiveness claim is made without the combat simulator."
+      ],
+      "done_when": "Module, CLI, README section and regressions (every listed template passes legality and matches a direct stat call; width constraint honoured; bounded CI smoke run) are committed with approx-tools CI passing; queue cursor advances to 29."
+    },
+    {
+      "id": "X018",
+      "track": "APPROXIMATION",
+      "title": "Country-general Land force-design CLI (tanks plus divisions for a date)",
+      "objective": "Add tools/approx/land_force_design.py, the single country-general entry point `--tag <TAG> --date <D> [--width W] [--objective ...] [--format text|json|markdown]` combining X013, X015 and X017 into one report: technologies assumed, best tank designs per role, best division templates per role, and every UNRESOLVED/APPROXIMATED item aggregated.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Call the certified designer code only as reconstructed, byte-verified and unmodified packaging of baseline/v089/project bundles (frozen-designer rule); design stats it returns are the designer's exact outputs, while availability-at-date, ranking objective and search bounds are APPROXIMATED and named.",
+        "No country-specific defaults; the report states the date assumption and the research plan used."
+      ],
+      "done_when": "CLI, README section and regressions (report sections present for two different tags; JSON round-trips; aggregated unresolved list non-empty where inputs are unresolved) are committed with approx-tools CI passing; queue cursor advances to 30."
+    },
+    {
+      "id": "X019",
+      "track": "APPROXIMATION",
+      "title": "Air designs for a date via the certified Air Designer v0.8",
+      "objective": "Extend the designer bridge to 11_Air_Designer_v0.8_COMPLETE_SOURCE.txt (byte-verified, unmodified, its own 86-test validation or golden subset in CI) and add tools/approx/air_designs.py CLI `--tag <TAG> --date <D> --mission fighter|cas|naval|heavy [--objective ...] [--top N]` listing exact-stat Pareto designs available with the X013 technology set.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Call the certified designer code only as reconstructed, byte-verified and unmodified packaging of baseline/v089/project bundles (frozen-designer rule); design stats it returns are the designer's exact outputs, while availability-at-date, ranking objective and search bounds are APPROXIMATED and named.",
+        "Missions the Air Designer does not support are reported UNRESOLVED, never approximated by another mission."
+      ],
+      "done_when": "Bridge extension, CLI, README section and regressions (designs equal direct designer calls; air goldens pass through the bridge; unsupported mission fails closed) are committed with approx-tools CI passing; queue cursor advances to 31."
+    },
+    {
+      "id": "X020",
+      "track": "APPROXIMATION",
+      "title": "Ship designs for a date via the certified Ship Designer v0.5",
+      "objective": "Extend the designer bridge to 15_Ship_Designer_v0.5_COMPLETE_SOURCE.txt (byte-verified, unmodified, ship-stat goldens 11/11 + 2/2 in CI) and add tools/approx/ship_designs.py CLI `--tag <TAG> --date <D> --hull destroyer|light_cruiser|heavy_cruiser|battleship|carrier|submarine [--objective ...] [--top N] [--limit K]` with bounded generation and Pareto pruning.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Call the certified designer code only as reconstructed, byte-verified and unmodified packaging of baseline/v089/project bundles (frozen-designer rule); design stats it returns are the designer's exact outputs, while availability-at-date, ranking objective and search bounds are APPROXIMATED and named.",
+        "Generation bounds are printed; full-data enumeration is not run in CI."
+      ],
+      "done_when": "Bridge extension, CLI, README section and regressions (ship goldens pass through the bridge; listed designs equal direct calls; bounded smoke run) are committed with approx-tools CI passing; queue cursor advances to 32."
+    },
+    {
+      "id": "X021",
+      "track": "APPROXIMATION",
+      "title": "Production cost and efficiency inputs table",
+      "objective": "Add tools/approx/production_table.py and CLI listing, for equipment archetypes and for designs produced by X015/X017/X019/X020, the production IC cost and resources, plus the production defines (BASE_FACTORY_SPEED_MIL, BASE_FACTORY_SPEED_NAV, BASE_FACTORY_EFFICIENCY_GAIN, efficiency start/cap and line-size defines) read from common/defines/00_defines.lua.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Defines not found are UNRESOLVED required inputs; equipment costs come from the compiled game data or the certified designers (SOURCE_DERIVED); exact-track v0.90 factory-efficiency provenance is not claimed or modified."
+      ],
+      "done_when": "Module, CLI, README section and regressions (BASE_FACTORY_SPEED_MIL = 3.5 and BASE_FACTORY_SPEED_NAV = 2.0 re-read from source; a design's IC equals the designer value) are committed with approx-tools CI passing; queue cursor advances to 33."
+    },
+    {
+      "id": "X022",
+      "track": "APPROXIMATION",
+      "title": "Production-to-date planner (1/2): military-factory output by the war date",
+      "objective": "Add tools/approx/production_plan.py and CLI `--tag <TAG> --war-date <D> --allocation <json> [--construction-policy ...]`: take military-factory counts over time from construction_plan, assign them to production lines per the user allocation, grow line efficiency with a named approximation of the source defines, and report equipment units produced by the war date per line.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Efficiency growth formula is APPROXIMATED and named; production-efficiency modifiers not resolved from source are UNRESOLVED; resource shortages and trade are ignored and named.",
+        "Never feeds the exact v0.90 factory-efficiency owner and never claims its blockers resolved."
+      ],
+      "done_when": "Module, CLI, README section and regressions (a hand-computed single-line case matches; more factories never yields fewer units; labels and simplification list present) are committed with approx-tools CI passing; queue cursor advances to 34."
+    },
+    {
+      "id": "X023",
+      "track": "APPROXIMATION",
+      "title": "Production planner trust (fix 1/3): check against UK military and naval line evidence",
+      "objective": "Add a check to tools/approx/production_plan (or production_check.py) that reads the frozen UK military_lines and naval_lines in working/v090/save_state_evidence/V090_EXISTING_EVIDENCE_FREEZE_1.19.2.json and compares the planner's per-line daily output model with the observed line speed, factory_efficiencies, cost and produced_progress across boundaries (e.g. naval line 718: 10 dockyards, speed 41.25, efficiencies 100.0); report the implied multiplier over BASE_FACTORY_SPEED_MIL/NAV and record TRUSTED or EXPERIMENTAL with limitations.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Trusted-tool bar (ROADMAP.md): this is fix task 1/3 for production_plan; record the tool's TRUSTED or EXPERIMENTAL status with written known limitations in tools/approx/README.md; a tool still contradicted by its reference after 3 fix tasks stays EXPERIMENTAL.",
+        "Repository save evidence is used only as a read-only check; nothing is fitted into exact owners, and an implied multiplier is reported as APPROXIMATED, never promoted to exact evidence.",
+        "Exact factory-efficiency cap/gain/start provenance stays the v0.90 blocker; this check does not claim to resolve it."
+      ],
+      "done_when": "Check, README status and regressions (observed speeds and progress deltas re-read from the frozen JSON; per-line contradictions reported) are committed with approx-tools CI passing; queue cursor advances to 35."
+    },
+    {
+      "id": "X024",
+      "track": "APPROXIMATION",
+      "title": "Production-to-date planner (2/2): dockyards and allocation search",
+      "objective": "Extend production_plan with dockyard/naval lines from X020 designs and an allocation search `--optimise <objective>` over a bounded grid of military-factory/dockyard splits (e.g. 10% steps across the user's candidate designs), reporting the split that maximises a named objective of the force fielded on the war date, with the top alternatives.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "The objective is user-chosen and APPROXIMATED (e.g. weighted division-equivalents or IC fielded); grid bounds printed; no combat claim without the simulators."
+      ],
+      "done_when": "Search, CLI flags, README section and regressions (search result is no worse than every evaluated grid point; a single-design case reduces to X022 output; deterministic ties) are committed with approx-tools CI passing; queue cursor advances to 36."
+    },
+    {
+      "id": "X025",
+      "track": "APPROXIMATION",
+      "title": "Force-for-date advisor v0: industry, tech, designs and production in one report",
+      "objective": "Add tools/approx/force_for_date.py, the flagship v0 CLI `--tag <TAG> --war-date <D> [--goal ...] [--objective ...] [--format markdown|json]` chaining construction_plan, tech_at_date, land_force_design, air_designs, ship_designs and production_plan into one dated recommendation: factories by date, technologies by date, recommended designs, production split and expected force on the war date, with every tool's TRUSTED/EXPERIMENTAL status shown.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Each section carries its source tool's labels and trust status; the aggregated UNRESOLVED list is printed; the war date is a user input."
+      ],
+      "done_when": "CLI, README section and regressions (all sections present for two tags; JSON round-trips; trust status of each stage shown; CI smoke run with small bounds) are committed with approx-tools CI passing; queue cursor advances to 37."
+    },
+    {
+      "id": "X026",
+      "track": "APPROXIMATION",
+      "title": "Against the expected enemy (1/2): compare two divisions with the certified Land Combat Simulator",
+      "objective": "Extend the designer bridge to 01_Land_Combat_Simulator_v2.9_SOURCE.txt and 02_Designer_Combat_Adapter_v1.0_SOURCE.txt (byte-verified, unmodified, their own regression subset in CI) and add tools/approx/division_matchup.py CLI comparing two templates from X016/X017 (yours at your date vs an enemy tag's at the same date) in a user-chosen terrain, reporting the simulator's outcome metrics.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Call the certified designer code only as reconstructed, byte-verified and unmodified packaging of baseline/v089/project bundles (frozen-designer rule); design stats it returns are the designer's exact outputs, while availability-at-date, ranking objective and search bounds are APPROXIMATED and named.",
+        "Battle setup (terrain, width, modifiers not supplied) is APPROXIMATED and printed; generals, doctrines and air support not supplied are UNRESOLVED."
+      ],
+      "done_when": "Bridge extension, CLI, README section and regressions (a matchup equals a direct simulator call; swapping sides is consistent; bounded smoke run) are committed with approx-tools CI passing; queue cursor advances to 38."
     },
     {
       "id": "A013",
