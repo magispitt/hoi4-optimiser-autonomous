@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T08:06:11Z",
+  "run_finished_at": "2026-11-30T08:14:15Z",
+  "starting_commit": "f0e12542dbb06aca5ad4e4b9e597462bf043429b",
+  "precommit_head": "975cd224bed19cc23cec54220f6dd3e67980efab",
+  "topic": "CI repair: approx-tools workflow YAML parse failure introduced by X022 smoke step",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [".github/workflows/approx-tools.yml", "runs/20261130T081415Z_ci_repair_approx_workflow_yaml.json"],
+  "tests": [
+    {"name": "exact-SHA CI for 975cd22: HOI4 repository validation", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "exact-SHA CI for 975cd22: HOI4 approximation tools (run 46379748816, no jobs: workflow file invalid)", "status": "FAIL", "environment": "GitHub Actions"},
+    {"name": "yaml.safe_load of 975cd22 approx-tools.yml reproduces the parse error at line 58 col 120 (': ' inside a plain scalar); repaired file parses and the step run string is unchanged", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "production_plan smoke command (same command as the repaired step)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {"checked_head": "975cd224bed19cc23cec54220f6dd3e67980efab", "status": "FAIL", "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/46379748816", "details": "approx-tools workflow invalid YAML; repository validation PASS."},
+  "evidence_used": [],
+  "issues_closed": [], "issues_opened": [], "blockers": [],
+  "next_action": "Worker: X023 once this repair's exact-SHA CI (repository validation + approximation tools) is PASS.",
+  "notes": "Repair only; queue cursor unchanged at 29. The step's command is moved into a block scalar (run: |). No test or code changed.",
+  "automation_execution": {"automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB", "run_id": "session_015GHZVxzWwkjKFkxH3iAV4Y", "scheduled_for": "2026-11-30T08:00:00Z", "started_at": "2026-11-30T08:06:11Z"}
+}
