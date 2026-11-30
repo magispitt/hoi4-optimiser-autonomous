@@ -25,11 +25,6 @@
     "source_idea_candidate_module": "working/v090/source_provenance/source_idea_contributor_candidates.py",
     "source_idea_candidate_test": "working/v090/source_provenance/test_source_idea_contributor_candidates.py"
   },
-  "pending_owner_reprioritization": {
-    "requested_by": "repository owner",
-    "requested_on": "2026-11-30",
-    "instruction": "Apply the owner_response in HUMAN_ACTION_REQUEST.json (HAR-2026-11-30-X014-LAND-GOLDENS) in one queue-only commit. (1) Re-scope X014's done condition exactly as authorized there. (2) Reorder so tasks not needing the Land goldens or the Land bridge come first: production X021-X024, and Air/Ship X019/X020 where their bridges can honestly be built from their own bundle verification without X014. Then re-scoped X014 and Land tasks X015-X018, then X025/X026. (3) The request is now CLOSED_UNRECOVERABLE: append no golden-suite task. Instead, after X015-X018, add one Land trust task (fix 1/3 under the trusted-tool bar): check the Land Designer's division and battalion stat aggregation against documented 1.19.2 formulas and game-file values. Use the pinned game files and the strategy compendium; no golden regeneration, no captures. Delete no task. Cursor value unchanged; then delete this key."
-  },
   "tasks": [
     {
       "id": "A001",
@@ -320,76 +315,6 @@
       "done_when": "Module, CLI, README section and regressions (start techs of a major tag reproduced from the source rows the test re-reads; a later date never yields fewer techs; JSON schema stable) are committed with approx-tools CI passing; queue cursor advances to 25."
     },
     {
-      "id": "X014",
-      "track": "APPROXIMATION",
-      "title": "Certified designer bridge: byte-verified reconstruction of the Land Designer and compiled game data",
-      "objective": "Add tools/approx/designer_bridge.py that reconstructs 03_Land_Designer_v0.14_COMPLETE_SOURCE.txt and 04_HOI4_1.19.2_Compiled_Game_Data_Compact_JSON.txt into a cache directory outside the repository tree (reusing tools/reconstruct_complete_source.py or the existing working/v090 extraction helpers by import), verifies every reconstructed file against the bundle's embedded hashes, and imports the designer package unmodified. CI runs the designer's own tank-golden (19/19) and division-golden (27/27) verifiers through the bridge.",
-      "required_semantics": [
-        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-        "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "Call the certified designer code only as reconstructed, byte-verified and unmodified packaging of baseline/v089/project bundles (frozen-designer rule); design stats it returns are the designer's exact outputs, while availability-at-date, ranking objective and search bounds are APPROXIMATED and named.",
-        "Hash mismatch, missing member or golden failure fails closed (exit 2); nothing is written under baseline/ or working/."
-      ],
-      "done_when": "Bridge module, CI smoke step and regressions (hashes verified; tank and division goldens pass through the bridge; a corrupted copy fails closed) are committed with approx-tools CI passing; queue cursor advances to 26."
-    },
-    {
-      "id": "X015",
-      "track": "APPROXIMATION",
-      "title": "Best tank designs for the technologies available at a date",
-      "objective": "Add tools/approx/tank_designs.py and CLI `--tag <TAG> --date <D> [--role medium|td|spg|...] [--objective soft_attack_per_ic|breakthrough_per_ic|armor] [--top N] [--limit K]`: build a TankDesignContext from the X013 technology set, run the certified tank generator and Pareto pruner through the bridge with bounded search, and list the top N designs under the named objective with their exact stats, IC and resources.",
-      "required_semantics": [
-        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-        "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "Call the certified designer code only as reconstructed, byte-verified and unmodified packaging of baseline/v089/project bundles (frozen-designer rule); design stats it returns are the designer's exact outputs, while availability-at-date, ranking objective and search bounds are APPROXIMATED and named.",
-        "MIO traits, design-company bonuses and Army-XP costs are not applied unless the designer context resolves them; omissions are listed. A truncated search is labelled APPROXIMATED with the bound."
-      ],
-      "done_when": "Module, CLI, README section and regressions (every listed design is legal and its stats equal a direct designer call; a later date never offers fewer legal chassis; CI smoke under 2 minutes) are committed with approx-tools CI passing; queue cursor advances to 27."
-    },
-    {
-      "id": "X016",
-      "track": "APPROXIMATION",
-      "title": "Division template evaluation with the technologies available at a date",
-      "objective": "Add tools/approx/division_eval.py and CLI `--tag <TAG> --date <D> --template <json>` (and a small set of generic example templates defined by sub-unit counts only): resolve each battalion's best available equipment from the X013 technology set, check legality with the certified DivisionLegalityValidator and compute full-strength stats with DivisionStatCalculator through the bridge.",
-      "required_semantics": [
-        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-        "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "Call the certified designer code only as reconstructed, byte-verified and unmodified packaging of baseline/v089/project bundles (frozen-designer rule); design stats it returns are the designer's exact outputs, while availability-at-date, ranking objective and search bounds are APPROXIMATED and named.",
-        "Equipment choice per battalion is APPROXIMATED (newest available model by source unlock); illegal templates are reported with the validator's issue codes, never repaired silently."
-      ],
-      "done_when": "Module, CLI, README section and regressions (a frozen division golden is reproduced through the CLI path; an unavailable sub-unit fails legality with its issue code) are committed with approx-tools CI passing; queue cursor advances to 28."
-    },
-    {
-      "id": "X017",
-      "track": "APPROXIMATION",
-      "title": "Best division templates for a target width at a date",
-      "objective": "Add tools/approx/division_designs.py and CLI `--tag <TAG> --date <D> --width W [--role infantry|armor|...] [--objective ...] [--top N] [--limit K]`: run the certified DivisionConstrainedGenerator and DivisionParetoPruner through the bridge over the sub-units and equipment available at the date, and list the top N templates under the named objective with exact stats.",
-      "required_semantics": [
-        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-        "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "Call the certified designer code only as reconstructed, byte-verified and unmodified packaging of baseline/v089/project bundles (frozen-designer rule); design stats it returns are the designer's exact outputs, while availability-at-date, ranking objective and search bounds are APPROXIMATED and named.",
-        "Search bounds, candidate equipment pools and the ranking objective are APPROXIMATED and printed; no combat-effectiveness claim is made without the combat simulator."
-      ],
-      "done_when": "Module, CLI, README section and regressions (every listed template passes legality and matches a direct stat call; width constraint honoured; bounded CI smoke run) are committed with approx-tools CI passing; queue cursor advances to 29."
-    },
-    {
-      "id": "X018",
-      "track": "APPROXIMATION",
-      "title": "Country-general Land force-design CLI (tanks plus divisions for a date)",
-      "objective": "Add tools/approx/land_force_design.py, the single country-general entry point `--tag <TAG> --date <D> [--width W] [--objective ...] [--format text|json|markdown]` combining X013, X015 and X017 into one report: technologies assumed, best tank designs per role, best division templates per role, and every UNRESOLVED/APPROXIMATED item aggregated.",
-      "required_semantics": [
-        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-        "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "Call the certified designer code only as reconstructed, byte-verified and unmodified packaging of baseline/v089/project bundles (frozen-designer rule); design stats it returns are the designer's exact outputs, while availability-at-date, ranking objective and search bounds are APPROXIMATED and named.",
-        "No country-specific defaults; the report states the date assumption and the research plan used."
-      ],
-      "done_when": "CLI, README section and regressions (report sections present for two different tags; JSON round-trips; aggregated unresolved list non-empty where inputs are unresolved) are committed with approx-tools CI passing; queue cursor advances to 30."
-    },
-    {
       "id": "X019",
       "track": "APPROXIMATION",
       "title": "Air designs for a date via the certified Air Designer v0.8",
@@ -401,7 +326,8 @@
         "Call the certified designer code only as reconstructed, byte-verified and unmodified packaging of baseline/v089/project bundles (frozen-designer rule); design stats it returns are the designer's exact outputs, while availability-at-date, ranking objective and search bounds are APPROXIMATED and named.",
         "Missions the Air Designer does not support are reported UNRESOLVED, never approximated by another mission."
       ],
-      "done_when": "Bridge extension, CLI, README section and regressions (designs equal direct designer calls; air goldens pass through the bridge; unsupported mission fails closed) are committed with approx-tools CI passing; queue cursor advances to 31."
+      "done_when": "Bridge extension, CLI, README section and regressions (designs equal direct designer calls; air goldens pass through the bridge; unsupported mission fails closed) are committed with approx-tools CI passing; queue cursor advances to 31.",
+      "planner_note": "Reordered ahead of X014 (owner reprioritization 2026-11-30). X019 therefore creates tools/approx/designer_bridge.py itself for bundle 11 (per-file SHA256 records embedded in the bundle) and bundle 04 (verified by its sha256 in PROJECT_SOURCE_MANIFEST.txt and its embedded provenance hashes of the pinned game files). It needs no Land Designer code or goldens. X014 later extends the same module to bundle 03. Done condition unchanged."
     },
     {
       "id": "X020",
@@ -415,7 +341,8 @@
         "Call the certified designer code only as reconstructed, byte-verified and unmodified packaging of baseline/v089/project bundles (frozen-designer rule); design stats it returns are the designer's exact outputs, while availability-at-date, ranking objective and search bounds are APPROXIMATED and named.",
         "Generation bounds are printed; full-data enumeration is not run in CI."
       ],
-      "done_when": "Bridge extension, CLI, README section and regressions (ship goldens pass through the bridge; listed designs equal direct calls; bounded smoke run) are committed with approx-tools CI passing; queue cursor advances to 32."
+      "done_when": "Bridge extension, CLI, README section and regressions (ship goldens pass through the bridge; listed designs equal direct calls; bounded smoke run) are committed with approx-tools CI passing; queue cursor advances to 32.",
+      "planner_note": "Reordered ahead of X014 (owner reprioritization 2026-11-30). Extends the bridge created by X019 to bundle 15 (per-file SHA256 records embedded in the bundle; shared game-data source hash stated in its header). Needs no Land Designer code or goldens. Done condition unchanged."
     },
     {
       "id": "X021",
@@ -428,7 +355,8 @@
         "Country-general: no country-specific hard-coding; no gameplay captures.",
         "Defines not found are UNRESOLVED required inputs; equipment costs come from the compiled game data or the certified designers (SOURCE_DERIVED); exact-track v0.90 factory-efficiency provenance is not claimed or modified."
       ],
-      "done_when": "Module, CLI, README section and regressions (BASE_FACTORY_SPEED_MIL = 3.5 and BASE_FACTORY_SPEED_NAV = 2.0 re-read from source; a design's IC equals the designer value) are committed with approx-tools CI passing; queue cursor advances to 33."
+      "done_when": "Module, CLI, README section and regressions (BASE_FACTORY_SPEED_MIL = 3.5 and BASE_FACTORY_SPEED_NAV = 2.0 re-read from source; a design's IC equals the designer value) are committed with approx-tools CI passing; queue cursor advances to 33.",
+      "planner_note": "Runs before the Land tasks X015/X017 (owner reprioritization 2026-11-30). Land-design rows are reported UNRESOLVED until those tasks exist; the done condition's 'a design's IC equals the designer value' is met with an Air (X019) or Ship (X020) design. Done condition unchanged."
     },
     {
       "id": "X022",
@@ -471,6 +399,102 @@
         "The objective is user-chosen and APPROXIMATED (e.g. weighted division-equivalents or IC fielded); grid bounds printed; no combat claim without the simulators."
       ],
       "done_when": "Search, CLI flags, README section and regressions (search result is no worse than every evaluated grid point; a single-design case reduces to X022 output; deterministic ties) are committed with approx-tools CI passing; queue cursor advances to 36."
+    },
+    {
+      "id": "X014",
+      "track": "APPROXIMATION",
+      "title": "Certified designer bridge: byte-verified reconstruction of the Land Designer and compiled game data",
+      "objective": "Extend tools/approx/designer_bridge.py (created for the Air and Ship bundles by X019/X020) to reconstruct 03_Land_Designer_v0.14_COMPLETE_SOURCE.txt into the cache directory outside the repository tree (reusing tools/reconstruct_complete_source.py or the existing working/v090 extraction helpers by import), verify bundle 03 by its bundle-level sha256 f7f54213fd78e858886b3ef9c6f3b43d265024f6264b0c934f59193384546631 recorded in baseline/v089/project/PROJECT_SOURCE_MANIFEST.txt (bundle 03 embeds no per-file hashes), and import the designer package unmodified. The bridge regression is the Land Designer's own automated tests minus the two golden suites (tests/test_*_goldens.py), plus the bundled example JSONs. The tank (19/19) and division (27/27) goldens are recorded UNRESOLVED: their corpora goldens/tank_stats_1.19.2.json and goldens/division_stats_1.19.2.json are unrecoverable (HAR-2026-11-30-X014-LAND-GOLDENS, CLOSED_UNRECOVERABLE). evidence/recovered_artifacts/HOI4_1.19.2_Land_Designer_v0.14_RECONSTRUCTED_2026-11-30.zip may serve as pip-installable packaging only after its 76 files are re-verified byte-for-byte against bundle 03 and its compiled data against bundle 04.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Call the certified designer code only as reconstructed, byte-verified and unmodified packaging of baseline/v089/project bundles (frozen-designer rule); design stats it returns are the designer's exact outputs, while availability-at-date, ranking objective and search bounds are APPROXIMATED and named.",
+        "Bundle-level hash mismatch, missing member or any failure of the retained Land Designer tests fails closed (exit 2); nothing is written under baseline/ or working/.",
+        "Never regenerate or substitute golden expectations from the designer itself (self-certification); the two golden suites stay UNRESOLVED and are reported as such by the bridge.",
+        "Every Land-designer-derived approximation tool (X015-X018 and their users) is labelled EXPERIMENTAL under the trusted-tool bar until it passes a check against a real reference (e.g. documented 1.19.2 formulas checked against game files)."
+      ],
+      "done_when": "Bridge extension, CI smoke step and regressions (bundle 03 matches its manifest sha256; the Land Designer's automated tests minus the two golden suites and the bundled example JSONs pass through the bridge; tank 19/19 and division 27/27 goldens reported UNRESOLVED, not run and not regenerated; a corrupted copy fails closed) are committed with approx-tools CI passing; queue cursor advances by one.",
+      "rescope_record": {
+        "authorized_by": "repository owner",
+        "authorization": "HUMAN_ACTION_REQUEST.json HAR-2026-11-30-X014-LAND-GOLDENS owner_response.question_2 (AUTHORIZED: re-scope and reorder) and question_1 (CLOSED_UNRECOVERABLE)",
+        "applied_on": "2026-11-30",
+        "applied_by": "planner via pending_owner_reprioritization",
+        "previous_done_when": "Bridge module, CI smoke step and regressions (hashes verified; tank and division goldens pass through the bridge; a corrupted copy fails closed) are committed with approx-tools CI passing; queue cursor advances to 26."
+      }
+    },
+    {
+      "id": "X015",
+      "track": "APPROXIMATION",
+      "title": "Best tank designs for the technologies available at a date",
+      "objective": "Add tools/approx/tank_designs.py and CLI `--tag <TAG> --date <D> [--role medium|td|spg|...] [--objective soft_attack_per_ic|breakthrough_per_ic|armor] [--top N] [--limit K]`: build a TankDesignContext from the X013 technology set, run the certified tank generator and Pareto pruner through the bridge with bounded search, and list the top N designs under the named objective with their exact stats, IC and resources.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Call the certified designer code only as reconstructed, byte-verified and unmodified packaging of baseline/v089/project bundles (frozen-designer rule); design stats it returns are the designer's exact outputs, while availability-at-date, ranking objective and search bounds are APPROXIMATED and named.",
+        "MIO traits, design-company bonuses and Army-XP costs are not applied unless the designer context resolves them; omissions are listed. A truncated search is labelled APPROXIMATED with the bound."
+      ],
+      "done_when": "Module, CLI, README section and regressions (every listed design is legal and its stats equal a direct designer call; a later date never offers fewer legal chassis; CI smoke under 2 minutes) are committed with approx-tools CI passing; queue cursor advances to 27."
+    },
+    {
+      "id": "X016",
+      "track": "APPROXIMATION",
+      "title": "Division template evaluation with the technologies available at a date",
+      "objective": "Add tools/approx/division_eval.py and CLI `--tag <TAG> --date <D> --template <json>` (and a small set of generic example templates defined by sub-unit counts only): resolve each battalion's best available equipment from the X013 technology set, check legality with the certified DivisionLegalityValidator and compute full-strength stats with DivisionStatCalculator through the bridge.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Call the certified designer code only as reconstructed, byte-verified and unmodified packaging of baseline/v089/project bundles (frozen-designer rule); design stats it returns are the designer's exact outputs, while availability-at-date, ranking objective and search bounds are APPROXIMATED and named.",
+        "Equipment choice per battalion is APPROXIMATED (newest available model by source unlock); illegal templates are reported with the validator's issue codes, never repaired silently."
+      ],
+      "done_when": "Module, CLI, README section and regressions (a frozen division golden is reproduced through the CLI path; an unavailable sub-unit fails legality with its issue code) are committed with approx-tools CI passing; queue cursor advances to 28.",
+      "planner_note": "Planner flag (2026-11-30): this done condition asks that 'a frozen division golden is reproduced through the CLI path', but the division golden corpus is unrecoverable (HAR-2026-11-30-X014-LAND-GOLDENS, CLOSED_UNRECOVERABLE). The owner's re-scope authorization covered X014 only, so this done condition is unchanged. If the worker cannot meet it from repository evidence, it must stop with the blocker recorded per HUMAN_ESCALATION_POLICY.md and the planner's blocked-cursor rule applies; it must never regenerate a golden from the designer."
+    },
+    {
+      "id": "X017",
+      "track": "APPROXIMATION",
+      "title": "Best division templates for a target width at a date",
+      "objective": "Add tools/approx/division_designs.py and CLI `--tag <TAG> --date <D> --width W [--role infantry|armor|...] [--objective ...] [--top N] [--limit K]`: run the certified DivisionConstrainedGenerator and DivisionParetoPruner through the bridge over the sub-units and equipment available at the date, and list the top N templates under the named objective with exact stats.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Call the certified designer code only as reconstructed, byte-verified and unmodified packaging of baseline/v089/project bundles (frozen-designer rule); design stats it returns are the designer's exact outputs, while availability-at-date, ranking objective and search bounds are APPROXIMATED and named.",
+        "Search bounds, candidate equipment pools and the ranking objective are APPROXIMATED and printed; no combat-effectiveness claim is made without the combat simulator."
+      ],
+      "done_when": "Module, CLI, README section and regressions (every listed template passes legality and matches a direct stat call; width constraint honoured; bounded CI smoke run) are committed with approx-tools CI passing; queue cursor advances to 29."
+    },
+    {
+      "id": "X018",
+      "track": "APPROXIMATION",
+      "title": "Country-general Land force-design CLI (tanks plus divisions for a date)",
+      "objective": "Add tools/approx/land_force_design.py, the single country-general entry point `--tag <TAG> --date <D> [--width W] [--objective ...] [--format text|json|markdown]` combining X013, X015 and X017 into one report: technologies assumed, best tank designs per role, best division templates per role, and every UNRESOLVED/APPROXIMATED item aggregated.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Call the certified designer code only as reconstructed, byte-verified and unmodified packaging of baseline/v089/project bundles (frozen-designer rule); design stats it returns are the designer's exact outputs, while availability-at-date, ranking objective and search bounds are APPROXIMATED and named.",
+        "No country-specific defaults; the report states the date assumption and the research plan used."
+      ],
+      "done_when": "CLI, README section and regressions (report sections present for two different tags; JSON round-trips; aggregated unresolved list non-empty where inputs are unresolved) are committed with approx-tools CI passing; queue cursor advances to 30."
+    },
+    {
+      "id": "X027",
+      "track": "APPROXIMATION",
+      "title": "Land trust (fix 1/3): division and battalion stat aggregation against documented 1.19.2 formulas and game files",
+      "objective": "Add tools/approx/land_stat_check.py (and a CLI) that, for a small set of generic templates defined by sub-unit counts only and the equipment resolved by X016, recomputes battalion and division stats independently from the pinned game files (common/units/*.txt sub-unit definitions, common/units/equipment/*.txt equipment stats, common/defines/00_defines.lua) using the division aggregation rules as documented in baseline/v089/project/HOI4_1.19.2_Complete_Strategy_Compendium_bundle.zip (each rule cited by member and section, e.g. the documented highest-battalion influence on division armor/piercing), and compares every stat with DivisionStatCalculator through the bridge. Report agreement and every contradiction per stat, and record the TRUSTED or EXPERIMENTAL status of the Land-designer-derived tools (division_eval, division_designs, land_force_design; tank_designs only if checked) with written known limitations in tools/approx/README.md.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Call the certified designer code only as reconstructed, byte-verified and unmodified packaging of baseline/v089/project bundles (frozen-designer rule); design stats it returns are the designer's exact outputs, while availability-at-date, ranking objective and search bounds are APPROXIMATED and named.",
+        "Trusted-tool bar (ROADMAP.md): this is fix task 1/3 for the Land-designer-derived tools; a tool still contradicted by its reference after 3 fix tasks stays EXPERIMENTAL.",
+        "No golden regeneration and no golden expectations derived from the designer itself; no gameplay captures. An aggregation rule the compendium does not document is UNRESOLVED, never invented, and the stats it governs are reported unchecked.",
+        "Read-only check: nothing is fitted into or written back to the frozen Land Designer, certified v0.89, exact owners, evidence or audits."
+      ],
+      "done_when": "Check module, CLI, README trust status and regressions (battalion stats re-read from the pinned game files; each aggregation rule cites its compendium member; per-stat agreement or contradiction reported for at least two generic templates; UNRESOLVED rules listed) are committed with approx-tools CI passing; queue cursor advances by one."
     },
     {
       "id": "X025",

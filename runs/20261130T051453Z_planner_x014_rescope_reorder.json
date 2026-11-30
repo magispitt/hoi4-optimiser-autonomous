@@ -1,0 +1,64 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T05:11:20Z",
+  "run_finished_at": "2026-11-30T05:14:53Z",
+  "starting_commit": "c685ef40d6defab1c637ccd029b94b9b875ea8ab",
+  "precommit_head": "c685ef40d6defab1c637ccd029b94b9b875ea8ab",
+  "topic": "Planner: apply owner reprioritization for HAR-2026-11-30-X014-LAND-GOLDENS (re-scope X014, reorder non-Land work first, add Land trust task X027)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261130T051453Z_planner_x014_rescope_reorder.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head HOI4 repository validation",
+      "status": "PASS",
+      "environment": "GitHub Actions",
+      "details": "Only workflow run for exact SHA c685ef4; conclusion success."
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "queue invariants (cursor 25 unchanged; tasks[0:25] identical; every existing task kept, only X014 objective/required_semantics/done_when changed as authorized plus a rescope_record; planner_note added to X016/X019/X020/X021; X027 new; A013 last; key removed; 40 tasks)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "receipt JSON Schema validation against RUN_RECEIPT_SCHEMA.json",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "c685ef40d6defab1c637ccd029b94b9b875ea8ab",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "All workflow runs for exact starting HEAD c685ef4 completed success (HOI4 repository validation)."
+  },
+  "evidence_used": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json pending_owner_reprioritization (owner, 2026-11-30)",
+    "HUMAN_ACTION_REQUEST.json HAR-2026-11-30-X014-LAND-GOLDENS: owner_response question_2 AUTHORIZED re-scope and reorder; question_1 CLOSED_UNRECOVERABLE",
+    "AUTOMATION_PROVIDER.md: Scheduled task roles, order of precedence (pending owner reprioritization first), blocked-cursor rule",
+    "ROADMAP.md: Trusted-tool bar (three-fix budget, fix work at most one third)",
+    "baseline/v089/project/11_Air_Designer_v0.8_COMPLETE_SOURCE.txt and 15_Ship_Designer_v0.5_COMPLETE_SOURCE.txt: per-file SHA256 lines after every BEGIN FILE record (checked this run), so their bridges can be verified from their own bundles without X014",
+    "baseline/v089/project/PROJECT_SOURCE_MANIFEST.txt: bundle 03 sha256 f7f54213...6631 and bundle 04 sha256 df043826...5eed",
+    "baseline/v089/project/HOI4_1.19.2_Complete_Strategy_Compendium_bundle.zip: documents division armor/piercing highest-battalion influence (reference for X027)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker executes X019 (cursor 25): Air designs for a date, creating tools/approx/designer_bridge.py for bundles 11 and 04.",
+  "notes": "New order from cursor 25: X019, X020, X021, X022, X023, X024, X014 (re-scoped), X015, X016, X017, X018, X027, X025, X026, A013. Dependency reasoning: X019/X020 can build the bridge from their own per-file-hashed bundles plus bundle 04, needing no Land code or goldens; they go before X021-X024 because X021's done condition needs a designer IC value (met by an Air or Ship design) and X024 needs X020 ship designs; X022/X023 need only construction_plan and X021. X014 and X015-X018 depend on the Land Designer bridge; X027 (Land trust fix 1/3, as instructed) follows X018 and needs X016's equipment resolution; X025 needs land_force_design (X018) and all production stages; X026 needs X016/X017 templates and the Land Designer. X014 done condition re-scoped exactly as authorized (bundle-level sha256, retained Land Designer tests minus the two golden suites plus bundled example JSONs, goldens UNRESOLVED, Land-derived tools EXPERIMENTAL); the previous text is kept in rescope_record. No golden-suite task appended. No task deleted, no other done condition changed. Planner flag: X016's unchanged done condition requires reproducing a frozen division golden, whose corpus is unrecoverable; recorded as a planner_note on X016, not altered without owner permission. Positional 'queue cursor advances to N' text in unchanged done conditions is stale after reordering (as for A004-A013 earlier); cursor advances by exactly one per ATOMIC_HOURLY_DEVELOPMENT_POLICY.md. Fix tasks in the active approximation batch: X023 and X027 of 15 remaining, within one third. Remaining non-refill tasks 14 (<24): the top-up rule applies on the next planner run; this run made only the reprioritization commit as the precedence order requires.",
+  "automation_execution": {
+    "automation_id": "trig_01WSGzeErnP3qAhNzpWovbt7",
+    "run_id": "session_015GHZW2W4rBJYs2BsW7Fiad",
+    "scheduled_for": "2026-11-30T05:00:00Z",
+    "started_at": "2026-11-30T05:11:20Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-30/session_015GHZW2W4rBJYs2BsW7Fiad.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-30/session_015GHZW2W4rBJYs2BsW7Fiad.end.json"
+  }
+}
