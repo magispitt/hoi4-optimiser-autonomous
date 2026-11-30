@@ -59,6 +59,13 @@
       "sha256": "262c6f988025584fa06ee8f2a119085a8c773324a8cf0eca650e8f0af72bd67b",
       "finding": "Not the original ZIP (original sha256 4e6bf79f...8163). A reconstruction from bundle 03 plus the compiled data already in bundle 04; it does NOT contain goldens/tank_stats_1.19.2.json or goldens/division_stats_1.19.2.json. Question 1 therefore remains open.",
       "use": "May serve as the pip-installable packaging for the re-scoped X014 bridge, after its 76 files are re-verified against bundle 03 and its compiled data against bundle 04."
+    },
+    "standing_authorization": {
+      "date": "2026-11-30",
+      "granted_by": "owner, in the Claude chat session",
+      "scope": "Any current or future queued task whose done condition requires the unrecoverable Land Designer goldens (19 tank / 27 division cases).",
+      "permission": "The planner may re-scope that done condition to the nearest honest substitute available in the repository: the Land Designer's bundled example JSONs (e.g. examples/divisions/example_9_1_infantry_stats.json) reproduced through the tool path; a direct designer call; or the X027 documented-formula check. The affected outputs are labelled EXPERIMENTAL under the trusted-tool bar. The original done condition is kept as previous_done_when, and the authorization is cited.",
+      "never": "Never regenerate or invent golden expectations from the designer itself, and never call a substitute 'golden validation'."
     }
   },
   "closed_at": "2026-11-30T04:23:33Z"

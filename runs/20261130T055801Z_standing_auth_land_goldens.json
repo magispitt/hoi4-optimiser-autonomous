@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-11-30T05:57:31Z",
+  "run_finished_at": "2026-11-30T05:58:01Z",
+  "starting_commit": "097454b89848e99737db33e662b438c7e4ad4715",
+  "precommit_head": "097454b89848e99737db33e662b438c7e4ad4715",
+  "topic": "Owner standing authorization: re-scope golden-dependent Land done conditions; X016 re-scoped",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTOMATION_PROVIDER.md",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "HUMAN_ACTION_REQUEST.json",
+    "runs/20261130T055801Z_standing_auth_land_goldens.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head HOI4 repository validation",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "tools/validate_control_plane.py; queue JSON parse",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "097454b89848e99737db33e662b438c7e4ad4715",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation success for exact starting HEAD 097454b."
+  },
+  "evidence_used": [
+    "planner flag on X016 in AUTONOMOUS_ATOMIC_QUEUE.json (097454b)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker: chain from X019 (unchanged).",
+  "notes": "Owner approved in chat. X016 done condition now uses the bundled example division; previous_done_when kept. No other queued task depends on the Land goldens. No golden values created. Cursor unchanged (25); no pending flag left, so the worker is not paused.",
+  "automation_execution": {
+    "automation_id": "owner-session",
+    "run_id": "fallback-20261130T055731Z",
+    "scheduled_for": null,
+    "started_at": "2026-11-30T05:57:31Z",
+    "telemetry_start_path": "telemetry/attempts/2026-11-30/fallback-20261130T055731Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-11-30/fallback-20261130T055731Z.end.json"
+  }
+}

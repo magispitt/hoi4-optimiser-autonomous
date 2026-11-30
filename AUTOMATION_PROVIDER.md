@@ -40,6 +40,7 @@ Two scheduled tasks share this repository. They never run at the same minute, an
     - delete nothing, and change no done condition unless the owner has recorded that permission (in the request's `owner_response` or a pending owner reprioritization);
     - record the dependency reasoning in the receipt.
     If no independent work exists, the planner adds a top-up of independent tasks instead.
+  - **Unrecoverable Land goldens:** the owner has granted a standing authorization (`HUMAN_ACTION_REQUEST.json`, `owner_response.standing_authorization`). The planner re-scopes any done condition that needs the Land Designer goldens without asking again.
   - **Capture needs:** a task that turns out to need gameplay capture is re-scoped or reordered, never left blocking the cursor. The capture question goes to `CAPTURE_BACKLOG.json` (see `HUMAN_ESCALATION_POLICY.md`).
   - **Order of precedence:** a pending owner reprioritization comes first, then a blocked cursor, then a refill if `tasks[cursor]` is the refill task, then a top-up, then the timeline.
 - **Planner: usefulness-first ordering (owner decision 2026-11-29).** Refills order work across the exactness track and the planning-approximation track, using the ordering rule in `ROADMAP.md` ("Usefulness-first approximation track"). If `AUTONOMOUS_ATOMIC_QUEUE.json` contains `pending_owner_reprioritization`, the planner's next run makes that one queue-only commit before anything else:
