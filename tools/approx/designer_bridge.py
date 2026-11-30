@@ -18,15 +18,28 @@ Nothing here writes to or feeds back into certified v0.89, the frozen designers,
 owners, evidence or audits. Using a designer through this bridge is planning tooling, never
 exactness evidence.
 
-Bundles supported: ``air`` (11, Air Designer v0.8) and ``ship`` (15, Ship Designer v0.5, with its
-embedded frozen naval unlock index). Others fail closed until a task adds them.
+Bundles supported: ``air`` (11, Air Designer v0.8), ``ship`` (15, Ship Designer v0.5, with its
+embedded frozen naval unlock index) and ``land`` (03, Land Designer v0.14). Others fail closed until a
+task adds them.
+
+Land (bundle 03) differs: it embeds **no per-file hashes**, so it is verified only by its bundle-level
+sha256 in the manifest; its 76 ``BEGIN FILE`` records are written verbatim plus the single terminal
+newline the record format strips (terminal-newline identity with the lost original zip is not
+certifiable, see ``evidence/recovered_artifacts/README.md``). The designer's tests expect the *full*
+compiled data (with ``lossless`` blocks); bundle 04 is the compact form without them. The bridge
+compiles the pinned zip with the bundle's own compiler and fails closed unless the result, with
+``lossless`` removed, equals the verified bundle 04 exactly. The tank (19) and division (27) golden
+corpora are unrecoverable (HAR-2026-11-30-X014-LAND-GOLDENS): their suites are never run or
+regenerated and are reported UNRESOLVED.
 """
 from __future__ import annotations
 
 import hashlib
 import importlib
 import json
+import os
 import re
+import subprocess
 import sys
 import tempfile
 import zipfile
@@ -43,7 +56,23 @@ BUNDLES = {
     "ship": {"file": "15_Ship_Designer_v0.5_COMPLETE_SOURCE.txt", "package": "hoi4_ship_designer",
              "version": "0.5.0", "golden": "goldens/ship_stats_1.19.2.json",
              "unlocks": "reference/naval_designer_unlocks_1.19.2.json"},
+    "land": {"file": "03_Land_Designer_v0.14_COMPLETE_SOURCE.txt", "package": "hoi4_land_designer",
+             "version": "0.14.0", "format": "plain", "subdir": "HOI4_1.19.2_Land_Designer_v0.14",
+             "records": 76, "compiler_version": "1.0.3"},
 }
+LAND_FULL_REFERENCE = "reference/HOI4_1.19.2_compiled_game_data_full_v1.0.3.json"
+# the bundle's tests read the pinned game zip from the bundle author's absolute path
+LAND_AUTHOR_ZIP = Path("/mnt/data/HOI4 basic information.zip")
+LAND_GOLDEN_SUITES = {
+    "tests/test_tank_goldens.py": {"cases": 19, "corpus": "goldens/tank_stats_1.19.2.json"},
+    "tests/test_division_goldens.py": {"cases": 27, "corpus": "goldens/division_stats_1.19.2.json"},
+}
+# a test outside the two golden suites that loads the unrecoverable division golden corpus
+LAND_GOLDEN_DEPENDENT_TESTS = [
+    "tests/test_division_generator.py::DivisionGeneratorTests::"
+    "test_exact_modular_tank_profile_survives_generation_and_stat_calculation",
+]
+LAND_GOLDEN_HAR = "HAR-2026-11-30-X014-LAND-GOLDENS (CLOSED_UNRECOVERABLE)"
 SEP = b"=" * 100
 _RECORD = re.compile(rb"BEGIN FILE: (.+?)\nSHA256: ([0-9a-f]{64})\n" + SEP + rb"\n(.*?)" + SEP
                      + rb"\nEND FILE: \1\n", re.S)
@@ -100,6 +129,57 @@ def parse_records(data):
     return out
 
 
+_PLAIN_RECORD = re.compile(rb"\n" + SEP + rb"\nBEGIN FILE: (.+?)\n" + SEP + rb"\n(.*?)\n" + SEP
+                           + rb"\nEND FILE: \1\n" + SEP + rb"\n", re.S)
+
+
+def parse_plain_records(data, expected):
+    """[(path, None, bytes)] for a bundle without per-file hashes (bundle 03).
+
+    Integrity rests on the bundle-level manifest sha256 already checked by the caller. Each body is
+    the text between the separators plus the one terminal newline the record format strips."""
+    out = [(m.group(1).decode("utf-8"), None, m.group(2) + b"\n") for m in _PLAIN_RECORD.finditer(data)]
+    declared = data.count(b"BEGIN FILE: ")
+    if len(out) != declared or len(out) != expected:
+        raise DesignerBridgeError(f"parsed {len(out)} records; bundle declares {declared}, expected {expected}")
+    if len({p for p, _, _ in out}) != len(out):
+        raise DesignerBridgeError("duplicate record paths in bundle")
+    return out
+
+
+def _strip_lossless(compiled):
+    out = dict(compiled)
+    out["records"] = {k: [{f: v for f, v in r.items() if f != "lossless"} for r in recs]
+                      for k, recs in compiled["records"].items()}
+    return out
+
+
+def _land_full_reference(root, zip_path=None):
+    """Compile the pinned zip with the verified bundle's own compiler; require it to equal the
+    verified compact bundle 04 once ``lossless`` blocks are removed; write it where the tests expect."""
+    compact, creport = load_compiled(zip_path)
+    # bundle 04 records the author's source_path; compile from that path (verified byte-identical
+    # to the pinned zip) so the comparison is exact, provenance included
+    author_zip = ensure_land_author_zip()
+    code = ("import json,sys\nsys.path.insert(0, sys.argv[4])\nfrom hoi4_data_compiler import GameDataCompiler, __version__ as v\n"
+            "assert v == sys.argv[3], v\n"
+            "c = GameDataCompiler().compile(sys.argv[1]).to_dict()\n"
+            "open(sys.argv[2], 'w', encoding='utf-8').write(json.dumps(c, ensure_ascii=False))\n")
+    dest = root / LAND_FULL_REFERENCE
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    out = subprocess.run([sys.executable, "-I", "-c", code, author_zip, str(dest),
+                          BUNDLES["land"]["compiler_version"], str(root / "src")], cwd=root, capture_output=True,
+                         text=True, timeout=600)
+    if out.returncode != 0:
+        raise DesignerBridgeError(f"bundle compiler failed: {out.stderr[-500:]}")
+    full = json.loads(dest.read_text(encoding="utf-8"))
+    if _strip_lossless(full) != compact:
+        dest.unlink()
+        raise DesignerBridgeError("full compiled data without lossless blocks differs from bundle 04")
+    return {"full_reference": LAND_FULL_REFERENCE, "full_reference_sha256": _sha(dest.read_bytes()),
+            "equals_bundle04_without_lossless": True, "bundle04_sha256": creport["bundle_sha256"]}
+
+
 def reconstruct(kind):
     """Reconstruct bundle ``kind`` into a private temp dir; returns (root Path, report dict)."""
     if kind not in BUNDLES:
@@ -108,18 +188,24 @@ def reconstruct(kind):
         return _CACHE[("root", kind)]
     spec = BUNDLES[kind]
     data = verify_bundle_file(spec["file"])
-    records = parse_records(data)
-    root = Path(tempfile.mkdtemp(prefix=f"hoi4_bridge_{kind}_"))
+    plain = spec.get("format") == "plain"
+    records = parse_plain_records(data, spec["records"]) if plain else parse_records(data)
+    base = Path(tempfile.mkdtemp(prefix=f"hoi4_bridge_{kind}_"))
     for path, want, body in records:
         if path.startswith(("/", "\\")) or ".." in Path(path).parts:
             raise DesignerBridgeError(f"unsafe record path {path!r}")
-        dest = root / path
+        dest = base / path
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(body)
-        if _sha(dest.read_bytes()) != want:
-            raise DesignerBridgeError(f"{path}: reconstructed bytes do not match {want}")
+        if _sha(dest.read_bytes()) != (want or _sha(body)):
+            raise DesignerBridgeError(f"{path}: reconstructed bytes do not match")
+    root = base / spec["subdir"] if plain else base
     report = {"bundle": spec["file"], "bundle_sha256": _sha(data), "files_verified": len(records),
-              "root": str(root)}
+              "root": str(root),
+              "verification": "bundle-level sha256 only (no per-file hashes embedded)" if plain
+              else "bundle-level and per-file sha256"}
+    if kind == "land":
+        report.update(_land_full_reference(root))
     _CACHE[("root", kind)] = (root, report)
     return root, report
 
@@ -190,3 +276,111 @@ def ship_unlocks():
     if unlocks.get("source_set_sha256") != creport["source_set_sha256"]:
         raise DesignerBridgeError("naval unlock index source_set_sha256 differs from the compiled data")
     return unlocks
+
+
+def land_golden_status():
+    """The two Land golden suites: never run, never regenerated; UNRESOLVED."""
+    return [{"suite": suite, "cases": v["cases"], "corpus": v["corpus"], "status": "UNRESOLVED",
+             "value": f"corpus unrecoverable ({LAND_GOLDEN_HAR}); not run and not regenerated"}
+            for suite, v in LAND_GOLDEN_SUITES.items()] + [
+            {"test": t, "status": "UNRESOLVED", "value": "loads the unrecoverable division golden corpus; deselected"}
+            for t in LAND_GOLDEN_DEPENDENT_TESTS]
+
+
+def ensure_land_author_zip(path=LAND_AUTHOR_ZIP):
+    """The Land tests read the pinned zip at the bundle author's absolute path. Provide it as a
+    symlink when absent and writable; in every case require it to be byte-identical to the pinned zip."""
+    if not path.exists():
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.symlink_to(PINNED_ZIP.resolve())
+        except OSError as exc:
+            raise DesignerBridgeError(f"{path} missing and not creatable ({exc}); link it to {PINNED_ZIP}") from exc
+    if _sha(path.read_bytes()) != _sha(PINNED_ZIP.read_bytes()):
+        raise DesignerBridgeError(f"{path} is not byte-identical to the pinned zip")
+    return str(path)
+
+
+def run_land_tests(timeout=900):
+    """The Land Designer's own automated tests on the verified reconstruction, minus the two golden
+    suites and the golden-dependent test. Any failure fails closed."""
+    root, _ = reconstruct("land")
+    ensure_land_author_zip()
+    cmd = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"]
+    for suite in LAND_GOLDEN_SUITES:
+        cmd += ["--ignore", suite]
+    for t in LAND_GOLDEN_DEPENDENT_TESTS:
+        cmd += ["--deselect", t]
+    out = subprocess.run(cmd, cwd=root, env={"PYTHONPATH": str(root / "src"), "PATH": os.environ.get("PATH", "")},
+                         capture_output=True, text=True, timeout=timeout)
+    m = re.search(r"(\d+) passed(?:, (\d+) deselected)?", out.stdout)
+    if out.returncode != 0 or not m or re.search(r"\b(failed|error)", out.stdout.splitlines()[-1]):
+        raise DesignerBridgeError(f"Land Designer tests failed:\n{out.stdout[-2000:]}")
+    return {"passed": int(m.group(1)), "deselected": int(m.group(2) or 0),
+            "ignored_suites": sorted(LAND_GOLDEN_SUITES), "summary": out.stdout.strip().splitlines()[-1]}
+
+
+def _land_cli(root, *args):
+    out = subprocess.run([sys.executable, "-m", "hoi4_land_designer.cli", *args], cwd=root,
+                         env={"PYTHONPATH": str(root / "src"), "PATH": os.environ.get("PATH", "")},
+                         capture_output=True, text=True, timeout=600)
+    if out.returncode != 0:
+        raise DesignerBridgeError(f"land CLI {args[0]} exited {out.returncode}: {out.stderr[-500:]}")
+    return out.stdout
+
+
+def land_examples():
+    """Run the bundled example JSONs through the designer CLI. The 9/1 infantry stat example must
+    reproduce exactly; every legality example must be legal; generation examples must emit designs."""
+    root, _ = reconstruct("land")
+    ref = LAND_FULL_REFERENCE
+    ex = "examples/divisions/"
+    got = json.loads(_land_cli(root, "calculate-division", ref, ex + "example_9_1_infantry_template.json"))
+    want = json.loads((root / ex / "example_9_1_infantry_stats.json").read_text(encoding="utf-8"))
+    results = {"example_9_1_infantry_stats": got == want}
+    legal = json.loads(_land_cli(root, "validate-division", ref, ex + "example_9_1_infantry_template.json",
+                                 "--context-json", ex + "example_division_legality_context.json"))
+    results["example_9_1_infantry_legal"] = legal.get("is_legal") is True
+    tank = json.loads(_land_cli(root, "validate-tank", ref, "examples/example_medium_tank_design.json",
+                                "examples/example_medium_tank_context.json"))
+    results["example_medium_tank_legal"] = tank.get("is_legal") is True
+    stats = json.loads(_land_cli(root, "calculate-tank", ref, "examples/example_medium_tank_design.json",
+                                 "examples/example_medium_tank_context.json"))
+    results["example_medium_tank_stats"] = stats.get("design_id") == tank.get("design_id") and bool(stats.get("stats"))
+    gen = _land_cli(root, "generate-pareto-tanks", ref, "examples/example_medium_tank_generation_context.json",
+                    "examples/example_medium_tank_generation_request.json").splitlines()
+    results["example_medium_tank_generation"] = len(gen) > 0
+    dgen = _land_cli(root, "generate-pareto-divisions", ref, "examples/division_generation/legality_context.json",
+                     "examples/division_generation/division_context.json",
+                     "examples/division_generation/request_small_infantry.json").splitlines()
+    results["example_small_infantry_generation"] = len(dgen) > 0
+    failed = [k for k, v in results.items() if not v]
+    if failed:
+        raise DesignerBridgeError(f"Land example(s) failed through the bridge: {failed}")
+    return results
+
+
+def main(argv=None):
+    import argparse
+    ap = argparse.ArgumentParser(description="Verify a certified designer bundle through the bridge (PLANNING_APPROXIMATION tooling).")
+    ap.add_argument("--verify", choices=sorted(BUNDLES), required=True)
+    ap.add_argument("--run-tests", action="store_true", help="land: also run the bundle's own tests minus the golden suites")
+    args = ap.parse_args(argv)
+    try:
+        _, report = load_designer(args.verify)
+        report = {k: v for k, v in report.items() if k != "root"}
+        if args.verify == "land":
+            report["examples"] = land_examples()
+            report["goldens"] = land_golden_status()
+            if args.run_tests:
+                report["bundle_tests"] = run_land_tests()
+        print(json.dumps({"status": "VERIFIED", "classification": "PLANNING_APPROXIMATION",
+                          "exactness_evidence": False, **report}, indent=2))
+        return 0
+    except DesignerBridgeError as exc:
+        print(json.dumps({"status": "FAILED_CLOSED", "error": str(exc)}, indent=2))
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

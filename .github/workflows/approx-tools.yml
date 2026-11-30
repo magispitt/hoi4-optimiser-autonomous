@@ -24,6 +24,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install --disable-pip-version-check pytest
+      - name: Link pinned zip at the Land Designer bundle's author path (byte-identity checked by the bridge)
+        run: |
+          sudo mkdir -p /mnt/data
+          sudo ln -sf "$GITHUB_WORKSPACE/baseline/v089/project/HOI4 basic information.zip" "/mnt/data/HOI4 basic information.zip"
       - name: Run approximation-tool regressions against pinned game files
         run: python -m pytest -q tools/approx/tests
       - name: Focus index smoke run (PLANNING_APPROXIMATION)
@@ -63,3 +67,5 @@ jobs:
       - name: Production plan allocation search smoke run (PLANNING_APPROXIMATION)
         run: |
           python -m tools.approx.production_plan --tag ROM --war-date 1939.9.1 --optimise weighted_units --candidates infantry_equipment_1 artillery_equipment_1 --naval-candidates ship_hull_light_2 --grid-step 0.25 --construction-policy none
+      - name: Land Designer bridge smoke run (PLANNING_APPROXIMATION; goldens UNRESOLVED)
+        run: python -m tools.approx.designer_bridge --verify land

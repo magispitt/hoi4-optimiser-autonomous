@@ -50,8 +50,9 @@ def test_tampered_record_fails_closed():
 
 
 def test_unsupported_bundle_fails_closed():
-    with pytest.raises(br.DesignerBridgeError):
-        br.reconstruct("land")
+    # land became supported in X014 (byte-verified bundle 03); any other kind still fails closed
+    with pytest.raises(br.DesignerBridgeError, match="no verified bridge"):
+        br.reconstruct("land_combat_simulator")
 
 
 def test_compiled_data_provenance_matches_pinned_zip(compiled):
