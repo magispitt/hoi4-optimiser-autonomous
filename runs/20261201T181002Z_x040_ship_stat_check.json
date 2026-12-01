@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-01T18:06:01Z",
+  "run_finished_at": "2026-12-01T18:10:02Z",
+  "starting_commit": "917e6c935775d691650b222ef9e5ce294ac4ca6e",
+  "precommit_head": "917e6c935775d691650b222ef9e5ce294ac4ca6e",
+  "topic": "X040: Ship trust (fix 1/3) - tools/approx/ship_stat_check.py re-reads ship hulls (with parent chain and archetype) and ship modules from the pinned game files and checks the certified Ship Designer v0.5 through the bridge against direct hull fields and the compendium-documented rules (light battery progression 1.10, second Torpedo II and 1936 template values 1.11); IC composition and stacking shown as APPROXIMATED candidates only (PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "tools/approx/ship_stat_check.py",
+    "tools/approx/tests/test_ship_stat_check.py",
+    "tools/approx/README.md",
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261201T181002Z_x040_ship_stat_check.json"
+  ],
+  "tests": [
+    {"name": "exact-SHA CI for starting commit 917e6c9: HOI4 repository validation (run 46700727172)", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "pytest tools/approx/tests/test_ship_stat_check.py test_ship_designs.py (23 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "CI smoke step command run locally: python -m tools.approx.ship_stat_check, exit 0", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "yaml.safe_load of .github/workflows/approx-tools.yml", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "tests_not_run": ["full tools/approx/tests suite locally (left to exact-SHA CI)"],
+  "ci_observation": {"checked_head": "917e6c935775d691650b222ef9e5ce294ac4ca6e", "status": "PASS", "details": "Starting HEAD: HOI4 repository validation success (docs-only commit; approximation tools not triggered). Exact-SHA CI of this commit pending at write time."},
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (read-only): common/units/equipment/ship_hull_*.txt, common/units/equipment/modules/00_ship_modules.txt",
+    "baseline/v089/project/HOI4_1.19.2_Complete_Strategy_Compendium_bundle.zip member HOI4_1.19.2_Complete_Strategy_Compendium.md sections 1.10, 1.11",
+    "certified Ship Designer v0.5 via tools/approx/designer_bridge (byte-verified, unmodified)"
+  ],
+  "regressions": [
+    "hull/module values re-read from the game files (ship_hull_light_2 own and inherited fields, ship_hull_submarine_2 reliability 0.70, ship_torpedo_2, light_ship_engine_2, light battery tiers)",
+    "every cited compendium quote and template heading exists in the member",
+    "four designs checked; 54 of 55 direct fields, 7 light-battery checks and the second-torpedo rule AGREE",
+    "submarine hull reliability (designer 0.0, game file 0.70) is the only contradiction item",
+    "all four template ICs outside cited precision; each equals hull IC x (1 + engine factor) + module IC exactly, while the designer equals (hull + module IC) x (1 + factor)",
+    "IC composition, stacking, add_average_stats, inheritance order, speed-penalty size and modifiers listed UNRESOLVED",
+    "a synthetic direct-field mismatch is reported as CONTRADICTION",
+    "CLI JSON round trip and fail-closed exit 2 on an unknown case"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "tasks[52] X041: construction planner trust (fix 3/3).",
+  "notes": "Result: 62/63 checks AGREE; the certified Ship Designer drops ship_hull_submarine_2 reliability (0.0 vs game file 0.70), and its whole-design engine IC factor disagrees with all four compendium template ICs (4-7% higher), which the hull-only composition reproduces exactly (IC composition UNRESOLVED). ship_designs stays EXPERIMENTAL (fix 1/3 done) with these limitations in tools/approx/README.md. Nothing written to the frozen designer, certified v0.89, exact owners, evidence or audits; country-general; no gameplay captures. Queue cursor 51 -> 52.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZW2CZ9RrP7aCry9U4Bq",
+    "scheduled_for": "2026-12-01T18:00:00Z",
+    "started_at": "2026-12-01T18:06:01Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-01/session_015GHZW2CZ9RrP7aCry9U4Bq.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-01/session_015GHZW2CZ9RrP7aCry9U4Bq.end.json"
+  }
+}
