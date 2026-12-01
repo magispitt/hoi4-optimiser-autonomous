@@ -266,6 +266,104 @@ def resolve_speed_modifiers(zf, ideas, technologies, user_bonus=None):
     return {"multipliers": mult, "contributions": contributions, "unresolved": unresolved}
 
 
+# ---------------------------------------------------------------- per-building contributors (X041, fix 3/3)
+
+BUILDINGS_FILE = "common/buildings/00_buildings.txt"
+STATES_DIR = "history/states/"
+DEFINES_FILE = "common/defines/00_defines.lua"
+INFRA_DEFINE = "INFRA_MAX_CONSTRUCTION_COST_EFFECT"
+
+
+def building_speed_contributions(zf, idea_ids, technologies, building):
+    """``production_speed_buildings_factor`` and ``production_speed_<building>_factor`` of the given
+    (observed) ideas and technologies, each traced to file:line. Any building type, not only CIV/MIL.
+    Returns (contributions, unresolved)."""
+    idea_rows = _idea_blocks(zf, set(idea_ids))
+    tech_rows = _tech_blocks(zf, set(technologies))
+    rows = [("idea", i) + idea_rows[i] for i in idea_ids if i in idea_rows]
+    rows += [("technology", t) + tech_rows[t] for t in technologies if t in tech_rows]
+    unresolved = []
+    missing = sorted(set(i for i in idea_ids if i not in idea_rows) | set(t for t in technologies if t not in tech_rows))
+    if missing:
+        unresolved.append(tagged(missing, "UNRESOLVED", "ideas/technologies with no source row"))
+    out = []
+    for kind, sid, src, mods in rows:
+        for e in mods:
+            m = SPEED_KEY.match(e["key"])
+            if not m or m.group(1) not in (GENERIC_SPEED, building):
+                continue
+            try:
+                v = float(e["value"])
+            except ValueError:
+                unresolved.append(tagged({"source": sid, "key": e["key"], "value": e["value"]}, "UNRESOLVED",
+                                         f"{src}: non-numeric value"))
+                continue
+            out.append(tagged(v, "SOURCE_DERIVED", f"{src} {kind} {sid}.{e['key']}") | {"source": sid, "key": e["key"]})
+    return out, unresolved
+
+
+def read_building_flags(zf):
+    """{building: {'infrastructure_construction_effect', 'state_max', 'province_max', 'line'}} from 00_buildings.txt."""
+    root, _ = parse_text(read_member(zf, BUILDINGS_FILE))
+    out = {}
+    for top in entries(root, "buildings"):
+        if not isinstance(top["value"], list):
+            continue
+        for b in top["value"]:
+            if not (b["key"] and isinstance(b["value"], list)):
+                continue
+            cap = next((e["value"] for e in b["value"] if e["key"] == "level_cap" and isinstance(e["value"], list)), [])
+            capv = {e["key"]: e["value"] for e in cap if isinstance(e["value"], str)}
+            out[b["key"]] = {"infrastructure_construction_effect": any(
+                e["key"] == "infrastructure_construction_effect" and e["value"] == "yes" for e in b["value"]),
+                "state_max": _float_or_none(capv.get("state_max")), "province_max": _float_or_none(capv.get("province_max")),
+                "line": f"{BUILDINGS_FILE}:{b['line']}"}
+    return out
+
+
+def _float_or_none(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def read_infra_define(zf):
+    for i, line in enumerate(read_member(zf, DEFINES_FILE).splitlines(), 1):
+        m = re.search(rf"\b{INFRA_DEFINE}\s*=\s*([0-9.]+)", line)
+        if m:
+            return float(m.group(1)), f"{DEFINES_FILE}:{i}"
+    return None, None
+
+
+def read_state_infrastructure(zf):
+    """{state id: {'file', 'provinces', 'infrastructure'}} from history/states: the undated ``buildings``
+    infrastructure level (game start; later construction is not observed here)."""
+    out = {}
+    for name in sorted(n for n in zf.namelist() if n.startswith(STATES_DIR) and n.endswith(".txt")):
+        root, _ = parse_text(read_member(zf, name))
+        for st in entries(root, "state"):
+            if not isinstance(st["value"], list):
+                continue
+            sid = next((e["value"] for e in st["value"] if e["key"] == "id" and isinstance(e["value"], str)), None)
+            provs = next((e["value"] for e in st["value"] if e["key"] == "provinces"), None)
+            hist = next((e["value"] for e in st["value"] if e["key"] == "history" and isinstance(e["value"], list)), [])
+            infra = None
+            for b in hist:
+                if b["key"] == "buildings" and isinstance(b["value"], list):
+                    for e in b["value"]:
+                        if e["key"] == "infrastructure" and isinstance(e["value"], str):
+                            infra = _float_or_none(e["value"])
+            plist = []
+            if isinstance(provs, list):
+                plist = [int(p["value"]) for p in provs if isinstance(p.get("value"), str) and p["value"].isdigit()]
+            elif isinstance(provs, str):
+                plist = [int(x) for x in provs.split() if x.isdigit()]
+            if sid and sid.isdigit():
+                out[int(sid)] = {"file": f"{name}:{st['line']}", "provinces": plist, "infrastructure": infra}
+    return out
+
+
 # ---------------------------------------------------------------- inputs from source
 
 def economy_law_consumer_goods(zf, law_id):

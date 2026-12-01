@@ -23,7 +23,14 @@ Checks (each reports PASS or CONTRADICTION; nothing is hidden):
   4. cost: for the building types the plan builds, ``unit_cost`` equals the source ``base_cost``;
   5. speed: the plan's daily line output (active x output per factory) against the observed
      ``speed``; the ratio speed / (active x NProduction.BASE_FACTORY_SPEED) is the implied
-     construction-speed multiplier that the plan does not apply.
+     construction-speed multiplier that the plan does not apply;
+  6. speed_contributors (X041, fix 3/3): the source-resolvable contributors for each observed line -
+     ``production_speed_buildings_factor`` / ``production_speed_<building>_factor`` of the 26 active
+     ideas and the completed technologies of the accepted pre-turn snapshot (file:line), the state
+     infrastructure construction effect (``INFRA_MAX_CONSTRUCTION_COST_EFFECT``, the building's
+     ``infrastructure_construction_effect`` flag, the infrastructure ``state_max`` and the state's
+     history infrastructure level) and the snapshot's state dynamic modifiers - combined under two
+     APPROXIMATED stacking candidates, with the per-line residual ratio observed / predicted.
 
 CLI:
   python -m tools.approx.construction_check [--format text|json|markdown]
@@ -37,12 +44,15 @@ from decimal import Decimal
 from pathlib import Path
 
 from tools.approx.clausewitz import REPO_ROOT, open_pinned
+from tools.approx import construction_plan as cplan
 from tools.approx.construction_plan import CIV, MIL
 from tools.approx.construction_table import ConstructionTableError, build_table
 
 CLASSIFICATION = "PLANNING_APPROXIMATION"
 EVIDENCE_PATH = REPO_ROOT / "working" / "v090" / "save_state_evidence" / "V090_EXISTING_EVIDENCE_FREEZE_1.19.2.json"
 PLAN_BUILDINGS = (CIV, MIL)
+SNAPSHOT_PATH = REPO_ROOT / "working" / "v090" / "preturn_modifier_state" / "V090_ENG_1940_03_08_24_PRETURN_MODIFIER_STATE.json"
+RESIDUAL_TOL = Decimal("0.005")
 
 
 class CheckError(ValueError):
@@ -194,7 +204,106 @@ def check_speed(boundaries, base_speed, powered_speed):
                     "or a different output-per-factory mapping"}
 
 
-def build_check(zf, evidence_path=None):
+def load_snapshot(path=None):
+    """Active idea ids, completed technologies and state dynamic modifiers of the accepted pre-turn snapshot."""
+    p = Path(path or SNAPSHOT_PATH)
+    try:
+        s = json.loads(p.read_text(encoding="utf-8"))
+        ideas = list(s["ideas_laws_national_spirits"]["active_idea_ids"]["value"])
+        techs = list(s["technology"]["completed_technologies"]["value"])
+        dyn = s["dynamic_conditional_state"]["state_dynamic_modifiers"]
+        targeted = s["dynamic_conditional_state"]["state_active_targeted_modifiers"]
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise CheckError(f"cannot read pre-turn snapshot {p}: {exc}") from exc
+    techs = [x if isinstance(x, str) else (x or {}).get("id") for x in techs]
+    if any(not isinstance(x, str) for x in ideas + techs):
+        raise CheckError("pre-turn snapshot has a non-string idea or technology id")
+    return {"path": str(p.relative_to(REPO_ROOT)) if p.is_relative_to(REPO_ROOT) else str(p),
+            "fingerprint": s.get("snapshot_fingerprint"), "ideas": ideas, "technologies": techs,
+            "state_dynamic_modifiers": dyn, "state_active_targeted_modifiers_presence": targeted.get("presence")}
+
+
+def _state_of(location, building, flags, states):
+    """Line location -> state id. Province-capped buildings carry a province id, state-capped ones a
+    state id (APPROXIMATED reading of the save ``location`` field)."""
+    f = flags.get(building) or {}
+    if f.get("province_max") is not None:
+        hit = [sid for sid, st in states.items() if location in st["provinces"]]
+        return (hit[0], "province id -> history/states provinces") if len(hit) == 1 else (None, "province not in one state")
+    if f.get("state_max") is not None:
+        return (location, "state id") if location in states else (None, "state id not in history/states")
+    return None, "building has no level_cap state_max/province_max"
+
+
+def check_speed_contributors(zf, boundaries, base_speed, snapshot_path=None):
+    snap = load_snapshot(snapshot_path)
+    flags = cplan.read_building_flags(zf)
+    states = cplan.read_state_infrastructure(zf)
+    infra_effect, infra_src = cplan.read_infra_define(zf)
+    infra_max = (flags.get("infrastructure") or {}).get("state_max")
+    dyn = snap["state_dynamic_modifiers"].get("value") if isinstance(snap["state_dynamic_modifiers"], dict) else None
+    lines, seen, unresolved = [], set(), []
+    for b in boundaries:
+        for ln in b["lines"]:
+            n = ln["active_factories"]
+            if n <= 0 or ln["line_id"] in seen:
+                continue
+            seen.add(ln["line_id"])
+            bid = ln["building_id"]
+            contribs, unr = cplan.building_speed_contributions(zf, snap["ideas"], snap["technologies"], bid)
+            unresolved += unr
+            idea_sum = sum(c["value"] for c in contribs if c["note"].split(" ")[1] == "idea")
+            tech_sum = sum(c["value"] for c in contribs if c["note"].split(" ")[1] == "technology")
+            sid, how = _state_of(ln["location"], bid, flags, states)
+            infra = None
+            if (flags.get(bid) or {}).get("infrastructure_construction_effect") and sid is not None \
+                    and infra_effect is not None and infra_max and states[sid]["infrastructure"] is not None:
+                level = states[sid]["infrastructure"]
+                infra = tagged(infra_effect * level / infra_max, "APPROXIMATED",
+                               f"{infra_src} {cplan.INFRA_DEFINE}={infra_effect} x state {sid} history infrastructure "
+                               f"{level:g} ({states[sid]['file']}) / infrastructure state_max {infra_max:g}: linear "
+                               "scaling and start-of-game level assumed (later construction not observed)")
+            factor = Decimal(str(round(idea_sum + tech_sum, 10)))
+            observed = _dec(ln["speed"])
+            base_out = Decimal(n) * _dec(base_speed)
+            cands = {}
+            iv = Decimal(str(infra["value"])) if infra else Decimal(0)
+            for name, mult in (("multiplicative", (1 + factor) * (1 + iv)), ("additive", 1 + factor + iv)):
+                pred = base_out * mult
+                ratio = observed / pred
+                cands[name] = {"multiplier": float(mult), "predicted_speed": float(pred),
+                               "residual_ratio": float(round(ratio, 6)),
+                               "result": "AGREE" if abs(ratio - 1) <= RESIDUAL_TOL else "CONTRADICTION"}
+            lines.append({"line_id": ln["line_id"], "building_id": bid, "location": ln["location"],
+                          "state": tagged(sid, "APPROXIMATED", how), "active_factories": n,
+                          "observed_speed": ln["speed"], "base_output": float(base_out),
+                          "contributions": contribs,
+                          "idea_factor_sum": tagged(round(idea_sum, 10), "SOURCE_DERIVED", "active ideas of the snapshot"),
+                          "technology_factor_sum": tagged(round(tech_sum, 10), "SOURCE_DERIVED",
+                                                          "completed technologies of the snapshot"),
+                          "infrastructure_effect": infra if infra else tagged(None, "UNRESOLVED", how),
+                          "state_dynamic_modifiers": tagged(dyn, "SOURCE_DERIVED" if dyn == [] else "UNRESOLVED",
+                                                            "snapshot global states[*].dynamic_modifier"),
+                          "candidates": tagged(cands, "APPROXIMATED", "stacking of the contributors is not documented")})
+    worst = [c["result"] for ln in lines for c in ln["candidates"]["value"].values()]
+    agree_any = all(any(c["result"] == "AGREE" for c in ln["candidates"]["value"].values()) for ln in lines)
+    return {"result": "PASS" if lines and agree_any else "CONTRADICTION",
+            "snapshot": {"path": snap["path"], "fingerprint": snap["fingerprint"],
+                         "active_ideas": len(snap["ideas"]), "completed_technologies": len(snap["technologies"])},
+            "lines": lines, "candidate_results": worst,
+            "unresolved": [tagged(x, "UNRESOLVED") for x in (
+                "stacking of idea/technology factors with the infrastructure effect (multiplicative or additive)",
+                "infrastructure effect curve between 0 and state_max (linear assumed) and the 1940 infrastructure "
+                "level of each state (history start level used)",
+                "state_active_targeted_modifiers: snapshot presence "
+                f"{snap['state_active_targeted_modifiers_presence']} (semantics unresolved; not applied)",
+                "country leader, adviser and MIO traits, cic_construction_boost_factor and scripted/conditional "
+                "construction modifiers: not applied",
+            )] + unresolved,
+            "note": "read-only check: contributors re-read from source and the snapshot; nothing is fitted"}
+
+
+def build_check(zf, evidence_path=None, snapshot_path=None):
     ev = load_evidence(evidence_path)
     try:
         table = build_table(zf)
@@ -225,6 +334,7 @@ def build_check(zf, evidence_path=None):
         "cost": check_cost(bs, base_costs),
         "speed": check_speed(bs, base, powered),
     }
+    contributors = check_speed_contributors(zf, bs, base, snapshot_path)
     contradicted = [k for k, v in checks.items() if v["result"] != "PASS"]
     not_modelled = sorted({ln["building_id"] for b in bs for ln in b["lines"]} - set(PLAN_BUILDINGS))
     return {
@@ -236,6 +346,7 @@ def build_check(zf, evidence_path=None):
                      "boundaries": [{"key": b["key"], "label": b["label"], "date": b["date"]} for b in bs],
                      "use": "read-only check; nothing is fitted into exact owners"},
         "checks": checks,
+        "speed_contributors": contributors,
         "not_modelled_buildings": tagged(not_modelled, "UNRESOLVED",
                                          "building types in the evidence that construction_plan does not build"),
         "contradicted_checks": contradicted,
@@ -267,6 +378,16 @@ def render_text(rep):
     for r in s["per_line"]:
         L.append(f"    line {r['line_id']} {r['building_id']}: observed {r['observed_speed']} vs plan "
                  f"{r['plan_daily_output']}; implied multiplier {r['implied_multiplier']['value']} [APPROXIMATED]")
+    sc = rep["speed_contributors"]
+    L.append(f"  speed contributors (fix 3/3): {sc['result']} (snapshot {sc['snapshot']['active_ideas']} ideas, "
+             f"{sc['snapshot']['completed_technologies']} technologies)")
+    for ln in sc["lines"]:
+        iv = ln["infrastructure_effect"]["value"]
+        c = ln["candidates"]["value"]
+        L.append(f"    line {ln['line_id']} {ln['building_id']} (state {ln['state']['value']}): ideas "
+                 f"+{ln['idea_factor_sum']['value']}, technologies +{ln['technology_factor_sum']['value']}, "
+                 f"infrastructure +{iv} -> residual x{c['multiplicative']['residual_ratio']} (multiplicative), "
+                 f"x{c['additive']['residual_ratio']} (additive) [APPROXIMATED]")
     L.append(f"  trust status: {rep['trust_status']} — {rep['trust_note']}")
     return "\n".join(L)
 

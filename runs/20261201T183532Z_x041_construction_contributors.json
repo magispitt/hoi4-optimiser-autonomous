@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-01T18:06:01Z",
+  "run_finished_at": "2026-12-01T18:35:32Z",
+  "starting_commit": "917e6c935775d691650b222ef9e5ce294ac4ca6e",
+  "precommit_head": "7c09905384da00cc1ab5bd2f1756553d0173025c",
+  "topic": "X041: Construction planner trust (fix 3/3) - construction_check speed_contributors re-read per observed line the production_speed_buildings_factor / production_speed_<building>_factor of the accepted pre-turn snapshot's 26 active ideas and completed technologies (file:line), the infrastructure construction effect (INFRA_MAX_CONSTRUCTION_COST_EFFECT, infrastructure_construction_effect flag, infrastructure state_max, state history infrastructure) and the snapshot's state dynamic modifiers; multiplicative/additive stacking candidates with per-line residual (PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "tools/approx/construction_plan.py",
+    "tools/approx/construction_check.py",
+    "tools/approx/tests/test_construction_contributors.py",
+    "tools/approx/README.md",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261201T183532Z_x041_construction_contributors.json"
+  ],
+  "tests": [
+    {"name": "exact-SHA CI for previous chain commit 7c09905 (X040): HOI4 repository validation, HOI4 approximation tools", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "pytest tools/approx/tests/test_construction_contributors.py test_construction_check.py test_construction_speed.py test_construction_plan.py (39 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "CI smoke step command run locally: python -m tools.approx.construction_check, exit 0", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "tests_not_run": ["full tools/approx/tests suite locally (left to exact-SHA CI)"],
+  "ci_observation": {"checked_head": "7c09905384da00cc1ab5bd2f1756553d0173025c", "status": "PASS", "details": "X040 commit exact-SHA CI checked before this commit. Exact-SHA CI of this commit pending at write time."},
+  "evidence_used": [
+    "working/v090/preturn_modifier_state/V090_ENG_1940_03_08_24_PRETURN_MODIFIER_STATE.json (accepted input, read only): 26 active idea ids, completed technologies, state dynamic modifiers",
+    "working/v090/save_state_evidence/V090_EXISTING_EVIDENCE_FREEZE_1.19.2.json (read only): construction lines",
+    "baseline/v089/project/HOI4 basic information.zip (read-only): common/ideas, common/technologies, common/buildings/00_buildings.txt, common/defines/00_defines.lua, history/states"
+  ],
+  "regressions": [
+    "contributors re-read from raw source text: partial_economic_mobilisation, export_focus, construction1-3, ENG_fortify_the_empire_1 coastal-bunker factor (land bunker factor not applied to coastal bunkers)",
+    "INFRA_MAX_CONSTRUCTION_COST_EFFECT = 1, infrastructure_construction_effect flags, infrastructure state_max 5, London infra 5 and Suez infra 3 re-read; line 2696 -> state 126, lines 3136/3137 -> state 446",
+    "residual ratios recomputed from the frozen evidence for both stacking candidates (multiplicative x1.328125 arms factory, x1.25 coastal bunker)",
+    "speed stays CONTRADICTED; trust status EXPERIMENTAL; unresolved causes listed",
+    "malformed snapshot fails closed; CLI text and JSON report the contributors"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "tasks[53] X042: research scheduler trust (fix 2/3), check against observed research in the frozen evidence.",
+  "notes": "Final status: construction_plan stays EXPERIMENTAL after 3 fix tasks; implied multiplier over BASE_FACTORY_SPEED falls from x4.25/x3.1 to residual x1.328 (arms factory) / x1.25 (coastal bunkers) with multiplicative stacking; no further fix tasks are queued for it. Infrastructure effect is APPROXIMATED (linear curve, 1936 history level). Nothing fitted into exact owners; nothing written to certified v0.89, frozen designers, evidence or audits; country-general (no tag hard-coded; the UK snapshot is the queue's accepted input). Queue cursor 52 -> 53.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZW2CZ9RrP7aCry9U4Bq",
+    "scheduled_for": "2026-12-01T18:00:00Z",
+    "started_at": "2026-12-01T18:06:01Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-01/session_015GHZW2CZ9RrP7aCry9U4Bq.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-01/session_015GHZW2CZ9RrP7aCry9U4Bq.end.json"
+  }
+}
