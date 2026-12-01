@@ -1,0 +1,53 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-01T16:05:51Z",
+  "run_finished_at": "2026-12-01T16:11:01Z",
+  "starting_commit": "09847a0e0be6fb66afb230d6516b8531c8aed413",
+  "precommit_head": "09847a0e0be6fb66afb230d6516b8531c8aed413",
+  "topic": "X039: Air trust (fix 1/3) - tools/approx/air_stat_check.py re-reads airframes (with archetype) and plane modules from the pinned game files and checks the certified Air Designer v0.8 through the bridge against direct airframe fields and the compendium-documented rules (small airframe generation table 2.7, drop tank/internal fuel range 2.12, excess-thrust agility 2.8 with THRUST_WEIGHT_AGILITY_FACTOR, fighter template values 2.10); stacking shown as APPROXIMATED candidate only (PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "tools/approx/air_stat_check.py",
+    "tools/approx/tests/test_air_stat_check.py",
+    "tools/approx/README.md",
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261201T161101Z_x039_air_stat_check.json"
+  ],
+  "tests": [
+    {"name": "exact-SHA CI for starting commit 09847a0: HOI4 repository validation, HOI4 approximation tools", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "pytest tools/approx/tests/test_air_stat_check.py test_air_designs.py test_land_stat_check.py (32 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "CI smoke step command run locally: python -m tools.approx.air_stat_check, exit 0", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "yaml.safe_load of .github/workflows/approx-tools.yml", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "tests_not_run": ["full tools/approx/tests suite locally (left to exact-SHA CI)"],
+  "ci_observation": {"checked_head": "09847a0e0be6fb66afb230d6516b8531c8aed413", "status": "PASS", "details": "Starting HEAD: HOI4 repository validation and HOI4 approximation tools success. Exact-SHA CI of this commit pending at write time."},
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (read-only): common/units/equipment/*.txt, common/units/equipment/modules/00_plane_modules.txt, common/defines/00_defines.lua",
+    "baseline/v089/project/HOI4_1.19.2_Complete_Strategy_Compendium_bundle.zip member HOI4_1.19.2_Complete_Strategy_Compendium.md sections 2.7, 2.8, 2.10, 2.12",
+    "certified Air Designer v0.8 via tools/approx/designer_bridge (byte-verified, unmodified)"
+  ],
+  "regressions": [
+    "airframe/module values and the define re-read from the game files (small_plane_airframe_1, drop_tanks, fuel_tanks_small, engine_2_1x, THRUST_WEIGHT_AGILITY_FACTOR=0.5)",
+    "every cited compendium quote/table row/template value exists in the member",
+    "six designs checked; 35 direct fields AGREE; 25 generation values, 5 range-module checks and 9 template values AGREE",
+    "excess-thrust agility check reports CONTRADICTION (surplus 5 vs 0, designer agility 40 vs 40) and is the only contradiction item",
+    "stacking, inheritance, thrust-bonus size, mission stats and modifiers listed UNRESOLVED",
+    "a synthetic direct-field mismatch is reported as CONTRADICTION",
+    "CLI JSON round trip and fail-closed exit 2 on an unknown case"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "tasks[51] X040: ship design stats against the game files (ship trust fix 1/3).",
+  "notes": "Result: 65/66 checks AGREE; the certified Air Designer does not apply the documented excess-thrust agility bonus, so designer_bridge/air_designs stays EXPERIMENTAL (fix 1/3 done) with this limitation written in tools/approx/README.md. Nothing written to the frozen designer, certified v0.89, exact owners, evidence or audits; country-general; no gameplay captures. Queue cursor 50 -> 51.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVyoEssM9uvqJmCdUSR",
+    "scheduled_for": "2026-12-01T16:00:00Z",
+    "started_at": "2026-12-01T16:05:51Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-01/session_015GHZVyoEssM9uvqJmCdUSR.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-01/session_015GHZVyoEssM9uvqJmCdUSR.end.json"
+  }
+}
