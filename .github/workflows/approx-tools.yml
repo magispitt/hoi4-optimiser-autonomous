@@ -115,3 +115,6 @@ jobs:
       - name: Naval matchup smoke run (PLANNING_APPROXIMATION, bounded; X037)
         run: |
           python -m tools.approx.naval_matchup --tag ROM --enemy HUN --date 1936.6.1 --fleet '{"destroyer": 12}' --enemy-fleet '{"destroyer": 8}' --limit 50 --max-hulls 1 --assume-technologies early_ship_hull_light basic_battery basic_torpedo basic_depth_charges --enemy-assume-technologies early_ship_hull_light basic_battery basic_torpedo --format text
+      - name: Design availability smoke run (PLANNING_APPROXIMATION; X038)
+        run: |
+          python -m tools.approx.design_techs --tag ROM --design '{"airframe_id": "small_plane_airframe_1", "modules": {"fixed_main_weapon_slot": "light_mg_4x"}}' --format text

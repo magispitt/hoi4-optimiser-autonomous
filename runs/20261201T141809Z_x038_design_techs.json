@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-01T14:06:41Z",
+  "run_finished_at": "2026-12-01T14:18:09Z",
+  "starting_commit": "4c6b0dd809c1e33405bfa91c44e4580e36c8c9b9",
+  "precommit_head": "4c6b0dd809c1e33405bfa91c44e4580e36c8c9b9",
+  "topic": "X038: Design-driven research - tools/approx/design_techs.py lists the technologies that unlock a tank/air/ship design's chassis/airframe/hull, modules and equipment or a division template's sub-units and equipment (enable_equipments / enable_equipment_modules / enable_subunits, file:line), schedules the missing ones after the user's research targets with tech_at_date and reports the earliest date each part and the design become available; force_for_date --design-availability adds this per recommended design (PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "tools/approx/design_techs.py",
+    "tools/approx/force_for_date.py",
+    "tools/approx/tests/test_design_techs.py",
+    "tools/approx/README.md",
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261201T141809Z_x038_design_techs.json"
+  ],
+  "tests": [
+    {
+      "name": "exact-SHA CI for starting commit 4c6b0dd: HOI4 repository validation, HOI4 approximation tools",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "pytest tools/approx/tests/test_design_techs.py test_force_for_date.py test_tech_at_date.py (29 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "CI smoke step command run locally: design_techs ROM air design --format text, exit 0",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "yaml.safe_load of .github/workflows/approx-tools.yml",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "tests_not_run": [
+    "full tools/approx/tests suite locally (left to exact-SHA CI)"
+  ],
+  "ci_observation": {
+    "checked_head": "4c6b0dd809c1e33405bfa91c44e4580e36c8c9b9",
+    "status": "PASS",
+    "details": "Starting HEAD: HOI4 repository validation and HOI4 approximation tools success. Exact-SHA CI of this commit pending at write time."
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (read-only): common/technologies enable_equipments / enable_equipment_modules / enable_subunits",
+    "tech_at_date schedule (X012/X029 limitations inherited)"
+  ],
+  "regressions": [
+    "unlock technologies for five parts (airframe, two modules, an SP anti-air sub-unit, a tank chassis) equal an independent brace-depth regex re-read of common/technologies, and each file:line holds an enable_* key",
+    "a design whose parts are unlocked by assumed technologies is available at the start date; a division template whose sub-unit a start technology unlocks is available at the start, SOURCE_DERIVED",
+    "air, tank and ship designs needing scheduled technologies are never earlier than each required technology's tech_at_date upper-bound completion; empty module slots are skipped",
+    "a part no technology unlocks makes the design date UNRESOLVED (never the start date)",
+    "CLI text output and fail-closed exit 2 on an unrecognisable design",
+    "force_for_date --design-availability adds the section (division, air, ship rows) with its README trust status; without the flag the report is unchanged in keys"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "tasks[50] X039: air design stats against the game files (air trust fix 1/3).",
+  "notes": "Country-general; no gameplay captures; nothing written to certified v0.89, frozen designers/simulators, exact owners, evidence or audits. Several parts (e.g. the anti_air_brigade sub-unit and base equipment) are unlocked by no technology and stay UNRESOLVED; technology allow/DLC conditions not evaluated. Queue cursor 49 -> 50.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVxjtgVSFydfdskKwdZ",
+    "scheduled_for": "2026-12-01T14:00:00Z",
+    "started_at": "2026-12-01T14:06:41Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-01/session_015GHZVxjtgVSFydfdskKwdZ.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-01/session_015GHZVxjtgVSFydfdskKwdZ.end.json"
+  }
+}

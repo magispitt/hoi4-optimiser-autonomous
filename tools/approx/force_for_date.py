@@ -12,7 +12,9 @@ tools **unchanged** and shows each stage's own labels and trust status:
   6. ``production_plan``    military-factory output by the war date; unless ``--allocation`` is given, the
                             allocation is searched (``--objective``) over the equipment of the top-ranked
                             template of the first division role (APPROXIMATED choice of candidates);
-  7. optional ``--goal``    focus route (``opening_plan``'s focus section) for a focus id or ``branch:<ideology>``.
+  7. optional ``--goal``    focus route (``opening_plan``'s focus section) for a focus id or ``branch:<ideology>``;
+  8. optional ``--design-availability``  ``design_techs`` (X038): unlock technologies and earliest availability
+                            date of every recommended division template, tank, air and ship design.
 
 Every stage's values keep their SOURCE_DERIVED / APPROXIMATED / UNRESOLVED tags; the stage trust status
 (TRUSTED / EXPERIMENTAL) is read from the trust table in ``tools/approx/README.md`` so it can never drift
@@ -26,7 +28,8 @@ CLI:  python -m tools.approx.force_for_date --tag <TAG> --war-date <YYYY.M.D> [-
           [--objective weighted_units|ic] [--allocation JSON] [--construction-policy POLICY ...]
           [--research-targets ID ...] [--assume-technologies ID ...] [--division-roles ...] [--tank-roles ...]
           [--air-missions ...] [--ship-hulls ...] [--top N] [--tank-limit N] [--division-limit N]
-          [--air-limit N] [--ship-limit N] [--max-hulls N] [--format markdown|json|text]
+          [--air-limit N] [--ship-limit N] [--max-hulls N] [--design-availability]
+          [--format markdown|json|text]
 """
 from __future__ import annotations
 
@@ -43,7 +46,7 @@ from tools.approx.tech_schedule import ScheduleError, date_to_day
 SCHEMA = "force_for_date/1"
 START = "1936.1.1"
 README = Path(__file__).resolve().parent / "README.md"
-STAGES = ("construction", "technologies", "land", "air", "navy", "production", "focus")
+STAGES = ("construction", "technologies", "land", "air", "navy", "production", "focus", "design_availability")
 # stage -> (source tool, README trust-table row key)
 STAGE_TOOLS = {
     "construction": ("construction_plan", "construction_plan"),
@@ -53,6 +56,7 @@ STAGE_TOOLS = {
     "navy": ("ship_designs", "ship_designs"),
     "production": ("production_plan", "production_plan"),
     "focus": ("opening_plan", "opening_plan"),
+    "design_availability": ("design_techs", "design_techs"),
 }
 DEFAULTS = {"construction_policy": ["mil-only"], "objective": "weighted_units", "division_roles": ["infantry"],
             "tank_roles": ["light", "medium"], "air_missions": ["fighter"], "ship_hulls": ["destroyer"],
@@ -118,7 +122,8 @@ def resolve_war_date(zf, tag, war_date, enemy=None, save_start=None):
 def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, construction_policy=None,
                  targets=(), assume=(), division_roles=None, tank_roles=None, air_missions=None, ship_hulls=None,
                  top=None, tank_limit=None, division_limit=None, max_support=None, air_limit=None,
-                 ship_limit=None, max_hulls=None, grid_step=None, save_start=None, war_date_auto=None):
+                 ship_limit=None, max_hulls=None, grid_step=None, save_start=None, war_date_auto=None,
+                 design_availability=False):
     from tools.approx import air_designs as ad
     from tools.approx import construction_plan as cp
     from tools.approx import land_force_design as lfd
@@ -213,6 +218,10 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                 sec["focus"] = {**focus, "unresolved": f_unres}
             except OpeningPlanError as exc:
                 raise ForceForDateError(str(exc)) from exc
+        # 8. optional: when each recommended design becomes available (X038)
+        if design_availability:
+            sec["design_availability"] = design_availability_section(zf, tag, sec, list(targets), list(assume),
+                                                                     start, save_start)
     except (cp.PlanError, TechAtDateError, lfd.LandForceDesignError, ad.AirDesignsError, sd.ShipDesignsError,
             pp.ProductionPlanError) as exc:
         raise ForceForDateError(str(exc)) from exc
@@ -242,6 +251,41 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
             + list(sec["technologies"]["save_start"]["fallbacks"][len(save_start["fallbacks"]):])
             + save_fallbacks)} if save_start is not None else {}),
     }
+
+
+def design_availability_section(zf, tag, sec, targets, assume, start, save_start):
+    """Per recommended design: unlock technologies and earliest availability date (design_techs, X038)."""
+    from tools.approx import design_techs as dt
+    cache, rows = {}, []
+
+    def add(kind, group, ident, design):
+        try:
+            r = dt.build_report(zf, tag, design, kind, targets, assume, start, save_start, cache)
+        except dt.DesignTechsError as exc:
+            rows.append({"kind": kind, "group": group, "id": ident,
+                         "available_from": tagged(None, "UNRESOLVED", str(exc)), "required_technologies": []})
+            return
+        rows.append({"kind": kind, "group": group, "id": ident, "available_from": r["available_from"],
+                     "required_technologies": r["required_technologies"], "parts": r["parts"]})
+    land = sec["land"]
+    for role, v in land["division_templates"].items():
+        for t in v["templates"]:
+            add("division", role, t["template_id"], t["template"])
+    for role, v in land["tank_designs"].items():
+        for d in v["designs"]:
+            add("tank", role, d.get("design_id"), d["design"])
+    for m, r in sec["air"].items():
+        for d in r["designs"]:
+            add("air", m, d.get("design_id"), d["design"])
+    for h, r in sec["navy"].items():
+        for d in r["designs"]:
+            add("ship", h, d.get("design_id"), d["design"])
+    return {"designs": rows,
+            "note": tagged("designs were generated with the war-date technology set; this section reports the "
+                           "earliest date their parts are unlocked under the same research targets (unlock "
+                           "technologies appended as targets)", "APPROXIMATED"),
+            "unresolved": [tagged("technologies gained from focuses, events, decisions, tech sharing or capture "
+                                  "are not added; technology allow / DLC conditions not evaluated", "UNRESOLVED")]}
 
 
 def _final_factories(c):
@@ -322,6 +366,10 @@ def _lines(rep):
     for ln in s["production_lines"]:
         L.append(("Production by the war date", f"{ln['equipment']}: share {ln['share']}, units {ln['units']} "
                                                 "[APPROXIMATED]"))
+    for d in rep.get("design_availability", {}).get("designs", []):
+        a = d["available_from"]
+        L.append(("Design availability", f"{d['kind']} {d['group']} {d['id']}: from {a['value']} [{a['status']}]; "
+                                          f"unlock technologies {d['required_technologies']}"))
     if "focus" in rep:
         f = rep["focus"]
         L.append(("Focus goal", f"{f['goal']} -> target {f['target']} [APPROXIMATED]"))
@@ -374,6 +422,8 @@ def main(argv=None):
     for k in ("top", "tank-limit", "division-limit", "max-support", "air-limit", "ship-limit", "max-hulls"):
         ap.add_argument(f"--{k}", type=int, default=None)
     ap.add_argument("--grid-step", type=float, default=None)
+    ap.add_argument("--design-availability", action="store_true",
+                    help="report when each recommended design becomes available (design_techs, X038)")
     ap.add_argument("--format", choices=("markdown", "json", "text"), default="markdown")
     ap.add_argument("--zip", default=None)
     from tools.approx import save_start as sst
@@ -388,7 +438,8 @@ def main(argv=None):
             rep = build_report(zf, a.tag, war_date, a.goal, a.objective, alloc, a.construction_policy,
                                a.research_targets, a.assume_technologies, a.division_roles, a.tank_roles,
                                a.air_missions, a.ship_hulls, a.top, a.tank_limit, a.division_limit, a.max_support,
-                               a.air_limit, a.ship_limit, a.max_hulls, a.grid_step, save, auto)
+                               a.air_limit, a.ship_limit, a.max_hulls, a.grid_step, save, auto,
+                               a.design_availability)
     except json.JSONDecodeError as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": f"bad JSON: {exc}"}))
         return 2
