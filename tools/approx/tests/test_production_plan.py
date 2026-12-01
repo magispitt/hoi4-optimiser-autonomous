@@ -105,7 +105,8 @@ def test_report_labels_and_simplifications(zf):
 
 
 def test_constant_factories_report_matches_pure_simulation(zf):
-    rep = build_report(zf, "ROM", "1937.1.1", {"infantry_equipment_1": 1.0}, ["none"])
+    # pre-X033 model: no start production modifiers (X033 regressions cover the modified report)
+    rep = build_report(zf, "ROM", "1937.1.1", {"infantry_equipment_1": 1.0}, ["none"], apply_modifiers=False)
     mil = rep["inputs"]["military_factories"]["value"]["start_military_factories"]
     res, _ = simulate_lines([mil] * rep["days_produced"], {"x": 1.0}, {"x": 0.5}, speed=3.5, start_eff=0.1,
                             cap_eff=0.5, rate=0.001, line_cap=150)

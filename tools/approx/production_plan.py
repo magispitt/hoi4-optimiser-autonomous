@@ -47,11 +47,33 @@ EFFICIENCY_FORMULA = (
     "scaling are not stated by the source (APPROXIMATED); override the rate with --efficiency-rate."
 )
 
+PRODUCTION_KEYS = {
+    "industrial_capacity_factory": "military output",
+    "industrial_capacity_dockyard": "naval output",
+    "production_factory_max_efficiency_factor": "efficiency cap",
+    "production_factory_start_efficiency_factor": "start efficiency",
+    "production_factory_efficiency_gain_factor": "efficiency growth",
+}
+
+MODIFIER_RULE = (
+    "the scalar modifiers industrial_capacity_factory, industrial_capacity_dockyard, "
+    "production_factory_max_efficiency_factor, production_factory_start_efficiency_factor and "
+    "production_factory_efficiency_gain_factor of the start ideas, laws and unconditional start technologies are "
+    "summed per key (additive stacking assumed; the source does not state the stacking rule). Output: line speed x "
+    "(1 + industrial_capacity_factory sum) for military, x (1 + industrial_capacity_dockyard sum) for naval lines. "
+    "Cap and start efficiency: the define / 100 plus the factor sum (factor read as additive efficiency points, "
+    "e.g. 0.1 = +10 points; a multiplicative reading is not chosen). Growth: rate x (1 + gain factor sum). "
+    "Modifiers gained after the start (research, focuses, decisions, laws changed later), country-leader traits, "
+    "advisors, MIOs, balance-of-power, dynamic, state and conditional modifiers are not applied; "
+    "--no-start-modifiers reproduces the unmodified output."
+)
+
+
 SIMPLIFICATIONS = [
     "Efficiency growth: " + EFFICIENCY_FORMULA,
     "Daily output of a line = assigned factories x NProduction.BASE_FACTORY_SPEED_MIL x line efficiency; "
-    "units = output / equipment build_cost_ic. Production-output, efficiency-growth and efficiency-cap "
-    "modifiers (ideas, laws, technologies, MIOs, advisors, state modifiers) are not applied.",
+    "units = output / equipment build_cost_ic.",
+    "Production modifiers (X033): " + MODIFIER_RULE,
     "Factories are divided continuously (fractional factories) per allocation share; each line takes at most "
     "NProduction.MAX_MIL_FACTORIES_PER_LINE; the excess is reported as unassigned.",
     "Every line starts on the start date at the start efficiency; existing start-of-game lines, stockpiles and "
@@ -255,6 +277,56 @@ def resolve_costs(alloc, rows, user_costs=None):
     return costs, tags
 
 
+def resolve_production_modifiers(zf, ideas, technologies):
+    """Production modifiers of start ideas/laws and unconditional start technologies.
+
+    ``ideas``: list of (idea id, status); ``technologies``: list of technology ids. Only the scalar keys in
+    ``PRODUCTION_KEYS`` are read; each contribution cites its source file:line. Returns
+    {"sums": {key: float}, "contributions": [...], "unresolved": [...]}.
+    """
+    from tools.approx.construction_plan import _idea_blocks, _tech_blocks
+    idea_rows = _idea_blocks(zf, {i for i, _ in ideas})
+    tech_rows = _tech_blocks(zf, set(technologies))
+    status_of = dict(ideas)
+    rows = [("idea", i, status_of[i]) + idea_rows[i] for i, _ in ideas if i in idea_rows]
+    rows += [("technology", t, "SOURCE_DERIVED") + tech_rows[t] for t in technologies if t in tech_rows]
+    contributions, unresolved = [], []
+    missing = sorted({i for i, _ in ideas if i not in idea_rows} | {t for t in technologies if t not in tech_rows})
+    if missing:
+        unresolved.append(tagged(missing, "UNRESOLVED",
+                                 "start ideas/technologies with no source row (their production modifiers are not "
+                                 "applied)"))
+    sums = {k: 0.0 for k in PRODUCTION_KEYS}
+    for kind, sid, status, src, mods in rows:
+        for e in mods:
+            if e["key"] not in PRODUCTION_KEYS:
+                continue
+            try:
+                v = float(e["value"])
+            except ValueError:
+                unresolved.append(tagged({"source": sid, "key": e["key"], "value": e["value"]}, "UNRESOLVED",
+                                         f"{src}: non-numeric value"))
+                continue
+            st = "SOURCE_DERIVED" if status == "SOURCE_DERIVED" else "APPROXIMATED"
+            contributions.append(tagged(v, st, f"{src} {kind} {sid}.{e['key']}" +
+                                        ("" if st == "SOURCE_DERIVED" else f" (idea/law status {status})"))
+                                 | {"key": e["key"], "source": sid, "kind": kind, "file_line": src})
+            sums[e["key"]] += v
+    return {"sums": {k: round(v, 10) for k, v in sums.items()}, "contributions": contributions,
+            "unresolved": unresolved}
+
+
+def start_modifier_inputs(zf, tag):
+    """(ideas with status, technologies) active at START from country_start (history files)."""
+    from tools.approx.country_start import build_summary
+    summary = build_summary(zf, tag, START)
+    ideas = [(i["id"], "SOURCE_DERIVED") for i in summary["ideas"]]
+    have = {i for i, _ in ideas}
+    ideas += [(v["value"], v["status"]) for v in summary["laws"].values() if v.get("value") and v["value"] not in have]
+    techs = summary["technologies"]["value"] if summary["technologies"]["status"] == "SOURCE_DERIVED" else []
+    return ideas, techs
+
+
 def grid_allocations(candidates, step):
     """All share vectors over ``candidates`` on a grid of ``step`` summing to exactly 1 (deterministic order)."""
     if not candidates:
@@ -304,7 +376,7 @@ def search_pool(series, candidates, costs, objective, weights, step, top, **sim)
 
 
 def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_override=None,
-                 naval_allocation=None, search=None):
+                 naval_allocation=None, search=None, apply_modifiers=True):
     """``search``: None or {"objective": "weighted_units"|"ic", "candidates": [...], "naval_candidates": [...],
     "weights": {id: value per unit}, "grid_step": float, "top": int} (allocations are then searched)."""
     if search is not None:
@@ -343,11 +415,26 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
         rate = tagged(efficiency_rate(v["BASE_FACTORY_EFFICIENCY_GAIN"], v["BASE_FACTORY_EFFICIENCY_BALANCE_FACTOR"]),
                       "APPROXIMATED", EFFICIENCY_FORMULA)
     series, fsrc = factories_series(zf, tag, war_date, list(policy_args))
-    start_eff = v["BASE_FACTORY_START_EFFICIENCY_FACTOR"] / 100.0
-    cap_eff = v["BASE_FACTORY_MAX_EFFICIENCY_FACTOR"] / 100.0
-    common = dict(start_eff=start_eff, cap_eff=cap_eff, rate=rate["value"])
-    mil_sim = dict(common, speed=v["BASE_FACTORY_SPEED_MIL"], line_cap=v["MAX_MIL_FACTORIES_PER_LINE"])
-    nav_sim = dict(common, speed=v["BASE_FACTORY_SPEED_NAV"], line_cap=v["DEFAULT_MAX_NAV_FACTORIES_PER_LINE"])
+    if apply_modifiers:
+        mods = resolve_production_modifiers(zf, *start_modifier_inputs(zf, tag))
+    else:
+        mods = {"sums": {k: 0.0 for k in PRODUCTION_KEYS}, "contributions": [], "unresolved": []}
+    ms = mods["sums"]
+    start_eff = v["BASE_FACTORY_START_EFFICIENCY_FACTOR"] / 100.0 + ms["production_factory_start_efficiency_factor"]
+    cap_eff = v["BASE_FACTORY_MAX_EFFICIENCY_FACTOR"] / 100.0 + ms["production_factory_max_efficiency_factor"]
+    eff_rate = rate["value"] * (1.0 + ms["production_factory_efficiency_gain_factor"])
+    mil_out = 1.0 + ms["industrial_capacity_factory"]
+    nav_out = 1.0 + ms["industrial_capacity_dockyard"]
+    for name, val in (("military output multiplier", mil_out), ("naval output multiplier", nav_out),
+                      ("efficiency growth multiplier", 1.0 + ms["production_factory_efficiency_gain_factor"])):
+        if val < 0:
+            raise ProductionPlanError(f"{name} is negative ({val}) after start modifiers")
+    if not 0 < start_eff <= cap_eff:
+        raise ProductionPlanError(f"start efficiency {start_eff} not in (0, cap {cap_eff}] after start modifiers")
+    common = dict(start_eff=start_eff, cap_eff=cap_eff, rate=eff_rate)
+    mil_sim = dict(common, speed=v["BASE_FACTORY_SPEED_MIL"] * mil_out, line_cap=v["MAX_MIL_FACTORIES_PER_LINE"])
+    nav_sim = dict(common, speed=v["BASE_FACTORY_SPEED_NAV"] * nav_out,
+                   line_cap=v["DEFAULT_MAX_NAV_FACTORIES_PER_LINE"])
     nav_series, dsrc = [], None
     if nav_alloc:
         from tools.approx.country_start import build_summary
@@ -384,7 +471,7 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
     for kind, al, rs, ctags in (("military", alloc, res, cost_tags), ("naval", nav_alloc, nav_res, nav_cost_tags)):
         lines += _line_rows(kind, al, rs, ctags)
     rep = _report(tag, war_date, series, fsrc, dsrc, v, start_eff, cap_eff, rate, lines, max_unassigned,
-                  nav_unassigned)
+                  nav_unassigned, mods, apply_modifiers, dict(military=mil_out, naval=nav_out, rate=eff_rate))
     if search_out is not None:
         rep["search"] = search_out
     return rep
@@ -407,7 +494,22 @@ def _line_rows(kind, alloc, res, cost_tags):
     return lines
 
 
-def _report(tag, war_date, series, fsrc, dsrc, v, start_eff, cap_eff, rate, lines, max_unassigned, nav_unassigned):
+def _report(tag, war_date, series, fsrc, dsrc, v, start_eff, cap_eff, rate, lines, max_unassigned, nav_unassigned,
+            mods, applied, eff):
+    ms = mods["sums"]
+    if applied:
+        mod_note = "start ideas, laws and unconditional start technologies; additive stacking assumed (APPROXIMATED)"
+        start_eff_t = tagged(round(start_eff, 10), "APPROXIMATED" if ms["production_factory_start_efficiency_factor"]
+                             else "SOURCE_DERIVED", "NProduction.BASE_FACTORY_START_EFFICIENCY_FACTOR / 100 (stated "
+                             "in %) + production_factory_start_efficiency_factor sum (additive points assumed)")
+        cap_t = tagged(round(cap_eff, 10), "APPROXIMATED" if ms["production_factory_max_efficiency_factor"]
+                       else "SOURCE_DERIVED", "NProduction.BASE_FACTORY_MAX_EFFICIENCY_FACTOR / 100 (stated in %) + "
+                       "production_factory_max_efficiency_factor sum (additive points assumed)")
+    else:
+        mod_note = "--no-start-modifiers: no production modifier applied"
+        start_eff_t = tagged(start_eff, "SOURCE_DERIVED",
+                             "NProduction.BASE_FACTORY_START_EFFICIENCY_FACTOR / 100 (stated in %)")
+        cap_t = tagged(cap_eff, "SOURCE_DERIVED", "NProduction.BASE_FACTORY_MAX_EFFICIENCY_FACTOR / 100 (stated in %)")
     return {
         "schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
         "tag": tag.upper(), "start": START, "war_date": war_date, "days_produced": len(series),
@@ -416,11 +518,21 @@ def _report(tag, war_date, series, fsrc, dsrc, v, start_eff, cap_eff, rate, line
             "military_factories": fsrc,
             "factory_speed_mil": tagged(v["BASE_FACTORY_SPEED_MIL"], "SOURCE_DERIVED",
                                         "common/defines/00_defines.lua NProduction.BASE_FACTORY_SPEED_MIL"),
-            "start_efficiency": tagged(start_eff, "SOURCE_DERIVED",
-                                       "NProduction.BASE_FACTORY_START_EFFICIENCY_FACTOR / 100 (stated in %)"),
-            "efficiency_cap": tagged(cap_eff, "SOURCE_DERIVED",
-                                     "NProduction.BASE_FACTORY_MAX_EFFICIENCY_FACTOR / 100 (stated in %)"),
+            "start_efficiency": start_eff_t,
+            "efficiency_cap": cap_t,
             "efficiency_rate": rate,
+            "production_modifiers": {
+                "applied": applied,
+                "sums": tagged(ms, "APPROXIMATED", mod_note),
+                "military_output_multiplier": tagged(round(eff["military"], 10), "APPROXIMATED",
+                                                     "1 + industrial_capacity_factory sum"),
+                "naval_output_multiplier": tagged(round(eff["naval"], 10), "APPROXIMATED",
+                                                  "1 + industrial_capacity_dockyard sum"),
+                "effective_efficiency_rate": tagged(round(eff["rate"], 12), "APPROXIMATED",
+                                                    "efficiency_rate x (1 + production_factory_efficiency_gain_factor "
+                                                    "sum)"),
+                "contributions": mods["contributions"],
+            },
             "max_factories_per_line": tagged(v["MAX_MIL_FACTORIES_PER_LINE"], "SOURCE_DERIVED",
                                              "NProduction.MAX_MIL_FACTORIES_PER_LINE"),
             "dockyards": dsrc,
@@ -435,9 +547,9 @@ def _report(tag, war_date, series, fsrc, dsrc, v, start_eff, cap_eff, rate, line
                                            "factories not on any line (shares < 1 or line cap)"),
         "max_unassigned_dockyards": tagged(round(nav_unassigned, 6), "APPROXIMATED",
                                            "dockyards not on any line (shares < 1 or line cap)"),
-        "unresolved": [
-            tagged("production-output, efficiency-growth and efficiency-cap modifiers", "UNRESOLVED",
-                   "not resolved from source; not applied"),
+        "unresolved": mods["unresolved"] + [
+            tagged("production modifiers gained after the start, and leader-trait, advisor, MIO, balance-of-power, "
+                   "dynamic, state and conditional production modifiers", "UNRESOLVED", "not applied"),
             tagged("start-of-game production lines and stockpiles", "UNRESOLVED", "ignored"),
             tagged("exact-track v0.90 factory-efficiency provenance", "UNRESOLVED",
                    "neither claimed nor modified; this planner never feeds the exact owner"),
@@ -452,6 +564,12 @@ def render_text(rep):
          f"  military factories: {i['military_factories']['value']} [{i['military_factories']['status']}]",
          f"  speed {i['factory_speed_mil']['value']} IC/factory/day; efficiency {i['start_efficiency']['value']} -> "
          f"cap {i['efficiency_cap']['value']}; rate {i['efficiency_rate']['value']} [APPROXIMATED]"]
+    pm = i["production_modifiers"]
+    L.append(f"  production modifiers {'applied' if pm['applied'] else 'NOT applied'}: output x"
+             f"{pm['military_output_multiplier']['value']} mil / x{pm['naval_output_multiplier']['value']} nav; "
+             f"effective rate {pm['effective_efficiency_rate']['value']} [APPROXIMATED]")
+    for c in pm["contributions"]:
+        L.append(f"    {c['key']} {c['value']:+} [{c['status']}] {c['note']}")
     if i.get("dockyards"):
         L.append(f"  dockyards: {i['dockyards']['value']} [{i['dockyards']['status']}]; speed "
                  f"{i['factory_speed_nav']['value']} IC/dockyard/day")
@@ -496,6 +614,8 @@ def main(argv=None):
     ap.add_argument("--construction-policy", nargs="+", default=["mil-only"], metavar="POLICY",
                     help="mil-only | civ-first-until <date> | split <ratio> | none")
     ap.add_argument("--efficiency-rate", type=float, default=None)
+    ap.add_argument("--no-start-modifiers", action="store_true",
+                    help="do not apply start idea/law/technology production modifiers (pre-X033 output)")
     ap.add_argument("--format", choices=("json", "text"), default="text")
     ap.add_argument("--zip", default=None)
     a = ap.parse_args(argv)
@@ -513,7 +633,7 @@ def main(argv=None):
             elif a.allocation is None and naval is None:
                 raise ProductionPlanError("give --allocation, --naval-allocation or --optimise")
             rep = build_report(zf, a.tag, a.war_date, a.allocation, a.construction_policy, a.efficiency_rate,
-                               naval, search)
+                               naval, search, apply_modifiers=not a.no_start_modifiers)
     except json.JSONDecodeError as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": f"bad JSON: {exc}"}))
         return 2

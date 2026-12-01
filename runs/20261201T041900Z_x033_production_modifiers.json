@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-01T04:05:34Z",
+  "run_finished_at": "2026-12-01T04:19:30Z",
+  "starting_commit": "1d3a2b3aa9ad64dcae60390a126492b428c5340b",
+  "precommit_head": "1d3a2b3aa9ad64dcae60390a126492b428c5340b",
+  "topic": "X033: production_plan trust fix 2/3 - start idea/law/technology production modifiers (industrial_capacity_factory/_dockyard, production_factory_max/start_efficiency and efficiency_gain factors) applied with file:line provenance; X023 production_check re-run with a technology-modifier ceiling (PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": ["tools/approx/production_plan.py", "tools/approx/production_check.py", "tools/approx/tests/test_production_modifiers.py", "tools/approx/tests/test_production_plan.py", "tools/approx/tests/test_production_plan_search.py", "tools/approx/README.md", "AUTONOMOUS_ATOMIC_QUEUE.json", "runs/20261201T041900Z_x033_production_modifiers.json"],
+  "tests": [
+    {"name": "exact-SHA CI for starting commit 1d3a2b3 (X032): HOI4 repository validation, HOI4 approximation tools", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "pytest tools/approx/tests/test_production_modifiers.py test_production_plan_search.py test_production_check.py (25 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "pytest tools/approx/tests/test_production_plan.py (with the two other files above before the README edit: 33 passed, 3 failed; the 3 failures were fixed: label kept fix_task 1/3 plus a rerun field, and two pre-change-model tests now pass apply_modifiers=False) then rerun of the failing tests PASS", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "CLI: production_plan --tag ROM --war-date 1937.1.1 --allocation infantry_equipment_1 --construction-policy none (5997 units, x1.1 export_focus) and --no-start-modifiers (5451 units); production_check --format text", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK); queue JSON loads, cursor 44 -> 45, tasks unchanged", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "tests_not_run": ["full tools/approx/tests suite locally did not finish before commit (left to exact-SHA CI)"],
+  "ci_observation": {"checked_head": "1d3a2b3aa9ad64dcae60390a126492b428c5340b", "status": "PASS", "details": "Starting HEAD: HOI4 repository validation and HOI4 approximation tools success. Exact-SHA CI of this commit pending at write time."},
+  "evidence_used": ["baseline/v089/project/HOI4 basic information.zip (read-only): common/ideas, common/technologies, common/defines/00_defines.lua", "working/v090/save_state_evidence/V090_EXISTING_EVIDENCE_FREEZE_1.19.2.json (read-only, X023 check re-run)"],
+  "regressions": ["each applied start-idea/law and technology modifier re-read from the brace block at its cited file:line (ROM, FRA, basic_machine_tools + concentrated_industry)", "a tag with no production modifiers (start inputs emptied) reproduces the apply_modifiers=False lines and inputs exactly", "modified report equals the pure simulation with modified speed/start/cap/rate", "hand-computed cap 0.6, start 0.15, rate x1.5 rule; start above cap fails closed", "unknown start rows UNRESOLVED, not zeroed", "X023 re-run: tick/line_cap PASS, speed/efficiency_cap/efficiency_growth still CONTRADICTION; technology ceiling sums equal an independent comment-stripped regex sum over common/technologies"],
+  "x023_rerun_result": {"tick": "PASS", "line_cap": "PASS", "speed": "CONTRADICTION (military implied 2.114-2.186, naval 2.0-2.0625; unchanged)", "efficiency_cap": "CONTRADICTION (observed 100% vs 50% define cap; unchanged)", "efficiency_growth": "CONTRADICTION (implied 2.56-3.048; unchanged); 1/efficiency form PASS", "technology_ceiling": "military output 2.25 (within), naval output 2.0 (not within 2.0625), cap 110% (within), growth 1.1 (not within 3.048)", "note": "evidence has no idea/law/technology list, so start-modifier application is not directly compared"},
+  "issues_closed": [], "issues_opened": [], "blockers": [],
+  "next_action": "Worker: tasks[45] (X034, land equipment in the production tables) once this commit's exact-SHA CI is PASS.",
+  "notes": "Output PLANNING_APPROXIMATION, exactness_evidence false; production_plan stays EXPERIMENTAL (fix 2/3 done). Additive stacking and additive efficiency points are APPROXIMATED choices named in SIMPLIFICATIONS. Exact v0.90 factory-efficiency cap/gain/start provenance blocker neither claimed nor modified. Cursor 44 -> 45.",
+  "automation_execution": {"automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB", "run_id": "session_015GHZW2MdqgiBKSBsuS2pyA", "scheduled_for": "2026-12-01T04:00:00Z", "started_at": "2026-12-01T04:05:34Z"}
+}

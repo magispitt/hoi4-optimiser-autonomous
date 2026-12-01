@@ -75,7 +75,9 @@ def test_search_report_best_matches_part1_allocation(zf):
 
 
 def test_naval_lines_use_dockyards_and_nav_speed(zf):
-    rep = build_report(zf, "ROM", "1937.1.1", None, ["none"], naval_allocation={"ship_hull_light_2": 1.0})
+    # base naval model without start production modifiers (X033 regressions cover the modified multiplier)
+    rep = build_report(zf, "ROM", "1937.1.1", None, ["none"], naval_allocation={"ship_hull_light_2": 1.0},
+                       apply_modifiers=False)
     dock = rep["inputs"]["dockyards"]["value"]["start_dockyards"]
     assert rep["inputs"]["dockyards"]["status"] == "APPROXIMATED"
     nav = rep["inputs"]["factory_speed_nav"]

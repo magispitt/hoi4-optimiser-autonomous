@@ -271,6 +271,58 @@ def check_efficiency_growth(boundaries, rate, cap_frac):
                     "factories that did not gain (capped or held) are listed separately"}
 
 
+# ---------------------------------------------------------------- X033 modifier ceiling
+
+def technology_ceiling(zf):
+    """Per-key sums of the production modifiers of every technology row in common/technologies (X033).
+
+    An upper bound on what research alone can add under production_plan's additive rule; the frozen evidence
+    carries no idea/law/technology list for the UK save, so the plan's start-modifier application itself cannot
+    be compared with it.
+    """
+    from tools.approx.construction_plan import TECH_DIR
+    from tools.approx.clausewitz import entries, parse_text, read_member
+    from tools.approx.production_plan import PRODUCTION_KEYS
+    techs = []
+    for name in sorted(n for n in zf.namelist() if n.startswith(TECH_DIR) and n.endswith(".txt")):
+        block, _ = parse_text(read_member(zf, name))
+        for top in entries(block, "technologies"):
+            if isinstance(top["value"], list):
+                techs += [t["key"] for t in top["value"] if isinstance(t["value"], list)]
+    from tools.approx.production_plan import resolve_production_modifiers
+    res = resolve_production_modifiers(zf, [], sorted(set(techs)))
+    return res
+
+
+def check_modifier_ceiling(zf, checks, defines):
+    tc = technology_ceiling(zf)
+    sums = tc["sums"]
+    mult_max = {k: max(m["value"]) for k, m in checks["speed"]["implied_multiplier_by_kind"].items()}
+    out_ceiling = {"military": 1 + sums["industrial_capacity_factory"],
+                   "naval": 1 + sums["industrial_capacity_dockyard"]}
+    cap_ceiling = D(defines["BASE_FACTORY_MAX_EFFICIENCY_FACTOR"]) + D(str(sums["production_factory_max_efficiency_factor"])) * 100
+    gmr = checks["efficiency_growth"]["implied_growth_multiplier_range"]["value"]
+    rows = {
+        "speed": {kind: {"implied_multiplier_max": mult_max.get(kind), "technology_ceiling": round(out_ceiling[kind], 6),
+                         "within_ceiling": mult_max.get(kind) is not None
+                         and mult_max[kind] <= out_ceiling[kind] + 1e-9} for kind in out_ceiling},
+        "efficiency_cap": {"max_observed_percent": checks["efficiency_cap"]["max_observed_percent"],
+                           "technology_ceiling_percent": str(cap_ceiling),
+                           "within_ceiling": D(checks["efficiency_cap"]["max_observed_percent"]) <= cap_ceiling},
+        "efficiency_growth": {"implied_growth_multiplier_max": gmr[-1] if gmr else None,
+                              "technology_ceiling": round(1 + sums["production_factory_efficiency_gain_factor"], 6),
+                              "within_ceiling": bool(gmr) and gmr[-1] <= 1 + sums[
+                                  "production_factory_efficiency_gain_factor"] + 1e-9},
+    }
+    return tagged({"technology_sums": sums, "technology_rows_contributing": len(tc["contributions"]),
+                   "per_check": rows}, "APPROXIMATED",
+                  "upper bound if every technology row in common/technologies were researched (mutually exclusive "
+                  "branches such as concentrated/dispersed industry are both summed, so it overstates), under production_plan's "
+                  "additive rule (X033); informational: the frozen evidence has no idea/law/technology list, so the "
+                  "plan's start-modifier application is not compared with it and the check results above are "
+                  "unchanged; 'within_ceiling = false' means research modifiers alone cannot explain the evidence")
+
+
 # ---------------------------------------------------------------- report
 
 def build_check(zf, evidence_path=None):
@@ -290,6 +342,7 @@ def build_check(zf, evidence_path=None):
         "efficiency_cap": check_efficiency_cap(bs, cap_pct),
         "efficiency_growth": check_efficiency_growth(bs, rate, cap_pct / 100),
     }
+    ceiling = check_modifier_ceiling(zf, checks, v)
     contradicted = [k for k, c in checks.items() if c["result"] != "PASS"]
     if checks["efficiency_growth"]["functional_form"]["result"] != "PASS":
         contradicted.append("efficiency_growth.functional_form")
@@ -300,6 +353,8 @@ def build_check(zf, evidence_path=None):
         "exactness_evidence": False,
         "tool": "production_plan",
         "fix_task": "1/3",
+        "rerun": "X033 (fix 2/3): start production modifiers applied in production_plan; technology ceiling below",
+        "modifier_ceiling": ceiling,
         "evidence": {"path": ev["path"], "status": ev["status"], "version": ev["version"],
                      "boundaries": [{"key": b["key"], "label": b["label"], "date": b["date"]} for b in bs],
                      "use": "read-only check; nothing is fitted into exact owners"},
@@ -352,6 +407,17 @@ def render_text(rep):
              f"{g['implied_growth_multiplier_range']['value']} [APPROXIMATED])")
     ff = g["functional_form"]
     L.append(f"    1/efficiency form: {ff['result']} ({ff['lines_checked']} multi-factory lines)")
+    mc = rep["modifier_ceiling"]["value"]["per_check"]
+    L.append("  X033 technology-modifier ceiling [APPROXIMATED; informational]:")
+    for kind, r in mc["speed"].items():
+        L.append(f"    speed {kind}: implied max {r['implied_multiplier_max']} vs ceiling {r['technology_ceiling']} "
+                 f"-> within ceiling: {r['within_ceiling']}")
+    r = mc["efficiency_cap"]
+    L.append(f"    efficiency_cap: observed max {r['max_observed_percent']}% vs ceiling "
+             f"{r['technology_ceiling_percent']}% -> within ceiling: {r['within_ceiling']}")
+    r = mc["efficiency_growth"]
+    L.append(f"    efficiency_growth: implied max {r['implied_growth_multiplier_max']} vs ceiling "
+             f"{r['technology_ceiling']} -> within ceiling: {r['within_ceiling']}")
     L.append(f"  trust status: {rep['trust_status']} — {rep['trust_note']}")
     return "\n".join(L)
 
