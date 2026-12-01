@@ -1,0 +1,19 @@
+{
+  "run_id": "session_015GHZVxHBbQkRVjsmPGenXA",
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "role": "WORKER",
+  "scheduled_for": "2026-12-01T06:00:00Z",
+  "started_at": "2026-12-01T06:06:01Z",
+  "finished_at": "2026-12-01T06:35:21Z",
+  "duration_seconds": 1760,
+  "ran_over_one_hour": false,
+  "next_hour_boundary": "2026-12-01T07:00:00Z",
+  "overlap_into_next_slot_seconds": 0,
+  "project_start_head": "046958cffbb48029b9367f340f01771212340dfe",
+  "project_end_head": "a645b63886c15f06ff81dbf9ff0401e08a9f3c00",
+  "project_commit": "a645b63886c15f06ff81dbf9ff0401e08a9f3c00",
+  "project_commits": ["a645b63886c15f06ff81dbf9ff0401e08a9f3c00"],
+  "outcome": "PROGRESS_COMMITTED",
+  "ci_state_at_finish": "046958c (start): repository validation PASS, approx tools PASS. a645b63: repository validation PASS, approx tools PENDING (pytest step still in progress >15 min after push).",
+  "notes": "X034 (a645b63: production_table --land-equipment lists generic land equipment available at the date via technology enable_equipments with file:line, unavailable absent, no-enabler availability UNRESOLVED; --tank-role adds certified Land Designer tank design rows, EXPERIMENTAL; production_plan --tank-allocation lines and design-cost military allocation; 11 new regressions) cursor 45 -> 46. Local: test_production_land.py 11 passed; production suites 42 passed + 1 label fix (test unchanged); full tools/approx/tests after commit: 344 passed in 1001s (local Claude Code checkout, Python 3.13). X035 not started: X034 exact-SHA approx CI still pending after 15 minutes and too little time remained. capacity_stop_reason=ci_pending_15min; substantive_stages=2; project_commits=1; ci_cycles=2"
+}
