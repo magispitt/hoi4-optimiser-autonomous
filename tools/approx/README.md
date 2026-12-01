@@ -749,3 +749,30 @@ python -m tools.approx.tech_check [--snapshot PATH] [--zip PATH] [--format text|
 ```
 
 X042, `tech_schedule` trust fix 2/3. Reads the accepted pre-turn snapshot's `technology` block (read-only) and the pinned game files, and reports per technology and in aggregate: `cost_points` (completed technologies' `research_points` against `research_cost` × `BASE_TECH_COST`), `progress` (in-progress points within base days; in-progress records equal the active projects), `speed` (observed `points_factor` against the X012 multiplier of the snapshot's active ideas, with the implied ratio, `APPROXIMATED`), `design_team` (informational) and `throughput` (largest cumulative base points / (slots × elapsed days), assuming every dated completion was researched; reported, never judged, because granted technologies cannot be separated: `UNRESOLVED` when it exceeds the model). A snapshot with no `research_points` reports `UNRESOLVED`; a malformed snapshot fails closed (exit 2). Output is `PLANNING_APPROXIMATION`, never exactness evidence; nothing is fitted into exact owners. Known limitation inherited from X041: `construction_check.load_snapshot` lists the five in-progress technologies (date `1.1.1.1`) among completed ones; none carries a construction modifier, so its results are unchanged. Missing fields are recorded as CAP-002 in `CAPTURE_BACKLOG.json`.
+
+## User objective file (`objective.py`, `--objective-file`, X043)
+
+`PLANNING_APPROXIMATION`. A user-defined planning score and constraints file, accepted by `division_designs`,
+`land_force_design`-based stages of `force_for_date`, and `production_plan --optimise` (and
+`force_for_date --objective-file`). It is never a combat prediction and never exactness evidence; scores are tagged
+`APPROXIMATED`.
+
+```json
+{
+  "schema": "approx-objective/1",
+  "weights": {"soft_attack/ic": 1.0, "defense": 0.25},
+  "equipment_weights": {"infantry_equipment_1": 2},
+  "constraints": {"max_factory_share": 0.6, "max_dockyard_share": 0.5, "min_divisions": 12, "max_width": 40},
+  "tie_breaks": ["defense", "-equipment_ic"]
+}
+```
+
+- `weights`: stat -> finite weight for division templates; the score is the weighted sum. A `/ic` suffix divides the
+  stat by `equipment_ic`. A missing stat makes the score UNRESOLVED (never zero). A single weight of 1 reproduces the
+  matching named `--objective` (`soft_attack/ic` = `soft_attack_per_ic`).
+- `equipment_weights`: value per unit for `production_plan --optimise` (replaces `--weights`; giving both fails).
+- `constraints`: `max_factory_share` / `max_dockyard_share` cap the share any single military / naval line may take in
+  the allocation search (infeasible caps fail closed); `max_width` narrows the division width bound; `min_divisions` is
+  recorded only (reported as UNRESOLVED/not enforced in `force_for_date`).
+- `tie_breaks`: stats applied in order after the score (`-` prefix: lower is better).
+- Unknown keys, booleans, non-finite numbers, empty files and out-of-range constraints fail closed (exit 2).

@@ -41,6 +41,7 @@ import json
 import sys
 
 from tools.approx.clausewitz import open_pinned
+from tools.approx.objective import Objective, ObjectiveError, load as load_objective
 from tools.approx.division_eval import GOLDEN_STATUS, STAT_CONTEXTS, _land, resolve_equipment, unlocked_equipment
 from tools.approx.tech_index import CLASSIFICATION, tagged
 
@@ -126,6 +127,12 @@ def designs_for(technologies, width, role="infantry", line_units=None, support_u
         raise DivisionDesignsError("--width must be > 0 and 0 <= --width-slack < --width")
     if stat_context not in STAT_CONTEXTS:
         raise DivisionDesignsError(f"--stat-context must be one of {STAT_CONTEXTS}")
+    if isinstance(objective, Objective) and "max_width" in objective.constraints:
+        cap = objective.constraints["max_width"]
+        if cap < width:
+            width = cap  # user constraint narrows the width bound
+            if width_slack >= width:
+                raise DivisionDesignsError("objective max_width is not above --width-slack")
     mod, report, full = land or _land()
     bcat = mod.BattalionCatalog.from_compiled(full)
     if line_units:
@@ -149,7 +156,13 @@ def designs_for(technologies, width, role="infantry", line_units=None, support_u
     unlocked, conditional = unlocked_equipment(techs, full)
     line_c, line_eq, line_unres = candidate_pool(mod, bcat, line_ids, unlocked)
     sup_c, sup_eq, sup_unres = candidate_pool(mod, bcat, support_ids, unlocked)
-    stat, per_ic = parse_objective(objective)
+    uobj = objective if isinstance(objective, Objective) else None
+    if uobj is not None:
+        stat, per_ic = "weighted:" + "+".join(sorted(uobj.weights)), False
+        if not uobj.weights:
+            raise DivisionDesignsError("objective file has no stat weights (equipment_weights apply to production only)")
+    else:
+        stat, per_ic = parse_objective(objective)
     lctx = mod.DivisionLegalityContext(technologies=frozenset(techs), enabled_dlcs=frozenset(dlcs))
     dctx = (mod.DivisionContext(battalion_context=mod.BattalionContext(technologies=frozenset(techs)))
             if stat_context == "date" else mod.DivisionContext())
@@ -192,13 +205,17 @@ def designs_for(technologies, width, role="infantry", line_units=None, support_u
             s = c.stats.to_dict(include_trace=False)
             rows.append({"template": c.template.to_dict(), "template_id": c.template_id,
                          "composition": dict(sorted(c.template.battalion_counts.items())),
-                         "objective": objective_value(s["stats"], stat, per_ic),
+                         "objective": (uobj.score(s["stats"], IC_STAT) if uobj is not None
+                                       else objective_value(s["stats"], stat, per_ic)),
+                         "_tie": uobj.tie_key(s["stats"], IC_STAT) if uobj is not None else (),
                          "equipment_ic": s["stats"].get(IC_STAT), "stats": s["stats"],
                          "is_legal": c.legality.is_legal})
     else:
         unresolved.append(tagged(f"no line sub-unit with resolvable equipment for role {role!r}", "UNRESOLVED"))
-    rows.sort(key=lambda r: (r["objective"] is None, -(r["objective"] or 0.0),
+    rows.sort(key=lambda r: (r["objective"] is None, -(r["objective"] or 0.0), r["_tie"],
                              r["equipment_ic"] if r["equipment_ic"] is not None else float("inf"), r["template_id"]))
+    for r in rows:
+        del r["_tie"]
     listed = rows[:top]
     for r in listed:
         r["objective"] = (tagged(r["objective"], "APPROXIMATED", "ranking objective value")
@@ -220,7 +237,8 @@ def designs_for(technologies, width, role="infantry", line_units=None, support_u
                                 "rejected by the certified generator's candidate rule (not unlocked by the "
                                 "technology/DLC set, or position not allowed)"),
         "objective": tagged({"stat": stat, "per_ic": per_ic, "ic_stat": IC_STAT,
-                             "order": "objective desc, equipment_ic asc, template_id"},
+                             "order": "objective desc, tie_breaks, equipment_ic asc, template_id",
+                             "user_objective": uobj.describe() if uobj is not None else None},
                             "APPROXIMATED", "named ranking objective; not a combat-effectiveness model"),
         "search_bounds": tagged({"combat_width_min": width - width_slack, "combat_width_max": width,
                                  "max_support_companies": max_support, "max_templates": limit,
@@ -296,6 +314,7 @@ def main(argv=None):
     ap.add_argument("--line-units", nargs="*", default=None)
     ap.add_argument("--support-units", nargs="*", default=None)
     ap.add_argument("--objective", default=None, help=f"{'|'.join(NAMED_OBJECTIVES)} or STAT with optional /ic")
+    ap.add_argument("--objective-file", default=None, help="weighted objective/constraints JSON (X043)")
     ap.add_argument("--top", type=int, default=DEFAULT_TOP)
     ap.add_argument("--limit", type=int, default=DEFAULT_LIMIT, help="maximum legal templates generated")
     ap.add_argument("--width-slack", type=float, default=0.0)
@@ -312,6 +331,10 @@ def main(argv=None):
     from tools.approx.designer_bridge import DesignerBridgeError
     from tools.approx.tech_at_date import TechAtDateError, read_priority_file
     try:
+        if a.objective_file:
+            if a.objective:
+                raise DivisionDesignsError("give --objective or --objective-file, not both")
+            a.objective = load_objective(a.objective_file)
         targets = list(a.research_targets)
         if a.priority_file:
             targets += read_priority_file(a.priority_file)
@@ -319,7 +342,7 @@ def main(argv=None):
             rep = build_report(zf, a.tag, a.date, a.width, a.role, a.line_units, a.support_units, a.objective,
                                a.top, a.limit, a.width_slack, a.max_support, a.stat_context, targets,
                                a.assume_technologies, tuple(a.dlc), a.start)
-    except (DivisionDesignsError, DesignerBridgeError, TechAtDateError) as exc:
+    except (DivisionDesignsError, DesignerBridgeError, TechAtDateError, ObjectiveError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED",
                           "tag": "UNRESOLVED", "error": str(exc)}))
         return 2

@@ -33,6 +33,7 @@ import os
 import sys
 
 from tools.approx.clausewitz import open_pinned
+from tools.approx.objective import ObjectiveError, load as load_objective
 from tools.approx.construction_plan import PlanError, build_plan, parse_policy
 from tools.approx.production_table import read_production_defines
 from tools.approx.tech_schedule import ScheduleError, date_to_day, day_to_date
@@ -410,8 +411,13 @@ def objective_value(results, costs, objective, weights):
     return total
 
 
-def search_pool(series, candidates, costs, objective, weights, step, top, **sim):
+def search_pool(series, candidates, costs, objective, weights, step, top, share_cap=None, **sim):
     grid = grid_allocations(sorted(candidates), step)
+    if share_cap is not None:  # X043 user constraint: no single line may take more than share_cap
+        grid = [g for g in grid if max(g.values()) <= share_cap + 1e-9]
+        if not grid:
+            raise ProductionPlanError(f"share cap {share_cap} leaves no feasible allocation of {len(candidates)} "
+                                      f"line(s) at grid step {step}")
     if len(grid) > MAX_GRID_POINTS:
         raise ProductionPlanError(f"grid has {len(grid)} points > {MAX_GRID_POINTS}; use fewer candidates or a "
                                   "coarser --grid-step")
@@ -519,13 +525,16 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
                                            ("naval", list(nav_alloc), nav_costs, nav_series, nav_sim)):
             if not cands:
                 continue
-            evals, n = search_pool(ser, cands, cst, objective, weights, step, top, **sim)
+            cap = (search.get("share_caps") or {}).get(name)
+            evals, n = search_pool(ser, cands, cst, objective, weights, step, top, share_cap=cap, **sim)
             best[name] = evals[0][1]
             pools[name] = {"grid_points": n,
                            "best": {"allocation": evals[0][1], "objective": round(evals[0][0], 6)},
                            "alternatives": [{"allocation": a, "objective": round(o, 6)} for o, a in evals[1:1 + top]]}
         alloc, nav_alloc = best.get("military", {}), best.get("naval", {})
-        search_out = tagged({"objective": objective, "weights": weights, "grid_step": step, "pools": pools},
+        search_out = tagged({"objective": objective, "weights": weights, "grid_step": step, "pools": pools,
+                             "share_caps": search.get("share_caps") or None,
+                             "user_objective": search.get("user_objective")},
                             "APPROXIMATED", "user-chosen objective over a bounded grid; no combat claim")
     res, max_unassigned = simulate_lines(series, alloc, costs, **mil_sim) if alloc else ({}, 0.0)
     nav_res, nav_unassigned = simulate_lines(nav_series, nav_alloc, nav_costs, **nav_sim) if nav_alloc else ({}, 0.0)
@@ -699,6 +708,8 @@ def render_text(rep):
     if "search" in rep:
         sv = rep["search"]["value"]
         L.append(f"  search [APPROXIMATED]: objective {sv['objective']}, grid step {sv['grid_step']}")
+        if sv.get("share_caps"):
+            L.append(f"    user share caps (X043): {sv['share_caps']}")
         for pool, pr in sv["pools"].items():
             L.append(f"    {pool}: {pr['grid_points']} grid points; best {pr['best']['allocation']} "
                      f"-> {pr['best']['objective']}")
@@ -749,6 +760,8 @@ def main(argv=None):
     ap.add_argument("--naval-costs", default=None,
                     help='JSON {key: build_cost_ic} for naval candidates that are designs (APPROXIMATED)')
     ap.add_argument("--weights", default=None, help="JSON {equipment_id: value per unit} (default 1)")
+    ap.add_argument("--objective-file", default=None,
+                    help="weights/constraints JSON (X043): equipment_weights and max_factory/dockyard_share apply")
     ap.add_argument("--grid-step", type=float, default=0.1)
     ap.add_argument("--top", type=int, default=3)
     ap.add_argument("--construction-policy", nargs="+", default=["mil-only"], metavar="POLICY",
@@ -768,11 +781,22 @@ def main(argv=None):
             search, naval = None, a.naval_allocation
             if a.optimise:
                 weights = json.loads(a.weights) if a.weights else {}
-                search = {"objective": a.optimise, "candidates": a.candidates,
+                extra = {}
+                if a.objective_file:
+                    if a.weights:
+                        raise ProductionPlanError("give --weights or --objective-file, not both")
+                    uo = load_objective(a.objective_file)
+                    weights = uo.equipment_weights
+                    extra = {"share_caps": {k: c for k, c in (("military", uo.share_cap("military")),
+                                                              ("naval", uo.share_cap("naval"))) if c is not None},
+                             "user_objective": uo.describe()}
+                search = {**extra, "objective": a.optimise, "candidates": a.candidates,
                           "naval_candidates": a.naval_candidates, "weights": weights,
                           "grid_step": a.grid_step, "top": a.top}
                 if a.naval_costs:
                     search["naval_costs"] = json.loads(a.naval_costs)
+            elif a.objective_file:
+                raise ProductionPlanError("--objective-file needs --optimise")
             elif a.allocation is None and naval is None and a.tank_allocation is None:
                 raise ProductionPlanError("give --allocation, --tank-allocation, --naval-allocation or --optimise")
             rep = build_report(zf, a.tag, a.war_date, a.allocation, a.construction_policy, a.efficiency_rate,
@@ -787,7 +811,7 @@ def main(argv=None):
     except json.JSONDecodeError as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": f"bad JSON: {exc}"}))
         return 2
-    except (ProductionPlanError, DesignerBridgeError) as exc:
+    except (ProductionPlanError, DesignerBridgeError, ObjectiveError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2
     print(json.dumps(rep, indent=1) if a.format == "json" else render_text(rep))

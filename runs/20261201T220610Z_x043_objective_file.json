@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-01T22:06:10Z",
+  "run_finished_at": "2026-12-01T22:20:00Z",
+  "starting_commit": "b3aa2a5b4789986d691196cf2f53266e8e2f40b6",
+  "precommit_head": "b3aa2a5b4789986d691196cf2f53266e8e2f40b6",
+  "topic": "X043: user objectives - tools/approx/objective.py weighted objective and constraints file (--objective-file) for division_designs, force_for_date and production_plan's allocation search (PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "tools/approx/objective.py",
+    "tools/approx/division_designs.py",
+    "tools/approx/land_force_design.py",
+    "tools/approx/production_plan.py",
+    "tools/approx/force_for_date.py",
+    "tools/approx/tests/test_objective.py",
+    "tools/approx/README.md",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261201T220610Z_x043_objective_file.json"
+  ],
+  "tests": [
+    {
+      "name": "exact-SHA CI for starting HEAD b3aa2a5: HOI4 repository validation, HOI4 approximation tools",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "pytest test_objective.py test_division_designs.py test_production_plan_search.py test_force_for_date.py test_land_force_design.py test_production_plan.py (66 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python -m tools.approx.force_for_date --tag GER --war-date 1939.9.1 --objective-file (smoke, exit 0)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "tests_not_run": [
+    "full tools/approx/tests suite locally (left to exact-SHA CI)"
+  ],
+  "ci_observation": {
+    "checked_head": "b3aa2a5b4789986d691196cf2f53266e8e2f40b6",
+    "status": "PASS",
+    "details": "Both workflows completed success. Exact-SHA CI of this commit pending at write time."
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (read-only) through existing tools; certified Land Designer bridge for template stats"
+  ],
+  "regressions": [
+    "single-weight files reproduce --objective soft_attack_per_ic and hard_attack rankings and values",
+    "weighted score equals the weighted sum of designer stats, sorted descending",
+    "max_factory_share honoured in the X024 grid search (infeasible cap fails closed); max_width narrows width",
+    "14 invalid file shapes, unreadable and non-JSON files fail closed (exit 2); missing stat is UNRESOLVED not zero"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "tasks[55] X044: opponent-aware production split.",
+  "notes": "Land-derived values remain EXPERIMENTAL (Land goldens unrecoverable). min_divisions is recorded only, reported as not enforced in force_for_date. Nothing written to certified v0.89, frozen designers, evidence or audits; country-general. Queue cursor 54 -> 55.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "fallback-20261201T220610Z",
+    "scheduled_for": "2026-12-01T22:00:00Z",
+    "started_at": "2026-12-01T22:06:10Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-01/fallback-20261201T220610Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-01/fallback-20261201T220610Z.end.json"
+  }
+}

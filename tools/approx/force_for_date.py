@@ -40,6 +40,7 @@ import sys
 from pathlib import Path
 
 from tools.approx.clausewitz import open_pinned
+from tools.approx.objective import ObjectiveError, load as load_objective
 from tools.approx.tech_index import CLASSIFICATION, tagged
 from tools.approx.tech_schedule import ScheduleError, date_to_day
 
@@ -123,7 +124,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                  targets=(), assume=(), division_roles=None, tank_roles=None, air_missions=None, ship_hulls=None,
                  top=None, tank_limit=None, division_limit=None, max_support=None, air_limit=None,
                  ship_limit=None, max_hulls=None, grid_step=None, save_start=None, war_date_auto=None,
-                 design_availability=False):
+                 design_availability=False, user_objective=None):
     from tools.approx import air_designs as ad
     from tools.approx import construction_plan as cp
     from tools.approx import land_force_design as lfd
@@ -163,6 +164,12 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
         raise ForceForDateError(str(exc)) from exc
     if p["objective"] not in ("weighted_units", "ic"):
         raise ForceForDateError(f"--objective must be weighted_units or ic, got {p['objective']!r}")
+    if user_objective is not None:
+        p["user_objective"] = user_objective.describe()
+        if user_objective.constraints.get("min_divisions") is not None:
+            p["user_objective"]["min_divisions_enforced"] = tagged(
+                False, "UNRESOLVED", "min_divisions is recorded only: this advisor reports equipment units, not a "
+                                     "division count (use production_plan --field to count divisions)")
     if not p["division_roles"]:
         raise ForceForDateError("--division-roles needs at least one role")
     bad = [m for m in p["air_missions"] if m not in ad.MISSIONS] + [h for h in p["ship_hulls"] if h not in sd.HULLS]
@@ -181,7 +188,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
         sec["technologies"] = tech_report(zf, tag, war_date, list(targets), start, save_start=save_start)
         # 3. land
         sec["land"] = lfd.build_report(zf, tag, war_date, tank_roles=p["tank_roles"],
-                                       division_roles=p["division_roles"], top=p["top"],
+                                       division_roles=p["division_roles"], division_objective=user_objective, top=p["top"],
                                        tank_limit=p["tank_limit"], division_limit=p["division_limit"],
                                        max_support=p["max_support"], targets=list(targets), assume=list(assume))
         # 4. air / 5. navy
@@ -202,8 +209,12 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                 raise ForceForDateError(f"no legal {role} template at {war_date}: production candidates UNRESOLVED; "
                                         "give --allocation")
             cands = template_equipment(tpls[0]["template"])
-            search = {"objective": p["objective"], "candidates": cands, "naval_candidates": [], "weights": {},
+            search = {"objective": p["objective"], "candidates": cands, "naval_candidates": [],
+                      "weights": dict(user_objective.equipment_weights) if user_objective else {},
                       "grid_step": p["grid_step"], "top": 1}
+            if user_objective is not None:
+                caps = {k: c for k, c in (("military", user_objective.share_cap("military")),) if c is not None}
+                search.update({"share_caps": caps, "user_objective": user_objective.describe()})
             alloc = None
             cand_note = tagged({"role": role, "template_id": tpls[0]["template_id"], "candidates": cands},
                                "APPROXIMATED", "candidates are the equipment of the top-ranked template of the first "
@@ -411,6 +422,7 @@ def main(argv=None):
     ap.add_argument("--enemy", default=None, help="with --war-date auto: only candidates against this tag")
     ap.add_argument("--goal", default=None, help="focus id or branch:<ideology> (optional focus route)")
     ap.add_argument("--objective", choices=("weighted_units", "ic"), default=None)
+    ap.add_argument("--objective-file", default=None, help="weighted objective/constraints JSON (X043)")
     ap.add_argument("--allocation", default=None, help="JSON {equipment_id: share}; skips the allocation search")
     ap.add_argument("--construction-policy", nargs="+", default=None)
     ap.add_argument("--research-targets", nargs="*", default=[])
@@ -433,17 +445,18 @@ def main(argv=None):
     try:
         alloc = json.loads(a.allocation) if a.allocation else None
         save = sst.from_args(a)
+        uobj = load_objective(a.objective_file) if a.objective_file else None
         with open_pinned(a.zip) as zf:
             war_date, auto = resolve_war_date(zf, a.tag, a.war_date, a.enemy, save)
             rep = build_report(zf, a.tag, war_date, a.goal, a.objective, alloc, a.construction_policy,
                                a.research_targets, a.assume_technologies, a.division_roles, a.tank_roles,
                                a.air_missions, a.ship_hulls, a.top, a.tank_limit, a.division_limit, a.max_support,
                                a.air_limit, a.ship_limit, a.max_hulls, a.grid_step, save, auto,
-                               a.design_availability)
+                               a.design_availability, uobj)
     except json.JSONDecodeError as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": f"bad JSON: {exc}"}))
         return 2
-    except (ForceForDateError, DesignerBridgeError, sst.SaveStartError) as exc:
+    except (ForceForDateError, DesignerBridgeError, sst.SaveStartError, ObjectiveError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2
     if a.format == "json":

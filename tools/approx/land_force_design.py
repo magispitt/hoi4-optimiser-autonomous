@@ -173,7 +173,8 @@ def build_report(zf, tag, date, width=DEFAULT_WIDTH, tank_roles=DEFAULT_TANK_ROL
         "parameters": tagged({"width": float(width), "width_slack": float(width_slack), "top": top,
                               "tank_roles": tank_roles, "division_roles": division_roles,
                               "tank_objective": tank_objective or td.DEFAULT_OBJECTIVE,
-                              "division_objective": division_objective or dd.DEFAULT_OBJECTIVE,
+                              "division_objective": (division_objective.describe() if hasattr(division_objective, "describe")
+                                      else division_objective or dd.DEFAULT_OBJECTIVE),
                               "tank_limit_per_chassis": tank_limit, "division_limit": division_limit,
                               "max_support_companies": max_support, "upgrades": bool(upgrades)},
                              "APPROXIMATED", "search bounds and ranking objectives"),
