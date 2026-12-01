@@ -1,0 +1,19 @@
+{
+  "run_id": "session_015GHZW2CRT7oX8yUhw82iGS",
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "role": "WORKER",
+  "scheduled_for": "2026-12-01T10:00:00Z",
+  "started_at": "2026-12-01T10:05:36Z",
+  "finished_at": "2026-12-01T10:26:18Z",
+  "duration_seconds": 1242,
+  "ran_over_one_hour": false,
+  "next_hour_boundary": "2026-12-01T11:00:00Z",
+  "overlap_into_next_slot_seconds": 0,
+  "project_start_head": "de30c422a18155e5e16aea11e2ea09e1882b8d11",
+  "project_end_head": "28fcc60c45c6ca2234aa8e229c3cd31e026f0590",
+  "project_commit": "28fcc60c45c6ca2234aa8e229c3cd31e026f0590",
+  "project_commits": ["28fcc60c45c6ca2234aa8e229c3cd31e026f0590"],
+  "outcome": "PROGRESS_COMMITTED",
+  "ci_state_at_finish": {"28fcc60": {"HOI4 repository validation": "PASS", "HOI4 approximation tools": "PENDING (in_progress after 15 min; full suite typically ~20 min)"}},
+  "notes": "X036 air matchup committed (cursor 47 -> 48). Chain stopped: exact-SHA approx-tools CI still pending 15 minutes after the commit (policy stop). Read-only prep for X037: naval bundle 14 reconstructs with 20 per-file-verified records and its own suite passes 37/37 locally; naval_combat_simulator.py imports sibling naval_formula_engine, so the bridge must put the reconstruction root on the import path. capacity_stop_reason=ci_pending_15min; substantive_stages=3; project_commits=1; ci_cycles=1"
+}
