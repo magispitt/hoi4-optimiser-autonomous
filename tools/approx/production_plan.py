@@ -17,6 +17,7 @@ CLI:
   python -m tools.approx.production_plan --tag ROM --war-date 1939.9.1 \
       --allocation '{"infantry_equipment_1": 0.6, "artillery_equipment_1": 0.4}' \
       [--naval-allocation '{"ship_hull_light_2": 1.0}'] \
+      [--tank-allocation '{"light": 0.2}' [--tank-limit K] [--assume-technologies ID ...]] \
       [--construction-policy mil-only | civ-first-until 1937.1.1 | split 0.5 | none] [--format text|json]
   python -m tools.approx.production_plan --tag ROM --war-date 1939.9.1 --optimise weighted_units \
       --candidates infantry_equipment_1 artillery_equipment_1 --weights '{"artillery_equipment_1": 3}' \
@@ -234,6 +235,11 @@ def factories_series(zf, tag, war_date, policy_args):
 
 def parse_naval_allocation(raw):
     """JSON object {equipment_id: share} or {key: {"share": s, "build_cost_ic": ic}} (user design cost)."""
+    return parse_design_allocation(raw, "--naval-allocation", "naval")
+
+
+def parse_design_allocation(raw, flag="--allocation", label="military"):
+    """Like ``parse_naval_allocation`` for any line kind (X034: military design lines, e.g. a tank design)."""
     if raw is None:
         return {}, {}
     data = raw
@@ -245,26 +251,29 @@ def parse_naval_allocation(raw):
         try:
             data = json.loads(text)
         except json.JSONDecodeError as exc:
-            raise ProductionPlanError(f"--naval-allocation is not valid JSON: {exc}") from None
+            raise ProductionPlanError(f"{flag} is not valid JSON: {exc}") from None
     if not isinstance(data, dict) or not data:
-        raise ProductionPlanError("--naval-allocation must be a non-empty JSON object")
+        raise ProductionPlanError(f"{flag} must be a non-empty JSON object")
     shares, user_costs = {}, {}
     for k, v in data.items():
         if isinstance(v, dict):
             c = v.get("build_cost_ic")
             if isinstance(c, bool) or not isinstance(c, (int, float)) or not math.isfinite(c) or c <= 0:
-                raise ProductionPlanError(f"naval {k}: build_cost_ic must be a finite number > 0, got {c!r}")
+                raise ProductionPlanError(f"{label} {k}: build_cost_ic must be a finite number > 0, got {c!r}")
             user_costs[k] = float(c)
             v = v.get("share")
         shares[k] = v
     return parse_allocation(shares), user_costs
 
 
-def resolve_costs(alloc, rows, user_costs=None):
-    """Equipment id -> (IC per unit, tagged cost). User costs are APPROXIMATED design IC."""
+def resolve_costs(alloc, rows, user_costs=None, design_tags=None):
+    """Equipment id -> (IC per unit, tagged cost). User costs are APPROXIMATED design IC; ``design_tags`` are
+    pre-tagged designer costs (X034 tank designs)."""
     costs, tags = {}, {}
     for eid in alloc:
-        if user_costs and eid in user_costs:
+        if design_tags and eid in design_tags:
+            tags[eid] = design_tags[eid]
+        elif user_costs and eid in user_costs:
             tags[eid] = tagged(user_costs[eid], "APPROXIMATED",
                                "user-supplied design IC (e.g. a ship_designs or air_designs design)")
         else:
@@ -275,6 +284,45 @@ def resolve_costs(alloc, rows, user_costs=None):
             tags[eid] = rows[eid]["build_cost_ic"]
         costs[eid] = tags[eid]["value"]
     return costs, tags
+
+
+def resolve_tank_lines(zf, tag, war_date, tank_allocation, limit=100, assume=()):
+    """{role: share} -> ({line key: share}, {line key: tagged cost}, [design rows]) using the top-ranked
+    certified Land Designer design of each role at the war date (tank_designs ranking, APPROXIMATED choice;
+    IC SOURCE_DERIVED but EXPERIMENTAL: Land goldens unrecoverable)."""
+    from tools.approx.production_table import ProductionTableError, date_technologies, tank_rows
+    shares = parse_allocation(dict(tank_allocation) if isinstance(tank_allocation, dict) else
+                              _json_obj(tank_allocation, "--tank-allocation"))
+    try:
+        techs = date_technologies(zf, tag, war_date, assume)
+        alloc, tags, chosen = {}, {}, []
+        for role, share in shares.items():
+            rows = tank_rows(techs, [role], top=1, limit=limit)
+            if not rows:
+                raise ProductionPlanError(f"no buildable tank design for role {role!r} at {war_date}; "
+                                          "the line is UNRESOLVED, not zero")
+            r = rows[0]
+            if r["build_cost_ic"]["status"] != "SOURCE_DERIVED":
+                raise ProductionPlanError(f"tank design {r['design_id']} has no build_cost_ic")
+            key = f"tank:{role}:{r['design_id']}"
+            alloc[key] = share
+            tags[key] = r["build_cost_ic"]
+            chosen.append(dict(r, line=key, choice=tagged(
+                "top-ranked design of the role", "APPROXIMATED", "tank_designs default objective and bounds")))
+    except ProductionTableError as exc:
+        raise ProductionPlanError(str(exc)) from exc
+    return alloc, tags, chosen, techs
+
+
+def _json_obj(raw, flag):
+    text = raw
+    if not raw.lstrip().startswith("{") and os.path.exists(raw):
+        with open(raw, encoding="utf-8") as fh:
+            text = fh.read()
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise ProductionPlanError(f"{flag} is not valid JSON: {exc}") from None
 
 
 def resolve_production_modifiers(zf, ideas, technologies):
@@ -376,7 +424,8 @@ def search_pool(series, candidates, costs, objective, weights, step, top, **sim)
 
 
 def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_override=None,
-                 naval_allocation=None, search=None, apply_modifiers=True):
+                 naval_allocation=None, search=None, apply_modifiers=True, tank_allocation=None, tank_limit=100,
+                 assume=()):
     """``search``: None or {"objective": "weighted_units"|"ic", "candidates": [...], "naval_candidates": [...],
     "weights": {id: value per unit}, "grid_step": float, "top": int} (allocations are then searched)."""
     if search is not None:
@@ -390,10 +439,22 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
             nc = search.get("naval_costs") or {}
             naval_allocation = {c: ({"share": 1.0 / len(nav_c), "build_cost_ic": nc[c]} if c in nc
                                     else 1.0 / len(nav_c)) for c in nav_c}
-    alloc = parse_allocation(allocation) if allocation is not None else {}
+    if tank_allocation is not None and search is not None:
+        raise ProductionPlanError("--tank-allocation cannot be combined with --optimise")
+    alloc, mil_user_costs = parse_design_allocation(allocation) if allocation is not None else ({}, {})
     nav_alloc, nav_user_costs = parse_naval_allocation(naval_allocation)
+    tank_tags, tank_section = {}, None
+    if tank_allocation is not None:
+        t_alloc, tank_tags, chosen, ttechs = resolve_tank_lines(zf, tag, war_date, tank_allocation, tank_limit, assume)
+        clash = set(t_alloc) & set(alloc)
+        if clash:
+            raise ProductionPlanError(f"tank line keys {sorted(clash)} also in --allocation")
+        alloc = parse_allocation({**alloc, **t_alloc})
+        tank_section = {"technologies": tagged(ttechs, "APPROXIMATED", "tech_at_date set at the war date plus "
+                                                                        "assumed"),
+                        "designs": chosen, "golden_status": chosen[0]["golden_status"] if chosen else None}
     if not alloc and not nav_alloc:
-        raise ProductionPlanError("give --allocation and/or --naval-allocation")
+        raise ProductionPlanError("give --allocation, --tank-allocation and/or --naval-allocation")
     defines = read_production_defines(zf)
     need = ("BASE_FACTORY_SPEED_MIL", "BASE_FACTORY_START_EFFICIENCY_FACTOR", "BASE_FACTORY_MAX_EFFICIENCY_FACTOR",
             "BASE_FACTORY_EFFICIENCY_GAIN", "BASE_FACTORY_EFFICIENCY_BALANCE_FACTOR", "MAX_MIL_FACTORIES_PER_LINE",
@@ -405,7 +466,7 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
     from tools.approx.designer_bridge import load_compiled
     from tools.approx.production_table import equipment_rows
     rows = {r["id"]: r for r in equipment_rows(load_compiled()[0])}
-    costs, cost_tags = resolve_costs(alloc, rows)
+    costs, cost_tags = resolve_costs(alloc, rows, mil_user_costs, tank_tags)
     nav_costs, nav_cost_tags = resolve_costs(nav_alloc, rows, nav_user_costs)
     if rate_override is not None:
         if rate_override < 0:
@@ -474,6 +535,8 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
                   nav_unassigned, mods, apply_modifiers, dict(military=mil_out, naval=nav_out, rate=eff_rate))
     if search_out is not None:
         rep["search"] = search_out
+    if tank_section is not None:
+        rep["tank_designs"] = tank_section
     return rep
 
 
@@ -589,6 +652,10 @@ def render_text(rep):
                 L.append(f"      alternative {alt['allocation']} -> {alt['objective']}")
     L.append("  simplifications:")
     L += [f"    - {s}" for s in rep["simplifications"]["value"]]
+    if rep.get("tank_designs"):
+        for d in rep["tank_designs"]["designs"]:
+            L.append(f"  tank line {d['line']}: chassis {d['base']} IC {d['build_cost_ic']['value']} res "
+                     f"{d['resources']['value']} [SOURCE_DERIVED; EXPERIMENTAL, Land goldens unrecoverable]")
     for u in rep["unresolved"]:
         L.append(f"  [UNRESOLVED] {u['value']}: {u['note']}")
     return "\n".join(L)
@@ -599,7 +666,12 @@ def main(argv=None):
                                              "(PLANNING_APPROXIMATION)")
     ap.add_argument("--tag", required=True)
     ap.add_argument("--war-date", required=True)
-    ap.add_argument("--allocation", default=None, help="JSON object or file: {equipment_id: share}")
+    ap.add_argument("--allocation", default=None,
+                    help='JSON object or file: {equipment_id: share} or {key: {"share": s, "build_cost_ic": ic}}')
+    ap.add_argument("--tank-allocation", default=None,
+                    help="JSON {tank role: share}: top tank_designs design of each role at the war date (EXPERIMENTAL)")
+    ap.add_argument("--tank-limit", type=int, default=100, help="max designs generated per chassis for tank lines")
+    ap.add_argument("--assume-technologies", nargs="*", default=[], help="added to the war-date tech set for tanks")
     ap.add_argument("--naval-allocation", default=None,
                     help='JSON object or file: {equipment_id: share} or {key: {"share": s, "build_cost_ic": ic}}')
     ap.add_argument("--optimise", choices=("weighted_units", "ic"), default=None,
@@ -630,10 +702,12 @@ def main(argv=None):
                           "grid_step": a.grid_step, "top": a.top}
                 if a.naval_costs:
                     search["naval_costs"] = json.loads(a.naval_costs)
-            elif a.allocation is None and naval is None:
-                raise ProductionPlanError("give --allocation, --naval-allocation or --optimise")
+            elif a.allocation is None and naval is None and a.tank_allocation is None:
+                raise ProductionPlanError("give --allocation, --tank-allocation, --naval-allocation or --optimise")
             rep = build_report(zf, a.tag, a.war_date, a.allocation, a.construction_policy, a.efficiency_rate,
-                               naval, search, apply_modifiers=not a.no_start_modifiers)
+                               naval, search, apply_modifiers=not a.no_start_modifiers,
+                               tank_allocation=a.tank_allocation, tank_limit=a.tank_limit,
+                               assume=a.assume_technologies)
     except json.JSONDecodeError as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": f"bad JSON: {exc}"}))
         return 2

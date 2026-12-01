@@ -78,6 +78,11 @@ jobs:
         run: python -m tools.approx.save_summary --uk-freeze-check
       - name: Production inputs table smoke run (PLANNING_APPROXIMATION)
         run: python -m tools.approx.production_table --filter equipment_1 --tag ROM --date 1936.6.1 --air-mission fighter --ship-hull destroyer --assume-technologies basic_small_airframe aa_lmg engines_1 early_ship_hull_light basic_battery basic_torpedo --design-top 1 --design-limit 30 --format text
+      - name: Land production rows smoke run (PLANNING_APPROXIMATION, bounded; Land goldens UNRESOLVED; X034)
+        run: python -m tools.approx.production_table --filter equipment_1 --tag ROM --date 1936.6.1 --land-equipment --tank-role light --design-top 1 --design-limit 20 --assume-technologies gwtank_chassis engine_tech_1 armor_tech_1 --format text
+      - name: Production plan land lines smoke run (PLANNING_APPROXIMATION, bounded; Land goldens UNRESOLVED; X034)
+        run: |
+          python -m tools.approx.production_plan --tag ROM --war-date 1938.1.1 --allocation '{"infantry_equipment_1": 0.5, "artillery_equipment_1": 0.3}' --tank-allocation '{"light": 0.2}' --tank-limit 20 --construction-policy none --assume-technologies gwtank_chassis engine_tech_1 armor_tech_1
       - name: Production plan smoke run (PLANNING_APPROXIMATION)
         run: |
           python -m tools.approx.production_plan --tag ROM --war-date 1939.9.1 --allocation '{"infantry_equipment_1": 0.6, "artillery_equipment_1": 0.4}' --construction-policy civ-first-until 1937.1.1

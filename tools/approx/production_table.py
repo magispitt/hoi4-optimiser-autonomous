@@ -11,8 +11,15 @@ Value tags:
     (named simplification: archetype inheritance of ``build_cost_ic`` / ``resources``);
   * no value on the record or its archetype: UNRESOLVED (never zero);
   * designer design rows: SOURCE_DERIVED (exact outputs of the certified designer); availability
-    and ranking stay APPROXIMATED as in those tools; Land designs are UNRESOLVED until the Land
-    design tasks exist;
+    and ranking stay APPROXIMATED as in those tools; tank design rows (``--tank-role``, X034) come
+    from the certified Land Designer v0.14 via ``tank_designs`` and are EXPERIMENTAL (Land goldens
+    unrecoverable, HAR-2026-11-30-X014-LAND-GOLDENS);
+  * generic land equipment rows (``--land-equipment``, X034): buildable records whose archetype is in
+    ``interface_category_land``, or in ``interface_category_armor`` but not a tank chassis (chassis
+    are produced as tank designs). A row is listed only when a technology of the date's set names it
+    in ``enable_equipments`` (APPROXIMATED availability: the tech set itself is approximated).
+    Unavailable equipment is absent, never a zero row; equipment no technology enables is listed
+    separately as availability UNRESOLVED;
   * a define not found, or defined with conflicting values, is an UNRESOLVED required input.
 
 Exact-track v0.90 factory-efficiency provenance is not claimed or modified: these are planning
@@ -20,8 +27,9 @@ inputs only. Never writes to or feeds back into certified v0.89, frozen designer
 exact owners, evidence or audits; never exactness evidence. Country-general.
 
 CLI:  python -m tools.approx.production_table [--filter SUBSTR] [--buildable-only]
-          [--tag TAG --date D [--air-mission M ...] [--ship-hull H ...] [--assume-technologies ID ...]
-           [--design-top N] [--design-limit K]] [--format json|text]
+          [--tag TAG --date D [--air-mission M ...] [--ship-hull H ...] [--tank-role R ...]
+           [--land-equipment] [--assume-technologies ID ...] [--design-top N] [--design-limit K]]
+          [--format json|text]
 """
 from __future__ import annotations
 
@@ -30,7 +38,7 @@ import json
 import re
 import sys
 
-from tools.approx.clausewitz import open_pinned, read_member
+from tools.approx.clausewitz import entries, open_pinned, parse_text, read_member
 from tools.approx.tech_index import CLASSIFICATION, DEFINES, _define, tagged
 
 SCHEMA = "production_table/1"
@@ -45,8 +53,75 @@ PRODUCTION_DEFINES = (
 )
 
 
+LAND_CATEGORY = "interface_category_land"
+ARMOR_CATEGORY = "interface_category_armor"
+TECH_DIR = "common/technologies/"
+LAND_GOLDEN_STATUS = ("EXPERIMENTAL: Land tank golden corpus unrecoverable (HAR-2026-11-30-X014-LAND-GOLDENS); "
+                      "designer outputs are not golden-verified")
+
+
 class ProductionTableError(ValueError):
     """Fail-closed error (CLI exit 2)."""
+
+
+def land_archetypes(compiled):
+    """Archetype ids whose equipment is generic land production (not designed tank chassis)."""
+    out = []
+    for r in compiled["records"]["equipment"]:
+        d = r["data"]
+        if not d.get("is_archetype"):
+            continue
+        cat = d.get("interface_category")
+        if cat == LAND_CATEGORY or (cat == ARMOR_CATEGORY and not r["id"].endswith("_chassis")):
+            out.append(r["id"])
+    return sorted(out)
+
+
+def equipment_enablers(zf):
+    """equipment id -> [{"technology", "file", "line"}] from every technology's ``enable_equipments``."""
+    out = {}
+    for name in sorted(n for n in zf.namelist() if n.startswith(TECH_DIR) and n.endswith(".txt")):
+        block, _errors = parse_text(read_member(zf, name))
+        for top in entries(block, "technologies"):
+            if not isinstance(top["value"], list):
+                continue
+            for t in top["value"]:
+                if t["key"] is None or t["key"].startswith("@") or not isinstance(t["value"], list):
+                    continue
+                for e in entries(t["value"], "enable_equipments"):
+                    if not isinstance(e["value"], list):
+                        continue
+                    for item in e["value"]:
+                        if item["key"] is None and isinstance(item["value"], str):
+                            out.setdefault(item["value"], []).append(
+                                {"technology": t["key"], "file": name, "line": e["line"]})
+    return out
+
+
+def land_equipment_rows(zf, compiled, technologies):
+    """Generic land equipment available with ``technologies``.
+
+    -> (rows, availability_unresolved ids, unavailable count). Unavailable equipment is absent."""
+    archs = set(land_archetypes(compiled))
+    enablers = equipment_enablers(zf)
+    have = set(technologies)
+    rows, unknown, absent = [], [], 0
+    for row in equipment_rows(compiled, buildable_only=True):
+        if row["archetype"] not in archs:
+            continue
+        en = enablers.get(row["id"], [])
+        if not en:
+            unknown.append(row["id"])
+            continue
+        hit = [e for e in en if e["technology"] in have]
+        if not hit:
+            absent += 1
+            continue
+        row = dict(row, kind="land", availability=tagged(
+            True, "APPROXIMATED", "enabled by " + ", ".join(f"{e['technology']} ({e['file']}:{e['line']})" for e in hit)
+            + " in the date's approximated technology set"))
+        rows.append(row)
+    return rows, unknown, absent
 
 
 def read_production_defines(zf):
@@ -81,13 +156,35 @@ def equipment_rows(compiled, name_filter=None, buildable_only=False):
     return rows
 
 
-def design_rows(zf, tag, date, air_missions=(), ship_hulls=(), assume=(), top=3, limit=100):
+def date_technologies(zf, tag, date, assume=()):
     from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
     try:
         tr = tech_report(zf, tag, date, ())
     except TechAtDateError as exc:
         raise ProductionTableError(str(exc)) from exc
-    techs = list(dict.fromkeys(list(tr["technologies"]["value"]) + list(assume)))
+    return list(dict.fromkeys(list(tr["technologies"]["value"]) + list(assume)))
+
+
+def tank_rows(techs, tank_roles, top=3, limit=100):
+    from tools.approx.tank_designs import TankDesignsError, designs_for as tank_for
+    out = []
+    for role in tank_roles:
+        try:
+            sec = tank_for(techs, role, top=top, limit=limit)
+        except TankDesignsError as exc:
+            raise ProductionTableError(str(exc)) from exc
+        for r in sec["designs"]:
+            note = "certified Land Designer v0.14 exact output; " + LAND_GOLDEN_STATUS
+            out.append({"kind": "tank", "selector": role, "design_id": r["design_id"], "base": r["chassis_id"],
+                        "build_cost_ic": tagged(r["build_cost_ic"], "SOURCE_DERIVED", note) if r["build_cost_ic"]
+                        is not None else tagged(None, "UNRESOLVED", "designer stated no build_cost_ic"),
+                        "resources": tagged(r["resources"], "SOURCE_DERIVED", note),
+                        "golden_status": LAND_GOLDEN_STATUS})
+    return out
+
+
+def design_rows(zf, tag, date, air_missions=(), ship_hulls=(), assume=(), top=3, limit=100, tank_roles=()):
+    techs = date_technologies(zf, tag, date, assume)
     out = []
     if air_missions:
         from tools.approx.air_designs import AirDesignsError, designs_for as air_for
@@ -116,11 +213,12 @@ def design_rows(zf, tag, date, air_missions=(), ship_hulls=(), assume=(), top=3,
                                                     "certified Ship Designer v0.5 exact output"),
                             "resources": tagged(r["resources"], "SOURCE_DERIVED",
                                                 "certified Ship Designer v0.5 exact output")})
+    out += tank_rows(techs, tank_roles, top, limit)
     return techs, out
 
 
 def build_report(zf, name_filter=None, buildable_only=False, tag=None, date=None, air_missions=(), ship_hulls=(),
-                 assume=(), design_top=3, design_limit=100):
+                 assume=(), design_top=3, design_limit=100, tank_roles=(), land_equipment=False):
     from tools.approx.designer_bridge import load_compiled
     compiled, cprov = load_compiled()
     rep = {
@@ -130,18 +228,38 @@ def build_report(zf, name_filter=None, buildable_only=False, tag=None, date=None
         "equipment": equipment_rows(compiled, name_filter, buildable_only),
         "designs": None,
         "unresolved": [
-            tagged("Land designs (tanks, divisions) are not produced yet; their rows are UNRESOLVED", "UNRESOLVED"),
+            tagged("Land designs: division templates are not production rows (their equipment rows are); tank design rows are "
+                   "EXPERIMENTAL (Land goldens unrecoverable, HAR-2026-11-30-X014-LAND-GOLDENS)", "UNRESOLVED"),
             tagged("production-cost modifiers (MIO, ideas, technologies, laws) are not applied", "UNRESOLVED"),
             tagged("exact-track v0.90 factory-efficiency provenance is neither claimed nor modified", "UNRESOLVED"),
         ],
     }
-    if air_missions or ship_hulls:
-        if not (tag and date):
-            raise ProductionTableError("--air-mission/--ship-hull need --tag and --date")
-        techs, rows = design_rows(zf, tag, date, air_missions, ship_hulls, assume, design_top, design_limit)
+    if (air_missions or ship_hulls or tank_roles or land_equipment) and not (tag and date):
+        raise ProductionTableError("--air-mission/--ship-hull/--tank-role/--land-equipment need --tag and --date")
+    if air_missions or ship_hulls or tank_roles:
+        techs, rows = design_rows(zf, tag, date, air_missions, ship_hulls, assume, design_top, design_limit,
+                                  tank_roles)
         rep["designs"] = {"tag": tag.upper(), "date": date,
                           "technologies": tagged(techs, "APPROXIMATED", "tech_at_date set plus assumed"),
                           "rows": rows}
+    if land_equipment:
+        techs = date_technologies(zf, tag, date, assume)
+        rows, unknown, absent = land_equipment_rows(zf, compiled, techs)
+        if name_filter:
+            rows = [r for r in rows if name_filter in r["id"]]
+            unknown = [u for u in unknown if name_filter in u]
+        rep["land_equipment"] = {
+            "tag": tag.upper(), "date": date,
+            "technologies": tagged(techs, "APPROXIMATED", "tech_at_date set plus assumed"),
+            "archetypes": tagged(land_archetypes(compiled), "APPROXIMATED",
+                                 f"{LAND_CATEGORY} archetypes plus {ARMOR_CATEGORY} archetypes that are not tank "
+                                 "chassis (named classification rule)"),
+            "rows": rows,
+            "unavailable_count": absent,
+            "availability_unresolved": tagged(unknown, "UNRESOLVED",
+                                              "no technology enable_equipments names these (granted by other "
+                                              "effects or not at all); not listed as rows"),
+        }
     return rep
 
 
@@ -159,6 +277,14 @@ def render_text(rep):
         for r in rep["designs"]["rows"]:
             L.append(f"    {r['kind']:<5} {r['selector']:<14} {r['design_id']:<26} IC {r['build_cost_ic']['value']} "
                      f"res {r['resources']['value']} [SOURCE_DERIVED]")
+    le = rep.get("land_equipment")
+    if le:
+        L.append(f"  land equipment available to {le['tag']} at {le['date']} [availability APPROXIMATED]: "
+                 f"{len(le['rows'])} rows, {le['unavailable_count']} unavailable (absent)")
+        for r in le["rows"]:
+            L.append(f"    {r['id']:<44} IC {r['build_cost_ic']['value']!s:<6} [{r['build_cost_ic']['status']}] "
+                     f"res {r['resources']['value']} [{r['resources']['status']}]")
+        L.append(f"    availability UNRESOLVED (no enabling technology): {le['availability_unresolved']['value']}")
     for u in rep["unresolved"]:
         L.append(f"  [{u['status']}] {u['value']}")
     return "\n".join(L)
@@ -172,6 +298,8 @@ def main(argv=None):
     ap.add_argument("--date")
     ap.add_argument("--air-mission", nargs="*", default=[])
     ap.add_argument("--ship-hull", nargs="*", default=[])
+    ap.add_argument("--tank-role", nargs="*", default=[], help="tank_designs roles (EXPERIMENTAL Land designs)")
+    ap.add_argument("--land-equipment", action="store_true", help="generic land equipment available at the date")
     ap.add_argument("--assume-technologies", nargs="*", default=[])
     ap.add_argument("--design-top", type=int, default=3)
     ap.add_argument("--design-limit", type=int, default=100)
@@ -182,7 +310,7 @@ def main(argv=None):
     try:
         with open_pinned(a.zip) as zf:
             rep = build_report(zf, a.filter, a.buildable_only, a.tag, a.date, a.air_mission, a.ship_hull,
-                               a.assume_technologies, a.design_top, a.design_limit)
+                               a.assume_technologies, a.design_top, a.design_limit, a.tank_role, a.land_equipment)
     except (ProductionTableError, DesignerBridgeError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2

@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-01T06:06:01Z",
+  "run_finished_at": "2026-12-01T06:19:21Z",
+  "starting_commit": "046958cffbb48029b9367f340f01771212340dfe",
+  "precommit_head": "046958cffbb48029b9367f340f01771212340dfe",
+  "topic": "X034: Land equipment in the production tables - production_table --land-equipment (generic land equipment available at the date via technology enable_equipments) and --tank-role (certified Land Designer tank design rows, EXPERIMENTAL); production_plan --tank-allocation lines and design-cost military allocation (PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "tools/approx/production_table.py",
+    "tools/approx/production_plan.py",
+    "tools/approx/tests/test_production_land.py",
+    "tools/approx/README.md",
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261201T061921Z_x034_land_production_rows.json"
+  ],
+  "tests": [
+    {
+      "name": "exact-SHA CI for starting commit 046958c (X033): HOI4 repository validation, HOI4 approximation tools",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "pytest tools/approx/tests/test_production_land.py (11 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "pytest test_production_table.py test_production_plan.py test_production_plan_search.py test_production_modifiers.py test_production_check.py: 42 passed, 1 failed (test_labels_and_unresolved_list expects the 'Land designs' label); fixed by keeping the 'Land designs:' label in the new unresolved text (test unchanged), rerun of that test PASS",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "CLI: production_table --filter equipment --tag ROM --date 1936.6.1 --land-equipment --tank-role light (8 land rows, 25 absent, 4 availability UNRESOLVED; light tank design IC 7.8); production_plan ROM 1938.1.1 infantry/artillery + --tank-allocation light 0.2 (200 tank units)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "tests_not_run": [
+    "full tools/approx/tests suite locally was still running at commit time (left to exact-SHA CI; END telemetry records the local outcome if it finishes)"
+  ],
+  "ci_observation": {
+    "checked_head": "046958cffbb48029b9367f340f01771212340dfe",
+    "status": "PASS",
+    "details": "Starting HEAD: HOI4 repository validation and HOI4 approximation tools success. Exact-SHA CI of this commit pending at write time."
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (read-only): common/units/equipment, common/technologies",
+    "verified compiled data bundle 04 and certified Land Designer v0.14 via designer_bridge (unmodified)"
+  ],
+  "regressions": [
+    "each listed land equipment's build_cost_ic re-read independently from its block in common/units/equipment (own value SOURCE_DERIVED; archetype value when APPROXIMATED)",
+    "a tank design row's IC and resources equal a direct TankStatCalculator call",
+    "an unavailable equipment (infantry_equipment_3 at ROM 1936.6.1) is absent, not a zero row, and appears once its enabling technology (independently re-read) is added",
+    "availability-UNRESOLVED equipment has no enabling technology and is not a row",
+    "production_plan tank line uses the top design's IC, equals a direct tank_rows call, units = IC produced / design IC; no-design role, shares > 1 and --optimise combination fail closed",
+    "design-cost military allocation tagged APPROXIMATED; zero IC fails closed"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "tasks[46] X035: field-a-force objective (divisions equipped and manned by the war date).",
+  "notes": "Country-general; no gameplay captures; nothing written to certified v0.89, frozen designers/simulators, exact owners, evidence or audits. Land-derived values EXPERIMENTAL (HAR-2026-11-30-X014-LAND-GOLDENS). Queue cursor 45 -> 46.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVxHBbQkRVjsmPGenXA",
+    "scheduled_for": "2026-12-01T06:00:00Z",
+    "started_at": "2026-12-01T06:06:01Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-01/session_015GHZVxHBbQkRVjsmPGenXA.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-01/session_015GHZVxHBbQkRVjsmPGenXA.end.json"
+  }
+}
