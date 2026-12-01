@@ -89,3 +89,7 @@ jobs:
           python -m tools.approx.production_plan --tag ROM --war-date 1939.9.1 --optimise weighted_units --candidates infantry_equipment_1 artillery_equipment_1 --naval-candidates ship_hull_light_2 --grid-step 0.25 --construction-policy none
       - name: Land Designer bridge smoke run (PLANNING_APPROXIMATION; goldens UNRESOLVED)
         run: python -m tools.approx.designer_bridge --verify land
+      - name: Save-started plans smoke run (PLANNING_APPROXIMATION; melted fixture, fallbacks named)
+        run: |
+          python -m tools.approx.construction_plan --tag ENG --months 6 --policy mil-only --save workspace/campaign/tests/fixtures/v085_minimal_1_19_2.melted.hoi4
+          python -m tools.approx.tech_at_date --tag ENG --date 1937.1.1 --research-targets advanced_machine_tools --save workspace/campaign/tests/fixtures/v085_minimal_1_19_2.melted.hoi4 --format text

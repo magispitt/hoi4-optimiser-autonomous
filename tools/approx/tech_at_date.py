@@ -109,11 +109,15 @@ def conditional_start_technologies(zf, files, unresolved_blocks):
     return rows
 
 
-def build_report(zf, tag, date, targets=(), start=DEFAULT_START, slots=None, speed_bonus=None):
+def build_report(zf, tag, date, targets=(), start=DEFAULT_START, slots=None, speed_bonus=None, save_start=None):
     from tools.approx.country_start import CountryStartError, build_summary
     from tools.approx.tech_path import TechPathError, plan, resolve_slots, start_ideas
     from tools.approx.tech_schedule import ScheduleError, date_to_day, resolve_research_speed, schedule
     tag = tag.strip().upper()
+    if save_start is not None:
+        if save_start["tag"] != tag:
+            raise TechAtDateError(f"save start is for {save_start['tag']}, not {tag}")
+        start = save_start["date"]
     try:
         t_date, t_start = date_to_day(date), date_to_day(start)
     except ScheduleError as exc:
@@ -127,9 +131,13 @@ def build_report(zf, tag, date, targets=(), start=DEFAULT_START, slots=None, spe
     index = build_index(zf)
     techs = index["technologies"]
     granted = list(cs["technologies"]["value"])
+    start_note = "unconditional history set_technology"
+    save_fallbacks = []
+    if save_start is not None:
+        granted = list(save_start["technologies"]["value"])
+        start_note = "researched in the save (certified save parser)"
     unknown_start = [t for t in granted if t not in techs]
-    per = {t: {"status": "start", "tag": STATUS_OF["start"],
-               "note": "unconditional history set_technology"} for t in granted}
+    per = {t: {"status": "start", "tag": STATUS_OF["start"], "note": start_note} for t in granted}
     research = None
     targets = list(dict.fromkeys(targets))
     if targets:
@@ -142,8 +150,18 @@ def build_report(zf, tag, date, targets=(), start=DEFAULT_START, slots=None, spe
                 raise TechAtDateError(f"research targets: {rep['status']} {rep['xor_conflicts']}")
             cond_slots = [u for u in cs["unresolved_country_blocks"]
                           if {"set_research_slots", "add_research_slot"} & set(u.get("effects", []))]
-            n = resolve_slots(index, slots, cs["scalars"].get("set_research_slots"), cond_slots)
-            speed = resolve_research_speed(zf, index, start_ideas(zf, tag, start), speed_bonus)
+            if save_start is not None and save_start["research_slots"]["value"] is not None:
+                n = resolve_slots(index, slots, {"value": int(save_start["research_slots"]["value"]),
+                                                 "status": "SOURCE_DERIVED", "file": f"save {save_start['save']}",
+                                                 "line": "research_slot"}, [])
+                s_ideas = [(i, "SOURCE_DERIVED") for i in save_start["ideas_and_laws"]["value"]]
+            else:
+                n = resolve_slots(index, slots, cs["scalars"].get("set_research_slots"), cond_slots)
+                s_ideas = start_ideas(zf, tag, start)
+                if save_start is not None:
+                    save_fallbacks.append(tagged("research slots and research-speed ideas: history files at "
+                                                 f"{start}", "APPROXIMATED", "fallback to history files"))
+            speed = resolve_research_speed(zf, index, s_ideas, speed_bonus)
             sch = schedule(index, [r["id"] for r in rep["route"]], granted, n["value"], start, speed)
         except (TechPathError, ScheduleError) as exc:
             raise TechAtDateError(str(exc)) from exc
@@ -176,13 +194,16 @@ def build_report(zf, tag, date, targets=(), start=DEFAULT_START, slots=None, spe
         "counts": {k: sum(1 for v in per.values() if v["status"] == k) for k in STATUS_OF},
         "start_technologies_unknown_to_index": tagged(unknown_start, "UNRESOLVED") if unknown_start else None,
         "conditional_start_technologies": conditional_start_technologies(
-            zf, cs["country_files"], cs["unresolved_country_blocks"]),
+            zf, cs["country_files"], cs["unresolved_country_blocks"]) if save_start is None else None,
         "research": research,
         "unresolved": [
             tagged("technologies gained from focuses, events, decisions, tech sharing or capture are not added",
                    "UNRESOLVED"),
             tagged("research beyond the given targets (idle slots) is not modelled", "UNRESOLVED"),
-        ],
+        ] + ([tagged("research in progress in the save (partial points) is not carried over; scheduled "
+                     "technologies start from zero progress", "UNRESOLVED")] if save_start is not None else []),
+        **({"save_start": __import__("tools.approx.save_start", fromlist=["section"]).section(
+            save_start, save_fallbacks)} if save_start is not None else {}),
     }
 
 
@@ -196,9 +217,13 @@ def render_text(rep):
     for t, v in rep["per_technology"].items():
         if v["status"] != "start":
             L.append(f"    {t:<40} {v['status']:<26} complete {v['complete_lower']} .. {v['complete_upper']}")
-    n_cond = sum(len(x["value"]) for x in rep["conditional_start_technologies"])
-    L.append(f"  conditional start technologies [UNRESOLVED, excluded]: {n_cond} in "
-             f"{len(rep['conditional_start_technologies'])} blocks")
+    if rep["conditional_start_technologies"] is not None:
+        n_cond = sum(len(x["value"]) for x in rep["conditional_start_technologies"])
+        L.append(f"  conditional start technologies [UNRESOLVED, excluded]: {n_cond} in "
+                 f"{len(rep['conditional_start_technologies'])} blocks")
+    if "save_start" in rep:
+        from tools.approx.save_start import text_lines
+        L += text_lines(rep["save_start"])
     return "\n".join(L)
 
 
@@ -213,14 +238,17 @@ def main(argv=None):
     ap.add_argument("--research-speed-bonus", type=float, default=None)
     ap.add_argument("--format", choices=("json", "text"), default="json")
     ap.add_argument("--zip", default=None)
+    from tools.approx import save_start as sst
+    sst.add_cli(ap)
     a = ap.parse_args(argv)
     try:
+        save = sst.from_args(a, "start", DEFAULT_START)
         targets = list(a.research_targets)
         if a.priority_file:
             targets += read_priority_file(a.priority_file)
         with open_pinned(a.zip) as zf:
-            rep = build_report(zf, a.tag, a.date, targets, a.start, a.slots, a.research_speed_bonus)
-    except TechAtDateError as exc:
+            rep = build_report(zf, a.tag, a.date, targets, a.start, a.slots, a.research_speed_bonus, save)
+    except (TechAtDateError, sst.SaveStartError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2
     print(json.dumps(rep, indent=1) if a.format == "json" else render_text(rep))

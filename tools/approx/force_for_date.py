@@ -100,7 +100,7 @@ def template_equipment(template):
 def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, construction_policy=None,
                  targets=(), assume=(), division_roles=None, tank_roles=None, air_missions=None, ship_hulls=None,
                  top=None, tank_limit=None, division_limit=None, max_support=None, air_limit=None,
-                 ship_limit=None, max_hulls=None, grid_step=None):
+                 ship_limit=None, max_hulls=None, grid_step=None, save_start=None):
     from tools.approx import air_designs as ad
     from tools.approx import construction_plan as cp
     from tools.approx import land_force_design as lfd
@@ -116,9 +116,26 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                  ("ship_limit", ship_limit), ("max_hulls", max_hulls), ("grid_step", grid_step)):
         if v is not None:
             p[k] = list(v) if isinstance(v, (list, tuple)) else v
+    start = START
+    save_fallbacks = []
+    if save_start is not None:
+        if save_start["tag"] != tag.strip().upper():
+            raise ForceForDateError(f"save start is for {save_start['tag']}, not {tag}")
+        start = save_start["date"]
+        # land/air/navy design stages take the save's researched technologies as assumed technologies
+        assume = list(dict.fromkeys(list(assume) + list(save_start["technologies"]["value"])))
+        save_fallbacks += [
+            tagged("land/air/navy designs: the save's researched technologies are passed as assumed technologies; "
+                   f"their own technology schedule and country data still come from history files at {START}",
+                   "APPROXIMATED", "fallback to history files"),
+            tagged(f"production stage: factories, construction and military lines are planned from history files "
+                   f"at {START}, not from the save (the save's military lines are listed in save_start only)",
+                   "APPROXIMATED", "fallback to history files"),
+        ]
     try:
-        if date_to_day(war_date) <= date_to_day(START):
-            raise ForceForDateError(f"--war-date {war_date} must be after the start {START}")
+        if date_to_day(war_date) <= date_to_day(start):
+            raise ForceForDateError(f"--war-date {war_date} must be after the start {start}"
+                                    + (" (the save date)" if save_start is not None else ""))
     except ScheduleError as exc:
         raise ForceForDateError(str(exc)) from exc
     if p["objective"] not in ("weighted_units", "ic"):
@@ -133,9 +150,12 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
         # 1. construction
         policy = cp.parse_policy(p["construction_policy"][0],
                                  p["construction_policy"][1] if len(p["construction_policy"]) > 1 else None)
-        sec["construction"] = cp.build_plan(zf, tag, _months_between(START, war_date), policy, START)
+        months = _months_between(start, war_date)
+        if months < 1:
+            raise ForceForDateError(f"--war-date {war_date} is less than one month after the start {start}")
+        sec["construction"] = cp.build_plan(zf, tag, months, policy, start, save_start=save_start)
         # 2. technologies at the war date
-        sec["technologies"] = tech_report(zf, tag, war_date, list(targets), START)
+        sec["technologies"] = tech_report(zf, tag, war_date, list(targets), start, save_start=save_start)
         # 3. land
         sec["land"] = lfd.build_report(zf, tag, war_date, tank_roles=p["tank_roles"],
                                        division_roles=p["division_roles"], top=p["top"],
@@ -187,13 +207,17 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
         stages[s] = {"tool": tool, "trust_status": trust.get(key, "EXPERIMENTAL (no README row)")}
     return {
         "schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
-        "tag": sec["technologies"]["tag"], "start": START,
+        "tag": sec["technologies"]["tag"], "start": start,
         "war_date": tagged(war_date, "APPROXIMATED", "user input: the date the country expects to fight"),
         "goal": goal, "parameters": tagged(p, "APPROXIMATED", "search bounds, roles and objective chosen by the user "
                                                               "or this tool's defaults"),
         "stages": stages, **sec,
         "summary": summarise(sec),
         "unresolved": aggregate_unresolved(sec),
+        **({"save_start": __import__("tools.approx.save_start", fromlist=["section"]).section(
+            save_start, list(sec["construction"]["save_start"]["fallbacks"][len(save_start["fallbacks"]):])
+            + list(sec["technologies"]["save_start"]["fallbacks"][len(save_start["fallbacks"]):])
+            + save_fallbacks)} if save_start is not None else {}),
     }
 
 
@@ -253,6 +277,9 @@ def _short(v, n=160):
 def _lines(rep):
     s = rep["summary"]
     L = [("Stages and trust status", f"{k}: {v['tool']} -> {v['trust_status']}") for k, v in rep["stages"].items()]
+    if "save_start" in rep:
+        from tools.approx.save_start import text_lines
+        L += [("Save start and fallbacks", x.strip()) for x in text_lines(rep["save_start"])]
     L.append(("Industry by the war date", f"{_short(s['factories_on_war_date']['value'])} [APPROXIMATED]"))
     L.append(("Technologies by the war date", f"{s['technologies_on_war_date']['value']} technologies [APPROXIMATED]"))
     for r, v in s["division_templates"].items():
@@ -319,19 +346,22 @@ def main(argv=None):
     ap.add_argument("--grid-step", type=float, default=None)
     ap.add_argument("--format", choices=("markdown", "json", "text"), default="markdown")
     ap.add_argument("--zip", default=None)
+    from tools.approx import save_start as sst
+    sst.add_cli(ap)
     a = ap.parse_args(argv)
     from tools.approx.designer_bridge import DesignerBridgeError
     try:
         alloc = json.loads(a.allocation) if a.allocation else None
+        save = sst.from_args(a)
         with open_pinned(a.zip) as zf:
             rep = build_report(zf, a.tag, a.war_date, a.goal, a.objective, alloc, a.construction_policy,
                                a.research_targets, a.assume_technologies, a.division_roles, a.tank_roles,
                                a.air_missions, a.ship_hulls, a.top, a.tank_limit, a.division_limit, a.max_support,
-                               a.air_limit, a.ship_limit, a.max_hulls, a.grid_step)
+                               a.air_limit, a.ship_limit, a.max_hulls, a.grid_step, save)
     except json.JSONDecodeError as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": f"bad JSON: {exc}"}))
         return 2
-    except (ForceForDateError, DesignerBridgeError) as exc:
+    except (ForceForDateError, DesignerBridgeError, sst.SaveStartError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2
     if a.format == "json":

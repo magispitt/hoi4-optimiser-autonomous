@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-01T00:05:41Z",
+  "run_finished_at": "2026-12-01T00:17:23Z",
+  "starting_commit": "dd0f945a6e19b0ad35050a05dd635df46ad01440",
+  "precommit_head": "dd0f945a6e19b0ad35050a05dd635df46ad01440",
+  "topic": "X029: shared --save PATH option (tools/approx/save_start.py) for construction_plan, tech_at_date and force_for_date; start date, researched technologies, ideas/laws and research slots from the save via X028; factory counts from the save's states block; every history-file fallback named (PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": ["tools/approx/save_start.py", "tools/approx/construction_plan.py", "tools/approx/tech_at_date.py", "tools/approx/force_for_date.py", "tools/approx/tests/test_save_start.py", "tools/approx/README.md", ".github/workflows/approx-tools.yml", "AUTONOMOUS_ATOMIC_QUEUE.json", "runs/20261201T001723Z_x029_save_start.json"],
+  "tests": [
+    {"name": "exact-SHA CI for starting commit dd0f945 (X028): HOI4 repository validation, HOI4 approximation tools", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "pytest tools/approx/tests/test_construction_plan.py test_construction_speed.py test_tech_at_date.py test_force_for_date.py test_save_summary.py test_save_start.py (55 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "CLI: construction_plan / tech_at_date / force_for_date --save <melted fixture> --tag ENG (rc 0); war/target date 1936.3.1 before save date 1936.5.1 (rc 2 FAILED_CLOSED)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK); yaml.safe_load approx-tools.yml", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "tests_not_run": ["full tools/approx/tests suite locally (left to exact-SHA CI)", "HOI4bin5 save path (pinned Rakaly not available here; never fetched)", "states-block reader against a full campaign save (none in the repository)"],
+  "ci_observation": {"checked_head": "dd0f945a6e19b0ad35050a05dd635df46ad01440", "status": "PASS", "details": "Starting HEAD: HOI4 repository validation and HOI4 approximation tools success. Exact-SHA CI of this commit pending at write time."},
+  "evidence_used": ["tools/approx/save_summary.py (X028; certified binary_save_import imported unmodified)", "workspace/campaign/tests/fixtures/v085_minimal_1_19_2.melted.hoi4 (read-only)", "baseline/v089/project/HOI4 basic information.zip (read-only)"],
+  "regressions": ["the melted fixture drives each of the three CLIs (construction_plan, tech_at_date, force_for_date)", "a save-started plan with no elapsed time reproduces the save's researched technologies (tech_at_date at the save date equals the fixture's technology entries with a level) and the save's factory counts (construction_plan start civilian/military factories equal the levels of a synthetic test-only states block appended to a temp copy of the fixture; states of other owners excluded)", "a war date or target date before the save date fails closed (exit 2), as does a war date equal to it", "--save with --start, and a tag absent from the save, fail closed", "fixture has no states block: factories UNRESOLVED and the history-file fallback is named; slot, construction-line, production and land/air/navy fallbacks named"],
+  "issues_closed": [], "issues_opened": [], "blockers": [],
+  "next_action": "Worker: tasks[41] (X030, index of war-starting effects) once this commit's exact-SHA CI is PASS.",
+  "notes": "Output PLANNING_APPROXIMATION, exactness_evidence false. The previous run deferred X029 because X028 leaves factory counts UNRESOLVED; X028's own receipt said X029 'will need them from elsewhere or must keep them UNRESOLVED'. This commit adds a small bounded states-block reader in save_start.py (sum of buildings.<type>.level over states whose owner is the tag), tagged APPROXIMATED because it is not the certified parser and its format is not validated against a full campaign save in the repository; the repository fixture has no states block, so the factory-count regression uses a clearly labelled synthetic block in a pytest temp directory (no committed data, no evidence claim). Where the save gives no factory counts, history-file totals at the save date are used and named as a fallback. Cursor 40 -> 41.",
+  "automation_execution": {"automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB", "run_id": "session_015GHZW1eECXPJHiMoyBuy2f", "scheduled_for": "2026-12-01T00:00:00Z", "started_at": "2026-12-01T00:05:41Z"}
+}

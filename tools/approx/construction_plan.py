@@ -298,9 +298,15 @@ def economy_law_consumer_goods(zf, law_id):
 
 
 def build_plan(zf, tag, months, policy, start="1936.1.1", cp_per_factory=None, consumer_fraction=None,
-               construction_speed_bonus=None):
+               construction_speed_bonus=None, save_start=None):
     if months <= 0 or months > 240:
         raise PlanError("--months must be in 1..240")
+    save_fallbacks = []
+    if save_start is not None:
+        from tools.approx import save_start as sst
+        if save_start["tag"] != tag.strip().upper():
+            raise PlanError(f"save start is for {save_start['tag']}, not {tag}")
+        start = save_start["date"]
     try:
         table = build_table(zf, tag, start)
     except ConstructionTableError as exc:
@@ -334,6 +340,13 @@ def build_plan(zf, tag, months, policy, start="1936.1.1", cp_per_factory=None, c
                     f"{defs['NProduction.POWERED_FACTORY_SPEED']['value']} is the powered alternative; "
                     "override with --cp-per-factory")
     law = summary["laws"].get("economy", tagged(None, "UNRESOLVED", "no economy law category"))
+    if save_start is not None:
+        sl = sst.economy_law(zf, save_start["ideas_and_laws"]["value"])
+        if sl is not None:
+            law = tagged(sl, "SOURCE_DERIVED", "economy law among the save's politics.ideas")
+        else:
+            save_fallbacks.append(sst.fallback("economy law: no single economy-category law among the save's "
+                                               f"ideas; history-file law {law['value']} at {start} used"))
     other_law_mods = {}
     if consumer_fraction is not None:
         if not 0 <= consumer_fraction <= 1:
@@ -356,6 +369,16 @@ def build_plan(zf, tag, months, policy, start="1936.1.1", cp_per_factory=None, c
             raise PlanError(f"{t} base_cost not found in common/buildings")
         costs[t] = row["base_cost"]["value"]
     f = summary["owned_totals"]["factories"]["value"]
+    f_note = "country_start owned totals"
+    f_status = "SOURCE_DERIVED"
+    if save_start is not None:
+        if save_start["factories"]["status"] != "UNRESOLVED":
+            f = save_start["factories"]["value"]
+            f_note, f_status = "save states block (" + save_start["factories"]["note"] + ")", "APPROXIMATED"
+        else:
+            f_note, f_status = f"country_start history-file owned totals at {start} (fallback)", "APPROXIMATED"
+        save_fallbacks.append(sst.fallback(f"free shared building slots: history-file states at {start}; the "
+                                           "save's state slots and buildings under construction are not read"))
     slots = table["free_shared_slots_total"]
     unresolved_states = [s["state"] for s in table["states"] if s["free_shared_slots"]["status"] == "UNRESOLVED"]
     if unresolved_states:
@@ -366,6 +389,11 @@ def build_plan(zf, tag, months, policy, start="1936.1.1", cp_per_factory=None, c
     start_ideas += [(v["value"], v["status"]) for v in summary["laws"].values()
                     if v.get("value") and v["value"] not in have]
     techs = summary["technologies"]["value"] if summary["technologies"]["status"] == "SOURCE_DERIVED" else []
+    if save_start is not None:
+        start_ideas = [(i, "SOURCE_DERIVED") for i in save_start["ideas_and_laws"]["value"]]
+        techs = list(save_start["technologies"]["value"])
+        save_fallbacks.append(sst.fallback("construction lines in progress: UNRESOLVED in the save parser; the "
+                                           "plan starts with no lines under construction"))
     speed = resolve_speed_modifiers(zf, start_ideas, techs, construction_speed_bonus)
     unresolved += speed["unresolved"]
     try:
@@ -391,8 +419,8 @@ def build_plan(zf, tag, months, policy, start="1936.1.1", cp_per_factory=None, c
         "policy": {k: v for k, v in policy.items() if k != "until_day"},
         "simplifications": tagged(SIMPLIFICATIONS, "APPROXIMATED"),
         "inputs": {
-            "start_civilian_factories": tagged(f[CIV], "SOURCE_DERIVED", "country_start owned totals"),
-            "start_military_factories": tagged(f[MIL], "SOURCE_DERIVED", "country_start owned totals"),
+            "start_civilian_factories": tagged(f[CIV], f_status, f_note),
+            "start_military_factories": tagged(f[MIL], f_status, f_note),
             "output_per_factory_per_day": cp,
             "max_factories_per_line": line_cap,
             "consumer_goods_fraction": cg,
@@ -413,6 +441,7 @@ def build_plan(zf, tag, months, policy, start="1936.1.1", cp_per_factory=None, c
         "final": tagged(sim["final"], "APPROXIMATED"),
         "slots_exhausted_on": sim["slots_exhausted_on"],
         "unresolved": unresolved,
+        **({"save_start": sst.section(save_start, save_fallbacks)} if save_start is not None else {}),
     }
 
 
@@ -436,6 +465,9 @@ def render_text(rep):
     L += [f"    - {s}" for s in rep["simplifications"]["value"]]
     for u in rep["unresolved"]:
         L.append(f"  UNRESOLVED: {u['note']}: {u['value']}")
+    if "save_start" in rep:
+        from tools.approx.save_start import text_lines
+        L += text_lines(rep["save_start"])
     return "\n".join(L)
 
 
@@ -448,6 +480,10 @@ def render_markdown(rep):
                  f"{m['completed_civilian']} | {m['completed_military']} |")
     L += ["", "## Simplifications", ""] + [f"- {s}" for s in rep["simplifications"]["value"]]
     L += ["", "## UNRESOLVED", ""] + [f"- {u['note']}: {u['value']}" for u in rep["unresolved"]]
+    if "save_start" in rep:
+        L += ["", "## Save start and fallbacks", ""] + [f"- {x.strip()}" for x in
+                                                         __import__("tools.approx.save_start", fromlist=["x"])
+                                                         .text_lines(rep["save_start"])]
     return "\n".join(L)
 
 
@@ -464,15 +500,18 @@ def main(argv=None):
                     help="additive construction-speed factor (e.g. 0.1 = +10%%), APPROXIMATED")
     ap.add_argument("--format", choices=("text", "json", "markdown"), default="text")
     ap.add_argument("--zip", default=None)
+    from tools.approx import save_start as sst
+    sst.add_cli(ap)
     a = ap.parse_args(argv)
     try:
+        save = sst.from_args(a, "start", "1936.1.1")
         if len(a.policy) > 2:
             raise PlanError(f"too many policy arguments: {a.policy}")
         policy = parse_policy(a.policy[0], a.policy[1] if len(a.policy) > 1 else None)
         with open_pinned(a.zip) as zf:
             rep = build_plan(zf, a.tag, a.months, policy, a.start, a.cp_per_factory, a.consumer_goods,
-                             a.construction_speed_bonus)
-    except PlanError as exc:
+                             a.construction_speed_bonus, save)
+    except (PlanError, sst.SaveStartError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2
     if a.format == "json":
