@@ -19,6 +19,7 @@ CLI:
       [--naval-allocation '{"ship_hull_light_2": 1.0}'] \
       [--tank-allocation '{"light": 0.2}' [--tank-limit K] [--assume-technologies ID ...]] \
       [--construction-policy mil-only | civ-first-until 1937.1.1 | split 0.5 | none] [--format text|json]
+      [--field TEMPLATE_JSON_OR_EXAMPLE]   # X035: full-strength divisions equipped and manned by the war date
   python -m tools.approx.production_plan --tag ROM --war-date 1939.9.1 --optimise weighted_units \
       --candidates infantry_equipment_1 artillery_equipment_1 --weights '{"artillery_equipment_1": 3}' \
       [--naval-candidates ship_hull_light_2] [--grid-step 0.1] [--top 3]
@@ -540,6 +541,59 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
     return rep
 
 
+def field_force(zf, tag, rep, template_data, rows=None):
+    """X035: divisions of a count template equipped from the planned production and supported by manpower.
+
+    Equipment produced per archetype = sum of whole units of the plan's lines whose equipment is that archetype
+    or one of its variants (``archetype`` field of the compiled equipment rows). Stockpiles are not counted."""
+    from tools.approx.manpower_check import ManpowerCheckError, manpower_limit, read_units, template_needs
+    try:
+        needs = template_needs(template_data, read_units(zf))
+        lim = manpower_limit(zf, tag, needs["manpower"]["value"])
+    except ManpowerCheckError as exc:
+        raise ProductionPlanError(str(exc)) from None
+    if rows is None:
+        from tools.approx.designer_bridge import load_compiled
+        from tools.approx.production_table import equipment_rows
+        rows = {r["id"]: r for r in equipment_rows(load_compiled()[0])}
+    produced, unmatched = {}, []
+    for ln in rep["lines"]:
+        eid = ln["equipment"]
+        row = rows.get(eid)
+        arch = (eid if row["is_archetype"] else row["archetype"]) if row else None
+        if arch is None or ln["units"]["value"] is None:
+            unmatched.append(eid)
+            continue
+        produced[arch] = produced.get(arch, 0) + ln["units"]["value"]
+    per_arch = []
+    for arch, need in needs["equipment"]["value"].items():
+        have = produced.get(arch, 0)
+        per_arch.append({"archetype": arch, "need_per_division": need, "produced_units": have,
+                         "divisions": math.floor(have / need + 1e-9) if need > 0 else None})
+    limits = [r["divisions"] for r in per_arch if r["divisions"] is not None]
+    eq_lim = min(limits) if limits else None
+    mp_lim = lim["divisions_supported"]["value"]
+    fielded = min(eq_lim, mp_lim) if eq_lim is not None else None
+    binding = None if fielded is None else ("equipment" if eq_lim < mp_lim else
+                                            "manpower" if mp_lim < eq_lim else "equipment and manpower")
+    unresolved = [tagged("equipment stockpiles at the start, existing divisions and their equipment",
+                         "UNRESOLVED", "not counted; divisions are from planned production only")]
+    if unmatched:
+        unresolved.append(tagged(unmatched, "UNRESOLVED", "lines with no equipment archetype (e.g. tank designs) or "
+                                                          "unresolved units are not matched to template needs"))
+    if eq_lim is None:
+        unresolved.append(tagged("template needs no equipment", "UNRESOLVED", "equipment limit undefined"))
+    return {"template": needs, "manpower": lim,
+            "equipment_limit": tagged(per_arch, "APPROXIMATED", "whole planned units per archetype / need per "
+                                      "division; an archetype not produced gives 0"),
+            "divisions_equipped": tagged(eq_lim, "APPROXIMATED" if eq_lim is not None else "UNRESOLVED",
+                                         "minimum over needed archetypes"),
+            "divisions_manned": lim["divisions_supported"],
+            "divisions_fielded": tagged(fielded, "APPROXIMATED" if fielded is not None else "UNRESOLVED",
+                                        f"min(equipped, manned); binding: {binding}"),
+            "unresolved": unresolved}
+
+
 def _line_rows(kind, alloc, res, cost_tags):
     lines = []
     for eid, share in alloc.items():
@@ -656,6 +710,20 @@ def render_text(rep):
         for d in rep["tank_designs"]["designs"]:
             L.append(f"  tank line {d['line']}: chassis {d['base']} IC {d['build_cost_ic']['value']} res "
                      f"{d['resources']['value']} [SOURCE_DERIVED; EXPERIMENTAL, Land goldens unrecoverable]")
+    if rep.get("field"):
+        f = rep["field"]
+        L.append(f"  field {f['template']['name']}: manpower/division {f['template']['manpower']['value']} "
+                 f"[SOURCE_DERIVED]; law {f['manpower']['mobilization_law']['value']} factor "
+                 f"{f['manpower']['recruitable_factor']['value']} -> recruitable "
+                 f"{f['manpower']['recruitable_manpower']['value']} [APPROXIMATED]")
+        for r in f["equipment_limit"]["value"]:
+            L.append(f"    {r['archetype']}: need {r['need_per_division']}/division, produced {r['produced_units']} "
+                     f"-> {r['divisions']} divisions [APPROXIMATED]")
+        L.append(f"    divisions equipped {f['divisions_equipped']['value']}, manned {f['divisions_manned']['value']}, "
+                 f"fielded {f['divisions_fielded']['value']} [{f['divisions_fielded']['status']}] "
+                 f"({f['divisions_fielded']['note']})")
+        for u in f["unresolved"]:
+            L.append(f"    [UNRESOLVED] {u['value']}: {u['note']}")
     for u in rep["unresolved"]:
         L.append(f"  [UNRESOLVED] {u['value']}: {u['note']}")
     return "\n".join(L)
@@ -688,10 +756,13 @@ def main(argv=None):
     ap.add_argument("--efficiency-rate", type=float, default=None)
     ap.add_argument("--no-start-modifiers", action="store_true",
                     help="do not apply start idea/law/technology production modifiers (pre-X033 output)")
+    ap.add_argument("--field", default=None,
+                    help="count template JSON file or bundled example name: divisions equipped and manned (X035)")
     ap.add_argument("--format", choices=("json", "text"), default="text")
     ap.add_argument("--zip", default=None)
     a = ap.parse_args(argv)
     from tools.approx.designer_bridge import DesignerBridgeError
+    from tools.approx.division_eval import DivisionEvalError, load_template_arg
     try:
         with open_pinned(a.zip) as zf:
             search, naval = None, a.naval_allocation
@@ -708,6 +779,11 @@ def main(argv=None):
                                naval, search, apply_modifiers=not a.no_start_modifiers,
                                tank_allocation=a.tank_allocation, tank_limit=a.tank_limit,
                                assume=a.assume_technologies)
+            if a.field:
+                rep["field"] = field_force(zf, a.tag, rep, load_template_arg(a.field))
+    except DivisionEvalError as exc:
+        print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
+        return 2
     except json.JSONDecodeError as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": f"bad JSON: {exc}"}))
         return 2

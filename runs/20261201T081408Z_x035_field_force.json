@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-01T08:06:09Z",
+  "run_finished_at": "2026-12-01T08:14:08Z",
+  "starting_commit": "a645b63886c15f06ff81dbf9ff0401e08a9f3c00",
+  "precommit_head": "a645b63886c15f06ff81dbf9ff0401e08a9f3c00",
+  "topic": "X035: Field-a-force objective - production_plan --field TEMPLATE and tools/approx/manpower_check.py: a count template's equipment and manpower needs re-read from common/units, recruitable factor from the active mobilization law idea, divisions equipped from the planned production and divisions manned by recruitable manpower; fielded = min (PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "tools/approx/manpower_check.py",
+    "tools/approx/production_plan.py",
+    "tools/approx/tests/test_field_force.py",
+    "tools/approx/README.md",
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261201T081408Z_x035_field_force.json"
+  ],
+  "tests": [
+    {"name": "exact-SHA CI for starting commit a645b63 (X034): HOI4 repository validation, HOI4 approximation tools", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "pytest tools/approx/tests/test_field_force.py (11 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "pytest test_production_plan.py test_production_plan_search.py test_production_modifiers.py test_production_land.py (39 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "CLI: manpower_check --tag ROM --template infantry_7_2 (manpower 8800/division, volunteer_only factor 0.015, recruitable 270787.5, 30 divisions); production_plan ROM 1939.9.1 inf 0.6/art 0.2/support 0.2 --field infantry_7_2 (equipped 23, manned 30, fielded 23, binding equipment)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "tests_not_run": ["full tools/approx/tests suite locally (left to exact-SHA CI)"],
+  "ci_observation": {"checked_head": "a645b63886c15f06ff81dbf9ff0401e08a9f3c00", "status": "PASS", "details": "Starting HEAD: HOI4 repository validation and HOI4 approximation tools success. Exact-SHA CI of this commit pending at write time."},
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (read-only): common/units/*.txt sub_units manpower and need, common/ideas/_manpower.txt mobilization_laws conscription modifiers, history/states manpower via country_start",
+    "verified compiled data bundle 04 via designer_bridge (equipment archetype mapping; unmodified)"
+  ],
+  "regressions": [
+    "each bundled count template's equipment needs and manpower equal the sum over its battalions and support companies re-read independently by regex from the sub-unit's common/units block",
+    "recruitable factor equals the conscription value re-read independently from the law idea's block in common/ideas; recruitable = state manpower x factor; divisions supported = floor",
+    "save ideas select the mobilization law (SOURCE_DERIVED); no law fails closed",
+    "divisions fielded is the minimum of the equipment limit (min over archetypes of floor(produced / need)) and the manpower limit; an archetype not produced gives 0",
+    "unknown sub-unit, full DivisionTemplate JSON, unknown law and unknown template fail closed (CLI exit 2)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "tasks[47] X036: air matchup with the certified Air Combat Simulator.",
+  "notes": "Country-general; no gameplay captures; nothing written to certified v0.89, frozen designers/simulators, exact owners, evidence or audits. Manpower growth, casualties, training time, existing army manpower, non-core rules and start stockpiles are named APPROXIMATED/UNRESOLVED. Queue cursor 46 -> 47.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVyWnfg7o24pPTT5hS7",
+    "scheduled_for": "2026-12-01T08:00:00Z",
+    "started_at": "2026-12-01T08:06:09Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-01/session_015GHZVyWnfg7o24pPTT5hS7.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-01/session_015GHZVyWnfg7o24pPTT5hS7.end.json"
+  }
+}

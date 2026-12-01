@@ -517,6 +517,20 @@ python -m tools.approx.production_plan --tag ROM --war-date 1938.1.1 \
 - **Tank lines:** `--tank-allocation` maps a `tank_designs` role to a share. Each role uses the top-ranked design of the certified Land Designer at the war date (`tank_designs` default objective and `--tank-limit` bound; the choice is `APPROXIMATED`). The design's IC is `SOURCE_DERIVED` but **EXPERIMENTAL** (Land goldens unrecoverable). The line is named `tank:<role>:<design_id>`. A role with no buildable design at the date fails closed (the line is `UNRESOLVED`, never zero). Tank shares and `--allocation` shares together must sum to at most 1. `--tank-allocation` cannot be combined with `--optimise`.
 - **Design-cost military lines:** like naval lines, a military share may be `{"share": s, "build_cost_ic": ic}`, a user-supplied design IC tagged `APPROXIMATED`.
 
+### Field a force: divisions equipped and manned by the war date (`--field`, `manpower_check.py`, X035)
+
+```
+python -m tools.approx.production_plan --tag ROM --war-date 1939.9.1 \
+    --allocation '{"infantry_equipment_1": 0.6, "artillery_equipment_1": 0.2, "support_equipment_1": 0.2}' \
+    --field infantry_7_2
+python -m tools.approx.manpower_check --tag ROM --template infantry_7_2 [--save PATH [--decoder P]]
+```
+
+- **Template needs (`SOURCE_DERIVED`):** a count template (`{"line": {sub_unit: n}, "support": [...]}`, file or bundled example name) needs, per equipment archetype, the sum over its battalions and support companies of each sub-unit's `need` counts in `common/units/*.txt`, and the sum of their `manpower` (full strength; file:line cited). Full `DivisionTemplate` JSON fails closed.
+- **Manpower limit:** recruitable factor = the `conscription` modifier of the active `mobilization_laws` law idea in `common/ideas` (`SOURCE_DERIVED`, file:line). The law comes from `country_start` (a category default is `APPROXIMATED`) or, in `manpower_check --save`, from the save's ideas/laws. Recruitable manpower = raw owned 1936 state manpower × factor (`APPROXIMATED`: non-core rules, other conscription modifiers, manpower growth, casualties, training time and manpower already in the existing army are not modelled). Divisions manned = floor(recruitable / template manpower).
+- **Equipment limit (`APPROXIMATED`):** whole planned units by the war date, summed per archetype (each line's equipment id mapped to its archetype in the compiled data), divided by the need per division; an archetype the plan does not produce gives 0. Start stockpiles and existing divisions are `UNRESOLVED` (not counted). Tank-design lines are not matched to template needs (listed `UNRESOLVED`).
+- **Divisions fielded** = min(equipped, manned), with the binding limit named.
+
 ## Land stat trust check (`land_stat_check.py`, X027 fix 1/3)
 
 ```

@@ -104,3 +104,5 @@ jobs:
         run: python -m tools.approx.conflict_dates --tag ROM --format text
       - name: Enemy force and matchup grid smoke run (PLANNING_APPROXIMATION, bounded; Land goldens UNRESOLVED; X032)
         run: python -m tools.approx.enemy_force --tag ROM --enemy HUN --date 1936.6.1 --terrain plains forest --top 2 --division-limit 30 --format text
+      - name: Field-a-force smoke run (PLANNING_APPROXIMATION; X035)
+        run: python -m tools.approx.manpower_check --tag ROM --template infantry_7_2
