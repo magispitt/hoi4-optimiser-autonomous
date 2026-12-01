@@ -97,10 +97,28 @@ def template_equipment(template):
     return ids
 
 
+def resolve_war_date(zf, tag, war_date, enemy=None, save_start=None):
+    """``(war_date, war_date_auto section or None)``. ``auto`` picks the earliest conflict_dates candidate;
+    any other value is a user date and always overrides (``--enemy`` then has no effect)."""
+    if str(war_date).strip().lower() != "auto":
+        return war_date, None
+    from tools.approx import conflict_dates as cd
+    try:
+        rep = cd.build_report(zf, tag, enemy, save_start=save_start)
+        chosen, alternatives = cd.earliest(rep)
+    except cd.ConflictDatesError as exc:
+        raise ForceForDateError(f"--war-date auto: {exc}") from exc
+    return chosen["date"]["value"], {
+        "source": "conflict_dates", "schema": rep["schema"], "enemy": rep["enemy"], "start": rep["start"],
+        "chosen": chosen, "alternatives": alternatives,
+        "unreachable": rep["unreachable"], "unresolved": rep["unresolved"],
+    }
+
+
 def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, construction_policy=None,
                  targets=(), assume=(), division_roles=None, tank_roles=None, air_missions=None, ship_hulls=None,
                  top=None, tank_limit=None, division_limit=None, max_support=None, air_limit=None,
-                 ship_limit=None, max_hulls=None, grid_step=None, save_start=None):
+                 ship_limit=None, max_hulls=None, grid_step=None, save_start=None, war_date_auto=None):
     from tools.approx import air_designs as ad
     from tools.approx import construction_plan as cp
     from tools.approx import land_force_design as lfd
@@ -208,7 +226,12 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
     return {
         "schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
         "tag": sec["technologies"]["tag"], "start": start,
-        "war_date": tagged(war_date, "APPROXIMATED", "user input: the date the country expects to fight"),
+        "war_date": (tagged(war_date, "APPROXIMATED", "user input: the date the country expects to fight")
+                     if war_date_auto is None else
+                     tagged(war_date, "APPROXIMATED", "ESTIMATE from --war-date auto: earliest conflict_dates "
+                                                      "candidate (base focus speed, no AI behaviour, conditions "
+                                                      "UNRESOLVED); an explicit --war-date overrides")),
+        **({"war_date_auto": war_date_auto} if war_date_auto is not None else {}),
         "goal": goal, "parameters": tagged(p, "APPROXIMATED", "search bounds, roles and objective chosen by the user "
                                                               "or this tool's defaults"),
         "stages": stages, **sec,
@@ -277,6 +300,11 @@ def _short(v, n=160):
 def _lines(rep):
     s = rep["summary"]
     L = [("Stages and trust status", f"{k}: {v['tool']} -> {v['trust_status']}") for k, v in rep["stages"].items()]
+    if "war_date_auto" in rep:
+        from tools.approx.conflict_dates import candidate_line
+        wa = rep["war_date_auto"]
+        L.append(("War date (auto)", "chosen: " + candidate_line(wa["chosen"])))
+        L += [("War date (auto)", "alternative: " + candidate_line(c)) for c in wa["alternatives"]]
     if "save_start" in rep:
         from tools.approx.save_start import text_lines
         L += [("Save start and fallbacks", x.strip()) for x in text_lines(rep["save_start"])]
@@ -330,7 +358,9 @@ def render_markdown(rep):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Force-for-date advisor v0 (PLANNING_APPROXIMATION)")
     ap.add_argument("--tag", required=True)
-    ap.add_argument("--war-date", required=True)
+    ap.add_argument("--war-date", required=True,
+                    help="YYYY.M.D, or 'auto' for the earliest conflict_dates candidate (ESTIMATE)")
+    ap.add_argument("--enemy", default=None, help="with --war-date auto: only candidates against this tag")
     ap.add_argument("--goal", default=None, help="focus id or branch:<ideology> (optional focus route)")
     ap.add_argument("--objective", choices=("weighted_units", "ic"), default=None)
     ap.add_argument("--allocation", default=None, help="JSON {equipment_id: share}; skips the allocation search")
@@ -354,10 +384,11 @@ def main(argv=None):
         alloc = json.loads(a.allocation) if a.allocation else None
         save = sst.from_args(a)
         with open_pinned(a.zip) as zf:
-            rep = build_report(zf, a.tag, a.war_date, a.goal, a.objective, alloc, a.construction_policy,
+            war_date, auto = resolve_war_date(zf, a.tag, a.war_date, a.enemy, save)
+            rep = build_report(zf, a.tag, war_date, a.goal, a.objective, alloc, a.construction_policy,
                                a.research_targets, a.assume_technologies, a.division_roles, a.tank_roles,
                                a.air_missions, a.ship_hulls, a.top, a.tank_limit, a.division_limit, a.max_support,
-                               a.air_limit, a.ship_limit, a.max_hulls, a.grid_step, save)
+                               a.air_limit, a.ship_limit, a.max_hulls, a.grid_step, save, auto)
     except json.JSONDecodeError as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": f"bad JSON: {exc}"}))
         return 2

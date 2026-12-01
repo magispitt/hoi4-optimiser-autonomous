@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-01T02:05:50Z",
+  "run_finished_at": "2026-12-01T02:16:00Z",
+  "starting_commit": "0d31604167ccc665cbe02bfd7733a9263bf6e7c0",
+  "precommit_head": "0d31604167ccc665cbe02bfd7733a9263bf6e7c0",
+  "topic": "X031: tools/approx/conflict_dates.py earliest base-speed war dates from the tag's own focus tree (X030 triggers + focus_path routes) and force_for_date --war-date auto (PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": ["tools/approx/conflict_dates.py", "tools/approx/force_for_date.py", "tools/approx/tests/test_conflict_dates.py", "tools/approx/README.md", ".github/workflows/approx-tools.yml", "AUTONOMOUS_ATOMIC_QUEUE.json", "runs/20261201T021118Z_x031_conflict_dates.json"],
+  "tests": [
+    {"name": "exact-SHA CI for starting commit 0d31604 (docs-only planner commit): HOI4 repository validation", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "pytest tools/approx/tests/test_conflict_dates.py (10 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "pytest tools/approx/tests/test_force_for_date.py test_war_triggers.py; python tools/validate_control_plane.py CONTROL_PLANE_OK; (14 passed; force_for_date changed, README trust table changed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "CLI: conflict_dates --tag ROM (4 candidates, earliest 1936.7.30); --enemy GRE (1 candidate); --enemy XXX (rc 2 FAILED_CLOSED); force_for_date --war-date auto --enemy GRE small bounds (war date 1936.7.30, rc 0); --war-date auto --enemy ENG (rc 2 NO_REACHABLE_TRIGGER)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "yaml.safe_load approx-tools.yml; json.load queue", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "tests_not_run": ["full tools/approx/tests suite locally (left to exact-SHA CI)"],
+  "ci_observation": {"checked_head": "0d31604167ccc665cbe02bfd7733a9263bf6e7c0", "status": "PASS", "details": "Starting commit: HOI4 repository validation success (approximation tools not triggered by the docs-only change). Exact-SHA CI of this commit pending at write time."},
+  "evidence_used": ["baseline/v089/project/HOI4 basic information.zip (read-only): common/national_focus, common/decisions, events, common/scripted_effects, common/country_tags, common/defines (focus point days) via war_triggers/focus_index/focus_path"],
+  "regressions": ["each ROM candidate's date equals 1936.1.1 plus its focus_path total_days, and total_days equals the sum of the route's base_days", "candidates sorted by (date, focus, effect, line)", "candidates are executed focus effects of the tag's own matched tree; display-only effects are not candidates", "a 1937.1.1 save start shifts every date by exactly 365 days and adds the completed-focuses APPROXIMATED note; a save for another tag fails closed", "--enemy GRE keeps only GRE or UNRESOLVED targets", "--war-date auto picks the first candidate and lists the rest as alternatives", "an explicit --war-date overrides (returned unchanged)", "auto with no reachable trigger (ROM vs ENG) fails closed with NO_REACHABLE_TRIGGER, exit 2", "unknown enemy tag fails closed, exit 2"],
+  "issues_closed": [], "issues_opened": [], "blockers": [],
+  "next_action": "Worker: tasks[43] (X032, enemy force estimate and matchup grid) once this commit's exact-SHA CI is PASS.",
+  "notes": "Output PLANNING_APPROXIMATION, exactness_evidence false. Every suggested date labelled ESTIMATE/APPROXIMATED (base focus speed, no AI behaviour, conditions UNRESOLVED). README trust table gains an EXPERIMENTAL conflict_dates row. Cursor 42 -> 43.",
+  "automation_execution": {"automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB", "run_id": "session_015GHZVxNhGQ5f1tGuqrjYiY", "scheduled_for": "2026-12-01T02:00:00Z", "started_at": "2026-12-01T02:05:50Z"}
+}
