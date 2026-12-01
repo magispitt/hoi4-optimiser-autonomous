@@ -93,3 +93,5 @@ jobs:
         run: |
           python -m tools.approx.construction_plan --tag ENG --months 6 --policy mil-only --save workspace/campaign/tests/fixtures/v085_minimal_1_19_2.melted.hoi4
           python -m tools.approx.tech_at_date --tag ENG --date 1937.1.1 --research-targets advanced_machine_tools --save workspace/campaign/tests/fixtures/v085_minimal_1_19_2.melted.hoi4 --format text
+      - name: War-starting effect index smoke run (PLANNING_APPROXIMATION)
+        run: python -m tools.approx.war_triggers --tag ROM --format text

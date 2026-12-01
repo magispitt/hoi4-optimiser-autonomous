@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-01T00:05:41Z",
+  "run_finished_at": "2026-12-01T00:28:37Z",
+  "starting_commit": "dd0f945a6e19b0ad35050a05dd635df46ad01440",
+  "precommit_head": "6e4ada3d7b356c9ee6c48c4a17eae08e5f686337",
+  "topic": "X030: tools/approx/war_triggers.py index of war-starting effects (declare_war_on, create_wargoal, start_civil_war, annex_country, puppet) in focuses, decisions and events, with actor scope, target, conditional flag and file/line (PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": ["tools/approx/war_triggers.py", "tools/approx/tests/test_war_triggers.py", "tools/approx/README.md", ".github/workflows/approx-tools.yml", "AUTONOMOUS_ATOMIC_QUEUE.json", "runs/20261201T002837Z_x030_war_triggers.json"],
+  "tests": [
+    {"name": "exact-SHA CI for previous commit 6e4ada3 (X029): HOI4 repository validation, HOI4 approximation tools", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "pytest tools/approx/tests/test_war_triggers.py test_force_for_date.py (14 passed; README trust table changed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "CLI: war_triggers --tag GER --format text (rc 0); unknown tag XXZ / malformed tag / unknown enemy (rc 2 FAILED_CLOSED)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "yaml.safe_load approx-tools.yml", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "tests_not_run": ["full tools/approx/tests suite locally (left to exact-SHA CI)"],
+  "ci_observation": {"checked_head": "6e4ada3d7b356c9ee6c48c4a17eae08e5f686337", "status": "PASS", "details": "X029 commit: HOI4 repository validation and HOI4 approximation tools success. Exact-SHA CI of this commit pending at write time."},
+  "evidence_used": ["baseline/v089/project/HOI4 basic information.zip (read-only): common/national_focus, common/decisions, events, common/scripted_effects, common/country_tags"],
+  "regressions": ["focus hit counts equal an independent comment-stripped regex re-read of the matched single-tree file (ROM 4, GER 108)", "every focus hit's file/line contains its effect keyword", "ROM has an unconditional create_wargoal focus with file/line (actor ROM, SOURCE_DERIVED) and conditional ones marked UNRESOLVED under if/else/random_list/effect_tooltip", "event hits always have fires UNRESOLVED; recipient actor UNRESOLVED without a literal tag scope", "--enemy POL narrows GER hits to those naming POL or with an UNRESOLVED target", "unknown tag / enemy fails closed (exit 2)"],
+  "issues_closed": [], "issues_opened": [], "blockers": [],
+  "next_action": "Worker: tasks[42] (X031, earliest war dates and --war-date auto) once this commit's exact-SHA CI is PASS.",
+  "notes": "Output PLANNING_APPROXIMATION, exactness_evidence false. Lexical index only: no availability, condition, event firing or AI choice is evaluated; scripted effects listed, not followed; effects under effect_tooltip flagged display_only. Cursor 41 -> 42.",
+  "automation_execution": {"automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB", "run_id": "session_015GHZW1eECXPJHiMoyBuy2f", "scheduled_for": "2026-12-01T00:00:00Z", "started_at": "2026-12-01T00:05:41Z"}
+}
