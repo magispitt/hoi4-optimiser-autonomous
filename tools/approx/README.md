@@ -588,6 +588,27 @@ The matchup evaluates both templates with `division_eval` (your tag's and the en
 
 Regressions: a matchup equals a direct simulator call on the same adapter output (both engines, same seeds). Swapping which side is "mine" while keeping the same attacker gives identical simulator results and an exactly swapped perspective view. A mirror matchup has identical inputs. Illegal templates, unknown terrain or tag, zero runs and zero divisions fail closed. CI runs `--verify combat` and a bounded smoke matchup. Planning approximation only, never exactness evidence.
 
+## Air matchup (`air_matchup.py`, X036)
+
+```
+python -m tools.approx.designer_bridge --verify air_combat
+python -m tools.approx.air_matchup --tag ROM --enemy HUN --date 1936.6.1
+    [--mission air_superiority|interception] [--designer-mission fighter|heavy] [--objective STAT] [--rank 1] [--limit K]
+    [--planes 100] [--enemy-planes N] [--efficiency 1.0] [--enemy-efficiency 1.0] [--detection 1.0] [--enemy-detection 1.0]
+    [--days 0] [--combats-per-day 3] [--assume-technologies ID ...] [--enemy-assume-technologies ID ...] [--dlc NAME ...] [--format json|text]
+```
+
+Against the expected enemy, air. The bridge now also verifies `10_Air_Combat_Simulator_v2.7_SOURCE.txt`: the bundle sha256 must match its row in `PROJECT_SOURCE_MANIFEST.txt`, and every reconstructed file must match its embedded per-file sha256. The module `air_combat_simulator.py` is imported unmodified from that reconstruction. `--verify air_combat` also runs the bundle's own pytest suite there and fails closed unless all 61 tests pass.
+
+Each side's designs come from `air_designs` (certified Air Designer v0.8) with that tag's technologies at the date. The design at `--rank` (default 1, by the named objective) is used per side. Its stats for the chosen mission view are renamed field-for-field into the simulator's `AircraftStats` (the report prints the `stat_map`). The certified simulator then runs one expected-value combat at the chosen wing sizes, the equal-IC comparison at your wing's IC, and, with `--days`, its sequential campaign. The tool recomputes no combat formula.
+
+- **Design stats and the stat mapping:** `SOURCE_DERIVED`.
+- **Setup:** `APPROXIMATED` and printed: technologies at the date, which design each side builds, wing sizes, mission efficiency, detection, campaign days and combats per day.
+- **Outcome metrics:** `APPROXIMATED`. They are the simulator's exact outputs, but of an approximated setup.
+- **Not applied (`UNRESOLVED`):** range and airbase geography, radar, weather, night, reliability attrition, carriers, aces, doctrines, MIO, country and idea modifiers, and the enemy AI's actual design choice. Missions outside the fighter kernel (CAS, naval strike, bombing) fail closed (exit 2).
+
+Regressions: the bundle is byte-verified and its own 61 tests pass. The stat mapping is renames only. A matchup equals a direct simulator call (single combat, equal IC, campaign). Swapping sides gives exactly swapped results. A mirror matchup is even. Bad wing sizes, efficiencies, horizons and unsupported missions fail closed. CI runs `--verify air_combat` and a bounded smoke matchup. Planning approximation only, never exactness evidence.
+
 ## Save-state country summary (`save_summary.py`, X028)
 
 ```

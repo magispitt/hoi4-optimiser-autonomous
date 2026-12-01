@@ -33,6 +33,11 @@ compiles the pinned zip with the bundle's own compiler and fails closed unless t
 ``lossless`` removed, equals the verified bundle 04 exactly. The tank (19) and division (27) golden
 corpora are unrecoverable (HAR-2026-11-30-X014-LAND-GOLDENS): their suites are never run or
 regenerated and are reported UNRESOLVED.
+
+Simulator bundles (X036): the Air Combat Simulator v2.7 (10) is a per-file-hashed bundle like the
+designers but has no ``src`` package; it is reconstructed the same way (bundle-level and per-file sha256),
+its module is imported unmodified from the reconstruction, and ``run_simulator_tests`` runs the bundle's
+own pytest suite there (the bundle's stated count must pass, none may fail).
 """
 from __future__ import annotations
 
@@ -62,6 +67,11 @@ BUNDLES = {
     "land": {"file": "03_Land_Designer_v0.14_COMPLETE_SOURCE.txt", "package": "hoi4_land_designer",
              "version": "0.14.0", "format": "plain", "subdir": "HOI4_1.19.2_Land_Designer_v0.14",
              "records": 76, "compiler_version": "1.0.3"},
+}
+# certified simulator bundles: per-file-hashed records at the bundle root, imported module by file name
+SIMULATOR_BUNDLES = {
+    "air_combat": {"file": "10_Air_Combat_Simulator_v2.7_SOURCE.txt", "module": "air_combat_simulator",
+                   "filename": "air_combat_simulator.py", "version": "2.7.0", "tests": 61},
 }
 LAND_FULL_REFERENCE = "reference/HOI4_1.19.2_compiled_game_data_full_v1.0.3.json"
 # the bundle's tests read the pinned game zip from the bundle author's absolute path
@@ -185,11 +195,12 @@ def _land_full_reference(root, zip_path=None):
 
 def reconstruct(kind):
     """Reconstruct bundle ``kind`` into a private temp dir; returns (root Path, report dict)."""
-    if kind not in BUNDLES:
-        raise DesignerBridgeError(f"no verified bridge for designer {kind!r}; supported: {sorted(BUNDLES)}")
+    if kind not in BUNDLES and kind not in SIMULATOR_BUNDLES:
+        raise DesignerBridgeError(f"no verified bridge for designer {kind!r}; supported: "
+                                  f"{sorted(BUNDLES) + sorted(SIMULATOR_BUNDLES)}")
     if ("root", kind) in _CACHE:
         return _CACHE[("root", kind)]
-    spec = BUNDLES[kind]
+    spec = BUNDLES.get(kind) or SIMULATOR_BUNDLES[kind]
     data = verify_bundle_file(spec["file"])
     plain = spec.get("format") == "plain"
     records = parse_plain_records(data, spec["records"]) if plain else parse_records(data)
@@ -460,16 +471,67 @@ def run_combat_tests(zip_path=None, controlled_samples=4000):
     return out
 
 
+# ---------------------------------------------------------------------------------------------
+# Simulator bundles (X036).
+
+def load_simulator(kind):
+    """Import a certified simulator bundle's module unmodified from its verified reconstruction."""
+    if kind not in SIMULATOR_BUNDLES:
+        raise DesignerBridgeError(f"no verified simulator bundle {kind!r}; supported: {sorted(SIMULATOR_BUNDLES)}")
+    if ("sim_module", kind) in _CACHE:
+        return _CACHE[("sim_module", kind)]
+    root, report = reconstruct(kind)
+    spec = SIMULATOR_BUNDLES[kind]
+    path = root / spec["filename"]
+    if spec["module"] in sys.modules:
+        loaded = Path(sys.modules[spec["module"]].__file__).resolve()
+        if loaded != path.resolve():
+            raise DesignerBridgeError(f"{spec['module']} already imported from {loaded}, not the verified bundle")
+    ispec = importlib.util.spec_from_file_location(spec["module"], path)
+    mod = importlib.util.module_from_spec(ispec)
+    sys.modules[spec["module"]] = mod  # dataclasses resolve annotations through sys.modules
+    ispec.loader.exec_module(mod)
+    if getattr(mod, "__version__", None) != spec["version"]:
+        raise DesignerBridgeError(f"{spec['module']} version {getattr(mod, '__version__', None)} != {spec['version']}")
+    report = {k: v for k, v in report.items() if k != "root"}
+    report["version"] = spec["version"]
+    _CACHE[("sim_module", kind)] = (mod, report)
+    return mod, report
+
+
+def run_simulator_tests(kind, timeout=600):
+    """The simulator bundle's own pytest suite on its verified reconstruction. The bundle's stated test
+    count must pass and nothing may fail or error; otherwise fail closed."""
+    if kind not in SIMULATOR_BUNDLES:
+        raise DesignerBridgeError(f"no verified simulator bundle {kind!r}; supported: {sorted(SIMULATOR_BUNDLES)}")
+    root, _ = reconstruct(kind)
+    out = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider"], cwd=root,
+                         env={"PYTHONPATH": str(root), "PATH": os.environ.get("PATH", "")},
+                         capture_output=True, text=True, timeout=timeout)
+    last = out.stdout.strip().splitlines()[-1] if out.stdout.strip() else ""
+    m = re.search(r"(\d+) passed", last)
+    want = SIMULATOR_BUNDLES[kind]["tests"]
+    if out.returncode != 0 or not m or re.search(r"\b(failed|error)", last) or int(m.group(1)) != want:
+        raise DesignerBridgeError(f"{kind} bundle tests did not pass {want}/{want}:\n{out.stdout[-2000:]}{out.stderr[-500:]}")
+    return {"status": "PASS", "passed": int(m.group(1)), "expected": want, "summary": last}
+
+
 def main(argv=None):
     import argparse
     ap = argparse.ArgumentParser(description="Verify a certified designer bundle through the bridge (PLANNING_APPROXIMATION tooling).")
-    ap.add_argument("--verify", choices=sorted(BUNDLES) + ["combat"], required=True)
+    ap.add_argument("--verify", choices=sorted(BUNDLES) + ["combat"] + sorted(SIMULATOR_BUNDLES), required=True)
     ap.add_argument("--run-tests", action="store_true", help="land: also run the bundle's own tests minus the golden suites")
     args = ap.parse_args(argv)
     try:
         if args.verify == "combat":
             report = {k: load_combat_source(k)[1] for k in COMBAT_SOURCES}
             report["regressions"] = run_combat_tests()
+            print(json.dumps({"status": "VERIFIED", "classification": "PLANNING_APPROXIMATION",
+                              "exactness_evidence": False, **report}, indent=2))
+            return 0
+        if args.verify in SIMULATOR_BUNDLES:
+            _, report = load_simulator(args.verify)
+            report["regressions"] = run_simulator_tests(args.verify)
             print(json.dumps({"status": "VERIFIED", "classification": "PLANNING_APPROXIMATION",
                               "exactness_evidence": False, **report}, indent=2))
             return 0

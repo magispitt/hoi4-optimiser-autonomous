@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-01T10:05:36Z",
+  "run_finished_at": "2026-12-01T10:10:57Z",
+  "starting_commit": "de30c422a18155e5e16aea11e2ea09e1882b8d11",
+  "precommit_head": "de30c422a18155e5e16aea11e2ea09e1882b8d11",
+  "topic": "X036: Against the expected enemy, air - designer bridge extended to the certified Air Combat Simulator v2.7 (bundle 10: bundle and per-file sha256 verified, imported unmodified, its own 61-test suite as regression subset) and tools/approx/air_matchup.py comparing your top air design at your date with an enemy tag's through the simulator's fighter kernel (PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "tools/approx/designer_bridge.py",
+    "tools/approx/air_matchup.py",
+    "tools/approx/tests/test_air_matchup.py",
+    "tools/approx/README.md",
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261201T101057Z_x036_air_matchup.json"
+  ],
+  "tests": [
+    {"name": "exact-SHA CI for starting commit de30c42: HOI4 repository validation", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "python -m tools.approx.designer_bridge --verify air_combat (29 files verified; bundle's own pytest suite 61 passed of 61)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "pytest tools/approx/tests/test_air_matchup.py test_air_designs.py test_division_matchup.py test_land_bridge.py test_ship_designs.py (63 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "CLI: air_matchup --tag ROM --enemy HUN --date 1936.6.1 --limit 60 --planes 100 --days 5 (assumed basic_small_airframe aa_lmg engines_1 both sides): mirror design, K/L 1.0; --mission cas exits 2 FAILED_CLOSED", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "tests_not_run": ["full tools/approx/tests suite locally (left to exact-SHA CI)"],
+  "ci_observation": {"checked_head": "de30c422a18155e5e16aea11e2ea09e1882b8d11", "status": "PASS", "details": "Starting HEAD: HOI4 repository validation success (approx-tools path-filtered, NOT_APPLICABLE for a docs-only commit). Exact-SHA CI of this commit pending at write time."},
+  "evidence_used": [
+    "baseline/v089/project/10_Air_Combat_Simulator_v2.7_SOURCE.txt (manifest sha256 9f035773...; 29 per-file-hashed records; unmodified)",
+    "certified Air Designer v0.8 (bundle 11) via the existing bridge and air_designs (X019)",
+    "baseline/v089/project/HOI4 basic information.zip (read-only) via tech_at_date"
+  ],
+  "regressions": [
+    "air_combat bundle: manifest sha256, 29 records, imported module bytes equal its embedded record hash, version 2.7.0; unknown or designer kinds fail closed",
+    "the bundle's own pytest suite passes 61/61 (count asserted)",
+    "designer -> simulator stat mapping is renames only, for both mission views",
+    "a matchup equals direct simulate_combat, compare_equal_ic and simulate_campaign calls on the same stats",
+    "swapping sides gives exactly swapped losses, ratios and campaign remainders; a mirror matchup is even",
+    "bad wing sizes, efficiencies/detection outside [0,1], horizon > 180, combats/day > 8, unsupported missions and missing mission views fail closed (CLI exit 2)",
+    "bounded CLI smoke run equals a direct simulator call on the reported aircraft"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "tasks[48] X037: naval matchup with the certified Naval Combat Simulator.",
+  "notes": "Country-general; no gameplay captures; nothing written to certified v0.89, frozen designers/simulators, exact owners, evidence or audits. Fighter kernel only (air_superiority/interception); CAS, naval strike, bombing, range/geography, radar, weather, aces, doctrines, MIO/country modifiers and the enemy AI's design choice are UNRESOLVED. Queue cursor 47 -> 48.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZW2CRT7oX8yUhw82iGS",
+    "scheduled_for": "2026-12-01T10:00:00Z",
+    "started_at": "2026-12-01T10:05:36Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-01/session_015GHZW2CRT7oX8yUhw82iGS.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-01/session_015GHZW2CRT7oX8yUhw82iGS.end.json"
+  }
+}

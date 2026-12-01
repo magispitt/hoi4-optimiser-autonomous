@@ -106,3 +106,7 @@ jobs:
         run: python -m tools.approx.enemy_force --tag ROM --enemy HUN --date 1936.6.1 --terrain plains forest --top 2 --division-limit 30 --format text
       - name: Field-a-force smoke run (PLANNING_APPROXIMATION; X035)
         run: python -m tools.approx.manpower_check --tag ROM --template infantry_7_2
+      - name: Air combat simulator verification and own tests (X036; v2.7, unmodified, 61/61)
+        run: python -m tools.approx.designer_bridge --verify air_combat
+      - name: Air matchup smoke run (PLANNING_APPROXIMATION, bounded; X036)
+        run: python -m tools.approx.air_matchup --tag ROM --enemy HUN --date 1936.6.1 --limit 60 --planes 100 --days 5 --assume-technologies basic_small_airframe aa_lmg engines_1 --enemy-assume-technologies basic_small_airframe aa_lmg engines_1 --format text
