@@ -97,3 +97,5 @@ jobs:
         run: python -m tools.approx.war_triggers --tag ROM --format text
       - name: Earliest war dates smoke run (PLANNING_APPROXIMATION; X031)
         run: python -m tools.approx.conflict_dates --tag ROM --format text
+      - name: Enemy force and matchup grid smoke run (PLANNING_APPROXIMATION, bounded; Land goldens UNRESOLVED; X032)
+        run: python -m tools.approx.enemy_force --tag ROM --enemy HUN --date 1936.6.1 --terrain plains forest --top 2 --division-limit 30 --format text

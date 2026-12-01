@@ -1,0 +1,286 @@
+"""Enemy force estimate and template matchup grid (PLANNING_APPROXIMATION, X032).
+
+Against the expected enemy (2/2). For a tag, an enemy tag and a date:
+
+  1. ``land_force_design`` (X018) is run for both tags at the date with the same roles, search bounds,
+     research targets and asserted technologies: the enemy is APPROXIMATED to research the same target set
+     and to field its own top-ranked templates (AI behaviour UNRESOLVED); per side the first ``--top``
+     templates in ranking order (searched within ``--pool``) that the certified Designer Combat Adapter
+     accepts are used, and higher-ranked rejected ones (e.g. zero organisation) are listed;
+  2. your top-N division templates and the enemy's top-N candidates are each fought in every requested
+     terrain by the X026 matchup (``division_matchup.matchup``: certified Land Designer v0.14 stats, certified
+     Designer Combat Adapter v1.0, certified Land Combat Simulator v2.9; nothing recomputed here);
+  3. each of your templates is ranked by its worst-case cell score, then its mean cell score, then
+     template id (deterministic and invariant to the input order of roles/terrains).
+
+Cell score (APPROXIMATED, a named summary of the simulator output, not a combat-effectiveness claim):
+  * expected engine: +1 if you win, -1 if the enemy wins, 0 otherwise (time limit);
+  * stochastic engine: P(you win) - P(enemy wins) over the runs.
+
+Land-derived values stay EXPERIMENTAL: the Land Designer goldens are unrecoverable
+(HAR-2026-11-30-X014-LAND-GOLDENS, CLOSED_UNRECOVERABLE).
+
+Read-only on the pinned game files; never writes to or feeds back into certified v0.89, frozen
+designers/simulators, exact owners, evidence or audits; never exactness evidence; nothing is specific to
+a country.
+
+CLI:  python -m tools.approx.enemy_force --tag <TAG> --enemy <TAG> --date <YYYY.M.D>
+          [--terrain plains forest ...] [--top N] [--division-roles infantry ...] [--width 20]
+          [--division-limit N] [--max-support N] [--tank-roles light] [--tank-limit N]
+          [--research-targets ID ...] [--assume-technologies ID ...] [--attacker mine|enemy]
+          [--engine expected|stochastic] [--runs N] [--seed N] [--start 1936.1.1] [--format json|text|markdown]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+from tools.approx.clausewitz import open_pinned
+from tools.approx.tech_index import CLASSIFICATION, tagged
+
+SCHEMA = "enemy_force/1"
+ENGINES = ("expected", "stochastic")
+DEFAULTS = {"terrains": ["plains"], "top": 2, "division_roles": ["infantry"], "width": 20.0,
+            "division_limit": 60, "pool": 30, "max_support": 1, "tank_roles": ["light"], "tank_limit": 5,
+            "attacker": "mine", "engine": "expected", "runs": 50, "seed": 1}
+LAND_STATUS = ("EXPERIMENTAL: Land Designer goldens unrecoverable (HAR-2026-11-30-X014-LAND-GOLDENS, "
+               "CLOSED_UNRECOVERABLE)")
+ENEMY_NOTE = ("APPROXIMATED: the enemy is assumed to research the same target set (and the same asserted "
+              "technologies) and to field its own top-ranked templates; AI behaviour UNRESOLVED")
+SCORE_NOTE = ("APPROXIMATED summary of the certified simulator output on an APPROXIMATED battle setup: expected "
+              "engine +1 win / -1 loss / 0 otherwise; stochastic engine P(win) - P(enemy win)")
+
+
+class EnemyForceError(ValueError):
+    """Fail-closed error (CLI exit 2)."""
+
+
+def cell_score(view, engine):
+    if engine == "expected":
+        e = view["expected"]
+        return 1.0 if e["my_win"] else (-1.0 if e["enemy_win"] else 0.0)
+    s = view["stochastic"]
+    return float(s["my_win_probability"]) - float(s["enemy_win_probability"])
+
+
+def candidates(lfd_report, top):
+    """Top-``top`` templates across the report's division roles: (template_id, role, template dict)."""
+    rows = []
+    for role in sorted(lfd_report["division_templates"]):
+        for r in lfd_report["division_templates"][role]["templates"]:
+            rows.append((r["objective"]["value"] is None, -(r["objective"]["value"] or 0.0), r["template_id"],
+                         role, r["template"]))
+    rows.sort(key=lambda x: (x[0], x[1], x[2], x[3]))
+    seen, out = set(), []
+    for *_, tid, role, tpl in rows:
+        if tid in seen:
+            continue
+        seen.add(tid)
+        out.append({"template_id": tid, "role": role, "template": tpl})
+        if len(out) == top:
+            break
+    return out
+
+
+def accepted_candidates(cands, top, techs, dlcs, land, sim, adapter, label):
+    """First ``top`` candidates (rank order) the certified combat adapter accepts; the rejected are returned
+    with the adapter's reason (e.g. zero organisation), never silently dropped."""
+    from tools.approx import division_matchup as dm
+    from tools.approx.division_eval import DivisionEvalError, evaluate
+    kept, rejected = [], []
+    for c in cands:
+        if len(kept) == top:
+            break
+        try:
+            c["evaluation"] = evaluate(c["template"], techs, dlcs, "date", land, raw=True)
+            dm.adapt_side(adapter, sim, c["evaluation"], f"{label} ({c['template_id']})")
+        except (DivisionEvalError, dm.MatchupError) as exc:
+            rejected.append({"template_id": c["template_id"], "role": c["role"], "reason": str(exc)})
+            continue
+        kept.append(c)
+    return kept, rejected
+
+
+def rank(grid, mine_ids):
+    """Rows {template_id, worst, mean, cells} sorted by worst desc, mean desc, template_id."""
+    out = []
+    for tid in mine_ids:
+        scores = [c["score"]["value"] for c in grid if c["mine"] == tid]
+        out.append({"template_id": tid, "worst_case": min(scores), "mean": sum(scores) / len(scores),
+                    "cells": len(scores)})
+    out.sort(key=lambda r: (-r["worst_case"], -r["mean"], r["template_id"]))
+    return out
+
+
+def build_report(zf, tag, enemy, date, terrains=None, top=None, division_roles=None, width=None,
+                 division_limit=None, max_support=None, tank_roles=None, tank_limit=None, targets=(), assume=(),
+                 attacker=None, engine=None, runs=None, seed=None, start="1936.1.1", combat=None, land=None,
+                 pool=None):
+    from tools.approx import division_matchup as dm
+    from tools.approx import land_force_design as lfd
+    from tools.approx.division_eval import _land
+    from tools.approx.war_triggers import TAG_RE, known_tags
+
+    p = dict(DEFAULTS)
+    for k, v in (("terrains", terrains), ("top", top), ("division_roles", division_roles), ("width", width),
+                 ("division_limit", division_limit), ("max_support", max_support), ("tank_roles", tank_roles),
+                 ("tank_limit", tank_limit), ("attacker", attacker), ("engine", engine), ("runs", runs),
+                 ("seed", seed), ("pool", pool)):
+        if v is not None:
+            p[k] = list(v) if isinstance(v, (list, tuple)) else v
+    if p["engine"] not in ENGINES:
+        raise EnemyForceError(f"--engine must be one of {ENGINES}")
+    if not (isinstance(p["top"], int) and p["top"] >= 1):
+        raise EnemyForceError("--top must be a positive integer")
+    if not (isinstance(p["pool"], int) and p["pool"] >= p["top"]):
+        raise EnemyForceError("--pool must be an integer >= --top")
+    terrains = list(dict.fromkeys(p["terrains"]))
+    if not terrains:
+        raise EnemyForceError("--terrain must name at least one terrain")
+    tags = known_tags(zf)
+    tag, enemy = str(tag).strip().upper(), str(enemy).strip().upper()
+    for t, name in ((tag, "--tag"), (enemy, "--enemy")):
+        if not TAG_RE.match(t) or t not in tags:
+            raise EnemyForceError(f"{name} {t!r} is not a country tag in common/country_tags")
+    if tag == enemy:
+        raise EnemyForceError("--enemy must differ from --tag")
+    land = land or _land()
+    sim, adapter, creport = combat or dm._combat()
+    for t in terrains:
+        try:
+            dm.terrain_name(sim, t)
+        except dm.MatchupError as exc:
+            raise EnemyForceError(str(exc)) from exc
+    sides = {}
+    for side, t in (("mine", tag), ("enemy", enemy)):
+        try:
+            rep = lfd.build_report(zf, t, date, width=p["width"], tank_roles=p["tank_roles"],
+                                   division_roles=p["division_roles"], top=p["pool"], tank_limit=p["tank_limit"],
+                                   division_limit=p["division_limit"], max_support=p["max_support"],
+                                   targets=targets, assume=assume, start=start, land=land)
+        except lfd.LandForceDesignError as exc:
+            raise EnemyForceError(f"{side} ({t}): {exc}") from exc
+        techs = list(rep["technologies"]["assumed"]["value"])
+        dlcs = list(rep["enabled_dlcs"]["value"])
+        cands, rejected = accepted_candidates(candidates(rep, p["pool"]), p["top"], techs, dlcs, land, sim,
+                                              adapter, rep["tag"])
+        if not cands:
+            raise EnemyForceError(f"{side} ({t}): no division template at {date} for roles {p['division_roles']} "
+                                  f"that the certified combat adapter accepts among the top {p['pool']} "
+                                  f"({len(rejected)} rejected); raise --pool or --division-limit; matchup grid "
+                                  "UNRESOLVED")
+        sides[side] = {"tag": rep["tag"], "report": rep, "candidates": cands, "rejected": rejected,
+                       "technologies": techs, "dlcs": dlcs}
+    grid = []
+    for m in sides["mine"]["candidates"]:
+        for e in sides["enemy"]["candidates"]:
+            for terr in terrains:
+                try:
+                    setup, results, view, _ = dm.matchup(
+                        sim, adapter, m["evaluation"], e["evaluation"], terr, p["attacker"], None, None, "None", 0,
+                        None, p["engine"], p["runs"], p["seed"],
+                        my_label=f"{tag} ({m['template_id']})", enemy_label=f"{enemy} ({e['template_id']})")
+                except dm.MatchupError as exc:
+                    raise EnemyForceError(str(exc)) from exc
+                grid.append({"mine": m["template_id"], "enemy": e["template_id"], "terrain": terr,
+                             "divisions": setup["divisions"]["value"],
+                             "summary": tagged(view, "APPROXIMATED", dm.SIM_NOTE + "; re-expressed from your side"),
+                             "score": tagged(cell_score(view, p["engine"]), "APPROXIMATED", SCORE_NOTE)})
+    grid.sort(key=lambda c: (c["mine"], c["enemy"], c["terrain"]))
+    ranking = rank(grid, sorted(c["template_id"] for c in sides["mine"]["candidates"]))
+
+    def side_out(s, note):
+        return {"tag": s["tag"],
+                "technologies": tagged(len(s["technologies"]), "APPROXIMATED",
+                                       "land_force_design technology set (tech_at_date plus assertions)"),
+                "templates": tagged([{"template_id": c["template_id"], "role": c["role"],
+                                      "sub_units": sorted({b["unit"]["battalion"] for r in c["template"]["regiments"]
+                                                           for b in r["battalions"]}),
+                                      "template": c["template"]} for c in s["candidates"]],
+                                    "APPROXIMATED", note),
+                "rejected_by_adapter": tagged(s["rejected"], "SOURCE_DERIVED",
+                                              "higher-ranked templates the certified Designer Combat Adapter v1.0 "
+                                              "rejects (e.g. zero organisation); not fought"),
+                "trust": LAND_STATUS}
+
+    return {
+        "schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
+        "tag": tag, "enemy": enemy, "date": date,
+        "parameters": tagged({**p, "terrains": terrains, "research_targets": list(targets),
+                              "assumed_technologies": list(assume)}, "APPROXIMATED",
+                             "search bounds, roles, terrains and engine chosen by the user or this tool's defaults"),
+        "mine": side_out(sides["mine"], "your top-N templates from land_force_design (ranking objective order)"),
+        "enemy_estimate": side_out(sides["enemy"], ENEMY_NOTE),
+        "grid": grid,
+        "ranking": tagged(ranking, "APPROXIMATED",
+                          "order: worst-case cell score desc, mean cell score desc, template_id; " + SCORE_NOTE),
+        "sources": {**creport, "designer": land[1]["bundle"]},
+        "land_status": LAND_STATUS,
+        "unresolved": [tagged(u, "UNRESOLVED") for u in dm.UNRESOLVED_ALWAYS] + [
+            tagged("enemy research choices, production and template choice by the AI are not modelled", "UNRESOLVED"),
+            tagged("armor templates with modular tank designs are not in the candidate pools (land_force_design)",
+                   "UNRESOLVED"),
+        ],
+    }
+
+
+def render_text(rep, markdown=False):
+    b = "- " if markdown else "  "
+    head = (f"# Enemy force and matchup grid: {rep['tag']} vs {rep['enemy']}, {rep['date']}" if markdown else
+            f"{rep['classification']} enemy force and matchup grid: {rep['tag']} vs {rep['enemy']} at {rep['date']}")
+    L = [head, f"{b}{rep['classification']}, not exactness evidence; land values {rep['land_status']}"]
+    L.append(f"{b}enemy estimate [APPROXIMATED]: " + ", ".join(t["template_id"] for t in rep["enemy_estimate"]["templates"]["value"]))
+    for r in rep["ranking"]["value"]:
+        L.append(f"{b}rank: {r['template_id']} worst={r['worst_case']:+.3f} mean={r['mean']:+.3f} "
+                 f"({r['cells']} cells) [APPROXIMATED]")
+    for c in rep["grid"]:
+        L.append(f"{b}cell: {c['mine']} vs {c['enemy']} in {c['terrain']}: score {c['score']['value']:+.3f} "
+                 f"divisions {c['divisions']}")
+    L += [f"{b}UNRESOLVED: {u['value']}" for u in rep["unresolved"]]
+    return "\n".join(L)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Enemy force estimate and matchup grid (PLANNING_APPROXIMATION)")
+    ap.add_argument("--tag", required=True)
+    ap.add_argument("--enemy", required=True)
+    ap.add_argument("--date", required=True)
+    ap.add_argument("--terrain", nargs="+", default=None)
+    ap.add_argument("--top", type=int, default=None)
+    ap.add_argument("--division-roles", nargs="+", default=None)
+    ap.add_argument("--width", type=float, default=None)
+    ap.add_argument("--division-limit", type=int, default=None)
+    ap.add_argument("--pool", type=int, default=None,
+                    help="ranked templates per side searched for --top adapter-accepted ones (default 30)")
+    ap.add_argument("--max-support", type=int, default=None)
+    ap.add_argument("--tank-roles", nargs="+", default=None)
+    ap.add_argument("--tank-limit", type=int, default=None)
+    ap.add_argument("--research-targets", nargs="*", default=[])
+    ap.add_argument("--assume-technologies", nargs="*", default=[])
+    ap.add_argument("--attacker", choices=("mine", "enemy"), default=None)
+    ap.add_argument("--engine", choices=ENGINES, default=None)
+    ap.add_argument("--runs", type=int, default=None)
+    ap.add_argument("--seed", type=int, default=None)
+    ap.add_argument("--start", default="1936.1.1")
+    ap.add_argument("--format", choices=("json", "text", "markdown"), default="json")
+    ap.add_argument("--zip", default=None)
+    a = ap.parse_args(argv)
+    from tools.approx.designer_bridge import DesignerBridgeError
+    try:
+        with open_pinned(a.zip) as zf:
+            rep = build_report(zf, a.tag, a.enemy, a.date, a.terrain, a.top, a.division_roles, a.width,
+                               a.division_limit, a.max_support, a.tank_roles, a.tank_limit, a.research_targets,
+                               a.assume_technologies, a.attacker, a.engine, a.runs, a.seed, a.start, pool=a.pool)
+    except (EnemyForceError, DesignerBridgeError) as exc:
+        print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
+        return 2
+    if a.format == "json":
+        print(json.dumps(rep, indent=1, default=str))
+    else:
+        print(render_text(rep, markdown=a.format == "markdown"))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
