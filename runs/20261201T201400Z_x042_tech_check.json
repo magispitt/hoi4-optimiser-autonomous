@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-01T20:05:51Z",
+  "run_finished_at": "2026-12-01T20:14:00Z",
+  "starting_commit": "6c9c9acfb1387c4a9d4da0958d4b0755f58cf7ad",
+  "precommit_head": "6c9c9acfb1387c4a9d4da0958d4b0755f58cf7ad",
+  "topic": "X042: Research scheduler trust (fix 2/3) - tools/approx/tech_check.py compares tech_schedule's model with observed research state (research_points, points_factor, completion dates, design-team fields) of the accepted pre-turn ENG snapshot (PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "tools/approx/tech_check.py",
+    "tools/approx/tests/test_tech_check.py",
+    "tools/approx/README.md",
+    ".github/workflows/approx-tools.yml",
+    "CAPTURE_BACKLOG.json",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261201T201400Z_x042_tech_check.json"
+  ],
+  "tests": [
+    {"name": "exact-SHA CI for starting HEAD 6c9c9ac: HOI4 repository validation, HOI4 approximation tools", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "pytest tools/approx/tests/test_tech_check.py test_research_speed.py (18 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "python -m tools.approx.tech_check (CI smoke command), exit 0", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "tests_not_run": ["full tools/approx/tests suite locally (left to exact-SHA CI)"],
+  "ci_observation": {"checked_head": "6c9c9acfb1387c4a9d4da0958d4b0755f58cf7ad", "status": "PASS", "details": "Both workflows completed success. Exact-SHA CI of this commit pending at write time."},
+  "evidence_used": [
+    "working/v090/preturn_modifier_state/V090_ENG_1940_03_08_24_PRETURN_MODIFIER_STATE.json (accepted input, read only): technology records, active projects, 26 active idea ids",
+    "baseline/v089/project/HOI4 basic information.zip (read-only): common/technologies, common/defines/00_defines.lua, common/ideas, history/countries"
+  ],
+  "regressions": [
+    "62/62 completed technologies' research_points equal research_cost x BASE_TECH_COST (re-read from raw game text); injected mismatch reported as CONTRADICTION",
+    "5 in-progress projects equal active projects, progress within [0, base days)",
+    "X012 multiplier 1.12 (ENG_colonial_elite 0.07 + export_focus 0.05) vs observed points_factor 1.34/1.34/1.83/1.84/2.51745: CONTRADICTION; factor equal to model gives PASS",
+    "design-team share equals design_team_bonus (4/4); throughput recomputed independently (12320 base points, 437.04 in progress, 1526 days, 4 start slots, 5 busy slots) and left UNRESOLVED",
+    "no research_points -> UNRESOLVED; malformed snapshot fails closed (exit 2); CLI text/markdown/json"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "tasks[54] X043: user objectives, weighted objective and constraints file.",
+  "notes": "tech_schedule stays EXPERIMENTAL (fix 2/3 done, no model change): cost model PASS, speed CONTRADICTED (unexplained +0.22..+1.40 over the 1.12 multiplier; advisor traits checked, none carries a research modifier), throughput UNRESOLVED because granted technologies cannot be separated. CAP-002 added to CAPTURE_BACKLOG.json (not a capture request). Observed: construction_check.load_snapshot counts the 5 in-progress technologies as completed (no construction modifier affected). Nothing fitted into exact owners; nothing written to certified v0.89, frozen designers, evidence or audits; country-general (tag read from the snapshot). Queue cursor 53 -> 54.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZW18L7VYC4V6CrqZF7k",
+    "scheduled_for": "2026-12-01T20:00:00Z",
+    "started_at": "2026-12-01T20:05:51Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-01/session_015GHZW18L7VYC4V6CrqZF7k.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-01/session_015GHZW18L7VYC4V6CrqZF7k.end.json"
+  }
+}

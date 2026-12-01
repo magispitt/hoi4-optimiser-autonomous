@@ -12,6 +12,16 @@
         "X014-X018 Land tools"
       ],
       "source": "HUMAN_ACTION_REQUEST.json HAR-2026-11-30-X014-LAND-GOLDENS (closed unrecoverable)"
+    },
+    {
+      "id": "CAP-002",
+      "added": "2026-12-01",
+      "what": "Research timing for tech_schedule: per in-progress project the research start date (or elapsed days), the research-slot count over time, which completed technologies were researched rather than granted (focus, event, history, sharing), and an in-game research speed readout for one slot with a known set of bonuses.",
+      "why": "Lets tech_schedule's speed model (observed points_factor 1.34-2.52 vs model 1.12) be explained or fitted, and its throughput check be judged rather than UNRESOLVED.",
+      "upgrades": [
+        "tech_schedule / tech_at_date trust (X042)"
+      ],
+      "source": "tools/approx/tech_check.py UNRESOLVED list (X042)"
     }
   ]
 }
