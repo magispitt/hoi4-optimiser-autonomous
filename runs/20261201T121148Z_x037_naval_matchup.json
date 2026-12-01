@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-01T12:06:02Z",
+  "run_finished_at": "2026-12-01T12:11:48Z",
+  "starting_commit": "28fcc60c45c6ca2234aa8e229c3cd31e026f0590",
+  "precommit_head": "28fcc60c45c6ca2234aa8e229c3cd31e026f0590",
+  "topic": "X037: Against the expected enemy, naval - designer bridge extended to the certified Naval Combat Simulator v2.2 (bundle 14: bundle and per-file sha256 verified, simulator and its sibling naval_formula_engine imported unmodified, its own 37-test suite as regression subset) and tools/approx/naval_matchup.py comparing a fleet built from your ship designs at your date with an enemy tag's fleet through the simulator's 0-72 h timeline (PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "tools/approx/designer_bridge.py",
+    "tools/approx/ship_designs.py",
+    "tools/approx/naval_matchup.py",
+    "tools/approx/tests/test_naval_matchup.py",
+    "tools/approx/README.md",
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261201T121148Z_x037_naval_matchup.json"
+  ],
+  "tests": [
+    {"name": "exact-SHA CI for starting commit 28fcc60: HOI4 repository validation, HOI4 approximation tools", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "python -m tools.approx.designer_bridge --verify naval_combat (20 files verified; bundle's own pytest suite 37 passed of 37)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "pytest tools/approx/tests/test_naval_matchup.py test_ship_designs.py test_air_matchup.py (48 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "CI smoke step command run locally: naval_matchup ROM vs HUN 1936.6.1, 12 vs 8 destroyers, bounded (--limit 50 --max-hulls 1) exit 0; light_cruiser with no cruiser hull exits 2 FAILED_CLOSED", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "yaml.safe_load of .github/workflows/approx-tools.yml", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "tests_not_run": ["full tools/approx/tests suite locally (left to exact-SHA CI)"],
+  "ci_observation": {"checked_head": "28fcc60c45c6ca2234aa8e229c3cd31e026f0590", "status": "PASS", "details": "Starting HEAD: HOI4 repository validation and HOI4 approximation tools success. Exact-SHA CI of this commit pending at write time."},
+  "evidence_used": [
+    "baseline/v089/project/14_Naval_Combat_Simulator_v2.2_SOURCE.txt (manifest sha256 5e5e52fe...; 20 per-file-hashed records; unmodified)",
+    "certified Ship Designer v0.5 (bundle 15) via the existing bridge and ship_designs (X020), including its own naval-combat adapter locked to the simulator source sha256",
+    "baseline/v089/project/HOI4 basic information.zip (read-only) via tech_at_date"
+  ],
+  "regressions": [
+    "naval_combat bundle: manifest sha256, 20 records, imported simulator and formula-engine bytes equal their embedded record hashes, version 2.2.0",
+    "the bundle's own pytest suite passes 37/37 (count asserted)",
+    "the certified designer adapter accepts the imported simulator source (exact-source lock)",
+    "ship_designs output unchanged unless keep_stat_result is requested",
+    "simulator ShipStats equal the designer adapter's direct conversion",
+    "a matchup equals a direct simulate_battle call; swapping sides swaps HP and IC-equivalent damage",
+    "bad fleets, duration outside 0..72, weather and night outside [0,1], and hulls with no design fail closed (CLI exit 2)",
+    "bounded CLI smoke run equals a direct simulator call on the reported ships"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "tasks[49] X038: design-driven research.",
+  "notes": "Country-general; no gameplay captures; nothing written to certified v0.89, frozen designers/simulators, exact owners, evidence or audits. Enemy fleet composition is a user input or the labelled mirror default; AI fleet behaviour, doctrines, admirals, MIO/refits, country modifiers, carrier air wings and geography are UNRESOLVED. Queue cursor 48 -> 49.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVHZ6dbGnNuma99Cca6N",
+    "scheduled_for": "2026-12-01T12:00:00Z",
+    "started_at": "2026-12-01T12:06:02Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-01/session_015GHZVHZ6dbGnNuma99Cca6N.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-01/session_015GHZVHZ6dbGnNuma99Cca6N.end.json"
+  }
+}

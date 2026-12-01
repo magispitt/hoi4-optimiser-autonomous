@@ -110,3 +110,8 @@ jobs:
         run: python -m tools.approx.designer_bridge --verify air_combat
       - name: Air matchup smoke run (PLANNING_APPROXIMATION, bounded; X036)
         run: python -m tools.approx.air_matchup --tag ROM --enemy HUN --date 1936.6.1 --limit 60 --planes 100 --days 5 --assume-technologies basic_small_airframe aa_lmg engines_1 --enemy-assume-technologies basic_small_airframe aa_lmg engines_1 --format text
+      - name: Naval combat simulator verification and own tests (X037; v2.2, unmodified, 37/37)
+        run: python -m tools.approx.designer_bridge --verify naval_combat
+      - name: Naval matchup smoke run (PLANNING_APPROXIMATION, bounded; X037)
+        run: |
+          python -m tools.approx.naval_matchup --tag ROM --enemy HUN --date 1936.6.1 --fleet '{"destroyer": 12}' --enemy-fleet '{"destroyer": 8}' --limit 50 --max-hulls 1 --assume-technologies early_ship_hull_light basic_battery basic_torpedo basic_depth_charges --enemy-assume-technologies early_ship_hull_light basic_battery basic_torpedo --format text

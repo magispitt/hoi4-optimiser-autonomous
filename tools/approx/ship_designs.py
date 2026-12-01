@@ -83,7 +83,9 @@ def family_hulls(ship, family, technologies, max_hulls):
 
 
 def designs_for(hull, technologies, dlcs=DEFAULT_DLCS, objective=None, top=DEFAULT_TOP,
-                limit=DEFAULT_LIMIT, max_hulls=DEFAULT_MAX_HULLS):
+                limit=DEFAULT_LIMIT, max_hulls=DEFAULT_MAX_HULLS, keep_stat_result=False):
+    """``keep_stat_result`` also keeps each row's full designer stat result (``stat_result``), which the
+    designer's own naval-combat adapter consumes (X037 naval matchup)."""
     from tools.approx.designer_bridge import load_compiled, load_designer, ship_unlocks
     if hull not in HULLS:
         raise ShipDesignsError(f"hull {hull!r} is UNRESOLVED: supported {sorted(HULLS)}")
@@ -124,6 +126,8 @@ def designs_for(hull, technologies, dlcs=DEFAULT_DLCS, objective=None, top=DEFAU
                          "build_cost_ic": _stat(s, "build_cost_ic"), "stats": s["stats"],
                          "aliases": s.get("aliases", {}), "resources": s["resources"],
                          "equipment_types": s["equipment_types"], "stats_tag": "SOURCE_DERIVED"})
+            if keep_stat_result:
+                rows[-1]["stat_result"] = s
     rows.sort(key=lambda r: (r["objective"] is None, -(r["objective"] or 0.0),
                              r["build_cost_ic"] if r["build_cost_ic"] is not None else float("inf"), r["design_id"]))
     listed = rows[:top]

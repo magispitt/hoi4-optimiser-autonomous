@@ -72,6 +72,10 @@ BUNDLES = {
 SIMULATOR_BUNDLES = {
     "air_combat": {"file": "10_Air_Combat_Simulator_v2.7_SOURCE.txt", "module": "air_combat_simulator",
                    "filename": "air_combat_simulator.py", "version": "2.7.0", "tests": 61},
+    "naval_combat": {"file": "14_Naval_Combat_Simulator_v2.2_SOURCE.txt", "module": "naval_combat_simulator",
+                     "filename": "naval_combat_simulator.py", "version": "2.2.0", "tests": 37,
+                     # sibling module the simulator imports by name; loaded from the same verified reconstruction
+                     "deps": (("naval_formula_engine", "naval_formula_engine.py"),)},
 }
 LAND_FULL_REFERENCE = "reference/HOI4_1.19.2_compiled_game_data_full_v1.0.3.json"
 # the bundle's tests read the pinned game zip from the bundle author's absolute path
@@ -418,6 +422,17 @@ def load_combat_source(kind):
         loaded = Path(sys.modules[spec["module"]].__file__).resolve()
         if loaded != path.resolve():
             raise DesignerBridgeError(f"{spec['module']} already imported from {loaded}, not the verified source")
+    for dep_name, dep_file in spec.get("deps", ()):
+        dep_path = root / dep_file
+        if dep_name in sys.modules:
+            loaded = Path(sys.modules[dep_name].__file__).resolve()
+            if loaded != dep_path.resolve():
+                raise DesignerBridgeError(f"{dep_name} already imported from {loaded}, not the verified bundle")
+            continue
+        dspec = importlib.util.spec_from_file_location(dep_name, dep_path)
+        dmod = importlib.util.module_from_spec(dspec)
+        sys.modules[dep_name] = dmod
+        dspec.loader.exec_module(dmod)
     ispec = importlib.util.spec_from_file_location(spec["module"], path)
     mod = importlib.util.module_from_spec(ispec)
     sys.modules[spec["module"]] = mod  # dataclasses resolve annotations through sys.modules
@@ -472,7 +487,7 @@ def run_combat_tests(zip_path=None, controlled_samples=4000):
 
 
 # ---------------------------------------------------------------------------------------------
-# Simulator bundles (X036).
+# Simulator bundles (X036 air, X037 naval).
 
 def load_simulator(kind):
     """Import a certified simulator bundle's module unmodified from its verified reconstruction."""
@@ -487,6 +502,17 @@ def load_simulator(kind):
         loaded = Path(sys.modules[spec["module"]].__file__).resolve()
         if loaded != path.resolve():
             raise DesignerBridgeError(f"{spec['module']} already imported from {loaded}, not the verified bundle")
+    for dep_name, dep_file in spec.get("deps", ()):
+        dep_path = root / dep_file
+        if dep_name in sys.modules:
+            loaded = Path(sys.modules[dep_name].__file__).resolve()
+            if loaded != dep_path.resolve():
+                raise DesignerBridgeError(f"{dep_name} already imported from {loaded}, not the verified bundle")
+            continue
+        dspec = importlib.util.spec_from_file_location(dep_name, dep_path)
+        dmod = importlib.util.module_from_spec(dspec)
+        sys.modules[dep_name] = dmod
+        dspec.loader.exec_module(dmod)
     ispec = importlib.util.spec_from_file_location(spec["module"], path)
     mod = importlib.util.module_from_spec(ispec)
     sys.modules[spec["module"]] = mod  # dataclasses resolve annotations through sys.modules

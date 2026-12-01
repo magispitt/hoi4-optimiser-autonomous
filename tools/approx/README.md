@@ -609,6 +609,26 @@ Each side's designs come from `air_designs` (certified Air Designer v0.8) with t
 
 Regressions: the bundle is byte-verified and its own 61 tests pass. The stat mapping is renames only. A matchup equals a direct simulator call (single combat, equal IC, campaign). Swapping sides gives exactly swapped results. A mirror matchup is even. Bad wing sizes, efficiencies, horizons and unsupported missions fail closed. CI runs `--verify air_combat` and a bounded smoke matchup. Planning approximation only, never exactness evidence.
 
+## Naval matchup (`naval_matchup.py`, X037)
+
+```
+python -m tools.approx.designer_bridge --verify naval_combat
+python -m tools.approx.naval_matchup --tag ROM --enemy HUN --date 1936.6.1 --fleet '{"destroyer": 12}'
+    [--enemy-fleet JSON] [--rank 1] [--limit 50] [--max-hulls 1] [--hours 72] [--weather 1.0] [--night 0.0]
+    [--assume-technologies ID ...] [--enemy-assume-technologies ID ...] [--dlc NAME ...] [--format json|text]
+```
+
+Against the expected enemy, naval. The bridge now also verifies `14_Naval_Combat_Simulator_v2.2_SOURCE.txt`: the bundle sha256 must match its row in `PROJECT_SOURCE_MANIFEST.txt`, and every reconstructed file must match its embedded per-file sha256. `naval_combat_simulator.py` and the sibling `naval_formula_engine.py` it imports are loaded unmodified from that reconstruction. `--verify naval_combat` also runs the bundle's own pytest suite there and fails closed unless all 37 tests pass.
+
+A fleet is a composition `{hull: ships}` with hulls from `ship_designs` (destroyer, light_cruiser, heavy_cruiser, battleship, carrier, submarine). For each hull, each side's designs come from `ship_designs` (certified Ship Designer v0.5) with that tag's technologies at the date; the design at `--rank` is used. Stats reach the simulator only through the certified Ship Designer's own naval-combat adapter (`adapt_ship_stat_result` → `to_simulator_ship_stats`), which also checks the simulator source sha256 it is locked to. The certified simulator then runs its 0–72 h timeline (`simulate_battle`, fleet A = yours). The tool recomputes no formula.
+
+- **Design stats and conversion:** `SOURCE_DERIVED`.
+- **Setup:** `APPROXIMATED` and printed: technologies at the date, which design each side builds, fleet compositions (the enemy fleet is a user input, or the labelled default that mirrors yours), duration, weather and night fraction. Side settings are the simulator's neutral defaults.
+- **Outcome metrics:** `APPROXIMATED`: HP lost per side, full-HP ship equivalents, IC-equivalent damage taken and the IC exchange after the battle.
+- **Not applied (`UNRESOLVED`):** AI fleet behaviour, target choice and retreat, doctrines, admirals, MIO and refits, country and idea modifiers, carrier air wings, naval supremacy and geography, and which designs and composition the enemy actually fields. A hull with no buildable design fails closed (exit 2); no substitute hull is used.
+
+Regressions: the bundle is byte-verified and its own 37 tests pass; the designer adapter accepts the imported simulator source. `ship_designs` output is unchanged unless `keep_stat_result` is asked for. A matchup equals a direct `simulate_battle` call. Swapping sides swaps the results. Bad fleets, durations, weather and night values fail closed. CI runs `--verify naval_combat` and a bounded smoke matchup. Planning approximation only, never exactness evidence.
+
 ## Save-state country summary (`save_summary.py`, X028)
 
 ```
