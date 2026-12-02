@@ -1,0 +1,22 @@
+{
+  "run_id": "session_015GHZW1tXvj3nmubzXqAD7y",
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "role": "WORKER",
+  "scheduled_for": "2026-12-02T22:00:00Z",
+  "started_at": "2026-12-02T22:05:45Z",
+  "finished_at": "2026-12-02T22:31:52Z",
+  "duration_seconds": 1567,
+  "ran_over_one_hour": false,
+  "next_hour_boundary": "2026-12-02T23:00:00Z",
+  "overlap_into_next_slot_seconds": 0,
+  "project_start_head": "f3efa13efbe21b96e572300d5a096dee80336722",
+  "project_end_head": "6c92829a49cfb57f3f68a1222428dba9d594bb49",
+  "project_commit": "6c92829a49cfb57f3f68a1222428dba9d594bb49",
+  "project_commits": [
+    "5df6803206f0b5ae6efb7c8ea5ad5df2dda8d09e",
+    "6c92829a49cfb57f3f68a1222428dba9d594bb49"
+  ],
+  "outcome": "PROGRESS_COMMITTED",
+  "ci_state_at_finish": "f3efa13 (start): repository validation PASS, approximation tools PASS. 5df6803 (X050): repository validation PASS, approximation tools FAIL (smoke: worked examples differ). 6c92829 (repair): repository validation PASS, approximation tools PASS.",
+  "notes": "capacity_stop_reason=chain_stops_after_ci_repair; substantive_stages=1; project_commits=2; ci_cycles=2. X050 committed (cursor 62->63); repair regenerated the ROM worked example, no cursor advance. An uncommitted local draft of X051 was prepared while CI ran and is discarded with this session; next run starts X051 from 6c92829. When a change alters force_for_date output, also run python -m tools.approx.examples --check locally."
+}
