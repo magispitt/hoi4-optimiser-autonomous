@@ -1,0 +1,21 @@
+{
+  "run_id": "session_015GHZ_worker_090607",
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "role": "WORKER",
+  "scheduled_for": "2026-12-02T09:00:00Z",
+  "started_at": "2026-12-02T09:05:56Z",
+  "finished_at": "2026-12-02T09:34:31Z",
+  "duration_seconds": 1715,
+  "ran_over_one_hour": false,
+  "next_hour_boundary": "2026-12-02T10:00:00Z",
+  "overlap_into_next_slot_seconds": 0,
+  "project_start_head": "bb41a69e7f81dc17de6c6140471ecd0b8078d13b",
+  "project_end_head": "5064a923fd6dd2d9349c9ddf90887f705b4bf5ef",
+  "project_commit": "5064a923fd6dd2d9349c9ddf90887f705b4bf5ef",
+  "project_commits": [
+    "5064a923fd6dd2d9349c9ddf90887f705b4bf5ef"
+  ],
+  "outcome": "PROGRESS_COMMITTED",
+  "ci_state_at_finish": "bb41a69 (start): repository validation PASS. 5064a92 (X047): repository validation PASS; approximation tools still in_progress (pytest step running since 09:08Z; recent full runs took 25-37 min).",
+  "notes": "capacity_stop_reason=pending_ci_over_15_minutes; substantive_stages=1; project_commits=1; ci_cycles=1. X047 committed (cursor 58->59, receipt runs/20261202T090736Z_x047_front_door.json). X048 (parse cache) was implemented and tested locally (cache + 31 cache tests, 170 tests in affected modules, 72-test subset 51s before vs 7s cold / 1s warm) but NOT committed because X047 approx CI had not finished; the working copy is discarded with the session, so the next run redoes X048 from the queue (cursor 59). Commit trailer used a mistaken session id (planner's) in the X047 message; no history rewrite."
+}
