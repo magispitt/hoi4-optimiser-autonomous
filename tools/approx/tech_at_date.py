@@ -109,7 +109,8 @@ def conditional_start_technologies(zf, files, unresolved_blocks):
     return rows
 
 
-def build_report(zf, tag, date, targets=(), start=DEFAULT_START, slots=None, speed_bonus=None, save_start=None):
+def build_report(zf, tag, date, targets=(), start=DEFAULT_START, slots=None, speed_bonus=None, save_start=None,
+                 rewards=None):
     from tools.approx.country_start import CountryStartError, build_summary
     from tools.approx.tech_path import TechPathError, plan, resolve_slots, start_ideas
     from tools.approx.tech_schedule import ScheduleError, date_to_day, resolve_research_speed, schedule
@@ -162,7 +163,7 @@ def build_report(zf, tag, date, targets=(), start=DEFAULT_START, slots=None, spe
                     save_fallbacks.append(tagged("research slots and research-speed ideas: history files at "
                                                  f"{start}", "APPROXIMATED", "fallback to history files"))
             speed = resolve_research_speed(zf, index, s_ideas, speed_bonus)
-            sch = schedule(index, [r["id"] for r in rep["route"]], granted, n["value"], start, speed)
+            sch = schedule(index, [r["id"] for r in rep["route"]], granted, n["value"], start, speed, rewards)
         except (TechPathError, ScheduleError) as exc:
             raise TechAtDateError(str(exc)) from exc
         upper = {r["id"]: r for r in sch["upper"]["rows"]}
@@ -179,7 +180,8 @@ def build_report(zf, tag, date, targets=(), start=DEFAULT_START, slots=None, spe
                     "research_speed_bonuses": sch["research_speed_bonuses"],
                     "ahead_of_time_penalty": sch["ahead_of_time_penalty"], "calendar": sch["calendar"],
                     "or_choices": rep["or_choices"], "locked_out_by_route": rep["locked_out_by_route"],
-                    "unresolved_conditions": rep["unresolved_conditions"]}
+                    "unresolved_conditions": rep["unresolved_conditions"],
+                    **({k: sch[k] for k in ("focus_reward_uses", "focus_research_slots")} if rewards else {})}
     owned = [t for t in per if per[t]["status"] in ("start", "scheduled")]
     return {
         "schema": SCHEMA,

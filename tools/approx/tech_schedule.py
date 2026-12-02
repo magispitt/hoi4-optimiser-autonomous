@@ -143,8 +143,23 @@ def resolve_research_speed(zf, index, ideas, user_bonus=None):
             "ideas_without_source_row": tagged(sorted(unresolved), "UNRESOLVED") if unresolved else None}
 
 
-def schedule(index, route_ids, granted, slots, start_date, speed=None):
-    """``speed``: optional result of ``resolve_research_speed`` (multiplier applied to progress)."""
+def _matches(bonus, tid, tech):
+    return tid in bonus["technologies"] or bool(set(bonus["categories"]) & set(tech.get("categories", [])))
+
+
+def _speed_at(base, changes, day, floor):
+    s = base + sum(c["sign"] * c["modifiers"].get(SPEED_KEY, 0.0) for c in changes if c["day"] <= day)
+    if floor is not None and s < floor:
+        s = floor
+    if s <= 0:
+        raise ScheduleError(f"research speed multiplier is not positive ({s})")
+    return s
+
+
+def schedule(index, route_ids, granted, slots, start_date, speed=None, rewards=None):
+    """``speed``: optional result of ``resolve_research_speed`` (multiplier applied to progress).
+    ``rewards``: optional focus_apply effects (research_slots, tech_bonuses, idea_changes); see
+    ``focus_apply.SIMPLIFICATIONS``."""
     techs = index["technologies"]
     s = speed["multiplier"]["value"] if speed else 1.0
     factor_t = index["defines"]["BASE_YEAR_AHEAD_PENALTY_FACTOR"]
@@ -157,8 +172,18 @@ def schedule(index, route_ids, granted, slots, start_date, speed=None):
     route = set(route_ids)
     owned = set(granted)
     out = {}
+    floor = index["defines"].get("MIN_RESEARCH_SPEED", {})
+    floor = floor.get("value") if floor.get("status") == "SOURCE_DERIVED" else None
+    r_slots = rewards["research_slots"] if rewards else []
+    r_bonus = rewards["tech_bonuses"] if rewards else []
+    r_ideas = rewards["idea_changes"] if rewards else []
+    bonus_log = {}
     for bound in BOUNDS:
         free = [t0] * slots
+        for g in r_slots:
+            free += [max(t0, g["day"])] * g["amount"]
+        uses = [b["uses"] for b in r_bonus]
+        bonus_log[bound] = []
         done = {}
         rows = []
         for tid in route_ids:
@@ -167,7 +192,6 @@ def schedule(index, route_ids, granted, slots, start_date, speed=None):
             if bd is None:
                 raise ScheduleError(f"base days unresolved for {tid!r}")
             base_days = bd
-            bd = bd / s
             deps = [d for d in t["dependencies"] if isinstance(d, str) and d in route]
             ready = max([t0] + [done[d] for d in deps])
             parents = t["parents"]
@@ -176,9 +200,22 @@ def schedule(index, route_ids, granted, slots, start_date, speed=None):
                 if not pdone:
                     raise ScheduleError(f"no scheduled parent for {tid!r}")
                 ready = max(ready, min(pdone))
-            slot = min(range(slots), key=lambda i: (free[i], i))
+            slot = min(range(len(free)), key=lambda i: (free[i], i))
             earliest = max(ready, free[slot])
             sy = t["start_year"]["value"]
+            s_now = _speed_at(s, r_ideas, earliest, floor) if r_ideas else s
+            usable = [i for i, b in enumerate(r_bonus)
+                      if uses[i] > 0 and b["day"] <= earliest and _matches(b, tid, t)]
+            if usable:
+                pick = max(usable, key=lambda i: (r_bonus[i]["bonus"], r_bonus[i]["ahead_reduction"], -i))
+                uses[pick] -= 1
+                s_now += r_bonus[pick]["bonus"]
+                if sy is not None:
+                    sy -= r_bonus[pick]["ahead_reduction"]
+                    sy = int(sy) if float(sy).is_integer() else sy
+                bonus_log[bound].append({"technology": tid, "bonus": r_bonus[pick]["name"],
+                                         "ref": r_bonus[pick]["ref"]})
+            bd = bd / s_now
             if bound == "lower":
                 start = earliest
                 end = completion_lower(start, bd, sy, factor)
@@ -203,6 +240,10 @@ def schedule(index, route_ids, granted, slots, start_date, speed=None):
         "research_speed": (speed["multiplier"] if speed else
                            tagged(1.0, "APPROXIMATED", "no research-speed modifiers resolved or supplied")),
         "research_speed_contributions": speed["contributions"] if speed else [],
+        **({"focus_reward_uses": tagged(bonus_log, "APPROXIMATED", "focus add_tech_bonus uses (focus_apply)"),
+            "focus_research_slots": tagged(sum(g["amount"] for g in r_slots), "APPROXIMATED",
+                                           "extra slots from focus rewards, each from its completion date")}
+           if rewards else {}),
         "research_speed_bonuses": tagged(
             ["advisors", "tech sharing", "design teams", "conditional or scripted bonuses",
              "focus/idea add_tech_bonus blocks (no focus route in this planner)", "modifiers gained after the start"],

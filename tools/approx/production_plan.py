@@ -192,7 +192,7 @@ def _months_between(start, end):
     return (ye - ys) * 12 + (me - ms) + (1 if de > ds else 0)
 
 
-def factories_series(zf, tag, war_date, policy_args):
+def factories_series(zf, tag, war_date, policy_args, rewards=None):
     """Military factories per day from START up to (not including) war_date."""
     try:
         start_day, war_day = date_to_day(START), date_to_day(war_date)
@@ -215,7 +215,7 @@ def factories_series(zf, tag, war_date, policy_args):
             raise PlanError(f"too many policy arguments: {policy_args}")
         policy = parse_policy(policy_args[0], policy_args[1] if len(policy_args) > 1 else None)
         months = _months_between(START, war_date)
-        plan = build_plan(zf, tag, months, policy, START)
+        plan = build_plan(zf, tag, months, policy, START, rewards=rewards)
     except PlanError as exc:
         raise ProductionPlanError(f"construction_plan: {exc}") from exc
     mil0 = plan["inputs"]["start_military_factories"]["value"]
@@ -225,6 +225,10 @@ def factories_series(zf, tag, war_date, policy_args):
         if ev["type"] == "arms_factory":
             jd = date_to_day(ev["date"]) + 1
             joins[jd] = joins.get(jd, 0) + 1
+    # focus reward factories are available on their grant day
+    for ev in plan.get("focus_reward_log", {}).get("value", []):
+        if ev["type"] == "arms_factory":
+            joins[ev["day"]] = joins.get(ev["day"], 0) + ev["levels"]
     series, mil = [], mil0
     for d in range(start_day, war_day):
         mil += joins.get(d, 0)
@@ -460,7 +464,7 @@ def search_pool_vs_enemy(series, candidates, costs, weights, step, fielded_fn, s
 
 def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_override=None,
                  naval_allocation=None, search=None, apply_modifiers=True, tank_allocation=None, tank_limit=100,
-                 assume=()):
+                 assume=(), rewards=None):
     """``search``: None or {"objective": "weighted_units"|"ic", "candidates": [...], "naval_candidates": [...],
     "weights": {id: value per unit}, "grid_step": float, "top": int} (allocations are then searched)."""
     if search is not None:
@@ -515,7 +519,7 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
     else:
         rate = tagged(efficiency_rate(v["BASE_FACTORY_EFFICIENCY_GAIN"], v["BASE_FACTORY_EFFICIENCY_BALANCE_FACTOR"]),
                       "APPROXIMATED", EFFICIENCY_FORMULA)
-    series, fsrc = factories_series(zf, tag, war_date, list(policy_args))
+    series, fsrc = factories_series(zf, tag, war_date, list(policy_args), rewards)
     if apply_modifiers:
         mods = resolve_production_modifiers(zf, *start_modifier_inputs(zf, tag))
     else:

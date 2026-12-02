@@ -9,8 +9,9 @@ into one dated plan from 1936.1.1 to 1938.12.31. Reads the pinned game files rea
 certified v0.89, frozen designers/simulators, exact owners, evidence or audits, and is never
 exactness evidence.
 
-Interactions between the tracks (focus rewards granting factories, research slots, research
-bonuses, law changes, ...) are not modelled: they are listed as UNRESOLVED.
+Unconditional focus rewards on the route (factories, shared slots, research slots, tech bonuses and
+supported idea modifiers) are applied by ``focus_apply`` (X050) unless ``--no-focus-rewards``; every other
+cross-track interaction is not modelled and is listed as UNRESOLVED.
 
 CLI:
   python -m tools.approx.opening_plan --tag ROM --goal branch:communism \
@@ -23,6 +24,7 @@ import argparse
 import json
 import sys
 
+from tools.approx import focus_apply
 from tools.approx.clausewitz import open_pinned
 from tools.approx.construction_plan import PlanError, build_plan, parse_policy
 from tools.approx.focus_branch import branch_report
@@ -38,7 +40,8 @@ END = "1938.12.31"
 MONTHS = 36
 
 SIMPLIFICATIONS = [
-    "The plan is the union of three independent component plans; no interaction between them is modelled.",
+    "The plan is the union of three component plans; the only interaction modelled is the application of "
+    "unconditional focus rewards (focus_rewards section).",
     "Focus dates = 1936.1.1 + cumulative base days of the focus route (no focus-speed modifiers; one focus "
     "at a time; focuses ending after 1938.12.31 are marked after_horizon).",
     "Research dates come from the X006 slot schedule; both ahead-of-time penalty bounds are reported.",
@@ -47,9 +50,9 @@ SIMPLIFICATIONS = [
 ]
 
 INTERACTIONS_UNRESOLVED = [
-    "focus completion rewards that build or grant factories are not added to the construction track",
-    "focus completion rewards that add research slots or research bonuses are not applied to the research track",
-    "law, idea and political changes caused by focuses are not fed back into consumer goods or construction speed",
+    "conditional, random, scripted and event focus rewards are not applied (see focus_rewards.skipped)",
+    "law and political changes and unsupported idea modifiers caused by focuses are not fed back into consumer "
+    "goods, construction or research",
     "focus prerequisites on technologies or states, and tech prerequisites on focuses, are not cross-checked",
 ]
 
@@ -102,7 +105,7 @@ def _focus_section(zf, tag, goal, tree):
             "total_days": route["total_days"], "locked_out": route["locked_out"]}, unresolved
 
 
-def _research_section(zf, tag, targets, slots):
+def _research_section(zf, tag, targets, slots, rewards=None):
     if not targets:
         return None, []
     try:
@@ -112,7 +115,7 @@ def _research_section(zf, tag, targets, slots):
         if rep["status"] != "ROUTE":
             raise OpeningPlanError(f"research targets: {rep['status']} {rep['xor_conflicts']}")
         n = resolve_slots(index, slots, cslots, cond_slots)
-        sch = schedule(index, [r["id"] for r in rep["route"]], granted, n["value"], START)
+        sch = schedule(index, [r["id"] for r in rep["route"]], granted, n["value"], START, None, rewards)
     except (TechPathError, ScheduleError) as exc:
         raise OpeningPlanError(f"research targets: {exc}") from exc
     horizon = date_to_day(END)
@@ -124,24 +127,30 @@ def _research_section(zf, tag, targets, slots):
     unresolved += [tagged({k: u.get(k) for k in ("line", "conditions", "effects")}, "UNRESOLVED",
                           "conditional set_technology in country history (not granted)") for u in cond]
     return {"targets": targets, "research_slots": n, "heuristic": sch["heuristic"],
-            "lower": sch["lower"], "upper": sch["upper"]}, unresolved
+            "lower": sch["lower"], "upper": sch["upper"],
+            **({k: sch[k] for k in ("focus_reward_uses", "focus_research_slots")} if rewards else {})}, unresolved
 
 
 def build_opening_plan(zf, tag, goal, research_targets=(), policy=None, tree=None, slots=None,
-                       cp_per_factory=None, consumer_goods=None):
+                       cp_per_factory=None, consumer_goods=None, apply_rewards=True):
     tag = tag.strip().upper()
     if not goal:
         raise OpeningPlanError("--goal is required (focus id or branch:<ideology>)")
     policy = policy or parse_policy("civ-first-until", "1937.1.1")
     focus, u_focus = _focus_section(zf, tag, goal, tree)
-    research, u_research = _research_section(zf, tag, list(research_targets), slots)
+    rewards = None
     try:
-        cons = build_plan(zf, tag, MONTHS, policy, START, cp_per_factory, consumer_goods)
+        if apply_rewards:
+            rewards = focus_apply.for_route(zf, tag, focus["steps"]["value"], focus["tree"]["value"], START)
+        effects = rewards["effects"] if rewards else None
+        research, u_research = _research_section(zf, tag, list(research_targets), slots, effects)
+        cons = build_plan(zf, tag, MONTHS, policy, START, cp_per_factory, consumer_goods, rewards=effects)
     except PlanError as exc:
         raise OpeningPlanError(f"construction: {exc}") from exc
     construction = {"policy": cons["policy"], "inputs": cons["inputs"], "monthly": cons["monthly"],
                     "final": cons["final"], "slots_exhausted_on": cons["slots_exhausted_on"],
-                    "simplifications": cons["simplifications"]}
+                    "simplifications": cons["simplifications"],
+                    **({"focus_reward_log": cons["focus_reward_log"]} if rewards else {})}
     unresolved = ([dict(u, track="focus") for u in u_focus] + [dict(u, track="research") for u in u_research]
                   + [dict(u, track="construction") for u in cons["unresolved"]]
                   + [tagged(x, "UNRESOLVED", "cross-track interaction not modelled") | {"track": "interaction"}
@@ -155,6 +164,8 @@ def build_opening_plan(zf, tag, goal, research_targets=(), policy=None, tree=Non
         "focus": focus,
         "research": research,
         "construction": construction,
+        **({"focus_rewards": focus_apply.section(
+            rewards, ["construction"] + (["research"] if research else []))} if rewards else {}),
         "unresolved": unresolved,
     }
 
@@ -191,6 +202,11 @@ def render_markdown(rep):
           "| Month start | Civilian | Military |", "|---|---|---|"]
     for m in c["monthly"]["value"]:
         L.append(f"| {m['date']} | {m['civilian_factories']} | {m['military_factories']} |")
+    if "focus_rewards" in rep:
+        fr = rep["focus_rewards"]
+        L += ["", f"## Focus rewards ({rep['classification']})", ""]
+        L += [f"- {x}" for x in focus_apply.lines(fr)] or ["No extracted rewards on the route."]
+        L += [f"- simplification: {s}" for s in fr["simplifications"]["value"]]
     L += ["", "## Simplifications", ""] + [f"- {s}" for s in rep["simplifications"]["value"]]
     L += [f"- construction: {s}" for s in c["simplifications"]["value"]]
     L += ["", f"## UNRESOLVED ({len(rep['unresolved'])})", ""]
@@ -211,6 +227,8 @@ def render_text(rep):
                  f"{rep['research']['lower']['completion_date']} / {rep['research']['upper']['completion_date']}")
     last = c["monthly"]["value"][-1]
     L.append(f"  factories at {last['date']}: civ {last['civilian_factories']}, mil {last['military_factories']}")
+    if "focus_rewards" in rep:
+        L += [f"  focus reward {x}" for x in focus_apply.lines(rep["focus_rewards"])]
     L.append(f"  UNRESOLVED items: {len(rep['unresolved'])}")
     return "\n".join(L)
 
@@ -225,6 +243,7 @@ def main(argv=None):
     ap.add_argument("--slots", type=int, default=None)
     ap.add_argument("--cp-per-factory", type=float, default=None)
     ap.add_argument("--consumer-goods", type=float, default=None)
+    ap.add_argument("--no-focus-rewards", action="store_true", help="do not apply focus rewards to the plan")
     ap.add_argument("--format", choices=("markdown", "json", "text"), default="markdown")
     ap.add_argument("--zip", default=None)
     a = ap.parse_args(argv)
@@ -235,7 +254,7 @@ def main(argv=None):
                               a.construction_policy[1] if len(a.construction_policy) > 1 else None)
         with open_pinned(a.zip) as zf:
             rep = build_opening_plan(zf, a.tag, a.goal, a.research_targets, policy, a.tree, a.slots,
-                                     a.cp_per_factory, a.consumer_goods)
+                                     a.cp_per_factory, a.consumer_goods, not a.no_focus_rewards)
     except (OpeningPlanError, PlanError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2

@@ -109,13 +109,22 @@ def _choose(policy, day, started):
 
 # ---------------------------------------------------------------- core simulation
 
+def _grant_order(grant):
+    """Position of the reward within its focus ("focus#n" refs keep source order)."""
+    ref = grant.get("ref")
+    return int(ref.rsplit("#", 1)[1]) if ref else 0
+
 def consumer_goods(civ, fraction, min_value, min_percent):
     return min(civ, math.ceil(max(min_value, min_percent * civ, fraction * civ) - 1e-9))
 
 
 def simulate(*, civ, mil, start_day, days, policy, cp_per_factory, line_cap, costs,
-             cg_fraction, cg_min_value, cg_min_percent, slots=None, speed_mult=None):
-    """Pure daily simulation. Returns dict with monthly snapshots and completions."""
+             cg_fraction, cg_min_value, cg_min_percent, slots=None, speed_mult=None, rewards=None):
+    """Pure daily simulation. Returns dict with monthly snapshots and completions.
+
+    ``rewards``: optional focus_apply effects (extra_slots, buildings, idea_changes) applied at the start of
+    their day; reward factories use pooled free shared slots and are reported in ``reward_log``, not in
+    ``completions``."""
     lines = []  # each: {"type", "progress"}
     started = {CIV: 0, MIL: 0}
     completed = {CIV: 0, MIL: 0}
@@ -124,8 +133,40 @@ def simulate(*, civ, mil, start_day, days, policy, cp_per_factory, line_cap, cos
     months = []
     events = []
     slots_exhausted_day = None
+    grants = {}
+    if rewards:
+        for kind in ("extra_slots", "buildings", "idea_changes"):
+            for g in rewards[kind]:
+                grants.setdefault(max(g["day"], start_day), []).append((g["day"], kind, g))
+    speed_mult = dict(speed_mult or {})
+    reward_log = []
     for d in range(days):
         day = start_day + d
+        # source order within a focus: slot grants are listed before the buildings that need them
+        for gday, kind, g in sorted(grants.get(day, []), key=lambda x: (x[0], _grant_order(x[2]))):
+            if kind == "extra_slots":
+                if free_slots is not None:
+                    free_slots += g["amount"]
+            elif kind == "buildings":
+                n = g["level"] if free_slots is None else min(g["level"], free_slots)
+                if free_slots is not None:
+                    free_slots -= n
+                if g["type"] == CIV:
+                    civ += n
+                else:
+                    mil += n
+                reward_log.append({"day": day, "date": day_to_date(day), "type": g["type"], "levels": n,
+                                   "levels_without_free_slot": g["level"] - n, "ref": g["ref"]})
+            else:
+                for key, value in g["modifiers"].items():
+                    m = SPEED_KEY.match(key)
+                    if not m:
+                        continue
+                    for t in (CIV, MIL):
+                        if m.group(1) in (GENERIC_SPEED, t):
+                            speed_mult[t] = round(speed_mult.get(t, 1.0) + g["sign"] * value, 10)
+                            if speed_mult[t] <= 0:
+                                raise PlanError(f"construction-speed multiplier for {t} is not positive")
         civ += pending[CIV]
         mil += pending[MIL]
         pending = {CIV: 0, MIL: 0}
@@ -145,7 +186,7 @@ def simulate(*, civ, mil, start_day, days, policy, cp_per_factory, line_cap, cos
         for ln in lines:
             assigned = min(line_cap, remaining)
             remaining -= assigned
-            ln["progress"] += assigned * cp_per_factory * (speed_mult or {}).get(ln["type"], 1.0)
+            ln["progress"] += assigned * cp_per_factory * speed_mult.get(ln["type"], 1.0)
             if ln["progress"] >= costs[ln["type"]] - 1e-9:
                 done.append(ln)
         for ln in done:
@@ -162,7 +203,8 @@ def simulate(*, civ, mil, start_day, days, policy, cp_per_factory, line_cap, cos
     return {"months": months, "completions": events, "completed": completed,
             "final": {"civilian_factories": civ + pending[CIV], "military_factories": mil + pending[MIL]},
             "slots_exhausted_on": day_to_date(slots_exhausted_day) if slots_exhausted_day is not None else None,
-            "unused_slots": free_slots}
+            "unused_slots": free_slots,
+            **({"reward_log": reward_log} if rewards else {})}
 
 
 # ---------------------------------------------------------------- construction-speed modifiers (X011)
@@ -396,7 +438,7 @@ def economy_law_consumer_goods(zf, law_id):
 
 
 def build_plan(zf, tag, months, policy, start="1936.1.1", cp_per_factory=None, consumer_fraction=None,
-               construction_speed_bonus=None, save_start=None):
+               construction_speed_bonus=None, save_start=None, rewards=None):
     if months <= 0 or months > 240:
         raise PlanError("--months must be in 1..240")
     save_fallbacks = []
@@ -506,7 +548,7 @@ def build_plan(zf, tag, months, policy, start="1936.1.1", cp_per_factory=None, c
                    cp_per_factory=cp["value"], line_cap=line_cap["value"], costs=costs,
                    cg_fraction=cg["value"], cg_min_value=cg_min_value["value"],
                    cg_min_percent=cg_min_percent["value"], slots=slots["value"],
-                   speed_mult=speed["multipliers"])
+                   speed_mult=speed["multipliers"], rewards=rewards)
     return {
         "classification": CLASSIFICATION,
         "exactness_evidence": False,
@@ -539,6 +581,9 @@ def build_plan(zf, tag, months, policy, start="1936.1.1", cp_per_factory=None, c
         "final": tagged(sim["final"], "APPROXIMATED"),
         "slots_exhausted_on": sim["slots_exhausted_on"],
         "unresolved": unresolved,
+        **({"focus_reward_log": tagged(sim["reward_log"], "APPROXIMATED",
+                                       "focus reward factories (focus_apply); not counted in completions")}
+           if rewards else {}),
         **({"save_start": sst.section(save_start, save_fallbacks)} if save_start is not None else {}),
     }
 

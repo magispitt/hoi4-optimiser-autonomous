@@ -124,7 +124,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                  targets=(), assume=(), division_roles=None, tank_roles=None, air_missions=None, ship_hulls=None,
                  top=None, tank_limit=None, division_limit=None, max_support=None, air_limit=None,
                  ship_limit=None, max_hulls=None, grid_step=None, save_start=None, war_date_auto=None,
-                 design_availability=False, user_objective=None, checklist=False):
+                 design_availability=False, user_objective=None, checklist=False, apply_rewards=True):
     from tools.approx import air_designs as ad
     from tools.approx import construction_plan as cp
     from tools.approx import land_force_design as lfd
@@ -177,26 +177,57 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
     if bad:
         raise ForceForDateError(f"unknown air mission / ship hull {bad} (UNRESOLVED)")
     sec = {}
+    rewards, effects, reward_skips = None, None, []
     try:
+        # 0. optional focus route and its unconditional rewards (X050)
+        if goal:
+            from tools.approx.opening_plan import OpeningPlanError, _focus_section
+            try:
+                focus, f_unres = _focus_section(zf, tag, goal, None)
+            except OpeningPlanError as exc:
+                raise ForceForDateError(str(exc)) from exc
+            if apply_rewards:
+                from tools.approx import focus_apply
+                until = date_to_day(war_date)
+                steps = focus["steps"]["value"]
+                if save_start is not None:
+                    reward_skips = [{"focus": s["id"], "date": s["complete"], "kind": "all",
+                                     "reasons": ["SAVE_START_COMPLETED_FOCUSES_NOT_READ"],
+                                     "effect_on_plan": "omitted"} for s in steps]
+                    steps = []
+                else:
+                    reward_skips = [{"focus": s["id"], "date": s["complete"], "kind": "all",
+                                     "reasons": ["NOT_COMPLETED_BEFORE_WAR_DATE"], "effect_on_plan": "omitted"}
+                                    for s in steps if date_to_day(s["complete"]) >= until]
+                    steps = [s for s in steps if date_to_day(s["complete"]) < until]
+                rewards = focus_apply.for_route(zf, tag.strip().upper(), steps, focus["tree"]["value"], start)
+                effects = rewards["effects"] if save_start is None else None
         # 1. construction
         policy = cp.parse_policy(p["construction_policy"][0],
                                  p["construction_policy"][1] if len(p["construction_policy"]) > 1 else None)
         months = _months_between(start, war_date)
         if months < 1:
             raise ForceForDateError(f"--war-date {war_date} is less than one month after the start {start}")
-        sec["construction"] = cp.build_plan(zf, tag, months, policy, start, save_start=save_start)
+        sec["construction"] = cp.build_plan(zf, tag, months, policy, start, save_start=save_start, rewards=effects)
         # 2. technologies at the war date
-        sec["technologies"] = tech_report(zf, tag, war_date, list(targets), start, save_start=save_start)
+        sec["technologies"] = tech_report(zf, tag, war_date, list(targets), start, save_start=save_start,
+                                          rewards=effects)
+        design_assume = list(assume)
+        if effects and targets:
+            # technologies the rewards bring in before the war date are passed to the design stages
+            plain = set(tech_report(zf, tag, war_date, list(targets), start)["technologies"]["value"])
+            design_assume += [t for t in sec["technologies"]["technologies"]["value"]
+                              if t not in plain and t not in design_assume]
         # 3. land
         sec["land"] = lfd.build_report(zf, tag, war_date, tank_roles=p["tank_roles"],
                                        division_roles=p["division_roles"], division_objective=user_objective, top=p["top"],
                                        tank_limit=p["tank_limit"], division_limit=p["division_limit"],
-                                       max_support=p["max_support"], targets=list(targets), assume=list(assume))
+                                       max_support=p["max_support"], targets=list(targets), assume=list(design_assume))
         # 4. air / 5. navy
         sec["air"] = {m: ad.build_report(zf, tag, war_date, m, top=p["top"], limit=p["air_limit"],
-                                         targets=list(targets), assume=list(assume)) for m in p["air_missions"]}
+                                         targets=list(targets), assume=list(design_assume)) for m in p["air_missions"]}
         sec["navy"] = {h: sd.build_report(zf, tag, war_date, h, top=p["top"], limit=p["ship_limit"],
-                                          max_hulls=p["max_hulls"], targets=list(targets), assume=list(assume))
+                                          max_hulls=p["max_hulls"], targets=list(targets), assume=list(design_assume))
                        for h in p["ship_hulls"]}
         # 6. production
         extra = []
@@ -220,16 +251,21 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
             cand_note = tagged({"role": role, "template_id": tpls[0]["template_id"], "candidates": cands},
                                "APPROXIMATED", "candidates are the equipment of the top-ranked template of the first "
                                                "division role; weights 1 per unit unless the objective is ic")
-        sec["production"] = pp.build_report(zf, tag, war_date, alloc, p["construction_policy"], None, None, search)
+        sec["production"] = pp.build_report(zf, tag, war_date, alloc, p["construction_policy"], None, None, search,
+                                              rewards=effects)
         sec["production"]["candidates"] = cand_note
         # 7. focus (optional)
         if goal:
-            from tools.approx.opening_plan import OpeningPlanError, _focus_section
-            try:
-                focus, f_unres = _focus_section(zf, tag, goal, None)
-                sec["focus"] = {**focus, "unresolved": f_unres}
-            except OpeningPlanError as exc:
-                raise ForceForDateError(str(exc)) from exc
+            sec["focus"] = {**focus, "unresolved": f_unres}
+            if rewards is not None:
+                from tools.approx import focus_apply
+                applied_to = [] if effects is None else ["construction", "production"] + (
+                    ["technologies", "land", "air", "navy"] if targets else [])
+                sec["focus"]["rewards"] = focus_apply.section(rewards, applied_to, reward_skips)
+                if sec.get("design_availability") is None and design_availability and effects:
+                    f_unres = f_unres + [tagged("design_availability dates do not include focus rewards",
+                                                "UNRESOLVED")]
+                    sec["focus"]["unresolved"] = f_unres
         # 8. optional: when each recommended design becomes available (X038)
         if design_availability:
             sec["design_availability"] = design_availability_section(zf, tag, sec, list(targets), list(assume),
@@ -389,6 +425,9 @@ def _lines(rep):
     if "focus" in rep:
         f = rep["focus"]
         L.append(("Focus goal", f"{f['goal']} -> target {f['target']} [APPROXIMATED]"))
+        if "rewards" in f:
+            from tools.approx import focus_apply
+            L += [("Focus rewards (PLANNING_APPROXIMATION)", x) for x in focus_apply.lines(f["rewards"])]
     if "checklist" in rep:
         from tools.approx import playalong
         L += [("Dated checklist (PLANNING_APPROXIMATION)", f"{d}: {t}") for d, t in playalong.lines(rep["checklist"])]
@@ -429,6 +468,8 @@ def main(argv=None):
                     help="YYYY.M.D, or 'auto' for the earliest conflict_dates candidate (ESTIMATE)")
     ap.add_argument("--enemy", default=None, help="with --war-date auto: only candidates against this tag")
     ap.add_argument("--goal", default=None, help="focus id or branch:<ideology> (optional focus route)")
+    ap.add_argument("--no-focus-rewards", action="store_true",
+                    help="with --goal: do not apply focus rewards to the plan")
     ap.add_argument("--objective", choices=("weighted_units", "ic"), default=None)
     ap.add_argument("--objective-file", default=None, help="weighted objective/constraints JSON (X043)")
     ap.add_argument("--allocation", default=None, help="JSON {equipment_id: share}; skips the allocation search")
@@ -462,7 +503,8 @@ def main(argv=None):
                                a.research_targets, a.assume_technologies, a.division_roles, a.tank_roles,
                                a.air_missions, a.ship_hulls, a.top, a.tank_limit, a.division_limit, a.max_support,
                                a.air_limit, a.ship_limit, a.max_hulls, a.grid_step, save, auto,
-                               a.design_availability, uobj, a.checklist)
+                               a.design_availability, uobj, a.checklist,
+                               not a.no_focus_rewards)
     except json.JSONDecodeError as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": f"bad JSON: {exc}"}))
         return 2

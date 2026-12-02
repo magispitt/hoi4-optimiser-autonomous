@@ -1,0 +1,68 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-02T22:05:45Z",
+  "run_finished_at": "2026-12-02T22:18:00Z",
+  "starting_commit": "f3efa13efbe21b96e572300d5a096dee80336722",
+  "precommit_head": "f3efa13efbe21b96e572300d5a096dee80336722",
+  "topic": "X050: apply unconditional focus-route rewards to the construction, research and force-for-date plans (PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261202T221800Z_x050_focus_rewards_applied.json",
+    "tools/approx/README.md",
+    "tools/approx/construction_plan.py",
+    "tools/approx/focus_apply.py",
+    "tools/approx/force_for_date.py",
+    "tools/approx/opening_plan.py",
+    "tools/approx/playalong.py",
+    "tools/approx/production_plan.py",
+    "tools/approx/tech_at_date.py",
+    "tools/approx/tech_schedule.py",
+    "tools/approx/tests/ci_shard.py",
+    "tools/approx/tests/test_focus_apply.py"
+  ],
+  "tests": [
+    {
+      "name": "pytest tools/approx/tests/test_focus_apply.py (8 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "pytest of opening_plan, force_for_date, playalong, construction_plan, construction_speed, tech_schedule, tech_at_date, tech_path, research_speed, production_plan, production_plan_search, production_modifiers, save_start, objective, ci_workflow, front_door, examples, cache, design_techs test files (243 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "pytest of field_force, production_land, vs_enemy, focus_rewards, production_check, production_table, construction_check, construction_contributors, conflict_dates test files (78 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "CONTROL_PLANE_OK"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "f3efa13efbe21b96e572300d5a096dee80336722",
+    "status": "PASS",
+    "details": "HOI4 repository validation and HOI4 approximation tools both success for the starting HEAD"
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (read-only)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "tasks[63] X051 war-date sweep, after this commit's exact-SHA CI passes.",
+  "notes": "New tools/approx/focus_apply.py. Only SOURCE_DERIVED rewards applied; applied and skipped rewards listed with dates/reasons. Added a --no-focus-rewards switch to opening_plan and force_for_date for the without-rewards comparison. Default output with --goal now includes the rewards. Tools stay EXPERIMENTAL. Test files not listed above were not run locally (left to exact-SHA CI). Queue cursor 62 -> 63.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZW1tXvj3nmubzXqAD7y",
+    "scheduled_for": "2026-12-02T22:00:00Z",
+    "started_at": "2026-12-02T22:05:45Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-02/session_015GHZW1tXvj3nmubzXqAD7y.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-02/session_015GHZW1tXvj3nmubzXqAD7y.end.json"
+  }
+}

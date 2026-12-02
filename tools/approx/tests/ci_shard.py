@@ -29,6 +29,7 @@ WEIGHTS = {
     "test_division_matchup.py": 9,
     "test_enemy_force.py": 12,
     "test_field_force.py": 15,
+    "test_focus_apply.py": 40,
     "test_focus_branch.py": 8,
     "test_focus_index.py": 1,
     "test_focus_path.py": 1,

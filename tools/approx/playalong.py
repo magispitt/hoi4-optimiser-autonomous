@@ -65,11 +65,20 @@ def _construction(rep):
         out.append(_act(ev["date"], "APPROXIMATED", "construction", f"Expect {'an' if ev['type'][0] in 'aeiou' else 'a'} {ev['type']} to complete",
                         "construction", rep, "APPROXIMATED", {"type": ev["type"]},
                         "completion date from the construction_plan simulation"))
+    for ev in _reward_factories(c):
+        out.append(_act(ev["date"], "APPROXIMATED", "construction",
+                        f"Receive {ev['levels']} {ev['type']} from a focus reward", "construction", rep,
+                        "APPROXIMATED", {"type": ev["type"], "levels": ev["levels"], "focus_ref": ev["ref"]},
+                        "unconditional focus reward on its base-speed completion date (focus_apply)"))
     if c.get("slots_exhausted_on"):
         out.append(_act(c["slots_exhausted_on"], "APPROXIMATED", "construction",
                         "Free building slots are used up; further factories need new slots", "construction", rep,
                         "APPROXIMATED", {}, "construction_plan simulation"))
     return out
+
+
+def _reward_factories(c):
+    return [ev for ev in c.get("focus_reward_log", {}).get("value", []) if ev["levels"] > 0]
 
 
 def _research(rep):
@@ -127,6 +136,12 @@ def _production(rep):
                         "Assign the newly completed military factory to the production lines", "production", rep,
                         "APPROXIMATED", {"shares": shares, "factory_completed": ev["date"]},
                         "production_plan: a factory completed on day d joins the pool on day d + 1"))
+    for ev in _reward_factories(rep["construction"]):
+        if ev["type"] == "arms_factory":
+            out.append(_act(ev["date"], "APPROXIMATED", "production",
+                            "Assign the focus-reward military factories to the production lines", "production", rep,
+                            "APPROXIMATED", {"shares": shares, "levels": ev["levels"]},
+                            "production_plan: reward factories join the pool on their grant day"))
     return out
 
 
