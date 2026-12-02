@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-02T06:06:19Z",
+  "run_finished_at": "2026-12-02T06:06:45Z",
+  "starting_commit": "0b5bf1aa6b14fe00b4c38d6e039942610a14bcbe",
+  "precommit_head": "0b5bf1aa6b14fe00b4c38d6e039942610a14bcbe",
+  "topic": "CI repair: HOI4 approximation tools run on 0b5bf1a was cancelled at the 30-minute job timeout (pytest step took 26 min 4 s; later steps skipped); raise timeout-minutes to 75 so the existing steps can complete",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [".github/workflows/approx-tools.yml", "runs/20261202T060619Z_ci_repair_approx_timeout.json"],
+  "tests": [
+    {"name": "exact-SHA CI for starting HEAD 0b5bf1a: HOI4 repository validation", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "exact-SHA CI for starting HEAD 0b5bf1a: HOI4 approximation tools", "status": "FAIL", "environment": "GitHub Actions", "details": "conclusion cancelled at the 30-minute timeout during 'Production plan smoke run'; steps after it skipped"},
+    {"name": "python tools/validate_control_plane.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)", "details": "CONTROL_PLANE_OK"}
+  ],
+  "tests_not_run": ["no test code changed; no tests removed, skipped or weakened"],
+  "evidence_used": ["GitHub Actions run 46808458474 job step timings"],
+  "regressions": [],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Verify exact-SHA approximation tools CI of this commit passes (the previously skipped steps, including X046 examples check, run for the first time); then tasks[58] X047.",
+  "notes": "Workflow-only repair; cursor unchanged at 58. Follow-up candidate for planner: the pytest step alone is ~26 min and growing; consider splitting or marking slow tests.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "fallback-20261202T060619Z",
+    "scheduled_for": "2026-12-02T06:00:00Z",
+    "started_at": "2026-12-02T06:06:19Z"
+  }
+}
