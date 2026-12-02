@@ -1,0 +1,19 @@
+{
+  "run_id": "fallback-20261202T040549Z",
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "role": "WORKER",
+  "scheduled_for": "2026-12-02T04:00:00Z",
+  "started_at": "2026-12-02T04:05:49Z",
+  "finished_at": "2026-12-02T04:39:30Z",
+  "duration_seconds": 2021,
+  "ran_over_one_hour": false,
+  "next_hour_boundary": "2026-12-02T05:00:00Z",
+  "overlap_into_next_slot_seconds": 0,
+  "project_start_head": "ee72beef20335b080ca0c906a9013456a3b661ec",
+  "project_end_head": "0b5bf1aa6b14fe00b4c38d6e039942610a14bcbe",
+  "project_commit": "0b5bf1aa6b14fe00b4c38d6e039942610a14bcbe",
+  "project_commits": ["0b5bf1aa6b14fe00b4c38d6e039942610a14bcbe"],
+  "outcome": "PROGRESS_COMMITTED",
+  "ci_state_at_finish": "ee72bee (start): repository validation PASS, approximation tools PASS. 0b5bf1a (X046): repository validation PASS; approximation tools still in_progress after ~25 min (previous approx runs took 14+ min; X046 adds a ~100 s regeneration step).",
+  "notes": "X046 worked examples (tools/approx/examples.py, tests/test_examples.py, docs/approx_examples/*, README quick-start, approx-tools CI step; cursor 57->58). Local: 18 focused tests passed (Python 3.13), examples --check EXAMPLES_OK, validate_control_plane CONTROL_PLANE_OK. capacity_stop_reason=ci_pending_and_insufficient_time_for_next_task; substantive_stages=1; project_commits=1; ci_cycles=1. Next worker must verify 0b5bf1a approx CI first, then X047. Observation: approx CI duration keeps growing; consider trimming smoke steps."
+}
