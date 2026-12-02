@@ -84,3 +84,10 @@ def test_cli_list_and_missing_dir_fail_closed(tmp_path, capsys):
     files = {p.name: p.read_text(encoding="utf-8") for p in COMMITTED.iterdir()}
     problems = ex.check(tmp_path / "none", files)
     assert sorted(problems) == sorted(f"missing: {n}" for n in files)
+
+
+@pytest.mark.parametrize("e", ex.EXAMPLES, ids=lambda e: e["name"])
+def test_goal_examples_list_focus_rewards(e):
+    text = (COMMITTED / f"{e['name']}.md").read_text(encoding="utf-8")
+    has_goal = "--goal" in e["args"] and "--no-focus-rewards" not in e["args"]
+    assert ("## Focus rewards (PLANNING_APPROXIMATION)" in text) == has_goal

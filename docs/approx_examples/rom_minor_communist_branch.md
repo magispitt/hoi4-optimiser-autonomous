@@ -44,6 +44,26 @@
 
 - branch:communism -> target ROM_force_abdication [APPROXIMATED]
 
+## Focus rewards (PLANNING_APPROXIMATION)
+
+- skipped 1936.3.12 ROM_institute_royal_dictatorship: add_political_power (EFFECT_NOT_MODELLED)
+- skipped 1936.3.12 ROM_institute_royal_dictatorship: remove_ideas (NO_SUPPORTED_MODIFIER)
+- skipped 1936.5.21 ROM_revise_the_constitution: add_ideas (NO_SUPPORTED_MODIFIER)
+- skipped 1936.6.25 ROM_flexible_foreign_policy: add_ideas (NO_SUPPORTED_MODIFIER)
+- skipped 1936.9.3 ROM_appoint_german_friendly_government: remove_ideas (CONDITIONAL)
+- skipped 1936.9.3 ROM_appoint_german_friendly_government: remove_ideas (CONDITIONAL)
+- skipped 1936.9.3 ROM_appoint_german_friendly_government: swap_ideas (CONDITIONAL)
+- skipped 1936.11.12 ROM_iron_guard: swap_ideas (CONDITIONAL)
+- skipped 1936.11.12 ROM_iron_guard: remove_ideas (CONDITIONAL)
+- skipped 1936.11.12 ROM_iron_guard: add_ideas (CONDITIONAL)
+- skipped 1936.11.12 ROM_iron_guard: remove_ideas (CONDITIONAL)
+- skipped 1936.11.12 ROM_iron_guard: remove_ideas (CONDITIONAL)
+- skipped 1936.11.12 ROM_iron_guard: remove_ideas (CONDITIONAL)
+- skipped 1937.1.21 ROM_force_abdication: swap_ideas (IDEA_NOT_ACTIVE)
+- skipped 1937.1.21 ROM_force_abdication: swap_ideas (NO_SUPPORTED_MODIFIER)
+- skipped 1937.1.21 ROM_force_abdication: remove_ideas (CONDITIONAL)
+- skipped 1937.1.21 ROM_force_abdication: add_timed_idea (NO_SUPPORTED_MODIFIER)
+
 ## Dated checklist (PLANNING_APPROXIMATION)
 
 - 1936.1.1: Put all construction capacity into military factories (arms_factory) [APPROXIMATED; construction: EXPERIMENTAL (final after fix 3/3)]
@@ -95,6 +115,7 @@
 - [focus] {"focus": "ROM_appoint_german_friendly_government", "conditions": ["available", "bypass"]}
 - [focus] {"focus": "ROM_iron_guard", "conditions": ["available", "bypass"]}
 - [focus] {"focus": "ROM_force_abdication", "conditions": ["available", "bypass"]}
+- [focus] design_availability dates do not include focus rewards
 - [design_availability] null
 - [design_availability] null
 - [design_availability] null
