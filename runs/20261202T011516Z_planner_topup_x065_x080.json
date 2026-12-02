@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-02T01:11:25Z",
+  "run_finished_at": "2026-12-02T01:15:16Z",
+  "starting_commit": "bb3dacd2f92dcadff835527c5af869e562c87ca0",
+  "precommit_head": "bb3dacd2f92dcadff835527c5af869e562c87ca0",
+  "topic": "Planner top-up: 16 tasks (X065-X080) inserted before the A013 refill task (22 non-refill tasks remained, below 24)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261202T011516Z_planner_topup_x065_x080.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head CI (HOI4 repository validation, HOI4 approximation tools)",
+      "status": "PASS",
+      "environment": "GitHub Actions",
+      "details": "Runs 46778286153 and 46778286144 for exact SHA bb3dacd completed success."
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "CONTROL_PLANE_OK"
+    },
+    {
+      "name": "queue invariants (cursor 56 unchanged; tasks[0..77] and A013 identical; A013 last; 16 new ids unique; non-queue keys unchanged; JSON formatting preserved)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "receipt JSON Schema validation against RUN_RECEIPT_SCHEMA.json",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "bb3dacd2f92dcadff835527c5af869e562c87ca0",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "All workflow runs for exact starting HEAD bb3dacd completed success."
+  },
+  "evidence_used": [
+    "AUTOMATION_PROVIDER.md: planner order of precedence, top-up rule (<24 non-refill tasks), 12-24 batch size",
+    "ROADMAP.md: Flagship force-for-date pipeline (stage 5 against the expected enemy, stage 6 conflict dates), Usefulness-first ordering rule, Trusted-tool bar (fix budget, one-third balance)",
+    "PRODUCT_GOAL.md required properties 4-6 and success criterion (search producing a dated continuation; long-horizon conquest-style objective)",
+    "tools/approx/README.md trust table and X044 section: naval/air lines not scored vs enemy (UNRESOLVED); enemy estimate assumes top-ranked templates; tech_at_date idle slots not modelled; construction_plan building placement not modelled; air_designs fix 1/3 excess-thrust agility CONTRADICTED; ship_designs fix 1/3 submarine reliability and IC composition CONTRADICTED; country_start if/DLC blocks not applied",
+    "Pinned archive member listing: history/units (610 files), common/ai_templates, common/ai_equipment, common/state_category, common/decisions, map/provinces.bmp, map/definition.csv, map/adjacencies.csv present; CI installs only pytest (.github/workflows/approx-tools.yml)",
+    "HUMAN_ACTION_REQUEST.json HAR-2026-11-30-X014-LAND-GOLDENS: CLOSED_UNRECOVERABLE (cursor task X045 not blocked by an OPEN request)",
+    "Queue X045-X064 objectives (to avoid overlap: playalong checklist X045, objective file X043, sweep X051, branch comparison X057, laws/PP X053, resources X054-X055, doctrine/MIO X062-X063, generalization X064)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker executes X045 (cursor 56): force-for-date dated playalong checklist.",
+  "notes": "Precedence: no pending_owner_reprioritization; tasks[56]=X045 is not blocked (the only human action request is CLOSED_UNRECOVERABLE) and is not a refill task; 22 non-refill tasks remained (<24), so top-up (a2) applies. Inserted 16 tasks before A013; non-refill from cursor now 38. Order (usefulness / effort, after the existing X045-X064 chain): X065 start order of battle from history/units (cheap source read; both own fielding and the enemy estimate currently ignore existing armies/fleets/air wings); X066 AI-file enemy model (replaces the 'enemy fields its top-ranked templates' assumption with the game's own AI preference files); X067-X068 enemy air/naval estimate and vs-enemy scoring of air/naval lines (closes the X044 UNRESOLVED gap in flagship stage 5); X069 state building-slot cap (construction plans currently build without slot limits, overstating late factories); X070 idle research-slot fill (tech at date currently understates research); X071 coalition enemies (common real question); X072 plan-vs-save tracker (owner plays along from saves); X073 air fix 2/3 (overlay for the documented excess-thrust agility rule); X074-X075 province map adjacency, border terrain mix and frontage (replaces the user's single terrain with the real border mix; larger effort, so later); X076 ship fix 2/3 (submarine reliability and IC composition overlay); X077 decisions index and opt-in rewards; X078 country_start fix 2/3 (after X052's fix 1/3); X079 bounded strategy search (product property 4); X080 sequential-war campaign plan (product success criterion: long-horizon conquest-style objective). Fix tasks: X073, X076, X078 = 3/16, within one third. No exactness-track task added: A014/A015 remain queued, and the presence-aware contract item in PROJECT_STATE next_priority could not be scoped evidence-honestly in this run because working/v090/source_provenance already contains a CHAT1 ..._SCHEMA_V3.json and project_chat1_unresolved_v3.py whose relation to that item is not recorded in PROJECT_STATE/OPEN_ISSUES; a later refill should reconcile it. Frozen designers are never modified (overlays only). No existing task, done condition or cursor changed; nothing deleted. FEATURE_TIMELINE.md will catch up on the next planner run (top-up commits stay queue-only).",
+  "automation_execution": {
+    "automation_id": "trig_01WSGzeErnP3qAhNzpWovbt7",
+    "run_id": "session_015GHZVystB6fzJJTFdo1iJJ",
+    "scheduled_for": "2026-12-02T01:00:00Z",
+    "started_at": "2026-12-02T01:11:25Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-02/session_015GHZVystB6fzJJTFdo1iJJ.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-02/session_015GHZVystB6fzJJTFdo1iJJ.end.json"
+  }
+}
