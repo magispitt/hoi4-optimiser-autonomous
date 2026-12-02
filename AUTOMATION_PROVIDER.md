@@ -8,7 +8,7 @@ This file records **which** scheduler runs this repository and the provider-spec
 |---|---|
 | Provider | Claude (Anthropic) — cloud scheduled task, Claude Code environment |
 | Automation ID | `trig_01Nxo12TXL9z1As9xKnfs1bB` (Claude scheduled task "HOI4 optimiser — scheduled atomic task", created 2026-11-29T02:01Z; automatic approval). The server may start minute-00 runs a few minutes late. |
-| Cadence | Worker: every 3 hours at 00, 03, 06, 09, 12, 15, 18 and 21:00, America/Regina (UTC−06:00, no DST) (8 runs a day), each a CI-gated chain of up to 3 tasks. Planner: 02:00, 10:00 and 20:00. Paced 2026-12-02 from observed usage (60% weekly at Wed 00:22; about 16.5% a day at the 2-hourly cadence; weekly reset Friday 21:00). |
+| Cadence | Worker: every 4 hours at 00, 04, 08, 12, 16 and 20:00, America/Regina (UTC−06:00, no DST) (6 runs a day), each a CI-gated chain of up to 3 tasks (CI wait limit 25 minutes). Planner: 02:00, 10:00 and 18:00. Paced 2026-12-02 (65% weekly at Wed 11:46; weekly reset Friday 21:00): fewer, longer runs spread the per-run overhead over more tasks. |
 | Active since | 2026-11-28 (owner-authorized migration) |
 | Single scheduler | Exactly one scheduler may run this repository. The former ChatGPT automation `6b02613f21c08191b64c708d0b108b97` is paused and must stay off while another provider is active. |
 

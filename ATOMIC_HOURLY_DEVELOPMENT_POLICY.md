@@ -75,7 +75,7 @@ Up to **three** queued tasks may be completed in one invocation, as a chain:
 2. Before starting the next task, poll exact-SHA GitHub Actions for **your own last commit** until every applicable workflow has completed. While waiting, read-only preparation for the next task is allowed.
    - **All PASS:** start `tasks[cursor]` as the next link, under the same rules. Re-read the remote branch head immediately before each commit; it must equal your last commit (expected-HEAD lease). Otherwise stop with `CONCURRENCY_ABORT`.
    - **Any FAIL:** the next link (if the chain still has room) is one atomic CI repair of that commit, with no cursor advance. After that, the chain stops.
-   - **Still pending after 15 minutes:** stop; the next run checks it.
+   - **Still pending after 25 minutes** (raised from 15 by owner decision 2026-12-02, because the approximation-tools CI takes 16–17 minutes): stop; the next run checks it.
 3. The chain also stops:
    - after three project commits, repairs included;
    - when `tasks[cursor]` is a queue-refill task (left to the planner, see `AUTOMATION_PROVIDER.md`);

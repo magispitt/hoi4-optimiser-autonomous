@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-02T17:46:52Z",
+  "run_finished_at": "2026-12-02T17:47:18Z",
+  "starting_commit": "f1a7a8fa2b2792851f5a5974fc3c572a6ce08cca",
+  "precommit_head": "f1a7a8fa2b2792851f5a5974fc3c572a6ce08cca",
+  "topic": "Control plane: CI wait 25 min, worker every 4 h, planner 02/10/18; insert X081 CI speed-up",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "ATOMIC_HOURLY_DEVELOPMENT_POLICY.md",
+    "AUTOMATION_PROVIDER.md",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "SCHEDULED_AUTOMATION_PROMPT.txt",
+    "runs/20261202T174718Z_ci_wait_cadence_x081.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head HOI4 repository validation",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "tools/validate_control_plane.py; queue JSON parse",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "f1a7a8fa2b2792851f5a5974fc3c572a6ce08cca",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation success for exact starting HEAD (planner docs commit)."
+  },
+  "evidence_used": [
+    "automation-telemetry END 2026-12-02: three worker runs stopped with capacity_stop_reason=pending_ci_over_15_minutes",
+    "GitHub Actions durations: approx-tools 16-17 min after X048 (was 32-38)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker 12:00: X081 (CI speed-up) then X050.",
+  "notes": "Owner decision in chat (usage 65% at Wed 11:46). No test removed; the CI wait rule only changes how long a run waits before stopping. Cursor 61 now points at inserted X081.",
+  "automation_execution": {
+    "automation_id": "owner-session",
+    "run_id": "fallback-20261202T174652Z",
+    "scheduled_for": null,
+    "started_at": "2026-12-02T17:46:52Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-02/fallback-20261202T174652Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-02/fallback-20261202T174652Z.end.json"
+  }
+}

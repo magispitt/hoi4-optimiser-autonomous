@@ -827,6 +827,19 @@
       "done_when": "Module, CLI, README section and regressions (for at least two tags with different trees, a hand-checked focus's rewards match the source text; conditional rewards listed UNRESOLVED; unknown focus exits 2) are committed with approx-tools CI passing; queue cursor advances by exactly one."
     },
     {
+      "id": "X081",
+      "title": "CI speed-up: run the approximation-tools tests as parallel jobs",
+      "track": "approximation (infrastructure)",
+      "objective": "Cut the wall-clock time of .github/workflows/approx-tools.yml (currently 16-17 minutes per push) to under 10 minutes by splitting its existing steps into parallel jobs (for example a matrix by tool family), sharing the X048 parse cache between jobs (actions/cache keyed by the pinned archive and parser hash). Every existing step and test must still run on every push; none skipped, filtered by path, or weakened.",
+      "constraints": [
+        "No test removed, skipped, marked xfail or made conditional on changed paths.",
+        "The required-check names the worker policies rely on must remain derivable; update AUTOMATION_PROVIDER.md if workflow or job names change.",
+        "Python version unchanged (3.11)."
+      ],
+      "done_when": "Workflow change committed; on the commit's own push, every original step runs and passes across the parallel jobs, and the workflow wall-clock (first job start to last job end) is under 10 minutes, recorded in the receipt with the run URL; queue cursor advances by one.",
+      "owner_inserted": "2026-12-02 owner decision (chat): placed at the cursor to restore multi-task worker chains."
+    },
+    {
       "id": "X050",
       "track": "APPROXIMATION",
       "title": "Focus rewards (2/2): feed focus-route rewards into the construction and research plans",
