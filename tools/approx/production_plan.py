@@ -41,6 +41,8 @@ from tools.approx.tech_schedule import ScheduleError, date_to_day, day_to_date
 CLASSIFICATION = "PLANNING_APPROXIMATION"
 SCHEMA = "production_plan/1"
 START = "1936.1.1"
+LAND_UNRESOLVED_NOTE = ("naval/air lines not scored against the enemy; land values EXPERIMENTAL (Land goldens "
+                        "unrecoverable)")
 
 EFFICIENCY_FORMULA = (
     "daily efficiency gain (fraction) = NProduction.BASE_FACTORY_EFFICIENCY_GAIN x "
@@ -430,6 +432,32 @@ def search_pool(series, candidates, costs, objective, weights, step, top, share_
     return evals, len(grid)
 
 
+def search_pool_vs_enemy(series, candidates, costs, weights, step, fielded_fn, scorer, share_cap=None, **sim):
+    """X044: grid search scored by the fielded force against the enemy estimate.
+
+    Evaluation key per split: ``(cell score, net loss-fraction exchange)`` from ``scorer`` for the divisions
+    ``fielded_fn(results)`` it fields, then the X024 weighted-units objective, then the share vector (descending in
+    candidate order). Returns (evals, grid points); each eval is ``(score tuple, objective, alloc, fielded)``."""
+    grid = grid_allocations(sorted(candidates), step)
+    if share_cap is not None:
+        grid = [g for g in grid if max(g.values()) <= share_cap + 1e-9]
+        if not grid:
+            raise ProductionPlanError(f"share cap {share_cap} leaves no feasible allocation of {len(candidates)} "
+                                      f"line(s) at grid step {step}")
+    if len(grid) > MAX_GRID_POINTS:
+        raise ProductionPlanError(f"grid has {len(grid)} points > {MAX_GRID_POINTS}; use fewer candidates or a "
+                                  "coarser --grid-step")
+    evals = []
+    for alloc in grid:
+        res, _ = simulate_lines(series, alloc, costs, **sim)
+        obj = objective_value(res, costs, "weighted_units", weights)
+        fielded = None if scorer.enemy_divisions == 0 else fielded_fn(res)
+        evals.append((scorer.score(fielded), obj, alloc, fielded))
+    evals.sort(key=lambda e: (-round(e[0][0], 9), -round(e[0][1], 6), -round(e[1], 9),
+                              [-e[2][c] for c in sorted(e[2])]))
+    return evals, len(grid)
+
+
 def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_override=None,
                  naval_allocation=None, search=None, apply_modifiers=True, tank_allocation=None, tank_limit=100,
                  assume=()):
@@ -439,8 +467,13 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
         mil_c, nav_c = list(search.get("candidates") or []), list(search.get("naval_candidates") or [])
         if not mil_c and not nav_c:
             raise ProductionPlanError("--optimise needs --candidates and/or --naval-candidates")
-        if search.get("objective") not in ("weighted_units", "ic"):
-            raise ProductionPlanError(f"unknown objective {search.get('objective')!r} (weighted_units | ic)")
+        if search.get("objective") not in ("weighted_units", "ic", "vs-enemy"):
+            raise ProductionPlanError(f"unknown objective {search.get('objective')!r} (weighted_units | ic | "
+                                      "vs-enemy)")
+        if search["objective"] == "vs-enemy" and not mil_c:
+            raise ProductionPlanError("--optimise vs-enemy needs --candidates (military lines)")
+        if search["objective"] == "vs-enemy" and search.get("vs_enemy") is None:
+            raise ProductionPlanError("--optimise vs-enemy needs an enemy scorer (CLI: --enemy and --field)")
         allocation = {c: 1.0 / len(mil_c) for c in mil_c} if mil_c else None
         if nav_c:
             nc = search.get("naval_costs") or {}
@@ -521,12 +554,42 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
                 raise ProductionPlanError(f"weight for {k} must be a finite number")
         step, top = float(search.get("grid_step", 0.1)), int(search.get("top", 3))
         pools, best = {}, {}
+        vs = search.get("vs_enemy") if objective == "vs-enemy" else None
         for name, cands, cst, ser, sim in (("military", list(alloc), costs, series, mil_sim),
                                            ("naval", list(nav_alloc), nav_costs, nav_series, nav_sim)):
             if not cands:
                 continue
             cap = (search.get("share_caps") or {}).get(name)
-            evals, n = search_pool(ser, cands, cst, objective, weights, step, top, share_cap=cap, **sim)
+            if vs is not None and name == "military":
+                scorer, tpl = vs["scorer"], vs.get("template")
+                pre, fielded_fn = None, None
+                if scorer.enemy_divisions != 0:
+                    from tools.approx.manpower_check import ManpowerCheckError, manpower_limit, read_units, template_needs
+                    try:
+                        needs = template_needs(tpl, read_units(zf))
+                        pre = (needs, manpower_limit(zf, tag, needs["manpower"]["value"]))
+                    except ManpowerCheckError as exc:
+                        raise ProductionPlanError(str(exc)) from None
+
+                    def fielded_fn(res, tpl=tpl, pre=pre):
+                        lines = [{"equipment": e, "units": {"value": None if r["units"] is None
+                                                            else math.floor(r["units"] + 1e-9)}}
+                                 for e, r in res.items()]
+                        f = field_force(zf, tag, {"lines": lines}, tpl, rows, pre)["divisions_fielded"]["value"]
+                        return f
+                vevals, n = search_pool_vs_enemy(ser, cands, cst, weights, step, fielded_fn, scorer, share_cap=cap,
+                                                 **sim)
+                best[name] = vevals[0][2]
+
+                def vrow(e):
+                    return {"allocation": e[2], "objective": round(e[0][0], 6),
+                            "net_loss_fraction_exchange": round(e[0][1], 6), "units_objective": round(e[1], 6),
+                            "divisions_fielded": e[3]}
+                pools[name] = {"grid_points": n, "best": vrow(vevals[0]),
+                               "alternatives": [vrow(e) for e in vevals[1:1 + top]]}
+                continue
+            pool_obj = "weighted_units" if objective == "vs-enemy" else objective
+            evals, n = search_pool(ser, cands, cst, pool_obj, weights, step, top, share_cap=cap, **sim)
             best[name] = evals[0][1]
             pools[name] = {"grid_points": n,
                            "best": {"allocation": evals[0][1], "objective": round(evals[0][0], 6)},
@@ -534,8 +597,11 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
         alloc, nav_alloc = best.get("military", {}), best.get("naval", {})
         search_out = tagged({"objective": objective, "weights": weights, "grid_step": step, "pools": pools,
                              "share_caps": search.get("share_caps") or None,
-                             "user_objective": search.get("user_objective")},
-                            "APPROXIMATED", "user-chosen objective over a bounded grid; no combat claim")
+                             "user_objective": search.get("user_objective"),
+                             "vs_enemy": vs["scorer"].describe() if vs is not None else None},
+                            "APPROXIMATED", "user-chosen objective over a bounded grid; no combat claim"
+                            if vs is None else "split scored by the fielded force against the enemy estimate "
+                            "(X044); the simulator output is APPROXIMATED, not a combat-effectiveness claim")
     res, max_unassigned = simulate_lines(series, alloc, costs, **mil_sim) if alloc else ({}, 0.0)
     nav_res, nav_unassigned = simulate_lines(nav_series, nav_alloc, nav_costs, **nav_sim) if nav_alloc else ({}, 0.0)
     lines = []
@@ -550,17 +616,20 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
     return rep
 
 
-def field_force(zf, tag, rep, template_data, rows=None):
+def field_force(zf, tag, rep, template_data, rows=None, pre=None):
     """X035: divisions of a count template equipped from the planned production and supported by manpower.
 
     Equipment produced per archetype = sum of whole units of the plan's lines whose equipment is that archetype
     or one of its variants (``archetype`` field of the compiled equipment rows). Stockpiles are not counted."""
     from tools.approx.manpower_check import ManpowerCheckError, manpower_limit, read_units, template_needs
-    try:
-        needs = template_needs(template_data, read_units(zf))
-        lim = manpower_limit(zf, tag, needs["manpower"]["value"])
-    except ManpowerCheckError as exc:
-        raise ProductionPlanError(str(exc)) from None
+    if pre is not None:  # X044: (needs, manpower limit) computed once for a whole search
+        needs, lim = pre
+    else:
+        try:
+            needs = template_needs(template_data, read_units(zf))
+            lim = manpower_limit(zf, tag, needs["manpower"]["value"])
+        except ManpowerCheckError as exc:
+            raise ProductionPlanError(str(exc)) from None
     if rows is None:
         from tools.approx.designer_bridge import load_compiled
         from tools.approx.production_table import equipment_rows
@@ -710,11 +779,20 @@ def render_text(rep):
         L.append(f"  search [APPROXIMATED]: objective {sv['objective']}, grid step {sv['grid_step']}")
         if sv.get("share_caps"):
             L.append(f"    user share caps (X043): {sv['share_caps']}")
+        if sv.get("vs_enemy"):
+            ve = sv["vs_enemy"]
+            L.append(f"    vs-enemy [APPROXIMATED]: {ve['enemy']} on {ve.get('terrain')}, enemy divisions "
+                     f"{ve['enemy_divisions']}, {ve['distinct_battles_simulated']} distinct battle(s) simulated; "
+                     f"score (cell score, net loss-fraction exchange); {LAND_UNRESOLVED_NOTE}")
         for pool, pr in sv["pools"].items():
             L.append(f"    {pool}: {pr['grid_points']} grid points; best {pr['best']['allocation']} "
                      f"-> {pr['best']['objective']}")
+            if "divisions_fielded" in pr["best"]:
+                L.append(f"      fields {pr['best']['divisions_fielded']} division(s); net loss-fraction exchange "
+                         f"{pr['best']['net_loss_fraction_exchange']}; units objective {pr['best']['units_objective']}")
             for alt in pr["alternatives"]:
-                L.append(f"      alternative {alt['allocation']} -> {alt['objective']}")
+                L.append(f"      alternative {alt['allocation']} -> {alt['objective']}"
+                         + (f" (fields {alt['divisions_fielded']})" if "divisions_fielded" in alt else ""))
     L.append("  simplifications:")
     L += [f"    - {s}" for s in rep["simplifications"]["value"]]
     if rep.get("tank_designs"):
@@ -753,8 +831,19 @@ def main(argv=None):
     ap.add_argument("--assume-technologies", nargs="*", default=[], help="added to the war-date tech set for tanks")
     ap.add_argument("--naval-allocation", default=None,
                     help='JSON object or file: {equipment_id: share} or {key: {"share": s, "build_cost_ic": ic}}')
-    ap.add_argument("--optimise", choices=("weighted_units", "ic"), default=None,
-                    help="search allocations over --candidates / --naval-candidates")
+    ap.add_argument("--optimise", choices=("weighted_units", "ic", "vs-enemy"), default=None,
+                    help="search allocations over --candidates / --naval-candidates; vs-enemy (X044) scores each "
+                         "split's fielded force (needs --field) against --enemy")
+    ap.add_argument("--enemy", default=None, help="enemy tag for --optimise vs-enemy")
+    ap.add_argument("--enemy-template", default=None,
+                    help="enemy count/full template (file or example) instead of the enemy's top land_force_design one")
+    ap.add_argument("--enemy-divisions", type=int, default=None,
+                    help="enemy divisions (default: as many as fit the terrain width; 0 = empty enemy, X024 objective)")
+    ap.add_argument("--terrain", default="plains", help="terrain of the vs-enemy battle")
+    ap.add_argument("--attacker", choices=("mine", "enemy"), default="mine")
+    ap.add_argument("--engine", choices=("expected", "stochastic"), default="expected")
+    ap.add_argument("--runs", type=int, default=50, help="stochastic runs per battle (vs-enemy)")
+    ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--candidates", nargs="*", default=[], help="military equipment ids for --optimise")
     ap.add_argument("--naval-candidates", nargs="*", default=[], help="naval equipment ids for --optimise")
     ap.add_argument("--naval-costs", default=None,
@@ -776,9 +865,12 @@ def main(argv=None):
     a = ap.parse_args(argv)
     from tools.approx.designer_bridge import DesignerBridgeError
     from tools.approx.division_eval import DivisionEvalError, load_template_arg
+    from tools.approx.vs_enemy import VsEnemyError
     try:
         with open_pinned(a.zip) as zf:
             search, naval = None, a.naval_allocation
+            if a.optimise != "vs-enemy" and (a.enemy or a.enemy_template or a.enemy_divisions is not None):
+                raise ProductionPlanError("--enemy, --enemy-template and --enemy-divisions need --optimise vs-enemy")
             if a.optimise:
                 weights = json.loads(a.weights) if a.weights else {}
                 extra = {}
@@ -790,6 +882,22 @@ def main(argv=None):
                     extra = {"share_caps": {k: c for k, c in (("military", uo.share_cap("military")),
                                                               ("naval", uo.share_cap("naval"))) if c is not None},
                              "user_objective": uo.describe()}
+                if a.optimise == "vs-enemy":
+                    from tools.approx import vs_enemy
+                    tpl = load_template_arg(a.field) if a.field else None
+                    if a.enemy_divisions == 0:
+                        scorer = vs_enemy.empty_scorer()
+                    else:
+                        if tpl is None:
+                            raise ProductionPlanError("--optimise vs-enemy needs --field TEMPLATE")
+                        if not a.enemy:
+                            raise ProductionPlanError("--optimise vs-enemy needs --enemy TAG (or --enemy-divisions 0)")
+                        scorer = vs_enemy.build_scorer(
+                            zf, a.tag, a.enemy, a.war_date, tpl,
+                            load_template_arg(a.enemy_template) if a.enemy_template else None,
+                            terrain=a.terrain, attacker=a.attacker, enemy_divisions=a.enemy_divisions,
+                            engine=a.engine, runs=a.runs, seed=a.seed, assume=a.assume_technologies)
+                    extra = {**extra, "vs_enemy": {"scorer": scorer, "template": tpl}}
                 search = {**extra, "objective": a.optimise, "candidates": a.candidates,
                           "naval_candidates": a.naval_candidates, "weights": weights,
                           "grid_step": a.grid_step, "top": a.top}
@@ -811,7 +919,7 @@ def main(argv=None):
     except json.JSONDecodeError as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": f"bad JSON: {exc}"}))
         return 2
-    except (ProductionPlanError, DesignerBridgeError, ObjectiveError) as exc:
+    except (ProductionPlanError, DesignerBridgeError, ObjectiveError, VsEnemyError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2
     print(json.dumps(rep, indent=1) if a.format == "json" else render_text(rep))

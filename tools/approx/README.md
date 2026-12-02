@@ -508,6 +508,21 @@ python -m tools.approx.production_plan --tag ROM --war-date 1939.9.1 --optimise 
 - **Search (`--optimise`):** every share vector over the candidates on a grid of `--grid-step` (shares sum to 1; at most 5000 points per pool, otherwise fail closed) is simulated, and the best split and the next `--top` alternatives are reported. Military factories and dockyards are searched independently, which is exact for these objectives because they are additive over lines. Objectives are user-chosen and `APPROXIMATED`: `weighted_units` (Σ weight × whole units, weight 1 by default) or `ic` (IC produced). Ties are broken deterministically (most share on the alphabetically first candidate). No combat claim is made.
 - A one-candidate search reduces to the part 1 output for that equipment at share 1.
 
+### Opponent-aware split (`--optimise vs-enemy`, `vs_enemy.py`, X044)
+
+```
+python -m tools.approx.production_plan --tag ROM --war-date 1939.9.1 --optimise vs-enemy --enemy GER \
+    --candidates infantry_equipment_1 artillery_equipment_1 --field infantry_10 [--enemy-template infantry_9_1] \
+    [--enemy-divisions N] [--terrain plains] [--attacker mine|enemy] [--engine expected|stochastic] [--runs 50] \
+    [--grid-step 0.1] [--top 3] [--objective-file F]
+```
+
+- **What is scored:** each military split on the X024 grid is simulated, the divisions it fields (X035 `--field` template, min of equipment and manpower limits) are fought against the enemy estimate by the X026/X032 matchup core (certified Land Designer v0.14, Designer Combat Adapter v1.0, Land Combat Simulator v2.9; nothing recomputed). The best split and `--top` alternatives are reported with their fielded divisions.
+- **Score (`APPROXIMATED`, deterministic):** lexicographic `(cell score, net loss-fraction exchange)`, then the X024 weighted-units objective (weights from `--weights` / `--objective-file`), then the share vector. Cell score as in X032 (expected engine +1 / -1 / 0; stochastic P(win) - P(enemy win)); the exchange is enemy manpower lost / enemy starting manpower minus yours, so it only separates splits that tie on the coarse cell score. A split fielding no division scores `(-1, 0)`.
+- **Enemy estimate (`APPROXIMATED`):** `--enemy-template` (your choice) or the enemy's top `land_force_design` template accepted by the certified adapter (the X032 assumption: same research targets, its own best template; AI behaviour `UNRESOLVED`). Enemy divisions: `--enemy-divisions` or as many as fit the terrain's base combat width. Your fielded divisions are capped at 100 per battle; at most 150 distinct fielded counts are simulated per search (otherwise fail closed). The battle setup is the neutral X026 one (no generals, doctrine, air, supply or entrenchment).
+- **Empty enemy:** `--enemy-divisions 0` makes the matchup term constant, so the result is exactly the X024 `weighted_units` search (no `--enemy` or `--field` needed).
+- **Not scored (`UNRESOLVED`):** naval (X036) and air (X037) lines are not scored against the enemy; naval candidates in the same search use the plain weighted-units objective. Enemy production, stockpiles and existing divisions are not modelled. Land-derived values stay **EXPERIMENTAL** (Land Designer goldens unrecoverable, HAR-2026-11-30-X014-LAND-GOLDENS, CLOSED_UNRECOVERABLE). Never exactness evidence.
+
 ### Land lines (X034)
 
 ```

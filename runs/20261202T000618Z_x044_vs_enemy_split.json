@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-02T00:06:18Z",
+  "run_finished_at": "2026-12-02T00:25:00Z",
+  "starting_commit": "d064229814fdfb2f9690ad4edbeb3560cf7b50c2",
+  "precommit_head": "d064229814fdfb2f9690ad4edbeb3560cf7b50c2",
+  "topic": "X044: opponent-aware production split - production_plan --optimise vs-enemy scores each split's fielded force against an enemy estimate through the X026/X032 matchup core (PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "tools/approx/vs_enemy.py",
+    "tools/approx/production_plan.py",
+    "tools/approx/tests/test_vs_enemy.py",
+    "tools/approx/README.md",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261202T000618Z_x044_vs_enemy_split.json"
+  ],
+  "tests": [
+    {
+      "name": "exact-SHA CI for starting HEAD d064229: HOI4 repository validation, HOI4 approximation tools",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "pytest tools/approx/tests -k 'production or objective or vs_enemy or field_force or force_for_date' (109 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python -m tools.approx.production_plan --optimise vs-enemy ROM vs GER smoke (exit 0)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "tests_not_run": [
+    "full tools/approx/tests suite locally (left to exact-SHA CI)"
+  ],
+  "ci_observation": {
+    "checked_head": "d064229814fdfb2f9690ad4edbeb3560cf7b50c2",
+    "status": "PASS",
+    "details": "Both workflows success for the starting HEAD. Exact-SHA CI of this commit pending at write time."
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (read-only) through existing tools; certified Land Designer bridge for template stats"
+  ],
+  "regressions": [
+    "best split no worse than every evaluated grid point under the vs-enemy key (cell score, loss-fraction exchange)",
+    "--enemy-divisions 0 reduces to the X024 weighted_units search (same allocation order and lines)",
+    "deterministic ties independent of candidate order; battles cached per fielded count, bounded; zero fielded divisions scores (-1,0)",
+    "fail-closed CLI: missing --field, missing --enemy, --enemy without vs-enemy",
+    "bounded CLI smoke (ROM vs GER, 3 grid points) deterministic across runs"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "tasks[56] X045: force-for-date v1 dated playalong checklist.",
+  "notes": "Land-derived values remain EXPERIMENTAL (Land goldens unrecoverable). Scope limit: naval (X036) and air (X037) lines are NOT scored against the enemy in this task; they use the plain weighted-units objective and the output lists this as UNRESOLVED. Nothing written to certified v0.89, frozen designers, evidence or audits; country-general. Queue cursor 55 -> 56.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "fallback-20261202T000618Z",
+    "scheduled_for": "2026-12-02T00:00:00Z",
+    "started_at": "2026-12-02T00:06:18Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-02/fallback-20261202T000618Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-02/fallback-20261202T000618Z.end.json"
+  }
+}
