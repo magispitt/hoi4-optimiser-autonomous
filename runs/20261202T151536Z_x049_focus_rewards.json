@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-02T15:10:48Z",
+  "run_finished_at": "2026-12-02T15:15:36Z",
+  "starting_commit": "77bde386cb39ad6b4e328c17bef66bf677b58585",
+  "precommit_head": "77bde386cb39ad6b4e328c17bef66bf677b58585",
+  "topic": "X049: source-derived focus rewards per focus (PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "tools/approx/focus_rewards.py",
+    "tools/approx/tests/test_focus_rewards.py",
+    "tools/approx/__main__.py",
+    "tools/approx/README.md",
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261202T151536Z_x049_focus_rewards.json"
+  ],
+  "tests": [
+    {
+      "name": "exact-SHA CI for starting HEAD 77bde38: HOI4 repository validation and HOI4 approximation tools",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "pytest test_focus_rewards.py, test_front_door.py, test_cache.py, test_focus*.py (105 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python -m tools.approx.examples --check",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "tests_not_run": [
+    "full tools/approx/tests suite locally (left to exact-SHA CI)"
+  ],
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (read-only)"
+  ],
+  "regressions": [
+    "hand-checked ROM tech bonus, research slot and swap_ideas match source lines",
+    "ROM and GER conditional / random-state rewards UNRESOLVED with condition text",
+    "synthetic scope and value cases fail closed",
+    "unknown focus exits 2"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "tasks[61] X050 focus rewards (2/2).",
+  "notes": "Whitelist of unconditional wrappers: completion_reward, hidden_effect, ROOT, requested tag, literal state id. Literal-state ownership at completion is not checked. --route-from in the task text is implemented as --target/--tree (focus_path arguments). Queue cursor 60 -> 61.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVxfH86YGihGj7gMAAU",
+    "scheduled_for": "2026-12-02T15:00:00Z",
+    "started_at": "2026-12-02T15:10:48Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-02/session_015GHZVxfH86YGihGj7gMAAU.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-02/session_015GHZVxfH86YGihGj7gMAAU.end.json"
+  }
+}

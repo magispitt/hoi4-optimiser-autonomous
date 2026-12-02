@@ -16,6 +16,7 @@ A tool is `TRUSTED` only when it has been checked against a real reference, has 
 |---|---|---|---|
 | `focus_index` | EXPERIMENTAL | none yet | Tree selection is lexical; `available` / `bypass` / `allow_branch` and weights are not evaluated. |
 | `focus_path` | EXPERIMENTAL | none yet | Greedy OR-group choice; base days only, no focus-speed modifiers; conditions UNRESOLVED. |
+| `focus_rewards` | EXPERIMENTAL | none yet | Lexical extraction of selected effect kinds only; conditional, random, scoped and scripted effects UNRESOLVED; focus `available`/`bypass` and events not evaluated. |
 | `focus_branch` | EXPERIMENTAL | none yet | Ideology effects matched lexically; conditional and scripted effects not followed. |
 | `country_start` | EXPERIMENTAL | none yet | `if` / DLC blocks and country-scope blocks not applied; default laws APPROXIMATED; transfers by effects not followed. |
 | `tech_index` / `tech_path` | EXPERIMENTAL | none yet | Parent OR-choice greedy; base days without research-speed modifiers; `allow` UNRESOLVED. |
@@ -97,6 +98,22 @@ Tree selection is lexical only. A tree is a candidate for a tag when its `countr
 Malformed or unparseable files are reported in `malformed_files`, never silently skipped. In 1.19.2, `TSR_lingguang_incident_joint_branch.txt` has an extra closing brace.
 
 Tokenising reuses `working/v090/source_provenance/source_semantic_candidates.py` by import, unmodified. `clausewitz.py` protects quoted strings and builds the nested structure.
+
+## Focus rewards (`focus_rewards.py`, X049)
+
+```
+python -m tools.approx.focus_rewards --tag ROM                                  # every focus of the matched tree
+python -m tools.approx.focus_rewards --tag ROM --focus ROM_civil_works --format json
+python -m tools.approx.focus_rewards --tag ROM --target ROM_join_comintern      # focus_path route, with days
+```
+
+PLANNING_APPROXIMATION. For each focus, lists from `completion_reward`: `add_building_construction`, `add_extra_state_shared_building_slots`, `add_research_slot`, `add_ideas` / `remove_ideas` / `swap_ideas` / `add_timed_idea` (with the idea's modifier names, not values), `add_political_power`, `add_manpower` and `add_tech_bonus` (categories, technologies, uses), each with file and line.
+
+- `SOURCE_DERIVED`: every enclosing block is `completion_reward`, `hidden_effect`, `ROOT`, the requested tag or a literal numeric state id, and values are literal. Ownership or control of a literal state is not checked.
+- `UNRESOLVED`: `if` / `else` / `random_list` / `limit`, random or iterating state scopes, other-country scopes, `effect_tooltip` (display only), scripted effects, non-literal values, a building with no state scope, or a tech bonus with no `uses`. Condition text is shown; nothing is assumed to apply.
+- `--target` limits the report to the base-speed `focus_path` route. An unknown focus exits 2.
+
+Lexical only: events and scripted effects are not followed, and other effect kinds are not extracted.
 
 ## Focus-path planner (`focus_path.py`)
 

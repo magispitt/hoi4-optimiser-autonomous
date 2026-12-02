@@ -36,6 +36,8 @@ jobs:
         run: python -m tools.approx.focus_path --tag ROM --target ROM_join_comintern
       - name: Focus branch smoke run (PLANNING_APPROXIMATION)
         run: python -m tools.approx.focus_branch --tag ROM --branch communism --format markdown
+      - name: Focus rewards smoke run (PLANNING_APPROXIMATION; X049)
+        run: python -m tools.approx.focus_rewards --tag ROM --target ROM_join_comintern
       - name: Country start smoke run (PLANNING_APPROXIMATION)
         run: python -m tools.approx.country_start --tag ROM
       - name: Research route smoke run (PLANNING_APPROXIMATION)
