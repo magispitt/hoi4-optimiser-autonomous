@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-02T18:05:37Z",
+  "run_finished_at": "2026-12-02T18:34:00Z",
+  "starting_commit": "4c484fc449e203ee42e3876c8afbf6c06f4ff4c4",
+  "precommit_head": "4c484fc449e203ee42e3876c8afbf6c06f4ff4c4",
+  "topic": "X081: run the approximation-tools CI as parallel jobs (three test shards, one smoke job, one aggregate job)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    ".github/workflows/approx-tools.yml",
+    "tools/approx/tests/ci_shard.py",
+    "tools/approx/tests/test_ci_workflow.py",
+    "tools/approx/README.md",
+    "AUTOMATION_PROVIDER.md",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261202T183400Z_x081_ci_parallel_jobs.json"
+  ],
+  "tests": [
+    {"name": "exact-SHA CI for starting HEAD 4c484fc: HOI4 repository validation (approximation tools not triggered)", "status": "PASS", "environment": "GitHub Actions"},
+    {"name": "full tools/approx/tests before the change (559 passed, 621.89s; source of shard weights)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "the three shards after the change (188 + 166 + 213 = 567 passed; 559 existing plus 8 new)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "every run step of the smoke job (46 steps, 0 failed), fresh TMPDIR and parse cache", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "python tools/validate_control_plane.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "tests_not_run": [
+    "the new workflow in GitHub Actions: it runs on this commit's own push, so its result cannot be inside this immutable receipt"
+  ],
+  "done_when_status": "Wall-clock under 10 minutes and all jobs green: PENDING at commit time. The run URL and measured wall-clock are recorded in this run's END telemetry (and in the next project receipt if one is written). If the workflow fails or exceeds 10 minutes, X081 is not met and needs a repair.",
+  "measured_timing": {
+    "previous_single_job_run": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/46912417575 (about 15.9 min; pytest step 649s, smoke steps about 270s)",
+    "local_shard_pytest_seconds": [209.54, 230.25, 242.36]
+  },
+  "evidence_used": ["GitHub Actions step timings of run 46912417575"],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Check this commit's exact-SHA CI and wall-clock; then X050.",
+  "notes": "No test or step removed, skipped or made path-conditional; the only `if:` is `always()` on the aggregate job. actions/cache restores ~/.cache/hoi4_approx only on an exact key over the pinned archive and every tools/approx/*.py (no restore-keys); parallel jobs of one cold run cannot share it with each other, only with later runs. Task constraint says 'Python version unchanged (3.11)' but the workflow used Python 3.12 before this change; 3.12 kept unchanged. Queue cursor 61 -> 62.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVxRhoWENhmgRUNqYXf",
+    "scheduled_for": "2026-12-02T18:00:00Z",
+    "started_at": "2026-12-02T18:05:37Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-02/session_015GHZVxRhoWENhmgRUNqYXf.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-02/session_015GHZVxRhoWENhmgRUNqYXf.end.json"
+  }
+}

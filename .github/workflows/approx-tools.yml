@@ -14,10 +14,18 @@ on:
 permissions:
   contents: read
 
+# X081: the former single `approx-tools` job is split into parallel jobs. Every test file runs in exactly one
+# `tests` shard (tools/approx/tests/ci_shard.py) and every smoke/check step runs in `smoke`. The final
+# `approx-tools` job passes only when all of them succeeded.
 jobs:
-  approx-tools:
+  tests:
+    name: tests (shard ${{ matrix.shard }} of 3)
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,8 +36,36 @@ jobs:
         run: |
           sudo mkdir -p /mnt/data
           sudo ln -sf "$GITHUB_WORKSPACE/baseline/v089/project/HOI4 basic information.zip" "/mnt/data/HOI4 basic information.zip"
+      - name: Restore the X048 parse cache (keyed by the pinned archive and parser sources; no partial-key restore)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/hoi4_approx
+          key: hoi4-approx-parse-${{ hashFiles('baseline/v089/project/HOI4 basic information.zip', 'tools/approx/**/*.py') }}
       - name: Run approximation-tool regressions against pinned game files
-        run: python -m pytest -q tools/approx/tests
+        run: |
+          files="$(python tools/approx/tests/ci_shard.py --shard ${{ matrix.shard }} --of 3)"
+          test -n "$files"
+          echo "$files"
+          python -m pytest -q --durations=10 $files
+
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --disable-pip-version-check pytest
+      - name: Link pinned zip at the Land Designer bundle's author path (byte-identity checked by the bridge)
+        run: |
+          sudo mkdir -p /mnt/data
+          sudo ln -sf "$GITHUB_WORKSPACE/baseline/v089/project/HOI4 basic information.zip" "/mnt/data/HOI4 basic information.zip"
+      - name: Restore the X048 parse cache (keyed by the pinned archive and parser sources; no partial-key restore)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/hoi4_approx
+          key: hoi4-approx-parse-${{ hashFiles('baseline/v089/project/HOI4 basic information.zip', 'tools/approx/**/*.py') }}
       - name: Focus index smoke run (PLANNING_APPROXIMATION)
         run: python -m tools.approx.focus_index --tag ROM | head -5
       - name: Focus route smoke run (PLANNING_APPROXIMATION)
@@ -132,3 +168,14 @@ jobs:
         run: |
           python -m tools.approx list
           python -m tools.approx focus_index --help
+
+  approx-tools:
+    needs: [tests, smoke]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every approximation-tool job to have succeeded
+        run: |
+          test "${{ needs.tests.result }}" = "success"
+          test "${{ needs.smoke.result }}" = "success"
