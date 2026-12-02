@@ -29,6 +29,7 @@ import json
 import re
 import sys
 
+from tools.approx import cache
 from tools.approx.clausewitz import entries, first_scalar, open_pinned, parse_text, read_member
 
 CLASSIFICATION = "PLANNING_APPROXIMATION"
@@ -157,6 +158,11 @@ def split_history(block, date):
 # ---------------------------------------------------------------- reference data
 
 def load_ideologies(zf):
+    """Read-through cached (see cache.py)."""
+    return cache.read_through("country_ideologies", _load_ideologies, zf, (), (__file__,))
+
+
+def _load_ideologies(zf):
     groups = {}
     for name in sorted(n for n in zf.namelist() if n.startswith(IDEOLOGY_DIR) and n.endswith(".txt")):
         block, _ = parse_text(read_member(zf, name))
@@ -173,6 +179,11 @@ def load_ideologies(zf):
 
 
 def load_ideas(zf):
+    """Read-through cached (see cache.py)."""
+    return cache.read_through("country_ideas", _load_ideas, zf, (), (__file__,))
+
+
+def _load_ideas(zf):
     """idea id -> {category, law, default, file, line}."""
     ideas = {}
     for name in sorted(n for n in zf.namelist() if n.startswith(IDEAS_DIR) and n.endswith(".txt")):
@@ -195,6 +206,11 @@ def load_ideas(zf):
 
 
 def load_characters(zf):
+    """Read-through cached (see cache.py)."""
+    return cache.read_through("country_characters", _load_characters, zf, (), (__file__,))
+
+
+def _load_characters(zf):
     chars = {}
     for name in sorted(n for n in zf.namelist() if n.startswith(CHAR_DIR) and n.endswith(".txt")):
         block, _ = parse_text(read_member(zf, name))
@@ -290,6 +306,11 @@ def summarise_state(zf, name, date):
 
 
 def load_states(zf, date):
+    """Per-state ownership/history summaries at a date. Read-through cached (see cache.py)."""
+    return cache.read_through("country_states", _load_states, zf, (date,), (__file__,))
+
+
+def _load_states(zf, date):
     states, malformed = [], []
     for name in state_files(zf):
         s, errors = summarise_state(zf, name, date)
@@ -571,7 +592,7 @@ def main(argv=None):
     ap.add_argument("--date", default=DEFAULT_DATE)
     ap.add_argument("--format", choices=("text", "json", "markdown"), default="text")
     ap.add_argument("--zip", default=None)
-    a = ap.parse_args(argv)
+    a = ap.parse_args(cache.consume_no_cache(argv))
     try:
         with open_pinned(a.zip) as zf:
             rep = build_summary(zf, a.tag, a.date)

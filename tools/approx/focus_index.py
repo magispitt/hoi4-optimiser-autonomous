@@ -23,6 +23,7 @@ import json
 import re
 import sys
 
+from tools.approx import cache
 from tools.approx.clausewitz import entries, first_scalar, open_pinned, parse_text, read_member, walk
 
 CLASSIFICATION = "PLANNING_APPROXIMATION"
@@ -121,6 +122,11 @@ def _country_conditions(tree_block):
 
 
 def build_index(zf, keep_raw=False):
+    """Focus index; read-through cached on archive hash + parser source hash (see cache.py)."""
+    return cache.read_through("focus_index", _build_index, zf, (bool(keep_raw),), (__file__,))
+
+
+def _build_index(zf, keep_raw=False):
     focus_point_days = read_focus_point_days(zf)
     files = sorted(n for n in zf.namelist()
                    if n.startswith(FOCUS_DIR) and n.endswith(".txt") and not n.endswith("/"))
@@ -251,7 +257,7 @@ def main(argv=None):
     ap.add_argument("--tag", required=True, help="country tag, e.g. ROM")
     ap.add_argument("--format", choices=("json", "markdown", "text"), default="text")
     ap.add_argument("--zip", default=None, help="override pinned game-file zip path")
-    a = ap.parse_args(argv)
+    a = ap.parse_args(cache.consume_no_cache(argv))
     with open_pinned(a.zip) as zf:
         report = tag_report(build_index(zf), a.tag.upper())
     print(render(report, a.format))

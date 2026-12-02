@@ -26,6 +26,7 @@ import json
 import re
 import sys
 
+from tools.approx import cache
 from tools.approx.clausewitz import entries, open_pinned, parse_text, read_member
 
 CLASSIFICATION = "PLANNING_APPROXIMATION"
@@ -122,7 +123,11 @@ def _scalar(v):
 
 
 def load_buildings(zf):
-    """building id -> row. Returns (rows, malformed)."""
+    """building id -> row. Returns (rows, malformed). Read-through cached (see cache.py)."""
+    return cache.read_through("construction_buildings", _load_buildings, zf, (), (__file__,))
+
+
+def _load_buildings(zf):
     rows, malformed = {}, []
     names = sorted(n for n in zf.namelist() if n.startswith(BUILDINGS_DIR) and n.endswith(".txt"))
     for name in names:
@@ -179,6 +184,11 @@ def load_buildings(zf):
 
 
 def load_state_categories(zf):
+    """State categories. Read-through cached (see cache.py)."""
+    return cache.read_through("construction_state_categories", _load_state_categories, zf, (), (__file__,))
+
+
+def _load_state_categories(zf):
     cats, malformed = {}, []
     for name in sorted(n for n in zf.namelist() if n.startswith(STATE_CATEGORY_DIR) and n.endswith(".txt")):
         block, errors = parse_text(read_member(zf, name))
@@ -341,7 +351,7 @@ def main(argv=None):
     ap.add_argument("--date", default="1936.1.1")
     ap.add_argument("--format", choices=("text", "json", "markdown"), default="text")
     ap.add_argument("--zip", default=None)
-    a = ap.parse_args(argv)
+    a = ap.parse_args(cache.consume_no_cache(argv))
     try:
         with open_pinned(a.zip) as zf:
             rep = build_table(zf, a.tag, a.date)

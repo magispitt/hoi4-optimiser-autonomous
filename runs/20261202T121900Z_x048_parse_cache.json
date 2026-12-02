@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-02T12:06:10Z",
+  "run_finished_at": "2026-12-02T12:19:00Z",
+  "starting_commit": "5064a923fd6dd2d9349c9ddf90887f705b4bf5ef",
+  "precommit_head": "5064a923fd6dd2d9349c9ddf90887f705b4bf5ef",
+  "topic": "X048: read-through parse cache keyed by pinned archive sha256 plus parser source hash (PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "tools/approx/cache.py",
+    "tools/approx/tests/test_cache.py",
+    "tools/approx/focus_index.py",
+    "tools/approx/tech_index.py",
+    "tools/approx/construction_table.py",
+    "tools/approx/country_start.py",
+    "tools/approx/__main__.py",
+    "tools/approx/README.md",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261202T121900Z_x048_parse_cache.json"
+  ],
+  "tests": [
+    {
+      "name": "exact-SHA CI for starting HEAD 5064a92: HOI4 repository validation and HOI4 approximation tools",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "pytest tools/approx/tests/test_cache.py (20 passed: cached equals fresh parse for focus, technology, buildings, state categories, ideologies, ideas, characters and states; keep_raw separate entry; independent copies; parser-hash and archive-hash invalidation; corrupt/truncated/foreign entries rebuilt; --no-cache and env bypass write nothing; protected repo trees and in-memory zips never cached; unwritable dir falls back)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "pytest of cache + front-door + focus_index + tech_path + construction_table + country_start + focus_path + tech_at_date + conflict_dates tests (138 passed in each of three runs)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "CONTROL_PLANE_OK"
+    }
+  ],
+  "measured_timing": {
+    "subset": "138 tests in the 8 affected existing test files, local Python 3.13, cache in a temporary directory",
+    "before_no_cache_HOI4_APPROX_NO_CACHE_1_seconds": 227,
+    "after_cold_cache_seconds": 58,
+    "after_warm_cache_seconds": 48,
+    "cache_size_mb": 32,
+    "note": "Single measurements on one machine, not a benchmark; cold-run gain comes from hits within the same run."
+  },
+  "tests_not_run": [
+    "full tools/approx/tests suite locally (left to exact-SHA CI)"
+  ],
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (read-only; hashed, never written)"
+  ],
+  "regressions": [
+    "cached object equals fresh parse for each wired index",
+    "parser or archive hash change invalidates",
+    "corrupt entry rebuilt",
+    "--no-cache bypass",
+    "no cache under baseline/working/evidence/archive/runs"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "tasks[60] X049 focus rewards (1/2).",
+  "notes": "Equipment: the repository has no separate equipment index builder, so none is cached (designer_bridge compiled data keeps its own verification and is deliberately not cached). Cache entries are pickles in a user cache directory; they are only read after key and payload-hash checks and any failure rebuilds. Nothing written to certified v0.89, frozen designers, evidence or audits; country-general. Queue cursor 59 -> 60. Redo of X048 first implemented but not committed in session_015GHZ_worker_090607.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZ_worker_120610",
+    "scheduled_for": "2026-12-02T12:00:00Z",
+    "started_at": "2026-12-02T12:06:10Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-02/session_015GHZ_worker_120610.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-02/session_015GHZ_worker_120610.end.json"
+  }
+}

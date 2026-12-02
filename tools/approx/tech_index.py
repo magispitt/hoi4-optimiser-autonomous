@@ -23,6 +23,7 @@ import json
 import re
 import sys
 
+from tools.approx import cache
 from tools.approx.clausewitz import entries, first_scalar, open_pinned, parse_text, read_member
 
 CLASSIFICATION = "PLANNING_APPROXIMATION"
@@ -127,6 +128,11 @@ def index_tech(tid, block, path, line, base_cost):
 
 
 def build_index(zf):
+    """Technology index; read-through cached on archive hash + parser source hash (see cache.py)."""
+    return cache.read_through("tech_index", _build_index, zf, (), (__file__,))
+
+
+def _build_index(zf):
     defines = read_technology_defines(zf)
     files = sorted(n for n in zf.namelist() if n.startswith(TECH_DIR) and n.endswith(".txt"))
     techs, malformed, duplicates = {}, [], []
@@ -184,7 +190,7 @@ def main(argv=None):
     ap.add_argument("--tech")
     ap.add_argument("--format", choices=("text", "json"), default="text")
     ap.add_argument("--zip", default=None)
-    a = ap.parse_args(argv)
+    a = ap.parse_args(cache.consume_no_cache(argv))
     with open_pinned(a.zip) as zf:
         idx = build_index(zf)
     if a.tech:

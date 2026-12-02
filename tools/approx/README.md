@@ -834,6 +834,7 @@ documentation generator, not a model, so it has no trust-table row of its own: i
 ```
 python -m tools.approx list
 python -m tools.approx <tool> [args ...]      # same as: python -m tools.approx.<tool> [args ...]
+python -m tools.approx --no-cache <tool> [args ...]   # bypass the parse cache (X048)
 ```
 
 `list` prints every tool with a command line, its one-line purpose (the first line of its module docstring) and its
@@ -846,3 +847,25 @@ direct module call). An unknown tool name exits 2 and lists the valid names; no 
 usage. Library modules without a command line (`clausewitz`, `objective`, `playalong`, `save_start`, `tech_schedule`,
 `vs_enemy`) are not tools here. A regression keeps the tool list equal to the modules that define `main`. The
 dispatcher contains no tag-specific code and writes nothing; never exactness evidence.
+
+## Parse cache (`cache.py`, X048)
+
+Parsed game-file indexes are cached on disk so repeated runs and the test suite do not re-parse the pinned archive.
+Cached: the focus index (`focus_index.build_index`, with and without `keep_raw`), the technology index
+(`tech_index.build_index`), the construction building and state-category tables, and the country-start ideology, idea,
+character and per-date state (history) loaders. There is no separate equipment index builder to cache; the designer
+bridge's compiled data keeps its own in-process check and is not cached here.
+
+- **Key:** sha256 of the archive file behind the open zip (the pinned `HOI4 basic information.zip`; memoised per
+  process on path, size and mtime), plus sha256 of the parser source files (the module itself, `clausewitz.py`,
+  `cache.py`), plus the call parameters. Changing the archive or any parser source is a different key.
+- **Fail closed to a fresh parse:** a key mismatch, a corrupt, truncated or unreadable entry, an archive that is not a
+  file on disk (an in-memory zip), an unwritable cache directory or a directory inside the repository's `baseline/`,
+  `working/`, `evidence/`, `archive/` or `runs/` trees all give a fresh parse, never stale data. A hit returns a fresh
+  unpickled copy equal to a fresh parse.
+- **Location:** `$HOI4_APPROX_CACHE`, else `$XDG_CACHE_HOME/hoi4_approx`, else `~/.cache/hoi4_approx`. Entries are safe
+  to delete at any time.
+- **Bypass:** `python -m tools.approx --no-cache <tool> ...` (leading flag), `--no-cache` as the first argument of
+  `focus_index`, `tech_index`, `construction_table` and `country_start`, or `HOI4_APPROX_NO_CACHE=1` for any tool.
+
+A performance aid only: never exactness evidence, never read by certified v0.89, designers, simulators or audits.

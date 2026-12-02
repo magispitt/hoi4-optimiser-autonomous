@@ -80,9 +80,13 @@ def list_text():
 
 
 def run(argv):
+    if argv and argv[0] == "--no-cache":  # X048: bypass the parse cache for this call (leading flag only)
+        from tools.approx import cache
+        cache.disable()
+        argv = argv[1:]
     if not argv or argv[0] in ("-h", "--help"):
         stream = sys.stdout if argv else sys.stderr
-        print("usage: python -m tools.approx {list | <tool> [args ...]}\n\n" + list_text(), file=stream)
+        print("usage: python -m tools.approx [--no-cache] {list | <tool> [args ...]}\n\n" + list_text(), file=stream)
         return 0 if argv else 2
     name, rest = argv[0], argv[1:]
     if name == "list":
