@@ -1,0 +1,101 @@
+# Force for date: ROM, war date 1939.9.1
+
+**PLANNING_APPROXIMATION**, not exactness evidence (schema `force_for_date/1`). Every stage keeps its own value tags; trust status is read from `tools/approx/README.md`.
+
+## Stages and trust status
+
+- construction: construction_plan -> EXPERIMENTAL (final after fix 3/3)
+- technologies: tech_at_date -> EXPERIMENTAL
+- land: land_force_design -> EXPERIMENTAL (fix 1/3 done)
+- air: air_designs -> EXPERIMENTAL (fix 1/3 done)
+- navy: ship_designs -> EXPERIMENTAL (fix 1/3 done)
+- production: production_plan -> EXPERIMENTAL (fix 2/3 done)
+- focus: opening_plan -> EXPERIMENTAL
+- design_availability: design_techs -> EXPERIMENTAL
+
+## Industry by the war date
+
+- {"civilian_factories": 11, "military_factories": 11} [APPROXIMATED]
+
+## Technologies by the war date
+
+- 11 technologies [APPROXIMATED]
+
+## Recommended designs
+
+- division infantry: [{'anti_air_brigade': 5, 'artillery': 1, 'artillery_brigade': 5}, {'anti_air_brigade': 5, 'artillery_brigade': 5, 'field_guns': 1}] [stats SOURCE_DERIVED]
+- tank light: none buildable [UNRESOLVED] [stats SOURCE_DERIVED]
+- tank medium: none buildable [UNRESOLVED] [stats SOURCE_DERIVED]
+- air fighter: none buildable [UNRESOLVED]
+- ship destroyer: none buildable [UNRESOLVED]
+
+## Production by the war date
+
+- candidates: {"role": "infantry", "template_id": "division-20955bc110d128a2", "candidates": ["anti_air_equipment_1", "artillery_equipment_1"]}
+- anti_air_equipment_1: share 0.0, units 0 [APPROXIMATED]
+- artillery_equipment_1: share 1.0, units 5634 [APPROXIMATED]
+
+## Design availability
+
+- division infantry division-20955bc110d128a2: from None [UNRESOLVED]; unlock technologies ['gw_artillery', 'interwar_antiair']
+- division infantry division-921b8b8d0e6ec6c1: from None [UNRESOLVED]; unlock technologies ['gw_artillery', 'interwar_antiair']
+
+## Focus goal
+
+- branch:communism -> target ROM_force_abdication [APPROXIMATED]
+
+## Dated checklist (PLANNING_APPROXIMATION)
+
+- 1936.1.1: Put all construction capacity into military factories (arms_factory) [APPROXIMATED; construction: EXPERIMENTAL (final after fix 3/3)]
+- 1936.1.1: Start researching infantry_weapons2 in research slot 1 [APPROXIMATED; technologies: EXPERIMENTAL]
+- 1936.1.1: Create a military production line for artillery_equipment_1 [APPROXIMATED; production: EXPERIMENTAL (fix 2/3 done)]
+- 1936.11.18: Expect an arms_factory to complete [APPROXIMATED; construction: EXPERIMENTAL (final after fix 3/3)]
+- 1936.11.19: Assign the newly completed military factory to the production lines [APPROXIMATED; production: EXPERIMENTAL (fix 2/3 done)]
+- 1937.10.6: Expect an arms_factory to complete [APPROXIMATED; construction: EXPERIMENTAL (final after fix 3/3)]
+- 1937.10.7: Assign the newly completed military factory to the production lines [APPROXIMATED; production: EXPERIMENTAL (fix 2/3 done)]
+- 1938.8.24: Expect an arms_factory to complete [APPROXIMATED; construction: EXPERIMENTAL (final after fix 3/3)]
+- 1938.8.25: Assign the newly completed military factory to the production lines [APPROXIMATED; production: EXPERIMENTAL (fix 2/3 done)]
+- 1939.7.12: Expect an arms_factory to complete [APPROXIMATED; construction: EXPERIMENTAL (final after fix 3/3)]
+- 1939.7.13: Assign the newly completed military factory to the production lines [APPROXIMATED; production: EXPERIMENTAL (fix 2/3 done)]
+- 1939.9.1: Expected force on the war date (no combat prediction) [APPROXIMATED; production: EXPERIMENTAL (fix 2/3 done)]
+- date UNRESOLVED: Create the division template division-20955bc110d128a2 (infantry) [UNRESOLVED; design_availability: EXPERIMENTAL]
+- date UNRESOLVED: Create the division template division-921b8b8d0e6ec6c1 (infantry) [UNRESOLVED; design_availability: EXPERIMENTAL]
+
+## Unresolved (aggregated)
+
+- [construction] {"production_speed_industrial_complex_factor": "-0.3", "production_speed_arms_factory_factor": "-0.3", "conversion_cost_civ_to_mil_factor": "0.3", "conversio...
+- [construction] infrastructure construction-speed effect
+- [construction] conditional, scripted, country-leader-trait, dynamic and state construction modifiers
+- [technologies] ["aa_lmg", "bba_early_transport_plane", "early_fighter", "early_transport_plane", "engines_1", "iw_small_airframe"]
+- [technologies] ["basic_light_tank", "gwtank"]
+- [technologies] ["basic_light_tank_chassis", "gwtank_chassis"]
+- [technologies] ["early_destroyer", "early_submarine"]
+- [technologies] ["basic_battery", "basic_depth_charges", "basic_naval_mines", "basic_ship_hull_submarine", "basic_torpedo", "early_ship_hull_light", "early_ship_hull_submari...
+- [technologies] ["advisors", "tech sharing", "design teams", "conditional or scripted bonuses", "focus/idea add_tech_bonus blocks (no focus route in this planner)", "modifie...
+- [technologies] {"factor": 2, "lower": "progress/day = 1/(1 + F*y(t)), y re-evaluated continuously", "upper": "duration = base_days*(1 + F*ceil(y(start))), start may wait fo...
+- [technologies, land] technologies gained from focuses, events, decisions, tech sharing or capture are not added
+- [technologies, land] research beyond the given targets (idle slots) is not modelled
+- [land] no buildable armor design on chassis class(es) ['light'] for this technology/DLC set
+- [land] no buildable armor design on chassis class(es) ['medium'] for this technology/DLC set
+- [land] sub-units left out, equipment has no unlocked variant: ["anti_tank_brigade: ['anti_tank_equipment']", "rocket_artillery_brigade: ['rocket_artillery_equipment...
+- [land] [{"value": ["aa_lmg", "bba_early_transport_plane", "early_fighter", "early_transport_plane", "engines_1", "iw_small_airframe"], "status": "UNRESOLVED", "note...
+- [land] the tank designs are not inserted into the armor division templates: modular tank sub-units need a design and are left out of the division candidate pools
+- [land] doctrines, ideas, MIO/design-company bonuses, Army-XP costs and other country stat modifiers are not applied; no combat-effectiveness claim is made without t...
+- [land, air, navy] conditional (e.g. DLC-gated) start technologies are excluded by tech_at_date; name them with --assume-technologies if wanted
+- [air] no buildable fighter design for this technology/DLC set
+- [air] MIO, doctrine and other equipment modifiers are not applied
+- [navy] no ship_hull_light hull unlocked by this technology set
+- [navy] MIO, doctrine, refit and other equipment modifiers are not applied
+- [production] production modifiers gained after the start, and leader-trait, advisor, MIO, balance-of-power, dynamic, state and conditional production modifiers
+- [production] start-of-game production lines and stockpiles
+- [production] exact-track v0.90 factory-efficiency provenance
+- [focus] {"focus": "ROM_institute_royal_dictatorship", "conditions": ["available", "bypass"]}
+- [focus] {"focus": "ROM_revise_the_constitution", "conditions": ["available", "bypass"]}
+- [focus] {"focus": "ROM_flexible_foreign_policy", "conditions": ["available", "bypass"]}
+- [focus] {"focus": "ROM_appoint_german_friendly_government", "conditions": ["available", "bypass"]}
+- [focus] {"focus": "ROM_iron_guard", "conditions": ["available", "bypass"]}
+- [focus] {"focus": "ROM_force_abdication", "conditions": ["available", "bypass"]}
+- [design_availability] null
+- [design_availability] null
+- [design_availability] null
+- [design_availability] technologies gained from focuses, events, decisions, tech sharing or capture are not added; technology allow / DLC conditions not evaluated

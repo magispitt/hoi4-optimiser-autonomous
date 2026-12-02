@@ -124,3 +124,5 @@ jobs:
       - name: Design availability smoke run (PLANNING_APPROXIMATION; X038)
         run: |
           python -m tools.approx.design_techs --tag ROM --design '{"airframe_id": "small_plane_airframe_1", "modules": {"fixed_main_weapon_slot": "light_mg_4x"}}' --format text
+      - name: Worked examples regenerate byte-equal (PLANNING_APPROXIMATION; X046)
+        run: python -m tools.approx.examples --check

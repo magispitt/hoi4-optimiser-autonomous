@@ -807,3 +807,24 @@ completion), and the expected force on the war date. JSON key `checklist`, schem
 and text add a "Dated checklist" section. Every action carries its stage, that stage's trust status, a value tag
 (SOURCE_DERIVED / APPROXIMATED / UNRESOLVED) and `legality: UNRESOLVED`: these are recommendations, never claims that
 an action is legal in the game. Planning approximation only, never exactness evidence.
+
+## Quick start and worked examples (`examples.py`, X046)
+
+```
+python -m tools.approx.force_for_date --tag ROM --war-date 1939.9.1 --research-targets infantry_weapons2 \
+    --top 2 --tank-limit 20 --division-limit 20 --air-limit 20 --ship-limit 20 --max-hulls 1
+```
+
+1. Pick a tag and a war date (`--war-date auto` uses the earliest `conflict_dates` candidate), and name the research
+   targets you care about. The default output is markdown; `--format json` is the machine-readable form.
+2. Keep the search bounds small (`--top`, `--*-limit`, `--max-hulls`): a bounded run takes about half a minute.
+3. Read the "Stages and trust status" section first: every stage is EXPERIMENTAL unless the trust table says
+   otherwise, and the "Unresolved (aggregated)" section lists what the model did not evaluate.
+4. Add `--goal branch:<ideology>` for an ideology focus route, and `--checklist` for the dated action list (X045).
+
+`docs/approx_examples/` holds three committed reports from the same command shape, for materially different tags
+(`ENG` major democracy, `ROM` non-major on the communist branch with the checklist, `SOV` major non-democracy), plus
+an index with each exact command line. `python -m tools.approx.examples --write` regenerates them and
+`--check` (run by CI) fails if a committed file differs from a regeneration. The module contains no tag-specific code;
+the examples demonstrate usage, are never exactness evidence, and are not recommendations. `examples` is a
+documentation generator, not a model, so it has no trust-table row of its own: it inherits `force_for_date`.

@@ -1,0 +1,71 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-02T04:05:49Z",
+  "run_finished_at": "2026-12-02T04:16:00Z",
+  "starting_commit": "ee72beef20335b080ca0c906a9013456a3b661ec",
+  "precommit_head": "ee72beef20335b080ca0c906a9013456a3b661ec",
+  "topic": "X046: worked force_for_date examples for three materially different tags (ENG, ROM communist branch with checklist, SOV) regenerated and checked by tools/approx/examples.py, plus quick-start (PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "tools/approx/examples.py",
+    "tools/approx/tests/test_examples.py",
+    "docs/approx_examples/README.md",
+    "docs/approx_examples/eng_major_democracy.md",
+    "docs/approx_examples/rom_minor_communist_branch.md",
+    "docs/approx_examples/sov_major_non_democracy.md",
+    "tools/approx/README.md",
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261202T041600Z_x046_worked_examples.json"
+  ],
+  "tests": [
+    {
+      "name": "exact-SHA CI for starting HEAD ee72bee: HOI4 repository validation and HOI4 approximation tools",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "pytest tools/approx/tests/test_examples.py tools/approx/tests/test_playalong.py (18 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python -m tools.approx.examples --check (regeneration byte-equal, EXAMPLES_OK)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "CONTROL_PLANE_OK"
+    }
+  ],
+  "tests_not_run": [
+    "full tools/approx/tests suite locally (left to exact-SHA CI)"
+  ],
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (read-only) through the existing force_for_date CLI"
+  ],
+  "regressions": [
+    "three distinct tags; one alternate-ideology goal; one checklist example",
+    "examples.py has no tag-specific logic outside the EXAMPLES data",
+    "committed index equals generated index and lists every command",
+    "each example shows every stage with the tool and the trust status equal to the README table",
+    "check() detects differing, missing and unexpected files",
+    "CI regeneration step (examples --check) byte-equal"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "tasks[58] X047 single front door python -m tools.approx dispatcher.",
+  "notes": "Examples use small search bounds (usage choice, not model parameter), war date 1939.9.1, research target infantry_weapons2. Reports are not exactness evidence; all stages EXPERIMENTAL as the README table states. Added approx-tools CI step (about 100 s). Nothing written to certified v0.89, frozen designers, evidence or audits; country-general. Queue cursor 57 -> 58.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "fallback-20261202T040549Z",
+    "scheduled_for": "2026-12-02T04:00:00Z",
+    "started_at": "2026-12-02T04:05:49Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-02/fallback-20261202T040549Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-02/fallback-20261202T040549Z.end.json"
+  }
+}
