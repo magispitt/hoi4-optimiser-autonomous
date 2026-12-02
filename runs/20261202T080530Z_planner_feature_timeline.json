@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-02T08:02:43Z",
+  "run_finished_at": "2026-12-02T08:05:30Z",
+  "starting_commit": "32065f7b7a468a8b4a0b032c5d3e5abc3e2b1b96",
+  "precommit_head": "32065f7b7a468a8b4a0b032c5d3e5abc3e2b1b96",
+  "topic": "Planner option (b): update FEATURE_TIMELINE.md (stale since cursor 51; now cursor 58, top-up X065-X080, 3-hourly cadence)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "FEATURE_TIMELINE.md",
+    "runs/20261202T080530Z_planner_feature_timeline.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head CI (HOI4 repository validation)",
+      "status": "PASS",
+      "environment": "GitHub Actions",
+      "details": "Exact SHA 32065f7: repository validation run 46824199208 success; the approximation-tools workflow was not triggered by this control-plane commit (its last run, at parent 8fae80e, run 46822127790, success)."
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "CONTROL_PLANE_OK"
+    },
+    {
+      "name": "exact-SHA CI lookup for task commits X040-X046 and CI repair 8fae80e",
+      "status": "PASS",
+      "environment": "GitHub REST API",
+      "details": "7c09905, 6c9c9ac, b3aa2a5, d064229, bb3dacd, ee72bee: repository validation and approximation tools both success. 0b5bf1a (X046): repository validation success, approximation tools cancelled (job timeout); 8fae80e: both success, recorded as first fully passing SHA containing X046."
+    },
+    {
+      "name": "receipt JSON Schema validation against RUN_RECEIPT_SCHEMA.json",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "32065f7b7a468a8b4a0b032c5d3e5abc3e2b1b96",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "All workflow runs for exact starting HEAD 32065f7 completed success (repository validation only; approximation tools not path-triggered)."
+  },
+  "evidence_used": [
+    "AUTOMATION_PROVIDER.md: planner order of precedence, timeline rules, cadence (worker 3-hourly since 32065f7)",
+    "AUTONOMOUS_ATOMIC_QUEUE.json: cursor 58 (X047), 95 tasks, A013 last; no pending_owner_reprioritization",
+    "HUMAN_ACTION_REQUEST.json: HAR-2026-11-30-X014-LAND-GOLDENS CLOSED_UNRECOVERABLE (cursor not blocked)",
+    "tools/approx/README.md trust table (all tools EXPERIMENTAL; construction_plan final after fix 3/3 with speed residual; tech_schedule fix 2/3 speed contradiction; ship_designs fix 1/3 contradictions)",
+    "automation-telemetry END records 2026-12-01 18:06Z - 2026-12-02 06:23Z (throughput, durations, stop reasons)",
+    "git log 62b4bf4..32065f7 and exact-SHA workflow runs via GitHub REST"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker executes X047 (cursor 58) at 09:00Z. A top-up is due at the first planner run that finds fewer than 24 non-refill tasks before A013 (36 remain now).",
+  "notes": "Precedence: no pending_owner_reprioritization; tasks[58]=X047 is not blocked (only human action request is CLOSED_UNRECOVERABLE) and is not a refill task; 36 non-refill tasks remain before A013 (>= 24), so no top-up; FEATURE_TIMELINE.md was last updated at HEAD 62b4bf4 (cursor 51) and X040-X046 completed and a top-up happened since, so option (b) applies. Docs-only commit. First estimates unchanged (rows X065-X080 receive first estimates now); actuals recorded only with exact-SHA CI (X046 names the CI-repair SHA 8fae80e); no tool marked TRUSTED and no milestone marked complete. Estimates use measured throughput (7 tasks + 1 CI repair in 7 worker invocations, about 1.0 task/invocation) at the new 8 invocations/day: central 8/day, range 4-12/day, counted from 09:00Z. Stage rows keep their originally queued scope; later additions are named but not counted. Planner observation (no action taken, worker scope): approximation-tools CI duration is the main throughput limiter.",
+  "automation_execution": {
+    "automation_id": "trig_01WSGzeErnP3qAhNzpWovbt7",
+    "run_id": "session_015GHZVyg4HgWhobGuBEvm9V",
+    "scheduled_for": "2026-12-02T08:00:00Z",
+    "started_at": "2026-12-02T08:02:43Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-02/session_015GHZVyg4HgWhobGuBEvm9V.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-02/session_015GHZVyg4HgWhobGuBEvm9V.end.json"
+  }
+}
