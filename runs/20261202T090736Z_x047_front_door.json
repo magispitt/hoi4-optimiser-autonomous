@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-02T09:05:56Z",
+  "run_finished_at": "2026-12-02T09:07:36Z",
+  "starting_commit": "bb41a69e7f81dc17de6c6140471ecd0b8078d13b",
+  "precommit_head": "bb41a69e7f81dc17de6c6140471ecd0b8078d13b",
+  "topic": "X047: single front door `python -m tools.approx <tool>` dispatcher with trust status read from the README table (PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "tools/approx/__main__.py",
+    "tools/approx/tests/test_front_door.py",
+    "tools/approx/README.md",
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261202T090736Z_x047_front_door.json"
+  ],
+  "tests": [
+    {
+      "name": "exact-SHA CI for starting HEAD bb41a69: HOI4 repository validation (approximation tools not triggered, docs-only)",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "pytest tools/approx/tests/test_front_door.py (46 passed: every listed tool's --help via dispatcher, list statuses equal README table, byte-equal forwarded output for focus_index and focus_path, forwarded usage error exit 2 equal, unknown tool exit 2, tool list equals modules defining main)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "CONTROL_PLANE_OK"
+    }
+  ],
+  "tests_not_run": [
+    "full tools/approx/tests suite locally (left to exact-SHA CI)"
+  ],
+  "evidence_used": [
+    "tools/approx/README.md trust table (single status source)",
+    "baseline/v089/project/HOI4 basic information.zip (read-only) through forwarded focus_index/focus_path calls in regressions"
+  ],
+  "regressions": [
+    "tool tuple equals modules with main",
+    "46 tests as listed",
+    "dispatcher has no tag-specific logic and no file writes"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "tasks[59] X048 game-file parse cache.",
+  "notes": "Dispatcher forwards args and exit code only; sys.argv[0] set to the tool file so argparse prog equals the direct call. Tools with no own trust-table row (check tools, tank_designs, air/naval_matchup, manpower_check, examples) print NOT_LISTED rather than a guessed status. Added CI step (list + forwarded --help). Nothing written to certified v0.89, frozen designers, evidence or audits; country-general. Queue cursor 58 -> 59.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZ_worker_090607",
+    "scheduled_for": "2026-12-02T09:00:00Z",
+    "started_at": "2026-12-02T09:05:56Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-02/session_015GHZ_worker_090607.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-02/session_015GHZ_worker_090607.end.json"
+  }
+}

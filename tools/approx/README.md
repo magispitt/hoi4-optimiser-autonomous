@@ -828,3 +828,21 @@ an index with each exact command line. `python -m tools.approx.examples --write`
 `--check` (run by CI) fails if a committed file differs from a regeneration. The module contains no tag-specific code;
 the examples demonstrate usage, are never exactness evidence, and are not recommendations. `examples` is a
 documentation generator, not a model, so it has no trust-table row of its own: it inherits `force_for_date`.
+
+## Single front door (`__main__.py`, X047)
+
+```
+python -m tools.approx list
+python -m tools.approx <tool> [args ...]      # same as: python -m tools.approx.<tool> [args ...]
+```
+
+`list` prints every tool with a command line, its one-line purpose (the first line of its module docstring) and its
+status read from the trust table above, the only place a status is recorded (nothing is duplicated in the
+dispatcher). A tool with no row of its own prints `NOT_LISTED`: the `*_check` trust checks, `tank_designs`,
+`air_matchup`, `naval_matchup`, `manpower_check` and `examples` appear in the table only inside other rows or not at
+all, and the dispatcher does not guess a status for them. The dispatcher only forwards the arguments and the exit code
+to the tool's own `main`; it adds no mechanics and changes no tool's output (forwarded output is byte-equal to the
+direct module call). An unknown tool name exits 2 and lists the valid names; no arguments exits 2 with the same
+usage. Library modules without a command line (`clausewitz`, `objective`, `playalong`, `save_start`, `tech_schedule`,
+`vs_enemy`) are not tools here. A regression keeps the tool list equal to the modules that define `main`. The
+dispatcher contains no tag-specific code and writes nothing; never exactness evidence.

@@ -1,0 +1,105 @@
+"""Single front door: `python -m tools.approx <tool> [args]` (X047, PLANNING_APPROXIMATION).
+
+Forwards the arguments and the exit code to the named tool's own `main` and adds no mechanics: a forwarded call
+prints exactly what `python -m tools.approx.<tool> [args]` prints. `list` prints each tool's one-line purpose
+(its module docstring's first line) and its status read from the trust table in `tools/approx/README.md`, the
+single source of status. Nothing is duplicated here. An unknown tool name fails closed with exit 2.
+Never exactness evidence."""
+import ast
+import importlib
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+README = HERE / "README.md"
+
+# Every approximation tool with a command line. A regression compares this tuple with the modules that define `main`.
+TOOLS = (
+    "air_designs", "air_matchup", "air_stat_check", "conflict_dates", "construction_check", "construction_plan",
+    "construction_table", "country_start", "design_techs", "designer_bridge", "division_designs", "division_eval",
+    "division_matchup", "enemy_force", "examples", "focus_branch", "focus_index", "focus_path", "force_for_date",
+    "land_force_design", "land_stat_check", "manpower_check", "naval_matchup", "opening_plan", "production_check",
+    "production_plan", "production_table", "save_summary", "ship_designs", "ship_stat_check", "tank_designs",
+    "tech_at_date", "tech_check", "tech_index", "tech_path", "war_triggers",
+)
+STATUSES = ("TRUSTED", "EXPERIMENTAL")
+NOT_LISTED = "NOT_LISTED"
+
+
+def purpose(tool):
+    """First line of the tool module's docstring, read without importing it."""
+    tree = ast.parse((HERE / f"{tool}.py").read_text(encoding="utf-8"))
+    doc = ast.get_docstring(tree)
+    return doc.splitlines()[0].strip() if doc else "(no description)"
+
+
+def _split_row(line):
+    return [c.strip() for c in line.strip().strip("|").split("|")]
+
+
+def trust_statuses(readme_text=None):
+    """Map tool name -> TRUSTED / EXPERIMENTAL from the README trust table (first row naming a tool wins).
+
+    The first cell may name several tools separated by ` / `; text in parentheses and any arguments after the tool
+    name inside the backticks are ignored. A status cell not starting with a known status reads as UNKNOWN."""
+    text = README.read_text(encoding="utf-8") if readme_text is None else readme_text
+    out = {}
+    in_table = False
+    for line in text.splitlines():
+        if line.startswith("| Tool | Status"):
+            in_table = True
+            continue
+        if not in_table:
+            continue
+        if not line.startswith("|"):
+            break
+        if set(line.replace("|", "").strip()) <= {"-", " "}:
+            continue
+        cells = _split_row(line)
+        if len(cells) < 2:
+            continue
+        names = re.sub(r"\([^)]*\)", "", cells[0])
+        word = re.match(r"\w+", cells[1])
+        status = word.group(0).upper() if word and word.group(0).upper() in STATUSES else "UNKNOWN"
+        for token in re.findall(r"`([^`]+)`", names):
+            tool = token.split()[0]
+            if tool and not tool.startswith("-"):
+                out.setdefault(tool, status)
+    return out
+
+
+def list_text():
+    statuses = trust_statuses()
+    width = max(len(t) for t in TOOLS)
+    lines = ["PLANNING_APPROXIMATION tools (python -m tools.approx <tool> [args]); status from tools/approx/README.md:"]
+    for tool in TOOLS:
+        lines.append(f"{tool:<{width}}  {statuses.get(tool, NOT_LISTED):<12}  {purpose(tool)}")
+    lines.append("Never exactness evidence. A tool name not in this list exits 2.")
+    return "\n".join(lines)
+
+
+def run(argv):
+    if not argv or argv[0] in ("-h", "--help"):
+        stream = sys.stdout if argv else sys.stderr
+        print("usage: python -m tools.approx {list | <tool> [args ...]}\n\n" + list_text(), file=stream)
+        return 0 if argv else 2
+    name, rest = argv[0], argv[1:]
+    if name == "list":
+        print(list_text())
+        return 0
+    if name not in TOOLS:
+        print(f"unknown tool {name!r}; valid names: {', '.join(TOOLS)}", file=sys.stderr)
+        return 2
+    module = importlib.import_module(f"tools.approx.{name}")
+    saved = sys.argv[0]
+    sys.argv[0] = str(HERE / f"{name}.py")  # argparse prog matches the direct module call
+    try:
+        code = module.main(rest)
+    finally:
+        sys.argv[0] = saved
+    return 0 if code is None else code
+
+
+if __name__ == "__main__":
+    sys.exit(run(sys.argv[1:]))
