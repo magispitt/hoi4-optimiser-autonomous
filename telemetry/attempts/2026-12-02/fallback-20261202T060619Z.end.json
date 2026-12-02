@@ -1,0 +1,18 @@
+{
+  "run_id": "fallback-20261202T060619Z",
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "role": "WORKER",
+  "scheduled_for": "2026-12-02T06:00:00Z",
+  "started_at": "2026-12-02T06:06:19Z",
+  "finished_at": "2026-12-02T06:09:13Z",
+  "ran_over_one_hour": false,
+  "next_hour_boundary": "2026-12-02T07:00:00Z",
+  "overlap_into_next_slot_seconds": 0,
+  "project_start_head": "0b5bf1aa6b14fe00b4c38d6e039942610a14bcbe",
+  "project_end_head": "8fae80ec1e7f481ee2e91e6ac881fb5217e2400f",
+  "project_commit": "8fae80ec1e7f481ee2e91e6ac881fb5217e2400f",
+  "project_commits": ["8fae80ec1e7f481ee2e91e6ac881fb5217e2400f"],
+  "outcome": "PROGRESS_COMMITTED",
+  "ci_state_at_finish": "0b5bf1a (start): repository validation PASS; approximation tools CANCELLED at 30-min timeout (pytest step 26 min, later steps skipped). 8fae80e (repair): repository validation PASS; approximation tools in_progress (expected ~35 min with the previously skipped steps).",
+  "notes": "CI repair only (no cursor advance, cursor stays 58/X047): approx-tools timeout-minutes 30->75. Local: validate_control_plane CONTROL_PLANE_OK (Python 3.13). capacity_stop_reason=ci_pending_over_15min_expected; substantive_stages=1; project_commits=1; ci_cycles=1. Next worker must verify 8fae80e approx CI first (watch the previously skipped steps incl. X046 examples check), then X047. Planner follow-up: pytest step ~26 min and growing; consider splitting. Receipt runs/20261202T060619Z_ci_repair_approx_timeout.json."
+}
