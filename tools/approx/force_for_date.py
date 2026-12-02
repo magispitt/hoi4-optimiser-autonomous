@@ -28,7 +28,7 @@ CLI:  python -m tools.approx.force_for_date --tag <TAG> --war-date <YYYY.M.D> [-
           [--objective weighted_units|ic] [--allocation JSON] [--construction-policy POLICY ...]
           [--research-targets ID ...] [--assume-technologies ID ...] [--division-roles ...] [--tank-roles ...]
           [--air-missions ...] [--ship-hulls ...] [--top N] [--tank-limit N] [--division-limit N]
-          [--air-limit N] [--ship-limit N] [--max-hulls N] [--design-availability]
+          [--air-limit N] [--ship-limit N] [--max-hulls N] [--design-availability] [--checklist]
           [--format markdown|json|text]
 """
 from __future__ import annotations
@@ -124,7 +124,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                  targets=(), assume=(), division_roles=None, tank_roles=None, air_missions=None, ship_hulls=None,
                  top=None, tank_limit=None, division_limit=None, max_support=None, air_limit=None,
                  ship_limit=None, max_hulls=None, grid_step=None, save_start=None, war_date_auto=None,
-                 design_availability=False, user_objective=None):
+                 design_availability=False, user_objective=None, checklist=False):
     from tools.approx import air_designs as ad
     from tools.approx import construction_plan as cp
     from tools.approx import land_force_design as lfd
@@ -132,6 +132,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
     from tools.approx import ship_designs as sd
     from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
 
+    design_availability = design_availability or checklist  # the checklist dates each design (X045)
     p = dict(DEFAULTS)
     for k, v in (("construction_policy", construction_policy), ("objective", objective),
                  ("division_roles", division_roles), ("tank_roles", tank_roles), ("air_missions", air_missions),
@@ -243,7 +244,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
             continue
         tool, key = STAGE_TOOLS[s]
         stages[s] = {"tool": tool, "trust_status": trust.get(key, "EXPERIMENTAL (no README row)")}
-    return {
+    out = {
         "schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
         "tag": sec["technologies"]["tag"], "start": start,
         "war_date": (tagged(war_date, "APPROXIMATED", "user input: the date the country expects to fight")
@@ -262,6 +263,10 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
             + list(sec["technologies"]["save_start"]["fallbacks"][len(save_start["fallbacks"]):])
             + save_fallbacks)} if save_start is not None else {}),
     }
+    if checklist:
+        from tools.approx import playalong
+        out["checklist"] = playalong.build_checklist(out)
+    return out
 
 
 def design_availability_section(zf, tag, sec, targets, assume, start, save_start):
@@ -384,6 +389,9 @@ def _lines(rep):
     if "focus" in rep:
         f = rep["focus"]
         L.append(("Focus goal", f"{f['goal']} -> target {f['target']} [APPROXIMATED]"))
+    if "checklist" in rep:
+        from tools.approx import playalong
+        L += [("Dated checklist (PLANNING_APPROXIMATION)", f"{d}: {t}") for d, t in playalong.lines(rep["checklist"])]
     for u in rep["unresolved"]:
         L.append(("Unresolved (aggregated)", f"[{', '.join(u['sections'])}] {_short(u['value'])}"))
     return L
@@ -436,6 +444,8 @@ def main(argv=None):
     ap.add_argument("--grid-step", type=float, default=None)
     ap.add_argument("--design-availability", action="store_true",
                     help="report when each recommended design becomes available (design_techs, X038)")
+    ap.add_argument("--checklist", action="store_true",
+                    help="add a chronological dated action checklist (implies --design-availability, X045)")
     ap.add_argument("--format", choices=("markdown", "json", "text"), default="markdown")
     ap.add_argument("--zip", default=None)
     from tools.approx import save_start as sst
@@ -452,7 +462,7 @@ def main(argv=None):
                                a.research_targets, a.assume_technologies, a.division_roles, a.tank_roles,
                                a.air_missions, a.ship_hulls, a.top, a.tank_limit, a.division_limit, a.max_support,
                                a.air_limit, a.ship_limit, a.max_hulls, a.grid_step, save, auto,
-                               a.design_availability, uobj)
+                               a.design_availability, uobj, a.checklist)
     except json.JSONDecodeError as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": f"bad JSON: {exc}"}))
         return 2

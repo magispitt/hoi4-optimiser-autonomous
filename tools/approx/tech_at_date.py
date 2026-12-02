@@ -171,7 +171,8 @@ def build_report(zf, tag, date, targets=(), start=DEFAULT_START, slots=None, spe
             done_lo, done_up = date_to_day(lo["complete"]) <= t_date, date_to_day(up["complete"]) <= t_date
             st = "scheduled" if done_up else ("scheduled_bound_dependent" if done_lo else "pending")
             per[lo["id"]] = {"status": st, "tag": STATUS_OF[st], "complete_lower": lo["complete"],
-                             "complete_upper": up["complete"], "slot": lo["slot"]}
+                             "complete_upper": up["complete"], "slot": lo["slot"],
+                             "start_lower": lo["start"], "start_upper": up["start"]}
         research = {"targets": targets, "research_slots": n, "start": start,
                     "heuristic": sch["heuristic"], "research_speed": sch["research_speed"],
                     "research_speed_contributions": sch["research_speed_contributions"],

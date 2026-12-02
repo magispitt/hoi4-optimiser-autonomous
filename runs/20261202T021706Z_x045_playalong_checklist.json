@@ -1,0 +1,63 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-02T02:05:59Z",
+  "run_finished_at": "2026-12-02T02:17:06Z",
+  "starting_commit": "27f30500b67bb38952b04e9ce9c43bded79a5b1e",
+  "precommit_head": "27f30500b67bb38952b04e9ce9c43bded79a5b1e",
+  "topic": "X045: force_for_date --checklist - dated playalong checklist (construction, research starts, design creation, production lines and factory assignment, expected force) with stage, trust status and value tag per action (PLANNING_APPROXIMATION)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "tools/approx/playalong.py",
+    "tools/approx/force_for_date.py",
+    "tools/approx/tech_at_date.py",
+    "tools/approx/tests/test_playalong.py",
+    "tools/approx/README.md",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261202T021706Z_x045_playalong_checklist.json"
+  ],
+  "tests": [
+    {
+      "name": "exact-SHA CI for starting HEAD 27f3050: HOI4 repository validation (approximation tools not triggered at 27f3050; PASS at its parent bb3dacd)",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "pytest tools/approx/tests/test_playalong.py test_force_for_date.py test_tech_at_date.py test_design_techs.py (38 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "CONTROL_PLANE_OK"
+    }
+  ],
+  "tests_not_run": [
+    "full tools/approx/tests suite locally (left to exact-SHA CI)"
+  ],
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (read-only) through existing tools"
+  ],
+  "regressions": [
+    "actions chronologically ordered, undated UNRESOLVED last",
+    "factory completion and join dates equal construction_plan completions (+1 day join)",
+    "research start equals tech_at_date start_lower",
+    "design actions match design_availability rows",
+    "every action has stage, trust status, value tag and legality UNRESOLVED",
+    "JSON round-trip, markdown/text renderers, CLI JSON, civ-first-until switch action, fail-closed without design_availability"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "tasks[57] X046 worked examples and quick-start guide.",
+  "notes": "Additive change: tech_at_date per_technology scheduled entries gain start_lower/start_upper (existing keys unchanged). Actions starting after the war date are omitted; production line legality dates not evaluated (UNRESOLVED, stated). Nothing written to certified v0.89, frozen designers, evidence or audits; country-general. Queue cursor 56 -> 57.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "fallback-20261202T020559Z",
+    "scheduled_for": "2026-12-02T02:00:00Z",
+    "started_at": "2026-12-02T02:05:59Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-02/fallback-20261202T020559Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-02/fallback-20261202T020559Z.end.json"
+  }
+}
