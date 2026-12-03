@@ -20,6 +20,7 @@ CLI:
       [--tank-allocation '{"light": 0.2}' [--tank-limit K] [--assume-technologies ID ...]] \
       [--construction-policy mil-only | civ-first-until 1937.1.1 | split 0.5 | none] [--format text|json]
       [--field TEMPLATE_JSON_OR_EXAMPLE]   # X035: full-strength divisions equipped and manned by the war date
+      [--save PATH [--decoder P]]   # X056: start at the save date with its lines and stockpile
   python -m tools.approx.production_plan --tag ROM --war-date 1939.9.1 --optimise weighted_units \
       --candidates infantry_equipment_1 artillery_equipment_1 --weights '{"artillery_equipment_1": 3}' \
       [--naval-candidates ship_hull_light_2] [--grid-step 0.1] [--top 3]
@@ -150,18 +151,22 @@ def efficiency_rate(gain, balance):
 
 
 def simulate_lines(factories_by_day, allocation, costs, *, speed, start_eff, cap_eff, rate, line_cap,
-                   changes=None):
+                   changes=None, initial=None):
     """Pure daily line simulation.
 
     ``factories_by_day``: list of military-factory counts, one per produced day.
     ``costs``: equipment id -> IC per unit (None = UNRESOLVED; units stay None).
     ``changes``: optional {day index: {"speed", "start_eff", "cap_eff", "rate"}} replacing those values from that
     day on (law changes, X053); a lowered cap also lowers line efficiencies above it.
+    ``initial``: optional {equipment id: (factories, efficiency)} already on a line before the first day (X056);
+    an efficiency above the cap is kept and does not grow.
     Returns per-line results and the daily unassigned factories maximum.
     """
     if not 0 < start_eff <= cap_eff:
         raise ProductionPlanError(f"efficiency start {start_eff} must be in (0, cap {cap_eff}]")
     lines = {eid: {"factories": 0.0, "eff": start_eff, "ic": 0.0} for eid in allocation}
+    for eid, (n, eff) in (initial or {}).items():
+        lines[eid].update(factories=n, eff=eff)
     max_unassigned = 0.0
     for index, f in enumerate(factories_by_day):
         if changes and index in changes:
@@ -182,7 +187,8 @@ def simulate_lines(factories_by_day, allocation, costs, *, speed, start_eff, cap
             assigned_total += ln["factories"]
             ln["ic"] += ln["factories"] * speed * ln["eff"]
             if ln["factories"] > 0:
-                ln["eff"] = min(cap_eff, ln["eff"] + rate * cap_eff * cap_eff / ln["eff"])
+                ln["eff"] = max(ln["eff"], min(cap_eff, ln["eff"] + rate * cap_eff * cap_eff / ln["eff"])) \
+                    if initial else min(cap_eff, ln["eff"] + rate * cap_eff * cap_eff / ln["eff"])
         max_unassigned = max(max_unassigned, f - assigned_total)
     out = {}
     for eid, ln in lines.items():
@@ -200,21 +206,27 @@ def _months_between(start, end):
     return (ye - ys) * 12 + (me - ms) + (1 if de > ds else 0)
 
 
-def factories_series(zf, tag, war_date, policy_args, rewards=None, law_changes=None, trade=None):
-    """Military factories per day from START up to (not including) war_date."""
+def factories_series(zf, tag, war_date, policy_args, rewards=None, law_changes=None, trade=None,
+                     save_start=None):
+    """Military factories per day from START (or the save date) up to (not including) war_date."""
+    start = START if save_start is None else save_start["date"]
     try:
-        start_day, war_day = date_to_day(START), date_to_day(war_date)
+        start_day, war_day = date_to_day(start), date_to_day(war_date)
     except ScheduleError as exc:
         raise ProductionPlanError(str(exc)) from exc
     if war_day <= start_day:
-        raise ProductionPlanError(f"--war-date {war_date} must be after {START}")
+        raise ProductionPlanError(f"--war-date {war_date} must be after {start}"
+                                  + (" (the save date)" if save_start is not None else ""))
     days = war_day - start_day
     if not policy_args or policy_args[0] == "none":
         from tools.approx.country_start import build_summary
-        f = build_summary(zf, tag, START)["owned_totals"]["factories"]
-        if f["status"] != "SOURCE_DERIVED":
-            raise ProductionPlanError("start military factories UNRESOLVED")
-        mil = f["value"]["arms_factory"]
+        if save_start is not None and save_start["factories"]["value"] is not None:
+            mil = save_start["factories"]["value"]["arms_factory"]
+        else:
+            f = build_summary(zf, tag, start)["owned_totals"]["factories"]
+            if f["status"] != "SOURCE_DERIVED":
+                raise ProductionPlanError("start military factories UNRESOLVED")
+            mil = f["value"]["arms_factory"]
         src = tagged({"policy": "none", "start_military_factories": mil}, "APPROXIMATED",
                      "constant start military factories (no construction)")
         return [mil] * days, src
@@ -222,9 +234,9 @@ def factories_series(zf, tag, war_date, policy_args, rewards=None, law_changes=N
         if len(policy_args) > 2:
             raise PlanError(f"too many policy arguments: {policy_args}")
         policy = parse_policy(policy_args[0], policy_args[1] if len(policy_args) > 1 else None)
-        months = _months_between(START, war_date)
-        plan = build_plan(zf, tag, months, policy, START, rewards=rewards, law_changes=law_changes,
-                          trade=trade)
+        months = _months_between(start, war_date)
+        plan = build_plan(zf, tag, months, policy, start, rewards=rewards, law_changes=law_changes,
+                          trade=trade, save_start=save_start)
     except PlanError as exc:
         raise ProductionPlanError(f"construction_plan: {exc}") from exc
     mil0 = plan["inputs"]["start_military_factories"]["value"]
@@ -500,8 +512,10 @@ def search_pool_vs_enemy(series, candidates, costs, weights, step, fielded_fn, s
 
 def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_override=None,
                  naval_allocation=None, search=None, apply_modifiers=True, tank_allocation=None, tank_limit=100,
-                 assume=(), rewards=None, law_changes=None, resources=None):
-    """``resources`` (X055): None, "import" (civilian factories pay for shortfalls) or "none" (short lines are
+                 assume=(), rewards=None, law_changes=None, resources=None, save_start=None):
+    """``save_start`` (X056): start at the save date; observed lines continue and ``allocation`` (optional) applies
+    to the military factories not on them.
+    ``resources`` (X055): None, "import" (civilian factories pay for shortfalls) or "none" (short lines are
     reported unsupplied).
     ``search``: None or {"objective": "weighted_units"|"ic", "candidates": [...], "naval_candidates": [...],
     "weights": {id: value per unit}, "grid_step": float, "top": int} (allocations are then searched)."""
@@ -509,6 +523,15 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
         raise ProductionPlanError(f"--resources must be import or none, got {resources!r}")
     if resources is not None and search is not None:
         raise ProductionPlanError("--resources needs a fixed allocation; it cannot be combined with --optimise")
+    if save_start is not None:
+        if save_start["tag"] != tag.strip().upper():
+            raise ProductionPlanError(f"save start is for {save_start['tag']}, not {tag}")
+        if law_changes or resources is not None or rewards:
+            raise ProductionPlanError("--save cannot be combined with --resources, law changes or focus rewards")
+        if search is not None and search.get("objective") == "vs-enemy":
+            raise ProductionPlanError("--save cannot be combined with --optimise vs-enemy")
+        assume = list(dict.fromkeys(list(assume) + list(save_start["technologies"]["value"])))
+    start = START if save_start is None else save_start["date"]
     if search is not None:
         mil_c, nav_c = list(search.get("candidates") or []), list(search.get("naval_candidates") or [])
         if not mil_c and not nav_c:
@@ -539,7 +562,7 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
         tank_section = {"technologies": tagged(ttechs, "APPROXIMATED", "tech_at_date set at the war date plus "
                                                                         "assumed"),
                         "designs": chosen, "golden_status": chosen[0]["golden_status"] if chosen else None}
-    if not alloc and not nav_alloc:
+    if not alloc and not nav_alloc and save_start is None:
         raise ProductionPlanError("give --allocation, --tank-allocation and/or --naval-allocation")
     defines = read_production_defines(zf)
     need = ("BASE_FACTORY_SPEED_MIL", "BASE_FACTORY_START_EFFICIENCY_FACTOR", "BASE_FACTORY_MAX_EFFICIENCY_FACTOR",
@@ -577,8 +600,18 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
         except res_mod.ResourcesError as exc:
             raise ProductionPlanError(str(exc)) from exc
     series, fsrc = factories_series(zf, tag, war_date, list(policy_args), rewards, law_changes,
-                                    tplan.factories if resources == "import" else None)
-    if apply_modifiers:
+                                    tplan.factories if resources == "import" else None, save_start)
+    mapped, total_series = None, series
+    if save_start is not None:
+        from tools.approx import save_lines
+        mapped = save_lines.from_save_start(save_start, rows)
+        # the allocation (and the search) only sees factories not already on an observed line
+        series = [max(0, f - mapped["occupied_factories"]) for f in total_series]
+    if apply_modifiers and save_start is not None:
+        mods = resolve_production_modifiers(
+            zf, [(i, "SOURCE_DERIVED") for i in save_start["ideas_and_laws"]["value"]],
+            save_start["technologies"]["value"])
+    elif apply_modifiers:
         mods = resolve_production_modifiers(zf, *start_modifier_inputs(zf, tag))
     else:
         mods = {"sums": {k: 0.0 for k in PRODUCTION_KEYS}, "contributions": [], "unresolved": []}
@@ -606,10 +639,13 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
     nav_series, dsrc = [], None
     if nav_alloc:
         from tools.approx.country_start import build_summary
-        f = build_summary(zf, tag, START)["owned_totals"]["factories"]
-        if f["status"] != "SOURCE_DERIVED":
-            raise ProductionPlanError("start dockyards UNRESOLVED")
-        dock = f["value"]["dockyard"]
+        if save_start is not None and save_start["factories"]["value"] is not None:
+            dock = save_start["factories"]["value"]["dockyard"]
+        else:
+            f = build_summary(zf, tag, start)["owned_totals"]["factories"]
+            if f["status"] != "SOURCE_DERIVED":
+                raise ProductionPlanError("start dockyards UNRESOLVED")
+            dock = f["value"]["dockyard"]
         nav_series = [dock] * len(series)
         dsrc = tagged({"start_dockyards": dock}, "APPROXIMATED",
                       "constant start dockyards (dockyard construction not modelled)")
@@ -670,12 +706,27 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
                             if vs is None else "split scored by the fielded force against the enemy estimate "
                             "(X044); the simulator output is APPROXIMATED, not a combat-effectiveness claim")
     res, max_unassigned = simulate_lines(series, alloc, costs, **mil_sim) if alloc else ({}, 0.0)
+    if mapped is not None and not alloc:
+        max_unassigned = max(series, default=0)  # free factories with no allocation make nothing
     nav_res, nav_unassigned = simulate_lines(nav_series, nav_alloc, nav_costs, **nav_sim) if nav_alloc else ({}, 0.0)
     lines = []
     for kind, al, rs, ctags in (("military", alloc, res, cost_tags), ("naval", nav_alloc, nav_res, nav_cost_tags)):
         lines += _line_rows(kind, al, rs, ctags)
+    if mapped is not None:
+        lines = _carried_rows(mapped["carried"], len(total_series), mil_sim) + lines
     rep = _report(tag, war_date, series, fsrc, dsrc, v, start_eff, cap_eff, rate, lines, max_unassigned,
                   nav_unassigned, mods, apply_modifiers, dict(military=mil_out, naval=nav_out, rate=eff_rate))
+    if mapped is not None:
+        rep["start"] = start
+        sec = save_lines.section(save_start, mapped)
+        if total_series and mapped["occupied_factories"] > total_series[0]:
+            sec["unresolved"].append(tagged(
+                {"on_lines": mapped["occupied_factories"], "planned_military_factories": total_series[0]},
+                "UNRESOLVED", "observed lines use more factories than the plan's start count; the observed line "
+                              "factories are kept and no factory is free until construction exceeds them"))
+        rep["save_continuation"] = sec
+        rep["unresolved"] = [u for u in rep["unresolved"] if u["value"] != "start-of-game production lines and "
+                             "stockpiles"] + [sec[k] for k in ("unmapped_lines", "unmapped_stockpile") if k in sec]
     if search_out is not None:
         rep["search"] = search_out
     if tank_section is not None:
@@ -714,12 +765,42 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
     return rep
 
 
+def _carried_rows(carried, days, sim):
+    """X056: one report row per observed save line, simulated on its own with its observed factories."""
+    out = []
+    params = {k: sim[k] for k in ("speed", "start_eff", "cap_eff", "rate")}
+    for c in carried:
+        n = c["factories"]
+        if n > 0:
+            res, _ = simulate_lines([n] * days, {c["key"]: 1.0}, {c["key"]: c["cost"]}, line_cap=n,
+                                    initial={c["key"]: (n, c["efficiency"])}, **params)
+            r = res[c["key"]]
+        else:
+            r = {"ic_produced": 0.0, "final_factories": 0.0, "final_efficiency": None}
+        eff = r["final_efficiency"]
+        out.append({
+            "equipment": c["equipment"], "kind": "military", "line": c["key"],
+            "share": tagged(0.0, "SOURCE_DERIVED", "carried save line: observed factories, no allocation share"),
+            "build_cost_ic": tagged(c["cost"], "SOURCE_DERIVED", "observed line cost in the save"),
+            "ic_produced": tagged(round(r["ic_produced"], 6), "APPROXIMATED"),
+            "units": tagged(math.floor((c["progress"] + r["ic_produced"]) / c["cost"] + 1e-9), "APPROXIMATED",
+                            "whole units completed by the war date, including observed progress"),
+            "final_factories": tagged(float(n), "SOURCE_DERIVED", "observed active factories"),
+            "final_efficiency": tagged(None if eff is None else round(eff, 6),
+                                       "UNRESOLVED" if eff is None else "APPROXIMATED"),
+            "observed": tagged({"efficiency": c["efficiency"], "produced_progress": c["progress"],
+                                "speed": c["observed_speed"]}, "SOURCE_DERIVED", "from the save"),
+        })
+    return out
+
+
 def field_force(zf, tag, rep, template_data, rows=None, pre=None):
     """X035: divisions of a count template equipped from the planned production and supported by manpower.
 
     Equipment produced per archetype = sum of whole units of the plan's lines whose equipment is that archetype
     or one of its variants (``archetype`` field of the compiled equipment rows). Stockpiles are not counted."""
     from tools.approx.manpower_check import ManpowerCheckError, manpower_limit, read_units, template_needs
+    save = rep.get("save_continuation")
     if pre is not None:  # X044: (needs, manpower limit) computed once for a whole search
         needs, lim = pre
     else:
@@ -741,27 +822,46 @@ def field_force(zf, tag, rep, template_data, rows=None, pre=None):
             unmatched.append(eid)
             continue
         produced[arch] = produced.get(arch, 0) + ln["units"]["value"]
+    stocked = {}
+    if save is not None:  # X056: observed stockpile counts toward fielding
+        for eid, amount in save["stockpile"]["value"].items():
+            row = rows.get(eid)
+            arch = (eid if row["is_archetype"] else row["archetype"]) if row else None
+            if arch is None:
+                unmatched.append(eid)
+                continue
+            stocked[arch] = stocked.get(arch, 0) + math.floor(amount + 1e-9)
     per_arch = []
     for arch, need in needs["equipment"]["value"].items():
         have = produced.get(arch, 0)
-        per_arch.append({"archetype": arch, "need_per_division": need, "produced_units": have,
-                         "divisions": math.floor(have / need + 1e-9) if need > 0 else None})
+        entry = {"archetype": arch, "need_per_division": need, "produced_units": have,
+                 "divisions": math.floor((have + stocked.get(arch, 0)) / need + 1e-9) if need > 0 else None}
+        if save is not None:
+            entry["stockpile_units"] = stocked.get(arch, 0)
+        per_arch.append(entry)
     limits = [r["divisions"] for r in per_arch if r["divisions"] is not None]
     eq_lim = min(limits) if limits else None
     mp_lim = lim["divisions_supported"]["value"]
     fielded = min(eq_lim, mp_lim) if eq_lim is not None else None
     binding = None if fielded is None else ("equipment" if eq_lim < mp_lim else
                                             "manpower" if mp_lim < eq_lim else "equipment and manpower")
-    unresolved = [tagged("equipment stockpiles at the start, existing divisions and their equipment",
-                         "UNRESOLVED", "not counted; divisions are from planned production only")]
+    if save is None:
+        unresolved = [tagged("equipment stockpiles at the start, existing divisions and their equipment",
+                             "UNRESOLVED", "not counted; divisions are from planned production only")]
+    else:
+        unresolved = [tagged("existing divisions and their equipment; stockpile use or losses between the save "
+                             "date and the war date; manpower observed in the save", "UNRESOLVED",
+                             "not counted; manpower is the history-file limit, equipment is planned production "
+                             "plus the observed stockpile")]
     if unmatched:
         unresolved.append(tagged(unmatched, "UNRESOLVED", "lines with no equipment archetype (e.g. tank designs) or "
                                                           "unresolved units are not matched to template needs"))
     if eq_lim is None:
         unresolved.append(tagged("template needs no equipment", "UNRESOLVED", "equipment limit undefined"))
     return {"template": needs, "manpower": lim,
-            "equipment_limit": tagged(per_arch, "APPROXIMATED", "whole planned units per archetype / need per "
-                                      "division; an archetype not produced gives 0"),
+            "equipment_limit": tagged(per_arch, "APPROXIMATED", "whole planned units (plus the save stockpile "
+                                      "with --save) per archetype / need per division; an archetype neither produced "
+                                      "nor stocked gives 0"),
             "divisions_equipped": tagged(eq_lim, "APPROXIMATED" if eq_lim is not None else "UNRESOLVED",
                                          "minimum over needed archetypes"),
             "divisions_manned": lim["divisions_supported"],
@@ -867,9 +967,12 @@ def render_text(rep):
         L.append(f"  dockyards: {i['dockyards']['value']} [{i['dockyards']['status']}]; speed "
                  f"{i['factory_speed_nav']['value']} IC/dockyard/day")
     for ln in rep["lines"]:
-        L.append(f"  {ln['kind']:<8} {ln['equipment']:<32} share {ln['share']['value']:<5} IC/unit {ln['build_cost_ic']['value']!s:<6} "
+        L.append(f"  {ln['kind']:<8} {ln.get('line', '') and ln['line'] + ' '}{ln['equipment']:<32} share {ln['share']['value']:<5} IC/unit {ln['build_cost_ic']['value']!s:<6} "
                  f"[{ln['build_cost_ic']['status']}] units {ln['units']['value']} [{ln['units']['status']}] "
                  f"eff {ln['final_efficiency']['value']}")
+    if "save_continuation" in rep:
+        from tools.approx import save_lines
+        L += save_lines.text_lines(rep["save_continuation"])
     if "resources" in rep:
         from tools.approx import resources as res_mod
         L += [f"  {x} " for x in res_mod.trade_lines(rep["resources"])]
@@ -909,7 +1012,8 @@ def render_text(rep):
                  f"{f['manpower']['recruitable_factor']['value']} -> recruitable "
                  f"{f['manpower']['recruitable_manpower']['value']} [APPROXIMATED]")
         for r in f["equipment_limit"]["value"]:
-            L.append(f"    {r['archetype']}: need {r['need_per_division']}/division, produced {r['produced_units']} "
+            L.append(f"    {r['archetype']}: need {r['need_per_division']}/division, produced {r['produced_units']}"
+                     + (f" + stockpile {r['stockpile_units']}" if "stockpile_units" in r else "") + " "
                      f"-> {r['divisions']} divisions [APPROXIMATED]")
         L.append(f"    divisions equipped {f['divisions_equipped']['value']}, manned {f['divisions_manned']['value']}, "
                  f"fielded {f['divisions_fielded']['value']} [{f['divisions_fielded']['status']}] "
@@ -967,6 +1071,8 @@ def main(argv=None):
                     help="count template JSON file or bundled example name: divisions equipped and manned (X035)")
     ap.add_argument("--format", choices=("json", "text"), default="text")
     ap.add_argument("--zip", default=None)
+    from tools.approx import save_start as sst
+    sst.add_cli(ap)
     a = ap.parse_args(argv)
     from tools.approx.designer_bridge import DesignerBridgeError
     from tools.approx.division_eval import DivisionEvalError, load_template_arg
@@ -1010,12 +1116,13 @@ def main(argv=None):
                     search["naval_costs"] = json.loads(a.naval_costs)
             elif a.objective_file:
                 raise ProductionPlanError("--objective-file needs --optimise")
-            elif a.allocation is None and naval is None and a.tank_allocation is None:
+            elif a.allocation is None and naval is None and a.tank_allocation is None and not a.save:
                 raise ProductionPlanError("give --allocation, --tank-allocation, --naval-allocation or --optimise")
             rep = build_report(zf, a.tag, a.war_date, a.allocation, a.construction_policy, a.efficiency_rate,
                                naval, search, apply_modifiers=not a.no_start_modifiers,
                                tank_allocation=a.tank_allocation, tank_limit=a.tank_limit,
-                               assume=a.assume_technologies, resources=a.resources)
+                               assume=a.assume_technologies, resources=a.resources,
+                               save_start=sst.from_args(a))
             if a.field:
                 if rep.get("resources", {}).get("unsupplied_lines", {}).get("value"):
                     raise ProductionPlanError("--field with unsupplied lines: fielded divisions are UNRESOLVED "
@@ -1027,7 +1134,7 @@ def main(argv=None):
     except json.JSONDecodeError as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": f"bad JSON: {exc}"}))
         return 2
-    except (ProductionPlanError, DesignerBridgeError, ObjectiveError, VsEnemyError) as exc:
+    except (ProductionPlanError, DesignerBridgeError, ObjectiveError, VsEnemyError, sst.SaveStartError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2
     print(json.dumps(rep, indent=1) if a.format == "json" else render_text(rep))

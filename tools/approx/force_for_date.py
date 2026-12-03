@@ -157,8 +157,8 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
             tagged("land/air/navy designs: the save's researched technologies are passed as assumed technologies; "
                    f"their own technology schedule and country data still come from history files at {START}",
                    "APPROXIMATED", "fallback to history files"),
-            tagged(f"production stage: factories, construction and military lines are planned from history files "
-                   f"at {START}, not from the save (the save's military lines are listed in save_start only)",
+            tagged("production stage: factories, observed military lines and stockpile are taken from the save "
+                   "(production.save_continuation); tank-line technology dates still come from history files",
                    "APPROXIMATED", "fallback to history files"),
         ]
     try:
@@ -271,7 +271,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                                "APPROXIMATED", "candidates are the equipment of the top-ranked template of the first "
                                                "division role; weights 1 per unit unless the objective is ic")
         sec["production"] = pp.build_report(zf, tag, war_date, alloc, p["construction_policy"], None, None, search,
-                                              rewards=effects, law_changes=law_changes)
+                                              rewards=effects, law_changes=law_changes, save_start=save_start)
         if resources is not None:  # X055: apply to the chosen allocation, then to the construction stage
             if save_start is not None:
                 raise ForceForDateError("--resources cannot be combined with --save")
@@ -401,7 +401,9 @@ def summarise(sec):
                                  "build_cost_ic": d.get("build_cost_ic")} for d in r["designs"]]
                             for h, r in sec["navy"].items()},
            "production_lines": [{"equipment": ln["equipment"], "share": ln["share"]["value"],
-                                 "units": ln["units"]["value"]} for ln in sec["production"]["lines"]]}
+                                 "units": ln["units"]["value"],
+                                 **({"line": ln["line"]} if "line" in ln else {})}
+                                for ln in sec["production"]["lines"]]}
     return out
 
 
@@ -457,8 +459,8 @@ def _lines(rep):
         L.append(("Recommended designs", f"ship {h}: {v or 'none buildable [UNRESOLVED]'}"))
     L.append(("Production by the war date", f"candidates: {_short(rep['production']['candidates']['value'])}"))
     for ln in s["production_lines"]:
-        L.append(("Production by the war date", f"{ln['equipment']}: share {ln['share']}, units {ln['units']} "
-                                                "[APPROXIMATED]"))
+        how = f"carried {ln['line']}" if "line" in ln else f"share {ln['share']}"
+        L.append(("Production by the war date", f"{ln['equipment']}: {how}, units {ln['units']} [APPROXIMATED]"))
     for d in rep.get("design_availability", {}).get("designs", []):
         a = d["available_from"]
         L.append(("Design availability", f"{d['kind']} {d['group']} {d['id']}: from {a['value']} [{a['status']}]; "
@@ -472,6 +474,10 @@ def _lines(rep):
     if "checklist" in rep:
         from tools.approx import playalong
         L += [("Dated checklist (PLANNING_APPROXIMATION)", f"{d}: {t}") for d, t in playalong.lines(rep["checklist"])]
+    if "save_continuation" in rep["production"]:
+        from tools.approx import save_lines
+        L += [("Save lines and stockpile (PLANNING_APPROXIMATION)", x.strip())
+              for x in save_lines.text_lines(rep["production"]["save_continuation"])]
     if "resources" in rep["production"]:
         from tools.approx import resources as res_mod
         L += [("Resources and trade (PLANNING_APPROXIMATION)", x)

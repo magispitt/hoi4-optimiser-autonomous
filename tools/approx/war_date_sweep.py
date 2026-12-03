@@ -129,10 +129,9 @@ def metric_value(r, metric):
     """Value of ``metric`` in a sweep row; None means UNRESOLVED at that date (never zero)."""
     if metric.startswith("units:"):
         eid = metric[len("units:"):]
-        for ln in r["production_split"]["value"]:
-            if ln["equipment"] == eid:
-                return ln["units"]
-        return None
+        # several lines can make one equipment (a carried save line and a new one, X056)
+        units = [ln["units"] for ln in r["production_split"]["value"] if ln["equipment"] == eid]
+        return None if not units or None in units else sum(units)
     if metric == "technologies":
         return r["technologies"]["value"]
     if metric in ("objective_score", "divisions_fielded"):
@@ -182,7 +181,7 @@ def build_sweep(zf, tag, dates, kwargs, template=None, thresholds=()):
                       "APPROXIMATED")]
     if template is not None:
         caveats.append(tagged("divisions_fielded counts planned military production and start manpower only "
-                              "(no stockpiles or existing divisions; tank lines not matched)", "APPROXIMATED"))
+                              "(no existing divisions; stockpiles only from a --save start; tank lines not matched)", "APPROXIMATED"))
     return {"schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
             "tag": rows[0]["report"]["tag"], "dates": dates, "rows": rows,
             "thresholds": evaluate_thresholds(rows, list(thresholds)), "caveats": caveats}

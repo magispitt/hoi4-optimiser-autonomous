@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-03T10:05:38Z",
+  "run_finished_at": "2026-12-03T10:16:57Z",
+  "starting_commit": "4ed814ae27c67f037b72931f4a5ab12ed81f9e6f",
+  "precommit_head": "4ed814ae27c67f037b72931f4a5ab12ed81f9e6f",
+  "status": "PROGRESS_COMMITTED",
+  "topic": "X056: save continuation - existing production lines and stockpiles seed the production plan (PLANNING_APPROXIMATION)",
+  "files_changed": [
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261203T101657Z_x056_save_continuation.json",
+    "tools/approx/README.md",
+    "tools/approx/force_for_date.py",
+    "tools/approx/production_plan.py",
+    "tools/approx/save_lines.py",
+    "tools/approx/save_start.py",
+    "tools/approx/tests/ci_shard.py",
+    "tools/approx/tests/test_save_lines.py",
+    "tools/approx/war_date_sweep.py"
+  ],
+  "tests": [
+    {
+      "name": "pytest tools/approx/tests/test_{save_lines,save_start,production_plan,production_modifiers,production_land,production_plan_search,war_date_sweep,force_for_date}.py (85 passed; before the max-unassigned and carried-line labelling edits)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "pytest tools/approx/tests/test_{save_lines,examples,front_door,ci_workflow,playalong,resource_trade,resources,vs_enemy,objective,field_force,save_summary,save_start,war_date_sweep,force_for_date,production_check,conflict_dates}.py (205 passed; final code)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python -m tools.approx.examples --check (EXAMPLES_OK)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "4ed814ae27c67f037b72931f4a5ab12ed81f9e6f",
+    "status": "PASS",
+    "details": "HOI4 repository validation success on the starting commit (approximation tools path-filtered: docs-only commit)"
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (read-only)",
+    "workspace/campaign/tests/fixtures/v085_minimal_1_19_2.melted.hoi4 (read-only)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "tasks[70] X057 branch comparison, after this commit's exact-SHA CI passes.",
+  "notes": "Readings for review: observed line cost used as unit IC; observed produced progress added as IC toward the next unit; efficiency = mean of the first active_factories entries (percent); an efficiency above the model cap is kept without growth; allocation and search apply only to factories not on observed lines. Mapping is the save registry's equipment type token only. Manpower stays the history-file limit. Queue cursor 69 -> 70.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZW194m81BnUMuNpxvXh",
+    "scheduled_for": "2026-12-03T10:00:00Z",
+    "started_at": "2026-12-03T10:05:38Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-03/session_015GHZW194m81BnUMuNpxvXh.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-03/session_015GHZW194m81BnUMuNpxvXh.end.json"
+  }
+}

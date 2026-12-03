@@ -133,6 +133,7 @@ def load_save_start(save, tag, decoder=None):
         "ideas_and_laws": summ["ideas_and_laws"],
         "research_slots": summ["research_slots"],
         "military_production_lines": summ["military_production_lines"],
+        "equipment_stockpile": summ["equipment_stockpile"],
         "active_research": summ["active_research"],
         "fallbacks": fallbacks,
         "unresolved": summ["unresolved"],
