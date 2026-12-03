@@ -1,0 +1,63 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-03T18:06:26Z",
+  "run_finished_at": "2026-12-03T18:24:32Z",
+  "starting_commit": "d179f4a162c626ea838db0e8359d29f81345c67a",
+  "precommit_head": "c2afdc5b24f824266e9fe3e2073bef0411cdb72d",
+  "status": "PROGRESS_COMMITTED",
+  "topic": "CI repair of X061: regenerate worked examples (approx-tools smoke 'examples --check' failed)",
+  "files_changed": [
+    "docs/approx_examples/eng_major_democracy.md",
+    "docs/approx_examples/rom_minor_communist_branch.md",
+    "docs/approx_examples/sov_major_non_democracy.md",
+    "runs/20261203T182432Z_x061_ci_repair_examples.json"
+  ],
+  "tests": [
+    {
+      "name": "python -m tools.approx.examples --check (EXAMPLES_OK)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python -m tools.approx list; focus_index --help",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "pytest tools/approx/tests/test_examples.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "full tools/approx test suite (left to exact-SHA CI)",
+      "status": "NOT_RUN",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "c2afdc5b24f824266e9fe3e2073bef0411cdb72d",
+    "status": "FAIL",
+    "details": "HOI4 repository validation success; HOI4 approximation tools failure: job smoke (examples --check); test shards 1-3 success"
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (read-only)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Check this commit's exact-SHA CI, then tasks[75] A015.",
+  "notes": "X061 changed the research-speed UNRESOLVED list text without regenerating docs/approx_examples; the only diff is that one line in each of three reports. No code or test changed. Queue cursor stays 75.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVxMWJ7iRUu6q4Vkjqd",
+    "scheduled_for": "2026-12-03T18:00:00Z",
+    "started_at": "2026-12-03T18:06:26Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-03/session_015GHZVxMWJ7iRUu6q4Vkjqd.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-03/session_015GHZVxMWJ7iRUu6q4Vkjqd.end.json"
+  }
+}
