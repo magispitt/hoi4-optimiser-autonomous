@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-03T00:02:24Z",
+  "run_finished_at": "2026-12-03T00:04:41Z",
+  "starting_commit": "6c92829a49cfb57f3f68a1222428dba9d594bb49",
+  "precommit_head": "6c92829a49cfb57f3f68a1222428dba9d594bb49",
+  "topic": "Planner option (b): update FEATURE_TIMELINE.md (stale since cursor 61; now cursor 63, X081 and X050 actuals, 4-hour worker cadence)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "FEATURE_TIMELINE.md",
+    "runs/20261203T000441Z_planner_feature_timeline.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head CI",
+      "status": "PASS",
+      "environment": "GitHub Actions",
+      "details": "Exact SHA 6c92829: HOI4 repository validation run 46985080631 success; HOI4 approximation tools run 46985080782 success."
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "CONTROL_PLANE_OK"
+    },
+    {
+      "name": "exact-SHA CI lookup for commits since the previous timeline update",
+      "status": "PASS",
+      "environment": "GitHub REST API",
+      "details": "f3efa13 (X081): approximation tools 46941597475 + repository validation 46941597221 success. 5df6803 (X050): approximation tools 46983542633 FAILURE + repository validation 46983542584 success; first fully passing SHA containing it 6c92829 (CI repair). 4c484fc (owner control plane) and f1a7a8f (previous timeline, docs-only): repository validation success."
+    },
+    {
+      "name": "first-estimate column unchanged for all 95 previous task rows (scripted comparison against HEAD); one new row X081",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "receipt JSON Schema validation against RUN_RECEIPT_SCHEMA.json",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "6c92829a49cfb57f3f68a1222428dba9d594bb49",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "All workflow runs for exact starting HEAD 6c92829 completed success (repository validation and approximation tools)."
+  },
+  "evidence_used": [
+    "AUTOMATION_PROVIDER.md: planner order of precedence, timeline rules, current 4-hour worker cadence",
+    "AUTONOMOUS_ATOMIC_QUEUE.json: cursor 63 (X051), 96 tasks, A013 last; no pending_owner_reprioritization",
+    "HUMAN_ACTION_REQUEST.json: HAR-2026-11-30-X014-LAND-GOLDENS CLOSED_UNRECOVERABLE (cursor not blocked)",
+    "automation-telemetry END records 2026-12-02 17:46Z (control plane), 18:05Z (X081), 22:05Z (X050 + repair)",
+    "git log f1a7a8f..6c92829 and exact-SHA workflow runs via GitHub REST"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker executes X051 (cursor 63) at 02:00Z. A top-up is due at the first planner run that finds fewer than 24 non-refill tasks before A013 (32 remain now; expected after X058).",
+  "notes": "Precedence: no pending_owner_reprioritization; tasks[63]=X051 is not blocked (only human action request is CLOSED_UNRECOVERABLE) and is not a refill task; 32 non-refill tasks remain before A013 (>= 24), so no top-up; FEATURE_TIMELINE.md was last updated at HEAD 9d1dcf6 (cursor 61) and X081, X050 completed since, so option (b) applies. Docs-only commit. First estimates unchanged; actuals recorded only with exact-SHA CI (X050 names the repair SHA because its own approximation-tools run failed); no tool marked TRUSTED and no milestone marked complete. Estimates use measured throughput (2 tasks in 2 worker invocations, 1.0 task/invocation) at 6 invocations/day: central 6/day, range 3-12/day, counted from 2026-12-03 02:00Z.",
+  "automation_execution": {
+    "automation_id": "trig_01WSGzeErnP3qAhNzpWovbt7",
+    "run_id": "session_015GHZVyA7if11rfTrPA9unR",
+    "scheduled_for": "2026-12-03T00:00:00Z",
+    "started_at": "2026-12-03T00:02:24Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-03/session_015GHZVyA7if11rfTrPA9unR.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-03/session_015GHZVyA7if11rfTrPA9unR.end.json"
+  }
+}
