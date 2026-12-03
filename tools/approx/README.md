@@ -15,7 +15,7 @@ A tool is `TRUSTED` only when it has been checked against a real reference, has 
 | Tool | Status | Reference check | Known limitations |
 |---|---|---|---|
 | `focus_index` | EXPERIMENTAL | none yet | Tree selection is lexical; `available` / `bypass` / `allow_branch` and weights are not evaluated. |
-| `focus_path` | EXPERIMENTAL | none yet | Greedy OR-group choice; base days only, no focus-speed modifiers; conditions UNRESOLVED. |
+| `focus_path` / `focus_check` | EXPERIMENTAL (fix 1/3 done) | `focus_check` (X059): base days of every indexed focus, and route totals of the checked focuses, equal `cost` x `NFocus.FOCUS_POINT_DAYS` re-read from source; the frozen UK snapshot's current-focus progress lies within its duration (a bound only). No focus duration or completion date is observed. | Greedy OR-group choice; base days only, no focus-speed modifiers; conditions UNRESOLVED; the save's progress unit is undocumented (read as days, APPROXIMATED); completion dates NOT_COMPARABLE. |
 | `focus_rewards` | EXPERIMENTAL | none yet | Lexical extraction of selected effect kinds only; conditional, random, scoped and scripted effects UNRESOLVED; focus `available`/`bypass` and events not evaluated. |
 | `focus_branch` | EXPERIMENTAL | none yet | Ideology effects matched lexically; conditional and scripted effects not followed. |
 | `country_start` | EXPERIMENTAL | `country_start_check` (X052, fix 1/3): no field comparable with the repository fixture (NO_REFERENCE). | `if` / DLC blocks and country-scope blocks not applied; default laws APPROXIMATED; transfers by effects not followed. Not checked against any real save: the fixture is dated 1936.5.1, and `save_summary` does not represent owned states or factories. |
@@ -141,6 +141,17 @@ It computes the prerequisite route to a target focus, using the index above.
 - **Conditions.** `available` / `bypass` / `allow_branch` on route focuses are listed as `UNRESOLVED`. They are neither assumed met nor failed.
 - **Locked out.** The direct `mutually_exclusive` partners of route focuses, in either direction.
 - **Fail-closed errors** (CLI exit 2, `FAILED_CLOSED`): unknown target, prerequisite cycle, a group with no resolvable option, or an ambiguous tree. Empty prerequisite groups and missing ids are recorded in `unresolved_references`.
+
+## Focus duration check (`focus_check.py`, X059)
+
+```
+python -m tools.approx.focus_check [--focus ID ...]
+python -m tools.approx.focus_check --save PATH --tag ENG [--decoder PATH]
+```
+
+PLANNING_APPROXIMATION only, never exactness evidence. The rule is cited from `common/defines/00_defines.lua` (`NFocus.FOCUS_POINT_DAYS`; without it the rule checks are `UNRESOLVED`). Each focus `cost` is re-read from its tree file and compared with the index's base days and with `focus_path` cumulative and total days. Observations come from one focus state (default: the accepted pre-turn snapshot): current progress within the duration, completion date (`NOT_COMPARABLE`: none is serialized) and, with `--save` only, whether the completed durations fit in the days since 1936.1.1. Results are `PASS`, `CONTRADICTION` or `NOT_COMPARABLE`; missing evidence exits 2.
+
+Status: `focus_path` stays **EXPERIMENTAL** (fix 1/3). The formula check confirms the arithmetic against the documented define, not observed durations; focus-speed modifiers are not applied.
 
 ## Ideology-branch mode (`focus_branch.py`)
 
