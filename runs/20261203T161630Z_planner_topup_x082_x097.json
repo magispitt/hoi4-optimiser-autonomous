@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-03T16:11:54Z",
+  "run_finished_at": "2026-12-03T16:16:30Z",
+  "starting_commit": "cefdca8d663037d7f1bc0f5f01ad4ad892f562e5",
+  "precommit_head": "cefdca8d663037d7f1bc0f5f01ad4ad892f562e5",
+  "topic": "Planner top-up: 18 tasks (X082-X097, A016, A017) inserted before the A013 refill task (21 non-refill tasks remained, below 24)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261203T161630Z_planner_topup_x082_x097.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head CI (HOI4 repository validation, HOI4 approximation tools)",
+      "status": "PASS",
+      "environment": "GitHub Actions",
+      "details": "Runs 47127561596 and 47127561589 for exact SHA cefdca8 completed success."
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "CONTROL_PLANE_OK"
+    },
+    {
+      "name": "queue invariants (cursor 74 unchanged; tasks[0..94] and A013 identical; A013 last; 18 new ids unique; non-queue keys unchanged; JSON formatting preserved, insert-only diff)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "receipt JSON Schema validation against RUN_RECEIPT_SCHEMA.json",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "cefdca8d663037d7f1bc0f5f01ad4ad892f562e5",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "All workflow runs for exact starting HEAD cefdca8 completed success."
+  },
+  "evidence_used": [
+    "AUTOMATION_PROVIDER.md: planner order of precedence, top-up rule (<24 non-refill tasks), 12-24 batch size",
+    "ROADMAP.md: Flagship force-for-date pipeline, Usefulness-first ordering rule, Trusted-tool bar (fix budget, one-third balance)",
+    "PRODUCT_GOAL.md required properties 1, 4-6 (save ingestion, search, dated playalong plan, generalization)",
+    "tools/approx/README.md trust table: focus_path fix 1/3 done (base days only, no focus-speed modifiers); law_path tick period unconfirmed, no reference check; resources no reference check; save_summary does not represent owned states or factories; construction_plan has fixed policies only (no switch-date optimisation)",
+    "Pinned archive checks this run: common/defines/00_defines.lua contains FOCUS_PROGRESS_PEACE/WAR, BASE_POLITICAL_POWER_INCREASE, BASE_LAND/NAVAL_EQUIPMENT_CONVERSION_IC_COST_FACTOR and training, fuel, convoy, supply-hub and railway defines; map/supply_nodes.txt, map/railways.txt and 305 map/strategicregions files present; history/countries (e.g. GER) and 114 history/states files carry 1939.1.1 blocks; common/bookmarks present; no focus-speed modifier key found in common/ideas or common/country_leader (X087 therefore records the search and applies only cited defines when none exists)",
+    "working/v090/source_provenance: CHAT1_PRETURN_FACTORY_MODIFIER_SNAPSHOT_SCHEMA_V3.json and project_chat1_unresolved_v3.py exist (source-contract-v2.yml) while PROJECT_STATE next_priority[0] and OPEN_ISSUES V090-SOURCE-CONTRACT-V2-SEMANTICS still request a presence-aware contract (gap noted by the 2026-12-02 top-up receipt) -> A016",
+    "evidence/recovered_artifacts Chat 3 ZIP member list: catalogs/MIO_SOURCE_SELECTOR_CATALOGUE.json present; A011 source_mio_identity.py present -> A017",
+    "HUMAN_ACTION_REQUEST.json HAR-2026-11-30-X014-LAND-GOLDENS: CLOSED_UNRECOVERABLE (cursor task X061 not blocked)",
+    "Queue X061-X080 and A015 objectives (to avoid overlap)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker executes X061 (cursor 74): research scheduler trust fix 3/3.",
+  "notes": "Precedence: no pending_owner_reprioritization; tasks[74]=X061 is not blocked (the only human action request is CLOSED_UNRECOVERABLE) and is not a refill task; 21 non-refill tasks remained (<24), so top-up (a2) applies. Inserted 18 tasks before A013; non-refill from cursor now 39. Order (usefulness / effort, after the existing X061-X080 chain): X082 civ-to-mil switch-date optimisation (the most common HOI4 industry question; cheap reuse of construction_plan's existing policies); X083 reproducible config file (cheap, makes every plan re-runnable and shareable); X084 start stockpiles (cheap source read; production and field-a-force currently ignore start equipment); X085 1939 bookmark start (many players start there; dated history blocks verified present); X086 division training time (fielded-by-date currently ignores training); X087 focus_path fix 2/3 (war-time focus progress defines); X088 fuel at the war date; X089 design upgrade keep-or-switch (approximation only; exact model switching stays UNRESOLVED_FAIL_CLOSED); X090 law_path fix 1/3 (PP tick period from source + frozen-evidence check); A016 exactness-track reconciliation of the existing v3 presence-aware contract with PROJECT_STATE next_priority[0] (diagnostic, no status promotion); X091 research-order search (flagship stage 2, product property 4); X092 save ingestion of states/buildings/construction lines (product property 1; unblocks country_start_check comparisons); X093 resources fix 1/3; X094 border supply (needs X074/X075); A017 MIO selector catalogue cross-check vs A011 (diagnostic); X095 convoys; X096 air regions over the border (needs X075, X067); X097 worked-examples refresh with drift check (last, so it covers the new options). Fix tasks: X087, X090, X093 = 3/18, within one third. Dependencies are all earlier in the queue. Frozen designers never modified. No existing task, done condition or cursor changed; nothing deleted. FEATURE_TIMELINE.md will catch up on the next planner run (top-up commits stay queue-only).",
+  "automation_execution": {
+    "automation_id": "trig_01WSGzeErnP3qAhNzpWovbt7",
+    "run_id": "session_015GHZVz9hhEEAkMpcHHdb3d",
+    "scheduled_for": "2026-12-03T16:00:00Z",
+    "started_at": "2026-12-03T16:11:54Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-03/session_015GHZVz9hhEEAkMpcHHdb3d.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-03/session_015GHZVz9hhEEAkMpcHHdb3d.end.json"
+  }
+}
