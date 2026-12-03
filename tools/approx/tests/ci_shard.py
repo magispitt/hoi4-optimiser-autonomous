@@ -59,6 +59,7 @@ WEIGHTS = {
     "test_tech_path.py": 1,
     "test_tech_schedule.py": 2,
     "test_vs_enemy.py": 14,
+    "test_war_date_sweep.py": 45,
     "test_war_triggers.py": 28,
 }
 

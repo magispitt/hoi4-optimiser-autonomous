@@ -30,6 +30,9 @@ CLI:  python -m tools.approx.force_for_date --tag <TAG> --war-date <YYYY.M.D> [-
           [--air-missions ...] [--ship-hulls ...] [--top N] [--tank-limit N] [--division-limit N]
           [--air-limit N] [--ship-limit N] [--max-hulls N] [--design-availability] [--checklist]
           [--format markdown|json|text]
+      War-date sweep (X051, ``war_date_sweep``) instead of --war-date:
+          --war-date-sweep D1,D2,... | --war-date D --sweep-every N --until D2
+          [--field TEMPLATE] [--threshold METRIC=VALUE ...]
 """
 from __future__ import annotations
 
@@ -461,11 +464,36 @@ def render_markdown(rep):
     return "\n".join(out)
 
 
+def sweep_dates(a):
+    """The sweep's dates from the CLI arguments, or None for a single-date run; bad combinations fail closed."""
+    from tools.approx import war_date_sweep as wds
+    if a.war_date_sweep is not None:
+        if a.war_date is not None or a.sweep_every is not None or a.until is not None:
+            raise wds.SweepError("--war-date-sweep cannot be combined with --war-date, --sweep-every or --until")
+        return wds.parse_dates(a.war_date_sweep)
+    if a.sweep_every is not None or a.until is not None:
+        if a.sweep_every is None or a.until is None or a.war_date is None:
+            raise wds.SweepError("--sweep-every needs --until and a --war-date (the first swept date)")
+        return wds.every_n_months(a.war_date, a.sweep_every, a.until)
+    if a.war_date is None:
+        raise ForceForDateError("give --war-date, or --war-date-sweep")
+    if a.field or a.threshold:
+        raise wds.SweepError("--field and --threshold apply to a sweep (--war-date-sweep or --sweep-every)")
+    return None
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Force-for-date advisor v0 (PLANNING_APPROXIMATION)")
     ap.add_argument("--tag", required=True)
-    ap.add_argument("--war-date", required=True,
+    ap.add_argument("--war-date", default=None,
                     help="YYYY.M.D, or 'auto' for the earliest conflict_dates candidate (ESTIMATE)")
+    ap.add_argument("--war-date-sweep", default=None, help="D1,D2,...: report each war date (X051)")
+    ap.add_argument("--sweep-every", type=int, default=None,
+                    help="sweep from --war-date every N months up to --until (X051)")
+    ap.add_argument("--until", default=None, help="last date of --sweep-every")
+    ap.add_argument("--field", default=None, help="sweep only: count divisions of this template (file or example)")
+    ap.add_argument("--threshold", action="append", default=None,
+                    help="sweep only, repeatable: METRIC=VALUE; reports the earliest swept date meeting it")
     ap.add_argument("--enemy", default=None, help="with --war-date auto: only candidates against this tag")
     ap.add_argument("--goal", default=None, help="focus id or branch:<ideology> (optional focus route)")
     ap.add_argument("--no-focus-rewards", action="store_true",
@@ -492,27 +520,41 @@ def main(argv=None):
     from tools.approx import save_start as sst
     sst.add_cli(ap)
     a = ap.parse_args(argv)
+    from tools.approx import war_date_sweep as wds
     from tools.approx.designer_bridge import DesignerBridgeError
+    from tools.approx.division_eval import DivisionEvalError, load_template_arg
     try:
         alloc = json.loads(a.allocation) if a.allocation else None
         save = sst.from_args(a)
         uobj = load_objective(a.objective_file) if a.objective_file else None
+        dates = sweep_dates(a)
+        template = load_template_arg(a.field) if a.field else None
+        thresholds = wds.parse_thresholds(a.threshold, template is not None)
+        kwargs = dict(goal=a.goal, objective=a.objective, allocation=alloc,
+                      construction_policy=a.construction_policy, targets=a.research_targets,
+                      assume=a.assume_technologies, division_roles=a.division_roles, tank_roles=a.tank_roles,
+                      air_missions=a.air_missions, ship_hulls=a.ship_hulls, top=a.top, tank_limit=a.tank_limit,
+                      division_limit=a.division_limit, max_support=a.max_support, air_limit=a.air_limit,
+                      ship_limit=a.ship_limit, max_hulls=a.max_hulls, grid_step=a.grid_step, save_start=save,
+                      design_availability=a.design_availability, user_objective=uobj, checklist=a.checklist,
+                      apply_rewards=not a.no_focus_rewards)
         with open_pinned(a.zip) as zf:
-            war_date, auto = resolve_war_date(zf, a.tag, a.war_date, a.enemy, save)
-            rep = build_report(zf, a.tag, war_date, a.goal, a.objective, alloc, a.construction_policy,
-                               a.research_targets, a.assume_technologies, a.division_roles, a.tank_roles,
-                               a.air_missions, a.ship_hulls, a.top, a.tank_limit, a.division_limit, a.max_support,
-                               a.air_limit, a.ship_limit, a.max_hulls, a.grid_step, save, auto,
-                               a.design_availability, uobj, a.checklist,
-                               not a.no_focus_rewards)
+            if dates is None:
+                war_date, auto = resolve_war_date(zf, a.tag, a.war_date, a.enemy, save)
+                rep = build_report(zf, a.tag, war_date, war_date_auto=auto, **kwargs)
+            else:
+                rep = wds.build_sweep(zf, a.tag, dates, kwargs, template, thresholds)
     except json.JSONDecodeError as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": f"bad JSON: {exc}"}))
         return 2
-    except (ForceForDateError, DesignerBridgeError, sst.SaveStartError, ObjectiveError) as exc:
+    except (ForceForDateError, DesignerBridgeError, sst.SaveStartError, ObjectiveError, wds.SweepError,
+            DivisionEvalError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2
     if a.format == "json":
         print(json.dumps(rep, indent=1, default=str))
+    elif dates is not None:
+        print(wds.render(rep, a.format))
     elif a.format == "markdown":
         print(render_markdown(rep))
     else:

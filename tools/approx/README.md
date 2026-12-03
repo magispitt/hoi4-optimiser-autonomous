@@ -647,6 +647,20 @@ Production uses `--allocation` if given. Otherwise it searches allocations with 
 
 Every stage keeps its own SOURCE_DERIVED / APPROXIMATED / UNRESOLVED tags. Its TRUSTED / EXPERIMENTAL status is read from the trust table above, so the report cannot drift from it. The UNRESOLVED items of all stages are aggregated, each with the stages that report it. Defaults are small search bounds: one division role, light and medium tanks, fighters and destroyers. The output is a planning approximation, never exactness evidence. It does not claim combat effectiveness: no combat model links the sections yet.
 
+## War-date sweep (`war_date_sweep.py`, X051)
+
+```
+python -m tools.approx.force_for_date --tag ROM --war-date-sweep 1937.1.1,1938.1.1,1939.1.1 [--field infantry_7_2]
+    [--threshold divisions_fielded=24] [--threshold military_factories=20] ...
+python -m tools.approx.force_for_date --tag ROM --war-date 1937.1.1 --sweep-every 6 --until 1940.1.1 ...
+```
+
+Runs the single-date pipeline once per war date, with all other `force_for_date` arguments shared, and shows how the recommended force changes. Per date it reports civilian and military factories, the technology count, the recommended designs, the production split and the objective score (the chosen `--objective` over the military lines; also computed with a user `--allocation`). Each date's full report is in `--format json` under `rows[].report` and equals a direct single-date run with the same arguments. Dates are reported in chronological order; at most 24 per sweep.
+
+`--field TEMPLATE` also counts divisions fielded by each date (as `production_plan --field`: planned production and start manpower only). `--threshold METRIC=VALUE` (repeatable) reports the earliest swept date at which the value is at least VALUE. Metrics: `divisions_fielded` (needs `--field`), `military_factories`, `civilian_factories`, `technologies`, `objective_score`, `units:<equipment_id>`. Thresholds are **user planning scores**, not combat predictions.
+
+PLANNING_APPROXIMATION only, never exactness evidence; trust status is that of `force_for_date` and its stages (EXPERIMENTAL). Limitations: days between swept dates are not evaluated; without `--allocation` the candidates and split are searched again at each date, so scores need not rise with a later date; a value that is UNRESOLVED at a date is listed as such, never counted as zero or as a miss; `--war-date auto` cannot be used to start a sweep.
+
 ## Design availability (`design_techs.py`, X038)
 
 ```

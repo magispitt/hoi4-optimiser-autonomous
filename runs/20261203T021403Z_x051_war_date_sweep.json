@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-03T02:05:32Z",
+  "run_finished_at": "2026-12-03T02:14:03Z",
+  "starting_commit": "35d37021174a095b96eb46d76ffa7418a5d98419",
+  "precommit_head": "35d37021174a095b96eb46d76ffa7418a5d98419",
+  "status": "PROGRESS_COMMITTED",
+  "topic": "X051: war-date sweep for force_for_date (PLANNING_APPROXIMATION)",
+  "tests": [
+    {
+      "name": "pytest tools/approx/tests/test_{force_for_date,front_door,ci_workflow,examples,playalong,objective,focus_apply,cache,war_date_sweep}.py (155 passed, before a final one-line rendering fix)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "pytest tools/approx/tests/test_{war_date_sweep,front_door,ci_workflow}.py after the rendering fix (77 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python -m tools.approx.examples --check (EXAMPLES_OK)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "35d37021174a095b96eb46d76ffa7418a5d98419",
+    "status": "PASS",
+    "details": "HOI4 repository validation success; approximation tools path-filtered (last tools commit 6c92829 PASS)"
+  },
+  "next_action": "tasks[64] X052 country-start check, after this commit's exact-SHA CI passes.",
+  "notes": "New tools/approx/war_date_sweep.py; force_for_date gains --war-date-sweep, --sweep-every/--until, --field and --threshold. --war-date is no longer argparse-required; its absence without a sweep still exits 2 (now with a FAILED_CLOSED JSON). Single-date output unchanged. Tool stays EXPERIMENTAL. Queue cursor 63 -> 64.",
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (read-only)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVxNR6zMPfkiq2R1LwF",
+    "scheduled_for": "2026-12-03T02:00:00Z",
+    "started_at": "2026-12-03T02:05:32Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-03/session_015GHZVxNR6zMPfkiq2R1LwF.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-03/session_015GHZVxNR6zMPfkiq2R1LwF.end.json"
+  },
+  "files_changed": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261203T021403Z_x051_war_date_sweep.json",
+    "tools/approx/README.md",
+    "tools/approx/force_for_date.py",
+    "tools/approx/tests/ci_shard.py",
+    "tools/approx/tests/test_war_date_sweep.py",
+    "tools/approx/war_date_sweep.py"
+  ]
+}
