@@ -702,6 +702,17 @@ python -m tools.approx.branch_compare --tag ROM --branch-a branch:communism --br
 
 PLANNING_APPROXIMATION, EXPERIMENTAL. Each goal (focus id or `branch:<ideology>`) is run through `opening_plan` and `force_for_date` unchanged; the report shows factories by date, technologies, laws, production units, divisions fielded (only with `--field`, otherwise `UNRESOLVED`) and the objective score side by side with B minus A differences, each stage's trust status and both UNRESOLVED lists. If either goal has no focus route (mutually exclusive focuses respected from source), both reachability results are reported, nothing is compared and the exit code is 2. It is a planning score under each stage's approximations, never a prediction of the better playthrough. `opening_plan` covers its own fixed period (shown per side), not the war date.
 
+## Printable report (`report_render.py`, X058)
+
+```
+python -m tools.approx.force_for_date --tag ROM --war-date 1939.9.1 --format html > report.html
+python -m tools.approx.branch_compare --tag ROM --branch-a branch:communism --branch-b branch:neutrality --format print > compare.md
+```
+
+PLANNING_APPROXIMATION only, never exactness evidence. `--format html` writes one self-contained file (inline CSS; no scripts, links, images or other external assets); `--format print` writes the same layout as markdown with a page break after the summary page. Both render the JSON report only and add no mechanics: a summary page (label, header fields, every stage's trust badge and recorded status, headline values), one section per stage, the remaining fields, and the full `UNRESOLVED` and `APPROXIMATED` lists. A badge reads `TRUSTED` only when the recorded status starts with it; anything else reads `EXPERIMENTAL`.
+
+Limitations: every JSON value is printed as a field/value table, so a report can run to many pages; for `branch_compare` the land, air and navy stages show their badges but the comparison report holds no separate values for them; page breaks depend on the browser or markdown converter; war-date sweeps are not supported (exit 2). The renderer is not a model and has no trust-table row of its own: it inherits the report's.
+
 ## War-date sweep (`war_date_sweep.py`, X051)
 
 ```

@@ -1,0 +1,63 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-03T14:05:59Z",
+  "run_finished_at": "2026-12-03T14:12:42Z",
+  "starting_commit": "6ae05ad88017a5e087711991169be043fd3620a7",
+  "precommit_head": "6ae05ad88017a5e087711991169be043fd3620a7",
+  "status": "PROGRESS_COMMITTED",
+  "topic": "X058: printable force-for-date and branch-comparison report (HTML and print markdown)",
+  "files_changed": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261203T141242Z_x058_printable_report.json",
+    "tools/approx/README.md",
+    "tools/approx/branch_compare.py",
+    "tools/approx/force_for_date.py",
+    "tools/approx/report_render.py",
+    "tools/approx/tests/samples/report_render_force.json",
+    "tools/approx/tests/samples/report_render_force.print.md",
+    "tools/approx/tests/test_report_render.py"
+  ],
+  "tests": [
+    {
+      "name": "pytest tools/approx/tests/test_report_render.py (6 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "pytest tools/approx/tests/test_{front_door,ci_workflow,branch_compare,force_for_date,examples}.py (81 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "full tools/approx test suite (left to exact-SHA CI)",
+      "status": "NOT_RUN",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "6ae05ad88017a5e087711991169be043fd3620a7",
+    "status": "PASS",
+    "details": "HOI4 repository validation and HOI4 approximation tools both success for the lease head"
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (read-only)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Check this commit's exact-SHA CI, then tasks[72] X059 focus-duration check.",
+  "notes": "New pure renderer report_render.py; --format html|print on force_for_date and branch_compare; default markdown unchanged. War-date sweeps fail closed for the new formats. The committed sample is synthetic rendering input. Queue cursor 71 -> 72.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVx2fyF76vEC4uTKNB9",
+    "scheduled_for": "2026-12-03T14:00:00Z",
+    "started_at": "2026-12-03T14:05:59Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-03/session_015GHZVx2fyF76vEC4uTKNB9.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-03/session_015GHZVx2fyF76vEC4uTKNB9.end.json"
+  }
+}

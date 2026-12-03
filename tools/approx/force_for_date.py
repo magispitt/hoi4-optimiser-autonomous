@@ -29,7 +29,9 @@ CLI:  python -m tools.approx.force_for_date --tag <TAG> --war-date <YYYY.M.D> [-
           [--research-targets ID ...] [--assume-technologies ID ...] [--division-roles ...] [--tank-roles ...]
           [--air-missions ...] [--ship-hulls ...] [--top N] [--tank-limit N] [--division-limit N]
           [--air-limit N] [--ship-limit N] [--max-hulls N] [--design-availability] [--checklist]
-          [--format markdown|json|text]
+          [--format markdown|json|text|html|print]
+      ``html`` (self-contained file) and ``print`` (print-friendly markdown) are the X058 ``report_render``
+      layouts of the JSON report; single war date only.
       War-date sweep (X051, ``war_date_sweep``) instead of --war-date:
           --war-date-sweep D1,D2,... | --war-date D --sweep-every N --until D2
           [--field TEMPLATE] [--threshold METRIC=VALUE ...]
@@ -572,7 +574,8 @@ def main(argv=None):
                     help="report when each recommended design becomes available (design_techs, X038)")
     ap.add_argument("--checklist", action="store_true",
                     help="add a chronological dated action checklist (implies --design-availability, X045)")
-    ap.add_argument("--format", choices=("markdown", "json", "text"), default="markdown")
+    ap.add_argument("--format", choices=("markdown", "json", "text", "html", "print"), default="markdown",
+                    help="html / print: printable layouts of the JSON report (report_render, X058)")
     ap.add_argument("--zip", default=None)
     from tools.approx import save_start as sst
     sst.add_cli(ap)
@@ -585,6 +588,8 @@ def main(argv=None):
         save = sst.from_args(a)
         uobj = load_objective(a.objective_file) if a.objective_file else None
         dates = sweep_dates(a)
+        if dates is not None and a.format in ("html", "print"):
+            raise ForceForDateError(f"--format {a.format} is not supported with a war-date sweep")
         template = load_template_arg(a.field) if a.field else None
         thresholds = wds.parse_thresholds(a.threshold, template is not None)
         kwargs = dict(goal=a.goal, objective=a.objective, allocation=alloc,
@@ -616,6 +621,9 @@ def main(argv=None):
         print(json.dumps(rep, indent=1, default=str))
     elif dates is not None:
         print(wds.render(rep, a.format))
+    elif a.format in ("html", "print"):
+        from tools.approx import report_render
+        sys.stdout.write(report_render.render(rep, a.format))
     elif a.format == "markdown":
         print(render_markdown(rep))
     else:

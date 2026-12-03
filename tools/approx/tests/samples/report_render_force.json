@@ -1,0 +1,19 @@
+{
+ "schema": "force_for_date/1",
+ "classification": "PLANNING_APPROXIMATION",
+ "exactness_evidence": false,
+ "tag": "AAA",
+ "start": "1936.1.1",
+ "war_date": {"value": "1938.1.1", "status": "APPROXIMATED", "note": "synthetic rendering fixture, not game data"},
+ "goal": null,
+ "stages": {
+  "construction": {"tool": "construction_plan", "trust_status": "EXPERIMENTAL (synthetic)"},
+  "production": {"tool": "production_plan", "trust_status": "TRUSTED"}
+ },
+ "construction": {"final": {"value": {"civilian_factories": 3, "military_factories": 2}, "status": "APPROXIMATED"},
+                  "unresolved": [{"value": "a | pipe <tag> & line\nbreak", "status": "UNRESOLVED"}]},
+ "production": {"lines": [{"equipment": "sample_equipment", "units": {"value": null, "status": "UNRESOLVED", "note": "no rate"}}],
+                "candidates": {"value": [], "status": "SOURCE_DERIVED"}},
+ "summary": {"technologies_on_war_date": {"value": 4, "status": "APPROXIMATED", "note": "count"}},
+ "unresolved": [{"value": "a | pipe <tag> & line\nbreak", "status": "UNRESOLVED", "note": null, "sections": ["construction"]}]
+}

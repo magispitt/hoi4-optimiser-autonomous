@@ -12,7 +12,8 @@ on the pinned game files; never exactness evidence; nothing is specific to a cou
 
 CLI:  python -m tools.approx.branch_compare --tag <TAG> --branch-a G --branch-b G [--war-date D]
           [--objective weighted_units|ic] [--objective-file F] [--target-law ID ...] [--research-targets ID ...]
-          [--assume-technologies ID ...] [--allocation JSON] [--field TEMPLATE] [--format markdown|json|text]
+          [--assume-technologies ID ...] [--allocation JSON] [--field TEMPLATE] [--format markdown|json|text|html|print]
+``html`` and ``print`` are the printable ``report_render`` layouts of the JSON report (X058).
 """
 from __future__ import annotations
 
@@ -195,7 +196,7 @@ def main(argv=None):
     ap.add_argument("--tank-roles", nargs="+", default=None)
     for k in ("top", "tank-limit", "division-limit", "air-limit", "ship-limit", "max-hulls"):
         ap.add_argument(f"--{k}", type=int, default=None)
-    ap.add_argument("--format", choices=("markdown", "json", "text"), default="markdown")
+    ap.add_argument("--format", choices=("markdown", "json", "text", "html", "print"), default="markdown")
     ap.add_argument("--zip", default=None)
     a = ap.parse_args(argv)
     from tools.approx.designer_bridge import DesignerBridgeError
@@ -215,7 +216,11 @@ def main(argv=None):
             json.JSONDecodeError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2
-    print(json.dumps(rep, indent=1, default=str) if a.format == "json" else render(rep, a.format))
+    if a.format in ("html", "print"):
+        from tools.approx import report_render
+        sys.stdout.write(report_render.render(rep, a.format))
+    else:
+        print(json.dumps(rep, indent=1, default=str) if a.format == "json" else render(rep, a.format))
     return 0 if rep["status"] == "COMPARED" else 2
 
 
