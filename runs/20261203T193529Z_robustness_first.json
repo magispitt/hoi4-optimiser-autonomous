@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-03T19:35:08Z",
+  "run_finished_at": "2026-12-03T19:35:29Z",
+  "starting_commit": "638c79b276d9c558513e316a6d2ce43ac6007e5c",
+  "precommit_head": "638c79b276d9c558513e316a6d2ce43ac6007e5c",
+  "topic": "Owner direction: robustness first (combat-evaluated designs, acceptance tests, ~50% exact track); usage to ~100% at weekly reset",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTOMATION_PROVIDER.md",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "ROADMAP.md",
+    "runs/20261203T193529Z_robustness_first.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head HOI4 repository validation",
+      "status": "PASS",
+      "environment": "GitHub Actions"
+    },
+    {
+      "name": "tools/validate_control_plane.py; queue JSON parse",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "638c79b276d9c558513e316a6d2ce43ac6007e5c",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Repository validation success for exact starting HEAD."
+  },
+  "evidence_used": [
+    "owner report: independent test of the tools found division_designs optimises a single stat (soft_attack_per_ic default, tools/approx/division_designs.py DEFAULT_OBJECTIVE) without simulated combat"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker 16:00: R001 (combat-evaluated division ranking), then A015. Planner 17:00: apply owner_reorder_request.",
+  "notes": "Owner decisions in chat. Queue: R001, A015, R002, R003, R004 inserted/ordered at the cursor; non-blocking owner_reorder_request for the rest. Cadence: worker every 2 h, planner 01/09/17. No done condition of an existing task changed.",
+  "automation_execution": {
+    "automation_id": "owner-session",
+    "run_id": "fallback-20261203T193508Z",
+    "scheduled_for": null,
+    "started_at": "2026-12-03T19:35:08Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-03/fallback-20261203T193508Z.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-03/fallback-20261203T193508Z.end.json"
+  }
+}

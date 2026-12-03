@@ -37,6 +37,15 @@ The owner wants the project to be **as useful as possible as early as possible**
 5. **Opening-years plan:** combines 1–4 into a dated 1936–1938 plan for a nation and goal (e.g. communist Romania).
 6. **Save-state summary for arbitrary saves**, as far as save formats in evidence can be parsed.
 
+## Robustness first (owner direction 2026-12-03)
+
+The owner had the tools tested independently. **Finding:** they are not yet useful. `division_designs` ranks templates by a single stat ratio (default `soft_attack_per_ic`) and never fights them against anything, although the certified Land Combat Simulator is already bridged (`division_matchup`, X026). The owner prefers **a few robust tools to many untrustworthy ones**. Until the core force-for-date chain is robust, ordering is:
+
+1. **Combat-evaluated design selection.** Divisions, and tanks inside divisions, are ranked by simulated battles in the certified Land Combat Simulator: against the expected enemy force at the date (`enemy_force`), and against a reference opponent set when no enemy is given. They are scored on a documented, printed metric (e.g. win rate and casualty exchange per IC across attack/defence and terrains), never on a single stat. Air and naval designs likewise use their certified simulators. Single-stat objectives remain available but are never the default.
+2. **Usefulness acceptance tests in CI.** Scenario tests (several countries and dates) that fail when a recommendation is beaten in simulation by a naive alternative (e.g. the top soft-attack template), or when a recommendation is dominated. A tool whose acceptance tests fail is labelled NOT READY in `python -m tools.approx`.
+3. **Exactness track at about half of queued work** (v0.90 factory efficiency, then v0.91 production). That is what can resolve the contradictions that left `construction_plan`, `production_plan` and `tech_schedule` final-EXPERIMENTAL.
+4. **No new tool families** (new kinds of output) until 1–2 are done for land, air and naval. Convenience work on existing tools is allowed only when it serves 1–3.
+
 ## Flagship: force-for-date advisor (owner direction 2026-11-29)
 
 **What the owner wants most:** "Given my country, its industry and tech, and the date I expect to fight, what army, navy and air force should I design and produce so that I am strongest on that date?" The owner plays the rest freely once that goal is set. This is the north-star deliverable of the approximation track, and the planner should order work so that each step makes it more useful. Exact-track work that feeds it, such as factory/production efficiency (v0.90) and equipment/production (v0.91), is ordered with that dependency in mind.

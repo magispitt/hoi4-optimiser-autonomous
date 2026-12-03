@@ -8,7 +8,7 @@ This file records **which** scheduler runs this repository and the provider-spec
 |---|---|
 | Provider | Claude (Anthropic) — cloud scheduled task, Claude Code environment |
 | Automation ID | `trig_01Nxo12TXL9z1As9xKnfs1bB` (Claude scheduled task "HOI4 optimiser — scheduled atomic task", created 2026-11-29T02:01Z; automatic approval). The server may start minute-00 runs a few minutes late. |
-| Cadence | Worker: every 4 hours at 00, 04, 08, 12, 16 and 20:00, America/Regina (UTC−06:00, no DST) (6 runs a day), each a CI-gated chain of up to 3 tasks (CI wait limit 25 minutes). Planner: 02:00, 10:00 and 18:00. Paced 2026-12-02 (65% weekly at Wed 11:46; weekly reset Friday 21:00): fewer, longer runs spread the per-run overhead over more tasks. |
+| Cadence | Worker: every 2 hours on even hours (00, 02, …, 22:00), America/Regina (UTC−06:00, no DST) (12 runs a day), each a CI-gated chain of up to 3 tasks (CI wait limit 25 minutes). Planner: 01:00, 09:00 and 17:00. **Owner usage policy (2026-12-03):** use the whole weekly allowance, reaching about 100% just before the weekly reset (Friday 21:00 America/Regina). Unused allowance is wasted, and hitting the limit early only pauses runs until the reset. |
 | Active since | 2026-11-28 (owner-authorized migration) |
 | Single scheduler | Exactly one scheduler may run this repository. The former ChatGPT automation `6b02613f21c08191b64c708d0b108b97` is paused and must stay off while another provider is active. |
 
@@ -42,6 +42,7 @@ Two scheduled tasks share this repository. They never run at the same minute, an
     If no independent work exists, the planner adds a top-up of independent tasks instead.
   - **Unrecoverable Land goldens:** the owner has granted a standing authorization (`HUMAN_ACTION_REQUEST.json`, `owner_response.standing_authorization`). The planner re-scopes any done condition that needs the Land Designer goldens without asking again.
   - **Capture needs:** a task that turns out to need gameplay capture is re-scoped or reordered, never left blocking the cursor. The capture question goes to `CAPTURE_BACKLOG.json` (see `HUMAN_ESCALATION_POLICY.md`).
+  - **Non-blocking owner reorder:** if the queue contains `owner_reorder_request`, the planner's next run applies it before any other planner action, in one queue-only commit: reorder (never delete) the tasks after the cursor as instructed, then remove the key. The worker ignores this key and keeps working in the current order meanwhile.
   - **Order of precedence:** a pending owner reprioritization comes first, then a blocked cursor, then a refill if `tasks[cursor]` is the refill task, then a top-up, then the timeline.
 - **Planner: usefulness-first ordering (owner decision 2026-11-29).** Refills order work across the exactness track and the planning-approximation track, using the ordering rule in `ROADMAP.md` ("Usefulness-first approximation track"). If `AUTONOMOUS_ATOMIC_QUEUE.json` contains `pending_owner_reprioritization`, the planner's next run makes that one queue-only commit before anything else:
   - insert the requested approximation-track tasks at the cursor, ahead of the remaining tasks;

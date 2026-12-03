@@ -1022,6 +1022,19 @@
       "done_when": "Contributor application, README final status and regressions (each contributor re-read from source; check re-run with residual reported) are committed with approx-tools CI passing; queue cursor advances by exactly one."
     },
     {
+      "id": "R001",
+      "title": "Combat-evaluated division ranking with the certified Land Combat Simulator",
+      "track": "approximation (robustness)",
+      "objective": "Make division_designs rank candidate templates by simulated combat, not by a single stat. Take the generated candidates (Pareto set, bounded to a printed N). Fight each through the existing division_matchup path (certified Land Combat Simulator v2.9 + Designer Combat Adapter, unmodified, fixed seed) against (a) the enemy_force estimate's templates for --enemy at the date, or, without --enemy, (b) a printed reference opponent set built from generic templates the same tag can field at that date. Use attack and defence on at least plains and forest. Score with a documented metric printed in the output (e.g. mean win rate plus casualty-exchange ratio, per IC). Add --objective combat and make it the default for division_designs and land_force_design; single-stat objectives stay available as explicit options.",
+      "constraints": [
+        "Simulator and adapter unmodified; called through the existing bridge.",
+        "Deterministic: fixed seeds; CI smoke bounded (under 3 minutes) by a small candidate and opponent cap.",
+        "Output labels PLANNING_APPROXIMATION and lists what the simulation does not model."
+      ],
+      "done_when": "Module change, CLI option, README section and regressions committed with approx-tools CI passing. Regressions show: combat ranking is deterministic; on at least one tag and date the combat ranking's top template differs from the soft_attack_per_ic top template, and wins the head-to-head simulation against it; the default objective is combat. Queue cursor advances by one.",
+      "owner_inserted": "owner direction 2026-12-03 (ROADMAP.md 'Robustness first'); inserted directly at the cursor by the owner session"
+    },
+    {
       "id": "A015",
       "title": "Chat 3 factory-efficiency source resolver as fail-closed diagnostics",
       "objective": "Extract additive_shared/src/hoi4_shared_context/factory_efficiency_source_resolver.py, catalogs/FACTORY_EFFICIENCY_SOURCE_DEFINES.json and catalogs/SOURCE_COVERAGE_RECEIPT.json from the A014-verified ZIP into working/v090/source_universe/ (byte-identical, hashes recorded), run the package's own tests/test_factory_efficiency_source_universe.py where its inputs are present (else record SKIP with reason), and add a regression that cross-checks every define in FACTORY_EFFICIENCY_SOURCE_DEFINES.json against 00_defines.lua in the pinned game files.",
@@ -1031,6 +1044,41 @@
         "No after-state fitting; the v0.90 primary blocker stays UNRESOLVED unless every required contributor is independently source-resolved."
       ],
       "done_when": "Extraction, hash record, cross-check regression and OPEN_ISSUES.json note are committed with exact-SHA repository validation CI passing; queue cursor advances by exactly one."
+    },
+    {
+      "id": "R002",
+      "title": "Usefulness acceptance tests for land recommendations",
+      "track": "approximation (robustness)",
+      "objective": "Add a CI acceptance suite for division_designs and land_force_design: for ROM, GER and ENG at 1939-09-01 (and one other date), the recommended template must not lose its head-to-head simulation against the naive top soft_attack_per_ic template, and must not be dominated on the documented combat metric by any other candidate in the evaluated set. python -m tools.approx shows NOT READY for a tool whose acceptance suite fails.",
+      "constraints": [
+        "Acceptance results printed with the seeds and opponents used.",
+        "No acceptance threshold weakened to make it pass; failures are reported, not hidden."
+      ],
+      "done_when": "Acceptance suite, NOT READY flag in the front door, README section and regressions committed with approx-tools CI passing (suite runs in CI). Queue cursor advances by one.",
+      "owner_inserted": "owner direction 2026-12-03 (ROADMAP.md 'Robustness first'); inserted directly at the cursor by the owner session"
+    },
+    {
+      "id": "R003",
+      "title": "Tank designs evaluated inside divisions in simulated combat",
+      "track": "approximation (robustness)",
+      "objective": "Rank tank_designs candidates by the combat metric of R001: place each candidate tank in a reference armoured division template legal at the date and simulate against the same opponent set (or enemy_force), instead of ranking by a single stat. Print the reference template and the metric.",
+      "constraints": [
+        "Reuses R001's metric and matchup path; certified designer and simulator unmodified.",
+        "Bounded CI smoke."
+      ],
+      "done_when": "Module change, README section and regressions committed with approx-tools CI passing. At least one regression shows the combat ranking's top tank winning the simulated division matchup against the top single-stat tank. Queue cursor advances by one.",
+      "owner_inserted": "owner direction 2026-12-03 (ROADMAP.md 'Robustness first'); inserted directly at the cursor by the owner session"
+    },
+    {
+      "id": "R004",
+      "title": "Air and naval designs ranked by their certified simulators",
+      "track": "approximation (robustness)",
+      "objective": "Rank air_designs and ship_designs candidates by simulated engagements using the existing air_matchup (certified Air Combat Simulator v2.7) and naval_matchup (certified Naval Combat Simulator v2.2) paths, against the enemy_force estimate or a reference set, with a documented printed metric. Make this the default ranking; single-stat ranking stays as an explicit option.",
+      "constraints": [
+        "Simulators unmodified; bounded CI smoke; PLANNING_APPROXIMATION labels."
+      ],
+      "done_when": "Module changes, README sections and regressions committed with approx-tools CI passing. Regressions show combat-ranked top designs beating single-stat top designs in simulation for one air and one naval case. Queue cursor advances by one.",
+      "owner_inserted": "owner direction 2026-12-03 (ROADMAP.md 'Robustness first'); inserted directly at the cursor by the owner session"
     },
     {
       "id": "X062",
@@ -1554,5 +1602,9 @@
       "objective": "Read PROJECT_STATE.json, OPEN_ISSUES.json and the A012 coverage matrix. Append 6-12 evidence-honest atomic tasks (each a substantial but independently testable increment) that most directly reduce the remaining v0.90 blocker. Do not change product goal or exactness standards.",
       "done_when": "New atomic tasks are appended after A013 and queue cursor advances to 13 in the same queue-only commit."
     }
-  ]
+  ],
+  "owner_reorder_request": {
+    "requested_on": "2026-12-03",
+    "instruction": "Apply ROADMAP.md 'Robustness first' to the tasks after the R001-R004/A015 block: move robustness work (combat evaluation, acceptance tests, trust checks that use real references) and exactness-track tasks (A..., about half of the next tasks) ahead of new-tool-family tasks; defer new tool families behind them. Delete nothing; change no done condition; cursor unchanged; then remove this key. The worker ignores this key."
+  }
 }
