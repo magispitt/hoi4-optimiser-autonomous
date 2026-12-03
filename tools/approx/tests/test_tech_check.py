@@ -85,7 +85,11 @@ def test_progress_fractions(zf, rep):
 
 def test_speed_model_and_contradiction(zf, rep):
     sp = rep["checks"]["speed"]
-    mult = 1 + 0.07 + 0.05  # ENG_colonial_elite and export_focus, re-read below
+    techs = sum(float(re.search(rf"(?m)^\t{tid}\s*=\s*\{{[^{{}}]*?research_speed_factor\s*=\s*([\d.]+)",
+                                read_member(zf, "common/technologies/electronic_mechanical_engineering.txt")).group(1))
+                for tid in ("electronic_mechanical_engineering", "mechanical_computing", "computing_machine"))
+    assert techs == pytest.approx(0.12) and "atomic_research" not in RECORDS
+    mult = 1 + 0.07 + 0.05 + techs  # ENG_colonial_elite and export_focus, re-read below
     assert re.search(r"research_speed_factor\s*=\s*0\.07", read_member(zf, "common/ideas/britain.txt"))
     assert sp["model_multiplier"]["value"] == pytest.approx(mult)
     assert sp["result"] == "CONTRADICTION"
@@ -100,7 +104,7 @@ def test_speed_model_and_contradiction(zf, rep):
 def test_speed_passes_when_factor_equals_model(zf, tmp_path):
     raw = copy.deepcopy(RAW)
     for v in raw["technology"]["active_projects"]["value"].values():
-        v["points_factor"] = 1.12
+        v["points_factor"] = 1.24
     p = tmp_path / "s.json"
     p.write_text(json.dumps(raw))
     assert build_check(zf, p)["checks"]["speed"]["result"] == "PASS"
@@ -174,3 +178,40 @@ def test_cli_formats():
         with redirect_stdout(buf):
             assert main(["--format", fmt]) == 0
         assert needle in buf.getvalue()
+
+
+def test_x061_category_bonuses_reread_and_not_matched_by_projects(zf, rep):
+    got = {(b["idea"], b["category"]): b["value"] for b in rep["checks"]["speed"]["category_bonuses"]}
+    assert got == {("aioc", "industry"): 0.15, ("industry_liasons_spirit", "light_air"): 0.15,
+                   ("industry_liasons_spirit", "medium_air"): 0.15, ("industry_liasons_spirit", "heavy_air"): 0.15}
+    assert re.search(r"research_bonus\s*=\s*\{\s*industry\s*=\s*0\.15", read_member(zf, "common/ideas/britain.txt"))
+    assert all(r["category_bonuses"] == [] for r in rep["checks"]["speed"]["projects"])
+
+
+def test_x061_residual_reported_and_final_status(rep):
+    res = {r["id"]: r["unexplained_additive_points"]["value"] for r in rep["checks"]["speed"]["projects"]}
+    assert res == pytest.approx({"centimetric_radar": 1.27745, "fire_control_methods_3": 0.10,
+                                 "magnetic_detonator": 0.10, "mechanised_infantry": 0.59,
+                                 "tech_logistics_company2": 0.60})
+    assert rep["trust_status"] == "EXPERIMENTAL" and "no further fix tasks" in rep["trust_note"]
+
+
+def test_x061_traits_reread_from_source(zf, rep):
+    tr = rep["checks"]["traits"]
+    assert tr["result"] == "PASS" and len(tr["traits"]) == 10 and tr["traits_with_research_modifiers"] == []
+    for row in tr["traits"]:
+        path, line = row["source"]["value"].rsplit(":", 1)
+        text = read_member(zf, path)
+        assert text.splitlines()[int(line) - 1].strip().startswith(row["trait"])
+        body = re.search(rf"(?ms)^\t{row['trait']}\s*=\s*\{{(.*?)^\t\}}", text).group(1)
+        assert "research_speed_factor" not in body and "research_bonus" not in body
+    assert tr["limited_use_bonus"]["category"] == "light_air"
+
+
+def test_x061_missing_trait_records_are_unresolved(zf, tmp_path):
+    raw = copy.deepcopy(RAW)
+    raw.pop("leaders_advisers_traits")
+    p = tmp_path / "s.json"
+    p.write_text(json.dumps(raw))
+    assert build_check(zf, p)["checks"]["traits"]["result"] == "UNRESOLVED"
+

@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-03T18:06:26Z",
+  "run_finished_at": "2026-12-03T18:14:32Z",
+  "starting_commit": "d179f4a162c626ea838db0e8359d29f81345c67a",
+  "precommit_head": "d179f4a162c626ea838db0e8359d29f81345c67a",
+  "status": "PROGRESS_COMMITTED",
+  "topic": "X061: research scheduler trust fix 3/3 - remaining source-resolved research-speed contributors",
+  "files_changed": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261203T181432Z_x061_research_speed_contributors.json",
+    "tools/approx/README.md",
+    "tools/approx/tech_at_date.py",
+    "tools/approx/tech_check.py",
+    "tools/approx/tech_index.py",
+    "tools/approx/tech_path.py",
+    "tools/approx/tech_schedule.py",
+    "tools/approx/tests/test_research_speed.py",
+    "tools/approx/tests/test_tech_check.py"
+  ],
+  "tests": [
+    {
+      "name": "pytest tools/approx/tests/test_{tech_check,research_speed,tech_schedule,tech_path,tech_at_date,focus_apply,opening_plan,front_door,ci_workflow}.py (136 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "pytest tools/approx/tests/test_{examples,force_for_date,production_check,playalong,conflict_dates,cache}.py (69 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "full tools/approx test suite (left to exact-SHA CI)",
+      "status": "NOT_RUN",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "d179f4a162c626ea838db0e8359d29f81345c67a",
+    "status": "PASS",
+    "details": "HOI4 repository validation success for the lease head; approximation tools path-filtered there (docs/queue-only planner commit)"
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (read-only)",
+    "working/v090/preturn_modifier_state/V090_ENG_1940_03_08_24_PRETURN_MODIFIER_STATE.json (read-only)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Check this commit's exact-SHA CI, then tasks[75] A015.",
+  "notes": "tech_check re-run: model multiplier 1.12 -> 1.24 (completed technologies +0.12); residual +0.10, +0.10, +0.59, +0.60, +1.27745, still CONTRADICTION; tech_schedule recorded EXPERIMENTAL, final. Two X042 assertions updated from 1.12 to the source-re-read 1.24. Nothing fitted. Queue cursor 74 -> 75.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVxMWJ7iRUu6q4Vkjqd",
+    "scheduled_for": "2026-12-03T18:00:00Z",
+    "started_at": "2026-12-03T18:06:26Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-03/session_015GHZVxMWJ7iRUu6q4Vkjqd.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-03/session_015GHZVxMWJ7iRUu6q4Vkjqd.end.json"
+  }
+}

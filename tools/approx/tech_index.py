@@ -94,6 +94,12 @@ def index_tech(tid, block, path, line, base_cost):
     sy = first_scalar(block, "start_year")
     out["start_year"] = tagged(_num(sy), "SOURCE_DERIVED") if sy and NUMBER.match(sy) else \
         tagged(None, "UNRESOLVED", "no numeric start_year")
+    speed = [e for e in block if e["key"] == "research_speed_factor" and isinstance(e["value"], str)
+             and NUMBER.match(e["value"])]
+    if speed:
+        out["research_speed_factor"] = tagged(
+            round(sum(float(e["value"]) for e in speed), 10), "SOURCE_DERIVED",
+            f"{path}:{speed[0]['line']} technology {tid}.research_speed_factor")
     folders = [first_scalar(e["value"], "name") for e in entries(block, "folder") if isinstance(e["value"], list)]
     out["folders"] = [f for f in folders if f]
     out["categories"] = [x for e in entries(block, "categories") if isinstance(e["value"], list)

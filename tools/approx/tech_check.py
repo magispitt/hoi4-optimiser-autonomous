@@ -31,11 +31,15 @@ Checks (each reports PASS, CONTRADICTION or UNRESOLVED; nothing is hidden):
   2. progress: each in-progress project's accumulated points are within [0, base days) and the
      in-progress records are exactly the snapshot's active projects;
   3. speed: the observed ``points_factor`` of each in-progress project against tech_schedule's research
-     speed multiplier for the snapshot's 26 active ideas/laws (X012, additive stacking assumed); the
-     ratio observed / model is the implied multiplier tech_schedule does not apply;
+     speed multiplier for that project: research_speed_factor of the snapshot's active ideas/laws and
+     completed technologies, plus the ideas' research_bonus for the project's categories (X012, X061,
+     additive stacking assumed); the ratio observed / model is the implied multiplier not applied;
   4. design_team: for in-progress projects the serialized design-team share of the accumulated points
      against the record's ``design_team_bonus`` (informational: tech_schedule applies no design-team effect);
-  5. throughput: the base points of every technology completed after the start (plus the progress of the
+  5. traits: the research modifiers of the snapshot's appointed-advisor and referenced leader traits,
+     re-read from common/country_leader (reported, not applied: tech_schedule models no characters);
+     the unused ``limited_use_bonus`` is reported too;
+  6. throughput: the base points of every technology completed after the start (plus the progress of the
      in-progress projects) against ``slots x multiplier x elapsed days``; the implied multiplier is the
      largest cumulative points / (slots x elapsed days) over all completion dates. It assumes every dated
      completion was researched in a slot (granted technologies cannot be separated), so it is reported,
@@ -52,7 +56,7 @@ import re
 import sys
 from pathlib import Path
 
-from tools.approx.clausewitz import REPO_ROOT, open_pinned
+from tools.approx.clausewitz import REPO_ROOT, entries, open_pinned, parse_text, read_member
 from tools.approx.tech_index import build_index
 from tools.approx.tech_schedule import ScheduleError, date_to_day, resolve_research_speed
 
@@ -114,7 +118,17 @@ def load_snapshot(path=None):
     for tid, proj in active.items():
         if not isinstance(proj, dict) or not _num(proj.get("points_factor")):
             raise CheckError(f"active project {tid!r} has no numeric points_factor")
-    return {"path": str(p.relative_to(REPO_ROOT)) if p.is_relative_to(REPO_ROOT) else str(p),
+    leaders = s.get("leaders_advisers_traits") or {}
+    try:
+        chars = leaders["referenced_character_records"]["value"]
+        traits = sorted({(c["token"], kind, t) for c in chars for kind, names in
+                         (("leader", c["country_leader_traits"]),
+                          ("advisor", [x for a in c["advisor_roles"] for x in a["traits"]]))
+                         for t in names})
+    except (KeyError, TypeError):
+        traits = None
+    return {"traits": traits, "limited_use_bonus": (tech.get("limited_use_bonus") or {}).get("value"),
+            "path": str(p.relative_to(REPO_ROOT)) if p.is_relative_to(REPO_ROOT) else str(p),
             "fingerprint": s.get("snapshot_fingerprint"), "tag": m.group(1),
             "date": f"{int(c.group(1))}.{int(c.group(2))}.{int(c.group(3))}",
             "records": records, "active": active, "ideas": ideas}
@@ -185,10 +199,48 @@ def check_progress(techs, snap, in_prog):
     return {"result": result, "in_progress_equals_active_projects": same_set, "projects": rows}
 
 
+def trait_research_modifiers(zf, wanted):
+    """{trait: {"ref", "modifiers"}} for the wanted traits of common/country_leader (research entries only)."""
+    found = {}
+    for name in sorted(n for n in zf.namelist() if n.startswith("common/country_leader/") and n.endswith(".txt")):
+        block, _ = parse_text(read_member(zf, name))
+        for top in entries(block, "leader_traits"):
+            for tr in top["value"] if isinstance(top["value"], list) else []:
+                if tr["key"] not in wanted or tr["key"] in found or not isinstance(tr["value"], list):
+                    continue
+                mods = [{"key": e["key"], "value": e["value"] if isinstance(e["value"], str) else
+                         {x["key"]: x["value"] for x in e["value"]}, "line": e["line"]}
+                        for e in tr["value"] if e["key"] in ("research_speed_factor", "research_bonus")]
+                found[tr["key"]] = {"ref": f"{name}:{tr['line']}", "modifiers": mods}
+    return found
+
+
+def check_traits(zf, snap):
+    if snap["traits"] is None:
+        return {"result": "UNRESOLVED", "reason": "the snapshot has no character trait records", "traits": [],
+                "limited_use_bonus": snap["limited_use_bonus"]}
+    src = trait_research_modifiers(zf, {t for _, _, t in snap["traits"]})
+    rows = []
+    for token, kind, trait in snap["traits"]:
+        s = src.get(trait)
+        rows.append({"character": token, "role": kind, "trait": trait,
+                     "source": tagged(s["ref"], "SOURCE_DERIVED") if s else tagged(None, "UNRESOLVED", "trait not in source"),
+                     "research_modifiers": tagged(s["modifiers"], "SOURCE_DERIVED") if s else None})
+    missing = any(r["research_modifiers"] is None for r in rows)
+    carrying = [r["trait"] for r in rows if r["research_modifiers"] and r["research_modifiers"]["value"]]
+    return {"result": "UNRESOLVED" if missing or carrying else "PASS", "traits": rows,
+            "traits_with_research_modifiers": carrying,
+            "limited_use_bonus": snap["limited_use_bonus"],
+            "note": "reported, not applied. PASS = no referenced trait carries research_speed_factor or "
+                    "research_bonus, so tech_schedule omits nothing from these characters; an unused "
+                    "limited_use_bonus is not part of any slot's points_factor (APPROXIMATED reading)"}
+
+
 def check_speed(zf, index, snap, in_prog):
     techs = index["technologies"]
     try:
-        model = resolve_research_speed(zf, index, [(i, "SOURCE_DERIVED") for i in snap["ideas"]])
+        model = resolve_research_speed(zf, index, [(i, "SOURCE_DERIVED") for i in snap["ideas"]],
+                                       technologies=set(snap["records"]) - set(in_prog))
     except ScheduleError as exc:
         raise CheckError(str(exc)) from exc
     s = model["multiplier"]["value"]
@@ -204,10 +256,13 @@ def check_speed(zf, index, snap, in_prog):
         pf = proj["points_factor"]
         base = t["base_days"]["value"]
         rp = rec.get("research_points")
+        matched = [b for b in model["category_bonuses"] if b["category"] in t["categories"]]
+        s = round(model["multiplier"]["value"] + sum(b["value"] for b in matched), 10)
+        project_model = tagged(s, "APPROXIMATED", "general multiplier + idea research_bonus for the project's categories")
         ok = abs(pf - s) <= SPEED_TOL
         row = {"id": tid, "result": "PASS" if ok else "CONTRADICTION",
                "observed_points_factor": tagged(pf, "SOURCE_DERIVED"),
-               "model_multiplier": model["multiplier"],
+               "model_multiplier": project_model, "category_bonuses": matched,
                "implied_multiplier_ratio": tagged(round(pf / s, 6), "APPROXIMATED", "observed points_factor / model multiplier"),
                "unexplained_additive_points": tagged(round(pf - s, 6), "APPROXIMATED",
                                                      "observed points_factor - model multiplier")}
@@ -228,14 +283,15 @@ def check_speed(zf, index, snap, in_prog):
     judged = [r for r in rows if r["result"] != "UNRESOLVED"]
     result = "CONTRADICTION" if bad else ("PASS" if judged else "UNRESOLVED")
     return {"result": result, "model_multiplier": model["multiplier"],
-            "model_contributions": model["contributions"],
+            "model_contributions": model["contributions"], "category_bonuses": model["category_bonuses"],
             "ideas_without_source_row": model["ideas_without_source_row"],
             "tolerance": SPEED_TOL, "projects": rows,
             "points_factor_semantics": tagged(
                 "daily research-point multiplier of the slot over the base 1 point/day", "APPROXIMATED",
                 "reading of the save field points_factor; the pinned files do not document it"),
-            "note": "tech_schedule applies only research_speed_factor of start ideas/laws; advisors, tech sharing, "
-                    "design teams, conditional/scripted bonuses and add_tech_bonus blocks are not applied"}
+            "note": "tech_schedule applies research_speed_factor of ideas/laws and completed technologies and idea "
+                    "research_bonus by category; advisors, leader traits, tech sharing, design teams, MIOs and "
+                    "conditional/scripted bonuses are not applied"}
 
 
 def check_design_team(in_prog):
@@ -279,7 +335,7 @@ def check_throughput(techs, snap, in_prog, completed, speed, start_slots):
         steps.append((d, cum, tid))
     steps.append((t1, cum + in_points, "(snapshot: in-progress points)"))
     observed_slots = len(snap["active"])
-    s = speed["model_multiplier"]["value"]
+    s = speed["model_multiplier"]["value"]  # general multiplier (no category bonuses)
     pfs = [r["observed_points_factor"]["value"] for r in speed["projects"] if "observed_points_factor" in r]
     scenarios = {}
     for name, n, status, note in (
@@ -316,11 +372,12 @@ def trust(rep):
     note = ("cost model PASS (62 completed technologies' research_points equal research_cost x BASE_TECH_COST); "
             if c["cost_points"]["result"] == "PASS" else "cost model not confirmed; ")
     sp = c["speed"]
-    note += (f"speed CONTRADICTED: observed points_factor differs from the X012 multiplier "
-             f"{sp['model_multiplier']['value']} for every in-progress project; "
+    bad = [r for r in sp["projects"] if r["result"] == "CONTRADICTION"]
+    note += (f"speed CONTRADICTED: observed points_factor differs from the model (general multiplier "
+             f"{sp['model_multiplier']['value']}) for {len(bad)} of {len(sp['projects'])} in-progress projects; "
              if sp["result"] == "CONTRADICTION" else f"speed {sp['result']}; ")
-    note += (f"throughput {c['throughput']['result']}; fix 2/3 adds no model change, so tech_schedule stays EXPERIMENTAL "
-             "with the unexplained research-speed residual listed as UNRESOLVED")
+    note += (f"throughput {c['throughput']['result']}; this was fix 3/3, so tech_schedule stays EXPERIMENTAL "
+             "with the unexplained research-speed residual listed as UNRESOLVED and no further fix tasks")
     return "EXPERIMENTAL", note
 
 
@@ -333,23 +390,24 @@ def build_check(zf, snapshot_path=None):
     progress = check_progress(techs, snap, in_prog)
     speed = check_speed(zf, index, snap, in_prog)
     design = check_design_team(in_prog)
+    traits = check_traits(zf, snap)
     slots = research_slots(zf, index, snap["tag"])
     thr = check_throughput(techs, snap, in_prog, completed, speed, slots)
     rep = {"schema": "tech_check/1", "classification": CLASSIFICATION, "exactness_evidence": False,
-           "fix_task": "X042 (tech_schedule trust, fix 2/3)",
+           "fix_task": "X061 (tech_schedule trust, fix 3/3)",
            "evidence": {"snapshot": snap["path"], "fingerprint": snap["fingerprint"], "tag": snap["tag"],
                         "snapshot_date": snap["date"], "start": START,
                         "technology_records": len(snap["records"]), "start_grants": len(grants),
                         "researched_after_start": len(completed), "in_progress": len(in_prog),
                         "research_progress_present": any("research_points" in r for r in in_prog.values())},
            "checks": {"cost_points": cost, "progress": progress, "speed": speed, "design_team": design,
-                      "throughput": thr}}
+                      "traits": traits, "throughput": thr}}
     rep["trust_status"], rep["trust_note"] = trust(rep)
     rep["unresolved"] = tagged(
         ["research start date / elapsed days per in-progress project",
          "research-slot count history (only the start count and the busy slots at the snapshot are visible)",
          "which completed technologies were researched rather than granted (focus, event, history, sharing)",
-         "source of the unexplained part of points_factor (advisors, conditional or dynamic modifiers, tech sharing)",
+         "source of the unexplained part of points_factor (conditional or dynamic modifiers, tech sharing, MIOs, design teams)",
          "semantics of points_factor (ahead-of-time penalty and design-team share included or not)"],
         "UNRESOLVED", "fields the extracted ENG.technology block does not serialize or document; see CAPTURE_BACKLOG.json CAP-002")
     return rep
@@ -379,6 +437,9 @@ def render_text(rep):
             L.append(f"    {r['id']}: observed points_factor {r['observed_points_factor']['value']} vs model "
                      f"{r['model_multiplier']['value']} -> x{r['implied_multiplier_ratio']['value']} "
                      f"(+{r['unexplained_additive_points']['value']}) {r['result']} [APPROXIMATED]")
+    tr = c["traits"]
+    L.append(f"  traits: {tr['result']} ({len(tr['traits'])} referenced leader/advisor traits; "
+             f"with research modifiers: {tr.get('traits_with_research_modifiers') or 'none'}; not applied)")
     dt = c["design_team"]
     L.append(f"  design_team: {dt['result']} ({len(dt['projects'])} projects; informational)")
     th = c["throughput"]

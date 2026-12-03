@@ -9,10 +9,13 @@ Named simplifications (all APPROXIMATED):
     is free earliest and starts once its prerequisites are complete (all in-route
     dependencies; any one parent, as in tech_path);
   * base speed is one point per day, so base days = research_cost x NTechnology.BASE_TECH_COST;
-    the only research-speed effect applied is a speed multiplier s = max(MIN_RESEARCH_SPEED,
-    1 + sum of research_speed_factor of start ideas/laws + optional user bonus) (X012), giving
-    effective days = base days / s; advisors, tech sharing, design teams, conditional and
-    scripted bonuses, and focus/idea add_tech_bonus blocks are UNRESOLVED and not applied;
+    the general speed multiplier is s = max(MIN_RESEARCH_SPEED, 1 + sum of research_speed_factor of
+    start ideas/laws and of granted technologies + optional user bonus) (X012, X061);
+  * a technology's own multiplier adds the start ideas' ``research_bonus`` for its categories, and the
+    research_speed_factor of route technologies (earlier in route order) completed by its start;
+    effective days = base days / that multiplier (all stacked additively, assumed);
+  * focus add_tech_bonus uses are applied only when focus rewards are passed in (X050); advisors, tech
+    sharing, design teams, MIOs and conditional or scripted bonuses are UNRESOLVED and not applied;
   * 365-day calendar years (no leap days).
 
 Ahead-of-time penalty — UNRESOLVED form, reported as two bounds:
@@ -30,6 +33,7 @@ from __future__ import annotations
 
 import math
 
+from tools.approx.clausewitz import entries, parse_text, read_member
 from tools.approx.tech_index import tagged
 
 MONTH_DAYS = (31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
@@ -105,11 +109,36 @@ def completion_upper(earliest, base_days, start_year, factor):
 SPEED_KEY = "research_speed_factor"
 
 
-def resolve_research_speed(zf, index, ideas, user_bonus=None):
-    """Research-speed multiplier from start ideas/laws (X012).
+def idea_research_bonuses(zf, wanted):
+    """``research_bonus = { category = x }`` entries directly inside each wanted idea, with file and line."""
+    found, seen = [], set()
+    for name in sorted(n for n in zf.namelist() if n.startswith("common/ideas/") and n.endswith(".txt")):
+        block, _ = parse_text(read_member(zf, name))
+        for top in entries(block, "ideas"):
+            for cat in top["value"] if isinstance(top["value"], list) else []:
+                for idea in cat["value"] if isinstance(cat["value"], list) else []:
+                    iid = idea["key"]
+                    if iid not in wanted or iid in seen or not isinstance(idea["value"], list):
+                        continue
+                    seen.add(iid)
+                    for rb in entries(idea["value"], "research_bonus"):
+                        for e in rb["value"] if isinstance(rb["value"], list) else []:
+                            try:
+                                v = float(e["value"])
+                            except (TypeError, ValueError):
+                                continue
+                            found.append({"idea": iid, "category": e["key"], "value": v,
+                                          "ref": f"{name}:{e['line']}"})
+    return found
 
-    ``ideas``: list of (idea id, status). Only ``research_speed_factor`` in each idea's
-    unconditional ``modifier`` block is applied; additive stacking is a named simplification.
+
+def resolve_research_speed(zf, index, ideas, user_bonus=None, technologies=()):
+    """Research-speed multiplier from start ideas/laws and granted technologies (X012, X061).
+
+    ``ideas``: list of (idea id, status). ``research_speed_factor`` in each idea's unconditional
+    ``modifier`` block and in each granted technology's block is applied to every research;
+    each idea's ``research_bonus`` is returned per category (``category_bonuses``) and applied
+    only to technologies of that category. Additive stacking is a named simplification.
     """
     from tools.approx.construction_plan import _idea_blocks  # lazy: construction_plan imports this module
     rows = _idea_blocks(zf, {i for i, _ in ideas})
@@ -130,16 +159,27 @@ def resolve_research_speed(zf, index, ideas, user_bonus=None):
             st = "SOURCE_DERIVED" if status_of[iid] == "SOURCE_DERIVED" else "APPROXIMATED"
             contributions.append(tagged(v, st, f"{src} idea {iid}.{SPEED_KEY}" +
                                         ("" if st == "SOURCE_DERIVED" else f" (idea/law status {status_of[iid]})")))
+    for tid in sorted(set(technologies)):
+        f = index["technologies"].get(tid, {}).get("research_speed_factor")
+        if f:
+            contributions.append(f)
+    category_bonuses = [
+        {"idea": b["idea"], "category": b["category"],
+         **tagged(b["value"], "SOURCE_DERIVED" if status_of[b["idea"]] == "SOURCE_DERIVED" else "APPROXIMATED",
+                  f"{b['ref']} idea {b['idea']}.research_bonus.{b['category']}")}
+        for b in idea_research_bonuses(zf, set(status_of))]
     total = 1.0 + sum(c["value"] for c in contributions) + (user_bonus or 0.0)
     floor = index["defines"].get("MIN_RESEARCH_SPEED", tagged(None, "UNRESOLVED"))
     if floor["status"] == "SOURCE_DERIVED" and total < floor["value"]:
         total = floor["value"]
     if total <= 0:
         raise ScheduleError(f"research speed multiplier is not positive ({total})")
-    note = ("1 + sum of research_speed_factor from start ideas and laws, stacked additively (assumed)"
+    note = ("1 + sum of research_speed_factor from start ideas, laws and granted technologies, "
+            "stacked additively (assumed)"
             + ("" if user_bonus is None else f" + user bonus {user_bonus} (APPROXIMATED)")
             + f"; floored at NTechnology.MIN_RESEARCH_SPEED={floor['value']}")
     return {"multiplier": tagged(round(total, 10), "APPROXIMATED", note), "contributions": contributions,
+            "category_bonuses": category_bonuses,
             "ideas_without_source_row": tagged(sorted(unresolved), "UNRESOLVED") if unresolved else None}
 
 
@@ -178,12 +218,15 @@ def schedule(index, route_ids, granted, slots, start_date, speed=None, rewards=N
     r_bonus = rewards["tech_bonuses"] if rewards else []
     r_ideas = rewards["idea_changes"] if rewards else []
     bonus_log = {}
+    cat_bonuses = speed.get("category_bonuses", []) if speed else []
+    speed_changes = {}
     for bound in BOUNDS:
         free = [t0] * slots
         for g in r_slots:
             free += [max(t0, g["day"])] * g["amount"]
         uses = [b["uses"] for b in r_bonus]
         bonus_log[bound] = []
+        speed_changes[bound] = []
         done = {}
         rows = []
         for tid in route_ids:
@@ -204,6 +247,14 @@ def schedule(index, route_ids, granted, slots, start_date, speed=None, rewards=N
             earliest = max(ready, free[slot])
             sy = t["start_year"]["value"]
             s_now = _speed_at(s, r_ideas, earliest, floor) if r_ideas else s
+            gained = (sum(c["value"] for c in speed_changes[bound] if c["day"] <= earliest + 1e-9)
+                      + sum(b["value"] for b in cat_bonuses if b["category"] in t.get("categories", [])))
+            if gained:
+                s_now += gained
+                if floor is not None:
+                    s_now = max(s_now, floor)
+                if s_now <= 0:
+                    raise ScheduleError(f"research speed multiplier is not positive ({s_now})")
             usable = [i for i, b in enumerate(r_bonus)
                       if uses[i] > 0 and b["day"] <= earliest and _matches(b, tid, t)]
             if usable:
@@ -224,6 +275,9 @@ def schedule(index, route_ids, granted, slots, start_date, speed=None, rewards=N
                 end, start, ahead_years = completion_upper(earliest, bd, sy, factor)
             free[slot] = end
             done[tid] = end
+            if t.get("research_speed_factor"):
+                speed_changes[bound].append({"technology": tid, "day": end,
+                                             "value": t["research_speed_factor"]["value"]})
             rows.append({"id": tid, "slot": slot + 1, "start_day": round(start - t0, 3),
                          "end_day": round(end - t0, 3), "start": day_to_date(start),
                          "complete": day_to_date(math.ceil(end - 1e-9)),
@@ -240,13 +294,18 @@ def schedule(index, route_ids, granted, slots, start_date, speed=None, rewards=N
         "research_speed": (speed["multiplier"] if speed else
                            tagged(1.0, "APPROXIMATED", "no research-speed modifiers resolved or supplied")),
         "research_speed_contributions": speed["contributions"] if speed else [],
+        "research_category_bonuses": cat_bonuses,
+        "route_speed_technologies": [
+            {"technology": c["technology"], **techs[c["technology"]]["research_speed_factor"]}
+            for c in speed_changes["lower"]],
         **({"focus_reward_uses": tagged(bonus_log, "APPROXIMATED", "focus add_tech_bonus uses (focus_apply)"),
             "focus_research_slots": tagged(sum(g["amount"] for g in r_slots), "APPROXIMATED",
                                            "extra slots from focus rewards, each from its completion date")}
            if rewards else {}),
         "research_speed_bonuses": tagged(
-            ["advisors", "tech sharing", "design teams", "conditional or scripted bonuses",
-             "focus/idea add_tech_bonus blocks (no focus route in this planner)", "modifiers gained after the start"],
+            ["advisors", "country leader traits", "tech sharing", "design teams and MIOs",
+             "conditional or scripted bonuses", "add_tech_bonus blocks without passed focus rewards",
+             "ideas and laws changed after the start without passed focus rewards"],
             "UNRESOLVED", "research-speed effects not applied"),
         "ahead_of_time_penalty": tagged(
             {"factor": factor, "lower": "progress/day = 1/(1 + F*y(t)), y re-evaluated continuously",

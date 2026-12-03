@@ -281,7 +281,7 @@ def main(argv=None):
                 n = resolve_slots(index, a.slots, cslots, cond_slots)
                 rep["research_slots"] = n
                 ideas = start_ideas(zf, a.tag.upper(), a.date) if a.tag else []
-                speed = resolve_research_speed(zf, index, ideas, a.research_speed_bonus)
+                speed = resolve_research_speed(zf, index, ideas, a.research_speed_bonus, granted)
                 rep["schedule"] = schedule(index, [r["id"] for r in rep["route"]], granted, n["value"],
                                            a.start or a.date, speed)
     except (TechPathError, ScheduleError) as exc:

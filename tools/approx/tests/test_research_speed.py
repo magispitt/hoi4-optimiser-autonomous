@@ -95,3 +95,37 @@ def test_cli_bonus_flag():
         out[bonus] = json.loads(buf.getvalue())["schedule"]
     assert out["0.2"]["research_speed"]["value"] == pytest.approx(out[None]["research_speed"]["value"] + 0.2)
     assert out["0.2"]["lower"]["total_days"] <= out[None]["lower"]["total_days"]
+
+
+def test_x061_granted_technology_speed_reread(zf, index):
+    text = read_member(zf, "common/technologies/electronic_mechanical_engineering.txt")
+    v = _idea_value(text, "mechanical_computing", "research_speed_factor")
+    r = resolve_research_speed(zf, index, [], technologies=["mechanical_computing", "basic_machine_tools"])
+    assert r["multiplier"]["value"] == pytest.approx(1 + v)
+    (c,) = r["contributions"]
+    assert c["value"] == v and c["status"] == "SOURCE_DERIVED" and "mechanical_computing" in c["note"]
+
+
+def test_x061_route_technology_speeds_later_research_only(zf, index):
+    route = ["electronic_mechanical_engineering", "mechanical_computing"]
+    v = index["technologies"][route[0]]["research_speed_factor"]["value"]
+    sc = schedule(index, route, [], 1, "1936.1.1")
+    first, second = sc["lower"]["rows"]
+    assert first["effective_days"] == first["base_days"]
+    assert second["effective_days"] == pytest.approx(second["base_days"] / (1 + v), abs=1e-3)
+    assert [x["technology"] for x in sc["route_speed_technologies"]] == route
+    parallel = schedule(index, ["electronic_mechanical_engineering", "basic_machine_tools"], [], 2, "1936.1.1")
+    other = parallel["lower"]["rows"][1]
+    assert other["effective_days"] == other["base_days"]  # started before the speed technology completed
+
+
+def test_x061_category_bonus_applies_only_to_its_category(zf, index):
+    speed = resolve_research_speed(zf, index, [("aioc", "SOURCE_DERIVED")])
+    assert speed["multiplier"]["value"] == 1.0
+    (b,) = speed["category_bonuses"]
+    assert (b["category"], b["value"]) == ("industry", 0.15)
+    assert "industry" in index["technologies"]["basic_machine_tools"]["categories"]
+    for tid, mult in (("basic_machine_tools", 1.15), ("electronic_mechanical_engineering", 1.0)):
+        row = schedule(index, [tid], [], 1, "1936.1.1", speed)["lower"]["rows"][0]
+        assert row["effective_days"] == pytest.approx(row["base_days"] / mult, abs=1e-3)
+

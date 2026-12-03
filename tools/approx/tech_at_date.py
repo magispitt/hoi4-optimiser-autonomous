@@ -162,7 +162,7 @@ def build_report(zf, tag, date, targets=(), start=DEFAULT_START, slots=None, spe
                 if save_start is not None:
                     save_fallbacks.append(tagged("research slots and research-speed ideas: history files at "
                                                  f"{start}", "APPROXIMATED", "fallback to history files"))
-            speed = resolve_research_speed(zf, index, s_ideas, speed_bonus)
+            speed = resolve_research_speed(zf, index, s_ideas, speed_bonus, granted)
             sch = schedule(index, [r["id"] for r in rep["route"]], granted, n["value"], start, speed, rewards)
         except (TechPathError, ScheduleError) as exc:
             raise TechAtDateError(str(exc)) from exc
