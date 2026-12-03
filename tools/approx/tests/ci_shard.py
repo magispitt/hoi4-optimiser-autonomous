@@ -26,6 +26,7 @@ WEIGHTS = {
     "test_country_start.py": 1,
     "test_country_start_check.py": 4,
     "test_design_techs.py": 30,
+    "test_division_combat.py": 55,
     "test_division_designs.py": 10,
     "test_division_eval.py": 2,
     "test_division_matchup.py": 9,

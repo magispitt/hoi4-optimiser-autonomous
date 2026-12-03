@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-03T20:05:37Z",
+  "run_finished_at": "2026-12-03T20:36:37Z",
+  "starting_commit": "c0e7465b06c96999e1864ab7b1257bad19388144",
+  "precommit_head": "c0e7465b06c96999e1864ab7b1257bad19388144",
+  "status": "PROGRESS_COMMITTED",
+  "topic": "R001: combat-evaluated division ranking with the certified Land Combat Simulator",
+  "files_changed": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "docs/approx_examples/eng_major_democracy.md",
+    "docs/approx_examples/rom_minor_communist_branch.md",
+    "docs/approx_examples/sov_major_non_democracy.md",
+    "runs/20261203T203637Z_r001_combat_division_ranking.json",
+    "tools/approx/README.md",
+    "tools/approx/division_combat.py",
+    "tools/approx/division_designs.py",
+    "tools/approx/enemy_force.py",
+    "tools/approx/force_for_date.py",
+    "tools/approx/land_force_design.py",
+    "tools/approx/tests/ci_shard.py",
+    "tools/approx/tests/test_division_combat.py",
+    "tools/approx/tests/test_land_force_design.py",
+    "tools/approx/vs_enemy.py"
+  ],
+  "tests": [
+    {
+      "name": "pytest tools/approx/tests/test_{division_combat,examples,front_door,ci_workflow}.py on the final code (78 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "pytest tools/approx/tests/test_{division_designs,land_force_design,objective,enemy_force,vs_enemy,force_for_date,branch_compare,design_techs}.py (all passed; run before the final addition of one UNRESOLVED note in land_force_design.py)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python -m tools.approx.division_designs --tag ROM --date 1936.6.1 --width 20 --max-support 1 --limit 200 --top 3 (CI smoke command, 90 s, exit 0)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "full tools/approx test suite and python -m tools.approx.examples --check after --write (left to exact-SHA CI)",
+      "status": "NOT_RUN",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "c0e7465b06c96999e1864ab7b1257bad19388144",
+    "status": "PASS",
+    "details": "HOI4 repository validation success for the starting head; approximation tools path-filtered there"
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (read-only)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Check this commit's exact-SHA CI, then tasks[76] A015.",
+  "notes": "Default objective of division_designs and land_force_design is now combat. ROM 1936.6.1 width 20: combat top (4 infantry, 4 artillery brigades, artillery support) differs from the soft_attack_per_ic top (zero organisation, rejected by the combat adapter) and the regression shows the combat top beating the adapter-accepted naive pick. Choices beyond the task text: two-line-unit sub-pools and an expected-value screening, because the generator prefix at --limit missed infantry-heavy templates; equal-IC battles give the per-IC basis. enemy_force, vs_enemy, force_for_date and branch_compare keep the soft_attack_per_ic ranking explicitly (unchanged behaviour). test_land_force_design.py now names soft_attack_per_ic explicitly in its fixture and source-equality check because the default changed; assertions unchanged. Worked examples regenerated (unresolved-note wording). Limits: no acceptance suite yet (R002); win rates against the reference templates are at most about 0.5, so the ranking is relative and no strength claim follows. Queue cursor 75 -> 76.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVzTdTJkKK5dpLidjq7",
+    "scheduled_for": "2026-12-03T20:00:00Z",
+    "started_at": "2026-12-03T20:05:37Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-03/session_015GHZVzTdTJkKK5dpLidjq7.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-03/session_015GHZVzTdTJkKK5dpLidjq7.end.json"
+  }
+}

@@ -13,7 +13,10 @@ Pipeline:
      ``combat_width`` stat bound (``W - slack`` to ``W``), canonical layouts, at most ``--max-support``
      support companies and ``--limit`` emitted templates; the certified ``DivisionParetoPruner``
      (safe-default policy) prunes them;
-  4. the Pareto templates are ranked by a named objective, top N listed with exact stats.
+  4. the Pareto templates are ranked, top N listed with exact stats. The default objective is ``combat`` (R001,
+     ``tools.approx.division_combat``): a bounded candidate set is fought in the certified Land Combat Simulator
+     against ``--enemy``'s estimated templates, or a printed reference set, and ranked by the printed metric.
+     Single-stat objectives are explicit options.
 
 Value tags:
   * legality and stats are the designer's exact outputs (SOURCE_DERIVED). The Land division golden
@@ -22,7 +25,8 @@ Value tags:
   * availability at the date, candidate pools/equipment choice, search bounds (width slack, support
     count, template limit) and the ranking objective are APPROXIMATED and printed; when ``--limit``
     stops generation the Pareto set covers only the generated prefix;
-  * no combat-effectiveness claim is made: the objective is a stat ratio, not a combat simulation;
+  * the ``combat`` objective is APPROXIMATED (simulated battles with an APPROXIMATED setup; what is not modelled
+    is printed); a single-stat objective is a stat ratio, not a combat simulation;
   * doctrines, ideas, MIO/design-company and other country modifiers are not applied (UNRESOLVED).
 
 Never writes to or feeds back into certified v0.89, frozen designers/simulators, exact owners,
@@ -30,16 +34,19 @@ evidence or audits, and is never exactness evidence. Nothing here is specific to
 
 CLI:  python -m tools.approx.division_designs --tag <TAG> --date <YYYY.M.D> --width W
           [--role infantry|mobile|armor] [--line-units ID ...] [--support-units ID ...]
-          [--objective soft_attack_per_ic|defense_per_ic|breakthrough_per_ic|hard_attack|STAT[/ic]]
+          [--objective combat|soft_attack_per_ic|defense_per_ic|breakthrough_per_ic|hard_attack|STAT[/ic]]
+          [--enemy TAG] [--combat-candidates N] [--combat-runs N] [--seed N] [--terrain NAME ...]
           [--top N] [--limit K] [--width-slack S] [--max-support M] [--stat-context date|none]
           [--research-targets ID ...] [--assume-technologies ID ...] [--dlc NAME ...] [--format json|text]
 """
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import sys
 
+from tools.approx import division_combat as dc
 from tools.approx.clausewitz import open_pinned
 from tools.approx.objective import Objective, ObjectiveError, load as load_objective
 from tools.approx.division_eval import GOLDEN_STATUS, STAT_CONTEXTS, _land, resolve_equipment, unlocked_equipment
@@ -52,9 +59,13 @@ ROLE_GROUPS = {
     "armor": ("armor", "armor_combat_support", "mobile", "mobile_combat_support"),
 }
 DEFAULT_TOP = 5
+ALL_ROWS = 10 ** 9
+MAX_PAIR_POOLS = 15  # combat objective: bound on the two-line-unit sub-pools searched
+PAIR_POOL_LIMIT = 150  # and on the legal templates generated in each sub-pool
 DEFAULT_LIMIT = 2000
 DEFAULT_MAX_SUPPORT = 2
-DEFAULT_OBJECTIVE = "soft_attack_per_ic"
+DEFAULT_OBJECTIVE = dc.OBJECTIVE  # R001: build_report/CLI default; ranked by simulated combat
+SINGLE_STAT_DEFAULT = "soft_attack_per_ic"  # candidate generator order when no single-stat objective is named
 NAMED_OBJECTIVES = {
     "soft_attack_per_ic": ("soft_attack", True),
     "defense_per_ic": ("defense", True),
@@ -69,7 +80,7 @@ class DivisionDesignsError(ValueError):
 
 
 def parse_objective(obj):
-    o = obj or DEFAULT_OBJECTIVE
+    o = obj or SINGLE_STAT_DEFAULT
     if o in NAMED_OBJECTIVES:
         return NAMED_OBJECTIVES[o]
     per_ic = o.endswith("/ic")
@@ -254,9 +265,71 @@ def designs_for(technologies, width, role="infantry", line_units=None, support_u
     }
 
 
+def combat_pool(technologies, width, role, line_units, support_units, dlcs, limit, width_slack, max_support,
+                stat_context, land):
+    """Candidate section for the combat objective: the whole-pool Pareto set merged with the Pareto set of every
+    two-line-unit sub-pool. The generator stops at ``limit`` in unit order, so the whole-pool prefix alone can
+    miss entire families of templates (e.g. infantry-heavy ones)."""
+    def run(units, cap=limit):
+        return designs_for(technologies, width, role, units, support_units, dlcs, None, ALL_ROWS, cap,
+                           width_slack, max_support, stat_context, land)
+    sec = run(line_units)
+    ids = sorted(sec["line_candidates"]["value"])
+    rows = {r["template_id"]: r for r in sec["templates"]}
+    pairs = list(itertools.combinations(ids, 2))[:MAX_PAIR_POOLS] if len(ids) > 2 else []
+    stopped = 0
+    for pair in pairs:
+        sub = run(list(pair), min(limit, PAIR_POOL_LIMIT))
+        stopped += bool(sub["search_bounds"]["value"]["stopped_by_limit"])
+        for r in sub["templates"]:
+            rows.setdefault(r["template_id"], r)
+    merged = [rows[k] for k in sorted(rows)]
+    unresolved = list(sec["unresolved"])
+    if merged:
+        unresolved = [u for u in unresolved if not str(u["value"]).startswith("no legal template")]
+    bounds = tagged({**sec["search_bounds"]["value"], "line_pair_pools": len(pairs),
+                     "line_pair_pool_cap": MAX_PAIR_POOLS,
+                     "line_pair_pool_template_limit": min(limit, PAIR_POOL_LIMIT), "line_pair_pools_stopped_by_limit": stopped},
+                    "APPROXIMATED")
+    return {**sec, "templates": merged, "pareto_size": len(merged), "search_bounds": bounds, "unresolved": unresolved}
+
+
+def combat_rank_section(sec, technologies, opponents, opponent_info, top=DEFAULT_TOP, dlcs=(),
+                        stat_context="date", land=None, combat_options=None):
+    """Re-rank a ``designs_for`` section holding the whole Pareto set by simulated combat (R001)."""
+    _positive("--top", top)
+    land = land or _land()
+    rows = sec["templates"]
+    unresolved = list(sec["unresolved"])
+    if rows:
+        try:
+            ranked, info = dc.rank(rows, technologies, opponents, opponent_info, dlcs=dlcs,
+                                   stat_context=stat_context, land=land, **(combat_options or {}))
+        except dc.CombatRankError as exc:
+            raise DivisionDesignsError(str(exc)) from exc
+        c = info["value"]
+        if not ranked:
+            unresolved.append(tagged("no Pareto template is accepted by the certified combat adapter; combat "
+                                     "ranking empty", "UNRESOLVED"))
+        if c["candidates_simulated"] < len(rows):
+            unresolved.append(tagged(f"combat ranking covers {c['candidates_simulated']} of {len(rows)} Pareto "
+                                     f"templates (chosen by an expected-value screening of {c['screened']} templates)", "APPROXIMATED"))
+    else:
+        ranked, info = [], None
+    listed = ranked[:top]
+    for r in listed:
+        r["objective"] = tagged(r["combat"]["score"], "APPROXIMATED", "simulated combat score (see combat.metric)")
+    unresolved += [tagged(f"combat ranking does not model {x}", "UNRESOLVED") for x in dc.NOT_MODELLED]
+    return {**sec, "templates": listed, "combat": info, "unresolved": unresolved,
+            "objective": tagged({"stat": dc.OBJECTIVE, "per_ic": False, "ic_stat": IC_STAT,
+                                 "order": "combat score desc, equipment_ic asc, template_id", "user_objective": None},
+                                "APPROXIMATED", dc.METRIC)}
+
+
 def build_report(zf, tag, date, width, role="infantry", line_units=None, support_units=None, objective=None,
                  top=DEFAULT_TOP, limit=DEFAULT_LIMIT, width_slack=0.0, max_support=DEFAULT_MAX_SUPPORT,
-                 stat_context="date", targets=(), assume=(), dlcs=(), start="1936.1.1"):
+                 stat_context="date", targets=(), assume=(), dlcs=(), start="1936.1.1", enemy=None,
+                 combat_options=None):
     from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
     land = _land()
     if not line_units and role not in ROLE_GROUPS:
@@ -267,8 +340,23 @@ def build_report(zf, tag, date, width, role="infantry", line_units=None, support
         raise DivisionDesignsError(str(exc)) from exc
     techs = list(tr["technologies"]["value"])
     assumed = [t for t in dict.fromkeys(assume) if t not in techs]
-    sec = designs_for(techs + assumed, width, role, line_units, support_units, dlcs, objective, top, limit,
-                      width_slack, max_support, stat_context, land)
+    objective = objective or DEFAULT_OBJECTIVE
+    if objective != dc.OBJECTIVE:
+        if enemy:
+            raise DivisionDesignsError("--enemy applies only to --objective combat")
+        sec = designs_for(techs + assumed, width, role, line_units, support_units, dlcs, objective, top, limit,
+                          width_slack, max_support, stat_context, land)
+    else:
+        _positive("--top", top)
+        sec = combat_pool(techs + assumed, width, role, line_units, support_units, dlcs, limit, width_slack,
+                          max_support, stat_context, land)
+        try:
+            opponents, oinfo = (dc.enemy_opponents(zf, enemy, date, start=start, land=land) if enemy else
+                                dc.reference_opponents(techs + assumed, dlcs, stat_context, land))
+        except dc.CombatRankError as exc:
+            raise DivisionDesignsError(str(exc)) from exc
+        sec = combat_rank_section(sec, techs + assumed, opponents, oinfo, top, dlcs, stat_context, land,
+                                  combat_options)
     return {
         "schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
         "tag": tr["tag"], "date": date,
@@ -279,9 +367,26 @@ def build_report(zf, tag, date, width, role="infantry", line_units=None, support
         "unresolved": sec["unresolved"] + [
             tagged("conditional (e.g. DLC-gated) start technologies are excluded by tech_at_date; name them with "
                    "--assume-technologies if wanted", "UNRESOLVED"),
-            tagged("doctrines, ideas, MIO/design-company bonuses and other country stat modifiers are not applied; "
-                   "no combat-effectiveness claim is made without the combat simulator", "UNRESOLVED")],
+            tagged("doctrines, ideas, MIO/design-company bonuses and other country stat modifiers are not applied",
+                   "UNRESOLVED")],
     }
+
+
+def combat_lines(info):
+    """Printed metric, opponents and seeds of a combat ranking ([] for a single-stat ranking)."""
+    if not info:
+        return []
+    c = info["value"]
+    return [f"  combat [APPROXIMATED]: {c['metric']}",
+            f"  opponents: {c['opponents']['source']}: {c['opponents']['templates']}; terrains {c['terrains']}; "
+            f"{c['runs']} runs, seed {c['seed']}; {c['candidates_simulated']} candidates (cap {c['candidate_cap']}) "
+            f"of {c['pareto_size']} Pareto, {c['screened']} screened",
+            f"  equal IC: {c['equal_ic']}"]
+
+
+def combat_note(row):
+    x = row.get("combat")
+    return f"win={x['mean_win_rate']:.3f} exchange={x['mean_exchange']:.3f} " if x else ""
 
 
 def render_text(rep):
@@ -295,14 +400,29 @@ def render_text(rep):
          f"{b['max_support_companies']}, limit {b['max_templates']} (stopped: {b['stopped_by_limit']}); "
          f"Pareto {rep['pareto_size']}; objective {o['stat']}{'/' + o['ic_stat'] if o['per_ic'] else ''}",
          f"  {rep['designer']['golden_status']}"]
+    L += combat_lines(rep.get("combat"))
     for i, r in enumerate(rep["templates"], 1):
         s = r["stats"]
         L.append(f"  {i}. {r['composition']} width={s['combat_width']} objective={r['objective']['value']} "
+                 f"{combat_note(r)}"
                  f"SA={s.get('soft_attack')} DEF={s.get('defense')} ORG={round(s.get('max_organisation', 0), 3)} "
                  f"IC={s.get('equipment_ic')} [stats SOURCE_DERIVED]")
     for u in rep["unresolved"]:
         L.append(f"  [{u['status']}] {u['value']}")
     return "\n".join(L)
+
+
+def add_combat_arguments(ap):
+    ap.add_argument("--enemy", default=None, help="combat objective: fight this tag's estimated templates")
+    ap.add_argument("--combat-candidates", type=int, default=dc.DEFAULT_CANDIDATES)
+    ap.add_argument("--combat-runs", type=int, default=dc.DEFAULT_RUNS)
+    ap.add_argument("--seed", type=int, default=dc.DEFAULT_SEED)
+    ap.add_argument("--terrain", nargs="+", default=list(dc.DEFAULT_TERRAINS))
+
+
+def combat_options(a):
+    return {"max_candidates": a.combat_candidates, "runs": a.combat_runs, "seed": a.seed,
+            "terrains": tuple(dict.fromkeys(a.terrain))}
 
 
 def main(argv=None):
@@ -313,7 +433,9 @@ def main(argv=None):
     ap.add_argument("--role", default="infantry", help=f"{'|'.join(ROLE_GROUPS)}")
     ap.add_argument("--line-units", nargs="*", default=None)
     ap.add_argument("--support-units", nargs="*", default=None)
-    ap.add_argument("--objective", default=None, help=f"{'|'.join(NAMED_OBJECTIVES)} or STAT with optional /ic")
+    ap.add_argument("--objective", default=None,
+                    help=f"combat (default) | {'|'.join(NAMED_OBJECTIVES)} or STAT with optional /ic")
+    add_combat_arguments(ap)
     ap.add_argument("--objective-file", default=None, help="weighted objective/constraints JSON (X043)")
     ap.add_argument("--top", type=int, default=DEFAULT_TOP)
     ap.add_argument("--limit", type=int, default=DEFAULT_LIMIT, help="maximum legal templates generated")
@@ -341,7 +463,7 @@ def main(argv=None):
         with open_pinned(a.zip) as zf:
             rep = build_report(zf, a.tag, a.date, a.width, a.role, a.line_units, a.support_units, a.objective,
                                a.top, a.limit, a.width_slack, a.max_support, a.stat_context, targets,
-                               a.assume_technologies, tuple(a.dlc), a.start)
+                               a.assume_technologies, tuple(a.dlc), a.start, a.enemy, combat_options(a))
     except (DivisionDesignsError, DesignerBridgeError, TechAtDateError, ObjectiveError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED",
                           "tag": "UNRESOLVED", "error": str(exc)}))

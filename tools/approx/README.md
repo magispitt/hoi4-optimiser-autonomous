@@ -516,7 +516,8 @@ An unknown sub-unit, a non-positive count or a missing template fails closed wit
 ```
 python -m tools.approx.division_designs --tag <TAG> --date 1936.6.1 --width 20 \
     [--role infantry|mobile|armor] [--line-units ID ...] [--support-units ID ...] \
-    [--objective soft_attack_per_ic|defense_per_ic|breakthrough_per_ic|hard_attack|STAT[/ic]] \
+    [--objective combat|soft_attack_per_ic|defense_per_ic|breakthrough_per_ic|hard_attack|STAT[/ic]] \
+    [--enemy TAG] [--combat-candidates 12] [--combat-runs 20] [--seed 1] [--terrain plains forest] \
     [--top 5] [--limit 2000] [--width-slack 0] [--max-support 2] [--stat-context date|none] \
     [--assume-technologies ID ...] [--dlc NAME ...] [--format json|text]
 ```
@@ -526,13 +527,22 @@ It searches division templates of a target combat width with the certified Land 
 1. It takes the technology set at the date from `tech_at_date`, plus any `--assume-technologies`.
 2. It builds the candidate pools. Line sub-units come from the role's battalion groups (`infantry`: infantry and combat support; `mobile`: mobile and mobile combat support; `armor`: adds armor groups) or from `--line-units`. Support companies are every support sub-unit, or `--support-units`. Each gets the newest unlocked equipment per requirement (the `division_eval` rule). Sub-units the certified generator's own candidate rule rejects (not unlocked, DLC or position) are listed under `not_available`. Sub-units with unresolvable equipment are listed `UNRESOLVED`; this includes every modular tank unit, which needs a tank design.
 3. The certified `DivisionConstrainedGenerator` enumerates legal canonical layouts with `combat_width` between `W - slack` and `W`, at most `--max-support` support companies, stopping after `--limit` templates. The certified `DivisionParetoPruner` (safe-default policy) then prunes them.
-4. It ranks the Pareto templates by the named objective (default soft attack per `equipment_ic`) and lists the top N.
+4. It ranks the templates and lists the top N. The default objective is **`combat`** (R001); the single-stat objectives are explicit options.
+
+**Combat ranking** (`division_combat.py`; certified Land Combat Simulator v2.9 and Designer Combat Adapter, unmodified, called through the `division_matchup` path):
+
+- **Candidates:** the whole-pool Pareto set is merged with the Pareto sets of every two-line-unit sub-pool (at most 15 sub-pools, 150 generated templates each). A screening pool (the top of each single-stat ranking, plus the best by soft attack and by defence per IC of every line composition, at most 200) is fought once in the deterministic expected-value engine. The best `--combat-candidates` N (printed), plus the naive soft-attack-per-IC top, are ranked with the stochastic engine at a fixed `--seed`.
+- **Opponents:** with `--enemy`, that tag's top two adapter-accepted templates at the date (the `enemy_force` estimate). Otherwise the bundled generic templates `infantry_10`, `infantry_7_2` and `infantry_9_1` that the same tag can field legally at the date (printed).
+- **Equal IC:** the opponent fields twice the divisions that fill the terrain's base width; you field what the same total equipment IC buys (rounded down, at least 1).
+- **Metric (printed):** mean over opponent × terrain × attack/defence of `win_rate + exchange`, range 0..2. `exchange = e / (e + m)` with e and m the enemy's and your fractions of starting manpower lost.
+- **Not modelled (printed):** generals, doctrines, tactics; air; planning, entrenchment, experience, supply, weather, rivers, forts; movement and long campaigns; manpower, resource and training cost; mixed forces and AI behaviour.
+- **Limits:** the generator still stops at `--limit` in unit order, so a better template can lie outside the searched sets. Rounding to whole divisions moves the equal-IC comparison by up to one division. A high rank is relative to these opponents only. No usefulness acceptance suite exists yet (queued as R002).
 
 Each value is tagged:
 
 - **Legality and stats:** the designer's exact outputs (`SOURCE_DERIVED`). Each listed template passes a direct `DivisionLegalityValidator` call and equals a direct `DivisionStatCalculator` call. The output states they are **EXPERIMENTAL**, because the Land division golden corpus is unrecoverable.
 - **Availability at the date, candidate pools, equipment choice, search bounds and the objective:** `APPROXIMATED` and printed. When `--limit` stops generation, the output says the Pareto set covers only the generated prefix.
-- **Not applied, listed `UNRESOLVED`:** doctrines, ideas, MIO and design-company bonuses. The objective is a stat ratio. No combat-effectiveness claim is made without the combat simulator.
+- **Not applied, listed `UNRESOLVED`:** doctrines, ideas, MIO and design-company bonuses. A single-stat objective is a stat ratio, not a combat simulation. The combat score is `APPROXIMATED`.
 
 An unknown role, a support unit given as a line unit (or the reverse), or invalid bounds fail closed with exit 2. Keep `--limit` and `--max-support` small for wide pools. CI runs only a bounded smoke search.
 
@@ -542,6 +552,7 @@ An unknown role, a support unit given as a line unit (or the reverse), or invali
 python -m tools.approx.land_force_design --tag <TAG> --date 1936.6.1 [--width 20] \
     [--tank-roles light medium heavy] [--division-roles infantry mobile armor] \
     [--objective OBJ | --tank-objective OBJ --division-objective OBJ] [--top 3] \
+    [--enemy TAG] [--combat-candidates 12] [--combat-runs 20] [--seed 1] [--terrain plains forest] \
     [--tank-limit 100] [--division-limit 500] [--max-support 1] [--width-slack 0] [--upgrades] \
     [--research-targets ID ...] [--priority-file F] [--assume-technologies ID ...] [--dlc NAME ...] \
     [--format text|json|markdown]
@@ -551,7 +562,7 @@ This is the single country-general Land entry point. It combines `tech_at_date` 
 
 1. **Technologies assumed:** the `tech_at_date` set at the date plus any `--assume-technologies`, the date assumption, and the research plan used (targets, slots, heuristic, speed; none when no targets are given).
 2. **Best tank designs per tank role:** `tank_designs.designs_for` for each role, unchanged. The default roles are the chassis classes light, medium and heavy. The `td`, `spg` and other designer roles are accepted, but their per-chassis limit counts legal designs only, so a role with few legal designs can search for a long time. Keep `--tank-limit` small for them.
-3. **Best division templates per division role:** `division_designs.designs_for` for each role at the target width, unchanged.
+3. **Best division templates per division role:** for each role at the target width, ranked by default by the `combat` objective described above (R001); a single-stat `--objective`/`--division-objective` uses `division_designs.designs_for` unchanged. Tanks are still ranked by a single stat (combat evaluation of tanks is queued as R003). `force_for_date`, `enemy_force`, `vs_enemy` and `branch_compare` still use the soft-attack-per-IC ranking unless given an objective.
 4. **Unresolved / approximated (aggregated):** every `UNRESOLVED` and `APPROXIMATED` item from every section. Each item lists the sections it came from, and duplicates are merged.
 
 The value tags are the source tools' own tags. Design and template stats are the certified Land Designer v0.14's exact outputs (`SOURCE_DERIVED`). They are **EXPERIMENTAL**, because the Land golden corpus is unrecoverable. Availability at the date, search bounds, candidate pools and objectives are `APPROXIMATED`. The tank designs are **not** inserted into the armor division templates, and the report lists this as `UNRESOLVED`. Doctrines, ideas, MIO and design-company bonuses are also not applied. The same DLC set (default No Step Back) is used for both tanks and divisions. There are no per-tag defaults. An unknown tank or division role, or an unknown research target, fails closed with exit 2. CI runs only a bounded smoke search.

@@ -1,0 +1,270 @@
+"""Combat-evaluated ranking of division templates with the certified Land Combat Simulator (PLANNING_APPROXIMATION, R001).
+
+Library behind ``--objective combat`` of ``division_designs`` and ``land_force_design`` (no command line of its own).
+
+  * candidates: from the certified generator's Pareto sets (``division_designs.combat_pool``) a screening pool
+    (``screen_pool``) is fought once in the expected-value engine, and at most ``max_candidates`` (printed N) go on;
+    templates the certified Designer Combat Adapter rejects are skipped and counted;
+  * opponents: with an enemy tag, that tag's top adapter-accepted ``land_force_design`` templates at the date
+    (the ``enemy_force`` assumption); otherwise the bundled generic reference templates the same tag can field
+    legally at the date;
+  * battles: ``division_matchup.matchup`` (certified Land Designer v0.14 stats, Designer Combat Adapter v1.0,
+    Land Combat Simulator v2.9, all unmodified), stochastic engine with a fixed seed, every candidate attacking
+    and defending in every terrain;
+  * equal IC: the opponent fields as many divisions as fill the terrain's base width times ``DEPTH``; you field as
+    many divisions as the same total equipment IC buys (rounded down, at least 1);
+  * metric: see ``METRIC``.
+
+The ranking is only as good as the APPROXIMATED battle setup: see ``NOT_MODELLED``. Never exactness evidence.
+"""
+from __future__ import annotations
+
+import json
+import math
+
+from tools.approx.tech_index import tagged
+
+OBJECTIVE = "combat"
+DEFAULT_CANDIDATES = 12
+DEFAULT_OPPONENTS = 2  # enemy templates used with --enemy
+DEFAULT_TERRAINS = ("plains", "forest")
+DEFAULT_RUNS = 20
+DEFAULT_SEED = 1
+DEPTH = 2
+MAX_SCREEN = 200
+SCREEN_NOTE = ("every screened template fights every cell once in the deterministic expected-value engine; the best N "
+               "by the same metric (plus the naive soft_attack_per_ic top) are then ranked with the stochastic engine")
+REFERENCE_TEMPLATES = ("infantry_10", "infantry_7_2", "infantry_9_1")
+PREFILTER = ("soft_attack_per_ic", "defense_per_ic", "breakthrough_per_ic", "max_organisation_per_ic", "hard_attack")
+PREFILTER_STATS = {"soft_attack_per_ic": ("soft_attack", True), "defense_per_ic": ("defense", True),
+                   "breakthrough_per_ic": ("breakthrough", True),
+                   "max_organisation_per_ic": ("max_organisation", True), "hard_attack": ("hard_attack", False)}
+IC_STAT = "equipment_ic"
+METRIC = ("score = mean over all cells (opponent x terrain x attack/defence) of win_rate + exchange, range 0..2, at "
+          "equal equipment IC. win_rate = P(you win) over the runs (a time limit is not a win). exchange = "
+          "e / (e + m), where e and m are the mean fractions of starting manpower lost by the enemy and by you "
+          "(0.5 when neither loses any). Order: score desc, equipment_ic asc, template_id")
+NOT_MODELLED = (
+    "generals, doctrines and combat tactics; air support and air superiority",
+    "planning, entrenchment, experience, supply, weather, rivers and forts",
+    "strategic movement, speed advantages, breakthroughs on the map, and multi-battle attrition",
+    "manpower, resources, training time and production-efficiency cost of each template (only equipment IC is equalised)",
+    "mixed forces: each side fields one template; enemy composition and AI behaviour",
+)
+
+
+class CombatRankError(ValueError):
+    """Fail-closed error."""
+
+
+def _positive(name, v):
+    if not isinstance(v, int) or isinstance(v, bool) or v < 1:
+        raise CombatRankError(f"{name} must be a positive integer")
+
+
+def _value(stats, name):
+    stat, per_ic = PREFILTER_STATS[name]
+    v, ic = stats.get(stat), stats.get(IC_STAT)
+    if v is None or (per_ic and not ic):
+        return None
+    return v / ic if per_ic else v
+
+
+def _rankings(rows):
+    out = []
+    for name in PREFILTER:
+        keyed = [(-v, r["equipment_ic"] or 0.0, r["template_id"], r) for r in rows
+                 for v in (_value(r["stats"], name),) if v is not None]
+        keyed.sort(key=lambda x: x[:3])
+        out.append((name, [x[3] for x in keyed]))
+    return out
+
+
+def _engine(combat):
+    if combat is not None:
+        return combat
+    from tools.approx import division_matchup as dm
+    sim, adapter, _ = dm._combat()
+    return sim, adapter
+
+
+def accept(template, techs, dlcs, stat_context, land, sim, adapter):
+    """(evaluation, simulator stats) of a template, or None when the certified adapter path rejects it."""
+    from tools.approx import division_matchup as dm
+    from tools.approx.division_eval import DivisionEvalError, evaluate
+    try:
+        ev = evaluate(template, techs, dlcs, stat_context, land, raw=True)
+        _, stats = dm.adapt_side(adapter, sim, ev, "candidate")
+    except (DivisionEvalError, dm.MatchupError):
+        return None
+    ic = ev["stats"]["value"].get(IC_STAT)
+    return None if not ic else (ev, stats)
+
+
+def _line_composition(row):
+    counts = {}
+    for col in row["template"].get("regiments", []):
+        for b in col.get("battalions", []):
+            uid = b["unit"]["battalion"]
+            counts[uid] = counts.get(uid, 0) + 1
+    return tuple(sorted(counts.items()))
+
+
+def screen_pool(rows, accept_fn, cap=MAX_SCREEN):
+    """Adapter-accepted rows to screen -> ([(row, accepted)], rejected ids, naive top id per ranking).
+
+    First the best accepted template of every ``PREFILTER`` ranking, then, for every distinct line-battalion
+    composition, its best accepted template by soft attack per IC and by defence per IC. Rows with identical
+    stats fight identically, so one of them is kept. At most ``cap`` templates."""
+    unique = {}
+    for r in sorted(rows, key=lambda r: r["template_id"]):
+        unique.setdefault(json.dumps(r["stats"], sort_keys=True), r)
+    rows = list(unique.values())
+    seen, picked, tops = {}, {}, {}
+
+    def first_accepted(ordered):
+        for row in ordered:
+            tid = row["template_id"]
+            if tid not in seen:
+                seen[tid] = accept_fn(row["template"])
+            if seen[tid] is not None:
+                if len(picked) < cap or tid in picked:
+                    picked.setdefault(tid, (row, seen[tid]))
+                return tid
+        return None
+
+    for name, ordered in _rankings(rows):
+        tid = first_accepted(ordered)
+        if tid is not None:
+            tops[name] = tid
+    groups = {}
+    for r in rows:
+        groups.setdefault(_line_composition(r), []).append(r)
+    for key in sorted(groups):
+        for name, ordered in _rankings(groups[key]):
+            if name in ("soft_attack_per_ic", "defense_per_ic") and len(picked) < cap:
+                first_accepted(ordered)
+    return list(picked.values()), sorted(t for t, v in seen.items() if v is None), tops
+
+
+def reference_opponents(technologies, dlcs, stat_context, land, combat=None):
+    """The bundled generic templates this technology set can field legally."""
+    from tools.approx.division_eval import load_template_arg
+    sim, adapter = _engine(combat)
+    out, skipped = [], []
+    for name in REFERENCE_TEMPLATES:
+        got = accept(load_template_arg(name), technologies, dlcs, stat_context, land, sim, adapter)
+        if got is None:
+            skipped.append(name)
+        else:
+            out.append({"id": name, "evaluation": got[0], "stats": got[1]})
+    if not out:
+        raise CombatRankError(f"no reference opponent {list(REFERENCE_TEMPLATES)} is legal and equippable with this "
+                              "technology set; combat ranking UNRESOLVED")
+    return out, {"source": "bundled generic reference templates at the same tag and date",
+                 "templates": [o["id"] for o in out], "not_fieldable": skipped}
+
+
+def enemy_opponents(zf, enemy, date, *, assume=(), start="1936.1.1", stat_context="date", land, combat=None,
+                    top=DEFAULT_OPPONENTS):
+    """The enemy tag's top adapter-accepted single-stat templates at the date (the ``enemy_force`` estimate)."""
+    from tools.approx import division_matchup as dm
+    from tools.approx import land_force_design as lfd
+    from tools.approx.enemy_force import DEFAULTS, accepted_candidates, candidates
+    sim, adapter = _engine(combat)
+    enemy = str(enemy).strip().upper()
+    p = DEFAULTS
+    try:
+        rep = lfd.build_report(zf, enemy, date, width=p["width"], tank_roles=p["tank_roles"],
+                               division_roles=p["division_roles"], division_objective="soft_attack_per_ic",
+                               top=p["pool"], tank_limit=p["tank_limit"], division_limit=p["division_limit"],
+                               max_support=p["max_support"], assume=assume, start=start, land=land)
+    except lfd.LandForceDesignError as exc:
+        raise CombatRankError(f"enemy estimate for {enemy}: {exc}") from exc
+    kept, rejected = accepted_candidates(candidates(rep, p["pool"]), top, list(rep["technologies"]["assumed"]["value"]),
+                                         list(rep["enabled_dlcs"]["value"]), land, sim, adapter, enemy)
+    if not kept:
+        raise CombatRankError(f"no {enemy} template at {date} accepted by the certified combat adapter")
+    out = []
+    for c in kept:
+        _, stats = dm.adapt_side(adapter, sim, c["evaluation"], enemy)
+        out.append({"id": c["template_id"], "evaluation": c["evaluation"], "stats": stats})
+    return out, {"source": f"enemy_force estimate: {enemy} top land_force_design templates at {date} "
+                           f"(width {p['width']}, roles {p['division_roles']}, soft_attack_per_ic)",
+                 "templates": [o["id"] for o in out], "adapter_rejected_before_them": len(rejected)}
+
+
+def equal_ic_counts(sim, terrain, my_ic, enemy_ic, enemy_width):
+    from tools.approx import division_matchup as dm
+    tname = dm.terrain_name(sim, terrain)
+    n_en = DEPTH * dm.default_count(sim, tname, enemy_width)
+    return max(1, int(math.floor(n_en * enemy_ic / my_ic + 1e-9))), n_en
+
+
+def fight_cells(sim, adapter, mine, opponents, terrains, runs, seed, engine="stochastic"):
+    """Every (opponent, terrain, attack/defence) cell for one accepted candidate ``(evaluation, stats)``."""
+    from tools.approx import division_matchup as dm
+    my_eval, my_stats = mine
+    my_ic = my_eval["stats"]["value"][IC_STAT]
+    cells = []
+    for opp in opponents:
+        en_ic = opp["evaluation"]["stats"]["value"][IC_STAT]
+        for terrain in terrains:
+            n_my, n_en = equal_ic_counts(sim, terrain, my_ic, en_ic, opp["stats"].width)
+            for attacker in dm.SIDES:
+                try:
+                    _, _, view, _ = dm.matchup(sim, adapter, my_eval, opp["evaluation"], terrain, attacker, n_my,
+                                               n_en, engine=engine, runs=runs, seed=seed)
+                except dm.MatchupError as exc:
+                    raise CombatRankError(str(exc)) from exc
+                s = view[engine]
+                suffix = "_mean" if engine == "stochastic" else ""
+                m = s["my_manpower_lost" + suffix] / (n_my * my_stats.manpower)
+                e = s["enemy_manpower_lost" + suffix] / (n_en * opp["stats"].manpower)
+                win = s["my_win_probability"] if engine == "stochastic" else float(s["my_win"])
+                cells.append({"opponent": opp["id"], "terrain": terrain,
+                              "posture": "attack" if attacker == "mine" else "defence",
+                              "divisions": [n_my, n_en], "win_rate": win,
+                              "exchange": e / (e + m) if e + m > 0 else 0.5})
+    return cells
+
+
+def summarise(cells):
+    win = sum(c["win_rate"] for c in cells) / len(cells)
+    exchange = sum(c["exchange"] for c in cells) / len(cells)
+    return {"score": win + exchange, "mean_win_rate": win, "mean_exchange": exchange}
+
+
+def rank(rows, technologies, opponents, opponent_info, *, dlcs=(), stat_context="date", land, combat=None,
+         max_candidates=DEFAULT_CANDIDATES, terrains=DEFAULT_TERRAINS, runs=DEFAULT_RUNS, seed=DEFAULT_SEED):
+    """Rank designer rows by simulated combat -> (ranked rows with ``combat``, combat report section)."""
+    _positive("--combat-candidates", max_candidates)
+    _positive("--combat-runs", runs)
+    if not terrains:
+        raise CombatRankError("at least one terrain is needed")
+    sim, adapter = _engine(combat)
+    techs = sorted(set(technologies))
+    pool, rejected, tops = screen_pool(rows, lambda t: accept(t, techs, dlcs, stat_context, land, sim, adapter))
+    screened = sorted(
+        ((summarise(fight_cells(sim, adapter, mine, opponents, terrains, 1, seed, "expected"))["score"], row, mine)
+         for row, mine in pool),
+        key=lambda x: (-x[0], x[1]["equipment_ic"], x[1]["template_id"]))
+    picked = [(row, mine) for _, row, mine in screened[:max_candidates]]
+    naive_id = tops.get("soft_attack_per_ic")
+    if naive_id and max_candidates > 1 and naive_id not in {row["template_id"] for row, _ in picked}:
+        naive = next((row, mine) for _, row, mine in screened if row["template_id"] == naive_id)
+        picked = picked[:max_candidates - 1] + [naive]  # keep the naive single-stat top for comparison
+    out = []
+    for row, mine in picked:
+        cells = fight_cells(sim, adapter, mine, opponents, terrains, runs, seed)
+        out.append({**row, "combat": {**summarise(cells), "cells": cells}})
+    out.sort(key=lambda r: (-r["combat"]["score"], r["equipment_ic"], r["template_id"]))
+    info = {"metric": METRIC, "candidate_cap": max_candidates, "candidates_simulated": len(out),
+            "pareto_size": len(rows), "screened": len(pool), "screen_cap": MAX_SCREEN, "screen": SCREEN_NOTE,
+            "adapter_rejected": len(rejected), "naive_top_by_stat": tops, "opponents": opponent_info,
+            "terrains": list(terrains), "engine": "stochastic", "runs": runs, "seed": seed,
+            "equal_ic": f"enemy: {DEPTH} x divisions filling the terrain base width; you: same total equipment IC, "
+                        "rounded down (at least 1)",
+            "not_modelled": list(NOT_MODELLED)}
+    return out, tagged(info, "APPROXIMATED", "simulated by the certified Land Combat Simulator on an APPROXIMATED "
+                                             "battle setup; not a campaign result")

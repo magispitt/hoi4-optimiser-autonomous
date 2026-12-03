@@ -156,7 +156,8 @@ def build_report(zf, tag, enemy, date, terrains=None, top=None, division_roles=N
     for side, t in (("mine", tag), ("enemy", enemy)):
         try:
             rep = lfd.build_report(zf, t, date, width=p["width"], tank_roles=p["tank_roles"],
-                                   division_roles=p["division_roles"], top=p["pool"], tank_limit=p["tank_limit"],
+                                   division_roles=p["division_roles"], division_objective="soft_attack_per_ic",
+                                   top=p["pool"], tank_limit=p["tank_limit"],
                                    division_limit=p["division_limit"], max_support=p["max_support"],
                                    targets=targets, assume=assume, start=start, land=land)
         except lfd.LandForceDesignError as exc:

@@ -54,8 +54,10 @@
 - [land] sub-units left out, equipment has no unlocked variant: ["anti_tank_brigade: ['anti_tank_equipment']", "rocket_artillery_brigade: ['rocket_artillery_equipment...
 - [land] [{"value": ["aa_cannon_1", "aa_lmg", "air_torpedoe_1", "aircraft_construction", "basic_medium_airframe", "basic_small_airframe", "bba_early_transport_plane",...
 - [land] the tank designs are not inserted into the armor division templates: modular tank sub-units need a design and are left out of the division candidate pools
-- [land] doctrines, ideas, MIO/design-company bonuses, Army-XP costs and other country stat modifiers are not applied; no combat-effectiveness claim is made without t...
+- [land] doctrines, ideas, MIO/design-company bonuses, Army-XP costs and other country stat modifiers are not applied
+- [land] tank designs are ranked by a single stat, not by simulated combat
 - [land, air, navy] conditional (e.g. DLC-gated) start technologies are excluded by tech_at_date; name them with --assume-technologies if wanted
+- [land] division templates are ranked by a single stat, not by simulated combat; no combat-effectiveness claim is made
 - [air] no buildable fighter design for this technology/DLC set
 - [air] MIO, doctrine and other equipment modifiers are not applied
 - [navy] no ship_hull_light hull unlocked by this technology set

@@ -241,7 +241,8 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                               if t not in plain and t not in design_assume]
         # 3. land
         sec["land"] = lfd.build_report(zf, tag, war_date, tank_roles=p["tank_roles"],
-                                       division_roles=p["division_roles"], division_objective=user_objective, top=p["top"],
+                                       division_roles=p["division_roles"], division_objective=user_objective or "soft_attack_per_ic",
+                                       top=p["top"],
                                        tank_limit=p["tank_limit"], division_limit=p["division_limit"],
                                        max_support=p["max_support"], targets=list(targets), assume=list(design_assume))
         # 4. air / 5. navy

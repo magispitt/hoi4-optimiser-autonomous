@@ -142,7 +142,7 @@ def build_scorer(zf, tag, enemy, date, template_data, enemy_template_data=None, 
             rep = lfd.build_report(zf, enemy, date, width=p["width"], tank_roles=p["tank_roles"],
                                    division_roles=p["division_roles"], top=pool, tank_limit=p["tank_limit"],
                                    division_limit=p["division_limit"], max_support=p["max_support"],
-                                   targets=(), assume=enemy_assume, start=start, land=land)
+                                   division_objective="soft_attack_per_ic", targets=(), assume=enemy_assume, start=start, land=land)
             kept, rejected = accepted_candidates(candidates(rep, pool), 1, list(rep["technologies"]["assumed"]["value"]),
                                                  list(rep["enabled_dlcs"]["value"]), land, sim, adapter, enemy)
             if not kept:

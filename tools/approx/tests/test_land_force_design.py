@@ -16,7 +16,8 @@ from tools.approx.clausewitz import open_pinned
 
 ASSUME = ["gwtank_chassis", "basic_medium_tank_chassis", "engine_tech_1", "armor_tech_1", "radio"]
 KW = dict(tank_roles=["light", "medium"], division_roles=["infantry", "mobile"], top=2, tank_limit=10,
-          division_limit=30, max_support=1, assume=ASSUME)
+          division_limit=30, max_support=1, assume=ASSUME,
+          division_objective="soft_attack_per_ic")  # R001: the default is now combat (test_division_combat.py)
 TAGS = ("ROM", "GER")
 
 
@@ -81,8 +82,8 @@ def test_sections_equal_the_source_tools(land, reports):
     techs = rep["technologies"]["assumed"]["value"]
     direct_t = td.designs_for(techs, "medium", None, td.DEFAULT_DLCS, None, 2, 10, False, land)
     assert direct_t == rep["tank_designs"]["medium"]
-    direct_d = dd.designs_for(techs, 20.0, "infantry", None, None, td.DEFAULT_DLCS, None, 2, 30, 0.0, 1, "date",
-                              land)
+    direct_d = dd.designs_for(techs, 20.0, "infantry", None, None, td.DEFAULT_DLCS, "soft_attack_per_ic", 2, 30,
+                              0.0, 1, "date", land)
     assert direct_d == rep["division_templates"]["infantry"]
 
 
