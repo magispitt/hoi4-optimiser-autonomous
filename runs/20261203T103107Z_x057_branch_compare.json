@@ -1,0 +1,63 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-03T10:05:38Z",
+  "run_finished_at": "2026-12-03T10:31:07Z",
+  "starting_commit": "4ed814ae27c67f037b72931f4a5ab12ed81f9e6f",
+  "precommit_head": "a9030465c2a810cb3b44a47c2ffbb742ea53e29d",
+  "status": "PROGRESS_COMMITTED",
+  "topic": "X057: branch comparison - two focus or ideology branches side by side (PLANNING_APPROXIMATION)",
+  "files_changed": [
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261203T103107Z_x057_branch_compare.json",
+    "tools/approx/README.md",
+    "tools/approx/__main__.py",
+    "tools/approx/branch_compare.py",
+    "tools/approx/tests/ci_shard.py",
+    "tools/approx/tests/test_branch_compare.py"
+  ],
+  "tests": [
+    {
+      "name": "pytest tools/approx/tests/test_{branch_compare,front_door,ci_workflow}.py (62 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python -m tools.approx.examples --check (EXAMPLES_OK)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "full tools/approx test suite",
+      "status": "NOT_RUN",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "left to exact-SHA CI"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "a9030465c2a810cb3b44a47c2ffbb742ea53e29d",
+    "status": "PASS",
+    "details": "HOI4 repository validation and HOI4 approximation tools both success for the previous commit (X056)"
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (read-only)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Next worker run: check this commit's exact-SHA CI, then tasks[71] X058 printable force-for-date report (includes branch_compare layouts).",
+  "notes": "Both goals are strings accepted by force_for_date --goal. opening_plan keeps its own fixed period. Divisions fielded only with --field. Queue cursor 70 -> 71.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZW194m81BnUMuNpxvXh",
+    "scheduled_for": "2026-12-03T10:00:00Z",
+    "started_at": "2026-12-03T10:05:38Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-03/session_015GHZW194m81BnUMuNpxvXh.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-03/session_015GHZW194m81BnUMuNpxvXh.end.json"
+  }
+}

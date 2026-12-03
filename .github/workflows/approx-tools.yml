@@ -155,6 +155,8 @@ jobs:
           python -m tools.approx.tech_at_date --tag ENG --date 1937.1.1 --research-targets advanced_machine_tools --save workspace/campaign/tests/fixtures/v085_minimal_1_19_2.melted.hoi4 --format text
       - name: Save-continued production smoke run (PLANNING_APPROXIMATION; X056, melted fixture)
         run: python -m tools.approx.production_plan --tag ENG --war-date 1937.1.1 --save workspace/campaign/tests/fixtures/v085_minimal_1_19_2.melted.hoi4 --field infantry_10
+      - name: Branch comparison smoke run (PLANNING_APPROXIMATION; X057, small bounds)
+        run: python -m tools.approx.branch_compare --tag ROM --branch-a branch:communism --branch-b branch:neutrality --war-date 1938.1.1 --top 1 --tank-roles light --tank-limit 10 --division-limit 30 --air-limit 50 --ship-limit 20 --max-hulls 1 --assume-technologies basic_small_airframe aa_lmg engines_1 early_ship_hull_light basic_battery basic_torpedo gwtank_chassis engine_tech_1 armor_tech_1
       - name: War-starting effect index smoke run (PLANNING_APPROXIMATION)
         run: python -m tools.approx.war_triggers --tag ROM --format text
       - name: Earliest war dates smoke run (PLANNING_APPROXIMATION; X031)

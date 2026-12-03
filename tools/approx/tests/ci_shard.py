@@ -16,6 +16,7 @@ WEIGHTS = {
     "test_air_matchup.py": 5,
     "test_air_stat_check.py": 1,
     "test_cache.py": 38,
+    "test_branch_compare.py": 90,
     "test_conflict_dates.py": 48,
     "test_construction_check.py": 13,
     "test_construction_contributors.py": 10,
