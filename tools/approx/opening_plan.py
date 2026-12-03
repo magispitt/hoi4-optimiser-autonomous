@@ -24,7 +24,7 @@ import argparse
 import json
 import sys
 
-from tools.approx import focus_apply
+from tools.approx import focus_apply, law_path
 from tools.approx.clausewitz import open_pinned
 from tools.approx.construction_plan import PlanError, build_plan, parse_policy
 from tools.approx.focus_branch import branch_report
@@ -132,7 +132,7 @@ def _research_section(zf, tag, targets, slots, rewards=None):
 
 
 def build_opening_plan(zf, tag, goal, research_targets=(), policy=None, tree=None, slots=None,
-                       cp_per_factory=None, consumer_goods=None, apply_rewards=True):
+                       cp_per_factory=None, consumer_goods=None, apply_rewards=True, target_laws=()):
     tag = tag.strip().upper()
     if not goal:
         raise OpeningPlanError("--goal is required (focus id or branch:<ideology>)")
@@ -144,13 +144,20 @@ def build_opening_plan(zf, tag, goal, research_targets=(), policy=None, tree=Non
             rewards = focus_apply.for_route(zf, tag, focus["steps"]["value"], focus["tree"]["value"], START)
         effects = rewards["effects"] if rewards else None
         research, u_research = _research_section(zf, tag, list(research_targets), slots, effects)
-        cons = build_plan(zf, tag, MONTHS, policy, START, cp_per_factory, consumer_goods, rewards=effects)
+        laws = None
+        if target_laws:
+            laws = law_section(zf, tag, list(target_laws), focus if apply_rewards else None, START, END)
+        cons = build_plan(zf, tag, MONTHS, policy, START, cp_per_factory, consumer_goods, rewards=effects,
+                          law_changes=laws["changes"] if laws else None)
     except PlanError as exc:
         raise OpeningPlanError(f"construction: {exc}") from exc
+    except law_path.LawPathError as exc:
+        raise OpeningPlanError(f"laws: {exc}") from exc
     construction = {"policy": cons["policy"], "inputs": cons["inputs"], "monthly": cons["monthly"],
                     "final": cons["final"], "slots_exhausted_on": cons["slots_exhausted_on"],
                     "simplifications": cons["simplifications"],
-                    **({"focus_reward_log": cons["focus_reward_log"]} if rewards else {})}
+                    **({"focus_reward_log": cons["focus_reward_log"]} if rewards else {}),
+                    **({"law_changes": cons["law_changes"]} if "law_changes" in cons else {})}
     unresolved = ([dict(u, track="focus") for u in u_focus] + [dict(u, track="research") for u in u_research]
                   + [dict(u, track="construction") for u in cons["unresolved"]]
                   + [tagged(x, "UNRESOLVED", "cross-track interaction not modelled") | {"track": "interaction"}
@@ -164,10 +171,25 @@ def build_opening_plan(zf, tag, goal, research_targets=(), policy=None, tree=Non
         "focus": focus,
         "research": research,
         "construction": construction,
+        **({"laws": laws} if laws else {}),
         **({"focus_rewards": focus_apply.section(
             rewards, ["construction"] + (["research"] if research else []))} if rewards else {}),
         "unresolved": unresolved,
     }
+
+
+def law_section(zf, tag, targets, focus, start, end):
+    """law_path report for a plan: focus PP rewards (when ``focus`` is given) and manpower on ``end``."""
+    rewards = []
+    if focus is not None:
+        from tools.approx.focus_rewards import focus_rewards
+        steps = focus["steps"]["value"]
+        report = focus_rewards(build_focus_index(zf, keep_raw=True), zf, tag.strip().upper(),
+                               focus_ids=[s["id"] for s in steps], tree_id=focus["tree"]["value"])
+        rewards = law_path.route_pp_rewards(report, steps)
+    laws = law_path.build_report(zf, tag, targets, start, None, end, rewards=rewards)
+    laws["manpower"] = law_path.manpower_on(zf, laws["tag"], laws, end)
+    return laws
 
 
 # ---------------------------------------------------------------- output
@@ -207,6 +229,10 @@ def render_markdown(rep):
         L += ["", f"## Focus rewards ({rep['classification']})", ""]
         L += [f"- {x}" for x in focus_apply.lines(fr)] or ["No extracted rewards on the route."]
         L += [f"- simplification: {s}" for s in fr["simplifications"]["value"]]
+    if "laws" in rep:
+        L += ["", f"## Law route ({rep['classification']})", ""] + [f"- {x}" for x in law_path.lines(rep["laws"])]
+        L += [f"- simplification: {s}" for s in rep["laws"]["simplifications"]["value"]]
+        L += [f"- UNRESOLVED {u.get('note', '')}: {json.dumps(u['value'])[:300]}" for u in rep["laws"]["unresolved"]]
     L += ["", "## Simplifications", ""] + [f"- {s}" for s in rep["simplifications"]["value"]]
     L += [f"- construction: {s}" for s in c["simplifications"]["value"]]
     L += ["", f"## UNRESOLVED ({len(rep['unresolved'])})", ""]
@@ -229,6 +255,9 @@ def render_text(rep):
     L.append(f"  factories at {last['date']}: civ {last['civilian_factories']}, mil {last['military_factories']}")
     if "focus_rewards" in rep:
         L += [f"  focus reward {x}" for x in focus_apply.lines(rep["focus_rewards"])]
+    if "laws" in rep:
+        L += [f"  law {x}" for x in law_path.lines(rep["laws"])]
+        L.append(f"  law UNRESOLVED items: {len(rep['laws']['unresolved'])}")
     L.append(f"  UNRESOLVED items: {len(rep['unresolved'])}")
     return "\n".join(L)
 
@@ -244,6 +273,8 @@ def main(argv=None):
     ap.add_argument("--cp-per-factory", type=float, default=None)
     ap.add_argument("--consumer-goods", type=float, default=None)
     ap.add_argument("--no-focus-rewards", action="store_true", help="do not apply focus rewards to the plan")
+    ap.add_argument("--target-law", nargs="+", action="extend", default=[],
+                    help="law idea ids adopted in order as political power allows (law_path, X053)")
     ap.add_argument("--format", choices=("markdown", "json", "text"), default="markdown")
     ap.add_argument("--zip", default=None)
     a = ap.parse_args(argv)
@@ -254,7 +285,8 @@ def main(argv=None):
                               a.construction_policy[1] if len(a.construction_policy) > 1 else None)
         with open_pinned(a.zip) as zf:
             rep = build_opening_plan(zf, a.tag, a.goal, a.research_targets, policy, a.tree, a.slots,
-                                     a.cp_per_factory, a.consumer_goods, not a.no_focus_rewards)
+                                     a.cp_per_factory, a.consumer_goods, not a.no_focus_rewards,
+                                     a.target_law)
     except (OpeningPlanError, PlanError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2

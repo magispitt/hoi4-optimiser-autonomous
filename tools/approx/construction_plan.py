@@ -119,12 +119,16 @@ def consumer_goods(civ, fraction, min_value, min_percent):
 
 
 def simulate(*, civ, mil, start_day, days, policy, cp_per_factory, line_cap, costs,
-             cg_fraction, cg_min_value, cg_min_percent, slots=None, speed_mult=None, rewards=None):
+             cg_fraction, cg_min_value, cg_min_percent, slots=None, speed_mult=None, rewards=None,
+             law_changes=None):
     """Pure daily simulation. Returns dict with monthly snapshots and completions.
 
     ``rewards``: optional focus_apply effects (extra_slots, buildings, idea_changes) applied at the start of
     their day; reward factories use pooled free shared slots and are reported in ``reward_log``, not in
-    ``completions``."""
+    ``completions``.
+
+    ``law_changes``: optional rows {"day", "speed": {type: delta}, "cg_fraction": value or None} applied at the start
+    of their day (X053)."""
     lines = []  # each: {"type", "progress"}
     started = {CIV: 0, MIL: 0}
     completed = {CIV: 0, MIL: 0}
@@ -167,6 +171,15 @@ def simulate(*, civ, mil, start_day, days, policy, cp_per_factory, line_cap, cos
                             speed_mult[t] = round(speed_mult.get(t, 1.0) + g["sign"] * value, 10)
                             if speed_mult[t] <= 0:
                                 raise PlanError(f"construction-speed multiplier for {t} is not positive")
+        for ch in law_changes or ():
+            if max(ch["day"], start_day) != day:
+                continue
+            if ch["cg_fraction"] is not None:
+                cg_fraction = ch["cg_fraction"]
+            for t, delta in ch["speed"].items():
+                speed_mult[t] = round(speed_mult.get(t, 1.0) + delta, 10)
+                if speed_mult[t] <= 0:
+                    raise PlanError(f"construction-speed multiplier for {t} is not positive")
         civ += pending[CIV]
         mil += pending[MIL]
         pending = {CIV: 0, MIL: 0}
@@ -437,8 +450,29 @@ def economy_law_consumer_goods(zf, law_id):
     return tagged(None, "UNRESOLVED", f"economy law {law_id!r} not found under {IDEAS_DIR}"), {}
 
 
+def law_effects(law_changes, user_consumer_fraction=None):
+    """law_path ``changes`` -> (construction-speed / consumer-goods rows for ``simulate``, unresolved)."""
+    rows, unresolved = [], []
+    for c in law_changes:
+        speed = {}
+        for sign, side in ((1, "add"), (-1, "remove")):
+            for key, value in c[side].items():
+                m = SPEED_KEY.match(key)
+                for t in (CIV, MIL):
+                    if m and m.group(1) in (GENERIC_SPEED, t):
+                        speed[t] = round(speed.get(t, 0.0) + sign * value, 10)
+        cg = None
+        if c["category"] == "economy" and user_consumer_fraction is None:
+            cg = next((c["add"][k] for k in CONSUMER_GOODS_KEYS if k in c["add"]), None)
+            if cg is None:
+                unresolved.append(tagged(c["law"], "UNRESOLVED", "adopted economy law has no consumer-goods "
+                                         "modifier; the previous fraction is kept"))
+        rows.append({"day": c["day"], "date": c["date"], "law": c["law"], "speed": speed, "cg_fraction": cg})
+    return rows, unresolved
+
+
 def build_plan(zf, tag, months, policy, start="1936.1.1", cp_per_factory=None, consumer_fraction=None,
-               construction_speed_bonus=None, save_start=None, rewards=None):
+               construction_speed_bonus=None, save_start=None, rewards=None, law_changes=None):
     if months <= 0 or months > 240:
         raise PlanError("--months must be in 1..240")
     save_fallbacks = []
@@ -544,7 +578,9 @@ def build_plan(zf, tag, months, policy, start="1936.1.1", cp_per_factory=None, c
     y, m, d = (int(x) for x in start.split("."))
     m2 = m - 1 + months
     end_day = date_to_day(f"{y + m2 // 12}.{m2 % 12 + 1}.{d if d <= 28 else 28}")
-    sim = simulate(civ=f[CIV], mil=f[MIL], start_day=start_day, days=end_day - start_day, policy=policy,
+    law_rows, law_unresolved = law_effects(law_changes or (), consumer_fraction)
+    unresolved += law_unresolved
+    sim = simulate(law_changes=law_rows, civ=f[CIV], mil=f[MIL], start_day=start_day, days=end_day - start_day, policy=policy,
                    cp_per_factory=cp["value"], line_cap=line_cap["value"], costs=costs,
                    cg_fraction=cg["value"], cg_min_value=cg_min_value["value"],
                    cg_min_percent=cg_min_percent["value"], slots=slots["value"],
@@ -584,6 +620,9 @@ def build_plan(zf, tag, months, policy, start="1936.1.1", cp_per_factory=None, c
         **({"focus_reward_log": tagged(sim["reward_log"], "APPROXIMATED",
                                        "focus reward factories (focus_apply); not counted in completions")}
            if rewards else {}),
+        **({"law_changes": tagged(law_rows, "APPROXIMATED", "construction-speed deltas and consumer-goods "
+                                  "fraction of adopted laws, from their adoption dates (law_path)")}
+           if law_changes else {}),
         **({"save_start": sst.section(save_start, save_fallbacks)} if save_start is not None else {}),
     }
 

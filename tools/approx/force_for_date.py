@@ -127,7 +127,8 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                  targets=(), assume=(), division_roles=None, tank_roles=None, air_missions=None, ship_hulls=None,
                  top=None, tank_limit=None, division_limit=None, max_support=None, air_limit=None,
                  ship_limit=None, max_hulls=None, grid_step=None, save_start=None, war_date_auto=None,
-                 design_availability=False, user_objective=None, checklist=False, apply_rewards=True):
+                 design_availability=False, user_objective=None, checklist=False, apply_rewards=True,
+                 target_laws=None):
     from tools.approx import air_designs as ad
     from tools.approx import construction_plan as cp
     from tools.approx import land_force_design as lfd
@@ -205,13 +206,28 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                     steps = [s for s in steps if date_to_day(s["complete"]) < until]
                 rewards = focus_apply.for_route(zf, tag.strip().upper(), steps, focus["tree"]["value"], start)
                 effects = rewards["effects"] if save_start is None else None
+        # 0b. optional law route (X053): adopted laws feed construction, production and manpower
+        laws = None
+        if target_laws:
+            if save_start is not None:
+                raise ForceForDateError("--target-law cannot be combined with --save (the save's laws and political "
+                                        "power are not wired into the law route)")
+            from tools.approx import law_path
+            from tools.approx.opening_plan import OpeningPlanError, law_section
+            try:
+                laws = law_section(zf, tag, list(target_laws), focus if goal and apply_rewards else None, start,
+                                   war_date)
+            except (law_path.LawPathError, OpeningPlanError) as exc:
+                raise ForceForDateError(str(exc)) from exc
+        law_changes = laws["changes"] if laws else None
         # 1. construction
         policy = cp.parse_policy(p["construction_policy"][0],
                                  p["construction_policy"][1] if len(p["construction_policy"]) > 1 else None)
         months = _months_between(start, war_date)
         if months < 1:
             raise ForceForDateError(f"--war-date {war_date} is less than one month after the start {start}")
-        sec["construction"] = cp.build_plan(zf, tag, months, policy, start, save_start=save_start, rewards=effects)
+        sec["construction"] = cp.build_plan(zf, tag, months, policy, start, save_start=save_start, rewards=effects,
+                                            law_changes=law_changes)
         # 2. technologies at the war date
         sec["technologies"] = tech_report(zf, tag, war_date, list(targets), start, save_start=save_start,
                                           rewards=effects)
@@ -255,7 +271,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                                "APPROXIMATED", "candidates are the equipment of the top-ranked template of the first "
                                                "division role; weights 1 per unit unless the objective is ic")
         sec["production"] = pp.build_report(zf, tag, war_date, alloc, p["construction_policy"], None, None, search,
-                                              rewards=effects)
+                                              rewards=effects, law_changes=law_changes)
         sec["production"]["candidates"] = cand_note
         # 7. focus (optional)
         if goal:
@@ -295,6 +311,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
         "goal": goal, "parameters": tagged(p, "APPROXIMATED", "search bounds, roles and objective chosen by the user "
                                                               "or this tool's defaults"),
         "stages": stages, **sec,
+        **({"laws": laws} if laws else {}),
         "summary": summarise(sec),
         "unresolved": aggregate_unresolved(sec),
         **({"save_start": __import__("tools.approx.save_start", fromlist=["section"]).section(
@@ -434,6 +451,11 @@ def _lines(rep):
     if "checklist" in rep:
         from tools.approx import playalong
         L += [("Dated checklist (PLANNING_APPROXIMATION)", f"{d}: {t}") for d, t in playalong.lines(rep["checklist"])]
+    if "laws" in rep:
+        from tools.approx import law_path
+        L += [("Law route (PLANNING_APPROXIMATION)", x) for x in law_path.lines(rep["laws"])]
+        L += [("Law route (PLANNING_APPROXIMATION)", f"UNRESOLVED {u.get('note', '')}: {_short(u['value'])}")
+              for u in rep["laws"]["unresolved"]]
     for u in rep["unresolved"]:
         L.append(("Unresolved (aggregated)", f"[{', '.join(u['sections'])}] {_short(u['value'])}"))
     return L
@@ -496,6 +518,8 @@ def main(argv=None):
                     help="sweep only, repeatable: METRIC=VALUE; reports the earliest swept date meeting it")
     ap.add_argument("--enemy", default=None, help="with --war-date auto: only candidates against this tag")
     ap.add_argument("--goal", default=None, help="focus id or branch:<ideology> (optional focus route)")
+    ap.add_argument("--target-law", nargs="+", action="extend", default=None,
+                    help="law idea ids adopted in order as political power allows (law_path, X053)")
     ap.add_argument("--no-focus-rewards", action="store_true",
                     help="with --goal: do not apply focus rewards to the plan")
     ap.add_argument("--objective", choices=("weighted_units", "ic"), default=None)
@@ -537,7 +561,9 @@ def main(argv=None):
                       division_limit=a.division_limit, max_support=a.max_support, air_limit=a.air_limit,
                       ship_limit=a.ship_limit, max_hulls=a.max_hulls, grid_step=a.grid_step, save_start=save,
                       design_availability=a.design_availability, user_objective=uobj, checklist=a.checklist,
-                      apply_rewards=not a.no_focus_rewards)
+                      apply_rewards=not a.no_focus_rewards, target_laws=a.target_law)
+        if dates is not None and a.target_law:
+            raise ForceForDateError("--target-law is not supported with a war-date sweep")
         with open_pinned(a.zip) as zf:
             if dates is None:
                 war_date, auto = resolve_war_date(zf, a.tag, a.war_date, a.enemy, save)

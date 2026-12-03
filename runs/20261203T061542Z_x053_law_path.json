@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-03T06:05:31Z",
+  "run_finished_at": "2026-12-03T06:15:42Z",
+  "starting_commit": "a18fc68e0c7d564205efd61a807f8ac7b582575f",
+  "precommit_head": "a18fc68e0c7d564205efd61a807f8ac7b582575f",
+  "status": "PROGRESS_COMMITTED",
+  "topic": "X053: political power and law route (PLANNING_APPROXIMATION)",
+  "tests": [
+    {
+      "name": "pytest tools/approx/tests/test_{law_path,front_door,ci_workflow,construction_plan,construction_speed,construction_check,production_plan,production_plan_search,production_modifiers,production_check,production_land,opening_plan,focus_apply,force_for_date,war_date_sweep,vs_enemy,playalong,objective,examples}*.py (247 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python -m tools.approx.examples --check (EXAMPLES_OK)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "a18fc68e0c7d564205efd61a807f8ac7b582575f",
+    "status": "PASS",
+    "details": "HOI4 repository validation success for the starting HEAD (approximation tools path-filtered: not applicable)"
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (read-only)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "tasks[67] X054 resources at the date, after this commit's exact-SHA CI passes.",
+  "notes": "New tools/approx/law_path.py; adopted laws wired into construction_plan, production_plan, opening_plan and force_for_date. BASE_POLITICAL_POWER_INCREASE=2 is read as daily although the define comment says 'Weekly increase' (APPROXIMATED, same reading as the campaign model; --pp-base-period week on law_path). --target-law is not combined with --save or a war-date sweep. Queue cursor 66 -> 67.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVyno6WMXRnM2CVSeHW",
+    "scheduled_for": "2026-12-03T06:00:00Z",
+    "started_at": "2026-12-03T06:05:31Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-03/session_015GHZVyno6WMXRnM2CVSeHW.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-03/session_015GHZVyno6WMXRnM2CVSeHW.end.json"
+  },
+  "files_changed": [
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261203T061542Z_x053_law_path.json",
+    "tools/approx/README.md",
+    "tools/approx/__main__.py",
+    "tools/approx/construction_plan.py",
+    "tools/approx/force_for_date.py",
+    "tools/approx/law_path.py",
+    "tools/approx/opening_plan.py",
+    "tools/approx/production_plan.py",
+    "tools/approx/tests/ci_shard.py",
+    "tools/approx/tests/test_law_path.py"
+  ]
+}

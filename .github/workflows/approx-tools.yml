@@ -88,6 +88,10 @@ jobs:
         run: python -m tools.approx.construction_check
       - name: Opening plan smoke run (PLANNING_APPROXIMATION)
         run: python -m tools.approx.opening_plan --tag ROM --goal branch:communism --research-targets advanced_machine_tools
+      - name: Law route smoke run (PLANNING_APPROXIMATION; X053)
+        run: |
+          python -m tools.approx.law_path --tag ROM --target-law low_economic_mobilisation limited_conscription
+          python -m tools.approx.opening_plan --tag ROM --goal branch:communism --target-law low_economic_mobilisation --format text
       - name: Research scheduler evidence check (PLANNING_APPROXIMATION)
         run: python -m tools.approx.tech_check
       - name: Technology-at-date smoke run (PLANNING_APPROXIMATION)

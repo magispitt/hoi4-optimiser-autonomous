@@ -149,18 +149,26 @@ def efficiency_rate(gain, balance):
     return gain * balance / 100.0
 
 
-def simulate_lines(factories_by_day, allocation, costs, *, speed, start_eff, cap_eff, rate, line_cap):
+def simulate_lines(factories_by_day, allocation, costs, *, speed, start_eff, cap_eff, rate, line_cap,
+                   changes=None):
     """Pure daily line simulation.
 
     ``factories_by_day``: list of military-factory counts, one per produced day.
     ``costs``: equipment id -> IC per unit (None = UNRESOLVED; units stay None).
+    ``changes``: optional {day index: {"speed", "start_eff", "cap_eff", "rate"}} replacing those values from that
+    day on (law changes, X053); a lowered cap also lowers line efficiencies above it.
     Returns per-line results and the daily unassigned factories maximum.
     """
     if not 0 < start_eff <= cap_eff:
         raise ProductionPlanError(f"efficiency start {start_eff} must be in (0, cap {cap_eff}]")
     lines = {eid: {"factories": 0.0, "eff": start_eff, "ic": 0.0} for eid in allocation}
     max_unassigned = 0.0
-    for f in factories_by_day:
+    for index, f in enumerate(factories_by_day):
+        if changes and index in changes:
+            ch = changes[index]
+            speed, start_eff, cap_eff, rate = ch["speed"], ch["start_eff"], ch["cap_eff"], ch["rate"]
+            for ln in lines.values():
+                ln["eff"] = min(ln["eff"], cap_eff) if ln["factories"] > 0 else start_eff
         assigned_total = 0.0
         for eid, share in allocation.items():
             ln = lines[eid]
@@ -192,7 +200,7 @@ def _months_between(start, end):
     return (ye - ys) * 12 + (me - ms) + (1 if de > ds else 0)
 
 
-def factories_series(zf, tag, war_date, policy_args, rewards=None):
+def factories_series(zf, tag, war_date, policy_args, rewards=None, law_changes=None):
     """Military factories per day from START up to (not including) war_date."""
     try:
         start_day, war_day = date_to_day(START), date_to_day(war_date)
@@ -215,7 +223,7 @@ def factories_series(zf, tag, war_date, policy_args, rewards=None):
             raise PlanError(f"too many policy arguments: {policy_args}")
         policy = parse_policy(policy_args[0], policy_args[1] if len(policy_args) > 1 else None)
         months = _months_between(START, war_date)
-        plan = build_plan(zf, tag, months, policy, START, rewards=rewards)
+        plan = build_plan(zf, tag, months, policy, START, rewards=rewards, law_changes=law_changes)
     except PlanError as exc:
         raise ProductionPlanError(f"construction_plan: {exc}") from exc
     mil0 = plan["inputs"]["start_military_factories"]["value"]
@@ -372,6 +380,31 @@ def resolve_production_modifiers(zf, ideas, technologies):
             "unresolved": unresolved}
 
 
+def law_parameter_changes(law_changes, sums, defines, base_rate):
+    """law_path ``changes`` -> dated {day index from START: {"sums", "military", "naval"}} simulation parameters."""
+    start_day = date_to_day(START)
+    sums = dict(sums)
+    out = {}
+    for c in law_changes:
+        for sign, side in ((1, "add"), (-1, "remove")):
+            for k, val in c[side].items():
+                if k in sums:
+                    sums[k] = round(sums[k] + sign * val, 10)
+        start_eff = defines["BASE_FACTORY_START_EFFICIENCY_FACTOR"] / 100.0 + sums["production_factory_start_efficiency_factor"]
+        cap_eff = defines["BASE_FACTORY_MAX_EFFICIENCY_FACTOR"] / 100.0 + sums["production_factory_max_efficiency_factor"]
+        rate = base_rate * (1.0 + sums["production_factory_efficiency_gain_factor"])
+        mil = 1.0 + sums["industrial_capacity_factory"]
+        nav = 1.0 + sums["industrial_capacity_dockyard"]
+        if not 0 < start_eff <= cap_eff or min(mil, nav, rate) < 0:
+            raise ProductionPlanError(f"production parameters invalid after adopting {c['law']}")
+        common = {"start_eff": start_eff, "cap_eff": cap_eff, "rate": rate}
+        out[max(0, c["day"] - start_day)] = {
+            "law": c["law"], "date": c["date"], "sums": dict(sums),
+            "military": dict(common, speed=defines["BASE_FACTORY_SPEED_MIL"] * mil),
+            "naval": dict(common, speed=defines["BASE_FACTORY_SPEED_NAV"] * nav)}
+    return out
+
+
 def start_modifier_inputs(zf, tag):
     """(ideas with status, technologies) active at START from country_start (history files)."""
     from tools.approx.country_start import build_summary
@@ -464,7 +497,7 @@ def search_pool_vs_enemy(series, candidates, costs, weights, step, fielded_fn, s
 
 def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_override=None,
                  naval_allocation=None, search=None, apply_modifiers=True, tank_allocation=None, tank_limit=100,
-                 assume=(), rewards=None):
+                 assume=(), rewards=None, law_changes=None):
     """``search``: None or {"objective": "weighted_units"|"ic", "candidates": [...], "naval_candidates": [...],
     "weights": {id: value per unit}, "grid_step": float, "top": int} (allocations are then searched)."""
     if search is not None:
@@ -519,7 +552,7 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
     else:
         rate = tagged(efficiency_rate(v["BASE_FACTORY_EFFICIENCY_GAIN"], v["BASE_FACTORY_EFFICIENCY_BALANCE_FACTOR"]),
                       "APPROXIMATED", EFFICIENCY_FORMULA)
-    series, fsrc = factories_series(zf, tag, war_date, list(policy_args), rewards)
+    series, fsrc = factories_series(zf, tag, war_date, list(policy_args), rewards, law_changes)
     if apply_modifiers:
         mods = resolve_production_modifiers(zf, *start_modifier_inputs(zf, tag))
     else:
@@ -540,6 +573,11 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
     mil_sim = dict(common, speed=v["BASE_FACTORY_SPEED_MIL"] * mil_out, line_cap=v["MAX_MIL_FACTORIES_PER_LINE"])
     nav_sim = dict(common, speed=v["BASE_FACTORY_SPEED_NAV"] * nav_out,
                    line_cap=v["DEFAULT_MAX_NAV_FACTORIES_PER_LINE"])
+    dated = {}
+    if law_changes and apply_modifiers:
+        dated = law_parameter_changes(law_changes, ms, v, rate["value"])
+        mil_sim["changes"] = {i: c["military"] for i, c in dated.items()}
+        nav_sim["changes"] = {i: c["naval"] for i, c in dated.items()}
     nav_series, dsrc = [], None
     if nav_alloc:
         from tools.approx.country_start import build_summary
@@ -617,6 +655,11 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
         rep["search"] = search_out
     if tank_section is not None:
         rep["tank_designs"] = tank_section
+    if law_changes:
+        rep["law_changes"] = tagged(
+            [{"date": c["date"], "law": c["law"], "production_modifier_sums": c["sums"]} for c in dated.values()],
+            "APPROXIMATED", "production modifier sums from each adoption date (law_path); the inputs section shows "
+            "the start values" if apply_modifiers else "--no-start-modifiers: law production modifiers not applied")
     return rep
 
 
