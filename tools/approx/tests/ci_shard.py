@@ -23,6 +23,7 @@ WEIGHTS = {
     "test_construction_speed.py": 8,
     "test_construction_table.py": 1,
     "test_country_start.py": 1,
+    "test_country_start_check.py": 4,
     "test_design_techs.py": 30,
     "test_division_designs.py": 10,
     "test_division_eval.py": 2,

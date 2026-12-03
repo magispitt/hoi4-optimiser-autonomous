@@ -18,7 +18,8 @@ A tool is `TRUSTED` only when it has been checked against a real reference, has 
 | `focus_path` | EXPERIMENTAL | none yet | Greedy OR-group choice; base days only, no focus-speed modifiers; conditions UNRESOLVED. |
 | `focus_rewards` | EXPERIMENTAL | none yet | Lexical extraction of selected effect kinds only; conditional, random, scoped and scripted effects UNRESOLVED; focus `available`/`bypass` and events not evaluated. |
 | `focus_branch` | EXPERIMENTAL | none yet | Ideology effects matched lexically; conditional and scripted effects not followed. |
-| `country_start` | EXPERIMENTAL | none yet | `if` / DLC blocks and country-scope blocks not applied; default laws APPROXIMATED; transfers by effects not followed. |
+| `country_start` | EXPERIMENTAL | `country_start_check` (X052, fix 1/3): no field comparable with the repository fixture (NO_REFERENCE). | `if` / DLC blocks and country-scope blocks not applied; default laws APPROXIMATED; transfers by effects not followed. Not checked against any real save: the fixture is dated 1936.5.1, and `save_summary` does not represent owned states or factories. |
+| `country_start_check` | EXPERIMENTAL | itself a check; PASS / CONTRADICTION paths exercised only on synthetic test saves | Compares only at a 1936.1.1 save; owned states and factories are always NOT_COMPARABLE; the save lists laws and ideas together and may omit default laws. |
 | `tech_index` / `tech_path` | EXPERIMENTAL | none yet | Parent OR-choice greedy; base days without research-speed modifiers; `allow` UNRESOLVED. |
 | `tech_schedule` | EXPERIMENTAL (fix 2/3 done) | Documented define formula: base days = `research_cost` × `NTechnology.BASE_TECH_COST`, divided by the research-speed multiplier floored at `MIN_RESEARCH_SPEED`; a hand-computed one-technology case matches. `tech_check` (X042) against the accepted pre-turn ENG snapshot (1940.3.8): **cost model PASS** (62/62 completed technologies' `research_points` = `research_cost` × 110; 5 in-progress projects within [0, base days)); **speed CONTRADICTED** (X012 multiplier 1.12 vs observed `points_factor` 1.34, 1.34, 1.83, 1.84 and 2.51745, implied ratios ×1.196–×2.248; reading of `points_factor` as a daily point multiplier is APPROXIMATED); throughput UNRESOLVED (if every dated completion was researched, the mean slot multiplier would have to be ≥ 2.09 with the 4 start slots or ≥ 1.67 with the 5 busy slots, versus 1.12). | Fix 2 changes no model code. The unexplained speed residual (+0.22 for the common projects; advisors checked: the six advisor traits carry no research modifier) is UNRESOLVED; design-team share of points equals `design_team_bonus` (4/4) but is not applied. Applies only `research_speed_factor` of start ideas/laws (additive stacking assumed) and `--research-speed-bonus`; advisors, tech sharing, design teams, conditional/scripted bonuses and `add_tech_bonus` blocks are UNRESOLVED; ahead-of-time penalty given only as two bounds because the source does not state its time measure. |
 | `construction_table` | EXPERIMENTAL | none yet | Slot modifiers not applied; construction output per factory UNRESOLVED. |
@@ -164,6 +165,16 @@ The route to it comes from the focus-path planner. If no candidate fixes the ide
 ### Output formats
 
 All the commands accept `--format text` (the default), `json` (the full tagged report) or `markdown` (tables).
+
+## Country start check (`country_start_check.py`, X052)
+
+```
+python -m tools.approx.country_start_check [--save PATH] [--tag TAG ...] [--decoder PATH] [--format text|json]
+```
+
+Compares `country_start` at 1936.1.1 with the same fields read through `save_summary`, for every tag in the save. Each field is PASS, CONTRADICTION or NOT_COMPARABLE with a reason. Researched technologies, laws/ideas and ruling ideology can change during play, so they are compared only for a save dated 1936.1.1. Owned states, civilian and military factories and dockyards are not represented by `save_summary`, so they are always NOT_COMPARABLE. Exit 1 when a field contradicts, 2 when the save is missing or unreadable.
+
+**Result (trust fix 1/3 for `country_start`): EXPERIMENTAL.** The only save in the repository is the small melted test fixture (ENG, 1936.5.1): all 7 fields are NOT_COMPARABLE and the verdict is NO_REFERENCE. No reference was made up. PLANNING_APPROXIMATION only, never exactness evidence.
 
 ## Country start summary (`country_start.py`)
 
