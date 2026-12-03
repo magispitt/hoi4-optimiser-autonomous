@@ -318,6 +318,15 @@ python -m tools.approx.resources --tag <TAG> --date <D> [--allocation JSON] [--c
 
 PLANNING_APPROXIMATION only, never exactness evidence. Oil, aluminium, rubber, tungsten, steel and chromium of the owned states (`history/states` `resources`, `SOURCE_DERIVED`), changed by `local_resources_factor`, `local_resources_<resource>_factor` and `country_resource_<resource>` from start (or save) ideas, laws and technologies. With `--allocation`, a `production_plan` run gives the factories on each line at `--date`; demand = `production_table` resources x factories (`APPROXIMATED`: the source does not state per factory or per line; the per-line figure is reported beside it), and shortfall = demand minus supply, never negative. Infrastructure and supply-route bonuses, ownership changes after the start or save date, other resource modifiers, exports and trade are `UNRESOLVED`; shortage effects on production speed are not modelled.
 
+### Resource-constrained plans (`--resources`, X055)
+
+```
+python -m tools.approx.production_plan --tag <TAG> --war-date D --allocation JSON --resources import|none
+python -m tools.approx.force_for_date --tag <TAG> --war-date D --resources import|none
+```
+
+PLANNING_APPROXIMATION only. `import`: each day, civilian factories = sum over resources of ceil(shortfall x `cic`), where `cic` is read from each resource's definition in `common/resources/00_resources.txt` (the source of this conversion; not a defines key); they are deducted from `construction_plan`'s available civilian factories, and any amount beyond the available factories is reported as unfunded. Seller availability, trade-law export share, AI willingness, convoys and trade-cost modifiers are `UNRESOLVED`. `none`: a line using a resource short of domestic supply is reported unsupplied, with units and IC `UNRESOLVED`. Without `--resources`, output is unchanged. Not combined with `--optimise` or a war-date sweep; `force_for_date` applies it to the allocation it chose without resource limits, and refuses `--save` with it.
+
 ## Opening-years plan (`opening_plan.py`)
 
 ```

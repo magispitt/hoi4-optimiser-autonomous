@@ -95,6 +95,10 @@ jobs:
       - name: Resources smoke run (PLANNING_APPROXIMATION; X054)
         run: |
           python -m tools.approx.resources --tag ROM --date 1938.1.1 --allocation '{"infantry_equipment_1": 0.6, "artillery_equipment_1": 0.4}'
+      - name: Resource-constrained production smoke run (PLANNING_APPROXIMATION; X055)
+        run: |
+          python -m tools.approx.production_plan --tag ROM --war-date 1938.1.1 --allocation '{"infantry_equipment_1": 0.6, "artillery_equipment_1": 0.4}' --resources import
+          python -m tools.approx.production_plan --tag ROM --war-date 1938.1.1 --allocation '{"infantry_equipment_1": 0.6, "artillery_equipment_1": 0.4}' --resources none
       - name: Research scheduler evidence check (PLANNING_APPROXIMATION)
         run: python -m tools.approx.tech_check
       - name: Technology-at-date smoke run (PLANNING_APPROXIMATION)

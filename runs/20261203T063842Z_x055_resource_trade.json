@@ -1,0 +1,64 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-03T06:05:31Z",
+  "run_finished_at": "2026-12-03T06:38:42Z",
+  "starting_commit": "a18fc68e0c7d564205efd61a807f8ac7b582575f",
+  "precommit_head": "498a226fc1b8c143b8ee3f9e6a72593fbeee55c9",
+  "status": "PROGRESS_COMMITTED",
+  "topic": "X055: resource trade and resource-constrained production plans (PLANNING_APPROXIMATION)",
+  "tests": [
+    {
+      "name": "pytest tools/approx/tests/test_{resource_trade,resources}.py (14 passed; on the committed tree)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "pytest tools/approx/tests/test_{law_path,resources,front_door,ci_workflow,construction_plan,construction_speed,construction_check,production_plan,production_plan_search,production_modifiers,production_check,production_land,opening_plan,focus_apply,force_for_date,war_date_sweep,vs_enemy,playalong,objective,examples}*.py (255 passed; before a one-string wording addition)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python -m tools.approx.examples --check (EXAMPLES_OK; before the wording addition)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "498a226fc1b8c143b8ee3f9e6a72593fbeee55c9",
+    "status": "PASS",
+    "details": "HOI4 repository validation and HOI4 approximation tools both success for the previous commit (X054)"
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (read-only)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "tasks[69] X056 save continuation, next worker run, after this commit's exact-SHA CI passes.",
+  "notes": "--resources import|none on production_plan and force_for_date. The import conversion is the per-resource 'cic' key in common/resources/00_resources.txt (the task says defines; no defines key was found, so the actual source is cited). Demand keeps X054's per-factory reading. Not combined with --optimise, a war-date sweep, --field with unsupplied lines, or --save in force_for_date. Queue cursor 68 -> 69.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVyno6WMXRnM2CVSeHW",
+    "scheduled_for": "2026-12-03T06:00:00Z",
+    "started_at": "2026-12-03T06:05:31Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-03/session_015GHZVyno6WMXRnM2CVSeHW.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-03/session_015GHZVyno6WMXRnM2CVSeHW.end.json"
+  },
+  "files_changed": [
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261203T063842Z_x055_resource_trade.json",
+    "tools/approx/README.md",
+    "tools/approx/construction_plan.py",
+    "tools/approx/force_for_date.py",
+    "tools/approx/production_plan.py",
+    "tools/approx/resources.py",
+    "tools/approx/tests/ci_shard.py",
+    "tools/approx/tests/test_resource_trade.py"
+  ]
+}

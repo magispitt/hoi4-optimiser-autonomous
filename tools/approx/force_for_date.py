@@ -128,7 +128,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                  top=None, tank_limit=None, division_limit=None, max_support=None, air_limit=None,
                  ship_limit=None, max_hulls=None, grid_step=None, save_start=None, war_date_auto=None,
                  design_availability=False, user_objective=None, checklist=False, apply_rewards=True,
-                 target_laws=None):
+                 target_laws=None, resources=None):
     from tools.approx import air_designs as ad
     from tools.approx import construction_plan as cp
     from tools.approx import land_force_design as lfd
@@ -272,6 +272,27 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                                                "division role; weights 1 per unit unless the objective is ic")
         sec["production"] = pp.build_report(zf, tag, war_date, alloc, p["construction_policy"], None, None, search,
                                               rewards=effects, law_changes=law_changes)
+        if resources is not None:  # X055: apply to the chosen allocation, then to the construction stage
+            if save_start is not None:
+                raise ForceForDateError("--resources cannot be combined with --save")
+            chosen = {ln["equipment"]: ln["share"]["value"] for ln in sec["production"]["lines"]}
+            searched = sec["production"].get("search")
+            sec["production"] = pp.build_report(zf, tag, war_date, chosen if alloc is None else alloc,
+                                                p["construction_policy"], rewards=effects, law_changes=law_changes,
+                                                resources=resources)
+            if searched is not None:
+                sec["production"]["search"] = searched
+                sec["production"]["resources"]["unresolved"].append(
+                    tagged("the allocation was searched without resource limits", "UNRESOLVED",
+                           "resources applied to the chosen allocation only"))
+            if resources == "import":
+                from tools.approx import resources as res_mod
+                shares = {ln["equipment"]: ln["share"]["value"] for ln in sec["production"]["lines"]
+                          if ln["kind"] == "military"}
+                cap = sec["production"]["inputs"]["max_factories_per_line"]["value"]
+                sec["construction"] = cp.build_plan(zf, tag, months, policy, start, rewards=effects,
+                                                    law_changes=law_changes,
+                                                    trade=res_mod.trade_plan(zf, tag, shares, cap).factories)
         sec["production"]["candidates"] = cand_note
         # 7. focus (optional)
         if goal:
@@ -451,6 +472,10 @@ def _lines(rep):
     if "checklist" in rep:
         from tools.approx import playalong
         L += [("Dated checklist (PLANNING_APPROXIMATION)", f"{d}: {t}") for d, t in playalong.lines(rep["checklist"])]
+    if "resources" in rep["production"]:
+        from tools.approx import resources as res_mod
+        L += [("Resources and trade (PLANNING_APPROXIMATION)", x)
+              for x in res_mod.trade_lines(rep["production"]["resources"])]
     if "laws" in rep:
         from tools.approx import law_path
         L += [("Law route (PLANNING_APPROXIMATION)", x) for x in law_path.lines(rep["laws"])]
@@ -520,6 +545,8 @@ def main(argv=None):
     ap.add_argument("--goal", default=None, help="focus id or branch:<ideology> (optional focus route)")
     ap.add_argument("--target-law", nargs="+", action="extend", default=None,
                     help="law idea ids adopted in order as political power allows (law_path, X053)")
+    ap.add_argument("--resources", choices=("import", "none"), default=None,
+                    help="resource trade mode (production_plan, X055)")
     ap.add_argument("--no-focus-rewards", action="store_true",
                     help="with --goal: do not apply focus rewards to the plan")
     ap.add_argument("--objective", choices=("weighted_units", "ic"), default=None)
@@ -561,9 +588,11 @@ def main(argv=None):
                       division_limit=a.division_limit, max_support=a.max_support, air_limit=a.air_limit,
                       ship_limit=a.ship_limit, max_hulls=a.max_hulls, grid_step=a.grid_step, save_start=save,
                       design_availability=a.design_availability, user_objective=uobj, checklist=a.checklist,
-                      apply_rewards=not a.no_focus_rewards, target_laws=a.target_law)
+                      apply_rewards=not a.no_focus_rewards, target_laws=a.target_law, resources=a.resources)
         if dates is not None and a.target_law:
             raise ForceForDateError("--target-law is not supported with a war-date sweep")
+        if dates is not None and a.resources:
+            raise ForceForDateError("--resources is not supported with a war-date sweep")
         with open_pinned(a.zip) as zf:
             if dates is None:
                 war_date, auto = resolve_war_date(zf, a.tag, a.war_date, a.enemy, save)

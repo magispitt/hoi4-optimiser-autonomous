@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import sys
 
@@ -272,6 +273,131 @@ def main(argv=None):
         return 2
     print(json.dumps(rep, indent=1) if a.format == "json" else render_text(rep))
     return 0
+
+
+
+# ---------------------------------------------------------------- trade (X055)
+
+RESOURCE_FILE = "common/resources/00_resources.txt"
+TRADE_MODES = ("import", "none")
+TRADE_SIMPLIFICATIONS = [
+    f"Civilian factories to import = sum over resources of ceil(shortfall x cic), cic = the resource's 'cic' value in "
+    f"{RESOURCE_FILE}; whole factories per resource (rounding assumed). Sellers, convoys and trade routes are assumed "
+    "available.",
+    "Import demand and domestic supply follow the resources tool (per-factory demand; supply from start modifiers, "
+    "constant); factories per line = min(share x factories, line cap) on each day.",
+    "With --resources, this section replaces production_plan's statement that resource shortages and trade are "
+    "ignored; the production-speed penalty of a shortage is still not modelled.",
+]
+
+
+def import_ratios(zf):
+    """{resource: tagged civilian factories per imported unit} from the ``cic`` key of each resource definition."""
+    block, _ = parse_text(read_member(zf, RESOURCE_FILE))
+    out = {}
+    for top in entries(block, "resources"):
+        for res in top["value"]:
+            if res["key"] in RESOURCES and isinstance(res["value"], list):
+                cic = next((e for e in res["value"] if e["key"] == "cic"), None)
+                if cic is not None:
+                    out[res["key"]] = tagged(float(cic["value"]), "SOURCE_DERIVED",
+                                             f"{RESOURCE_FILE}:{cic['line']} {res['key']}.cic")
+    missing = [r for r in RESOURCES if r not in out]
+    if missing:
+        raise ResourcesError(f"no cic value for {missing} in {RESOURCE_FILE} (UNRESOLVED)")
+    return out
+
+
+def import_factories(missing, ratios):
+    """Pure: {resource: factories} for a shortfall."""
+    return {r: math.ceil(missing[r] * ratios[r] - 1e-9) if missing[r] > 0 else 0 for r in RESOURCES}
+
+
+class TradePlan:
+    """Pure daily resource balance: ``mil_lines``/``nav_lines`` are {equipment: share}."""
+
+    def __init__(self, *, available, ratios, equipment, mil_lines, mil_cap, nav_lines=None, nav_cap=0, dockyards=0):
+        self.available, self.ratios, self.equipment = available, ratios, equipment
+        self.mil_lines, self.mil_cap = dict(mil_lines), mil_cap
+        self.nav_lines, self.nav_cap, self.dockyards = dict(nav_lines or {}), nav_cap, dockyards
+
+    def lines(self, mil):
+        return ([(e, min(s * mil, self.mil_cap)) for e, s in self.mil_lines.items()]
+                + [(e, min(s * self.dockyards, self.nav_cap)) for e, s in self.nav_lines.items()])
+
+    def balance(self, mil):
+        _, needed, _, unknown = demand(self.lines(mil), self.equipment)
+        missing = shortfall(self.available, needed)
+        return needed, missing, unknown
+
+    def factories(self, mil):
+        _, missing, _ = self.balance(mil)
+        return sum(import_factories(missing, {r: t["value"] for r, t in self.ratios.items()}).values())
+
+    def short_lines(self, series):
+        """{equipment: {"from_day": index, "resources": [...]}} for lines using a resource that is short."""
+        out = {}
+        for index, mil in enumerate(series):
+            _, missing, _ = self.balance(mil)
+            for eid, factories in self.lines(mil):
+                need = (self.equipment.get(eid) or {}).get("value")
+                if eid in out or factories <= 0 or not isinstance(need, dict):
+                    continue
+                short = sorted(r for r, v in need.items() if v > 0 and missing.get(r, 0) > 0)
+                if short:
+                    out[eid] = {"from_day": index, "resources": short}
+        return out
+
+
+def trade_plan(zf, tag, mil_lines, mil_cap, nav_lines=None, nav_cap=0, dockyards=0, equipment=None):
+    base = build_report(zf, tag, START)
+    if equipment is None:
+        from tools.approx.designer_bridge import load_compiled
+        from tools.approx.production_table import equipment_rows
+        equipment = {r["id"]: r["resources"] for r in equipment_rows(load_compiled()[0])}
+    plan = TradePlan(available=base["available"]["value"], ratios=import_ratios(zf), equipment=equipment,
+                     mil_lines=mil_lines, mil_cap=mil_cap, nav_lines=nav_lines, nav_cap=nav_cap,
+                     dockyards=dockyards)
+    plan.supply_unresolved = base["unresolved"]
+    return plan
+
+
+def trade_summary(plan, mode, series):
+    """Report section for a production run under ``mode`` (import | none)."""
+    mil = series[-1]
+    needed, missing, unknown = plan.balance(mil)
+    ratios = {r: t["value"] for r, t in plan.ratios.items()}
+    per = import_factories(missing, ratios)
+    unresolved = [
+        tagged("trade partner availability, trade-law export share, AI willingness, convoys, trade-cost modifiers and "
+               "trade-factory construction output given to sellers", "UNRESOLVED", "not modelled"),
+    ] + plan.supply_unresolved
+    if unknown:
+        unresolved.append(tagged(unknown, "UNRESOLVED", "lines without resources: neither imported for nor marked "
+                                 "unsupplied"))
+    return {
+        "classification": CLASSIFICATION, "mode": mode,
+        "simplifications": tagged(TRADE_SIMPLIFICATIONS, "APPROXIMATED"),
+        "available": tagged(plan.available, "APPROXIMATED", "domestic supply (resources tool)"),
+        "demand_on_war_date": tagged(needed, "APPROXIMATED"),
+        "shortfall_on_war_date": tagged(missing, "APPROXIMATED"),
+        "import_factories_per_unit": plan.ratios,
+        "import_factories_on_war_date": tagged(per if mode == "import" else {r: 0 for r in RESOURCES},
+                                               "APPROXIMATED", "civilian factories given to imports"),
+        "import_factories_total": tagged(sum(per.values()) if mode == "import" else 0, "APPROXIMATED"),
+        "unresolved": unresolved,
+    }
+
+
+def trade_lines(sec):
+    short = {r: v for r, v in sec["shortfall_on_war_date"]["value"].items() if v > 0}
+    out = [f"resources mode {sec['mode']}: shortfall on the war date {short or 'none'}; civilian factories on imports "
+           f"{sec['import_factories_total']['value']} [APPROXIMATED]"]
+    out += [f"UNSUPPLIED {e}: short of {', '.join(v['resources'])} from {v['date']}"
+            for e, v in sec.get("unsupplied_lines", {}).get("value", {}).items()]
+    if sec.get("unfunded_import_factories", {}).get("value"):
+        out.append(f"imports exceed available civilian factories by up to {sec['unfunded_import_factories']['value']}")
+    return out
 
 
 if __name__ == "__main__":

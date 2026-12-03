@@ -120,7 +120,7 @@ def consumer_goods(civ, fraction, min_value, min_percent):
 
 def simulate(*, civ, mil, start_day, days, policy, cp_per_factory, line_cap, costs,
              cg_fraction, cg_min_value, cg_min_percent, slots=None, speed_mult=None, rewards=None,
-             law_changes=None):
+             law_changes=None, trade=None):
     """Pure daily simulation. Returns dict with monthly snapshots and completions.
 
     ``rewards``: optional focus_apply effects (extra_slots, buildings, idea_changes) applied at the start of
@@ -128,7 +128,10 @@ def simulate(*, civ, mil, start_day, days, policy, cp_per_factory, line_cap, cos
     ``completions``.
 
     ``law_changes``: optional rows {"day", "speed": {type: delta}, "cg_fraction": value or None} applied at the start
-    of their day (X053)."""
+    of their day (X053).
+
+    ``trade``: optional function(military factories) -> civilian factories given to resource imports that day (X055);
+    monthly rows then carry ``trade_factories`` and ``unfunded_trade_factories``."""
     lines = []  # each: {"type", "progress"}
     started = {CIV: 0, MIL: 0}
     completed = {CIV: 0, MIL: 0}
@@ -144,6 +147,7 @@ def simulate(*, civ, mil, start_day, days, policy, cp_per_factory, line_cap, cos
                 grants.setdefault(max(g["day"], start_day), []).append((g["day"], kind, g))
     speed_mult = dict(speed_mult or {})
     reward_log = []
+    worst_unfunded = 0
     for d in range(days):
         day = start_day + d
         # source order within a focus: slot grants are listed before the buildings that need them
@@ -185,6 +189,13 @@ def simulate(*, civ, mil, start_day, days, policy, cp_per_factory, line_cap, cos
         pending = {CIV: 0, MIL: 0}
         cg = consumer_goods(civ, cg_fraction, cg_min_value, cg_min_percent)
         avail = max(0, civ - cg)
+        imports = unfunded = 0
+        if trade is not None:
+            wanted = trade(mil)
+            imports = min(wanted, avail)
+            unfunded = wanted - imports
+            worst_unfunded = max(worst_unfunded, unfunded)
+            avail -= imports
         need = math.ceil(avail / line_cap) if avail else 0
         while len(lines) < need and (free_slots is None or free_slots > 0):
             t = _choose(policy, day, started)
@@ -212,11 +223,14 @@ def simulate(*, civ, mil, start_day, days, policy, cp_per_factory, line_cap, cos
             months.append({"date": nxt, "civilian_factories": civ + pending[CIV],
                            "military_factories": mil + pending[MIL],
                            "completed_civilian": completed[CIV], "completed_military": completed[MIL],
-                           "consumer_goods_factories": cg})
+                           "consumer_goods_factories": cg,
+                           **({"trade_factories": imports, "unfunded_trade_factories": unfunded}
+                              if trade is not None else {})})
     return {"months": months, "completions": events, "completed": completed,
             "final": {"civilian_factories": civ + pending[CIV], "military_factories": mil + pending[MIL]},
             "slots_exhausted_on": day_to_date(slots_exhausted_day) if slots_exhausted_day is not None else None,
             "unused_slots": free_slots,
+            **({"max_unfunded_trade_factories": worst_unfunded} if trade is not None else {}),
             **({"reward_log": reward_log} if rewards else {})}
 
 
@@ -472,7 +486,7 @@ def law_effects(law_changes, user_consumer_fraction=None):
 
 
 def build_plan(zf, tag, months, policy, start="1936.1.1", cp_per_factory=None, consumer_fraction=None,
-               construction_speed_bonus=None, save_start=None, rewards=None, law_changes=None):
+               construction_speed_bonus=None, save_start=None, rewards=None, law_changes=None, trade=None):
     if months <= 0 or months > 240:
         raise PlanError("--months must be in 1..240")
     save_fallbacks = []
@@ -580,7 +594,7 @@ def build_plan(zf, tag, months, policy, start="1936.1.1", cp_per_factory=None, c
     end_day = date_to_day(f"{y + m2 // 12}.{m2 % 12 + 1}.{d if d <= 28 else 28}")
     law_rows, law_unresolved = law_effects(law_changes or (), consumer_fraction)
     unresolved += law_unresolved
-    sim = simulate(law_changes=law_rows, civ=f[CIV], mil=f[MIL], start_day=start_day, days=end_day - start_day, policy=policy,
+    sim = simulate(trade=trade, law_changes=law_rows, civ=f[CIV], mil=f[MIL], start_day=start_day, days=end_day - start_day, policy=policy,
                    cp_per_factory=cp["value"], line_cap=line_cap["value"], costs=costs,
                    cg_fraction=cg["value"], cg_min_value=cg_min_value["value"],
                    cg_min_percent=cg_min_percent["value"], slots=slots["value"],
@@ -623,6 +637,9 @@ def build_plan(zf, tag, months, policy, start="1936.1.1", cp_per_factory=None, c
         **({"law_changes": tagged(law_rows, "APPROXIMATED", "construction-speed deltas and consumer-goods "
                                   "fraction of adopted laws, from their adoption dates (law_path)")}
            if law_changes else {}),
+        **({"max_unfunded_trade_factories": tagged(sim["max_unfunded_trade_factories"], "APPROXIMATED",
+                                                    "import factories beyond the available civilian factories")}
+           if trade is not None else {}),
         **({"save_start": sst.section(save_start, save_fallbacks)} if save_start is not None else {}),
     }
 

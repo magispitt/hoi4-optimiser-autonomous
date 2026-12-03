@@ -52,6 +52,7 @@ WEIGHTS = {
     "test_production_plan_search.py": 6,
     "test_production_table.py": 4,
     "test_research_speed.py": 3,
+    "test_resource_trade.py": 10,
     "test_resources.py": 8,
     "test_save_start.py": 13,
     "test_ship_designs.py": 12,
