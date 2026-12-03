@@ -1,0 +1,21 @@
+{
+  "run_id": "session_015GHZW1V5YRmTNL83xmHLon",
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "role": "WORKER",
+  "scheduled_for": "2026-12-03T22:00:00Z",
+  "started_at": "2026-12-03T22:05:26Z",
+  "finished_at": "2026-12-03T22:36:47Z",
+  "duration_seconds": 1881,
+  "ran_over_one_hour": false,
+  "next_hour_boundary": "2026-12-03T23:00:00Z",
+  "overlap_into_next_slot_seconds": 0,
+  "project_start_head": "f4a3861b5405b020172c412c02f51af54c5a76e2",
+  "project_end_head": "ce58ba3c0b35c4bead31bfbdaa88ccf760ae17f5",
+  "project_commit_sha": "ce58ba3c0b35c4bead31bfbdaa88ccf760ae17f5",
+  "project_commits": [
+    "ce58ba3c0b35c4bead31bfbdaa88ccf760ae17f5"
+  ],
+  "outcome": "PROGRESS_COMMITTED",
+  "ci_state_at_finish": "PASS at ce58ba3: HOI4 repository validation success (approximation tools path-filtered: NOT_APPLICABLE).",
+  "notes": "A015 complete; cursor 76 -> 77. capacity_stop_reason=R002 could not be tested and committed within the 50-minute limit; substantive_stages=1; project_commits=1; ci_cycles=1. R002 was started but NOT committed (nothing of it is in the repository). Measured locally (2 processes on 2 cores, width 20, limit 200, max-support 1, 12 candidates): division_designs scenario 174-279 s; land_force_design ROM 1936.6.1 with roles infantry+mobile+armor 681 s, so 12 scenarios need roughly 45 minutes of local wall time. All 6 division_designs scenarios (ROM/GER/ENG, 1936.6.1 and 1939.9.1) and that one land_force_design scenario passed the draft head-to-head and non-domination criteria; the other 5 land_force_design scenarios were not run to completion. For the next run: start the scenario runs first; mobile and armor returned the same recommendation, so check whether their pools are identical and reuse the result; split CI acceptance jobs by tag and tool to stay under the 30-minute job timeout; tools/approx/tests/test_ci_workflow.py pins the final job's needs list. Next: R002 (tasks[77])."
+}
