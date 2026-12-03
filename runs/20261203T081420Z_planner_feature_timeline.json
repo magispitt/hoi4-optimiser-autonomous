@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-03T08:11:46Z",
+  "run_finished_at": "2026-12-03T08:14:20Z",
+  "starting_commit": "aebce59c0ffb9e9a005edb6a3a5e8d494a555a25",
+  "precommit_head": "aebce59c0ffb9e9a005edb6a3a5e8d494a555a25",
+  "topic": "Planner option (b): update FEATURE_TIMELINE.md (stale since cursor 63; now cursor 69, actuals for X051, X052, A014, X053, X054, X055; yield re-estimated after first 3-task chains)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "FEATURE_TIMELINE.md",
+    "runs/20261203T081420Z_planner_feature_timeline.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head CI",
+      "status": "PASS",
+      "environment": "GitHub Actions",
+      "details": "Exact SHA aebce59: HOI4 repository validation run 47051620581 success; HOI4 approximation tools run 47051620643 success."
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "CONTROL_PLANE_OK"
+    },
+    {
+      "name": "exact-SHA CI lookup for commits since the previous timeline update",
+      "status": "PASS",
+      "environment": "GitHub REST API",
+      "details": "d72b417 (X051): approx 47018057340 + repo 47018057358 success. 4873ef8 (X052): approx 47018861130 + repo 47018861138 success. a18fc68 (A014): repo 47019488735 success (only workflow triggered). 569dc46 (X053): approx 47048699516 + repo 47048699557 success. 498a226 (X054): approx 47049699490 + repo 47049699528 success. aebce59 (X055): approx 47051620643 + repo 47051620581 success. 35d3702 (previous timeline, docs-only): repo 47000289023 success."
+    },
+    {
+      "name": "first-estimate column unchanged for all 96 task rows (scripted comparison against HEAD)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "receipt JSON Schema validation against RUN_RECEIPT_SCHEMA.json",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "aebce59c0ffb9e9a005edb6a3a5e8d494a555a25",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "All workflow runs for exact starting HEAD aebce59 completed success (repository validation and approximation tools)."
+  },
+  "evidence_used": [
+    "AUTOMATION_PROVIDER.md: planner order of precedence, timeline rules, current 4-hour worker cadence",
+    "AUTONOMOUS_ATOMIC_QUEUE.json: cursor 69 (X056), 96 tasks, A013 last; no pending_owner_reprioritization",
+    "HUMAN_ACTION_REQUEST.json: HAR-2026-11-30-X014-LAND-GOLDENS CLOSED_UNRECOVERABLE (cursor not blocked)",
+    "automation-telemetry END records 2026-12-03 02:05Z (X051, X052, A014) and 06:05Z (X053, X054, X055)",
+    "tools/approx/README.md trust table (country_start NO_REFERENCE after X052; law_path, resources EXPERIMENTAL)",
+    "git log 35d3702..aebce59 and exact-SHA workflow runs via GitHub REST"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker executes X056 (cursor 69) at 10:00Z. A top-up is due at the first planner run that finds fewer than 24 non-refill tasks before A013 (26 remain now; expected after X058, likely the 16:00Z planner run).",
+  "notes": "Precedence: no pending_owner_reprioritization; tasks[69]=X056 is not blocked (only human action request is CLOSED_UNRECOVERABLE) and is not a refill task; 26 non-refill tasks remain before A013 (>= 24), so no top-up; FEATURE_TIMELINE.md was last updated at HEAD 6c92829 (cursor 63) and six tasks completed since, so option (b) applies. Docs-only commit. First estimates unchanged; actuals recorded only with exact-SHA CI; flagship stages 1 (originally queued scope) and 6 recorded as queued work complete because the queue cursor is past their last tasks with passing CI, still EXPERIMENTAL; no tool marked TRUSTED and no milestone marked complete. Estimates: last 2 worker invocations chained 3 tasks each (n=2); central assumption 2 tasks/invocation = 12/day, range 18-6/day, counted from 2026-12-03 10:00Z.",
+  "automation_execution": {
+    "automation_id": "trig_01WSGzeErnP3qAhNzpWovbt7",
+    "run_id": "session_015GHZW2KDF6i731MD4btVDA",
+    "scheduled_for": "2026-12-03T08:00:00Z",
+    "started_at": "2026-12-03T08:11:46Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-03/session_015GHZW2KDF6i731MD4btVDA.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-03/session_015GHZW2KDF6i731MD4btVDA.end.json"
+  }
+}
