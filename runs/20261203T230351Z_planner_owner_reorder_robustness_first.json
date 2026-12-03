@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-03T23:01:49Z",
+  "run_finished_at": "2026-12-03T23:03:51Z",
+  "starting_commit": "ce58ba3c0b35c4bead31bfbdaa88ccf760ae17f5",
+  "precommit_head": "ce58ba3c0b35c4bead31bfbdaa88ccf760ae17f5",
+  "topic": "Planner (a0b): apply owner_reorder_request (ROADMAP 'Robustness first') to queue tasks after the R002-R004 block",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261203T230351Z_planner_owner_reorder_robustness_first.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head HOI4 repository validation",
+      "status": "PASS",
+      "environment": "GitHub Actions",
+      "details": "Exact-SHA workflow run for ce58ba3 completed with conclusion success."
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "CONTROL_PLANE_OK"
+    },
+    {
+      "name": "reorder invariants (inline script)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "Same 118 task objects (canonical-JSON multiset equal, so no done condition or text changed); tasks[0..79] unchanged in place; A013 refill still last; cursor 77 unchanged; only owner_reorder_request key removed."
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "ce58ba3c0b35c4bead31bfbdaa88ccf760ae17f5",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "HOI4 repository validation success for exact starting HEAD."
+  },
+  "evidence_used": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json owner_reorder_request (requested_on 2026-12-03)",
+    "ROADMAP.md 'Robustness first' and 'Trusted-tool bar'",
+    "AUTOMATION_PROVIDER.md 'Non-blocking owner reorder'"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker: R002 (tasks[77]), then R003, R004, then A016 (tasks[80]).",
+  "notes": "Reorder only, positions 80-116 (after R002-R004 at 77-79). Tier 1, exactness and trust checks against real references (exactness interleaved): A016, X064 (generalization acceptance smoke), X090 (law path vs frozen evidence), A017, X093 (resources vs frozen evidence), X073 (air trust 2/3), X076 (ship trust 2/3), X078 (country start trust 2/3), X087 (focus path trust 2/3). Tier 2, existing-tool work that serves combat-evaluated selection (enemy for the simulators, design accuracy, industry accuracy): X065, X066, X067, X068, X069, X062, X063, X092. X065 (start OOB) is placed here only because X066 and X067 genuinely depend on it (their text cites X065); X062 precedes X063 (X063 consumes X062). Tier 3, new tool families and convenience, deferred in their original relative order: X070, X071, X072, X074, X075, X077, X079, X080, X082, X083, X084, X085, X086, X088, X089, X091, X094, X095, X096, X097. Dependencies checked by scanning each task for queued task IDs: X065<X066<X067<X068, X062<X063, X074<X075<X094/X096, X067<X071/X096, X068<X079, X065<X084; X097 (refresh using options from X066/X075/X082-X088) stays last. Only two exactness tasks (A016, A017) exist after the cursor, so a reorder cannot reach the roadmap's ~50% exactness share; the next refill or top-up should add exactness-track tasks. 40 non-refill tasks remain from the cursor, so no top-up is due.",
+  "automation_execution": {
+    "automation_id": "trig_01WSGzeErnP3qAhNzpWovbt7",
+    "run_id": "session_015GHZVxagJmwWuew8C1BtJH",
+    "scheduled_for": "2026-12-03T23:00:00Z",
+    "started_at": "2026-12-03T23:01:49Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-03/session_015GHZVxagJmwWuew8C1BtJH.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-03/session_015GHZVxagJmwWuew8C1BtJH.end.json"
+  }
+}

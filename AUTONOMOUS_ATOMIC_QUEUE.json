@@ -1081,32 +1081,15 @@
       "owner_inserted": "owner direction 2026-12-03 (ROADMAP.md 'Robustness first'); inserted directly at the cursor by the owner session"
     },
     {
-      "id": "X062",
-      "track": "APPROXIMATION",
-      "title": "Doctrine and MIO modifiers (1/2): source-resolved stat-modifier index",
-      "objective": "Add tools/approx/stat_modifiers.py and CLI `--tag <TAG> --date <D> [--doctrines ID ...] [--mio ID ...]` that indexes, from common/technologies (doctrine techs) and common/military_industrial_organization, the equipment and sub-unit stat modifiers each doctrine or MIO trait grants (stat name, value, equipment/sub-unit scope, file/line), and lists which apply to a given design or template from the existing tools.",
+      "id": "A016",
+      "title": "Reconcile the v3 presence-aware contract with the v0.90 next-priority item",
+      "objective": "working/v090/source_provenance already holds CHAT1_PRETURN_FACTORY_MODIFIER_SNAPSHOT_SCHEMA_V3.json and project_chat1_unresolved_v3.py (run by .github/workflows/source-contract-v2.yml), while PROJECT_STATE.json next_priority[0] and OPEN_ISSUES.json V090-SOURCE-CONTRACT-V2-SEMANTICS still ask for a presence-aware contract. Add a deterministic reconciliation report (working/v090/source_provenance/CHAT1_V3_PRESENCE_AWARE_RECONCILIATION.json) that, for each of the seven v2-blocked root fields, records whether the v3 schema represents it and the v3 projection's presence_state for the accepted snapshot, with a regression; then update only the `next` text of that issue and the wording of next_priority[0] to reflect what the report shows.",
       "required_semantics": [
-        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-        "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "Selection of doctrines and MIO traits is user input (APPROXIMATED, named); triggers, trait ordering and MIO size requirements are UNRESOLVED and listed.",
-        "Modifier stacking is not applied here; this task only indexes and matches."
+        "Diagnostics only: v1, v2 and v3 schemas, the accepted snapshot and every exact owner stay byte-unchanged; no status field is promoted.",
+        "Fields the v3 projection leaves UNRESOLVED stay UNRESOLVED and keep factory-efficiency execution prohibited; the v0.90 primary blocker is unchanged.",
+        "No after-state fitting and no new gameplay capture."
       ],
-      "done_when": "Module, CLI, README section and regressions (one doctrine and one MIO trait re-read from source with scope; a design's matching modifiers listed; unknown id exits 2) are committed with approx-tools CI passing; queue cursor advances by exactly one."
-    },
-    {
-      "id": "X063",
-      "track": "APPROXIMATION",
-      "title": "Doctrine and MIO modifiers (2/2): overlay on design rankings",
-      "objective": "Add `--modifiers FILE` (from X062) to tank_designs, division_designs, air_designs and ship_designs that applies the selected modifiers to the designer's exact outputs as a separate APPROXIMATED overlay (additive stacking assumed and named), re-ranks, and reports both the designer's exact stats and the overlaid stats and whether the top-N order changed.",
-      "required_semantics": [
-        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-        "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "The designer's own outputs are reported unchanged and SOURCE_DERIVED; only the overlay is APPROXIMATED; the frozen designers are never modified.",
-        "Modifiers outside the matched scope are listed unapplied."
-      ],
-      "done_when": "Option, README section and regressions (an empty modifier file leaves rankings byte-equal; a single attack modifier scales only the matched stat; rank changes reported) are committed with approx-tools CI passing; queue cursor advances by exactly one."
+      "done_when": "Reconciliation report, regression and the two wording updates are committed with exact-SHA repository validation CI passing; queue cursor advances by exactly one."
     },
     {
       "id": "X064",
@@ -1121,6 +1104,104 @@
         "The sample is deterministic and documented; no tag is excluded by name."
       ],
       "done_when": "Runner, committed summary, CI step and regressions (summary regenerated byte-equal; an injected failing stage is classified ERROR; runtime within the approx-tools workflow limit recorded) are committed with approx-tools CI passing; queue cursor advances by exactly one."
+    },
+    {
+      "id": "X090",
+      "track": "APPROXIMATION",
+      "title": "Law path trust (fix 1/3): political power tick period and gain against source and frozen evidence",
+      "objective": "Resolve law_path's unconfirmed political power tick period from source (BASE_POLITICAL_POWER_INCREASE and the related defines and their documented period, cited) and check the model against the frozen evidence: where the accepted ENG pre-turn snapshot or the UK midnight-tick saves record political power across a date change, compare the observed change with the model's daily gain; record PASS, CONTRADICTED or NOT_COMPARABLE with the reason.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Trusted-tool bar (ROADMAP.md): this is fix task 1/3 for law_path; record TRUSTED or EXPERIMENTAL with written known limitations in tools/approx/README.md; a tool still contradicted after 3 fix tasks stays EXPERIMENTAL and work moves on.",
+        "Evidence is read only; if no political power value is observed across a tick, record NOT_COMPARABLE and do not invent a reference."
+      ],
+      "done_when": "Check module or law_path changes, README trust row and regressions (the define values equal an independent re-read; the comparison output lists each observed value with its evidence path) are committed with approx-tools CI passing; queue cursor advances by exactly one."
+    },
+    {
+      "id": "A017",
+      "title": "MIO selector catalogue cross-check against the A011 MIO identities (diagnostics)",
+      "objective": "Extract catalogs/MIO_SOURCE_SELECTOR_CATALOGUE.json from the A014-verified Chat 3 ZIP (byte-identical, hash recorded) and add a diagnostic that cross-checks its organisation and trait identifiers against the A011 source_mio_identity output for the evidence root: identities present in both, only in the catalogue, or only in A011, with file/line where available.",
+      "required_semantics": [
+        "Diagnostics only: catalogue entries are never activation, selection or applicability proof; selected-policy/trait absence stays UNRESOLVED as in A011.",
+        "Any member hash mismatch fails closed and is reported, never patched.",
+        "No after-state fitting; the v0.90 primary blocker stays UNRESOLVED unless every required contributor is independently source-resolved."
+      ],
+      "done_when": "Extraction, hash record, cross-check diagnostic and regression are committed with exact-SHA repository validation CI passing; queue cursor advances by exactly one."
+    },
+    {
+      "id": "X093",
+      "track": "APPROXIMATION",
+      "title": "Resources trust (fix 1/3): domestic resources against the frozen evidence",
+      "objective": "Add tools/approx/resources_check.py that compares resources' domestic resource totals for the evidence country and date with the resource values recorded in the frozen evidence (the accepted ENG pre-turn snapshot or the frozen UK saves, read only), per resource; record PASS, CONTRADICTED (with the difference) or NOT_COMPARABLE with the reason, and the resulting resources status.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Trusted-tool bar (ROADMAP.md): this is fix task 1/3 for resources; record TRUSTED or EXPERIMENTAL with written known limitations in tools/approx/README.md; a tool still contradicted after 3 fix tasks stays EXPERIMENTAL and work moves on.",
+        "If the evidence records no resource values, record NOT_COMPARABLE and do not invent a reference; state ownership differences between the start and the evidence date are named."
+      ],
+      "done_when": "Check module, README trust row and regressions (comparison rows list evidence path and value; a synthetic mismatch is reported CONTRADICTED) are committed with approx-tools CI passing; queue cursor advances by exactly one."
+    },
+    {
+      "id": "X073",
+      "track": "APPROXIMATION",
+      "title": "Air trust (fix 2/3): excess-thrust agility as a separate overlay and re-check",
+      "objective": "Add an APPROXIMATED post-designer overlay in tools/approx (never in the frozen Air Designer) that applies the documented excess-thrust agility rule (compendium `.md` §2.8 and `THRUST_WEIGHT_AGILITY_FACTOR` from 00_defines.lua, both cited) to air_designs outputs when `--thrust-agility` is given, reporting the designer's exact agility and the overlaid agility side by side and whether the ranking changes; re-run air_stat_check with the overlay and record the result.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Trusted-tool bar (ROADMAP.md): this is fix task 2/3 for air_designs; record TRUSTED or EXPERIMENTAL with written known limitations in tools/approx/README.md; a tool still contradicted by its reference after 3 fix tasks stays EXPERIMENTAL and work moves on.",
+        "The designer's own outputs are reported unchanged and SOURCE_DERIVED; the overlay is APPROXIMATED, and the exact functional form is taken only from the cited source; if the source does not state it, the overlay reports UNRESOLVED and is not applied.",
+        "Without `--thrust-agility` every output is byte-equal to before."
+      ],
+      "done_when": "Overlay, README trust-row update and regressions (the X039 pair of designs with surpluses 5 and 0 now differ in overlaid agility in the documented direction; zero surplus leaves agility unchanged; without the flag byte-equal; air_stat_check re-run result recorded) are committed with approx-tools CI passing; queue cursor advances by exactly one."
+    },
+    {
+      "id": "X076",
+      "track": "APPROXIMATION",
+      "title": "Ship trust (fix 2/3): submarine reliability and IC composition contradictions",
+      "objective": "Address the two X040 contradictions without modifying the frozen Ship Designer: an APPROXIMATED overlay in tools/approx reports, for each design, the hull's reliability read directly from its game file where the designer gives a value the file contradicts (traced to file/line), and both IC compositions (designer: whole design × engine factor; compendium: hull × engine factor + modules), using the designer's IC by default and the compendium IC under `--ic-composition compendium`; re-run ship_stat_check and record the result and whether design rankings change.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Trusted-tool bar (ROADMAP.md): this is fix task 2/3 for ship_designs; record TRUSTED or EXPERIMENTAL with written known limitations in tools/approx/README.md; a tool still contradicted by its reference after 3 fix tasks stays EXPERIMENTAL and work moves on.",
+        "The designer's own outputs are reported unchanged and SOURCE_DERIVED; which IC composition HOI4 uses stays UNRESOLVED unless a cited source settles it.",
+        "Without the new options every output is byte-equal to before."
+      ],
+      "done_when": "Overlay, README trust-row update and regressions (submarine hull reliability re-read as 0.70 and flagged against the designer's 0.0; the four compendium template ICs reproduced under `--ic-composition compendium`; default output byte-equal; ship_stat_check re-run result recorded) are committed with approx-tools CI passing; queue cursor advances by exactly one."
+    },
+    {
+      "id": "X078",
+      "track": "APPROXIMATION",
+      "title": "Country start trust (fix 2/3): DLC-gated and conditional history blocks",
+      "objective": "Extend country_start to evaluate the `if`/`else` blocks of history/countries and history/states files whose limits test only DLC ownership (has_dlc) or game rules with a declared value, under the declared DLC set (default stated), and to apply country-scope blocks in state history files; re-run the X052 check and record the result.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Trusted-tool bar (ROADMAP.md): this is fix task 2/3 for country_start; record TRUSTED or EXPERIMENTAL with written known limitations in tools/approx/README.md; a tool still contradicted by its reference after 3 fix tasks stays EXPERIMENTAL and work moves on.",
+        "Blocks whose limits test anything other than declared DLC ownership or declared game-rule values stay UNRESOLVED and listed, never assumed true or false.",
+        "`--dlc none` and the previous default must be reproducible; the declared DLC set is printed in the output."
+      ],
+      "done_when": "Evaluation, README trust-row update and regressions (a has_dlc-gated block in a hand-checked history file applied under one DLC set and not under another; a non-DLC limit listed UNRESOLVED; X052 check re-run result recorded) are committed with approx-tools CI passing; queue cursor advances by exactly one."
+    },
+    {
+      "id": "X087",
+      "track": "APPROXIMATION",
+      "title": "Focus path trust (fix 2/3): war-time focus progress and source-resolved focus-speed modifiers",
+      "objective": "Extend focus_path (and conflict_dates/opening_plan through it) so focus days account for the FOCUS_PROGRESS_PEACE / FOCUS_PROGRESS_WAR defines from common/defines/00_defines.lua (with `--at-war-from D` to switch), and for any focus-speed modifier keys found in the pinned files on the tag's start ideas, laws, advisers or traits (search recorded, each hit traced to file/line; none found is recorded explicitly); re-run focus_check and record the result.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Trusted-tool bar (ROADMAP.md): this is fix task 2/3 for focus_path; record TRUSTED or EXPERIMENTAL with written known limitations in tools/approx/README.md; a tool still contradicted after 3 fix tasks stays EXPERIMENTAL and work moves on.",
+        "If no focus-speed modifier key exists in the pinned files, record that search result and apply only the defines; never invent a modifier name or value."
+      ],
+      "done_when": "Module changes, focus_check re-run, README trust row and regressions (with no war and no modifiers, totals equal the previous base days; war-time totals follow the defines exactly in a hand-computed case) are committed with approx-tools CI passing; queue cursor advances by exactly one."
     },
     {
       "id": "X065",
@@ -1195,6 +1276,48 @@
       "done_when": "Cap, placement, README update and regressions (one state's slots re-read from state_category and history; a tag whose free slots run out stalls exactly when they are filled; `--no-slot-cap` byte-equal to before; slots never negative) are committed with approx-tools CI passing; queue cursor advances by exactly one."
     },
     {
+      "id": "X062",
+      "track": "APPROXIMATION",
+      "title": "Doctrine and MIO modifiers (1/2): source-resolved stat-modifier index",
+      "objective": "Add tools/approx/stat_modifiers.py and CLI `--tag <TAG> --date <D> [--doctrines ID ...] [--mio ID ...]` that indexes, from common/technologies (doctrine techs) and common/military_industrial_organization, the equipment and sub-unit stat modifiers each doctrine or MIO trait grants (stat name, value, equipment/sub-unit scope, file/line), and lists which apply to a given design or template from the existing tools.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Selection of doctrines and MIO traits is user input (APPROXIMATED, named); triggers, trait ordering and MIO size requirements are UNRESOLVED and listed.",
+        "Modifier stacking is not applied here; this task only indexes and matches."
+      ],
+      "done_when": "Module, CLI, README section and regressions (one doctrine and one MIO trait re-read from source with scope; a design's matching modifiers listed; unknown id exits 2) are committed with approx-tools CI passing; queue cursor advances by exactly one."
+    },
+    {
+      "id": "X063",
+      "track": "APPROXIMATION",
+      "title": "Doctrine and MIO modifiers (2/2): overlay on design rankings",
+      "objective": "Add `--modifiers FILE` (from X062) to tank_designs, division_designs, air_designs and ship_designs that applies the selected modifiers to the designer's exact outputs as a separate APPROXIMATED overlay (additive stacking assumed and named), re-ranks, and reports both the designer's exact stats and the overlaid stats and whether the top-N order changed.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "The designer's own outputs are reported unchanged and SOURCE_DERIVED; only the overlay is APPROXIMATED; the frozen designers are never modified.",
+        "Modifiers outside the matched scope are listed unapplied."
+      ],
+      "done_when": "Option, README section and regressions (an empty modifier file leaves rankings byte-equal; a single attack modifier scales only the matched stat; rank changes reported) are committed with approx-tools CI passing; queue cursor advances by exactly one."
+    },
+    {
+      "id": "X092",
+      "track": "APPROXIMATION",
+      "title": "Save ingestion: owned states, buildings and construction lines from a save",
+      "objective": "Extend save_summary (and save_start through it) to report, where the certified save parser's reads (binary_save_import.py, imported unmodified) contain them, the country's owned and controlled states with their buildings (civilian and military factories, dockyards, infrastructure, slots) and its construction lines; country_start_check and save_start use these instead of synthetic or NOT_COMPARABLE values when present. Fields the parser does not expose stay UNRESOLVED.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Values are the certified parser's reads; nothing is decoded by new heuristics in a way that could be cited as exactness evidence.",
+        "The melted 1.19.2 fixture is the regression input; frozen UK saves are used only when the pinned decoder is available locally (else SKIP with reason)."
+      ],
+      "done_when": "Module changes, README rows for save_summary/save_start/country_start_check and regressions (state and factory values equal the fixture text; country_start_check reports PASS, CONTRADICTION or NOT_COMPARABLE per field with the new values) are committed with approx-tools CI passing; queue cursor advances by exactly one."
+    },
+    {
       "id": "X070",
       "track": "APPROXIMATION",
       "title": "Idle research slots: named fill policy after the user's targets",
@@ -1237,21 +1360,6 @@
       "done_when": "Module, CLI, README section and regressions (a checklist generated from the melted fixture's own start classifies its date-0 actions consistently; a synthetic later checklist yields DUE/FUTURE as dated; an unobservable action is UNRESOLVED; a save dated before the plan start exits 2) are committed with approx-tools CI passing; queue cursor advances by exactly one."
     },
     {
-      "id": "X073",
-      "track": "APPROXIMATION",
-      "title": "Air trust (fix 2/3): excess-thrust agility as a separate overlay and re-check",
-      "objective": "Add an APPROXIMATED post-designer overlay in tools/approx (never in the frozen Air Designer) that applies the documented excess-thrust agility rule (compendium `.md` §2.8 and `THRUST_WEIGHT_AGILITY_FACTOR` from 00_defines.lua, both cited) to air_designs outputs when `--thrust-agility` is given, reporting the designer's exact agility and the overlaid agility side by side and whether the ranking changes; re-run air_stat_check with the overlay and record the result.",
-      "required_semantics": [
-        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-        "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "Trusted-tool bar (ROADMAP.md): this is fix task 2/3 for air_designs; record TRUSTED or EXPERIMENTAL with written known limitations in tools/approx/README.md; a tool still contradicted by its reference after 3 fix tasks stays EXPERIMENTAL and work moves on.",
-        "The designer's own outputs are reported unchanged and SOURCE_DERIVED; the overlay is APPROXIMATED, and the exact functional form is taken only from the cited source; if the source does not state it, the overlay reports UNRESOLVED and is not applied.",
-        "Without `--thrust-agility` every output is byte-equal to before."
-      ],
-      "done_when": "Overlay, README trust-row update and regressions (the X039 pair of designs with surpluses 5 and 0 now differ in overlaid agility in the documented direction; zero surplus leaves agility unchanged; without the flag byte-equal; air_stat_check re-run result recorded) are committed with approx-tools CI passing; queue cursor advances by exactly one."
-    },
-    {
       "id": "X074",
       "track": "APPROXIMATION",
       "title": "Province map index (1/2): province adjacency and terrain from the map files",
@@ -1281,21 +1389,6 @@
       "done_when": "Option, README section and regressions (border provinces of a hand-checked tag pair re-read from the map; terrain weights sum to 1; with `--terrain` given explicitly the previous output is byte-equal; tags without a shared border handled as stated) are committed with approx-tools CI passing; queue cursor advances by exactly one."
     },
     {
-      "id": "X076",
-      "track": "APPROXIMATION",
-      "title": "Ship trust (fix 2/3): submarine reliability and IC composition contradictions",
-      "objective": "Address the two X040 contradictions without modifying the frozen Ship Designer: an APPROXIMATED overlay in tools/approx reports, for each design, the hull's reliability read directly from its game file where the designer gives a value the file contradicts (traced to file/line), and both IC compositions (designer: whole design × engine factor; compendium: hull × engine factor + modules), using the designer's IC by default and the compendium IC under `--ic-composition compendium`; re-run ship_stat_check and record the result and whether design rankings change.",
-      "required_semantics": [
-        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-        "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "Trusted-tool bar (ROADMAP.md): this is fix task 2/3 for ship_designs; record TRUSTED or EXPERIMENTAL with written known limitations in tools/approx/README.md; a tool still contradicted by its reference after 3 fix tasks stays EXPERIMENTAL and work moves on.",
-        "The designer's own outputs are reported unchanged and SOURCE_DERIVED; which IC composition HOI4 uses stays UNRESOLVED unless a cited source settles it.",
-        "Without the new options every output is byte-equal to before."
-      ],
-      "done_when": "Overlay, README trust-row update and regressions (submarine hull reliability re-read as 0.70 and flagged against the designer's 0.0; the four compendium template ICs reproduced under `--ic-composition compendium`; default output byte-equal; ship_stat_check re-run result recorded) are committed with approx-tools CI passing; queue cursor advances by exactly one."
-    },
-    {
       "id": "X077",
       "track": "APPROXIMATION",
       "title": "Decisions: source-derived costs and planning rewards, with opt-in application",
@@ -1308,21 +1401,6 @@
         "Lexical index only; no event chains followed."
       ],
       "done_when": "Module, CLI, wiring, README section and regressions (one decision's cost and building effect re-read from source for two tags; applying a selected decision with a factory reward yields a pointwise larger or equal factory series; without `--decisions` byte-equal; unknown decision exits 2) are committed with approx-tools CI passing; queue cursor advances by exactly one."
-    },
-    {
-      "id": "X078",
-      "track": "APPROXIMATION",
-      "title": "Country start trust (fix 2/3): DLC-gated and conditional history blocks",
-      "objective": "Extend country_start to evaluate the `if`/`else` blocks of history/countries and history/states files whose limits test only DLC ownership (has_dlc) or game rules with a declared value, under the declared DLC set (default stated), and to apply country-scope blocks in state history files; re-run the X052 check and record the result.",
-      "required_semantics": [
-        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-        "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "Trusted-tool bar (ROADMAP.md): this is fix task 2/3 for country_start; record TRUSTED or EXPERIMENTAL with written known limitations in tools/approx/README.md; a tool still contradicted by its reference after 3 fix tasks stays EXPERIMENTAL and work moves on.",
-        "Blocks whose limits test anything other than declared DLC ownership or declared game-rule values stay UNRESOLVED and listed, never assumed true or false.",
-        "`--dlc none` and the previous default must be reproducible; the declared DLC set is printed in the output."
-      ],
-      "done_when": "Evaluation, README trust-row update and regressions (a has_dlc-gated block in a hand-checked history file applied under one DLC set and not under another; a non-DLC limit listed UNRESOLVED; X052 check re-run result recorded) are committed with approx-tools CI passing; queue cursor advances by exactly one."
     },
     {
       "id": "X079",
@@ -1423,20 +1501,6 @@
       "done_when": "Module changes, README section and regressions (training days equal an independent re-read of common/units; a war date earlier than start plus the training time gives zero ready new divisions; ready divisions never exceed equipped divisions) are committed with approx-tools CI passing; queue cursor advances by exactly one."
     },
     {
-      "id": "X087",
-      "track": "APPROXIMATION",
-      "title": "Focus path trust (fix 2/3): war-time focus progress and source-resolved focus-speed modifiers",
-      "objective": "Extend focus_path (and conflict_dates/opening_plan through it) so focus days account for the FOCUS_PROGRESS_PEACE / FOCUS_PROGRESS_WAR defines from common/defines/00_defines.lua (with `--at-war-from D` to switch), and for any focus-speed modifier keys found in the pinned files on the tag's start ideas, laws, advisers or traits (search recorded, each hit traced to file/line; none found is recorded explicitly); re-run focus_check and record the result.",
-      "required_semantics": [
-        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-        "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "Trusted-tool bar (ROADMAP.md): this is fix task 2/3 for focus_path; record TRUSTED or EXPERIMENTAL with written known limitations in tools/approx/README.md; a tool still contradicted after 3 fix tasks stays EXPERIMENTAL and work moves on.",
-        "If no focus-speed modifier key exists in the pinned files, record that search result and apply only the defines; never invent a modifier name or value."
-      ],
-      "done_when": "Module changes, focus_check re-run, README trust row and regressions (with no war and no modifiers, totals equal the previous base days; war-time totals follow the defines exactly in a hand-computed case) are committed with approx-tools CI passing; queue cursor advances by exactly one."
-    },
-    {
       "id": "X088",
       "track": "APPROXIMATION",
       "title": "Fuel at the war date: fuel stockpile and consumption of the planned force",
@@ -1466,31 +1530,6 @@
       "done_when": "Module changes, README section and regressions (a line with no newer design shows no switch; switching on the war date itself equals keeping; the recommendation equals the larger of the two reported scores) are committed with approx-tools CI passing; queue cursor advances by exactly one."
     },
     {
-      "id": "X090",
-      "track": "APPROXIMATION",
-      "title": "Law path trust (fix 1/3): political power tick period and gain against source and frozen evidence",
-      "objective": "Resolve law_path's unconfirmed political power tick period from source (BASE_POLITICAL_POWER_INCREASE and the related defines and their documented period, cited) and check the model against the frozen evidence: where the accepted ENG pre-turn snapshot or the UK midnight-tick saves record political power across a date change, compare the observed change with the model's daily gain; record PASS, CONTRADICTED or NOT_COMPARABLE with the reason.",
-      "required_semantics": [
-        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-        "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "Trusted-tool bar (ROADMAP.md): this is fix task 1/3 for law_path; record TRUSTED or EXPERIMENTAL with written known limitations in tools/approx/README.md; a tool still contradicted after 3 fix tasks stays EXPERIMENTAL and work moves on.",
-        "Evidence is read only; if no political power value is observed across a tick, record NOT_COMPARABLE and do not invent a reference."
-      ],
-      "done_when": "Check module or law_path changes, README trust row and regressions (the define values equal an independent re-read; the comparison output lists each observed value with its evidence path) are committed with approx-tools CI passing; queue cursor advances by exactly one."
-    },
-    {
-      "id": "A016",
-      "title": "Reconcile the v3 presence-aware contract with the v0.90 next-priority item",
-      "objective": "working/v090/source_provenance already holds CHAT1_PRETURN_FACTORY_MODIFIER_SNAPSHOT_SCHEMA_V3.json and project_chat1_unresolved_v3.py (run by .github/workflows/source-contract-v2.yml), while PROJECT_STATE.json next_priority[0] and OPEN_ISSUES.json V090-SOURCE-CONTRACT-V2-SEMANTICS still ask for a presence-aware contract. Add a deterministic reconciliation report (working/v090/source_provenance/CHAT1_V3_PRESENCE_AWARE_RECONCILIATION.json) that, for each of the seven v2-blocked root fields, records whether the v3 schema represents it and the v3 projection's presence_state for the accepted snapshot, with a regression; then update only the `next` text of that issue and the wording of next_priority[0] to reflect what the report shows.",
-      "required_semantics": [
-        "Diagnostics only: v1, v2 and v3 schemas, the accepted snapshot and every exact owner stay byte-unchanged; no status field is promoted.",
-        "Fields the v3 projection leaves UNRESOLVED stay UNRESOLVED and keep factory-efficiency execution prohibited; the v0.90 primary blocker is unchanged.",
-        "No after-state fitting and no new gameplay capture."
-      ],
-      "done_when": "Reconciliation report, regression and the two wording updates are committed with exact-SHA repository validation CI passing; queue cursor advances by exactly one."
-    },
-    {
       "id": "X091",
       "track": "APPROXIMATION",
       "title": "Research-order search: target order that makes the recommended designs available earliest",
@@ -1505,34 +1544,6 @@
       "done_when": "Module changes, README section and regressions (the result is never worse than the given order; exhaustive and greedy agree on a small case; identical inputs give identical output) are committed with approx-tools CI passing; queue cursor advances by exactly one."
     },
     {
-      "id": "X092",
-      "track": "APPROXIMATION",
-      "title": "Save ingestion: owned states, buildings and construction lines from a save",
-      "objective": "Extend save_summary (and save_start through it) to report, where the certified save parser's reads (binary_save_import.py, imported unmodified) contain them, the country's owned and controlled states with their buildings (civilian and military factories, dockyards, infrastructure, slots) and its construction lines; country_start_check and save_start use these instead of synthetic or NOT_COMPARABLE values when present. Fields the parser does not expose stay UNRESOLVED.",
-      "required_semantics": [
-        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-        "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "Values are the certified parser's reads; nothing is decoded by new heuristics in a way that could be cited as exactness evidence.",
-        "The melted 1.19.2 fixture is the regression input; frozen UK saves are used only when the pinned decoder is available locally (else SKIP with reason)."
-      ],
-      "done_when": "Module changes, README rows for save_summary/save_start/country_start_check and regressions (state and factory values equal the fixture text; country_start_check reports PASS, CONTRADICTION or NOT_COMPARABLE per field with the new values) are committed with approx-tools CI passing; queue cursor advances by exactly one."
-    },
-    {
-      "id": "X093",
-      "track": "APPROXIMATION",
-      "title": "Resources trust (fix 1/3): domestic resources against the frozen evidence",
-      "objective": "Add tools/approx/resources_check.py that compares resources' domestic resource totals for the evidence country and date with the resource values recorded in the frozen evidence (the accepted ENG pre-turn snapshot or the frozen UK saves, read only), per resource; record PASS, CONTRADICTED (with the difference) or NOT_COMPARABLE with the reason, and the resulting resources status.",
-      "required_semantics": [
-        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-        "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "Trusted-tool bar (ROADMAP.md): this is fix task 1/3 for resources; record TRUSTED or EXPERIMENTAL with written known limitations in tools/approx/README.md; a tool still contradicted after 3 fix tasks stays EXPERIMENTAL and work moves on.",
-        "If the evidence records no resource values, record NOT_COMPARABLE and do not invent a reference; state ownership differences between the start and the evidence date are named."
-      ],
-      "done_when": "Check module, README trust row and regressions (comparison rows list evidence path and value; a synthetic mismatch is reported CONTRADICTED) are committed with approx-tools CI passing; queue cursor advances by exactly one."
-    },
-    {
       "id": "X094",
       "track": "APPROXIMATION",
       "title": "Supply along the border: approximate supply capacity versus the fielded force",
@@ -1545,17 +1556,6 @@
         "Land-derived values stay EXPERIMENTAL because the Land Designer goldens are unrecoverable (HAR-2026-11-30-X014-LAND-GOLDENS, CLOSED_UNRECOVERABLE)."
       ],
       "done_when": "Module changes, README section and regressions (infrastructure, hub and railway reads equal independent re-reads; a zero-division force never reports a shortfall; supply consumption equals division_eval's value) are committed with approx-tools CI passing; queue cursor advances by exactly one."
-    },
-    {
-      "id": "A017",
-      "title": "MIO selector catalogue cross-check against the A011 MIO identities (diagnostics)",
-      "objective": "Extract catalogs/MIO_SOURCE_SELECTOR_CATALOGUE.json from the A014-verified Chat 3 ZIP (byte-identical, hash recorded) and add a diagnostic that cross-checks its organisation and trait identifiers against the A011 source_mio_identity output for the evidence root: identities present in both, only in the catalogue, or only in A011, with file/line where available.",
-      "required_semantics": [
-        "Diagnostics only: catalogue entries are never activation, selection or applicability proof; selected-policy/trait absence stays UNRESOLVED as in A011.",
-        "Any member hash mismatch fails closed and is reported, never patched.",
-        "No after-state fitting; the v0.90 primary blocker stays UNRESOLVED unless every required contributor is independently source-resolved."
-      ],
-      "done_when": "Extraction, hash record, cross-check diagnostic and regression are committed with exact-SHA repository validation CI passing; queue cursor advances by exactly one."
     },
     {
       "id": "X095",
@@ -1602,9 +1602,5 @@
       "objective": "Read PROJECT_STATE.json, OPEN_ISSUES.json and the A012 coverage matrix. Append 6-12 evidence-honest atomic tasks (each a substantial but independently testable increment) that most directly reduce the remaining v0.90 blocker. Do not change product goal or exactness standards.",
       "done_when": "New atomic tasks are appended after A013 and queue cursor advances to 13 in the same queue-only commit."
     }
-  ],
-  "owner_reorder_request": {
-    "requested_on": "2026-12-03",
-    "instruction": "Apply ROADMAP.md 'Robustness first' to the tasks after the R001-R004/A015 block: move robustness work (combat evaluation, acceptance tests, trust checks that use real references) and exactness-track tasks (A..., about half of the next tasks) ahead of new-tool-family tasks; defer new tool families behind them. Delete nothing; change no done condition; cursor unchanged; then remove this key. The worker ignores this key."
-  }
+  ]
 }
