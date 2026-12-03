@@ -20,7 +20,7 @@ TOOLS = (
     "construction_table", "country_start", "country_start_check", "design_techs", "designer_bridge", "division_designs", "division_eval",
     "division_matchup", "enemy_force", "examples", "focus_branch", "focus_index", "focus_path", "focus_rewards", "force_for_date",
     "land_force_design", "land_stat_check", "law_path", "manpower_check", "naval_matchup", "opening_plan", "production_check",
-    "production_plan", "production_table", "save_summary", "ship_designs", "ship_stat_check", "tank_designs",
+    "production_plan", "production_table", "resources", "save_summary", "ship_designs", "ship_stat_check", "tank_designs",
     "tech_at_date", "tech_check", "tech_index", "tech_path", "war_triggers",
 )
 STATUSES = ("TRUSTED", "EXPERIMENTAL")

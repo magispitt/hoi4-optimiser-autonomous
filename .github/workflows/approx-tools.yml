@@ -92,6 +92,9 @@ jobs:
         run: |
           python -m tools.approx.law_path --tag ROM --target-law low_economic_mobilisation limited_conscription
           python -m tools.approx.opening_plan --tag ROM --goal branch:communism --target-law low_economic_mobilisation --format text
+      - name: Resources smoke run (PLANNING_APPROXIMATION; X054)
+        run: |
+          python -m tools.approx.resources --tag ROM --date 1938.1.1 --allocation '{"infantry_equipment_1": 0.6, "artillery_equipment_1": 0.4}'
       - name: Research scheduler evidence check (PLANNING_APPROXIMATION)
         run: python -m tools.approx.tech_check
       - name: Technology-at-date smoke run (PLANNING_APPROXIMATION)

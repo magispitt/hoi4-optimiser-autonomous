@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-03T06:05:31Z",
+  "run_finished_at": "2026-12-03T06:23:42Z",
+  "starting_commit": "a18fc68e0c7d564205efd61a807f8ac7b582575f",
+  "precommit_head": "569dc46f656adbc69dfd5da07458050e6bdcfd60",
+  "status": "PROGRESS_COMMITTED",
+  "topic": "X054: domestic strategic resources and production demand (PLANNING_APPROXIMATION)",
+  "tests": [
+    {
+      "name": "pytest tools/approx/tests/test_{resources,front_door,ci_workflow,examples}*.py (77 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python -m tools.approx.examples --check (EXAMPLES_OK)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "569dc46f656adbc69dfd5da07458050e6bdcfd60",
+    "status": "PASS",
+    "details": "HOI4 repository validation and HOI4 approximation tools both success for the previous commit (X053)"
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (read-only)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "tasks[68] X055 resource trade and constrained production plans, after this commit's exact-SHA CI passes.",
+  "notes": "New tools/approx/resources.py. Interpretation: the done condition says demand = resources x active lines; the source does not state per factory or per line, so total demand and shortfall use factories on each line (APPROXIMATED) and the resources x active lines figure is reported beside it; the hand case checks both. X055 should keep or revisit this reading. Infrastructure/supply bonuses not applied. Queue cursor 67 -> 68.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVyno6WMXRnM2CVSeHW",
+    "scheduled_for": "2026-12-03T06:00:00Z",
+    "started_at": "2026-12-03T06:05:31Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-03/session_015GHZVyno6WMXRnM2CVSeHW.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-03/session_015GHZVyno6WMXRnM2CVSeHW.end.json"
+  },
+  "files_changed": [
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261203T062342Z_x054_resources.json",
+    "tools/approx/README.md",
+    "tools/approx/__main__.py",
+    "tools/approx/resources.py",
+    "tools/approx/tests/ci_shard.py",
+    "tools/approx/tests/test_resources.py"
+  ]
+}
