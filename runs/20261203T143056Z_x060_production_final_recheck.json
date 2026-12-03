@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-03T14:05:59Z",
+  "run_finished_at": "2026-12-03T14:30:56Z",
+  "starting_commit": "6ae05ad88017a5e087711991169be043fd3620a7",
+  "precommit_head": "cd517eb9a20a5bfdc921f9516af0f400b0747b06",
+  "status": "PROGRESS_COMMITTED",
+  "topic": "X060: production planner trust fix 3/3 - residuals after the observed save state's source-resolved modifiers",
+  "files_changed": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "docs/approx_examples/eng_major_democracy.md",
+    "docs/approx_examples/rom_minor_communist_branch.md",
+    "docs/approx_examples/sov_major_non_democracy.md",
+    "runs/20261203T143056Z_x060_production_final_recheck.json",
+    "tools/approx/README.md",
+    "tools/approx/production_check.py",
+    "tools/approx/tests/test_production_check.py"
+  ],
+  "tests": [
+    {
+      "name": "pytest tools/approx/tests/test_{production_check,production_modifiers,front_door,ci_workflow,examples,force_for_date}.py (99 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "full tools/approx test suite (left to exact-SHA CI)",
+      "status": "NOT_RUN",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "cd517eb9a20a5bfdc921f9516af0f400b0747b06",
+    "status": "PASS",
+    "details": "HOI4 repository validation and HOI4 approximation tools both success for the lease head"
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (read-only)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Check this commit's exact-SHA CI, then tasks[74] X061 research-speed contributors.",
+  "notes": "Observed state = accepted pre-turn snapshot, whose raw save sha256 equals the freeze midnight boundary. Speed, efficiency cap and growth remain CONTRADICTION; production_plan recorded EXPERIMENTAL (final after fix 3/3). Worked examples regenerated for the status string only. Nothing fitted. Queue cursor 73 -> 74.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVx2fyF76vEC4uTKNB9",
+    "scheduled_for": "2026-12-03T14:00:00Z",
+    "started_at": "2026-12-03T14:05:59Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-03/session_015GHZVx2fyF76vEC4uTKNB9.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-03/session_015GHZVx2fyF76vEC4uTKNB9.end.json"
+  }
+}

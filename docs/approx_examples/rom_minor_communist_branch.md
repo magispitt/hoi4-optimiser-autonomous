@@ -9,7 +9,7 @@
 - land: land_force_design -> EXPERIMENTAL (fix 1/3 done)
 - air: air_designs -> EXPERIMENTAL (fix 1/3 done)
 - navy: ship_designs -> EXPERIMENTAL (fix 1/3 done)
-- production: production_plan -> EXPERIMENTAL (fix 2/3 done)
+- production: production_plan -> EXPERIMENTAL (final after fix 3/3)
 - focus: opening_plan -> EXPERIMENTAL
 - design_availability: design_techs -> EXPERIMENTAL
 
@@ -68,16 +68,16 @@
 
 - 1936.1.1: Put all construction capacity into military factories (arms_factory) [APPROXIMATED; construction: EXPERIMENTAL (final after fix 3/3)]
 - 1936.1.1: Start researching infantry_weapons2 in research slot 1 [APPROXIMATED; technologies: EXPERIMENTAL]
-- 1936.1.1: Create a military production line for artillery_equipment_1 [APPROXIMATED; production: EXPERIMENTAL (fix 2/3 done)]
+- 1936.1.1: Create a military production line for artillery_equipment_1 [APPROXIMATED; production: EXPERIMENTAL (final after fix 3/3)]
 - 1936.11.18: Expect an arms_factory to complete [APPROXIMATED; construction: EXPERIMENTAL (final after fix 3/3)]
-- 1936.11.19: Assign the newly completed military factory to the production lines [APPROXIMATED; production: EXPERIMENTAL (fix 2/3 done)]
+- 1936.11.19: Assign the newly completed military factory to the production lines [APPROXIMATED; production: EXPERIMENTAL (final after fix 3/3)]
 - 1937.10.6: Expect an arms_factory to complete [APPROXIMATED; construction: EXPERIMENTAL (final after fix 3/3)]
-- 1937.10.7: Assign the newly completed military factory to the production lines [APPROXIMATED; production: EXPERIMENTAL (fix 2/3 done)]
+- 1937.10.7: Assign the newly completed military factory to the production lines [APPROXIMATED; production: EXPERIMENTAL (final after fix 3/3)]
 - 1938.8.24: Expect an arms_factory to complete [APPROXIMATED; construction: EXPERIMENTAL (final after fix 3/3)]
-- 1938.8.25: Assign the newly completed military factory to the production lines [APPROXIMATED; production: EXPERIMENTAL (fix 2/3 done)]
+- 1938.8.25: Assign the newly completed military factory to the production lines [APPROXIMATED; production: EXPERIMENTAL (final after fix 3/3)]
 - 1939.7.12: Expect an arms_factory to complete [APPROXIMATED; construction: EXPERIMENTAL (final after fix 3/3)]
-- 1939.7.13: Assign the newly completed military factory to the production lines [APPROXIMATED; production: EXPERIMENTAL (fix 2/3 done)]
-- 1939.9.1: Expected force on the war date (no combat prediction) [APPROXIMATED; production: EXPERIMENTAL (fix 2/3 done)]
+- 1939.7.13: Assign the newly completed military factory to the production lines [APPROXIMATED; production: EXPERIMENTAL (final after fix 3/3)]
+- 1939.9.1: Expected force on the war date (no combat prediction) [APPROXIMATED; production: EXPERIMENTAL (final after fix 3/3)]
 - date UNRESOLVED: Create the division template division-20955bc110d128a2 (infantry) [UNRESOLVED; design_availability: EXPERIMENTAL]
 - date UNRESOLVED: Create the division template division-921b8b8d0e6ec6c1 (infantry) [UNRESOLVED; design_availability: EXPERIMENTAL]
 

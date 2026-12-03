@@ -25,6 +25,8 @@ Checks (each PASS or CONTRADICTION; nothing is hidden):
      implied output multiplier the plan does not apply.
   4. efficiency_cap: no active factory efficiency above the plan cap
      (BASE_FACTORY_MAX_EFFICIENCY_FACTOR / 100).
+  X060 additionally recomputes 3-5 per line with the modifiers of the ideas and technologies observed in the
+  accepted pre-turn snapshot (only when its save sha256 matches an evidence boundary) and reports the residuals.
   5. efficiency_growth: for active, uncapped factories across the date change, the observed
      efficiency gain against the plan's gain (rate x cap^2 / efficiency); reports the implied
      growth multiplier and whether gain x efficiency is constant within a line (the plan's
@@ -323,9 +325,109 @@ def check_modifier_ceiling(zf, checks, defines):
                   "unchanged; 'within_ceiling = false' means research modifiers alone cannot explain the evidence")
 
 
+# ---------------------------------------------------------------- X060 residuals after source-resolved modifiers
+
+def load_observed_state(evidence_path=None, snapshot_path=None):
+    """The accepted pre-turn snapshot's ideas and completed technologies, only if its save is one of the evidence
+    boundaries (matched by raw save sha256); otherwise None with the reason."""
+    from tools.approx import tech_check as tc
+    path = Path(snapshot_path or tc.SNAPSHOT_PATH)
+    try:
+        snap = tc.load_snapshot(path)
+        sha = json.loads(path.read_text(encoding="utf-8"))["identity"]["raw_save"]["sha256"]
+        evidence = json.loads(Path(evidence_path or EVIDENCE_PATH).read_text(encoding="utf-8"))
+        match = [b["key"] for b in evidence["boundaries"] if (b.get("raw") or {}).get("sha256") == sha]
+    except (tc.CheckError, OSError, ValueError, KeyError, TypeError) as exc:
+        return None, f"observed save state unreadable: {exc}"
+    if not match:
+        return None, "the snapshot's save is not one of the evidence boundaries"
+    in_progress = tc._split(snap)[0]
+    return {"snapshot": snap["path"], "save_sha256": sha, "boundary": match[0], "ideas": snap["ideas"],
+            "technologies": sorted(set(snap["records"]) - set(in_progress))}, None
+
+
+def residuals_after_modifiers(zf, checks, defines, boundaries, observed, reason=None):
+    """Per line: observed values over the plan's values after the save's source-resolved modifiers."""
+    from tools.approx.production_plan import resolve_production_modifiers
+    if observed is None:
+        return {"status": "UNRESOLVED", "reason": reason or "no observed save state"}
+    mods = resolve_production_modifiers(zf, [(i, "SOURCE_DERIVED") for i in observed["ideas"]],
+                                        observed["technologies"])
+    sums = mods["sums"]
+    output = {"military": 1 + D(str(sums["industrial_capacity_factory"])),
+              "naval": 1 + D(str(sums["industrial_capacity_dockyard"]))}
+    cap = D(defines["BASE_FACTORY_MAX_EFFICIENCY_FACTOR"]) + D(str(sums["production_factory_max_efficiency_factor"])) * 100
+    growth = 1 + D(str(sums["production_factory_efficiency_gain_factor"]))
+    rate = (D(defines["BASE_FACTORY_EFFICIENCY_GAIN"]) * D(defines["BASE_FACTORY_EFFICIENCY_BALANCE_FACTOR"]) / 100
+            * growth)
+    if min(*output.values(), cap, rate) <= 0:
+        return {"status": "UNRESOLVED", "reason": "a modified production parameter is not positive"}
+    lines, bad = {}, {"speed": False, "efficiency_cap": False, "efficiency_growth": False}
+
+    def line(kind, lid):
+        return lines.setdefault((kind, lid), {"kind": kind, "line_id": lid, "speed": [], "cap": [], "growth": []})
+
+    for r in checks["speed"]["rows"]:
+        eff_sum = D(str(r["efficiency_sum"]))
+        planned = D(defines[KINDS[r["kind"]]["speed_define"]]) * output[r["kind"]] * eff_sum
+        bad["speed"] |= abs(D(r["observed_speed"]) - planned) > ROUND_TOL
+        line(r["kind"], r["line_id"])["speed"].append(D(r["observed_speed"]) / planned)
+    peaks = {}
+    for b in boundaries:
+        for ln in b["lines"]:
+            for e in ln["effs"][:ln["active"]]:
+                key = (ln["kind"], ln["line_id"])
+                peaks[key] = max(e, peaks.get(key, e))
+    for key, peak in peaks.items():
+        bad["efficiency_cap"] |= peak > cap
+        line(*key)["cap"].append(peak)
+    for r in checks["efficiency_growth"]["rows"]:
+        f0 = D(r["efficiency_from"]) / 100
+        planned = rate * (cap / 100) ** 2 / f0 * 100
+        gain = D(r["efficiency_to"]) - D(r["efficiency_from"])
+        bad["efficiency_growth"] |= abs(gain - planned) > ROUND_TOL
+        line(r["kind"], r["line_id"])["growth"].append(gain / planned)
+
+    def span(values):
+        return [_num(min(values)), _num(max(values))] if values else None
+
+    def residual(value, note):
+        return tagged(value, "APPROXIMATED" if value is not None else "UNRESOLVED", note)
+
+    per_line = []
+    for key in sorted(lines):
+        v = lines[key]
+        peak = v["cap"][0] if v["cap"] else None
+        per_line.append({
+            "kind": v["kind"], "line_id": v["line_id"],
+            "residual_speed_multiplier": residual(span(v["speed"]), "min and max over boundaries: observed speed / "
+                                                  "(define x modified output x efficiency sum)"),
+            "residual_efficiency_cap_multiplier": residual(
+                None if peak is None else _num(peak / cap),
+                "highest observed active efficiency / modified cap; at most 1 does not show the cap is right"),
+            "max_observed_efficiency_percent": None if peak is None else str(peak),
+            "residual_growth_multiplier": residual(span(v["growth"]), "min and max over growing factories: observed "
+                                                   "gain / modified plan gain" if v["growth"] else
+                                                   "no factory of this line gained across the date change")})
+    contradicted = [k for k, wrong in bad.items() if wrong]
+    return {"status": "CONTRADICTION" if contradicted else "PASS", "contradicted": contradicted,
+            "observed_state": tagged({"snapshot": observed["snapshot"], "save_sha256": observed["save_sha256"],
+                                      "matching_boundary": observed["boundary"], "ideas": len(observed["ideas"]),
+                                      "completed_technologies": len(observed["technologies"])}, "SOURCE_DERIVED"),
+            "modifier_sums": tagged(sums, "APPROXIMATED", "additive stacking assumed (production_plan X033 rule)"),
+            "contributions": mods["contributions"], "unresolved_sources": mods["unresolved"],
+            "modified_plan": tagged({"military_output_multiplier": _num(output["military"]),
+                                     "naval_output_multiplier": _num(output["naval"]),
+                                     "efficiency_cap_percent": str(cap), "growth_multiplier": _num(growth)},
+                                    "APPROXIMATED", "applied to all four boundaries, though the snapshot is one of "
+                                                    "them"),
+            "per_line": per_line,
+            "note": "residuals are planning ratios for what the plan still does not model; nothing is fitted"}
+
+
 # ---------------------------------------------------------------- report
 
-def build_check(zf, evidence_path=None):
+def build_check(zf, evidence_path=None, snapshot_path=None):
     ev = load_evidence(evidence_path)
     defs = read_production_defines(zf)
     for k in NEED_DEFINES:
@@ -343,6 +445,8 @@ def build_check(zf, evidence_path=None):
         "efficiency_growth": check_efficiency_growth(bs, rate, cap_pct / 100),
     }
     ceiling = check_modifier_ceiling(zf, checks, v)
+    observed, reason = load_observed_state(evidence_path, snapshot_path)
+    after = residuals_after_modifiers(zf, checks, v, bs, observed, reason)
     contradicted = [k for k, c in checks.items() if c["result"] != "PASS"]
     if checks["efficiency_growth"]["functional_form"]["result"] != "PASS":
         contradicted.append("efficiency_growth.functional_form")
@@ -355,6 +459,9 @@ def build_check(zf, evidence_path=None):
         "fix_task": "1/3",
         "rerun": "X033 (fix 2/3): start production modifiers applied in production_plan; technology ceiling below",
         "modifier_ceiling": ceiling,
+        "final_recheck": "X060 (fix 3/3): residuals after the observed save state's source-resolved modifiers",
+        "after_modifiers": after,
+        "final_status": "EXPERIMENTAL (final after fix 3/3)",
         "evidence": {"path": ev["path"], "status": ev["status"], "version": ev["version"],
                      "boundaries": [{"key": b["key"], "label": b["label"], "date": b["date"]} for b in bs],
                      "use": "read-only check; nothing is fitted into exact owners"},
@@ -418,6 +525,19 @@ def render_text(rep):
     r = mc["efficiency_growth"]
     L.append(f"    efficiency_growth: implied max {r['implied_growth_multiplier_max']} vs ceiling "
              f"{r['technology_ceiling']} -> within ceiling: {r['within_ceiling']}")
+    a = rep["after_modifiers"]
+    if a["status"] == "UNRESOLVED":
+        L.append(f"  X060 after observed modifiers: UNRESOLVED - {a['reason']}")
+    else:
+        m = a["modified_plan"]["value"]
+        L.append(f"  X060 after observed modifiers: {a['status']} on {', '.join(a['contradicted']) or 'nothing'} "
+                 f"(output x{m['military_output_multiplier']}/x{m['naval_output_multiplier']}, cap "
+                 f"{m['efficiency_cap_percent']}%, growth x{m['growth_multiplier']}) [APPROXIMATED]")
+        for r in a["per_line"]:
+            L.append(f"    {r['kind']} line {r['line_id']}: residual speed {r['residual_speed_multiplier']['value']}, "
+                     f"cap {r['residual_efficiency_cap_multiplier']['value']}, growth "
+                     f"{r['residual_growth_multiplier']['value']}")
+    L.append(f"  final status: {rep['final_status']}")
     L.append(f"  trust status: {rep['trust_status']} — {rep['trust_note']}")
     return "\n".join(L)
 
@@ -437,6 +557,16 @@ def render_markdown(rep):
         seen.add((r["kind"], r["line_id"]))
         L.append(f"| {r['kind']} | {r['line_id']} | {r['active']} | {r['observed_speed']} | {r['plan_daily_output']} | "
                  f"{r['implied_multiplier']['value']} (APPROXIMATED) |")
+    a = rep["after_modifiers"]
+    L += ["", f"## After observed modifiers (X060): {a['status']}", ""]
+    if a["status"] == "UNRESOLVED":
+        L.append(a["reason"])
+    else:
+        L += ["| Kind | Line | Residual speed | Residual cap | Residual growth |", "|---|---|---|---|---|"]
+        L += [f"| {r['kind']} | {r['line_id']} | {r['residual_speed_multiplier']['value']} | "
+              f"{r['residual_efficiency_cap_multiplier']['value']} | {r['residual_growth_multiplier']['value']} |"
+              for r in a["per_line"]]
+    L += ["", f"Final status: **{rep['final_status']}**."]
     L += ["", f"Trust status: **{rep['trust_status']}**. {rep['trust_note']}."]
     return "\n".join(L)
 

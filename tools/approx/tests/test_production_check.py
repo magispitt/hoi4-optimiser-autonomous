@@ -134,3 +134,83 @@ def test_cli_formats(rep):
         with redirect_stdout(buf):
             assert main(["--format", fmt]) == 0
         assert "PLANNING_APPROXIMATION" in buf.getvalue() or fmt == "markdown"
+
+
+# ---------------------------------------------------------------- X060: residuals after observed modifiers
+
+@pytest.fixture(scope="module")
+def final():
+    with open_pinned(None) as zf:
+        return build_check(zf)
+
+
+def test_x060_residuals_reproduced_per_line(final):
+    a = final["after_modifiers"]
+    data = json.loads(EVIDENCE_PATH.read_text(encoding="utf-8"))
+    assert a["observed_state"]["value"]["matching_boundary"] == "midnight"
+    sums = a["modifier_sums"]["value"]
+    for contribution_key in sums:
+        assert sums[contribution_key] == pytest.approx(
+            sum(c["value"] for c in a["contributions"] if c["key"] == contribution_key))
+    defs = final["defines"]
+    cap = defs["BASE_FACTORY_MAX_EFFICIENCY_FACTOR"]["value"] + 100 * sums["production_factory_max_efficiency_factor"]
+    expected = {}
+    for b in data["boundaries"]:
+        for kind, lines, active, speed_key, out_key in (
+                ("military", "military_lines", "active_factories", "BASE_FACTORY_SPEED_MIL",
+                 "industrial_capacity_factory"),
+                ("naval", "naval_lines", "active_dockyards", "BASE_FACTORY_SPEED_NAV",
+                 "industrial_capacity_dockyard")):
+            for ln in b[lines]:
+                n = int(ln[active])
+                if n <= 0:
+                    continue
+                effs = [float(e) for e in ln["factory_efficiencies"][:n]]
+                ratio = float(ln["speed"]) / (defs[speed_key]["value"] * (1 + sums[out_key]) * sum(effs) / 100)
+                row = expected.setdefault((kind, ln["line_id"]), {"speed": [], "peak": 0.0})
+                row["speed"].append(ratio)
+                row["peak"] = max(row["peak"], max(effs))
+    got = {(r["kind"], r["line_id"]): r for r in a["per_line"]}
+    assert set(got) == set(expected)
+    for key, row in expected.items():
+        r = got[key]
+        assert r["residual_speed_multiplier"]["value"] == pytest.approx(
+            [min(row["speed"]), max(row["speed"])], abs=1e-5), key
+        assert r["residual_efficiency_cap_multiplier"]["value"] == pytest.approx(row["peak"] / cap, abs=1e-5), key
+        growth = r["residual_growth_multiplier"]
+        assert growth["status"] == ("APPROXIMATED" if growth["value"] else "UNRESOLVED")
+    assert any(r["residual_growth_multiplier"]["value"] for r in a["per_line"])
+
+
+def test_x060_growth_residual_and_final_status(final):
+    a = final["after_modifiers"]
+    defs, m = final["defines"], a["modified_plan"]["value"]
+    rate = (defs["BASE_FACTORY_EFFICIENCY_GAIN"]["value"]
+            * defs["BASE_FACTORY_EFFICIENCY_BALANCE_FACTOR"]["value"] / 100) * m["growth_multiplier"]
+    cap = float(m["efficiency_cap_percent"]) / 100
+    by_line = {}
+    for r in final["checks"]["efficiency_growth"]["rows"]:
+        f0, gain = float(r["efficiency_from"]) / 100, (float(r["efficiency_to"]) - float(r["efficiency_from"])) / 100
+        by_line.setdefault((r["kind"], r["line_id"]), []).append(gain / (rate * cap * cap / f0))
+    for r in a["per_line"]:
+        values = by_line.get((r["kind"], r["line_id"]))
+        shown = r["residual_growth_multiplier"]["value"]
+        assert shown is None if values is None else shown == pytest.approx([min(values), max(values)], abs=1e-5)
+    assert a["status"] == "CONTRADICTION" and set(a["contradicted"]) == {"speed", "efficiency_cap",
+                                                                       "efficiency_growth"}
+    assert final["final_status"] == "EXPERIMENTAL (final after fix 3/3)"
+    readme = (EVIDENCE_PATH.parents[3] / "tools" / "approx" / "README.md").read_text(encoding="utf-8")
+    assert "| `production_plan` | EXPERIMENTAL (final after fix 3/3) |" in readme
+
+
+def test_x060_unmatched_snapshot_is_unresolved(tmp_path):
+    from tools.approx import tech_check as tc
+    data = json.loads(tc.SNAPSHOT_PATH.read_text(encoding="utf-8"))
+    data["identity"]["raw_save"]["sha256"] = "0" * 64
+    other = tmp_path / "snapshot.json"
+    other.write_text(json.dumps(data), encoding="utf-8")
+    with open_pinned(None) as zf:
+        for path in (other, tmp_path / "missing.json"):
+            rep = build_check(zf, snapshot_path=path)
+            assert rep["after_modifiers"]["status"] == "UNRESOLVED" and rep["after_modifiers"]["reason"]
+            assert "per_line" not in rep["after_modifiers"]
