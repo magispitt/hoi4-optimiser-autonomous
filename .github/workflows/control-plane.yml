@@ -33,6 +33,12 @@ jobs:
             tools/test_verify_source_universe_zip.py \
             working/v090/source_provenance/test_source_universe_recovery.py
 
+      - name: Source-universe extraction and define cross-check (diagnostic only)
+        run: |
+          python working/v090/source_universe/verify_source_universe_extraction.py
+          PYTHONPATH=working/v090/source_universe python -B -m pytest -q -rs -p no:cacheprovider \
+            working/v090/source_universe/test_source_universe_extraction.py
+
       - name: Detect full seed import
         id: seed
         shell: bash

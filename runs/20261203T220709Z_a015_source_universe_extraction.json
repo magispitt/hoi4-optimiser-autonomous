@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-03T22:05:26Z",
+  "run_finished_at": "2026-12-03T22:07:09Z",
+  "starting_commit": "f4a3861b5405b020172c412c02f51af54c5a76e2",
+  "precommit_head": "f4a3861b5405b020172c412c02f51af54c5a76e2",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    ".github/workflows/control-plane.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "OPEN_ISSUES.json",
+    "runs/20261203T220709Z_a015_source_universe_extraction.json",
+    "working/v090/source_universe/EXTRACTION_HASHES.json",
+    "working/v090/source_universe/README.md",
+    "working/v090/source_universe/additive_shared/src/hoi4_shared_context/factory_efficiency_source_resolver.py",
+    "working/v090/source_universe/catalogs/FACTORY_EFFICIENCY_SOURCE_DEFINES.json",
+    "working/v090/source_universe/catalogs/SOURCE_COVERAGE_RECEIPT.json",
+    "working/v090/source_universe/test_source_universe_extraction.py",
+    "working/v090/source_universe/verify_source_universe_extraction.py"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "topic": "A015: Chat 3 factory-efficiency source resolver as fail-closed diagnostics",
+  "tests": [
+    {
+      "name": "pytest working/v090/source_universe/test_source_universe_extraction.py (11 passed; includes the package's own 23 tests: 22 pass, 1 skip)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "package test_pinned_source_bytes: input /mnt/data/HOI4 basic information.zip absent",
+      "status": "SKIP",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "verify_source_universe_extraction.py; validate_control_plane.py; verify_source_universe_zip.py; recovery gate regressions (14 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "f4a3861b5405b020172c412c02f51af54c5a76e2",
+    "status": "PASS",
+    "details": "HOI4 repository validation and HOI4 approximation tools success"
+  },
+  "evidence_used": [
+    "evidence/recovered_artifacts/CHAT3_HOI4_1_19_2_FACTORY_SOURCE_UNIVERSE_NOT_RELEASE.zip (read-only)",
+    "baseline/v089/project/HOI4 basic information.zip (read-only)"
+  ],
+  "next_action": "Check this commit's exact-SHA CI, then tasks[77].",
+  "notes": "Diagnostics only; nothing imported into workspace owners; v0.90 primary blocker stays UNRESOLVED. All 3 defines agree with 00_defines.lua; define units are not checked. Added a repository-validation CI step so the cross-check runs in CI. Queue cursor 76 -> 77. Owner reorder request left for the planner.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZW1V5YRmTNL83xmHLon",
+    "scheduled_for": "2026-12-03T22:00:00Z",
+    "started_at": "2026-12-03T22:05:26Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-03/session_015GHZW1V5YRmTNL83xmHLon.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-03/session_015GHZW1V5YRmTNL83xmHLon.end.json"
+  }
+}

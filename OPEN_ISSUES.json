@@ -23,7 +23,7 @@
     },
     {
       "id": "SEED-MISSING-CHAT3-SOURCE-UNIVERSE",
-      "next": "Exact bytes recovered and byte-verified (evidence/recovered_artifacts/CHAT3_HOI4_1_19_2_FACTORY_SOURCE_UNIVERSE_NOT_RELEASE.zip, sha256 b8e2ac34...cebd, 19/19). Recovery gate is in CI (A014: tools/verify_source_universe_zip.py in HOI4 repository validation; ZIP sha256 and unmodified member verifier; integrity only). Next: integrate resolver/catalogues through fail-closed, regression-tested tasks; never treat catalogue contents as activation or applicability proof.",
+      "next": "Exact bytes recovered and byte-verified (evidence/recovered_artifacts/CHAT3_HOI4_1_19_2_FACTORY_SOURCE_UNIVERSE_NOT_RELEASE.zip, sha256 b8e2ac34...cebd, 19/19). Recovery gate is in CI (A014: tools/verify_source_universe_zip.py in HOI4 repository validation; ZIP sha256 and unmodified member verifier; integrity only). Next: integrate resolver/catalogues through fail-closed, regression-tested tasks; never treat catalogue contents as activation or applicability proof. A015: resolver, defines catalogue and coverage receipt extracted byte-identically to working/v090/source_universe/ (diagnostics only, not imported by workspace owners); the 3 catalogue defines agree with 00_defines.lua; package tests 22 pass, 1 SKIP (test_pinned_source_bytes: /mnt/data input absent). Remaining catalogues stay in the ZIP; the v0.90 primary blocker stays UNRESOLVED.",
       "owner": "Packaging",
       "status": "BYTES_RECOVERED_INTEGRATION_PENDING",
       "summary": "Latest Chat 3 source-universe diagnostic ZIP bytes were not attached when the master seed was built."
