@@ -45,6 +45,7 @@ WEIGHTS = {
     "test_land_force_design.py": 17,
     "test_land_stat_check.py": 2,
     "test_law_path.py": 8,
+    "test_law_pp_check.py": 3,
     "test_naval_matchup.py": 41,
     "test_objective.py": 27,
     "test_opening_plan.py": 9,

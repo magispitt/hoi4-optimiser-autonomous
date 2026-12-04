@@ -1,0 +1,62 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-04T06:05:08Z",
+ "run_finished_at": "2026-12-04T06:30:47Z",
+ "starting_commit": "2627e234d893f41d124e9b724911f7618b3ef6fd",
+ "precommit_head": "af665668f17ede32e3bb08c4130aa3d29849fac9",
+ "topic": "X090: law path trust fix 1/3, political power tick check against source and frozen evidence",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261204T063047Z_x090_law_pp_check.json",
+  "tools/approx/README.md",
+  "tools/approx/__main__.py",
+  "tools/approx/law_pp_check.py",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_law_pp_check.py"
+ ],
+ "tests": [
+  {
+   "name": "tools.approx.law_pp_check (verdict CONTRADICTED: observed 1.16, model 2.0)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_law_pp_check, test_law_path, test_front_door, test_ci_workflow, test_examples (94 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_law_pp_check, test_front_door, test_ci_workflow re-run on the final tree; validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of the approximation test suite, smoke and acceptance jobs",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "af665668f17ede32e3bb08c4130aa3d29849fac9",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools (all jobs) success"
+ },
+ "evidence_used": [
+  "baseline/v089/project/HOI4 basic information.zip (read-only)",
+  "workspace/campaign/reference V085, V087 three-point and V087 plus25 acceptance receipts (read-only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI (repository validation and approximation tools), then tasks[83].",
+ "notes": "PLANNING_APPROXIMATION only. law_path mechanics unchanged and EXPERIMENTAL. Net change 1.16 across one date change vs modelled 2.0; cause not identified, spending not attested either way, tick period UNRESOLVED. Queue cursor 82 -> 83.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZVywnqRPE6xT5JQGaVp",
+  "scheduled_for": "2026-12-04T06:00:00Z",
+  "started_at": "2026-12-04T06:05:08Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-04/session_015GHZVywnqRPE6xT5JQGaVp.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-04/session_015GHZVywnqRPE6xT5JQGaVp.end.json"
+ }
+}
