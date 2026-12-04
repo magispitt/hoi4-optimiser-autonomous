@@ -465,7 +465,8 @@ An unknown hull fails closed with exit 2. Full-data enumeration is never run in 
 ```
 python -m tools.approx.tank_designs --tag <TAG> --date 1938.1.1 \
     [--role armor|td|spg|spaa|flame|amphibious|light|medium|heavy|super_heavy|modern|land_cruiser] \
-    [--chassis-class medium ...] [--objective soft_attack_per_ic|breakthrough_per_ic|hard_attack_per_ic|armor|STAT[/ic]] \
+    [--enemy TAG] [--combat-candidates 12] [--combat-runs 20] [--seed 1] [--terrain plains forest] \
+    [--chassis-class medium ...] [--objective combat|soft_attack_per_ic|breakthrough_per_ic|hard_attack_per_ic|armor|STAT[/ic]] \
     [--top 5] [--limit 300] [--upgrades] [--research-targets ID ...] [--assume-technologies ID ...] \
     [--dlc "No Step Back" ...] [--format json|text]
 ```
@@ -475,7 +476,21 @@ This follows the same steps as `air_designs`, using the Land Designer v0.14 brid
 1. It takes the technology set at the date from `tech_at_date`, plus any `--assume-technologies` (`APPROXIMATED`, user-asserted).
 2. It lists the chassis that the certified generator's own availability rule admits for that technology and DLC set. A later technology set never offers fewer chassis.
 3. For each available chassis (filtered by `--chassis-class`, or by a class given as `--role`), it runs the designer's bounded exhaustive generation (`--limit` legal designs per chassis). It then applies the designer's safe-default Pareto pruning over all generated designs.
-4. It ranks the Pareto designs by a named objective (default `soft_attack_per_ic`) and lists the top N.
+4. It ranks the Pareto designs and lists the top N. The default objective is `combat` (R003, below). A single-stat objective such as `soft_attack_per_ic` is an explicit option.
+
+### Combat ranking of tanks (default, R003)
+
+Each candidate tank is placed, unchanged, in the same **reference armoured division** and fought with the R001 metric and matchup path (certified designer, Designer Combat Adapter and Land Combat Simulator, all unmodified).
+
+- **Reference template (`APPROXIMATED`, printed):** 6 battalions of the line sub-unit that needs the design's archetype, plus 4 motorized (infantry when motorized is not legal at the date), no support companies.
+- **Opponents:** with `--enemy TAG`, the `enemy_force` estimate for that tag; otherwise the bundled generic reference templates the same tag can field. Equal total equipment IC; your division count is rounded down.
+- **Metric:** `win_rate + exchange`, averaged over opponents, terrains, attack and defence. The metric, opponents, runs and seed are printed.
+- **Search:** the generator stops at `--limit` in module-id order, so a truncated search is merged with one sub-search per available main armament (at most 24, 40 designs per chassis each). Other slots can still be covered only by the generated prefix.
+- **Screening:** at most 200 distinct-stat designs are fought once in the expected-value engine; the best `--combat-candidates` (plus the naive `soft_attack_per_ic` top) are ranked with the stochastic engine.
+- **No fallback:** designs with no line sub-unit (for example super-heavy) are listed as not fought. If none can be fought, the ranking is empty and `UNRESOLVED`; no single-stat ranking is substituted.
+- **Known limitations:** one template composition; reliability, fuel and resource costs are not modelled, nor are the items R001 lists. Scores against the generic opponents can be low for every design, so compare them with each other, not with 1.0. Technology sets with only one weak gun give little to choose between. No usefulness acceptance suite (R002) covers tanks yet.
+
+`land_force_design`, `production_table`, `production_plan` and other callers of the library function `designs_for` **still rank tanks by a single stat**.
 
 A class role such as `--role medium` means the `armor` role on that chassis class. `td`, `spg`, `spaa`, `flame` and `amphibious` are the designer's own role aliases.
 
@@ -574,7 +589,7 @@ This is the single country-general Land entry point. It combines `tech_at_date` 
 
 1. **Technologies assumed:** the `tech_at_date` set at the date plus any `--assume-technologies`, the date assumption, and the research plan used (targets, slots, heuristic, speed; none when no targets are given).
 2. **Best tank designs per tank role:** `tank_designs.designs_for` for each role, unchanged. The default roles are the chassis classes light, medium and heavy. The `td`, `spg` and other designer roles are accepted, but their per-chassis limit counts legal designs only, so a role with few legal designs can search for a long time. Keep `--tank-limit` small for them.
-3. **Best division templates per division role:** for each role at the target width, ranked by default by the `combat` objective described above (R001); a single-stat `--objective`/`--division-objective` uses `division_designs.designs_for` unchanged. Tanks are still ranked by a single stat (combat evaluation of tanks is queued as R003). `force_for_date`, `enemy_force`, `vs_enemy` and `branch_compare` still use the soft-attack-per-IC ranking unless given an objective.
+3. **Best division templates per division role:** for each role at the target width, ranked by default by the `combat` objective described above (R001); a single-stat `--objective`/`--division-objective` uses `division_designs.designs_for` unchanged. Tanks are still ranked by a single stat (`tank_designs` itself ranks by combat since R003, but this report does not yet use it). `force_for_date`, `enemy_force`, `vs_enemy` and `branch_compare` still use the soft-attack-per-IC ranking unless given an objective.
 4. **Unresolved / approximated (aggregated):** every `UNRESOLVED` and `APPROXIMATED` item from every section. Each item lists the sections it came from, and duplicates are merged.
 
 The value tags are the source tools' own tags. Design and template stats are the certified Land Designer v0.14's exact outputs (`SOURCE_DERIVED`). They are **EXPERIMENTAL**, because the Land golden corpus is unrecoverable. Availability at the date, search bounds, candidate pools and objectives are `APPROXIMATED`. The tank designs are **not** inserted into the armor division templates, and the report lists this as `UNRESOLVED`. Doctrines, ideas, MIO and design-company bonuses are also not applied. The same DLC set (default No Step Back) is used for both tanks and divisions. There are no per-tag defaults. An unknown tank or division role, or an unknown research target, fails closed with exit 2. CI runs only a bounded smoke search.

@@ -136,8 +136,11 @@ def _parse_count_template(data):
     return str(data.get("name") or "count template"), dict(line), list(support)
 
 
-def build_count_template(mod, compiled_catalogs, data, technologies):
-    """Count template -> (DivisionTemplate or None, equipment resolutions, unresolved items)."""
+def build_count_template(mod, compiled_catalogs, data, technologies, profiles=None):
+    """Count template -> (DivisionTemplate or None, equipment resolutions, unresolved items).
+
+    ``profiles`` {requirement: EquipmentProfile} supplies designed equipment (e.g. a tank design, R003) in place of
+    the by-date variant; the default resolves everything by date."""
     bcat, rules, full = compiled_catalogs
     name, line, support = _parse_count_template(data)
     unlocked, conditional = unlocked_equipment(technologies, full)
@@ -152,7 +155,10 @@ def build_count_template(mod, compiled_catalogs, data, technologies):
             raise DivisionEvalError(f"sub-unit {sub!r} is UNRESOLVED: not a sub-unit in the compiled game data")
         assigns, ok = [], True
         for req in sorted(b.need_map):
-            prof, note = resolve_equipment(req, unlocked, bcat.equipment)
+            if profiles and req in profiles:
+                prof, note = profiles[req], "designed equipment supplied by the caller"
+            else:
+                prof, note = resolve_equipment(req, unlocked, bcat.equipment)
             resolutions.append({"sub_unit": sub, "requirement": req,
                                 "equipment": tagged(prof.id if prof else None,
                                                     "APPROXIMATED" if prof else "UNRESOLVED", note)})

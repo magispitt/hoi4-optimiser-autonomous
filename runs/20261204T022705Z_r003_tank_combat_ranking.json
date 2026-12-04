@@ -1,0 +1,73 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-04T02:05:13Z",
+  "run_finished_at": "2026-12-04T02:27:05Z",
+  "starting_commit": "99796bece55483b7ca1e518b27ca4384c8900c99",
+  "precommit_head": "99796bece55483b7ca1e518b27ca4384c8900c99",
+  "topic": "R003: tank designs ranked by simulated combat inside a reference armoured division",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261204T022705Z_r003_tank_combat_ranking.json",
+    "tools/approx/README.md",
+    "tools/approx/division_eval.py",
+    "tools/approx/tank_combat.py",
+    "tools/approx/tank_designs.py",
+    "tools/approx/tests/ci_shard.py",
+    "tools/approx/tests/test_tank_combat.py"
+  ],
+  "tests": [
+    {
+      "name": "pytest test_tank_combat, test_tank_designs, test_division_eval, test_front_door, test_ci_workflow, test_land_force_design, test_division_combat (100 passed, 1 failed: a trial edit to the protected CI smoke command; edit reverted)",
+      "status": "FAIL",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "superseded by the test_ci_workflow reruns below"
+    },
+    {
+      "name": "pytest test_ci_workflow, test_examples, test_design_techs, test_production_table, test_front_door (92 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "pytest test_tank_combat, test_ci_workflow (15 passed, final tree)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "tools.approx.examples --check (final tree)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "tank_designs CI smoke command, unchanged (87 s)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "full approximation test suite, other workflow smoke steps and acceptance jobs",
+      "status": "NOT_RUN",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "99796bece55483b7ca1e518b27ca4384c8900c99",
+    "status": "PASS",
+    "details": "HOI4 repository validation and HOI4 approximation tools success"
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (read-only)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Check this commit's exact-SHA CI (repository validation and approximation tools), then tasks[79] (R004).",
+  "notes": "PLANNING_APPROXIMATION only; certified designer, adapter and simulator unmodified. Combat is the tank_designs CLI/build_report default; designs_for (land_force_design, production tools) still ranks by a single stat. A truncated search is merged with one sub-search per main armament; other slots remain prefix-bounded. Against the generic opponents combat scores are low for every tank design (about 0.35-0.41 of 2 in local probes). No acceptance suite covers tanks. Queue cursor 78 -> 79.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVzGoLM6LpRxVrCWSJ6",
+    "scheduled_for": "2026-12-04T02:00:00Z",
+    "started_at": "2026-12-04T02:05:13Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-04/session_015GHZVzGoLM6LpRxVrCWSJ6.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-04/session_015GHZVzGoLM6LpRxVrCWSJ6.end.json"
+  }
+}

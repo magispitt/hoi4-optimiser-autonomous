@@ -9,7 +9,10 @@ Pipeline:
      ``lossless`` blocks): for every chassis the designer makes available in the context, bounded
      exhaustive generation (``--limit`` legal designs per chassis, upgrades at level 0 unless
      ``--upgrades``), then the designer's own safe-default Pareto pruning over all generated designs;
-  3. the Pareto designs ranked by a named objective, top N listed.
+  3. the Pareto designs ranked, top N listed. The default objective is ``combat`` (R003,
+     ``tools.approx.tank_combat``): each candidate is fought inside a reference armoured division by R001's metric
+     against ``--enemy``'s estimated templates or the printed reference set. Single-stat objectives are explicit
+     options; the library function ``designs_for`` (used by other tools) still ranks by a single stat.
 
 Value tags:
   * design stats and resources are the designer's exact outputs (SOURCE_DERIVED: certified Land
@@ -32,7 +35,8 @@ evidence or audits, and is never exactness evidence. Nothing here is specific to
 
 CLI:  python -m tools.approx.tank_designs --tag <TAG> --date <YYYY.M.D>
           [--role armor|td|spg|spaa|flame|amphibious|light|medium|heavy|super_heavy|modern]
-          [--chassis-class CLASS ...] [--objective soft_attack_per_ic|breakthrough_per_ic|armor|STAT[/ic]]
+          [--chassis-class CLASS ...] [--objective combat|soft_attack_per_ic|breakthrough_per_ic|armor|STAT[/ic]]
+          [--enemy TAG] [--combat-candidates N] [--combat-runs N] [--seed N] [--terrain NAME ...]
           [--top N] [--limit K] [--upgrades] [--research-targets ID ...] [--priority-file F]
           [--assume-technologies ID ...] [--dlc NAME ...] [--start 1936.1.1] [--format json|text]
 """
@@ -49,7 +53,12 @@ SCHEMA = "tank_designs/1"
 DEFAULT_DLCS = ("No Step Back",)
 DEFAULT_LIMIT = 300
 DEFAULT_TOP = 5
-DEFAULT_OBJECTIVE = "soft_attack_per_ic"
+DEFAULT_OBJECTIVE = "soft_attack_per_ic"  # designs_for default (library callers); the CLI/build_report default is combat
+COMBAT_OBJECTIVE = "combat"  # R003: build_report/CLI default
+ALL_ROWS = 10 ** 9
+MAIN_ARMAMENT_SLOT = "main_armament_slot"
+MAX_ARMAMENT_POOLS = 24  # combat objective: bound on the one-main-armament sub-searches
+ARMAMENT_POOL_LIMIT = 40  # and on the legal designs generated per chassis in each
 NAMED_OBJECTIVES = {
     "soft_attack_per_ic": ("soft_attack", True),
     "breakthrough_per_ic": ("breakthrough", True),
@@ -127,8 +136,10 @@ def available_chassis(technologies, dlcs=DEFAULT_DLCS, land=None):
 
 
 def designs_for(technologies, role="armor", classes=None, dlcs=DEFAULT_DLCS, objective=None, top=DEFAULT_TOP,
-                limit=DEFAULT_LIMIT, upgrades=False, land=None):
-    """Run the bridged designer. Returns the 'designs' section of the report."""
+                limit=DEFAULT_LIMIT, upgrades=False, land=None, main_armament=None):
+    """Run the bridged designer. Returns the 'designs' section of the report.
+
+    ``main_armament`` restricts the main armament slot to one module (the designer's own slot allowlist)."""
     if not isinstance(limit, int) or isinstance(limit, bool) or limit < 1 or \
             not isinstance(top, int) or isinstance(top, bool) or top < 1:
         raise TankDesignsError("--limit and --top must be positive integers")
@@ -148,8 +159,9 @@ def designs_for(technologies, role="armor", classes=None, dlcs=DEFAULT_DLCS, obj
 
     def rows_iter():
         for cid in searched:
-            req = mod.TankGenerationRequest.from_dict({"chassis_ids": [cid], "role": drole,
-                                                       "include_upgrades": bool(upgrades), "max_designs": limit})
+            req = mod.TankGenerationRequest(
+                chassis_ids=(cid,), role=drole, include_upgrades=bool(upgrades), max_designs=limit,
+                slot_module_allowlists=((MAIN_ARMAMENT_SLOT, (main_armament,)),) if main_armament else ())
             gs = mod.TankGenerationStats()
             yield from gen.iter_designs(ctx, req, stats=gs)
             per_chassis[cid] = gs.to_dict()["legal_emitted"]
@@ -206,8 +218,81 @@ def designs_for(technologies, role="armor", classes=None, dlcs=DEFAULT_DLCS, obj
     }
 
 
+def combat_pool(technologies, role, classes, dlcs, limit, upgrades, land):
+    """Candidate section for the combat objective: the whole-search Pareto set merged with the Pareto set of one
+    sub-search per main armament. The generator stops at ``limit`` in module-id order, so the whole-search prefix
+    alone can hold a single gun."""
+    def run(cap, gun=None):
+        return designs_for(technologies, role, classes, dlcs, None, ALL_ROWS, cap, upgrades, land, gun)
+    sec = run(limit)
+    mod, _, full = land
+    catalog = mod.TankCatalog.from_compiled(full)
+    categories = {c for cid in sec["searched_chassis"] for s in catalog.chassis[cid].module_slots
+                  if s.id == MAIN_ARMAMENT_SLOT for c in s.allowed_categories}
+    ctx = make_context(mod, technologies, dlcs)
+    gen = mod.TankExhaustiveGenerator(catalog)
+    guns = sorted(m.id for c in categories for m in catalog.modules_by_category.get(c, ())
+                  if gen._module_available(m, ctx))  # the certified generator's own rule, unmodified
+    rows = {r["design_id"]: r for r in sec["designs"]}
+    searched, stopped = guns[:MAX_ARMAMENT_POOLS] if sec["search_bounds"]["value"]["stopped_by_limit"] else [], []
+    for gun in searched:
+        part = run(min(limit, ARMAMENT_POOL_LIMIT), gun)
+        if part["search_bounds"]["value"]["stopped_by_limit"]:
+            stopped.append(gun)
+        for r in part["designs"]:
+            rows.setdefault(r["design_id"], r)
+    merged = [rows[k] for k in sorted(rows)]
+    bounds = tagged({**sec["search_bounds"]["value"], "available_main_armaments": guns,
+                     "main_armament_pools": searched, "main_armament_pool_cap": MAX_ARMAMENT_POOLS,
+                     "main_armament_pool_design_limit": min(limit, ARMAMENT_POOL_LIMIT),
+                     "main_armament_pools_stopped_by_limit": stopped}, "APPROXIMATED")
+    unresolved = [u for u in sec["unresolved"] if not (merged and str(u["value"]).startswith("no buildable"))]
+    return {**sec, "designs": merged, "pareto_size": len(merged), "search_bounds": bounds, "unresolved": unresolved}
+
+
+def combat_section(zf, tag, date, technologies, role, classes, dlcs, top, limit, upgrades, land, enemy=None,
+                   start="1936.1.1", assume=(), combat_options=None):
+    """The whole Pareto set ranked by simulated combat inside a reference armoured division (R003)."""
+    from tools.approx import division_combat as dc
+    from tools.approx import tank_combat as tc
+    if not isinstance(top, int) or isinstance(top, bool) or top < 1:
+        raise TankDesignsError("--limit and --top must be positive integers")
+    sec = combat_pool(technologies, role, classes, dlcs, limit, upgrades, land)
+    rows, ranked, info = sec["designs"], [], None
+    unresolved = list(sec["unresolved"])
+    if rows:
+        try:
+            # opponents come from the same call division_designs uses: the enemy estimate, or the reference set
+            opponents, oinfo = (dc.enemy_opponents(zf, enemy, date, assume=assume, start=start, land=land) if enemy
+                                else dc.reference_opponents(technologies, dlcs, "date", land))
+            ranked, info = tc.rank(rows, technologies, opponents, oinfo, dlcs=dlcs, land=land,
+                                   **(combat_options or {}))
+        except dc.CombatRankError as exc:
+            raise TankDesignsError(str(exc)) from exc
+        c = info["value"]
+        if c["skipped"]:
+            unresolved.append(tagged(f"designs not fought: {c['skipped']}", "UNRESOLVED"))
+        if not ranked:
+            unresolved.append(tagged("no design could be fought in a reference armoured division; combat ranking "
+                                     "empty (no single-stat substitute)", "UNRESOLVED"))
+        elif c["candidates_simulated"] < len(rows):
+            unresolved.append(tagged(f"combat ranking covers {c['candidates_simulated']} of {len(rows)} Pareto "
+                                     f"designs (chosen by an expected-value screening of {c['screened']})",
+                                     "APPROXIMATED"))
+        unresolved += [tagged(f"combat ranking does not model {x}", "UNRESOLVED") for x in c["not_modelled"]]
+    listed = ranked[:top]
+    for r in listed:
+        r["objective"] = tagged(r["combat"]["score"], "APPROXIMATED", "simulated combat score (see combat.metric)")
+        r["stats_tag"] = "SOURCE_DERIVED"
+    return {**sec, "designs": listed, "combat": info, "unresolved": unresolved,
+            "objective": tagged({"stat": COMBAT_OBJECTIVE, "per_ic": False,
+                                 "order": "combat score desc, division equipment_ic asc, design_id"},
+                                "APPROXIMATED", "simulated combat of a reference armoured division")}
+
+
 def build_report(zf, tag, date, role="armor", classes=None, objective=None, top=DEFAULT_TOP, limit=DEFAULT_LIMIT,
-                 upgrades=False, targets=(), assume=(), dlcs=DEFAULT_DLCS, start="1936.1.1"):
+                 upgrades=False, targets=(), assume=(), dlcs=DEFAULT_DLCS, start="1936.1.1", enemy=None,
+                 combat_options=None):
     from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
     land = _land()
     parse_role(role, land[0])  # fail before the technology schedule
@@ -217,7 +302,14 @@ def build_report(zf, tag, date, role="armor", classes=None, objective=None, top=
         raise TankDesignsError(str(exc)) from exc
     techs = list(tr["technologies"]["value"])
     assumed = [t for t in dict.fromkeys(assume) if t not in techs]
-    sec = designs_for(techs + assumed, role, classes, dlcs, objective, top, limit, upgrades, land)
+    objective = objective or COMBAT_OBJECTIVE
+    if objective == COMBAT_OBJECTIVE:
+        sec = combat_section(zf, tr["tag"], date, techs + assumed, role, classes, dlcs, top, limit, upgrades, land,
+                             enemy, start, assume, combat_options)
+    elif enemy:
+        raise TankDesignsError("--enemy applies only to --objective combat")
+    else:
+        sec = designs_for(techs + assumed, role, classes, dlcs, objective, top, limit, upgrades, land)
     return {
         "schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
         "tag": tr["tag"], "date": date,
@@ -243,9 +335,18 @@ def render_text(rep):
          f"/chassis (stopped: {b['stopped_by_limit']}); upgrades {b['upgrades']}; Pareto {rep['pareto_size']}",
          f"  objective [APPROXIMATED]: {o['stat']}{'/ic' if o['per_ic'] else ''}",
          f"  {rep['designer']['golden_status']}"]
+    if rep.get("combat"):
+        from tools.approx.division_designs import combat_lines
+        ref = rep["combat"]["value"]["reference_template"]
+        L.append(f"  reference armoured division [APPROXIMATED]: {ref['tank_battalions']} tank + "
+                 f"{ref['companion_battalions']} {ref['companion']} battalions, no support")
+        L += combat_lines(rep["combat"])
     for i, r in enumerate(rep["designs"], 1):
         mods = {m["slot"]: m["module"] for m in r["design"]["modules"] if m["module"] != "empty"}
-        L.append(f"  {i}. {r['chassis_id']} {mods} objective={r['objective']['value']} "
+        x = r.get("combat")
+        note = (f"win={x['mean_win_rate']:.3f} exchange={x['mean_exchange']:.3f} "
+                f"division={r['division']['line']} " if x else "")
+        L.append(f"  {i}. {r['chassis_id']} {mods} objective={r['objective']['value']} {note}"
                  f"IC={r['build_cost_ic']} res={r['resources']} [stats SOURCE_DERIVED]")
     for u in rep["unresolved"]:
         L.append(f"  [{u['status']}] {u['value']}")
@@ -259,7 +360,9 @@ def main(argv=None):
     ap.add_argument("--role", default="armor", help="armor|td|spg|spaa|flame|amphibious or a chassis class")
     ap.add_argument("--chassis-class", nargs="*", default=None)
     ap.add_argument("--objective", default=None,
-                    help=f"{'|'.join(NAMED_OBJECTIVES)} or STAT with optional /ic suffix")
+                    help=f"combat (default) | {'|'.join(NAMED_OBJECTIVES)} or STAT with optional /ic suffix")
+    from tools.approx.division_designs import add_combat_arguments, combat_options
+    add_combat_arguments(ap)
     ap.add_argument("--top", type=int, default=DEFAULT_TOP)
     ap.add_argument("--limit", type=int, default=DEFAULT_LIMIT, help="legal designs generated per chassis")
     ap.add_argument("--upgrades", action="store_true", help="search every design-upgrade level")
@@ -280,7 +383,8 @@ def main(argv=None):
         dlcs = DEFAULT_DLCS if a.dlc is None else tuple(a.dlc)
         with open_pinned(a.zip) as zf:
             rep = build_report(zf, a.tag, a.date, a.role, a.chassis_class, a.objective, a.top, a.limit,
-                               a.upgrades, targets, a.assume_technologies, dlcs, a.start)
+                               a.upgrades, targets, a.assume_technologies, dlcs, a.start, a.enemy,
+                               combat_options(a))
     except (TankDesignsError, DesignerBridgeError, TechAtDateError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED",
                           "tag": "UNRESOLVED", "error": str(exc)}))
