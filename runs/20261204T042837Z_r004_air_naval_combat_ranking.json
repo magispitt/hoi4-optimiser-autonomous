@@ -1,0 +1,86 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-04T04:05:11Z",
+ "run_finished_at": "2026-12-04T04:28:37Z",
+ "starting_commit": "865dd6064303e3df89fdc1d941ad1179339c5099",
+ "precommit_head": "865dd6064303e3df89fdc1d941ad1179339c5099",
+ "topic": "R004: air and naval designs ranked by simulated engagements",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261204T042837Z_r004_air_naval_combat_ranking.json",
+  "tools/approx/README.md",
+  "tools/approx/air_designs.py",
+  "tools/approx/air_matchup.py",
+  "tools/approx/air_naval_combat.py",
+  "tools/approx/force_for_date.py",
+  "tools/approx/ship_designs.py",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_air_naval_combat.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_air_naval_combat (6 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_air_designs, test_ship_designs, test_air_matchup, test_naval_matchup, test_force_for_date, test_front_door, test_production_table, test_branch_compare, test_examples (147 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "run before force_for_date.py was edited to pass the single-stat objective explicitly; see the final-tree checks"
+  },
+  {
+   "name": "tools.approx.examples --check before the force_for_date.py edit (EXAMPLES_DIFFER)",
+   "status": "FAIL",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "force_for_date was still using the new combat default; fixed, then rerun"
+  },
+  {
+   "name": "tools.approx.examples --check (EXAMPLES_OK, final tree)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_force_for_date -k sections_equal_component (1 passed, final tree)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_ci_workflow (8 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "air_designs and ship_designs CI smoke commands, workflow arguments (air --limit 100, ship --limit 50), final tree",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of the approximation test suite, test_force_for_date and test_branch_compare in full on the final tree, other smoke steps and acceptance jobs",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "865dd6064303e3df89fdc1d941ad1179339c5099",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools success"
+ },
+ "evidence_used": [
+  "baseline/v089/project/HOI4 basic information.zip (read-only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI (repository validation and approximation tools), then tasks[80].",
+ "notes": "PLANNING_APPROXIMATION only; certified designers, adapter and simulators unmodified. Combat is the air_designs/ship_designs CLI/build_report default; designs_for and the other callers keep single-stat ranking. cas and naval-bomber missions have no combat kernel and are UNRESOLVED under the default. Regression cases: fixed technology sets where the combat top beats the single-stat top both on the reference set and head to head (fighter; destroyer with 4 screened candidates). The CI-smoke destroyer case has the same design as both tops. Naval ranking fights at most --combat-candidates (8) designs because the simulator takes about 2 s per battle. Queue cursor 79 -> 80.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZW2JQrvzas7sHRN8drZ",
+  "scheduled_for": "2026-12-04T04:00:00Z",
+  "started_at": "2026-12-04T04:05:11Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-04/session_015GHZW2JQrvzas7sHRN8drZ.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-04/session_015GHZW2JQrvzas7sHRN8drZ.end.json"
+ }
+}

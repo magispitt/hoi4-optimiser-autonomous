@@ -14,6 +14,7 @@ DEFAULT_WEIGHT = 10
 WEIGHTS = {
     "test_air_designs.py": 13,
     "test_air_matchup.py": 5,
+    "test_air_naval_combat.py": 75,
     "test_air_stat_check.py": 1,
     "test_cache.py": 38,
     "test_branch_compare.py": 90,

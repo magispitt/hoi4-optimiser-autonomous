@@ -246,9 +246,9 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                                        tank_limit=p["tank_limit"], division_limit=p["division_limit"],
                                        max_support=p["max_support"], targets=list(targets), assume=list(design_assume))
         # 4. air / 5. navy
-        sec["air"] = {m: ad.build_report(zf, tag, war_date, m, top=p["top"], limit=p["air_limit"],
+        sec["air"] = {m: ad.build_report(zf, tag, war_date, m, ad.MISSIONS[m][2], top=p["top"], limit=p["air_limit"],
                                          targets=list(targets), assume=list(design_assume)) for m in p["air_missions"]}
-        sec["navy"] = {h: sd.build_report(zf, tag, war_date, h, top=p["top"], limit=p["ship_limit"],
+        sec["navy"] = {h: sd.build_report(zf, tag, war_date, h, sd.HULLS[h][2], top=p["top"], limit=p["ship_limit"],
                                           max_hulls=p["max_hulls"], targets=list(targets), assume=list(design_assume))
                        for h in p["ship_hulls"]}
         # 6. production

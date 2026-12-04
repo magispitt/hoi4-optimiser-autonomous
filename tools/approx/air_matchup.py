@@ -175,7 +175,7 @@ def build_report(zf, tag, enemy, date, mission="air_superiority", designer_missi
     sides = {}
     for label, t, asm in (("mine", tag, assume), ("enemy", enemy, enemy_assume)):
         try:
-            rep = ad.build_report(zf, t, date, designer_mission, objective, rank, limit, (), asm, dlcs, start)
+            rep = ad.build_report(zf, t, date, designer_mission, objective or ad.MISSIONS[designer_mission][2], rank, limit, (), asm, dlcs, start)
         except ad.AirDesignsError as exc:
             raise AirMatchupError(f"{label} ({t}): {exc}") from exc
         row = _pick(rep, rank, f"{label} ({t})")

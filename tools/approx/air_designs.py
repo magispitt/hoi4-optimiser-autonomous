@@ -60,6 +60,59 @@ def parse_objective(obj, mission):
     return (stat[:-3] if per_ic else stat), per_ic
 
 
+COMBAT_OBJECTIVE = "combat"  # R004: build_report/CLI default; designs_for keeps the single-stat default
+
+
+def opposing_technologies(zf, enemy, date, start):
+    from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
+    try:
+        tr = tech_report(zf, enemy, date, (), start)
+    except TechAtDateError as exc:
+        raise AirDesignsError(f"--enemy ({enemy}): {exc}") from exc
+    return tr["tag"], list(tr["technologies"]["value"])
+
+
+def combat_section(mission, technologies, dlcs, top, limit, enemy=None, enemy_techs=None):
+    """The whole Pareto set ranked by simulated equal-IC air combat (R004). No single-stat ranking is substituted."""
+    from tools.approx import air_matchup as am
+    from tools.approx import air_naval_combat as anc
+    sec = designs_for(mission, technologies, dlcs, None, anc.ALL, limit)
+    rows, info, rejected, why = None, None, [], None
+    if mission not in am.DESIGNER_MISSIONS:
+        why = (f"combat ranking covers {list(am.DESIGNER_MISSIONS)} only (certified fighter kernel); name a stat "
+               f"with --objective, for example {MISSIONS[mission][2]!r}")
+    else:
+        pool = sec["designs"]
+        if enemy is not None:
+            pool = designs_for(mission, enemy_techs, dlcs, None, anc.ALL, limit)["designs"]
+        rows, info, rejected = anc.air_combat_rank(sec["designs"], pool, MISSIONS[mission][2])
+        if not rows:
+            why = "no design could be fought (no candidate or no opposing design)"
+    unresolved = list(sec["unresolved"])
+    if why:
+        unresolved.append(tagged(why, "UNRESOLVED"))
+    if rejected:
+        unresolved.append(tagged(f"{len(rejected)} designs rejected by the matchup path (not ranked)", "UNRESOLVED"))
+    if info:
+        unresolved += [tagged(f"combat ranking does not model {x}", "UNRESOLVED") for x in info["value"]["not_modelled"]]
+        info["value"]["opposing_tag"] = enemy or "own design pool (mirror reference set)"
+    return {**sec, "designs": (rows or [])[:top], "combat": info, "unresolved": unresolved,
+            "objective": tagged({"stat": COMBAT_OBJECTIVE, "per_ic": False, "mission_view": sec["mission_view"],
+                                 "order": "combat score desc, build_cost_ic asc, design_id"}, "APPROXIMATED",
+                                "simulated equal-IC engagements")}
+
+
+def combat_lines(rep):
+    """Text lines for a combat-ranked report (shared with ship_designs)."""
+    if not rep.get("combat"):
+        return []
+    c = rep["combat"]["value"]
+    return [f"  combat [APPROXIMATED]: {c['metric']}; {c['candidates_simulated']} designs fought; opposing "
+            f"{c['opposing_tag']}, {len(c['reference_set'])} reference designs, {c['budget_ic_per_side']:.0f} IC/side",
+            f"  naive single-stat top score {c['naive_top']['score']}; combat top vs naive top "
+            f"{c['combat_top_vs_naive_top']}"]
+
+
 def objective_value(stats_dict, view, stat, per_ic):
     """Objective from the mission view when the design has it, else UNRESOLVED (None)."""
     ms = (stats_dict.get("mission_stats") or {}).get(view)
@@ -135,7 +188,7 @@ def designs_for(mission, technologies, dlcs=DEFAULT_DLCS, objective=None, top=DE
 
 
 def build_report(zf, tag, date, mission, objective=None, top=DEFAULT_TOP, limit=DEFAULT_LIMIT,
-                 targets=(), assume=(), dlcs=DEFAULT_DLCS, start="1936.1.1"):
+                 targets=(), assume=(), dlcs=DEFAULT_DLCS, start="1936.1.1", enemy=None):
     from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
     if mission not in MISSIONS:  # fail before the (slow) technology schedule
         designs_for(mission, (), dlcs)
@@ -145,7 +198,15 @@ def build_report(zf, tag, date, mission, objective=None, top=DEFAULT_TOP, limit=
         raise AirDesignsError(str(exc)) from exc
     techs = list(tr["technologies"]["value"])
     assumed = [t for t in dict.fromkeys(assume) if t not in techs]
-    sec = designs_for(mission, techs + assumed, dlcs, objective, top, limit)
+    if objective in (None, COMBAT_OBJECTIVE):
+        if not isinstance(limit, int) or limit < 1 or not isinstance(top, int) or top < 1:
+            raise AirDesignsError("--limit and --top must be positive integers")
+        enemy_tag, enemy_techs = opposing_technologies(zf, enemy, date, start) if enemy else (None, None)
+        sec = combat_section(mission, techs + assumed, dlcs, top, limit, enemy_tag, enemy_techs)
+    else:
+        if enemy is not None:
+            raise AirDesignsError("--enemy applies only to --objective combat")
+        sec = designs_for(mission, techs + assumed, dlcs, objective, top, limit)
     return {
         "schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
         "tag": tr["tag"], "date": date,
@@ -169,6 +230,7 @@ def render_text(rep):
          f"DLC {rep['enabled_dlcs']['value']}; limit {b['output_limit']} (stopped: {b['stopped_by_limit']}); "
          f"Pareto {rep['pareto_size']}",
          f"  objective [APPROXIMATED]: {o['stat']}{'/ic' if o['per_ic'] else ''} in {o['mission_view']} view"]
+    L += combat_lines(rep)
     for i, r in enumerate(rep["designs"], 1):
         L.append(f"  {i}. {r['design']['airframe_id']} {r['design']['modules']} objective={r['objective']['value']} "
                  f"IC={r['build_cost_ic']} [stats SOURCE_DERIVED]")
@@ -182,7 +244,8 @@ def main(argv=None):
     ap.add_argument("--tag", required=True)
     ap.add_argument("--date", required=True)
     ap.add_argument("--mission", required=True, help="fighter|cas|naval|heavy")
-    ap.add_argument("--objective", default=None, help="stat in the mission view, optional /ic suffix")
+    ap.add_argument("--objective", default=None, help="combat (default) or a stat in the mission view, optional /ic suffix")
+    ap.add_argument("--enemy", default=None, help="combat objective: fight this tag's designs at the date")
     ap.add_argument("--top", type=int, default=DEFAULT_TOP)
     ap.add_argument("--limit", type=int, default=DEFAULT_LIMIT)
     ap.add_argument("--research-targets", nargs="*", default=[])
@@ -202,7 +265,7 @@ def main(argv=None):
         dlcs = DEFAULT_DLCS if a.dlc is None else tuple(a.dlc)
         with open_pinned(a.zip) as zf:
             rep = build_report(zf, a.tag, a.date, a.mission, a.objective, a.top, a.limit, targets,
-                               a.assume_technologies, dlcs, a.start)
+                               a.assume_technologies, dlcs, a.start, a.enemy)
     except (AirDesignsError, DesignerBridgeError, TechAtDateError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED",
                           "tag": "UNRESOLVED", "error": str(exc)}))

@@ -70,6 +70,38 @@ def objective_value(s, stat, per_ic):
     return v
 
 
+COMBAT_OBJECTIVE = "combat"  # R004: build_report/CLI default; designs_for keeps the single-stat default
+
+
+def combat_section(hull, technologies, dlcs, top, limit, max_hulls, enemy=None, enemy_techs=None,
+                   candidates=None):
+    """Screened Pareto designs ranked by simulated equal-IC naval battles (R004). No single-stat substitution."""
+    from tools.approx import air_naval_combat as anc
+    sec = designs_for(hull, technologies, dlcs, None, anc.ALL, limit, max_hulls, keep_stat_result=True)
+    pool = sec["designs"]
+    if enemy is not None:
+        pool = designs_for(hull, enemy_techs, dlcs, None, anc.ALL, limit, max_hulls, keep_stat_result=True)["designs"]
+    cap = anc.DEFAULT_NAVAL_CANDIDATES if candidates is None else candidates
+    rows, info, rejected = anc.naval_combat_rank(sec["designs"], pool, HULLS[hull][2], cap)
+    unresolved = list(sec["unresolved"])
+    if not rows:
+        unresolved.append(tagged("no design could be ranked by combat (no candidate, no opposing design or no damage "
+                                 "dealt either way); name a stat with --objective", "UNRESOLVED"))
+    if rejected:
+        unresolved.append(tagged(f"{len(rejected)} designs rejected by the matchup path (not ranked)", "UNRESOLVED"))
+    if info:
+        c = info["value"]
+        c["opposing_tag"] = enemy or "own design pool (mirror reference set)"
+        if c["candidates_simulated"] < c["pareto_size"]:
+            unresolved.append(tagged(f"combat ranking covers {c['candidates_simulated']} of {c['pareto_size']} Pareto "
+                                     "designs (stat screen; --combat-candidates)", "APPROXIMATED"))
+        unresolved += [tagged(f"combat ranking does not model {x}", "UNRESOLVED") for x in c["not_modelled"]]
+    return {**sec, "designs": (rows or [])[:top], "combat": info, "unresolved": unresolved,
+            "objective": tagged({"stat": COMBAT_OBJECTIVE, "per_ic": False,
+                                 "order": "combat score desc, build_cost_ic asc, design_id"}, "APPROXIMATED",
+                                "simulated equal-IC engagements")}
+
+
 def family_hulls(ship, family, technologies, max_hulls):
     """Concrete hulls of the family unlocked by the technology set, newest (highest year) first."""
     from tools.approx.designer_bridge import load_compiled, ship_unlocks
@@ -164,7 +196,8 @@ def designs_for(hull, technologies, dlcs=DEFAULT_DLCS, objective=None, top=DEFAU
 
 
 def build_report(zf, tag, date, hull, objective=None, top=DEFAULT_TOP, limit=DEFAULT_LIMIT,
-                 max_hulls=DEFAULT_MAX_HULLS, targets=(), assume=(), dlcs=DEFAULT_DLCS, start="1936.1.1"):
+                 max_hulls=DEFAULT_MAX_HULLS, targets=(), assume=(), dlcs=DEFAULT_DLCS, start="1936.1.1",
+                 enemy=None, combat_candidates=None):
     from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
     if hull not in HULLS:
         raise ShipDesignsError(f"hull {hull!r} is UNRESOLVED: supported {sorted(HULLS)}")
@@ -174,7 +207,24 @@ def build_report(zf, tag, date, hull, objective=None, top=DEFAULT_TOP, limit=DEF
         raise ShipDesignsError(str(exc)) from exc
     techs = list(tr["technologies"]["value"])
     assumed = [t for t in dict.fromkeys(assume) if t not in techs]
-    sec = designs_for(hull, techs + assumed, dlcs, objective, top, limit, max_hulls)
+    if objective in (None, COMBAT_OBJECTIVE):
+        for name, v in (("--limit", limit), ("--top", top), ("--max-hulls", max_hulls),
+                        ("--combat-candidates", 1 if combat_candidates is None else combat_candidates)):
+            if not isinstance(v, int) or isinstance(v, bool) or v < 1:
+                raise ShipDesignsError(f"{name} must be a positive integer")
+        enemy_tag, enemy_techs = None, None
+        if enemy:
+            try:
+                er = tech_report(zf, enemy, date, (), start)
+            except TechAtDateError as exc:
+                raise ShipDesignsError(f"--enemy ({enemy}): {exc}") from exc
+            enemy_tag, enemy_techs = er["tag"], list(er["technologies"]["value"])
+        sec = combat_section(hull, techs + assumed, dlcs, top, limit, max_hulls, enemy_tag, enemy_techs,
+                             combat_candidates)
+    else:
+        if enemy is not None or combat_candidates is not None:
+            raise ShipDesignsError("--enemy and --combat-candidates apply only to --objective combat")
+        sec = designs_for(hull, techs + assumed, dlcs, objective, top, limit, max_hulls)
     return {
         "schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
         "tag": tr["tag"], "date": date,
@@ -197,6 +247,8 @@ def render_text(rep):
          f"  hulls searched {b['hulls_searched']}; limit {b['output_limit_per_hull']}/hull (stopped: "
          f"{b['stopped_by_limit']}); {rep['matching_class']} Pareto designs of class {rep['ship_class']}",
          f"  objective [APPROXIMATED]: {o['stat']}{'/ic' if o['per_ic'] else ''}"]
+    from tools.approx.air_designs import combat_lines
+    L += combat_lines(rep)
     for i, r in enumerate(rep["designs"], 1):
         L.append(f"  {i}. {r['hull_id']} {r['design'].get('modules')} objective={r['objective']['value']} "
                  f"IC={r['build_cost_ic']} [stats SOURCE_DERIVED]")
@@ -210,7 +262,9 @@ def main(argv=None):
     ap.add_argument("--tag", required=True)
     ap.add_argument("--date", required=True)
     ap.add_argument("--hull", required=True, help="|".join(HULLS))
-    ap.add_argument("--objective", default=None)
+    ap.add_argument("--objective", default=None, help="combat (default) or a stat, optional /ic suffix")
+    ap.add_argument("--enemy", default=None, help="combat objective: fight this tag's designs at the date")
+    ap.add_argument("--combat-candidates", type=int, default=None, help="combat objective: designs fought (default 8)")
     ap.add_argument("--top", type=int, default=DEFAULT_TOP)
     ap.add_argument("--limit", type=int, default=DEFAULT_LIMIT)
     ap.add_argument("--max-hulls", type=int, default=DEFAULT_MAX_HULLS)
@@ -231,7 +285,7 @@ def main(argv=None):
         dlcs = DEFAULT_DLCS if a.dlc is None else tuple(a.dlc)
         with open_pinned(a.zip) as zf:
             rep = build_report(zf, a.tag, a.date, a.hull, a.objective, a.top, a.limit, a.max_hulls, targets,
-                               a.assume_technologies, dlcs, a.start)
+                               a.assume_technologies, dlcs, a.start, a.enemy, a.combat_candidates)
     except (ShipDesignsError, DesignerBridgeError, TechAtDateError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED",
                           "tag": "UNRESOLVED", "error": str(exc)}))
