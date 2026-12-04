@@ -349,7 +349,29 @@ def check_second_torpedo(modules, results):
     return out
 
 
-def build_report(zf, cases=None):
+def check_overlay(zf, shown, calc_row, ic_composition):
+    """Re-check the template cases with the X076 overlay applied. By construction, not independent verification."""
+    from tools.approx import ship_overlay as so
+    source = so.Source(zf)
+    rows = []
+    for r in shown:
+        row = calc_row(r["case"])
+        over, record = so.overlay_row(source, row, ic_composition)
+        out = {"case": r["case"], **record}
+        rel, _ = source.hull_reliability(row["hull_id"])
+        if record["reliability"]["status"] != "UNRESOLVED":
+            out["reliability_result"] = "AGREE" if _close(over["stats"]["reliability"], rel) else "CONTRADICTION"
+        cited = (CASES[r["case"]].get("reference") or {}).get("values", {}).get("build_cost_ic")
+        if cited:
+            out["compendium_ic_cited"] = cited[0]
+            out["ic_result"] = "AGREE" if _cited_ok(cited[0], over["stats"]["build_cost_ic"]) else "CONTRADICTION"
+        rows.append(out)
+    return {"ic_composition": ic_composition, "checks": rows,
+            "note": "AGREE here is by construction, not independent verification; the designer comparison above is "
+                    "unchanged"}
+
+
+def build_report(zf, cases=None, stat_overlay=False, ic_composition=None):
     names = list(cases or CASES)
     bad = [n for n in names if n not in CASES]
     if bad:
@@ -365,12 +387,21 @@ def build_report(zf, cases=None):
     torp = check_second_torpedo(modules, results)
     lb = check_light_batteries(modules)
     shown = [results[n] for n in names]
+    overlay = {}
+    if stat_overlay or ic_composition is not None:
+        def calc_row(n):
+            case = CASES[n]
+            got, _ = designer_stats(ship, calc, ctx, case)
+            return {"design_id": n, "hull_id": case["hull"], "design": {"modules": dict(case["modules"])},
+                    "stats": got, "build_cost_ic": got.get("build_cost_ic")}
+        overlay["stat_overlay"] = check_overlay(zf, shown, calc_row, ic_composition or "designer")
     scored = [c for r in shown for c in r["direct_checks"]] + lb + torp
     scored = [c for c in scored if c["result"] in ("AGREE", "CONTRADICTION")]
     refs = [c for r in shown for c in r["reference_checks"]]
     contra = [c for c in scored if c["result"] == "CONTRADICTION"]
     ic_rows = [r["ic_composition"]["value"] for r in shown if r["ic_composition"]["value"]["compendium"] is not None]
     return {
+        **overlay,
         "schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
         "compendium_bundle": COMPENDIUM_BUNDLE,
         "documented_rules": [
@@ -440,6 +471,9 @@ def render_text(rep):
     for c in rep["second_torpedo_checks"]:
         L.append(f"  second torpedo {c['pair']}: {c.get('designer_difference')} vs game file "
                  f"{c.get('game_file_torpedo_ii')} -> {c['result']}")
+    for c in rep.get("stat_overlay", {}).get("checks", []):
+        L.append(f"  overlay {c['case']} (IC used {c.get('ic_used')}): reliability {c.get('reliability_result', 'UNRESOLVED')}"
+                 f"; IC against compendium {c.get('ic_result', 'not cited')} (by construction)")
     for u in rep["unresolved_rules"]:
         L.append(f"  [{u['status']}] {u['value']}")
     return "\n".join(L)
@@ -449,12 +483,15 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Ship stat trust check (PLANNING_APPROXIMATION)")
     ap.add_argument("--case", nargs="*", default=None, help=f"cases ({', '.join(CASES)})")
     ap.add_argument("--format", choices=("json", "text"), default="text")
+    ap.add_argument("--stat-overlay", action="store_true", help="re-check the templates with the X076 overlay")
+    ap.add_argument("--ic-composition", choices=("designer", "compendium"), default=None,
+                    help="IC used by the overlay (implies --stat-overlay)")
     ap.add_argument("--zip", default=None)
     a = ap.parse_args(argv)
     from tools.approx.designer_bridge import DesignerBridgeError
     try:
         with open_pinned(a.zip) as zf:
-            rep = build_report(zf, a.case)
+            rep = build_report(zf, a.case, a.stat_overlay, a.ic_composition)
     except (ShipStatCheckError, DesignerBridgeError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2

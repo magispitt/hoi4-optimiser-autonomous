@@ -1,0 +1,71 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-04T22:05:35Z",
+ "run_finished_at": "2026-12-04T22:23:22Z",
+ "starting_commit": "d9c06ddee01d110da39c622c5d23c08b3361ee7e",
+ "precommit_head": "0db82129e1bb0405c927f882d9aa6e79befb23f1",
+ "topic": "X076: ship trust fix 2/3, submarine reliability and IC-composition overlay",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "docs/approx_examples/eng_major_democracy.md",
+  "docs/approx_examples/rom_minor_communist_branch.md",
+  "docs/approx_examples/sov_major_non_democracy.md",
+  "runs/20261204T222322Z_x076_ship_overlay.json",
+  "tools/approx/README.md",
+  "tools/approx/ship_designs.py",
+  "tools/approx/ship_overlay.py",
+  "tools/approx/ship_stat_check.py",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_ship_overlay.py"
+ ],
+ "tests": [
+  {
+   "name": "test_ship_overlay, test_ship_stat_check, test_ship_designs, test_examples, test_front_door, test_ci_workflow, test_naval_matchup (125 passed, before the final README ranking line)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "ship_stat_check default text output byte-equal to the starting version",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "ship_stat_check --ic-composition compendium: submarine reliability and four template ICs AGREE (by construction); plain checks 62 of 63 AGREE",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "ranking comparison: submarine reliability objective changes; submarine and destroyer torpedo_attack/ic and destroyer combat unchanged; submarine combat UNRESOLVED",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "0db82129e1bb0405c927f882d9aa6e79befb23f1",
+  "status": "PASS",
+  "details": "HOI4 repository validation run 47435357464 success. HOI4 approximation tools was path-filtered (NOT_APPLICABLE) for that docs/runs-only repair."
+ },
+ "evidence_used": [
+  "pinned game-files ZIP (read-only)",
+  "pinned strategy compendium sections 1.10-1.11 (read-only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[87].",
+ "notes": "PLANNING_APPROXIMATION. The frozen Ship Designer is unchanged; ship_designs stays EXPERIMENTAL (fix 2/3). Overlay AGREEs are by construction. Examples regenerated for the new trust status. Queue cursor 86 -> 87.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZW29dXuArJ5h53ciXfL",
+  "scheduled_for": "2026-12-04T22:00:00Z",
+  "started_at": "2026-12-04T22:05:35Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-04/session_015GHZW29dXuArJ5h53ciXfL.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-04/session_015GHZW29dXuArJ5h53ciXfL.end.json"
+ }
+}

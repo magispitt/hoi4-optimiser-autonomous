@@ -62,6 +62,7 @@ WEIGHTS = {
     "test_save_lines.py": 20,
     "test_save_start.py": 13,
     "test_ship_designs.py": 12,
+    "test_ship_overlay.py": 8,
     "test_ship_stat_check.py": 1,
     "test_tank_combat.py": 120,
     "test_tank_designs.py": 130,

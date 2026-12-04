@@ -197,7 +197,7 @@ def designs_for(hull, technologies, dlcs=DEFAULT_DLCS, objective=None, top=DEFAU
 
 def build_report(zf, tag, date, hull, objective=None, top=DEFAULT_TOP, limit=DEFAULT_LIMIT,
                  max_hulls=DEFAULT_MAX_HULLS, targets=(), assume=(), dlcs=DEFAULT_DLCS, start="1936.1.1",
-                 enemy=None, combat_candidates=None):
+                 enemy=None, combat_candidates=None, stat_overlay=False, ic_composition=None):
     from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
     if hull not in HULLS:
         raise ShipDesignsError(f"hull {hull!r} is UNRESOLVED: supported {sorted(HULLS)}")
@@ -222,9 +222,16 @@ def build_report(zf, tag, date, hull, objective=None, top=DEFAULT_TOP, limit=DEF
         sec = combat_section(hull, techs + assumed, dlcs, top, limit, max_hulls, enemy_tag, enemy_techs,
                              combat_candidates)
     else:
+        enemy_techs = None
         if enemy is not None or combat_candidates is not None:
             raise ShipDesignsError("--enemy and --combat-candidates apply only to --objective combat")
         sec = designs_for(hull, techs + assumed, dlcs, objective, top, limit, max_hulls)
+    overlay = {}
+    if stat_overlay or ic_composition is not None:  # X076: separate post-designer overlay; other keys unchanged
+        from tools.approx import ship_overlay as so
+        overlay["ship_overlay"] = so.section(
+            zf, hull, techs + assumed, dlcs, objective, top, limit, max_hulls,
+            ic_composition or so.DEFAULT_IC_COMPOSITION, enemy_techs, combat_candidates)
     return {
         "schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
         "tag": tr["tag"], "date": date,
@@ -232,6 +239,7 @@ def build_report(zf, tag, date, hull, objective=None, top=DEFAULT_TOP, limit=DEF
         "assumed_technologies": tagged(assumed, "APPROXIMATED", "user-asserted, not derived") if assumed else None,
         "enabled_dlcs": tagged(list(dlcs), "APPROXIMATED", "user assumption (default Man the Guns)"),
         **sec,
+        **overlay,
         "unresolved": sec["unresolved"] + [
             tagged("conditional (e.g. DLC-gated) start technologies are excluded by tech_at_date; name them with "
                    "--assume-technologies if wanted", "UNRESOLVED"),
@@ -252,6 +260,9 @@ def render_text(rep):
     for i, r in enumerate(rep["designs"], 1):
         L.append(f"  {i}. {r['hull_id']} {r['design'].get('modules')} objective={r['objective']['value']} "
                  f"IC={r['build_cost_ic']} [stats SOURCE_DERIVED]")
+    if "ship_overlay" in rep:
+        from tools.approx.ship_overlay import text_lines
+        L += text_lines(rep["ship_overlay"])
     for u in rep["unresolved"]:
         L.append(f"  [{u['status']}] {u['value']}")
     return "\n".join(L)
@@ -265,6 +276,10 @@ def main(argv=None):
     ap.add_argument("--objective", default=None, help="combat (default) or a stat, optional /ic suffix")
     ap.add_argument("--enemy", default=None, help="combat objective: fight this tag's designs at the date")
     ap.add_argument("--combat-candidates", type=int, default=None, help="combat objective: designs fought (default 8)")
+    ap.add_argument("--stat-overlay", action="store_true",
+                    help="also report the APPROXIMATED reliability / IC-composition overlay and whether ranking changes")
+    ap.add_argument("--ic-composition", choices=("designer", "compendium"), default=None,
+                    help="IC used by the overlay (implies --stat-overlay; default designer)")
     ap.add_argument("--top", type=int, default=DEFAULT_TOP)
     ap.add_argument("--limit", type=int, default=DEFAULT_LIMIT)
     ap.add_argument("--max-hulls", type=int, default=DEFAULT_MAX_HULLS)
@@ -285,7 +300,8 @@ def main(argv=None):
         dlcs = DEFAULT_DLCS if a.dlc is None else tuple(a.dlc)
         with open_pinned(a.zip) as zf:
             rep = build_report(zf, a.tag, a.date, a.hull, a.objective, a.top, a.limit, a.max_hulls, targets,
-                               a.assume_technologies, dlcs, a.start, a.enemy, a.combat_candidates)
+                               a.assume_technologies, dlcs, a.start, a.enemy, a.combat_candidates, a.stat_overlay,
+                               a.ic_composition)
     except (ShipDesignsError, DesignerBridgeError, TechAtDateError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED",
                           "tag": "UNRESOLVED", "error": str(exc)}))

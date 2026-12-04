@@ -8,7 +8,7 @@
 - technologies: tech_at_date -> EXPERIMENTAL
 - land: land_force_design -> EXPERIMENTAL (fix 1/3 done)
 - air: air_designs -> EXPERIMENTAL (fix 2/3 done)
-- navy: ship_designs -> EXPERIMENTAL (fix 1/3 done)
+- navy: ship_designs -> EXPERIMENTAL (fix 2/3 done)
 - production: production_plan -> EXPERIMENTAL (final after fix 3/3)
 
 ## Industry by the war date
