@@ -1,0 +1,63 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-04T06:05:08Z",
+ "run_finished_at": "2026-12-04T06:06:22Z",
+ "starting_commit": "2627e234d893f41d124e9b724911f7618b3ef6fd",
+ "precommit_head": "2627e234d893f41d124e9b724911f7618b3ef6fd",
+ "topic": "A016: reconcile v3 presence-aware contract with v0.90 next priority",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  ".github/workflows/source-contract-v2.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "OPEN_ISSUES.json",
+  "PROJECT_STATE.json",
+  "runs/20261204T060622Z_a016_v3_presence_aware_reconciliation.json",
+  "working/v090/source_provenance/CHAT1_V3_PRESENCE_AWARE_RECONCILIATION.json",
+  "working/v090/source_provenance/reconcile_chat1_v3_presence_aware.py",
+  "working/v090/source_provenance/test_chat1_v3_presence_aware_reconciliation.py"
+ ],
+ "tests": [
+  {
+   "name": "source-contract v2/v3 schema, mapping, projection and new reconciliation regressions (30 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "reconcile_chat1_v3_presence_aware.py --check",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "validate_control_plane.py and verify_imported_seed.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of source-contract-v2 workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "2627e234d893f41d124e9b724911f7618b3ef6fd",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools success"
+ },
+ "evidence_used": [
+  "accepted Chat 1 pre-turn snapshot (read-only)",
+  "v2 mapping report and v3 schema (byte-unchanged)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI (repository validation and source-contract regression), then tasks[81].",
+ "notes": "Diagnostics only. All seven fields are represented by v3 and all stay UNRESOLVED; no status promoted; primary blocker unchanged. Workflow gains a --check step and the new regression. Queue cursor 80 -> 81.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZVywnqRPE6xT5JQGaVp",
+  "scheduled_for": "2026-12-04T06:00:00Z",
+  "started_at": "2026-12-04T06:05:08Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-04/session_015GHZVywnqRPE6xT5JQGaVp.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-04/session_015GHZVywnqRPE6xT5JQGaVp.end.json"
+ }
+}

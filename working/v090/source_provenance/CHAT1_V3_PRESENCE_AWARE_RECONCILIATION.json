@@ -1,0 +1,85 @@
+{
+  "authoritative_contract_instance_emitted": false,
+  "blocked_field_count": 7,
+  "classification": "NON_AUTHORITATIVE_V3_PRESENCE_AWARE_RECONCILIATION",
+  "factory_efficiency_execution_authorized": false,
+  "fields": {
+    "active_dlc_ids": {
+      "v2_blocking_reason": "Chat 1 preserves DLC state as integer bitset 257535. v2 requires textual DLC IDs and offers no unresolved/bitset representation; converting it requires source/decoder semantics not present in the accepted observation.",
+      "v2_mapping_status": "SERIALIZED_FORM_NOT_REPRESENTABLE",
+      "v3_can_express_unresolved": true,
+      "v3_projection_has_value": false,
+      "v3_projection_presence_state": "UNRESOLVED",
+      "v3_required_root_field": true,
+      "v3_schema_represents_field": true,
+      "v3_value_type": "array"
+    },
+    "active_identifiers": {
+      "v2_blocking_reason": "The v2 field is bare arrays with no completeness/presence wrapper. Chat 1 has an unresolved active-country-leader pointer and unresolved decision/conditional semantics, so emitting arrays could falsely imply a complete active set.",
+      "v2_mapping_status": "UNRESOLVED_NOT_REPRESENTABLE",
+      "v3_can_express_unresolved": true,
+      "v3_projection_has_value": false,
+      "v3_projection_presence_state": "UNRESOLVED",
+      "v3_required_root_field": true,
+      "v3_schema_represents_field": true,
+      "v3_value_type": "object"
+    },
+    "active_persistent_effects": {
+      "v2_blocking_reason": "Flags, decisions, focus/history and timed-idea state are observed, but v2 requires source-bound active persistent-effect containers. Source applicability/provenance is unresolved and the bare array cannot encode that unresolved state.",
+      "v2_mapping_status": "SOURCE_BINDING_UNRESOLVED_NOT_REPRESENTABLE",
+      "v3_can_express_unresolved": true,
+      "v3_projection_has_value": false,
+      "v3_projection_presence_state": "UNRESOLVED",
+      "v3_required_root_field": true,
+      "v3_schema_represents_field": true,
+      "v3_value_type": "array"
+    },
+    "active_subjects": {
+      "v2_blocking_reason": "The 11 subject/autonomy relations are exact, but v2 additionally requires per-subject military_factory_counts and civilian_factory_counts. Those inventories are not present in the accepted Chat 1 snapshot.",
+      "v2_mapping_status": "REQUIRED_SUBJECT_FACTORY_COUNTS_ABSENT",
+      "v3_can_express_unresolved": true,
+      "v3_projection_has_value": false,
+      "v3_projection_presence_state": "UNRESOLVED",
+      "v3_required_root_field": true,
+      "v3_schema_represents_field": true,
+      "v3_value_type": "array"
+    },
+    "country_state": {
+      "v2_blocking_reason": "v2 requires original_tag as a string. The accepted Chat 1 snapshot does not serialize or attest original_tag; ENG target context cannot be promoted to an observed original_tag.",
+      "v2_mapping_status": "ABSENT_REQUIRED_VALUE_NOT_REPRESENTABLE",
+      "v3_can_express_unresolved": true,
+      "v3_projection_has_value": false,
+      "v3_projection_presence_state": "UNRESOLVED",
+      "v3_required_root_field": true,
+      "v3_schema_represents_field": true,
+      "v3_value_type": "object"
+    },
+    "mio_instances": {
+      "v2_blocking_reason": "Every serialized MIO explicitly lacks a distinct selected-policy field. v2 requires selected_policies and selected_traits arrays with no ABSENT/UNRESOLVED state. Empty arrays would incorrectly turn absence into none; unlocked_traits are not silently relabelled selected_traits.",
+      "v2_mapping_status": "ABSENT_SELECTED_STATE_NOT_REPRESENTABLE",
+      "v3_can_express_unresolved": true,
+      "v3_projection_has_value": false,
+      "v3_projection_presence_state": "UNRESOLVED",
+      "v3_required_root_field": true,
+      "v3_schema_represents_field": true,
+      "v3_value_type": "object"
+    },
+    "variable_values": {
+      "v2_blocking_reason": "Chat 1 country variables include the serialized random array as well as numeric values. v2 permits only number/numeric-string values and has no presence/completeness wrapper, so silently dropping incompatible serialized state would overclaim completeness.",
+      "v2_mapping_status": "PARTIAL_VALUE_DOMAIN_NOT_REPRESENTABLE",
+      "v3_can_express_unresolved": true,
+      "v3_projection_has_value": false,
+      "v3_projection_presence_state": "UNRESOLVED",
+      "v3_required_root_field": true,
+      "v3_schema_represents_field": true,
+      "v3_value_type": "object"
+    }
+  },
+  "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
+  "represented_field_count": 7,
+  "root_fingerprint": "v089root-c4adae098e248ab9a4268427",
+  "schema_version": 1,
+  "scope_limit": "The projection covers only the v2-blocked fields. No complete v3 instance is built, and v3 representability is not evidence for any field value.",
+  "source_snapshot_fingerprint": "v090preturn-6f043919c81deb8446463751d1ff63f07511e6db03796343",
+  "unresolved_field_count": 7
+}
