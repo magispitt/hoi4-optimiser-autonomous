@@ -1,0 +1,23 @@
+{
+  "run_id": "session_015GHZVzBqSF7LUzddnE4L32",
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "role": "WORKER",
+  "scheduled_for": "2026-12-04T08:00:00Z",
+  "started_at": "2026-12-04T08:05:11Z",
+  "finished_at": "2026-12-04T08:50:37Z",
+  "duration_seconds": 2726,
+  "ran_over_one_hour": false,
+  "next_hour_boundary": "2026-12-04T09:00:00Z",
+  "overlap_into_next_slot_seconds": 0,
+  "project_start_head": "79f83a667e73f2b53f1b27741b2e054d519dd017",
+  "project_end_head": "d9c06ddee01d110da39c622c5d23c08b3361ee7e",
+  "project_commit_sha": "d9c06ddee01d110da39c622c5d23c08b3361ee7e",
+  "project_commits": [
+    "2a63ebc9b6e7aa61e628ccef4d1f0200468dacdf",
+    "5293c049840453184126b19b9990ba2bbb4fc074",
+    "d9c06ddee01d110da39c622c5d23c08b3361ee7e"
+  ],
+  "outcome": "PROGRESS_COMMITTED",
+  "ci_state_at_finish": "FAIL at d9c06dd: HOI4 approximation tools failure (run 47298324854; tests shard 1 of 3 and smoke jobs failed); HOI4 repository validation success. PASS at 2a63ebc (repository validation) and 5293c04 (repository validation, approximation tools).",
+  "notes": "A017, X093, X073 committed; cursor 83 -> 86. CI REPAIR NEEDED next run (no cursor advance): at d9c06dd, tools/approx/tests/test_examples.py has 3 failures because the committed examples still show air_designs 'EXPERIMENTAL (fix 1/3 done)' while the README now says '(fix 2/3 done)'. The smoke job also exited 1; its cause was not diagnosed. test_examples was not run locally before the X073 commit. No repair made here: three-commit limit reached. capacity_stop_reason=three-commit chain limit; substantive_stages=3; project_commits=3; ci_cycles=3."
+}
