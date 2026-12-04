@@ -40,6 +40,7 @@ WEIGHTS = {
     "test_focus_rewards.py": 12,
     "test_force_for_date.py": 38,
     "test_front_door.py": 3,
+    "test_generalization_smoke.py": 150,
     "test_land_bridge.py": 48,
     "test_land_force_design.py": 17,
     "test_land_stat_check.py": 2,

@@ -1,0 +1,58 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-04T06:05:08Z",
+ "run_finished_at": "2026-12-04T06:15:42Z",
+ "starting_commit": "2627e234d893f41d124e9b724911f7618b3ef6fd",
+ "precommit_head": "64def0489129efa40aa0eebc45b9c81aeaaa37cd",
+ "topic": "X064: generalization smoke of the force_for_date chain over many countries",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  ".github/workflows/approx-tools.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261204T061542Z_x064_generalization_smoke.json",
+  "tools/approx/README.md",
+  "tools/approx/__main__.py",
+  "tools/approx/generalization_smoke.py",
+  "tools/approx/generalization_smoke_results.json",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_generalization_smoke.py"
+ ],
+ "tests": [
+  {
+   "name": "generalization_smoke --write (32 countries, 0 ERROR, 163 s)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_generalization_smoke, test_front_door, test_ci_workflow, test_examples (84 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of the approximation test suite and other smoke/acceptance steps",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "64def0489129efa40aa0eebc45b9c81aeaaa37cd",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 source-contract v2 regression success"
+ },
+ "evidence_used": [
+  "baseline/v089/project/HOI4 basic information.zip (read-only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI (repository validation and approximation tools), then tasks[82].",
+ "notes": "PLANNING_APPROXIMATION only; proves the chain runs and fails closed, never plan quality. Sample: 10 top-factory tags plus 22 evenly spaced; all 32 UNRESOLVED_ONLY. Committed summary is generalization_smoke_results.json. Queue cursor 81 -> 82.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZVywnqRPE6xT5JQGaVp",
+  "scheduled_for": "2026-12-04T06:00:00Z",
+  "started_at": "2026-12-04T06:05:08Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-04/session_015GHZVywnqRPE6xT5JQGaVp.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-04/session_015GHZVywnqRPE6xT5JQGaVp.end.json"
+ }
+}
