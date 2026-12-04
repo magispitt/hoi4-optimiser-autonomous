@@ -1,0 +1,62 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-04T08:05:11Z",
+ "run_finished_at": "2026-12-04T08:31:40Z",
+ "starting_commit": "79f83a667e73f2b53f1b27741b2e054d519dd017",
+ "precommit_head": "5293c049840453184126b19b9990ba2bbb4fc074",
+ "topic": "X073: air trust fix 2/3, excess-thrust agility overlay and re-check",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261204T083140Z_x073_air_thrust_overlay.json",
+  "tools/approx/README.md",
+  "tools/approx/air_designs.py",
+  "tools/approx/air_stat_check.py",
+  "tools/approx/air_thrust_overlay.py",
+  "tools/approx/tests/test_air_thrust_overlay.py"
+ ],
+ "tests": [
+  {
+   "name": "test_air_thrust_overlay, test_air_stat_check, test_air_designs, test_front_door, test_ci_workflow, test_air_naval_combat (104 passed, before the README edit)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "test_air_thrust_overlay and test_front_door after the README edit",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "air_stat_check --thrust-agility: 65 of 66 designer checks AGREE, designer thrust pair CONTRADICTION; overlaid 42.5 vs 40 AGREE by construction",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "5293c049840453184126b19b9990ba2bbb4fc074",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools success"
+ },
+ "evidence_used": [
+  "pinned game-files ZIP (read-only)",
+  "pinned strategy compendium section 2.8 (read-only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[86].",
+ "notes": "PLANNING_APPROXIMATION. Overlay never changes the frozen Air Designer; air_designs stays EXPERIMENTAL (fix 2/3). The overlay re-check is by construction, not independent verification. CLI example (ROM 1936.6.1 with assumed technologies, limit 60): overlay changes both the air_agility and combat rankings. Queue cursor 85 -> 86.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZVzBqSF7LUzddnE4L32",
+  "scheduled_for": "2026-12-04T08:00:00Z",
+  "started_at": "2026-12-04T08:05:11Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-04/session_015GHZVzBqSF7LUzddnE4L32.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-04/session_015GHZVzBqSF7LUzddnE4L32.end.json"
+ }
+}

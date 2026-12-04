@@ -188,7 +188,7 @@ def designs_for(mission, technologies, dlcs=DEFAULT_DLCS, objective=None, top=DE
 
 
 def build_report(zf, tag, date, mission, objective=None, top=DEFAULT_TOP, limit=DEFAULT_LIMIT,
-                 targets=(), assume=(), dlcs=DEFAULT_DLCS, start="1936.1.1", enemy=None):
+                 targets=(), assume=(), dlcs=DEFAULT_DLCS, start="1936.1.1", enemy=None, thrust_agility=False):
     from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
     if mission not in MISSIONS:  # fail before the (slow) technology schedule
         designs_for(mission, (), dlcs)
@@ -207,7 +207,15 @@ def build_report(zf, tag, date, mission, objective=None, top=DEFAULT_TOP, limit=
         if enemy is not None:
             raise AirDesignsError("--enemy applies only to --objective combat")
         sec = designs_for(mission, techs + assumed, dlcs, objective, top, limit)
+        enemy_techs = None
+    overlay = {}
+    if thrust_agility:  # X073: separate post-designer overlay; every other key is unchanged
+        from tools.approx import air_thrust_overlay as ato
+        overlay = {"thrust_agility_overlay": ato.section(
+            zf, mission, techs + assumed, dlcs, objective, top, limit,
+            enemy_techs if objective in (None, COMBAT_OBJECTIVE) else None)}
     return {
+        **overlay,
         "schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
         "tag": tr["tag"], "date": date,
         "technologies": tagged(techs, "APPROXIMATED", "tech_at_date (X013) set at the date"),
@@ -231,6 +239,9 @@ def render_text(rep):
          f"Pareto {rep['pareto_size']}",
          f"  objective [APPROXIMATED]: {o['stat']}{'/ic' if o['per_ic'] else ''} in {o['mission_view']} view"]
     L += combat_lines(rep)
+    if "thrust_agility_overlay" in rep:
+        from tools.approx.air_thrust_overlay import text_lines
+        L += text_lines(rep["thrust_agility_overlay"])
     for i, r in enumerate(rep["designs"], 1):
         L.append(f"  {i}. {r['design']['airframe_id']} {r['design']['modules']} objective={r['objective']['value']} "
                  f"IC={r['build_cost_ic']} [stats SOURCE_DERIVED]")
@@ -255,6 +266,8 @@ def main(argv=None):
     ap.add_argument("--start", default="1936.1.1")
     ap.add_argument("--format", choices=("json", "text"), default="json")
     ap.add_argument("--zip", default=None)
+    ap.add_argument("--thrust-agility", action="store_true",
+                    help="also report the APPROXIMATED excess-thrust agility overlay and whether ranking changes")
     a = ap.parse_args(argv)
     from tools.approx.designer_bridge import DesignerBridgeError
     from tools.approx.tech_at_date import TechAtDateError, read_priority_file
@@ -265,7 +278,7 @@ def main(argv=None):
         dlcs = DEFAULT_DLCS if a.dlc is None else tuple(a.dlc)
         with open_pinned(a.zip) as zf:
             rep = build_report(zf, a.tag, a.date, a.mission, a.objective, a.top, a.limit, targets,
-                               a.assume_technologies, dlcs, a.start, a.enemy)
+                               a.assume_technologies, dlcs, a.start, a.enemy, a.thrust_agility)
     except (AirDesignsError, DesignerBridgeError, TechAtDateError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED",
                           "tag": "UNRESOLVED", "error": str(exc)}))

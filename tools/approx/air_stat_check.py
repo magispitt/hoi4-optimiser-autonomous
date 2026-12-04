@@ -341,6 +341,26 @@ def check_range_modules(modules, results):
     return out
 
 
+def check_thrust_overlay(zf, thrust_checks):
+    """X073: the same engine pairs with the overlay added. AGREE here restates the rule the overlay implements."""
+    from tools.approx import air_thrust_overlay as ato
+    rule = ato.read_rule(zf)
+    rows = []
+    for t in thrust_checks:
+        if rule["value"] is None or "thrust_surplus" not in t:
+            rows.append({"pair": t["pair"], "result": "UNRESOLVED"})
+            continue
+        sa, sb = t["thrust_surplus"]
+        a, b = (v + ato.bonus(rule["value"]["factor"], s, 0.0) for v, s in zip(t["designer_agility"], (sa, sb)))
+        ok = not _close(sa, sb) and (a - b) * (sa - sb) > 0
+        rows.append({"pair": t["pair"], "overlaid_agility": [a, b],
+                     "result": "UNRESOLVED" if _close(sa, sb) else "AGREE" if ok else "CONTRADICTION"})
+    return {"rule": rule, "checks": rows,
+            "independent_verification": False,
+            "note": "the overlay implements the cited rule, so AGREE is by construction; the designer result "
+                    "in thrust_checks is unchanged"}
+
+
 def check_thrust(modules, results, define):
     out = []
     for ca, cb in THRUST_PAIRS:
@@ -372,7 +392,7 @@ def check_thrust(modules, results, define):
     return out
 
 
-def build_report(zf, cases=None):
+def build_report(zf, cases=None, thrust_agility=False):
     names = list(cases or CASES)
     bad = [n for n in names if n not in CASES]
     if bad:
@@ -396,7 +416,9 @@ def build_report(zf, cases=None):
     scored = [c for c in scored if c["result"] in ("AGREE", "CONTRADICTION")]
     refs = [c for r in shown for c in r["reference_checks"]]
     contra = [c for c in scored if c["result"] == "CONTRADICTION"]
+    overlay = {"thrust_overlay": check_thrust_overlay(zf, thr)} if thrust_agility else {}
     return {
+        **overlay,
         "schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
         "compendium_bundle": COMPENDIUM_BUNDLE,
         "documented_rules": [
@@ -443,6 +465,9 @@ def render_text(rep):
     for c in rep["thrust_checks"]:
         L.append(f"  excess thrust {c['pair']}: surplus {c.get('thrust_surplus')} agility "
                  f"{c.get('designer_agility')} -> {c['result']}")
+    for c in rep.get("thrust_overlay", {}).get("checks", []):
+        L.append(f"  excess thrust with overlay {c['pair']}: agility {c.get('overlaid_agility')} -> {c['result']} "
+                 "(by construction; not independent verification)")
     bad = [c for c in rep["generation_checks"] if c["result"] != "AGREE"]
     L.append(f"  small airframe generations: {len(rep['generation_checks']) - len(bad)}/"
              f"{len(rep['generation_checks'])} AGREE")
@@ -456,11 +481,12 @@ def main(argv=None):
     ap.add_argument("--case", nargs="*", default=None, help=f"cases ({', '.join(CASES)})")
     ap.add_argument("--format", choices=("json", "text"), default="text")
     ap.add_argument("--zip", default=None)
+    ap.add_argument("--thrust-agility", action="store_true", help="re-check the engine pairs with the overlay")
     a = ap.parse_args(argv)
     from tools.approx.designer_bridge import DesignerBridgeError
     try:
         with open_pinned(a.zip) as zf:
-            rep = build_report(zf, a.case)
+            rep = build_report(zf, a.case, a.thrust_agility)
     except (AirStatCheckError, DesignerBridgeError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2
