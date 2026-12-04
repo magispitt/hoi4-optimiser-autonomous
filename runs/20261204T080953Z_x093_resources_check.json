@@ -1,0 +1,51 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-04T08:05:11Z",
+ "run_finished_at": "2026-12-04T08:09:53Z",
+ "starting_commit": "79f83a667e73f2b53f1b27741b2e054d519dd017",
+ "precommit_head": "2a63ebc9b6e7aa61e628ccef4d1f0200468dacdf",
+ "topic": "X093: resources trust fix 1/3, domestic resources against the frozen evidence",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261204T080953Z_x093_resources_check.json",
+  "tools/approx/README.md",
+  "tools/approx/__main__.py",
+  "tools/approx/resources_check.py",
+  "tools/approx/tests/test_resources_check.py"
+ ],
+ "tests": [
+  {
+   "name": "test_resources_check, test_resources, test_resource_trade, test_front_door, test_ci_workflow, test_law_pp_check",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "2a63ebc9b6e7aa61e628ccef4d1f0200468dacdf",
+  "status": "PASS",
+  "details": "HOI4 repository validation success"
+ },
+ "evidence_used": [
+  "accepted Chat 1 pre-turn snapshot (read-only)",
+  "pinned game-files ZIP (read-only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[85].",
+ "notes": "PLANNING_APPROXIMATION. All six resources NOT_COMPARABLE: the snapshot records subject resource transfers only (no chromium value), not domestic totals; frozen binary saves not decoded (no pinned decoder). resources stays EXPERIMENTAL (fix 1/3). Queue cursor 84 -> 85.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZVzBqSF7LUzddnE4L32",
+  "scheduled_for": "2026-12-04T08:00:00Z",
+  "started_at": "2026-12-04T08:05:11Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-04/session_015GHZVzBqSF7LUzddnE4L32.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-04/session_015GHZVzBqSF7LUzddnE4L32.end.json"
+ }
+}
