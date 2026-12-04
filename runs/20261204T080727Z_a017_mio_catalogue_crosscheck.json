@@ -1,0 +1,64 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-04T08:05:11Z",
+ "run_finished_at": "2026-12-04T08:07:27Z",
+ "starting_commit": "79f83a667e73f2b53f1b27741b2e054d519dd017",
+ "precommit_head": "79f83a667e73f2b53f1b27741b2e054d519dd017",
+ "topic": "A017: MIO selector catalogue cross-check against A011 MIO identities (diagnostics)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  ".github/workflows/control-plane.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261204T080727Z_a017_mio_catalogue_crosscheck.json",
+  "working/v090/source_universe/MIO_EXTRACTION_HASHES.json",
+  "working/v090/source_universe/README.md",
+  "working/v090/source_universe/catalogs/MIO_SOURCE_SELECTOR_CATALOGUE.json",
+  "working/v090/source_universe/mio_catalogue_crosscheck.py",
+  "working/v090/source_universe/test_mio_catalogue_crosscheck.py"
+ ],
+ "tests": [
+  {
+   "name": "working/v090/source_universe tests, including the new cross-check regressions (18 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "test_source_mio_identity.py (23 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "mio_catalogue_crosscheck.py, verify_source_universe_extraction.py, verify_source_universe_zip.py, validate_control_plane.py, verify_imported_seed.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "remaining repository validation workflow steps",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "79f83a667e73f2b53f1b27741b2e054d519dd017",
+  "status": "PASS",
+  "details": "HOI4 repository validation success"
+ },
+ "evidence_used": [
+  "recovered Chat 3 source-universe ZIP sha256 b8e2ac34...cebd (read-only)",
+  "pinned game-files ZIP sha256 f5cda349...b845 (read-only)",
+  "accepted Chat 1 pre-turn snapshot (read-only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[84].",
+ "notes": "Diagnostics only. Organisations 545 both / 7 catalogue-only (BRA_organization.txt, A011 parse fail-closed); organisation traits 1097 both / 180 catalogue-only (override_trait); policies 22 both; 119 A011 efficiency candidates all in catalogue. Nothing promoted; primary blocker unchanged. Queue cursor 83 -> 84.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZVzBqSF7LUzddnE4L32",
+  "scheduled_for": "2026-12-04T08:00:00Z",
+  "started_at": "2026-12-04T08:05:11Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-04/session_015GHZVzBqSF7LUzddnE4L32.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-04/session_015GHZVzBqSF7LUzddnE4L32.end.json"
+ }
+}

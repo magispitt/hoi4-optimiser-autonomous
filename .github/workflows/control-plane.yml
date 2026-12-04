@@ -39,6 +39,12 @@ jobs:
           PYTHONPATH=working/v090/source_universe python -B -m pytest -q -rs -p no:cacheprovider \
             working/v090/source_universe/test_source_universe_extraction.py
 
+      - name: MIO selector catalogue cross-check against A011 identities (diagnostic only)
+        run: |
+          python -B working/v090/source_universe/mio_catalogue_crosscheck.py "$RUNNER_TEMP/mio-catalogue-crosscheck.json"
+          PYTHONPATH=working/v090/source_universe python -B -m pytest -q -p no:cacheprovider \
+            working/v090/source_universe/test_mio_catalogue_crosscheck.py
+
       - name: Detect full seed import
         id: seed
         shell: bash
