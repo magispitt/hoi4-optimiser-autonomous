@@ -1,0 +1,71 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-04T07:11:21Z",
+  "run_finished_at": "2026-12-04T07:16:00Z",
+  "starting_commit": "2e46b98fdf69506dc965b90b75359a9a737296fa",
+  "precommit_head": "2e46b98fdf69506dc965b90b75359a9a737296fa",
+  "topic": "Planner option (b): update FEATURE_TIMELINE.md (stale since cursor 69; now cursor 83, actuals for X056-X061, R001, A015, R002-R004, A016, X064, X090; yield re-estimated for the 2-hour cadence)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "FEATURE_TIMELINE.md",
+    "runs/20261204T071600Z_planner_feature_timeline.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head CI",
+      "status": "PASS",
+      "environment": "GitHub Actions",
+      "details": "Exact SHA 2e46b98: HOI4 repository validation run 47281906323 success; HOI4 approximation tools run 47281906257 success."
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "CONTROL_PLANE_OK"
+    },
+    {
+      "name": "exact-SHA CI lookup for commits since the previous timeline update",
+      "status": "PASS",
+      "environment": "GitHub REST API",
+      "details": "a903046 (X056): approx 47084495773 + repo 47084495227 success. 6ae05ad (X057): approx 47086861234 + repo 47086861113 success. b9afad0 (X058): approx 47124096938 + repo 47124097080 success. cd517eb (X059): approx 47125643070 + repo 47125643105 success. cefdca8 (X060): approx 47127561589 + repo 47127561596 success. c2afdc5 (X061): approx 47171559913 FAILURE + repo 47171560152 success. 638c79b (X061 CI repair): repo 47173460438 success (approx not triggered). d179f4a (planner top-up): repo 47148659261 success. c0e7465 (owner direction): repo 47186701537 success. f4a3861 (R001): approx 47197783599 + repo 47197784281 success. ce58ba3 (A015): repo 47213975842 success. 8a672df (planner reorder): repo 47223788031 success. 99796be (R002): approx 47238761567 + repo 47238761468 success. 865dd60 (R003): approx 47251681655 + repo 47251681744 success. 2627e23 (R004): approx 47266852263 + repo 47266852219 success. 64def04 (A016): source-contract v2 47278755074 + repo 47278755010 success. af66566 (X064): approx 47279953097 + repo 47279953072 success. 2e46b98 (X090): approx 47281906257 + repo 47281906323 success."
+    },
+    {
+      "name": "first-estimate column unchanged for all 96 previously existing task rows; every queue task id has a row (scripted comparison against HEAD)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "receipt JSON Schema validation against RUN_RECEIPT_SCHEMA.json",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "2e46b98fdf69506dc965b90b75359a9a737296fa",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "All workflow runs for exact starting HEAD 2e46b98 completed success (repository validation and approximation tools)."
+  },
+  "evidence_used": [
+    "AUTOMATION_PROVIDER.md: planner order of precedence, timeline rules, current 2-hour worker cadence and planner 01/09/17 America/Regina",
+    "AUTONOMOUS_ATOMIC_QUEUE.json: cursor 83 (A017), 118 tasks, A013 last; no pending_owner_reprioritization or owner_reorder_request",
+    "HUMAN_ACTION_REQUEST.json: HAR-2026-11-30-X014-LAND-GOLDENS CLOSED_UNRECOVERABLE (cursor not blocked)",
+    "automation-telemetry END records 2026-12-03 10:05Z through 2026-12-04 06:05Z (9 worker invocations, 14 tasks, 1 CI repair)",
+    "runs/ receipts for X056-X061, R001-R004, A015, A016, X064, X090",
+    "tools/approx/README.md trust table (tech_schedule and production_plan final EXPERIMENTAL after fix 3/3; law_path fix 1/3 CONTRADICTED; generalization_smoke)",
+    "git log aebce59..2e46b98 and exact-SHA workflow runs via GitHub REST"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker executes A017 (cursor 83) at 08:00Z. A top-up is due at the first planner run that finds fewer than 24 non-refill tasks before A013 (34 remain now; expected after X069, ESTIMATE the 2026-12-05 07:00Z planner run).",
+  "notes": "Precedence: no pending_owner_reprioritization or owner_reorder_request; tasks[83]=A017 is not blocked (only human action request is CLOSED_UNRECOVERABLE) and is not a refill task; 34 non-refill tasks remain before A013 (>= 24), so no top-up; FEATURE_TIMELINE.md was last updated at HEAD aebce59 (cursor 69) and 14 tasks completed since, so option (b) applies. Docs-only commit. First estimates unchanged; actuals recorded only with exact-SHA CI (X061 names its failing approximation-tools run and the first SHA with both workflows successful, f4a3861); flagship stage 2, stage 4 and integrated-advisor originally queued scope recorded complete because the cursor is past their last tasks with passing CI, still EXPERIMENTAL; no tool marked TRUSTED and no milestone marked complete. Estimates: 1.33 tasks per invocation measured over 6 invocations at the 2-hour cadence; central 16/day, range 24-12/day, from 2026-12-04 08:00Z.",
+  "automation_execution": {
+    "automation_id": "trig_01WSGzeErnP3qAhNzpWovbt7",
+    "run_id": "session_015GHZW2No3fmPVpKSMpGLQU",
+    "scheduled_for": "2026-12-04T07:00:00Z",
+    "started_at": "2026-12-04T07:11:21Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-04/session_015GHZW2No3fmPVpKSMpGLQU.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-04/session_015GHZW2No3fmPVpKSMpGLQU.end.json"
+  }
+}
