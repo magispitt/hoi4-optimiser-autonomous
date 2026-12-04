@@ -1,0 +1,59 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-04T22:05:35Z",
+ "run_finished_at": "2026-12-04T22:08:35Z",
+ "starting_commit": "d9c06ddee01d110da39c622c5d23c08b3361ee7e",
+ "precommit_head": "d9c06ddee01d110da39c622c5d23c08b3361ee7e",
+ "topic": "CI repair for X073: regenerate worked examples with the updated air_designs trust status",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "docs/approx_examples/eng_major_democracy.md",
+  "docs/approx_examples/rom_minor_communist_branch.md",
+  "docs/approx_examples/sov_major_non_democracy.md",
+  "runs/20261204T220835Z_x073_ci_repair_examples.json"
+ ],
+ "tests": [
+  {
+   "name": "examples --write, then examples --check (EXAMPLES_OK)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "test_examples, test_front_door, test_ci_workflow (76 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "front door `list` and `focus_index --help` (smoke steps skipped by the failed CI step)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "d9c06ddee01d110da39c622c5d23c08b3361ee7e",
+  "status": "FAIL",
+  "details": "HOI4 approximation tools run 47298324854 (attempt 2): test shard 1 had 3 test_examples failures and smoke failed at `examples --check`; HOI4 repository validation success"
+ },
+ "evidence_used": [
+  "CI job logs 145369572023 and 145369571436",
+  "tools/approx/README.md trust table"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[86] (X076).",
+ "notes": "CI repair only; queue cursor stays 86. Each example differs by one line: air_designs 'fix 1/3 done' -> 'fix 2/3 done', matching the README. No test or code changed.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZW29dXuArJ5h53ciXfL",
+  "scheduled_for": "2026-12-04T22:00:00Z",
+  "started_at": "2026-12-04T22:05:35Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-04/session_015GHZW29dXuArJ5h53ciXfL.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-04/session_015GHZW29dXuArJ5h53ciXfL.end.json"
+ }
+}
