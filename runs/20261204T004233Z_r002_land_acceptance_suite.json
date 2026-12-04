@@ -1,0 +1,68 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-04T00:05:13Z",
+  "run_finished_at": "2026-12-04T00:42:33Z",
+  "starting_commit": "8a672df304104e5ec70bb58d70a1a1ae4622948c",
+  "precommit_head": "8a672df304104e5ec70bb58d70a1a1ae4622948c",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    ".github/workflows/approx-tools.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261204T004233Z_r002_land_acceptance_suite.json",
+    "tools/approx/README.md",
+    "tools/approx/__main__.py",
+    "tools/approx/acceptance.py",
+    "tools/approx/acceptance_results.json",
+    "tools/approx/tests/test_acceptance.py",
+    "tools/approx/tests/test_ci_workflow.py"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "topic": "R002: usefulness acceptance suite for land recommendations, with NOT READY flag",
+  "tests": [
+    {
+      "name": "pytest test_ci_workflow.py test_acceptance.py test_front_door.py (69 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "acceptance suite, 12 scenarios: division_designs 6/6 PASS",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "acceptance suite: land_force_design ROM 1936.6.1 and 1939.9.1 PASS",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "acceptance suite: land_force_design GER and ENG at 1936.6.1 and 1939.9.1: mobile and armor recommendation loses head-to-head to naive soft_attack_per_ic template (exchange 0.293, win 0.000)",
+      "status": "FAIL",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "acceptance --check division_designs ROM 1936.6.1 against the record",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "8a672df304104e5ec70bb58d70a1a1ae4622948c",
+    "status": "PASS",
+    "details": "HOI4 repository validation success; approximation tools path-filtered"
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (read-only)"
+  ],
+  "next_action": "Check this commit's exact-SHA CI (repository validation and approximation tools incl. 12 acceptance jobs), then tasks[78]. The GER/ENG mobile/armor failure is a real ranking weakness left open.",
+  "notes": "No threshold weakened; failures recorded and shown as NOT READY. Full pytest suite and workflow smoke steps not run locally. Acceptance bounds (limit 100, 1 support, 12 candidates) are narrower than CLI defaults. Queue cursor 77 -> 78.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZVz5Zer8Dztr99kTY4U",
+    "scheduled_for": "2026-12-04T00:00:00Z",
+    "started_at": "2026-12-04T00:05:13Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-04/session_015GHZVz5Zer8Dztr99kTY4U.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-04/session_015GHZVz5Zer8Dztr99kTY4U.end.json"
+  }
+}

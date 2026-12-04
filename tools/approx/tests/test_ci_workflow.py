@@ -147,7 +147,8 @@ def test_every_original_step_and_command_is_kept():
 
 def test_aggregate_job_requires_all_jobs_and_no_step_is_conditional():
     final = job("approx-tools")
-    assert "needs: [tests, smoke]" in final and "if: always()" in final
+    assert "needs: [tests, smoke, acceptance]" in final and "if: always()" in final
+    assert 'needs.acceptance.result }}" = "success"' in final
     assert 'needs.tests.result }}" = "success"' in final
     assert 'needs.smoke.result }}" = "success"' in final
     assert len(re.findall(r"^\s+(?:- )?if:", WORKFLOW, re.M)) == 1

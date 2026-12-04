@@ -186,8 +186,32 @@ jobs:
           python -m tools.approx list
           python -m tools.approx focus_index --help
 
+  # R002: usefulness acceptance suite, one job per scenario. Each job re-runs the scenario and fails when its verdicts
+  # or recommended templates differ from tools/approx/acceptance_results.json; the front door shows NOT READY from that record.
+  acceptance:
+    name: acceptance (${{ matrix.tool }} ${{ matrix.tag }} ${{ matrix.date }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        tool: [division_designs, land_force_design]
+        tag: [ROM, GER, ENG]
+        date: ["1936.6.1", "1939.9.1"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Link pinned zip at the Land Designer bundle's author path (byte-identity checked by the bridge)
+        run: |
+          sudo mkdir -p /mnt/data
+          sudo ln -sf "$GITHUB_WORKSPACE/baseline/v089/project/HOI4 basic information.zip" "/mnt/data/HOI4 basic information.zip"
+      - name: Land recommendation acceptance scenario (PLANNING_APPROXIMATION; R002)
+        run: python -m tools.approx.acceptance --tool ${{ matrix.tool }} --tag ${{ matrix.tag }} --date ${{ matrix.date }} --check
+
   approx-tools:
-    needs: [tests, smoke]
+    needs: [tests, smoke, acceptance]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -196,3 +220,4 @@ jobs:
         run: |
           test "${{ needs.tests.result }}" = "success"
           test "${{ needs.smoke.result }}" = "success"
+          test "${{ needs.acceptance.result }}" = "success"

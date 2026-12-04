@@ -546,6 +546,18 @@ Each value is tagged:
 
 An unknown role, a support unit given as a line unit (or the reverse), or invalid bounds fail closed with exit 2. Keep `--limit` and `--max-support` small for wide pools. CI runs only a bounded smoke search.
 
+## Land recommendation acceptance suite (`acceptance.py`, R002)
+
+```
+python -m tools.approx.acceptance [--tool T ...] [--tag TAG ...] [--date D ...] [--check | --out FILE]
+```
+
+Scenarios: `division_designs` (infantry role) and `land_force_design` (infantry, mobile, armor roles) for ROM, GER and ENG at 1936.6.1 and 1939.9.1. Bounds: width 20, template limit 100, one support company, 12 combat candidates, 20 runs, plains and forest, bundled reference opponents (printed per scenario), ranking seed 1, held-out seed 101. These bounds are narrower than the CLI defaults, so the verdicts cover only them.
+
+For each role the recommended template must, on the held-out seed, (a) not lose head-to-head against the naive top `soft_attack_per_ic` template at equal equipment IC (mean exchange >= 0.5), and (b) not be dominated, in both mean win rate and mean exchange against the reference opponents, by any other simulated candidate. A role with no recommendation is FAIL.
+
+`acceptance_results.json` is the record. The workflow's `acceptance` matrix re-runs each scenario with `--check` and fails when verdicts or recommended templates differ from the record. A recorded FAIL does not fail CI; it is reported: `python -m tools.approx list` shows **NOT READY** for a tool unless all six of its scenarios are recorded PASS. PASS means only that the recommendation holds up inside the APPROXIMATED battle setup; it is not golden verification and not a trust-status change.
+
 ## Land force design: tanks plus divisions (`land_force_design.py`)
 
 ```

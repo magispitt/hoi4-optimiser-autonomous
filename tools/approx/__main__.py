@@ -16,7 +16,7 @@ README = HERE / "README.md"
 
 # Every approximation tool with a command line. A regression compares this tuple with the modules that define `main`.
 TOOLS = (
-    "air_designs", "air_matchup", "air_stat_check", "branch_compare", "conflict_dates", "construction_check", "construction_plan",
+    "acceptance", "air_designs", "air_matchup", "air_stat_check", "branch_compare", "conflict_dates", "construction_check", "construction_plan",
     "construction_table", "country_start", "country_start_check", "design_techs", "designer_bridge", "division_designs", "division_eval",
     "division_matchup", "enemy_force", "examples", "focus_branch", "focus_check", "focus_index", "focus_path", "focus_rewards", "force_for_date",
     "land_force_design", "land_stat_check", "law_path", "manpower_check", "naval_matchup", "opening_plan", "production_check",
@@ -69,12 +69,20 @@ def trust_statuses(readme_text=None):
     return out
 
 
+def not_ready():
+    """Tools whose usefulness acceptance suite (``tools.approx.acceptance``, R002) is not recorded all PASS."""
+    from tools.approx import acceptance
+    return {tool: bad for tool, bad in acceptance.readiness().items() if bad}
+
+
 def list_text():
     statuses = trust_statuses()
+    blocked = not_ready()
     width = max(len(t) for t in TOOLS)
     lines = ["PLANNING_APPROXIMATION tools (python -m tools.approx <tool> [args]); status from tools/approx/README.md:"]
     for tool in TOOLS:
-        lines.append(f"{tool:<{width}}  {statuses.get(tool, NOT_LISTED):<12}  {purpose(tool)}")
+        flag = f"  NOT READY (acceptance: {'; '.join(blocked[tool])})" if tool in blocked else ""
+        lines.append(f"{tool:<{width}}  {statuses.get(tool, NOT_LISTED):<12}  {purpose(tool)}{flag}")
     lines.append("Never exactness evidence. A tool name not in this list exits 2.")
     return "\n".join(lines)
 

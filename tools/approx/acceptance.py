@@ -1,0 +1,241 @@
+"""Usefulness acceptance suite for the land recommendations (R002, PLANNING_APPROXIMATION; never exactness evidence).
+
+Scenarios: ``division_designs`` and ``land_force_design`` for ROM, GER and ENG at 1936.6.1 and 1939.9.1, with the
+bounds in ``BOUNDS``. For every division role the recommended (top combat-ranked) template is checked with the
+certified combat path of ``tools.approx.division_combat`` on a seed the ranking never used (``HOLDOUT_SEED``):
+
+  * ``head_to_head``: against the naive top ``soft_attack_per_ic`` template at equal equipment IC, over every terrain
+    and both postures; it loses (FAIL) when the mean exchange is below 0.5, i.e. it loses the larger share of manpower;
+  * ``non_domination``: every candidate the ranking simulated is fought against the same opponent set; FAIL when any
+    other candidate has mean win rate and mean exchange (the two parts of the documented metric) both at least as
+    high and one of them higher.
+
+A role without a recommendation or a naive comparison template is FAIL. A scenario passes only when every role does.
+``acceptance_results.json`` records the verdicts; ``--check`` re-runs a scenario and fails when it no longer agrees
+with the record. The front door (``python -m tools.approx list``) shows NOT READY for a tool unless every one of its
+scenarios is recorded PASS. A pass says nothing about the real game: the battle setup is APPROXIMATED.
+
+CLI:  python -m tools.approx.acceptance [--tool T ...] [--tag TAG ...] [--date D ...] [--check | --out FILE]
+      python -m tools.approx.acceptance --merge FILE ...   (write the record from ``--out`` files)
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+RESULTS = Path(__file__).resolve().parent / "acceptance_results.json"
+SCHEMA = "land_acceptance/1"
+TOOLS_UNDER_TEST = ("division_designs", "land_force_design")
+TAGS = ("ROM", "GER", "ENG")
+DATES = ("1936.6.1", "1939.9.1")
+LAND_ROLES = ("infantry", "mobile", "armor")
+RANK_SEED = 1
+HOLDOUT_SEED = 101
+RUNS = 20
+BOUNDS = {"width": 20, "division_limit": 100, "max_support": 1, "combat_candidates": 12, "combat_runs": RUNS,
+          "terrains": ["plains", "forest"], "rank_seed": RANK_SEED, "holdout_seed": HOLDOUT_SEED}
+NAIVE = "soft_attack_per_ic"
+EPS = 1e-9
+
+
+def scenario_key(tool, tag, date):
+    return f"{tool}:{tag}:{date}"
+
+
+def all_keys():
+    return [scenario_key(t, g, d) for t in TOOLS_UNDER_TEST for g in TAGS for d in DATES]
+
+
+def dominators(top_id, scores):
+    """Ids that are at least as good as ``top_id`` in win rate and exchange and better in one."""
+    top = scores[top_id]
+    parts = ("mean_win_rate", "mean_exchange")
+    return sorted(i for i, s in scores.items() if i != top_id
+                  and all(s[p] >= top[p] - EPS for p in parts) and any(s[p] > top[p] + EPS for p in parts))
+
+
+def judge_role(top_id, naive_id, head, scores):
+    """Verdict of one role from the head-to-head summary (None when identical) and the held-out candidate scores."""
+    if top_id is None or naive_id is None:
+        return {"verdict": "FAIL", "reason": "no recommendation or no naive comparison template"}
+    head_ok = top_id == naive_id or (head is not None and head["mean_exchange"] >= 0.5 - EPS)
+    dom = dominators(top_id, scores)
+    return {"verdict": "PASS" if head_ok and not dom else "FAIL", "recommended": top_id, "naive": naive_id,
+            "head_to_head": "SAME_TEMPLATE" if top_id == naive_id else ("PASS" if head_ok else "FAIL"),
+            "head_to_head_result": head, "non_domination": "FAIL" if dom else "PASS", "dominated_by": dom,
+            "recommended_holdout": scores[top_id], "candidates": len(scores)}
+
+
+def evaluate_section(sec, techs, dlcs, opponents, land):
+    """Run both criteria on a combat-ranked section listing every simulated candidate."""
+    from tools.approx import division_combat as dc
+    from tools.approx import division_matchup as dm
+    rows = sec["templates"]
+    info = sec["combat"]["value"] if sec.get("combat") else {}
+    naive_id = info.get("naive_top_by_stat", {}).get(NAIVE)
+    if not rows or naive_id not in {r["template_id"] for r in rows}:
+        return judge_role(None, None, None, {})
+    sim, adapter, _ = dm._combat()
+    terrains = tuple(BOUNDS["terrains"])
+    mine = {r["template_id"]: dc.accept(r["template"], sorted(set(techs)), dlcs, "date", land, sim, adapter)
+            for r in rows}
+
+    def fight(template_id, against):
+        return dc.summarise(dc.fight_cells(sim, adapter, mine[template_id], against, terrains, RUNS, HOLDOUT_SEED))
+
+    top_id = rows[0]["template_id"]
+    head = None
+    if top_id != naive_id:
+        head = fight(top_id, [{"id": naive_id, "evaluation": mine[naive_id][0], "stats": mine[naive_id][1]}])
+    return judge_role(top_id, naive_id, head, {i: fight(i, opponents) for i in mine})
+
+
+def run_scenario(zf, tool, tag, date, land=None, cache=None):
+    from tools.approx import division_combat as dc
+    from tools.approx import division_designs as dd
+    from tools.approx import land_force_design as lfd
+    land = land or dd._land()
+    cache = {} if cache is None else cache
+    options = {"max_candidates": BOUNDS["combat_candidates"], "runs": RUNS, "seed": RANK_SEED,
+               "terrains": tuple(BOUNDS["terrains"])}
+    top = BOUNDS["combat_candidates"]
+    original = dc.rank
+
+    def memo_rank(rows, technologies, opponents, opponent_info, **kw):
+        # roles with identical pools (mobile / armor without tank designs) are ranked once; rank is deterministic
+        key = json.dumps([sorted(r["template_id"] for r in rows), sorted(set(technologies)), sorted(kw.get("dlcs", ())),
+                          [o["id"] for o in opponents]])
+        if key not in cache:
+            cache[key] = original(rows, technologies, opponents, opponent_info, **kw)
+        ranked, info = cache[key]
+        return [dict(r) for r in ranked], info
+
+    dc.rank = memo_rank
+    try:
+        if tool == "division_designs":
+            rep = dd.build_report(zf, tag, date, BOUNDS["width"], top=top, limit=BOUNDS["division_limit"],
+                                  max_support=BOUNDS["max_support"], combat_options=options)
+            sections, techs = {"infantry": rep}, rep["technologies"]["value"]
+        elif tool == "land_force_design":
+            rep = lfd.build_report(zf, tag, date, width=BOUNDS["width"], tank_roles=["light"], tank_limit=5,
+                                   division_roles=LAND_ROLES, top=top, division_limit=BOUNDS["division_limit"],
+                                   max_support=BOUNDS["max_support"], combat_options=options, land=land)
+            sections, techs = rep["division_templates"], rep["technologies"]["assumed"]["value"]
+        else:
+            raise ValueError(f"unknown tool under test {tool!r}")
+    finally:
+        dc.rank = original
+    dlcs = tuple(rep["enabled_dlcs"]["value"])
+    opponents, oinfo = dc.reference_opponents(techs, dlcs, "date", land)
+    roles, seen = {}, {}
+    for role, sec in sections.items():
+        key = json.dumps([r["template_id"] for r in sec["templates"]])
+        if key not in seen:
+            seen[key] = evaluate_section(sec, techs, dlcs, opponents, land)
+        roles[role] = seen[key]
+    return {"verdict": "PASS" if all(r["verdict"] == "PASS" for r in roles.values()) else "FAIL",
+            "opponents": oinfo["templates"], "roles": roles}
+
+
+def load_results(path=RESULTS):
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        return data["scenarios"] if data["schema"] == SCHEMA and data["bounds"] == BOUNDS else {}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+
+
+def readiness(path=RESULTS):
+    """Tool under test -> list of its scenarios not recorded PASS (empty list: ready)."""
+    results = load_results(path)
+    out = {}
+    for tool in TOOLS_UNDER_TEST:
+        bad = []
+        for key in all_keys():
+            if key.startswith(tool + ":"):
+                verdict = results.get(key, {}).get("verdict", "NOT_RUN")
+                if verdict != "PASS":
+                    bad.append(f"{key.split(':', 1)[1]} {verdict}")
+        out[tool] = bad
+    return out
+
+
+def agreement(recorded, got):
+    """Differences in verdicts and recommended / naive template ids between a record and a fresh run."""
+    if recorded is None:
+        return ["scenario is not recorded"]
+    out = []
+    if recorded["verdict"] != got["verdict"]:
+        out.append(f"verdict {recorded['verdict']} -> {got['verdict']}")
+    for role in sorted(set(recorded["roles"]) | set(got["roles"])):
+        a, b = recorded["roles"].get(role, {}), got["roles"].get(role, {})
+        out += [f"{role} {k}: {a.get(k)} -> {b.get(k)}" for k in
+                ("verdict", "recommended", "naive", "head_to_head", "non_domination") if a.get(k) != b.get(k)]
+    return out
+
+
+def describe(key, res):
+    lines = [f"{res['verdict']} {key} (seeds: ranking {RANK_SEED}, held-out {HOLDOUT_SEED}; {RUNS} runs; "
+             f"opponents {res['opponents']}; terrains {BOUNDS['terrains']})"]
+    for role, r in res["roles"].items():
+        if "recommended" not in r:
+            lines.append(f"  {role}: {r['verdict']} ({r['reason']})")
+            continue
+        head = r["head_to_head_result"]
+        shown = f" exchange={head['mean_exchange']:.3f} win={head['mean_win_rate']:.3f}" if head else ""
+        lines.append(f"  {role}: {r['verdict']} recommended={r['recommended']} naive={r['naive']} "
+                     f"head_to_head={r['head_to_head']}{shown} non_domination={r['non_domination']} "
+                     f"dominated_by={r['dominated_by']} of {r['candidates']} candidates")
+    return "\n".join(lines)
+
+
+def _write(path, scenarios):
+    Path(path).write_text(json.dumps({"schema": SCHEMA, "classification": "PLANNING_APPROXIMATION",
+                                      "exactness_evidence": False, "bounds": BOUNDS,
+                                      "scenarios": dict(sorted(scenarios.items()))}, indent=1) + "\n",
+                          encoding="utf-8")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Land recommendation acceptance suite (PLANNING_APPROXIMATION)")
+    ap.add_argument("--tool", nargs="+", choices=TOOLS_UNDER_TEST, default=list(TOOLS_UNDER_TEST))
+    ap.add_argument("--tag", nargs="+", choices=TAGS, default=list(TAGS))
+    ap.add_argument("--date", nargs="+", choices=DATES, default=list(DATES))
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="fail unless the fresh verdicts equal the record")
+    mode.add_argument("--out", help="write the fresh results to this file")
+    mode.add_argument("--merge", nargs="+", help="write the record from these --out files")
+    ap.add_argument("--zip", default=None)
+    a = ap.parse_args(argv)
+    if a.merge:
+        merged = {}
+        for path in a.merge:
+            merged.update(load_results(path))
+        _write(RESULTS, merged)
+        print(f"{len(merged)} of {len(all_keys())} scenarios recorded")
+        return 0
+    from tools.approx.clausewitz import open_pinned
+    recorded, fresh, cache, differences = load_results(), {}, {}, 0
+    with open_pinned(a.zip) as zf:
+        for tool in a.tool:
+            for tag in a.tag:
+                for date in a.date:
+                    key = scenario_key(tool, tag, date)
+                    fresh[key] = run_scenario(zf, tool, tag, date, cache=cache)
+                    print(describe(key, fresh[key]), flush=True)
+                    if a.out:
+                        _write(a.out, fresh)
+                    if a.check:
+                        diff = agreement(recorded.get(key), fresh[key])
+                        differences += bool(diff)
+                        for d in diff:
+                            print(f"  DISAGREES with record: {d}")
+    if a.check:
+        return 1 if differences else 0
+    return 0 if all(r["verdict"] == "PASS" for r in fresh.values()) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
