@@ -1,6 +1,6 @@
 """Check focus_path's day counts against the documented focus duration rule and save observations (X059).
 
-PLANNING_APPROXIMATION; focus_path trust fix 1/3. Never exactness evidence.
+PLANNING_APPROXIMATION; focus_path trust fix 1/3 (re-run for fix 2/3, X087). Never exactness evidence.
 
 Rule check: ``NFocus.FOCUS_POINT_DAYS`` is read from ``common/defines/00_defines.lua`` (cited by file and line) and
 each focus ``cost`` is re-read from its own tree file, independently of the focus index's values. Expected duration
@@ -30,7 +30,7 @@ from pathlib import Path
 
 from tools.approx.clausewitz import REPO_ROOT, entries, first_scalar, open_pinned, parse_text, read_member
 from tools.approx.focus_index import CLASSIFICATION, DEFINES, build_index, tagged
-from tools.approx.focus_path import RouteError, route_report
+from tools.approx.focus_path import RouteError, route_report, search_focus_speed_modifiers
 from tools.approx.tech_schedule import date_to_day
 
 SCHEMA = "focus_check/1"
@@ -239,12 +239,13 @@ def build_check(zf, evidence, focus_ids=()):
                + [v["result"] for v in checks["observations"].values()])
     overall = CONTRADICTION if CONTRADICTION in results else UNRESOLVED if per_cost is None else PASS
     return {"schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
-            "fix_task": "X059 (focus_path trust, fix 1/3)",
+            "fix_task": "X059 check, re-run for X087 (focus_path trust, fix 2/3)",
             "evidence": {k: evidence[k] for k in ("kind", "path", "tag", "date", "focus")},
-            "rule": rule, "checks": checks, "result": overall, "trust_status": "EXPERIMENTAL",
+            "rule": rule, "checks": checks, "progress_rates": index["focus_progress"],
+            "focus_speed_modifier_search": search_focus_speed_modifiers(zf), "result": overall, "trust_status": "EXPERIMENTAL",
             "trust_note": "the duration formula is checked against the cited define; no focus duration or completion "
-                          "date is observed, and focus-speed modifiers are not applied",
-            "unresolved": tagged(["focus-speed modifiers", "unit of the save's focus progress",
+                          "date is observed, and no focus-speed modifier is applied",
+            "unresolved": tagged(["scripted focus-cost reductions and any speed effect the key search cannot see", "unit of the save's focus progress",
                                   "focus completion dates (not serialized in the focus state)"], UNRESOLVED)}
 
 
@@ -265,6 +266,9 @@ def render_text(rep):
     for name, v in c["observations"].items():
         detail = v.get("reason") or v.get("note", "")
         L.append(f"  {name}: {v['result']} - {detail}")
+    rates, search = rep["progress_rates"]["value"], rep["focus_speed_modifier_search"]
+    L.append(f"  progress rates: peace {rates['peace']:g}, war {rates['war']:g}; focus-speed modifier search: "
+             f"{search['result']} ({len(search['hits'])} hits in {search['files_scanned']} files)")
     L.append(f"  result: {rep['result']}; trust status: {rep['trust_status']} - {rep['trust_note']}")
     L.append(f"  UNRESOLVED: {'; '.join(rep['unresolved']['value'])}")
     return "\n".join(L)

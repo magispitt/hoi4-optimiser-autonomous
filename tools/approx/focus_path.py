@@ -13,19 +13,35 @@ Route semantics (see README "Focus-path planner" for tie-breaking):
   * available / bypass / allow_branch on route focuses are listed UNRESOLVED;
   * a closure containing a mutually exclusive pair is INFEASIBLE.
 
-CLI:  python -m tools.approx.focus_path --tag ROM --target ROM_join_comintern [--tree ID] [--format json|markdown|text]
+Route days (X087, fix 2/3) divide each focus's base days by NFocus.FOCUS_PROGRESS_PEACE, or FOCUS_PROGRESS_WAR from
+``--at-war-from D`` (reading the define as progress per day is APPROXIMATED). Focus-speed modifier keys are searched
+for and reported, never applied.
+
+CLI:  python -m tools.approx.focus_path --tag ROM --target ROM_join_comintern [--tree ID] [--at-war-from D]
+          [--format json|markdown|text]
 """
 from __future__ import annotations
 
 import argparse
 import heapq
 import json
+import math
+import re
 import sys
 
+from tools.approx.clausewitz import read_member
 from tools.approx.focus_index import CLASSIFICATION, build_index, candidate_trees, open_pinned, tagged
+from tools.approx.tech_schedule import date_to_day
+
+START_DATE = "1936.1.1"
+SEARCH_DIRS = ("common/ideas/", "common/country_leader/", "common/characters/", "common/unit_leader/",
+               "common/modifiers/", "common/dynamic_modifiers/")
+FOCUS_KEY = re.compile(r"^\s*(\w*focus\w*)\s*=\s*(-?[0-9]*\.?[0-9]+)\s*$", re.I)
+SPEED_WORDS = re.compile(r"speed|factor|progress|cost|duration|time", re.I)
 
 ORDER_NOTE = "dependency-first, one focus at a time; ties broken by (source file, source line, id)"
-DAYS_NOTE = "APPROXIMATED: base speed (cost x FOCUS_POINT_DAYS); focus-speed modifiers not applied"
+DAYS_NOTE = ("APPROXIMATED: cost x FOCUS_POINT_DAYS at the peace/war FOCUS_PROGRESS define read as progress per "
+             "day; focus-speed modifiers not applied")
 CHOICE_NOTE = ("APPROXIMATED: greedy per OR-group — no new mutual-exclusion conflict first, then least "
                "closure days, then source order; shared ancestors may make another combination cheaper")
 MAX_EXCLUSION_SEARCH = 64
@@ -236,14 +252,65 @@ def select_tree(index, tag, tree_id=None, target=None):
     return pool[0], basis
 
 
-def route_report(index, tag, target, tree_id=None):
+def focus_days(need, start, peace, war, war_day=None):
+    """Whole days to gain ``need`` progress from day ``start``; war rate from ``war_day`` on. None if never."""
+    before = 0 if war_day is None else max(0, war_day - start)
+    if war_day is None or need <= before * peace:
+        return math.ceil(need / peace - 1e-9) if peace > 0 else None
+    return before + math.ceil((need - before * peace) / war - 1e-9) if war > 0 else None
+
+
+def war_day_of(at_war_from):
+    if at_war_from is None:
+        return None
+    try:
+        return date_to_day(at_war_from) - date_to_day(START_DATE)
+    except ValueError as exc:
+        raise RouteError(f"INVALID_DATE: --at-war-from {at_war_from!r}: {exc}") from exc
+
+
+def apply_progress(route, rates, war_day=None):
+    """Recompute cumulative and total days of a planned route under the progress rates (in place)."""
+    cum = 0
+    for step in route["steps"]:
+        need = step["base_days"]["value"]
+        took = None if cum is None or need is None else focus_days(need, cum, rates["peace"], rates["war"], war_day)
+        cum = None if took is None else cum + took
+        step["cumulative_days"] = tagged(cum, "UNRESOLVED" if cum is None else "APPROXIMATED", DAYS_NOTE)
+    route["total_days"] = tagged(cum, "UNRESOLVED" if cum is None else "APPROXIMATED", DAYS_NOTE)
+    return route
+
+
+def search_focus_speed_modifiers(zf):
+    """Numeric focus-speed-like keys in idea, trait, character and modifier files. Reported, never applied."""
+    hits, ai_keys, files = [], set(), 0
+    for name in sorted(n for n in zf.namelist() if n.startswith(SEARCH_DIRS) and n.endswith(".txt")):
+        files += 1
+        for number, line in enumerate(read_member(zf, name).split("\n"), 1):
+            m = FOCUS_KEY.match(line.split("#", 1)[0].rstrip())
+            if not m or not SPEED_WORDS.search(m.group(1)):
+                continue
+            if m.group(1).lower().startswith("ai_"):
+                ai_keys.add(m.group(1))
+            else:
+                hits.append({"key": m.group(1), "value": float(m.group(2)), "file": name, "line": number})
+    return {"directories": list(SEARCH_DIRS), "files_scanned": files, "hits": hits,
+            "excluded_ai_weight_keys": sorted(ai_keys),
+            "result": "FOUND_NOT_APPLIED" if hits else "NONE_FOUND"}
+
+
+def route_report(index, tag, target, tree_id=None, at_war_from=None):
     tree, basis = select_tree(index, tag, tree_id, target)
-    route = plan_route(tree_universe(index, tree), target)
+    war_day = war_day_of(at_war_from)
+    rates = index["focus_progress"]["value"]
+    route = apply_progress(plan_route(tree_universe(index, tree), target), rates, war_day)
     return {
         "classification": CLASSIFICATION,
         "exactness_evidence": False,
         "tag": tag,
         "target": target,
+        "progress": tagged(dict(rates, at_war_from=at_war_from), "APPROXIMATED",
+                           "FOCUS_PROGRESS_PEACE/WAR defines read as progress per day"),
         "tree": tagged(tree["id"], "SOURCE_DERIVED" if basis == "LEXICAL_TAG_MATCH" else "APPROXIMATED",
                        basis + "; country-block weights/conditions not evaluated"),
         **route,
@@ -256,7 +323,13 @@ def _text(r):
         c = s["conditions_unresolved"]["value"]
         out.append(f"  {s['cumulative_days']['value']:>5}  {s['id']} (+{s['base_days']['value']})"
                    + (f"  [{','.join(c)}: UNRESOLVED]" if c else ""))
-    out.append(f"total_days = {r['total_days']['value']} ({r['total_days']['status']}: base speed)")
+    p = r["progress"]["value"]
+    out.append(f"total_days = {r['total_days']['value']} ({r['total_days']['status']}: progress per day peace "
+               f"{p['peace']:g}, war {p['war']:g}, at war from {p['at_war_from'] or 'never'}; no speed modifiers)")
+    if "focus_speed_modifier_search" in r:
+        s = r["focus_speed_modifier_search"]["value"]
+        out.append(f"focus-speed modifier search: {s['result']} ({s['files_scanned']} files)")
+        out += [f"  not applied: {h['key']} {h['file']}:{h['line']}" for h in s["hits"]]
     if r["mutually_exclusive_pairs_in_route"]["value"]:
         out.append(f"INFEASIBLE pairs: {r['mutually_exclusive_pairs_in_route']['value']}")
     for c in r["or_choices"]["value"]:
@@ -273,8 +346,12 @@ def _markdown(r):
     for i, s in enumerate(r["steps"], 1):
         out.append(f"| {i} | {s['id']} | {s['base_days']['value']} | {s['cumulative_days']['value']} | "
                    f"{', '.join(s['conditions_unresolved']['value']) or '-'} |")
-    out += ["", f"Total days: {r['total_days']['value']} ({r['total_days']['status']}: base speed, "
-                "no focus-speed modifiers)."]
+    p = r["progress"]["value"]
+    out += ["", f"Total days: {r['total_days']['value']} ({r['total_days']['status']}: peace rate {p['peace']:g}, "
+                f"war rate {p['war']:g}, at war from {p['at_war_from'] or 'never'}; no focus-speed modifiers)."]
+    if "focus_speed_modifier_search" in r:
+        s = r["focus_speed_modifier_search"]["value"]
+        out.append(f"Focus-speed modifier search: {s['result']} ({len(s['hits'])} hits, not applied).")
     if r["mutually_exclusive_pairs_in_route"]["value"]:
         out.append(f"Mutually exclusive pairs in route: {r['mutually_exclusive_pairs_in_route']['value']}")
     for c in r["or_choices"]["value"]:
@@ -294,13 +371,16 @@ def main(argv=None):
     ap.add_argument("--tag", required=True)
     ap.add_argument("--target", required=True)
     ap.add_argument("--tree", default=None)
+    ap.add_argument("--at-war-from", default=None, help="date YYYY.M.D from which the war progress rate applies")
     ap.add_argument("--format", choices=("json", "markdown", "text"), default="text")
     ap.add_argument("--zip", default=None)
     a = ap.parse_args(argv)
     with open_pinned(a.zip) as zf:
         index = build_index(zf)
+        search = search_focus_speed_modifiers(zf)
     try:
-        r = route_report(index, a.tag.upper(), a.target, a.tree)
+        r = route_report(index, a.tag.upper(), a.target, a.tree, a.at_war_from)
+        r["focus_speed_modifier_search"] = tagged(search, "SOURCE_DERIVED", "lexical key search; nothing applied")
     except RouteError as e:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(e)}))
         return 2

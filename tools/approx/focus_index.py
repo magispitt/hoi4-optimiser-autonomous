@@ -55,6 +55,19 @@ def read_focus_point_days(zf):
     return int(v) if v.is_integer() else v
 
 
+def read_focus_progress(zf):
+    """``{"peace": rate, "war": rate}`` from NFocus.FOCUS_PROGRESS_PEACE / FOCUS_PROGRESS_WAR."""
+    m = re.search(r"\bNFocus\s*=\s*\{(.*?)\n\}", read_member(zf, DEFINES), re.S)
+    body = re.sub(r"--[^\n]*", "", m.group(1)) if m else ""
+    out = {}
+    for name in ("peace", "war"):
+        d = re.search(r"\bFOCUS_PROGRESS_%s\s*=\s*([0-9.]+)" % name.upper(), body)
+        if not d:
+            raise ValueError(f"NFocus.FOCUS_PROGRESS_{name.upper()} not found in {DEFINES}")
+        out[name] = float(d.group(1))
+    return out
+
+
 def _num(s):
     v = float(s)
     return int(v) if v.is_integer() else v
@@ -174,6 +187,8 @@ def _build_index(zf, keep_raw=False):
         "exactness_evidence": False,
         "source": "baseline/v089/project/HOI4 basic information.zip",
         "focus_point_days": tagged(focus_point_days, "SOURCE_DERIVED", DEFINES + " NFocus.FOCUS_POINT_DAYS"),
+        "focus_progress": tagged(read_focus_progress(zf), "SOURCE_DERIVED",
+                                 DEFINES + " NFocus.FOCUS_PROGRESS_PEACE / FOCUS_PROGRESS_WAR"),
         "files_scanned": len(files),
         "malformed_files": malformed,
         "trees": trees,

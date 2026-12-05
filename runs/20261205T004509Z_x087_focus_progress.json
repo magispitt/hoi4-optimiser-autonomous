@@ -1,0 +1,67 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-05T00:05:10Z",
+ "run_finished_at": "2026-12-05T00:45:09Z",
+ "starting_commit": "9f51802742511a6be4557b6b0a166b461f56e9ad",
+ "precommit_head": "5a7662c91ac1e3add7cf6fff21dfd75bd1b5d559",
+ "topic": "X087: focus_path trust fix 2/3, peace/war focus progress defines and focus-speed modifier search",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261205T004509Z_x087_focus_progress.json",
+  "tools/approx/README.md",
+  "tools/approx/focus_check.py",
+  "tools/approx/focus_index.py",
+  "tools/approx/focus_path.py",
+  "tools/approx/tests/test_focus_path.py"
+ ],
+ "tests": [
+  {
+   "name": "test_focus_path, test_focus_check, test_focus_index, test_focus_branch, test_focus_rewards, test_focus_apply, test_front_door, test_cache, test_ci_workflow (138 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "test_conflict_dates, test_opening_plan, test_examples, test_war_triggers, test_law_path (51 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "examples --check; focus_check re-run (index rule PASS, modifier search NONE_FOUND)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "wider batch including force_for_date, branch_compare, division_eval, land_bridge, production_check tests: stopped by a local time limit before finishing",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "5a7662c91ac1e3add7cf6fff21dfd75bd1b5d559",
+  "status": "PASS",
+  "details": "HOI4 repository validation run 47453150780 and approximation tools run 47453150544 success."
+ },
+ "evidence_used": [
+  "pinned game-files ZIP (read-only): common/defines/00_defines.lua, common/national_focus, idea/trait/character/modifier files",
+  "frozen pre-turn snapshot (read-only, via focus_check)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[89].",
+ "notes": "PLANNING_APPROXIMATION. Both progress defines are 1, so totals are unchanged; no focus-speed modifier key found. focus_path stays EXPERIMENTAL (fix 2/3). Queue cursor 88 -> 89.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZVxzbUSwv1UAYLhwnuj",
+  "scheduled_for": "2026-12-05T00:00:00Z",
+  "started_at": "2026-12-05T00:05:10Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-05/session_015GHZVxzbUSwv1UAYLhwnuj.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-05/session_015GHZVxzbUSwv1UAYLhwnuj.end.json"
+ }
+}

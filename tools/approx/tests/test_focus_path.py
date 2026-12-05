@@ -1,4 +1,6 @@
 """Focused regressions for the PLANNING_APPROXIMATION focus route planner (real pinned zip)."""
+import re
+import math
 import io
 import json
 from contextlib import redirect_stdout
@@ -6,7 +8,9 @@ from contextlib import redirect_stdout
 import pytest
 
 from tools.approx.focus_index import open_pinned, build_index
-from tools.approx.focus_path import RouteError, main, plan_route, route_report, select_tree, tree_universe
+from tools.approx.clausewitz import read_member
+from tools.approx.focus_path import (RouteError, focus_days, main, plan_route, route_report, search_focus_speed_modifiers,
+                                     select_tree, tree_universe)
 
 
 @pytest.fixture(scope="module")
@@ -114,3 +118,35 @@ def test_cli_text(index):
     out = buf.getvalue()
     assert out.startswith("[PLANNING_APPROXIMATION] ROM route to ROM_join_comintern")
     assert "total_days = 280" in out
+
+
+# ---------------------------------------------------------------- X087: peace/war progress rates and modifier search
+
+def test_no_war_totals_equal_base_days_and_war_defines_are_applied():
+    with open_pinned() as zf:
+        index = build_index(zf)
+        search = search_focus_speed_modifiers(zf)
+        defines = read_member(zf, "common/defines/00_defines.lua")
+    rates = index["focus_progress"]["value"]
+    for name in ("peace", "war"):  # re-read from source
+        found = re.search(r"FOCUS_PROGRESS_%s\s*=\s*([0-9.]+)" % name.upper(), defines)
+        assert rates[name] == float(found.group(1))
+    plain = route_report(index, "ROM", "ROM_join_comintern")
+    base = sum(s["base_days"]["value"] for s in plain["steps"])
+    assert plain["total_days"]["value"] == base
+    war = route_report(index, "ROM", "ROM_join_comintern", at_war_from="1936.3.1")
+    # hand computation: 59 days of peace before 1936.3.1 (31 + 28), the rest at the war rate
+    assert war["total_days"]["value"] == 59 + math.ceil((base - 59 * rates["peace"]) / rates["war"])
+    assert war["progress"]["value"]["at_war_from"] == "1936.3.1"
+    assert search["hits"] == [] and search["result"] == "NONE_FOUND" and search["files_scanned"] > 100
+    with pytest.raises(RouteError):
+        route_report(index, "ROM", "ROM_join_comintern", at_war_from="1936-03-01")
+
+
+def test_focus_days_hand_cases_with_distinct_rates():
+    assert focus_days(70, 0, 1, 1) == 70
+    assert focus_days(70, 0, 1, 2) == 70                 # no war declared: war rate unused
+    assert focus_days(70, 0, 1, 2, war_day=30) == 50     # 30 peace days + 40 progress at 2 per day
+    assert focus_days(70, 100, 1, 2, war_day=30) == 35   # starts after the war began
+    assert focus_days(70, 0, 1, 2, war_day=70) == 70     # finishes as the war starts
+    assert focus_days(70, 0, 1, 0, war_day=10) is None
