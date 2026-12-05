@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-05T05:09:22Z",
+  "run_finished_at": "2026-12-05T05:09:54Z",
+  "starting_commit": "77ac964d31941187bd21ad01a2cd00086e3812cd",
+  "precommit_head": "77ac964d31941187bd21ad01a2cd00086e3812cd",
+  "topic": "Owner direction 2026-12-05: record worker cadence change (every 2 h -> every 4 h) and weekly usage calibration in AUTOMATION_PROVIDER.md",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTOMATION_PROVIDER.md",
+    "runs/20261205T050954Z_owner_cadence_4h.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head CI",
+      "status": "PASS",
+      "environment": "GitHub Actions",
+      "details": "Exact SHA 77ac964: HOI4 repository validation and HOI4 approximation tools success."
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "CONTROL_PLANE_OK"
+    },
+    {
+      "name": "receipt JSON Schema validation against RUN_RECEIPT_SCHEMA.json",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "77ac964d31941187bd21ad01a2cd00086e3812cd",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "All workflow runs for the exact starting HEAD completed success."
+  },
+  "evidence_used": [
+    "Owner request in the live session (2026-12-05): calibrate automations to use 100% of this week's usage by Friday 2026-12-11",
+    "Scheduled task trig_01Nxo12TXL9z1As9xKnfs1bB cron changed to CRON_TZ=America/Regina 0 0,4,8,12,16,20 * * * at 2026-12-05T04:08:51Z",
+    "automation-telemetry END records 2026-11-28 - 2026-12-04 (run durations; missing 2026-12-04 10:00Z-20:00Z worker slots)",
+    "AUTOMATION_PROVIDER.md owner usage policy (2026-12-03)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker continues the queue at the 4-hour cadence (next 2026-12-05 06:00Z). Mid-week usage recheck 2026-12-08 21:00 America/Regina.",
+  "notes": "Docs-only owner control-plane change; no queue, product goal, exactness standard or test changed. Made after the 04:05Z worker run's END record (finished 04:33:54Z) to avoid racing its lease. The 4% per run-hour figure is an estimate derived from run durations and the owner's 60%-by-Wednesday report, not a measurement of the allowance."
+}
