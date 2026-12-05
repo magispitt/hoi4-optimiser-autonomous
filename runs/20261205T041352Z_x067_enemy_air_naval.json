@@ -1,0 +1,61 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-05T04:05:21Z",
+ "run_finished_at": "2026-12-05T04:13:52Z",
+ "starting_commit": "8f92e26d4a1c990eacb72d9dafd122a31460dae1",
+ "precommit_head": "8f92e26d4a1c990eacb72d9dafd122a31460dae1",
+ "topic": "X067: enemy air and naval estimate (enemy_force --air-naval)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261205T041352Z_x067_enemy_air_naval.json",
+  "tools/approx/README.md",
+  "tools/approx/enemy_air_naval.py",
+  "tools/approx/enemy_force.py",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_enemy_air_naval.py"
+ ],
+ "tests": [
+  {
+   "name": "test_enemy_air_naval (9 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "test_enemy_force, test_ai_enemy, test_ci_workflow, test_front_door, test_force_for_date, test_examples, test_cache, test_start_oob, test_production_plan (148 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python3 -m tools.approx.examples --check",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "8f92e26d4a1c990eacb72d9dafd122a31460dae1",
+  "status": "PASS",
+  "details": "HOI4 repository validation and approximation tools success."
+ },
+ "evidence_used": [
+  "pinned game-files ZIP (read-only): history/units, history/countries, technologies, defines; certified Air Designer v0.8 and Ship Designer v0.5 through the bridge"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[92].",
+ "notes": "PLANNING_APPROXIMATION. The sections are opt-in (--air-naval or --enemy-allocation) so the X032 report is unchanged without them. Designs are the single-stat designer ranking, re-chosen each 1 January; under --enemy-model ai-files the common/ai_equipment preferences are not converted into designs (UNRESOLVED). Production split and AI behaviour are assumed. Queue cursor 91 -> 92.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZVzBt9e13QDby3rYpqo",
+  "scheduled_for": "2026-12-05T04:00:00Z",
+  "started_at": "2026-12-05T04:05:21Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-05/session_015GHZVzBt9e13QDby3rYpqo.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-05/session_015GHZVzBt9e13QDby3rYpqo.end.json"
+ }
+}

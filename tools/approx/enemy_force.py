@@ -17,6 +17,9 @@ Cell score (APPROXIMATED, a named summary of the simulator output, not a combat-
   * expected engine: +1 if you win, -1 if the enemy wins, 0 otherwise (time limit);
   * stochastic engine: P(you win) - P(enemy wins) over the runs.
 
+``--air-naval`` (or ``--enemy-allocation``) adds ``enemy_air_naval``: the enemy's start air wings and fleets plus
+a fixed-split production estimate at the date (X067, ``enemy_air_naval``). Without it the report is unchanged.
+
 Land-derived values stay EXPERIMENTAL: the Land Designer goldens are unrecoverable
 (HAR-2026-11-30-X014-LAND-GOLDENS, CLOSED_UNRECOVERABLE).
 
@@ -29,6 +32,7 @@ CLI:  python -m tools.approx.enemy_force --tag <TAG> --enemy <TAG> --date <YYYY.
           [--division-limit N] [--max-support N] [--tank-roles light] [--tank-limit N]
           [--research-targets ID ...] [--assume-technologies ID ...] [--attacker mine|enemy]
           [--engine expected|stochastic] [--runs N] [--seed N] [--start 1936.1.1] [--format json|text|markdown]
+          [--air-naval] [--enemy-allocation JSON] [--air-limit N] [--ship-limit N] [--max-hulls N] [--dlc NAME ...]
 """
 from __future__ import annotations
 
@@ -116,8 +120,10 @@ def rank(grid, mine_ids):
 def build_report(zf, tag, enemy, date, terrains=None, top=None, division_roles=None, width=None,
                  division_limit=None, max_support=None, tank_roles=None, tank_limit=None, targets=(), assume=(),
                  attacker=None, engine=None, runs=None, seed=None, start="1936.1.1", combat=None, land=None,
-                 pool=None, enemy_model=None, dlcs_declared=None):
+                 pool=None, enemy_model=None, dlcs_declared=None, air_naval=False, enemy_allocation=None,
+                 air_naval_bounds=None):
     from tools.approx import ai_enemy
+    from tools.approx import enemy_air_naval as ean
     from tools.approx import division_matchup as dm
     from tools.approx import land_force_design as lfd
     from tools.approx.division_eval import _land
@@ -133,8 +139,21 @@ def build_report(zf, tag, enemy, date, terrains=None, top=None, division_roles=N
     enemy_model = enemy_model or "top-ranked"
     if enemy_model not in ai_enemy.MODELS:
         raise EnemyForceError(f"--enemy-model must be one of {ai_enemy.MODELS}")
-    if enemy_model != "ai-files" and dlcs_declared is not None:
-        raise EnemyForceError("--dlc needs --enemy-model ai-files (it selects the enemy start order of battle)")
+    air_naval = bool(air_naval or enemy_allocation is not None)
+    if enemy_model != "ai-files" and not air_naval and dlcs_declared is not None:
+        raise EnemyForceError("--dlc needs --enemy-model ai-files or --air-naval (it selects the enemy start "
+                              "order of battle)")
+    if air_naval:  # fail before the (slow) land stages
+        if start != ean.PRODUCTION_START:
+            raise EnemyForceError(f"--air-naval estimates production from {ean.PRODUCTION_START}; --start {start} "
+                                  "is not supported")
+        try:
+            ean.parse_enemy_allocation(enemy_allocation)
+            ean.period_starts(date)
+        except ean.EnemyAirNavalError as exc:
+            raise EnemyForceError(str(exc)) from exc
+    elif air_naval_bounds and any(v is not None for v in air_naval_bounds.values()):
+        raise EnemyForceError("--air-limit, --ship-limit and --max-hulls need --air-naval")
     if p["engine"] not in ENGINES:
         raise EnemyForceError(f"--engine must be one of {ENGINES}")
     if not (isinstance(p["top"], int) and p["top"] >= 1):
@@ -243,6 +262,13 @@ def build_report(zf, tag, enemy, date, terrains=None, top=None, division_roles=N
         report["enemy_estimate"]["template_sources"] = {t["template_id"]: t["source"]
                                                         for t in ai["land_templates"]["value"]}
         report["unresolved"] += ai["unresolved"]
+    if air_naval:
+        try:
+            report["enemy_air_naval"] = ean.section(
+                zf, enemy, date, targets, assume, enemy_allocation, dlcs_declared, air_naval_bounds,
+                technologies_at=lambda day: _ai_technologies(zf, enemy, day, targets, assume, start))
+        except ean.EnemyAirNavalError as exc:
+            raise EnemyForceError(str(exc)) from exc
     return report
 
 
@@ -289,6 +315,9 @@ def render_text(rep, markdown=False):
         L.append(f"{b}cell: {c['mine']} vs {c['enemy']} in {c['terrain']}: score {c['score']['value']:+.3f} "
                  f"divisions {c['divisions']}")
     L += [f"{b}UNRESOLVED: {u['value']}" for u in rep["unresolved"]]
+    if "enemy_air_naval" in rep:
+        from tools.approx.enemy_air_naval import text_lines
+        L += [b + line for line in text_lines(rep["enemy_air_naval"])]
     return "\n".join(L)
 
 
@@ -316,19 +345,30 @@ def main(argv=None):
     ap.add_argument("--start", default="1936.1.1")
     ap.add_argument("--enemy-model", default=None, help="top-ranked (default) or ai-files (X066)")
     ap.add_argument("--dlc", nargs="*", default=None,
-                    help="with ai-files: DLC set for the enemy start divisions (names, 'none' or 'all')")
+                    help="with ai-files or --air-naval: DLC set for the enemy start units (names, 'none' or 'all')")
+    ap.add_argument("--air-naval", action="store_true", help="add the enemy air and naval estimate (X067)")
+    ap.add_argument("--enemy-allocation", default=None,
+                    help='enemy production split {"air": {...}, "naval": {...}} (implies --air-naval)')
+    ap.add_argument("--air-limit", type=int, default=None, help="air designs generated per line (default 100)")
+    ap.add_argument("--ship-limit", type=int, default=None, help="ship designs generated per hull (default 50)")
+    ap.add_argument("--max-hulls", type=int, default=None, help="newest hulls searched per class (default 1)")
     ap.add_argument("--format", choices=("json", "text", "markdown"), default="json")
     ap.add_argument("--zip", default=None)
     a = ap.parse_args(argv)
+    from tools.approx.air_designs import AirDesignsError
     from tools.approx.designer_bridge import DesignerBridgeError
+    from tools.approx.ship_designs import ShipDesignsError
     from tools.approx.start_oob import StartOobError
     try:
         with open_pinned(a.zip) as zf:
             rep = build_report(zf, a.tag, a.enemy, a.date, a.terrain, a.top, a.division_roles, a.width,
                                a.division_limit, a.max_support, a.tank_roles, a.tank_limit, a.research_targets,
                                a.assume_technologies, a.attacker, a.engine, a.runs, a.seed, a.start, pool=a.pool,
-                               enemy_model=a.enemy_model, dlcs_declared=a.dlc)
-    except (EnemyForceError, DesignerBridgeError, StartOobError) as exc:
+                               enemy_model=a.enemy_model, dlcs_declared=a.dlc, air_naval=a.air_naval,
+                               enemy_allocation=a.enemy_allocation,
+                               air_naval_bounds={"air_limit": a.air_limit, "ship_limit": a.ship_limit,
+                                                 "max_hulls": a.max_hulls})
+    except (EnemyForceError, DesignerBridgeError, StartOobError, AirDesignsError, ShipDesignsError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2
     if a.format == "json":
