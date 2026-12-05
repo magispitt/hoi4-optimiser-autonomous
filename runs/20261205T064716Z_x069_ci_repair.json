@@ -1,0 +1,51 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-05T06:05:06Z",
+ "run_finished_at": "2026-12-05T06:47:16Z",
+ "starting_commit": "ede017f9599e70f39231060ad3bc6d515bb51c9d",
+ "precommit_head": "92fde2c8d34b8f08d07acc09459d907cec244d72",
+ "topic": "CI repair of X069: regenerate the generalization smoke record; correct the previous receipt",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "runs/20261205T064716Z_x069_ci_repair.json",
+  "tools/approx/generalization_smoke_results.json"
+ ],
+ "tests": [
+  {
+   "name": "python3 -m tools.approx.generalization_smoke --write (rc 0, ERROR 0); result equals the summary CI printed for 92fde2c",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "after the 92fde2c push: save-started construction_plan, save-continued and other production_plan smoke runs, production_check, law route opening_plan, examples --check, branch_compare",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "test_generalization_smoke and the full approximation-tools workflow on this repair",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "92fde2c8d34b8f08d07acc09459d907cec244d72",
+  "status": "FAIL",
+  "details": "HOI4 repository validation 47489403104 success. HOI4 approximation tools 47489403173 failed: smoke (generalization_smoke --check) and tests shard 1 (generalization smoke record differs); shards 2 and 3 and the acceptance jobs did not fail."
+ },
+ "evidence_used": [
+  "CI job logs 145578438019 and 145578438400"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI (the smoke steps after generalization_smoke did not run in CI on 92fde2c), then tasks[94] (X062).",
+ "notes": "CORRECTION: runs/20261205T063144Z_x069_state_building_slots.json lists 'generalization_smoke --check' as passed. That is wrong: the local run hit its 200 s timeout and printed nothing, and the exit status read was that of the pipe's last command. The check had not run to completion; CI then failed it. The only record change is unresolved_items (+1 for 30 tags, +2 for 2), from X069's new UNRESOLVED entries; statuses and counts are unchanged (ERROR 0). Cursor unchanged (94).",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZW2Ua4KgSb3vDc6J9sx",
+  "scheduled_for": "2026-12-05T06:00:00Z",
+  "started_at": "2026-12-05T06:05:06Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-05/session_015GHZW2Ua4KgSb3vDc6J9sx.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-05/session_015GHZW2Ua4KgSb3vDc6J9sx.end.json"
+ }
+}
