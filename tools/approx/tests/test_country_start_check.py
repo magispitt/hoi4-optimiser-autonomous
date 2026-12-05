@@ -118,3 +118,29 @@ def test_missing_default_fixture_exits_2(monkeypatch, tmp_path):
     monkeypatch.setattr(ss, "FIXTURE", tmp_path / "gone.melted.hoi4")
     code, out = run([])
     assert code == 2 and "save not found" in out
+
+
+def test_states_block_gives_pass_and_contradiction_per_field(tmp_path, history):
+    """SYNTHETIC test-only states block built to match the history totals, then with one dockyard added."""
+    values = chk.history_values(history)
+    owned = values["owned_states"][0]
+    totals = {chk.FACTORY_KEYS[f]: values[f][0] for f in chk.FACTORY_KEYS}
+
+    def save(name, extra_dockyards):
+        first = " ".join(f"{k}={{ level={v + (extra_dockyards if k == 'dockyard' else 0)} }}"
+                         for k, v in totals.items())
+        rows = "".join(f"\t{s}={{\n\t\towner=\"ENG\"\n\t\tbuildings={{ {first if i == 0 else ''} }}\n\t}}\n"
+                       for i, s in enumerate(owned))
+        path = tmp_path / name
+        _synthetic_start_save(path, history, "democratic")
+        path.write_text(path.read_text(encoding="utf-8").rstrip("\n") + "\nstates={\n" + rows + "}\n", encoding="utf-8")
+        return str(path)
+
+    code, out = run(["--save", save("a.hoi4", 0), "--tag", "ENG", "--format", "json"])
+    rep = json.loads(out)
+    assert code == 0 and rep["counts"] == {"PASS": 7, "CONTRADICTION": 0, "NOT_COMPARABLE": 0}, out
+    assert _rows(rep)["dockyards"]["save_status"] == "APPROXIMATED"
+    code, out = run(["--save", save("b.hoi4", 1), "--tag", "ENG", "--format", "json"])
+    row = _rows(json.loads(out))["dockyards"]
+    assert code == 1 and row["result"] == chk.CONTRADICTION
+    assert row["difference"] == {"history": totals["dockyard"], "save": totals["dockyard"] + 1}

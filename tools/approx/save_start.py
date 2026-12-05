@@ -66,8 +66,24 @@ def _scalar(block, key):
     return None
 
 
-def read_state_factories(melted, tag):
-    """(counts dict or None, note). Counts are summed building levels over states owned by ``tag``."""
+def _level(state_id, kind, value):
+    """Integer level of one building entry, or None when the entry has no ``level`` in the expected shape."""
+    lvl = _scalar(value, "level") if isinstance(value, list) else None
+    if lvl is None:
+        return None
+    try:
+        return int(float(lvl))
+    except (ValueError, OverflowError) as exc:
+        raise SaveStartError(f"state {state_id} {kind} level {lvl!r} not numeric") from exc
+
+
+def read_states(melted, tag):
+    """(info or None, note) from the save's top-level states block (APPROXIMATED; see STATES_READER).
+
+    ``info``: ``owned`` ({state id: {building: level}}, states whose ``owner`` is the tag), ``controlled`` (ids whose
+    ``controller`` is the tag, or None when no state names a controller), ``without_controller`` (count),
+    ``unread`` ({building: [state ids]} for owned entries without a readable level) and ``no_buildings`` (ids of
+    owned states with no buildings block). Nothing unread is counted as zero by callers of ``factory_gap``."""
     text = _states_text(melted)
     if text is None:
         return None, "the save has no top-level states block"
@@ -78,26 +94,60 @@ def read_state_factories(melted, tag):
     top = next((e for e in block if e["key"] == "states" and isinstance(e["value"], list)), None)
     if top is None:
         return None, "the save states block is empty or malformed"
-    counts = {k: 0 for k in FACTORY_TYPES}
-    owned = []
+    owned, controlled, unread, no_buildings = {}, [], {}, []
+    without_controller = total = 0
     for st in top["value"]:
         if st["key"] is None or not isinstance(st["value"], list):
             continue
+        sid = st["key"]
+        total += 1
+        controller = _scalar(st["value"], "controller")
+        if controller is None:
+            without_controller += 1
+        elif controller == tag:
+            controlled.append(sid)
         if _scalar(st["value"], "owner") != tag:
             continue
-        owned.append(st["key"])
-        for b in st["value"]:
-            if b["key"] != "buildings" or not isinstance(b["value"], list):
-                continue
+        levels = owned[sid] = {}
+        blocks = [b for b in st["value"] if b["key"] == "buildings" and isinstance(b["value"], list)]
+        if not blocks:
+            no_buildings.append(sid)
+        for b in blocks:
             for bt in b["value"]:
-                if bt["key"] in counts and isinstance(bt["value"], list):
-                    lvl = _scalar(bt["value"], "level")
-                    try:
-                        counts[bt["key"]] += int(float(lvl)) if lvl is not None else 0
-                    except ValueError as exc:
-                        raise SaveStartError(f"state {st['key']} {bt['key']} level {lvl!r} not numeric") from exc
-    if not owned:
-        return None, f"{tag} owns no state in the save states block"
+                if bt["key"] is None:
+                    continue
+                lvl = _level(sid, bt["key"], bt["value"])
+                if lvl is None:
+                    unread.setdefault(bt["key"], []).append(sid)
+                else:
+                    levels[bt["key"]] = levels.get(bt["key"], 0) + lvl
+    return {"owned": owned, "controlled": None if without_controller == total else controlled,
+            "without_controller": without_controller, "unread": unread, "no_buildings": no_buildings}, (
+        f"{len(owned)} owned states in the save states block")
+
+
+def factory_gap(info, tag):
+    """Why factory totals cannot be summed from ``read_states`` info, or None."""
+    if not info["owned"]:
+        return f"{tag} owns no state in the save states block"
+    if len(info["no_buildings"]) == len(info["owned"]):
+        return f"no state owned by {tag} has a buildings block in the save states block"
+    bad = {k: info["unread"][k] for k in FACTORY_TYPES if k in info["unread"]}
+    if bad:
+        return f"factory building entries without a readable level (state ids by type: {bad})"
+    return None
+
+
+def read_state_factories(melted, tag):
+    """(counts dict or None, note). Counts are summed building levels over states owned by ``tag``."""
+    info, note = read_states(melted, tag)
+    if info is None:
+        return None, note
+    gap = factory_gap(info, tag)
+    if gap:
+        return None, gap
+    counts = {k: sum(levels.get(k, 0) for levels in info["owned"].values()) for k in FACTORY_TYPES}
+    owned = list(info["owned"])
     return {**counts, "owned_states": owned}, f"sum over {len(owned)} owned states in the save states block"
 
 

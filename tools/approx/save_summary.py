@@ -9,8 +9,12 @@ represents, by importing it unmodified:
     ``_parse_game_date`` (``save_state_foundation.Hoi4SerializedClock``).
 
 Values the parser reads from the save are SOURCE_DERIVED (observed). Requested fields it does not
-represent (owned/controlled states, civilian/military factories and dockyards, construction lines,
-available manpower, the law/idea split) are listed UNRESOLVED and never defaulted.
+represent are listed UNRESOLVED and never defaulted (construction lines, building slots, available
+manpower, the law/idea split).
+
+Owned and controlled states, civilian/military factories, dockyards and owned-state building levels are not
+represented by the certified parser either. When the save has a top-level ``states`` block they are read by the
+``tools.approx.save_start`` states-block reader and tagged APPROXIMATED (X092); otherwise UNRESOLVED.
 
 ``HOI4bin5`` (ironman/binary) saves are decoded only by the pinned Rakaly 0.8.19 identity recorded in
 ``working/v090/save_state_evidence/V090_EXISTING_EVIDENCE_FREEZE_1.19.2.json`` ``decoder_provenance``,
@@ -34,6 +38,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from tools.approx import save_start as sst
 from tools.approx.clausewitz import REPO_ROOT
 from tools.approx.tech_index import CLASSIFICATION, tagged
 
@@ -43,16 +48,17 @@ FREEZE = REPO_ROOT / "working" / "v090" / "save_state_evidence" / "V090_EXISTING
 FIXTURE = REPO_ROOT / "workspace" / "campaign" / "tests" / "fixtures" / "v085_minimal_1_19_2.melted.hoi4"
 VERSION_PREFIX = "1.19.2."
 PARSER = "workspace/campaign/src/hoi4_campaign_orchestrator/binary_save_import.py (imported unmodified)"
+_STATES = "the certified parser does not represent the save's states block"
 UNRESOLVED_FIELDS = {
-    "owned_states": "the certified parser does not represent the save's states block (ownership)",
-    "controlled_states": "the certified parser does not represent the save's states block (control)",
-    "civilian_factories": "state buildings are not represented by the certified parser "
-                          "(its own unsupported path construction_and_factory_owner)",
-    "military_factories": "state buildings are not represented by the certified parser "
-                          "(its own unsupported path construction_and_factory_owner)",
-    "dockyards": "state buildings are not represented by the certified parser "
-                 "(its own unsupported path construction_and_factory_owner)",
-    "construction_lines": "construction queue is not represented by the certified parser",
+    "owned_states": f"{_STATES} (ownership)",
+    "controlled_states": f"{_STATES} (control)",
+    "civilian_factories": f"{_STATES} (state buildings)",
+    "military_factories": f"{_STATES} (state buildings)",
+    "dockyards": f"{_STATES} (state buildings)",
+    "state_buildings": f"{_STATES} (state buildings, including infrastructure)",
+    "building_slots": "building slots per state are not read from the save",
+    "construction_lines": "construction queue is not represented by the certified parser, and no other reader "
+                          "of its format exists here",
     "available_manpower": "the parser reads only the raw manpower ratio field and marks its mapping to "
                           "available manpower unsupported",
     "laws_vs_ideas": "the save lists laws and ideas together under politics.ideas; the split is not made",
@@ -106,6 +112,57 @@ def melt_binary(save, decoder=None):
     return out
 
 
+FACTORY_FIELDS = {"civilian_factories": "industrial_complex", "military_factories": "arms_factory",
+                  "dockyards": "dockyard"}
+STATE_FIELDS = ("owned_states", "controlled_states", *FACTORY_FIELDS, "state_buildings")
+
+
+def _ids(ids):
+    return sorted((int(i) if i.isdigit() else i for i in ids), key=lambda i: (isinstance(i, str), i))
+
+
+def state_values(melted, tag):
+    """({field: tagged APPROXIMATED value}, {field: why unavailable}) from the save's states block."""
+    try:
+        info, note = sst.read_states(melted, tag)
+    except (sst.SaveStartError, UnicodeDecodeError) as exc:
+        info, note = None, f"states block unreadable: {exc}"
+    if info is not None and not info["owned"] and not info["controlled"]:
+        info, note = None, f"{tag} owns or controls no state in the save states block"
+    if info is None:
+        return {}, {f: note for f in STATE_FIELDS}
+    values, why = {}, {}
+
+    def put(field, value, extra):
+        values[field] = tagged(value, "APPROXIMATED", f"{extra}; {sst.STATES_READER}")
+
+    if info["owned"]:
+        put("owned_states", _ids(info["owned"]), "states whose owner is the tag")
+        put("state_buildings", {str(s): dict(sorted(v.items())) for s, v in info["owned"].items()},
+            "building levels per owned state; a building not listed was not read"
+            + (f"; entries without a readable level: {info['unread']}" if info["unread"] else "")
+            + (f"; owned states without a buildings block: {_ids(info['no_buildings'])}"
+               if info["no_buildings"] else ""))
+    else:
+        why["owned_states"] = why["state_buildings"] = f"{tag} owns no state in the save states block"
+    if info["controlled"] is None:
+        why["controlled_states"] = "no state in the save states block names a controller"
+    else:
+        put("controlled_states", _ids(info["controlled"]),
+            f"states whose controller is the tag; {info['without_controller']} states name no controller "
+            "and are not assumed controlled")
+    gap = sst.factory_gap(info, tag)
+    for field, building in FACTORY_FIELDS.items():
+        if gap:
+            why[field] = gap
+        else:
+            put(field, sum(v.get(building, 0) for v in info["owned"].values()),
+                f"sum of {building} levels over {len(info['owned'])} owned states"
+                + (f" ({len(info['no_buildings'])} without a buildings block count as none)"
+                   if info["no_buildings"] else ""))
+    return values, why
+
+
 def summarize(save, tag, decoder=None):
     """Summary dict for ``tag`` in ``save``; every value tagged."""
     bsi = _parser()
@@ -147,7 +204,9 @@ def summarize(save, tag, decoder=None):
 
     lines = [{**ln, "model": model(ln["equipment_id"])} for ln in obs["economy"]["military_production_lines"]]
     stock = [{**r, "model": model(r["equipment_id"])} for r in obs["economy"]["equipment_stockpile"]]
-    unresolved = [tagged(f"{k}: {v}", "UNRESOLVED") for k, v in UNRESOLVED_FIELDS.items()]
+    states, why = state_values(melted, tag)
+    unresolved = [tagged(f"{k}: {v}" + (f" ({why[k]})" if k in why else ""), "UNRESOLVED")
+                  for k, v in UNRESOLVED_FIELDS.items() if k not in states]
     missing = sorted(i for i in used if i not in registry)
     if missing:
         unresolved.append(tagged(f"equipment ids not in the save's registry: {missing}", "UNRESOLVED"))
@@ -183,6 +242,7 @@ def summarize(save, tag, decoder=None):
         "force_record_counts": tagged({k: obs["forces"][k] for k in
                                        ("division_record_count", "fleet_record_count", "deployment_queue_record_count")},
                                       S, obsn + "; " + obs["forces"]["mapping_status"]),
+        **states,
         "unresolved": unresolved,
         "_observed": obs,
     }
@@ -245,6 +305,9 @@ def render_text(rep, markdown=False):
         m = ln["model"] or {}
         L.append(f"{b}line {ln['line_id']}: {m.get('archetype', 'UNRESOLVED model')} {m.get('name', '')} "
                  f"x{ln['active_factories']} factories, efficiencies {ln['factory_efficiencies']} [SOURCE_DERIVED]")
+    for k in STATE_FIELDS:
+        if k in rep and k != "state_buildings":
+            L.append(f"{b}{k}: {v(k)} [{rep[k]['status']}: save states-block reader, not the certified parser]")
     for u in rep["unresolved"]:
         L.append(f"{b}[{u['status']}] {u['value']}")
     return "\n".join(L)

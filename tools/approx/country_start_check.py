@@ -8,6 +8,10 @@ For each tag, the ``country_start`` values at 1936.1.1 are compared with the sam
   NOT_COMPARABLE  with the reason: ``save_summary`` does not represent the field, or the save is not at the start
                   date and the field can have changed by then, or ``country_start`` leaves it UNRESOLVED.
 
+Owned states, factories and dockyards come from ``save_summary``'s states-block reader (APPROXIMATED, not the
+certified parser; X092), so a PASS or CONTRADICTION on them carries that status in ``save_status``. Without a
+readable states block they stay NOT_COMPARABLE.
+
 NOT_COMPARABLE is never a pass. The default save is the repository's small melted fixture, a test fixture and not
 a campaign start; no reference is made up when it cannot supply one. Read-only on the pinned game files and the
 save; never writes to or feeds back into certified v0.89, exact owners, evidence or audits; never exactness
@@ -34,16 +38,14 @@ SAVE_START_DATE = "1936-01-01"  # save_summary's date form
 PASS, CONTRADICTION, NOT_COMPARABLE = "PASS", "CONTRADICTION", "NOT_COMPARABLE"
 # field -> (save_summary key or None, why it can change after the start date)
 FIELDS = {
-    "owned_states": (None, ""),
-    "civilian_factories": (None, ""),
-    "military_factories": (None, ""),
-    "dockyards": (None, ""),
+    "owned_states": ("owned_states", "states change owner during play"),
+    "civilian_factories": ("civilian_factories", "factories are built, converted and lost during play"),
+    "military_factories": ("military_factories", "factories are built, converted and lost during play"),
+    "dockyards": ("dockyards", "dockyards are built and lost during play"),
     "researched_technologies": ("researched_technologies", "research completes during play"),
     "laws_and_ideas": ("ideas_and_laws", "laws and ideas are changed by political power, focuses and events"),
     "ruling_ideology": ("ideology", "elections, focuses, events and civil wars can change the ruling party"),
 }
-# country_start_check field -> key of save_summary.UNRESOLVED_FIELDS for the fields it does not represent
-ABSENT = {f: f for f in ("owned_states", "civilian_factories", "military_factories", "dockyards")}
 FACTORY_KEYS = {"civilian_factories": "industrial_complex", "military_factories": "arms_factory",
                 "dockyards": "dockyard"}
 
@@ -102,11 +104,11 @@ def compare(history, summary):
     for field, (save_key, changes) in FIELDS.items():
         value, note = history[field]
         row = {"field": field, "history": value, "history_note": note, "save": None}
-        if save_key is None:
-            row.update(result=NOT_COMPARABLE, reason="absent from save_summary: "
-                                                     + ss.UNRESOLVED_FIELDS[ABSENT[field]])
+        if save_key not in summary and field in ss.UNRESOLVED_FIELDS:
+            row.update(result=NOT_COMPARABLE, reason="absent from save_summary: " + ss.UNRESOLVED_FIELDS[field])
         else:
             row["save"] = summary[save_key]["value"]
+            row["save_status"] = summary[save_key].get("status")
             if not at_start:
                 row.update(result=NOT_COMPARABLE,
                            reason=f"save date {date} is not the start date {SAVE_START_DATE}; {changes}")

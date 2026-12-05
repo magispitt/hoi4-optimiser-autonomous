@@ -1,0 +1,74 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-05T14:05:13Z",
+ "run_finished_at": "2026-12-05T14:12:07Z",
+ "starting_commit": "06e3f386d309c5855aebe6e6193402ba6b205753",
+ "precommit_head": "06e3f386d309c5855aebe6e6193402ba6b205753",
+ "topic": "X092: owned/controlled states and state buildings from a save",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261205T141207Z_x092_save_states.json",
+  "tools/approx/README.md",
+  "tools/approx/country_start_check.py",
+  "tools/approx/save_start.py",
+  "tools/approx/save_summary.py",
+  "tools/approx/tests/test_country_start_check.py",
+  "tools/approx/tests/test_save_summary.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_save_summary, test_save_start, test_country_start_check (26 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_resources, test_focus_check, test_war_date_sweep, test_front_door, test_ci_workflow, test_save_lines, test_construction_plan (124 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python3 -m tools.approx.examples --check (EXAMPLES_OK)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "melted-fixture smoke: save_summary text, construction_plan --save, production_plan --save",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "save_summary --uk-freeze-check (no UK save or decoder locally)",
+   "status": "SKIP",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "remaining test files, smoke and acceptance jobs of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "06e3f386d309c5855aebe6e6193402ba6b205753",
+  "status": "PASS",
+  "details": "HOI4 repository validation success; HOI4 approximation tools success."
+ },
+ "evidence_used": [
+  "workspace/campaign binary_save_import.py (certified parser, read and imported unmodified)",
+  "repository melted 1.19.2 fixture (has no states block)",
+  "synthetic test-only states blocks"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then the queue task at the new cursor (X070).",
+ "notes": "Limitations against the task text: (1) the certified parser exposes no owned/controlled states, state buildings or construction lines, so the new values are NOT certified-parser reads; they come from the existing X029 save_start states-block reader (extended), tagged APPROXIMATED. (2) The melted fixture has no states block: on it these fields stay UNRESOLVED, and value equality is tested only against synthetic test-only blocks; the reader format is unvalidated against a full campaign save. (3) Construction lines and building slots stay UNRESOLVED; no format was guessed. Behaviour change: a factory entry without a readable level, or no buildings block on any owned state, now gives UNRESOLVED factory counts instead of zero.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZVxfrbZEcXo9WD8mZxp",
+  "scheduled_for": "2026-12-05T14:00:00Z",
+  "started_at": "2026-12-05T14:05:13Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-05/session_015GHZVxfrbZEcXo9WD8mZxp.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-05/session_015GHZVxfrbZEcXo9WD8mZxp.end.json"
+ }
+}

@@ -100,3 +100,58 @@ def test_uk_freeze_check_skips_with_reason_when_unavailable(tmp_path):
     other.write_bytes(FIX.read_bytes())
     with pytest.raises(ss.SaveSummaryError):
         ss.uk_freeze_check(str(other))
+
+
+def _with_states(tmp_path, states):
+    p = tmp_path / "synthetic_states.melted.hoi4"
+    p.write_text(FIX.read_text(encoding="utf-8").rstrip("\n") + "\n" + states, encoding="utf-8")
+    return p
+
+
+def test_states_block_values_equal_the_synthetic_text(tmp_path):
+    """SYNTHETIC test-only states block appended to the fixture (which has none); not a format reference."""
+    save = _with_states(tmp_path, """states={
+	2={
+		owner="ENG"
+		controller="GER"
+		buildings={ industrial_complex={ level=3 } infrastructure={ level=5 } }
+	}
+	10={
+		owner="ENG"
+		controller="ENG"
+		buildings={ industrial_complex={ level=4 } arms_factory={ level=2 } dockyard={ level=1 } }
+	}
+	11={
+		owner="FRA"
+		controller="ENG"
+		buildings={ arms_factory={ level=9 } }
+	}
+}
+""")
+    rep = ss.summarize(save, "ENG")
+    assert rep["owned_states"]["value"] == [2, 10] and rep["controlled_states"]["value"] == [10, 11]
+    assert [rep[f]["value"] for f in ss.FACTORY_FIELDS] == [7, 2, 1]
+    assert rep["state_buildings"]["value"]["2"] == {"industrial_complex": 3, "infrastructure": 5}
+    for field in ss.STATE_FIELDS:
+        assert rep[field]["status"] == "APPROXIMATED" and "not the certified parser" in rep[field]["note"]
+    names = " ".join(u["value"] for u in rep["unresolved"])
+    assert "construction_lines" in names and "building_slots" in names and "owned_states" not in names
+    assert "civilian_factories: 7 [APPROXIMATED" in ss.render_text(rep)
+
+
+def test_unreadable_state_entries_stay_unresolved_not_zero(tmp_path):
+    save = _with_states(tmp_path, """states={
+	1={
+		owner="ENG"
+		buildings={ industrial_complex={ level=3 } arms_factory=2 }
+	}
+}
+""")
+    rep = ss.summarize(save, "ENG")
+    assert rep["owned_states"]["value"] == [1]
+    assert not any(f in rep for f in (*ss.FACTORY_FIELDS, "controlled_states"))
+    names = " ".join(u["value"] for u in rep["unresolved"])
+    assert "without a readable level" in names and "names a controller" in names
+    broken = ss.summarize(_with_states(tmp_path, "states={\n\t1={\n"), "ENG")
+    assert "owned_states" not in broken
+    assert any("states block unreadable" in u["value"] for u in broken["unresolved"])
