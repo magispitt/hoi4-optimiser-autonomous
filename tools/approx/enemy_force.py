@@ -293,6 +293,9 @@ def _ai_side(ai, tag, techs, land):
 
 
 def render_text(rep, markdown=False):
+    if "per_enemy" in rep:
+        from tools.approx.coalition import render_enemy_force
+        return render_enemy_force(rep, markdown)
     b = "- " if markdown else "  "
     head = (f"# Enemy force and matchup grid: {rep['tag']} vs {rep['enemy']}, {rep['date']}" if markdown else
             f"{rep['classification']} enemy force and matchup grid: {rep['tag']} vs {rep['enemy']} at {rep['date']}")
@@ -324,7 +327,8 @@ def render_text(rep, markdown=False):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Enemy force estimate and matchup grid (PLANNING_APPROXIMATION)")
     ap.add_argument("--tag", required=True)
-    ap.add_argument("--enemy", required=True)
+    ap.add_argument("--enemy", required=True,
+                    help="enemy tag, or A,B,... for several enemies (X071; needs resolved start divisions)")
     ap.add_argument("--date", required=True)
     ap.add_argument("--terrain", nargs="+", default=None)
     ap.add_argument("--top", type=int, default=None)
@@ -359,16 +363,22 @@ def main(argv=None):
     from tools.approx.designer_bridge import DesignerBridgeError
     from tools.approx.ship_designs import ShipDesignsError
     from tools.approx.start_oob import StartOobError
+    from tools.approx import coalition
     try:
         with open_pinned(a.zip) as zf:
-            rep = build_report(zf, a.tag, a.enemy, a.date, a.terrain, a.top, a.division_roles, a.width,
-                               a.division_limit, a.max_support, a.tank_roles, a.tank_limit, a.research_targets,
-                               a.assume_technologies, a.attacker, a.engine, a.runs, a.seed, a.start, pool=a.pool,
-                               enemy_model=a.enemy_model, dlcs_declared=a.dlc, air_naval=a.air_naval,
-                               enemy_allocation=a.enemy_allocation,
-                               air_naval_bounds={"air_limit": a.air_limit, "ship_limit": a.ship_limit,
-                                                 "max_hulls": a.max_hulls})
-    except (EnemyForceError, DesignerBridgeError, StartOobError, AirDesignsError, ShipDesignsError) as exc:
+            options = dict(terrains=a.terrain, top=a.top, division_roles=a.division_roles, width=a.width,
+                           division_limit=a.division_limit, max_support=a.max_support, tank_roles=a.tank_roles,
+                           tank_limit=a.tank_limit, targets=a.research_targets, assume=a.assume_technologies,
+                           attacker=a.attacker, engine=a.engine, runs=a.runs, seed=a.seed, start=a.start, pool=a.pool,
+                           enemy_model=a.enemy_model, air_naval=a.air_naval, enemy_allocation=a.enemy_allocation,
+                           air_naval_bounds={"air_limit": a.air_limit, "ship_limit": a.ship_limit,
+                                             "max_hulls": a.max_hulls})
+            if coalition.is_list(a.enemy):
+                rep = coalition.enemy_force_report(zf, a.tag, a.enemy, a.date, a.dlc, **options)
+            else:
+                rep = build_report(zf, a.tag, a.enemy, a.date, dlcs_declared=a.dlc, **options)
+    except (EnemyForceError, DesignerBridgeError, StartOobError, AirDesignsError, ShipDesignsError,
+            coalition.CoalitionError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2
     if a.format == "json":

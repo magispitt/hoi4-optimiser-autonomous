@@ -1155,7 +1155,24 @@ PLANNING_APPROXIMATION. Reads the order-of-battle files the tag's `history/count
 
 Start equipment stockpiles, unit experience and losses after the start are UNRESOLVED.
 
-### Enemy model from the AI files (`--enemy-model ai-files`, X066)
+### Several enemies at once (`--enemy A,B,...`, `coalition.py`, X071)
+
+```
+python -m tools.approx.enemy_force --tag ROM --enemy HUN,BUL --dlc none --date 1936.6.1
+python -m tools.approx.production_plan --tag ROM --war-date 1937.6.1 --optimise vs-enemy --enemy HUN,BUL \
+    --candidates infantry_equipment_1 artillery_equipment_1 --field infantry_10
+python -m tools.approx.force_for_date --tag ROM --war-date 1937.6.1 --enemy HUN,BUL --enemy-model ai-files --dlc none
+```
+
+PLANNING_APPROXIMATION. Each enemy is estimated on its own by the single-enemy code, and the report has a per-enemy and a combined section. A single `--enemy TAG` is the unchanged single-enemy path. A repeated tag, your own tag, an unknown tag or an empty item exits 2.
+
+- **Fielded force (`sum_of_fielded_forces_v1`, APPROXIMATED):** the sum of the per-enemy values; a sum with an UNRESOLVED term is UNRESOLVED.
+- **`enemy_force` (`union_weighted_by_start_divisions_v1`):** your templates are ranked over the union of every enemy's candidate cells: worst cell of any enemy with divisions, then the mean weighted by each enemy's start division count (history/units, 1936, not the count at the war date). Combined start divisions, and with `--air-naval` the aircraft and ship estimates, are summed. An enemy whose start divisions are UNRESOLVED exits 2 (declare `--dlc`). `--enemy-allocation` applies to every enemy.
+- **`production_plan --optimise vs-enemy` (`mean_weighted_by_battle_divisions_v1`):** each split is fought against each enemy separately; the cell score and the exchange are means weighted by that enemy's divisions in the battle. `--enemy-divisions N` and `--enemy-template` apply to every enemy; the combined enemy divisions are the sum. With air or ship candidates, your fighters meet the summed enemy fighters (scored per enemy design, weighted by fighter share) and your ships meet all enemy ships in one battle.
+- **`force_for_date`:** `--war-date auto` takes the earliest candidate date over the enemies (an enemy with no candidate exits 2); `--enemy-model ai-files` reports one estimate per enemy and the summed start divisions. A war-date sweep with several enemies exits 2.
+- **UNRESOLVED:** coordination between enemies, fronts and the theatre split. Your side is not divided between enemies: each land battle uses your whole fielded force.
+
+## Enemy model from the AI files (`--enemy-model ai-files`, X066)
 
 `enemy_force ... --enemy-model ai-files [--dlc ...]` takes the enemy's land candidates from `common/ai_templates` (entries naming the tag, else generic) for the requested division roles, keeps those the certified designer and combat adapter accept at the date, and lists the rest with the reason. It adds the written `common/ai_equipment` role preferences and the enemy's start divisions (X065; listed, not fought; need `--dlc`). `force_for_date ... --enemy <TAG> --enemy-model ai-files` adds the same estimate as a separate section. The default `top-ranked` output is unchanged. APPROXIMATED: the files state AI preferences, not what the AI will build. Weights, ratios and trigger conditions are UNRESOLVED. The line layout is chosen by the tool (full columns when regimental support is present). If no AI template is usable, `enemy_force` fails closed (exit 2).
 

@@ -1108,6 +1108,11 @@ def render_text(rep):
                      f"score (cell score, net loss-fraction exchange); "
                      + ("land values EXPERIMENTAL (Land goldens unrecoverable)" if sv.get("domains")
                         else LAND_UNRESOLVED_NOTE))
+            if ve.get("per_enemy"):
+                L.append(f"    coalition [APPROXIMATED]: {ve['aggregation']}; coordination, fronts and theatre split "
+                         "UNRESOLVED")
+                L += [f"      {e}: enemy divisions {d['enemy_divisions']}, {d['distinct_battles_simulated']} "
+                      "distinct battle(s)" for e, d in ve["per_enemy"].items()]
         if sv.get("domains"):
             c = sv["combined"]
             L.append(f"    domains [APPROXIMATED]: weights {c['weights']} ({sv['domains']['weights_name']}); best "
@@ -1171,7 +1176,8 @@ def main(argv=None):
     ap.add_argument("--optimise", choices=("weighted_units", "ic", "vs-enemy"), default=None,
                     help="search allocations over --candidates / --naval-candidates; vs-enemy (X044) scores each "
                          "split's fielded force (needs --field) against --enemy")
-    ap.add_argument("--enemy", default=None, help="enemy tag for --optimise vs-enemy")
+    ap.add_argument("--enemy", default=None,
+                    help="enemy tag for --optimise vs-enemy, or A,B,... for several enemies (X071)")
     ap.add_argument("--enemy-template", default=None,
                     help="enemy count/full template (file or example) instead of the enemy's top land_force_design one")
     ap.add_argument("--enemy-divisions", type=int, default=None,
@@ -1219,7 +1225,7 @@ def main(argv=None):
     from tools.approx.division_eval import DivisionEvalError, load_template_arg
     from tools.approx.vs_enemy import VsEnemyError
     from tools.approx.start_oob import StartOobError
-    from tools.approx import vs_domains
+    from tools.approx import coalition, vs_domains
     from tools.approx.air_designs import AirDesignsError
     from tools.approx.air_matchup import AirMatchupError
     from tools.approx.naval_matchup import NavalMatchupError
@@ -1255,6 +1261,7 @@ def main(argv=None):
                                  "user_objective": uo.describe()}
                 if a.optimise == "vs-enemy":
                     from tools.approx import vs_enemy
+                    enemies = coalition.parse_list(zf, a.enemy, a.tag) if coalition.is_list(a.enemy) else [a.enemy]
                     tpl = load_template_arg(a.field) if a.field else None
                     if a.enemy_divisions == 0:
                         scorer = vs_enemy.empty_scorer()
@@ -1263,19 +1270,23 @@ def main(argv=None):
                             raise ProductionPlanError("--optimise vs-enemy needs --field TEMPLATE")
                         if not a.enemy:
                             raise ProductionPlanError("--optimise vs-enemy needs --enemy TAG (or --enemy-divisions 0)")
-                        scorer = vs_enemy.build_scorer(
-                            zf, a.tag, a.enemy, a.war_date, tpl,
-                            load_template_arg(a.enemy_template) if a.enemy_template else None,
-                            terrain=a.terrain, attacker=a.attacker, enemy_divisions=a.enemy_divisions,
-                            engine=a.engine, runs=a.runs, seed=a.seed, assume=a.assume_technologies,
-                            enemy_assume=a.enemy_assume_technologies)
+                        enemy_tpl = load_template_arg(a.enemy_template) if a.enemy_template else None
+                        scorers = {e: vs_enemy.build_scorer(
+                            zf, a.tag, e, a.war_date, tpl, enemy_tpl, terrain=a.terrain, attacker=a.attacker,
+                            enemy_divisions=a.enemy_divisions, engine=a.engine, runs=a.runs, seed=a.seed,
+                            assume=a.assume_technologies, enemy_assume=a.enemy_assume_technologies)
+                            for e in enemies}
+                        scorer = coalition.CombinedScorer(scorers) if len(enemies) > 1 else scorers[enemies[0]]
                     extra = {**extra, "vs_enemy": {"scorer": scorer, "template": tpl}}
                     if with_domains:
-                        domains = vs_domains.build(
-                            zf, a.tag, a.enemy, a.war_date, a.air_candidates, a.ship_candidates,
+                        parts = {e: vs_domains.build(
+                            zf, a.tag, e, a.war_date, a.air_candidates, a.ship_candidates,
                             uo.domain_weights if a.objective_file else None, assume=a.assume_technologies,
                             enemy_assume=a.enemy_assume_technologies, enemy_allocation=a.enemy_allocation,
-                            dlcs=a.dlc, empty_enemy=a.enemy_divisions == 0)
+                            dlcs=a.dlc, empty_enemy=a.enemy_divisions == 0) for e in enemies}
+                        domains = parts[enemies[0]]
+                        if len(enemies) > 1 and domains is not None:
+                            domains = coalition.combine_domains(parts)
                         if domains is not None:
                             extra["domains"] = domains
                 search = {**extra, "objective": a.optimise, "candidates": a.candidates,
@@ -1312,7 +1323,7 @@ def main(argv=None):
         return 2
     except (ProductionPlanError, DesignerBridgeError, ObjectiveError, VsEnemyError, sst.SaveStartError,
             StartOobError, vs_domains.VsDomainsError, AirDesignsError, AirMatchupError, NavalMatchupError,
-            ShipDesignsError) as exc:
+            ShipDesignsError, coalition.CoalitionError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2
     print(json.dumps(rep, indent=1) if a.format == "json" else render_text(rep))

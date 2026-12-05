@@ -1,0 +1,68 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-05T22:05:19Z",
+ "run_finished_at": "2026-12-05T22:20:57Z",
+ "starting_commit": "0b90ee8127b112916e1e2004c786756d940e4656",
+ "precommit_head": "0b90ee8127b112916e1e2004c786756d940e4656",
+ "topic": "X071: coalition enemies (--enemy A,B,...)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261205T222057Z_x071_coalition_enemies.json",
+  "tools/approx/README.md",
+  "tools/approx/coalition.py",
+  "tools/approx/enemy_force.py",
+  "tools/approx/force_for_date.py",
+  "tools/approx/production_plan.py",
+  "tools/approx/tests/test_coalition.py",
+  "tools/approx/vs_domains.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_coalition (12 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_enemy_force, test_vs_enemy, test_vs_domains, test_force_for_date, test_ai_enemy, test_enemy_air_naval, test_front_door, test_ci_workflow, test_war_date_sweep (143 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python3 -m tools.approx.examples --check (EXAMPLES_OK); single-enemy enemy_force and production_plan smoke commands; the three new README commands exit 0",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "production_plan with air and ship candidates against ENG+HUN and ENG+BUL (exit 0, manual run)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "remaining test files, smoke and acceptance jobs of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "0b90ee8127b112916e1e2004c786756d940e4656",
+  "status": "PASS",
+  "details": "HOI4 repository validation success (only workflow run for this SHA; others path-filtered)."
+ },
+ "evidence_used": [
+  "pinned HOI4 1.19.2 zip (read-only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then the queue task at the new cursor (X072).",
+ "notes": "Interpretations (all APPROXIMATED and named in the report and README): the enemy_force weight is each enemy's 1936 start division count and unresolved counts fail closed; the production_plan weight is each enemy's divisions in the simulated battle; air/naval domains fight the summed enemy forces. A war-date sweep with several enemies exits 2 because the sweep does not use --enemy. A list of one is the unchanged single-enemy code path.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZVzrMgBEsAP7r6rKtwQ",
+  "scheduled_for": "2026-12-05T22:00:00Z",
+  "started_at": "2026-12-05T22:05:19Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-05/session_015GHZVzrMgBEsAP7r6rKtwQ.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-05/session_015GHZVzrMgBEsAP7r6rKtwQ.end.json"
+ }
+}

@@ -210,7 +210,11 @@ def _build_air(zf, missions, my_techs, enemy_techs, estimate, bounds, unresolved
                 out += n / total * run((key, total))
         return out
 
-    return {"tags": tags, "lines": lines, "score": score, "enemy_fighters": fighters, "simulator": sreport,
+    def fight(key, planes, enemy_planes):
+        return air_score(sim, mine[key], enemy_stats, planes, enemy_planes)
+
+    return {"tags": tags, "lines": lines, "score": score, "fight": fight, "enemy_fighters": fighters,
+            "simulator": sreport,
             "enemy_design_id": enemy_row["design_id"] if enemy_row else None}
 
 
@@ -256,11 +260,14 @@ def _build_naval(zf, classes, my_techs, enemy_techs, estimate, dlcs, bounds, unr
         mine[key], tags[key] = nm.ship_stats(ship, sim, row, f"your {cls}")[0], _line_tag(row)
         lines[key] = tagged({"design": row["design"], "hull_id": row["hull_id"]}, "APPROXIMATED",
                             "top single-stat ship_designs row")
+    def fight(ships, enemy_rows):
+        return naval_score(sim, [(mine[k], min(n, MAX_SHIPS)) for k, n in ships if n], enemy_rows)
+
     battles = {}
-    run = cached(lambda ships: naval_score(sim, [(mine[k], min(n, MAX_SHIPS)) for k, n in ships if n], enemy), battles)
+    run = cached(lambda ships: fight(ships, enemy), battles)
 
     return {"tags": tags, "lines": lines, "score": lambda ships: run(tuple(sorted(ships.items()))),
-            "enemy_fleet": fought, "simulator": sreport}
+            "enemy_fleet": fought, "enemy": enemy, "fight": fight, "simulator": sreport}
 
 
 def build(zf, tag, enemy, date, air_candidates=(), ship_candidates=(), weights=None, *, assume=(), enemy_assume=(),

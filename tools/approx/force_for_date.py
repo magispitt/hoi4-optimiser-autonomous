@@ -527,18 +527,28 @@ def _lines(rep):
     if "enemy_estimate" in rep:
         e = rep["enemy_estimate"]
         head = "Enemy estimate from the AI files (APPROXIMATED)"
-        d = e["start_divisions"]["divisions"]
-        L.append((head, f"{e['enemy']}: AI preferences, not what the AI will build; start divisions "
-                        f"{d['value']} [{d['status']}]"))
-        L += [(head, f"AI template {t['template_id']} ({t['source']})") for t in e["land_templates"]["value"]]
-        L += [(head, f"not usable {r['template_id']} ({r['source']}): {r['reason']}")
-              for r in e["rejected_templates"]["value"]]
-        L += [(head, f"design preference {g['role']}: {g['group']} priority {g['priority_factor']} ({g['source']})")
-              for g in e["equipment_preferences"]["value"]]
-        L += [(head, f"UNRESOLVED {u['value']}") for u in e["unresolved"]]
+        if "per_enemy" in e:
+            d = e["combined"]["start_divisions"]
+            L.append((head, f"combined {' + '.join(e['enemies'])}: start divisions {d['value']} [{d['status']}] "
+                            f"({e['combined']['aggregation']})"))
+            L += [(head, f"UNRESOLVED {u['value']}") for u in e["unresolved"]]
+        for e in (e["per_enemy"].values() if "per_enemy" in e else [e]):
+            _enemy_lines(L, head, e)
     for u in rep["unresolved"]:
         L.append(("Unresolved (aggregated)", f"[{', '.join(u['sections'])}] {_short(u['value'])}"))
     return L
+
+
+def _enemy_lines(L, head, e):
+    d = e["start_divisions"]["divisions"]
+    L.append((head, f"{e['enemy']}: AI preferences, not what the AI will build; start divisions "
+                    f"{d['value']} [{d['status']}]"))
+    L += [(head, f"AI template {t['template_id']} ({t['source']})") for t in e["land_templates"]["value"]]
+    L += [(head, f"not usable {r['template_id']} ({r['source']}): {r['reason']}")
+          for r in e["rejected_templates"]["value"]]
+    L += [(head, f"design preference {g['role']}: {g['group']} priority {g['priority_factor']} ({g['source']})")
+          for g in e["equipment_preferences"]["value"]]
+    L += [(head, f"UNRESOLVED {u['value']}") for u in e["unresolved"]]
 
 
 def render_text(rep):
@@ -597,7 +607,8 @@ def main(argv=None):
     ap.add_argument("--field", default=None, help="sweep only: count divisions of this template (file or example)")
     ap.add_argument("--threshold", action="append", default=None,
                     help="sweep only, repeatable: METRIC=VALUE; reports the earliest swept date meeting it")
-    ap.add_argument("--enemy", default=None, help="with --war-date auto: only candidates against this tag")
+    ap.add_argument("--enemy", default=None,
+                    help="with --war-date auto: only candidates against this tag; A,B,... for several (X071)")
     ap.add_argument("--goal", default=None, help="focus id or branch:<ideology> (optional focus route)")
     ap.add_argument("--target-law", nargs="+", action="extend", default=None,
                     help="law idea ids adopted in order as political power allows (law_path, X053)")
@@ -636,7 +647,7 @@ def main(argv=None):
     ap.add_argument("--dlc", nargs="*", default=None,
                     help="with ai-files: DLC set for the enemy start divisions (names, 'none' or 'all')")
     a = ap.parse_args(argv)
-    from tools.approx import war_date_sweep as wds
+    from tools.approx import coalition, war_date_sweep as wds
     from tools.approx.designer_bridge import DesignerBridgeError
     from tools.approx.division_eval import DivisionEvalError, load_template_arg
     from tools.approx import ai_enemy
@@ -672,19 +683,26 @@ def main(argv=None):
         if dates is not None and a.resources:
             raise ForceForDateError("--resources is not supported with a war-date sweep")
         with open_pinned(a.zip) as zf:
+            enemies = coalition.parse_list(zf, a.enemy, a.tag) if coalition.is_list(a.enemy) else [a.enemy]
+            if len(enemies) > 1 and dates is not None:
+                raise ForceForDateError("a war-date sweep does not use --enemy; several enemies are not supported")
             if dates is None:
-                war_date, auto = resolve_war_date(zf, a.tag, a.war_date, a.enemy, save)
+                if len(enemies) > 1 and str(a.war_date).strip().lower() == "auto":
+                    war_date, auto = coalition.war_date_auto(zf, a.tag, enemies, save, resolve_war_date)
+                else:
+                    war_date, auto = resolve_war_date(zf, a.tag, a.war_date, enemies[0], save)
                 rep = build_report(zf, a.tag, war_date, war_date_auto=auto, **kwargs)
                 if model == "ai-files":
-                    rep["enemy_estimate"] = ai_enemy_estimate(zf, a.enemy, war_date, rep["parameters"]["value"],
-                                                              a.research_targets, a.assume_technologies, a.dlc)
+                    per = {e: ai_enemy_estimate(zf, e, war_date, rep["parameters"]["value"], a.research_targets,
+                                                a.assume_technologies, a.dlc) for e in enemies}
+                    rep["enemy_estimate"] = per[enemies[0]] if len(enemies) == 1 else coalition.ai_estimate(per)
             else:
                 rep = wds.build_sweep(zf, a.tag, dates, kwargs, template, thresholds)
     except json.JSONDecodeError as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": f"bad JSON: {exc}"}))
         return 2
     except (ForceForDateError, DesignerBridgeError, sst.SaveStartError, ObjectiveError, wds.SweepError,
-            DivisionEvalError, StartOobError) as exc:
+            DivisionEvalError, StartOobError, coalition.CoalitionError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2
     if a.format == "json":
