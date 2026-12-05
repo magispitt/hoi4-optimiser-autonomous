@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-05T07:10:48Z",
+  "run_finished_at": "2026-12-05T07:15:25Z",
+  "starting_commit": "8d2fb5153bec1bdd4ae6c0a48b07b963a9b95dbc",
+  "precommit_head": "8d2fb5153bec1bdd4ae6c0a48b07b963a9b95dbc",
+  "topic": "Planner (a2): top-up of 20 tasks before the A013 refill (23 < 24 non-refill tasks remained from cursor 94)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261205T071525Z_planner_topup_robustness_exactness.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head CI (HOI4 repository validation, HOI4 approximation tools)",
+      "status": "PASS",
+      "environment": "GitHub Actions",
+      "details": "Exact-SHA runs for 8d2fb51: validation 47490743063 success; approximation tools 47490743120 success."
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "CONTROL_PLANE_OK"
+    },
+    {
+      "name": "top-up invariants (inline script)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "Non-task keys unchanged; tasks[0..116] unchanged in place; A013 refill unchanged and still last; 20 tasks inserted at indices 117-136; all task ids unique; cursor 94 unchanged; JSON formatting matches the prior file (indent 2, UTF-8)."
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "8d2fb5153bec1bdd4ae6c0a48b07b963a9b95dbc",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Both applicable workflows completed with success for the exact starting HEAD."
+  },
+  "evidence_used": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json (cursor 94; 23 non-refill tasks before A013)",
+    "HUMAN_ACTION_REQUEST.json (CLOSED_UNRECOVERABLE; cursor not blocked)",
+    "ROADMAP.md 'Robustness first', 'Trusted-tool bar', 'Flagship'",
+    "AUTOMATION_PROVIDER.md planner top-up rule",
+    "tools/approx/acceptance_results.json (land_force_design FAIL for GER/ENG mobile and armor; identical 1936/1939 recommendations)",
+    "runs/20261204T022705Z_r003_tank_combat_ranking.json and runs/20261204T042837Z_r004_air_naval_combat_ranking.json notes (land_force_design tanks still single-stat; no tank/air/naval acceptance suite)",
+    "tools/approx/README.md trust table and generalization smoke section (32/32 UNRESOLVED_ONLY)",
+    "runs/20261204T060622Z_a016_v3_presence_aware_reconciliation.json, runs/20261204T080727Z_a017_mio_catalogue_crosscheck.json",
+    "working/v090/source_provenance/source_contributor_coverage_matrix.py (domains without owners: common/modifiers, common/national_focus)",
+    "evidence/recovered_artifacts Chat 3 ZIP member list (4 catalogues not yet extracted)",
+    "working/v090/preturn_modifier_state/V090_ENG_1940_03_08_24_PRETURN_MODIFIER_STATE.json (focus_state, active_country_leader, DLC bitset)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker: tasks[94] X062 (unchanged order). The 20 new tasks run after X097, before the A013 refill.",
+  "notes": "Inserted (in order): R005, A018, R006, A019, R007, A020, R008, A021, R009, A022, R010, A023, R011, A024, R012, A025, R013, A026, R014, A027. Split 10 robustness (approximation) / 10 exactness, interleaved, meeting the roadmap's ~50% exactness share. Robustness-first ordering: combat-evaluated selection first (R005 tanks in land_force_design; R006 the open GER/ENG mobile/armor acceptance failure), then acceptance suites (R007 tanks, R008 air, R009 naval, R010 researched later-date scenarios, R011 force_for_date end to end), then trust work (R012 ranking stability, R013 generalization per-stage outcomes, R014 enemy_force fix 1/3). Exactness: extraction and cross-check of the remaining Chat 3 catalogues (A018 target effects, A019 transitive references, A023 autonomy transfer), the two coverage-matrix domains without owners (A020 national focus, A021 static modifiers), matrix v2 delta (A022, depends on A020/A021), tri-state applicability (A024, depends on A022), bounds for two unresolved v3 fields (A025 DLC bitset, A026 active leader), and a blocker-remainder report (A027, depends on A022/A024/A025/A026). Dependencies placed after their inputs; R011 uses enemy_force and R014 uses start_oob (X065, done). No new tool families: every R task changes or checks existing tools. Fix-task budget: only R014 is a trusted-tool fix (enemy_force 1/3), 1 of 20, within the one-third limit. Ordering note for the owner: the rule inserts top-ups before the refill, so these robustness tasks run after the existing tier-3 tasks X070-X097 (13 tasks that add new kinds of output, deferred by the 2026-12-03 reorder). 'Robustness first' item 4 defers new tool families until combat selection and acceptance tests exist for land, air and naval (air and naval acceptance are R008/R009 here). The planner has no authority to reorder existing tasks without an owner_reorder_request; one would move R005-R014 ahead of X070. 43 non-refill tasks now remain from the cursor.",
+  "automation_execution": {
+    "automation_id": "trig_01WSGzeErnP3qAhNzpWovbt7",
+    "run_id": "session_015GHZVzSDNYPa2urNur47a8",
+    "scheduled_for": "2026-12-05T07:00:00Z",
+    "started_at": "2026-12-05T07:10:48Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-05/session_015GHZVzSDNYPa2urNur47a8.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-05/session_015GHZVzSDNYPa2urNur47a8.end.json"
+  }
+}

@@ -1597,6 +1597,299 @@
       "done_when": "Example configs and outputs, updated quick-start guide and the drift check are committed with approx-tools CI passing; queue cursor advances by exactly one."
     },
     {
+      "id": "R005",
+      "track": "approximation (robustness)",
+      "title": "Tanks inside land_force_design ranked by simulated combat by default",
+      "objective": "land_force_design (and therefore force_for_date's land stage) still ranks tanks by a single stat and rejects '--tank-objective combat' (R003 notes). Wire the R003 tank_combat path (tanks evaluated inside divisions in the certified Land Combat Simulator, via the existing adapter) into land_force_design as the default tank objective, keep single-stat objectives available by flag, and print the combat metric, opponents, seeds and terrains in the report.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Certified designer, adapter and simulator are called unmodified; the documented R001/R003 metric is reused, not redefined.",
+        "Bounds that truncate the tank search are printed and named APPROXIMATED."
+      ],
+      "done_when": "Default change, CLI flag, README update and regressions (default land_force_design tank top equals the tank_designs combat top for one fixed technology set; '--tank-objective soft_attack_per_ic' still reproduces the old ranking) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+    },
+    {
+      "id": "A018",
+      "track": "EXACTNESS",
+      "title": "Target-effect source catalogue cross-check against the A012 coverage matrix (diagnostics)",
+      "objective": "Extract catalogs/TARGET_EFFECT_SOURCE_CATALOGUE.json from the recovered Chat 3 ZIP into working/v090/source_universe/ and add a diagnostic (module, CLI, committed JSON report) that cross-checks its entries for production_factory_max_efficiency_factor, production_factory_efficiency_gain_factor, production_factory_start_efficiency_factor and the MIO production_efficiency_{cap,gain}_factor keys against the A012 coverage-matrix instances: in both, catalogue-only, matrix-only, with source file/line and domain, and per-domain counts.",
+      "required_semantics": [
+        "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
+        "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
+        "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
+        "Members are extracted byte-identically from the A014-verified Chat 3 ZIP with sha256 recorded; any hash mismatch fails closed and is reported, never patched."
+      ],
+      "done_when": "Extraction with hash record, diagnostic, committed report, README section and regression (counts re-derived independently for one domain; a tampered member hash fails closed) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+    },
+    {
+      "id": "R006",
+      "track": "approximation (robustness)",
+      "title": "Land acceptance fix: mobile and armor recommendations that lose head-to-head (GER, ENG)",
+      "objective": "acceptance_results.json records land_force_design FAIL for GER and ENG at both dates: the mobile and armor roles recommend the same template (division-41f2a94c64490b0c) and lose head-to-head against the naive soft_attack_per_ic template. Diagnose the cause (role pool definition, candidate truncation, role classification, metric or opponent set), write the diagnosis into the README acceptance section, fix the cause in land_force_design/division_designs, and re-record the acceptance results.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+        "Mobile and armor roles must be distinguishable (or the README states, with source reasons, why one template serves both); a role whose fix is not possible stays FAIL with its cause recorded."
+      ],
+      "done_when": "Diagnosis in README, fix, regression reproducing the cause on a fixed technology set, and re-recorded acceptance_results.json (verdicts as they come out) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+    },
+    {
+      "id": "A019",
+      "track": "EXACTNESS",
+      "title": "Transitive effect references: scripted-effect paths that reach factory-efficiency modifiers (diagnostics)",
+      "objective": "Extract catalogs/TRANSITIVE_EFFECT_SOURCE_REFERENCES.json from the recovered Chat 3 ZIP and add a diagnostic that lists every transitive path (scripted effect, focus, decision, event or on_action -> ... -> add_ideas / add_dynamic_modifier / modifier block) that ends in one of the factory-efficiency cap/gain/start keys, and which of those end containers are classified in the A012 coverage matrix (and with which category) versus absent from it.",
+      "required_semantics": [
+        "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
+        "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
+        "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
+        "Members are extracted byte-identically from the A014-verified Chat 3 ZIP with sha256 recorded; any hash mismatch fails closed and is reported, never patched.",
+        "A path's existence is not evidence that it fired; its end containers keep the coverage matrix's own category."
+      ],
+      "done_when": "Extraction with hash record, diagnostic, committed JSON report and regression (one path re-traced independently from the pinned source files with file/line) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+    },
+    {
+      "id": "R007",
+      "track": "approximation (robustness)",
+      "title": "Usefulness acceptance tests for tank recommendations",
+      "objective": "No acceptance suite covers tanks (R003 notes). Extend tools/approx/acceptance.py (or a sibling module using the same record format and front-door NOT READY flag) with tank_designs scenarios for ROM, GER and ENG at 1936.6.1 and 1939.9.1: the combat-recommended tank per role, fielded in the same division frame, must not lose head-to-head on a holdout seed against the naive top soft_attack_per_ic tank at equal equipment IC, and must not be dominated on the documented metric by another evaluated candidate.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+        "Roles with no candidate at a date are recorded as such (not PASS)."
+      ],
+      "done_when": "Tank acceptance scenarios, recorded verdicts, README section, NOT READY wiring for tank_designs and regressions committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+    },
+    {
+      "id": "A020",
+      "track": "EXACTNESS",
+      "title": "National-focus domain owner for the coverage matrix (diagnostics)",
+      "objective": "The A012 matrix leaves common/national_focus factory-efficiency containers UNRESOLVED because no diagnostic owns that domain. Add a domain-owner diagnostic that joins each national_focus container carrying a cap/gain/start key to the accepted snapshot's focus state (dynamic_conditional_state.focus_state: completed, current, progress) by exact focus id, and classifies it RESOLVED_ACTIVE only where the snapshot proves completion, RESOLVED_INACTIVE only where the snapshot proves non-completion, and UNRESOLVED otherwise, with the reason.",
+      "required_semantics": [
+        "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
+        "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
+        "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
+        "The snapshot records a single 'completed' value; whether it is the complete completed-focus set is not established, so absence from it is UNRESOLVED, never INACTIVE, unless an independent source proves completeness.",
+        "Completion is presence only: the focus reward's own conditions stay unresolved."
+      ],
+      "done_when": "Domain-owner module, CLI, committed report and regressions (one container classified from the snapshot value; an absent focus stays UNRESOLVED) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+    },
+    {
+      "id": "R008",
+      "track": "approximation (robustness)",
+      "title": "Usefulness acceptance tests for air recommendations",
+      "objective": "Add air_designs acceptance scenarios (same record format and NOT READY flag) for ROM, GER and ENG at 1936.6.1 and 1939.9.1, for every mission that has a certified combat kernel: the combat-recommended design must not lose head-to-head on a holdout seed against the naive single-stat top design at equal IC, and must not be dominated by another evaluated candidate. Missions without a combat kernel (cas, naval bomber) are recorded UNRESOLVED, not PASS.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict."
+      ],
+      "done_when": "Air acceptance scenarios, recorded verdicts, README section, NOT READY wiring for air_designs and regressions committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+    },
+    {
+      "id": "A021",
+      "track": "EXACTNESS",
+      "title": "Static-modifier domain owner for the coverage matrix (diagnostics)",
+      "objective": "Add a domain-owner diagnostic for common/modifiers (static modifiers such as difficulty and game-rule modifiers) carrying cap/gain/start keys: classify each container RESOLVED_ACTIVE or RESOLVED_INACTIVE only when the source defines exactly how it is applied and the accepted snapshot observes the deciding value (for example difficulty 'normal', empty difficulty_settings); otherwise UNRESOLVED with the reason.",
+      "required_semantics": [
+        "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
+        "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
+        "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
+        "How the engine applies a static modifier is taken only from source text or documented defines; an undocumented application rule is UNRESOLVED."
+      ],
+      "done_when": "Domain-owner module, CLI, committed report and regressions (one difficulty-scoped container classified from the observed snapshot value; an undocumented container stays UNRESOLVED) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+    },
+    {
+      "id": "R009",
+      "track": "approximation (robustness)",
+      "title": "Usefulness acceptance tests for naval recommendations",
+      "objective": "Add ship_designs acceptance scenarios (same record format and NOT READY flag) for ROM, GER and ENG at 1936.6.1 and 1939.9.1 for destroyer and light cruiser hulls (and any other hull whose simulation fits the CI time budget): the combat-recommended design must not lose head-to-head on a holdout seed against the naive single-stat top design at equal IC, and must not be dominated by another evaluated candidate. The CI job time is measured and recorded.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+        "Hulls left out for time are listed with the measured per-battle time, not silently dropped."
+      ],
+      "done_when": "Naval acceptance scenarios, recorded verdicts, README section, NOT READY wiring for ship_designs and regressions committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+    },
+    {
+      "id": "A022",
+      "track": "EXACTNESS",
+      "title": "Coverage matrix v2: rebuild with the A020 and A021 domain owners and a delta report",
+      "objective": "Add the A020 national-focus and A021 static-modifier owners to the A012 coverage-matrix builder (as a new versioned output; the A012 output stays reproducible) and commit a delta report: per domain and component (cap/gain/start), counts of RESOLVED_ACTIVE, RESOLVED_INACTIVE and UNRESOLVED before and after, and the list of instances that remain UNRESOLVED with their reasons.",
+      "required_semantics": [
+        "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
+        "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
+        "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
+        "Categories still come only from each owning diagnostic's own status via a fixed whitelist; nothing is re-derived."
+      ],
+      "done_when": "Builder change, committed v2 matrix and delta report, and regressions (A012 output unchanged byte-for-byte; delta counts re-derived independently) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+    },
+    {
+      "id": "R010",
+      "track": "approximation (robustness)",
+      "title": "Acceptance at later dates with researched technology",
+      "objective": "The 1939.9.1 land acceptance scenarios recommend the same templates as 1936.6.1 for ENG and GER, which suggests the later date uses only start technologies. Record, per acceptance scenario, the technology set used (count and hash). Add 1939.9.1 scenarios whose technologies come from tech_at_date with design-driven research targets (X038, design_techs), so a later date reflects research, and record their verdicts for division_designs and land_force_design.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+        "Research targets used for a scenario are printed and named APPROXIMATED; idle research slots stay unmodelled unless a queued task has implemented them."
+      ],
+      "done_when": "Technology-set disclosure in acceptance output, new researched-technology scenarios with recorded verdicts, README note and regressions (a researched scenario's technology set is a strict superset of the start set for one tag) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+    },
+    {
+      "id": "A023",
+      "track": "EXACTNESS",
+      "title": "Autonomy factory-transfer catalogue cross-check against the static capacity audit (diagnostics)",
+      "objective": "Extract catalogs/AUTONOMY_FACTORY_TRANSFER_SOURCE.json from the recovered Chat 3 ZIP and add a diagnostic that cross-checks its entries against the autonomy state observed in the accepted snapshot and the static subject/autonomy reconciliation in working/v090/save_state_evidence/V090_FACTORY_CAPACITY_STATIC_AUDIT.md (HOI4-ISSUE-0051): which transfer rules are source-defined, which apply to observed subject relations, and which stay UNRESOLVED; update only the `next` text of HOI4-ISSUE-0051 to cite the report.",
+      "required_semantics": [
+        "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
+        "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
+        "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
+        "Members are extracted byte-identically from the A014-verified Chat 3 ZIP with sha256 recorded; any hash mismatch fails closed and is reported, never patched.",
+        "Runtime usable factory capacity and line reassignment stay UNRESOLVED_FAIL_CLOSED; a source transfer rule is not observed runtime capacity."
+      ],
+      "done_when": "Extraction with hash record, diagnostic, committed report, issue text update and regression committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+    },
+    {
+      "id": "R011",
+      "track": "approximation (robustness)",
+      "title": "End-to-end acceptance for force_for_date against the expected enemy",
+      "objective": "Add force_for_date acceptance scenarios (same record format and NOT READY flag) for ROM vs HUN, GER vs FRA and ENG vs GER at a fixed war date with small bounds: the recommended land force (recommended templates in the plan's production mix) must not lose in the enemy_force matchup grid against a naive force of equal equipment IC built from the top soft_attack_per_ic template, on a holdout seed; record the grid and verdict per scenario.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+        "The enemy force is the enemy_force estimate (its assumptions printed); enemy pairs are scenario inputs, not country-specific code paths."
+      ],
+      "done_when": "force_for_date acceptance scenarios, recorded verdicts, README section, NOT READY wiring for force_for_date and regressions committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+    },
+    {
+      "id": "A024",
+      "track": "EXACTNESS",
+      "title": "Tri-state condition evaluation of RESOLVED_ACTIVE contributors (applicability diagnostics)",
+      "objective": "For every RESOLVED_ACTIVE instance of the v2 coverage matrix (A022), run the existing source_condition_tristate / source_modifier_condition_links machinery over the conditions that gate its factory-efficiency modifier and evaluate them against the accepted pre-turn snapshot only: TRUE, FALSE or UNKNOWN per instance, with each UNKNOWN's missing state named. Commit the report and a count of instances whose applicability is fully decided.",
+      "required_semantics": [
+        "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
+        "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
+        "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
+        "Only pre-turn observations are inputs; after-state endpoints are never used.",
+        "TRUE is applicability of the condition only; magnitude and stacking are not resolved here and no ledger is emitted."
+      ],
+      "done_when": "Evaluation module, CLI, committed report and regressions (one TRUE, one FALSE and one UNKNOWN condition re-derived by hand from source and snapshot) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+    },
+    {
+      "id": "R012",
+      "track": "approximation (robustness)",
+      "title": "Ranking stability: does the combat recommendation survive a second seed and terrain order",
+      "objective": "Add a stability check to the combat rankings (divisions, tanks, air, naval): re-rank with a second rank seed and permuted terrain order and report the top's score margin over the runner-up with a bootstrap interval over battles. Mark a recommendation UNSTABLE when the top changes and the margin interval includes zero, show it in the reports and the acceptance record, and document the metric in the README.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+        "UNSTABLE is reported, never resolved by silently raising run counts; any run-count change is printed."
+      ],
+      "done_when": "Stability check, report and acceptance-record fields, README section and regressions (a constructed tie is UNSTABLE; a clear winner is stable) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+    },
+    {
+      "id": "A025",
+      "track": "EXACTNESS",
+      "title": "DLC-gated contributors: bound the impact of the unresolved DLC bitset (diagnostics)",
+      "objective": "The v3 field active_dlc_ids is UNRESOLVED because the snapshot stores DLC state as bitset 257535 with no decoder. Add a diagnostic that (1) searches the pinned game files and repository evidence for a source-defined bit order and decodes the bitset only if one is found, else records the sources searched; and (2) lists every factory-efficiency contributor in the coverage matrix whose gating conditions reference has_dlc, with the DLC names, so the effect of the unresolved field on the blocker is bounded.",
+      "required_semantics": [
+        "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
+        "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
+        "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
+        "No bit order is inferred from naming, ordering heuristics or after-state values; without a source the field stays UNRESOLVED."
+      ],
+      "done_when": "Diagnostic, committed report and regressions (the has_dlc contributor list re-derived independently for one domain) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+    },
+    {
+      "id": "R013",
+      "track": "approximation (robustness)",
+      "title": "Generalization acceptance: per-stage outcomes over the sampled countries",
+      "objective": "generalization_smoke records all 32 sampled countries as UNRESOLVED_ONLY, which does not say whether the chain produced recommendations. Record per country and stage whether it produced a recommendation (with UNRESOLVED caveats) or no output, and why; fail the smoke when any stage errors or when the land design stage produces no combat-ranked recommendation for a country that has any land technologies; regenerate the committed results.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+        "The sample remains source-derived; no tag is named, excluded or special-cased."
+      ],
+      "done_when": "Per-stage outcome fields, new failure rule, regenerated generalization_smoke_results.json, README update and regressions committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+    },
+    {
+      "id": "A026",
+      "track": "EXACTNESS",
+      "title": "Country-leader contributors bounded over every serialized ruling-party leader (diagnostics)",
+      "objective": "active_identifiers stays UNRESOLVED partly because the snapshot has no active-leader pointer (leaders_advisers_traits.active_country_leader PRESENT_SEMANTICS_UNRESOLVED). For every leader in serialized_ruling_party_leader_refs, resolve its character and country_leader traits from the pinned sources and list which traits carry cap/gain/start keys. If no candidate carries one, record the leader contribution as bounded to none regardless of which leader is active; otherwise list the alternatives. The pointer itself stays UNRESOLVED.",
+      "required_semantics": [
+        "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
+        "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
+        "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
+        "The active leader is never inferred from list order; only the bound over all candidates is reported."
+      ],
+      "done_when": "Diagnostic, committed report and regressions (one candidate's traits re-read from source with file/line) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+    },
+    {
+      "id": "R014",
+      "track": "approximation (robustness)",
+      "title": "Enemy force trust (fix 1/3): enemy template estimate against the enemy's source order of battle",
+      "objective": "Add a check that compares enemy_force's assumed enemy templates at the 1936.1.1 start with the templates the enemy fields in history/units (start_oob, X065) for the acceptance enemy pairs (HUN, FRA, GER): per enemy, templates matched, estimate-only and OOB-only, with regiment composition differences; record PASS, CONTRADICTED or NOT_COMPARABLE and the resulting status in the README trust row.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Trusted-tool bar (ROADMAP.md): this is fix task 1/3 for enemy_force; record TRUSTED or EXPERIMENTAL with written known limitations; a tool still contradicted after 3 fix tasks stays EXPERIMENTAL and work moves on.",
+        "Later-date estimates have no source reference and are NOT_COMPARABLE, not PASS."
+      ],
+      "done_when": "Check module, README trust row and regressions (a synthetic mismatch is CONTRADICTED; one matched template re-read from history/units) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+    },
+    {
+      "id": "A027",
+      "track": "EXACTNESS",
+      "title": "v0.90 blocker remainder report: what still keeps factory efficiency fail-closed",
+      "objective": "Aggregate the v2 coverage matrix (A022), the tri-state evaluation (A024), the DLC bound (A025), the leader bound (A026) and the v3 reconciliation (A016) into one machine-readable report of every remaining reason the cap/gain/start provenance is unresolved, grouped by contributor domain and v3 field, with the next evidence each would need. Update only the `next` text of V090-MODIFIER-PROVENANCE and PROJECT_STATE next_priority wording to cite it.",
+      "required_semantics": [
+        "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
+        "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
+        "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
+        "The report is a summary of existing diagnostics; it resolves nothing itself and authorizes no execution."
+      ],
+      "done_when": "Aggregator, committed report, the two wording updates and regression (report counts equal the inputs' counts) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+    },
+    {
       "id": "A013",
       "title": "Refill the atomic queue from current evidence",
       "objective": "Read PROJECT_STATE.json, OPEN_ISSUES.json and the A012 coverage matrix. Append 6-12 evidence-honest atomic tasks (each a substantial but independently testable increment) that most directly reduce the remaining v0.90 blocker. Do not change product goal or exactness standards.",
