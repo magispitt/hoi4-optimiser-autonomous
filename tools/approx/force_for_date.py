@@ -349,6 +349,25 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
     return out
 
 
+def ai_enemy_estimate(zf, enemy, war_date, params, targets, assume, dlcs):
+    """X066: the enemy's land templates, design preferences and start divisions from the AI files."""
+    from tools.approx import ai_enemy
+    from tools.approx import division_matchup as dm
+    from tools.approx.division_eval import _land
+    from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
+    from tools.approx.war_triggers import known_tags
+    enemy = enemy.strip().upper()
+    if enemy not in known_tags(zf):
+        raise ForceForDateError(f"--enemy {enemy!r} is not a country tag in common/country_tags")
+    try:
+        techs = list(tech_report(zf, enemy, war_date, targets, START)["technologies"]["value"])
+    except TechAtDateError as exc:
+        raise ForceForDateError(f"enemy ({enemy}): {exc}") from exc
+    techs += [t for t in dict.fromkeys(assume) if t not in techs]
+    sim, adapter, _ = dm._combat()
+    return ai_enemy.section(zf, enemy, techs, params["division_roles"], params["top"], _land(), sim, adapter, dlcs)
+
+
 def design_availability_section(zf, tag, sec, targets, assume, start, save_start):
     """Per recommended design: unlock technologies and earliest availability date (design_techs, X038)."""
     from tools.approx import design_techs as dt
@@ -490,6 +509,18 @@ def _lines(rep):
         L += [("Law route (PLANNING_APPROXIMATION)", x) for x in law_path.lines(rep["laws"])]
         L += [("Law route (PLANNING_APPROXIMATION)", f"UNRESOLVED {u.get('note', '')}: {_short(u['value'])}")
               for u in rep["laws"]["unresolved"]]
+    if "enemy_estimate" in rep:
+        e = rep["enemy_estimate"]
+        head = "Enemy estimate from the AI files (APPROXIMATED)"
+        d = e["start_divisions"]["divisions"]
+        L.append((head, f"{e['enemy']}: AI preferences, not what the AI will build; start divisions "
+                        f"{d['value']} [{d['status']}]"))
+        L += [(head, f"AI template {t['template_id']} ({t['source']})") for t in e["land_templates"]["value"]]
+        L += [(head, f"not usable {r['template_id']} ({r['source']}): {r['reason']}")
+              for r in e["rejected_templates"]["value"]]
+        L += [(head, f"design preference {g['role']}: {g['group']} priority {g['priority_factor']} ({g['source']})")
+              for g in e["equipment_preferences"]["value"]]
+        L += [(head, f"UNRESOLVED {u['value']}") for u in e["unresolved"]]
     for u in rep["unresolved"]:
         L.append(("Unresolved (aggregated)", f"[{', '.join(u['sections'])}] {_short(u['value'])}"))
     return L
@@ -580,11 +611,25 @@ def main(argv=None):
     ap.add_argument("--zip", default=None)
     from tools.approx import save_start as sst
     sst.add_cli(ap)
+    ap.add_argument("--enemy-model", default=None,
+                    help="top-ranked (default, no enemy section) or ai-files: add the --enemy estimate from the "
+                         "AI files at the war date (X066)")
+    ap.add_argument("--dlc", nargs="*", default=None,
+                    help="with ai-files: DLC set for the enemy start divisions (names, 'none' or 'all')")
     a = ap.parse_args(argv)
     from tools.approx import war_date_sweep as wds
     from tools.approx.designer_bridge import DesignerBridgeError
     from tools.approx.division_eval import DivisionEvalError, load_template_arg
+    from tools.approx import ai_enemy
+    from tools.approx.start_oob import StartOobError
     try:
+        model = a.enemy_model or "top-ranked"
+        if model not in ai_enemy.MODELS:
+            raise ForceForDateError(f"--enemy-model must be one of {ai_enemy.MODELS}")
+        if model == "ai-files" and (not a.enemy or a.war_date_sweep is not None or a.sweep_every is not None):
+            raise ForceForDateError("--enemy-model ai-files needs --enemy and a single war date")
+        if model != "ai-files" and a.dlc is not None:
+            raise ForceForDateError("--dlc needs --enemy-model ai-files")
         alloc = json.loads(a.allocation) if a.allocation else None
         save = sst.from_args(a)
         uobj = load_objective(a.objective_file) if a.objective_file else None
@@ -609,13 +654,16 @@ def main(argv=None):
             if dates is None:
                 war_date, auto = resolve_war_date(zf, a.tag, a.war_date, a.enemy, save)
                 rep = build_report(zf, a.tag, war_date, war_date_auto=auto, **kwargs)
+                if model == "ai-files":
+                    rep["enemy_estimate"] = ai_enemy_estimate(zf, a.enemy, war_date, rep["parameters"]["value"],
+                                                              a.research_targets, a.assume_technologies, a.dlc)
             else:
                 rep = wds.build_sweep(zf, a.tag, dates, kwargs, template, thresholds)
     except json.JSONDecodeError as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": f"bad JSON: {exc}"}))
         return 2
     except (ForceForDateError, DesignerBridgeError, sst.SaveStartError, ObjectiveError, wds.SweepError,
-            DivisionEvalError) as exc:
+            DivisionEvalError, StartOobError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2
     if a.format == "json":

@@ -1120,3 +1120,7 @@ PLANNING_APPROXIMATION. Reads the order-of-battle files the tag's `history/count
 `production_plan --field <TEMPLATE> --count-start-oob --dlc ...` adds the start divisions (every template) to the fielded force and keeps the production-only number as `divisions_fielded_from_production`. Their reinforcement equipment and manpower are not deducted. Not combinable with `--save` or `--optimise vs-enemy`. Without the flag the output is unchanged.
 
 Start equipment stockpiles, unit experience and losses after the start are UNRESOLVED.
+
+### Enemy model from the AI files (`--enemy-model ai-files`, X066)
+
+`enemy_force ... --enemy-model ai-files [--dlc ...]` takes the enemy's land candidates from `common/ai_templates` (entries naming the tag, else generic) for the requested division roles, keeps those the certified designer and combat adapter accept at the date, and lists the rest with the reason. It adds the written `common/ai_equipment` role preferences and the enemy's start divisions (X065; listed, not fought; need `--dlc`). `force_for_date ... --enemy <TAG> --enemy-model ai-files` adds the same estimate as a separate section. The default `top-ranked` output is unchanged. APPROXIMATED: the files state AI preferences, not what the AI will build. Weights, ratios and trigger conditions are UNRESOLVED. The line layout is chosen by the tool (full columns when regimental support is present). If no AI template is usable, `enemy_force` fails closed (exit 2).

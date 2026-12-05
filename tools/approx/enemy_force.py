@@ -116,7 +116,8 @@ def rank(grid, mine_ids):
 def build_report(zf, tag, enemy, date, terrains=None, top=None, division_roles=None, width=None,
                  division_limit=None, max_support=None, tank_roles=None, tank_limit=None, targets=(), assume=(),
                  attacker=None, engine=None, runs=None, seed=None, start="1936.1.1", combat=None, land=None,
-                 pool=None):
+                 pool=None, enemy_model=None, dlcs_declared=None):
+    from tools.approx import ai_enemy
     from tools.approx import division_matchup as dm
     from tools.approx import land_force_design as lfd
     from tools.approx.division_eval import _land
@@ -129,6 +130,11 @@ def build_report(zf, tag, enemy, date, terrains=None, top=None, division_roles=N
                  ("seed", seed), ("pool", pool)):
         if v is not None:
             p[k] = list(v) if isinstance(v, (list, tuple)) else v
+    enemy_model = enemy_model or "top-ranked"
+    if enemy_model not in ai_enemy.MODELS:
+        raise EnemyForceError(f"--enemy-model must be one of {ai_enemy.MODELS}")
+    if enemy_model != "ai-files" and dlcs_declared is not None:
+        raise EnemyForceError("--dlc needs --enemy-model ai-files (it selects the enemy start order of battle)")
     if p["engine"] not in ENGINES:
         raise EnemyForceError(f"--engine must be one of {ENGINES}")
     if not (isinstance(p["top"], int) and p["top"] >= 1):
@@ -152,8 +158,13 @@ def build_report(zf, tag, enemy, date, terrains=None, top=None, division_roles=N
             dm.terrain_name(sim, t)
         except dm.MatchupError as exc:
             raise EnemyForceError(str(exc)) from exc
-    sides = {}
+    sides, ai = {}, None
     for side, t in (("mine", tag), ("enemy", enemy)):
+        if side == "enemy" and enemy_model == "ai-files":
+            ai = ai_enemy.section(zf, t, _ai_technologies(zf, t, date, targets, assume, start),
+                                  p["division_roles"], p["top"], land, sim, adapter, dlcs_declared)
+            sides[side] = _ai_side(ai, t, _ai_technologies(zf, t, date, targets, assume, start), land)
+            continue
         try:
             rep = lfd.build_report(zf, t, date, width=p["width"], tank_roles=p["tank_roles"],
                                    division_roles=p["division_roles"], division_objective="soft_attack_per_ic",
@@ -205,7 +216,7 @@ def build_report(zf, tag, enemy, date, terrains=None, top=None, division_roles=N
                                               "rejects (e.g. zero organisation); not fought"),
                 "trust": LAND_STATUS}
 
-    return {
+    report = {
         "schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
         "tag": tag, "enemy": enemy, "date": date,
         "parameters": tagged({**p, "terrains": terrains, "research_targets": list(targets),
@@ -224,6 +235,35 @@ def build_report(zf, tag, enemy, date, terrains=None, top=None, division_roles=N
                    "UNRESOLVED"),
         ],
     }
+    if ai is not None:
+        report["enemy_model"] = "ai-files"
+        report["enemy_estimate"] = side_out(sides["enemy"], ai_enemy.NOTE)
+        for key in ("equipment_preferences", "start_divisions", "rejected_templates"):
+            report["enemy_estimate"][key] = ai[key]
+        report["enemy_estimate"]["template_sources"] = {t["template_id"]: t["source"]
+                                                        for t in ai["land_templates"]["value"]}
+        report["unresolved"] += ai["unresolved"]
+    return report
+
+
+def _ai_technologies(zf, tag, date, targets, assume, start):
+    from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
+    try:
+        techs = list(tech_report(zf, tag, date, targets, start)["technologies"]["value"])
+    except TechAtDateError as exc:
+        raise EnemyForceError(f"enemy ({tag}): {exc}") from exc
+    return techs + [t for t in dict.fromkeys(assume) if t not in techs]
+
+
+def _ai_side(ai, tag, techs, land):
+    from tools.approx.division_eval import evaluate
+    cands = [{**c, "evaluation": evaluate(c["template"], techs, (), "date", land, raw=True)}
+             for c in ai["land_templates"]["value"]]
+    if not cands:
+        raise EnemyForceError(f"enemy ({tag}): no AI target template is usable at the date "
+                              f"({len(ai['rejected_templates']['value'])} rejected); matchup grid UNRESOLVED")
+    return {"tag": tag, "candidates": cands, "rejected": ai["rejected_templates"]["value"],
+            "technologies": techs, "dlcs": []}
 
 
 def render_text(rep, markdown=False):
@@ -232,6 +272,16 @@ def render_text(rep, markdown=False):
             f"{rep['classification']} enemy force and matchup grid: {rep['tag']} vs {rep['enemy']} at {rep['date']}")
     L = [head, f"{b}{rep['classification']}, not exactness evidence; land values {rep['land_status']}"]
     L.append(f"{b}enemy estimate [APPROXIMATED]: " + ", ".join(t["template_id"] for t in rep["enemy_estimate"]["templates"]["value"]))
+    if rep.get("enemy_model") == "ai-files":
+        est = rep["enemy_estimate"]
+        d = est["start_divisions"]["divisions"]
+        L.append(f"{b}enemy model ai-files [APPROXIMATED]: AI preferences, not what the AI will build; start "
+                 f"divisions {d['value']} [{d['status']}]")
+        L += [f"{b}AI template {tid}: {src}" for tid, src in est["template_sources"].items()]
+        L += [f"{b}AI template not usable {r['template_id']} ({r['source']}): {r['reason']}"
+              for r in est["rejected_templates"]["value"]]
+        L += [f"{b}AI design preference {g['role']}: {g['group']} priority {g['priority_factor']} ({g['source']})"
+              for g in est["equipment_preferences"]["value"]]
     for r in rep["ranking"]["value"]:
         L.append(f"{b}rank: {r['template_id']} worst={r['worst_case']:+.3f} mean={r['mean']:+.3f} "
                  f"({r['cells']} cells) [APPROXIMATED]")
@@ -264,16 +314,21 @@ def main(argv=None):
     ap.add_argument("--runs", type=int, default=None)
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--start", default="1936.1.1")
+    ap.add_argument("--enemy-model", default=None, help="top-ranked (default) or ai-files (X066)")
+    ap.add_argument("--dlc", nargs="*", default=None,
+                    help="with ai-files: DLC set for the enemy start divisions (names, 'none' or 'all')")
     ap.add_argument("--format", choices=("json", "text", "markdown"), default="json")
     ap.add_argument("--zip", default=None)
     a = ap.parse_args(argv)
     from tools.approx.designer_bridge import DesignerBridgeError
+    from tools.approx.start_oob import StartOobError
     try:
         with open_pinned(a.zip) as zf:
             rep = build_report(zf, a.tag, a.enemy, a.date, a.terrain, a.top, a.division_roles, a.width,
                                a.division_limit, a.max_support, a.tank_roles, a.tank_limit, a.research_targets,
-                               a.assume_technologies, a.attacker, a.engine, a.runs, a.seed, a.start, pool=a.pool)
-    except (EnemyForceError, DesignerBridgeError) as exc:
+                               a.assume_technologies, a.attacker, a.engine, a.runs, a.seed, a.start, pool=a.pool,
+                               enemy_model=a.enemy_model, dlcs_declared=a.dlc)
+    except (EnemyForceError, DesignerBridgeError, StartOobError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2
     if a.format == "json":
