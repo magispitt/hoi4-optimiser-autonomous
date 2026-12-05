@@ -196,10 +196,132 @@ def _speed_at(base, changes, day, floor):
     return s
 
 
-def schedule(index, route_ids, granted, slots, start_date, speed=None, rewards=None):
+FILL_SIMPLIFICATIONS = (
+    "a slot is filled only after its last research target; waiting gaps between targets are not filled",
+    "only technologies with no ahead-of-time penalty at the start of research (1 January of start_year reached), "
+    "so both bounds use the same duration; any one parent and all dependencies completed first",
+    "technologies with allow / allow_branch blocks, mutually exclusive (XOR) technologies, special projects, "
+    "technologies outside a tree folder and those without a positive base duration or start_year are never filled",
+    "ties broken by file, line and id; focus add_tech_bonus uses are not spent on filled technologies",
+)
+
+
+def parse_fill(index, text):
+    """None for ``none``; otherwise the idle-slot fill policy ``cheapest`` or ``categories:a,b``."""
+    if text is None or text == "none":
+        return None
+    if text == "cheapest":
+        return {"policy": text, "categories": None}
+    if text.startswith("categories:"):
+        cats = list(dict.fromkeys(c.strip() for c in text[len("categories:"):].split(",") if c.strip()))
+        known = {c for t in index["technologies"].values() for c in t.get("categories", [])}
+        unknown = [c for c in cats if c not in known]
+        if not cats or unknown:
+            raise ScheduleError(f"--fill-idle: unknown or empty technology categories {unknown or text!r}")
+        return {"policy": text, "categories": cats}
+    raise ScheduleError(f"--fill-idle must be none, cheapest or categories:<list>, got {text!r}")
+
+
+def _fill_exclusion(t):
+    """Why a technology is never auto-filled, or None."""
+    if t["conditions_present"]["status"] == "UNRESOLVED":
+        return "allow/allow_branch conditions are not evaluated"
+    if t["xor_all"]:
+        return "mutually exclusive"
+    if t.get("is_special_project_tech"):
+        return "special project technology"
+    if not t["folders"]:
+        return "not in a technology tree folder"
+    if t["base_days"]["value"] is None or t["base_days"]["value"] <= 0:
+        return "no positive base duration"
+    if t["start_year"]["value"] is None:
+        return "no start_year, so no-penalty cannot be established"
+    if any(not isinstance(d, str) for d in t["dependencies"]):
+        return "unparsed dependencies"
+    return None
+
+
+def _prerequisites_done(t, owned, done, day):
+    def has(x):
+        return x in owned or (x in done and done[x] <= day + 1e-9)
+    return (all(has(d) for d in t["dependencies"] if isinstance(d, str))
+            and (not t["parents"] or any(has(p) for p in t["parents"])))
+
+
+def _fill_pick(techs, candidates, categories):
+    def key(tid):
+        t = techs[tid]
+        return (t["base_days"]["value"], t["file"], t["line"], tid)
+    if categories is None:
+        return min(candidates, key=key, default=None)
+    for c in categories:
+        in_cat = [x for x in candidates if c in techs[x].get("categories", [])]
+        if in_cat:
+            return min(in_cat, key=key)
+    return None
+
+
+def _fill_slots_with_speed(techs, fill, free, owned, route, done, until, speed_at, speed_changes):
+    """Rows (absolute days) researched by idle slots from the day each runs out of targets up to ``until``."""
+    pool = [x for x, t in techs.items() if x not in owned and x not in route and _fill_exclusion(t) is None]
+    pool.sort()
+    active = set(range(len(free)))
+    rows = []
+    while active:
+        slot = min(active, key=lambda i: (free[i], i))
+        day = free[slot]
+        if day > until:
+            break
+        open_ = [x for x in pool if x not in done]
+        if fill["categories"] is not None:
+            open_ = [x for x in open_ if set(fill["categories"]) & set(techs[x].get("categories", []))]
+        ready = [x for x in open_ if techs[x]["start_year"]["value"] * YEAR_DAYS <= day + 1e-9
+                 and _prerequisites_done(techs[x], owned, done, day)]
+        pick = _fill_pick(techs, ready, fill["categories"])
+        if pick is None:
+            later = [v for v in done.values() if v > day + 1e-9]
+            later += [y for y in (techs[x]["start_year"]["value"] * YEAR_DAYS for x in open_) if y > day + 1e-9]
+            if later:
+                free[slot] = min(later)
+            else:
+                active.discard(slot)
+            continue
+        s_now = speed_at(techs[pick], day)
+        days = techs[pick]["base_days"]["value"] / s_now
+        done[pick] = free[slot] = day + days
+        if techs[pick].get("research_speed_factor"):
+            speed_changes.append({"technology": pick, "day": day + days,
+                                  "value": techs[pick]["research_speed_factor"]["value"]})
+        rows.append({"id": pick, "slot": slot + 1, "start": day, "end": day + days,
+                     "base_days": techs[pick]["base_days"]["value"], "effective_days": round(days, 3)})
+    return rows
+
+
+def fill_skipped(techs, fill, owned, route, done, until):
+    """Technologies the policy would otherwise reach by ``until`` but never picks (UNRESOLVED)."""
+    out, pairs = {}, set()
+    for tid, t in sorted(techs.items()):
+        why = _fill_exclusion(t)
+        sy = t["start_year"]["value"]
+        if (why is None or tid in owned or tid in route or (sy is not None and sy * YEAR_DAYS > until)
+                or (fill["categories"] is not None and not set(fill["categories"]) & set(t.get("categories", [])))
+                or not t["folders"] or not _prerequisites_done(t, owned, done, until)):
+            continue
+        if why == "mutually exclusive":
+            for other in t["xor_all"]:
+                if not {tid, other} & (set(owned) | set(route)):
+                    pairs.add(tuple(sorted((tid, other))))
+        else:
+            out.setdefault(why, []).append(tid)
+    return {"technologies": out, "exclusive_pairs": [list(p) for p in sorted(pairs)]}
+
+
+def schedule(index, route_ids, granted, slots, start_date, speed=None, rewards=None, fill=None, until=None):
     """``speed``: optional result of ``resolve_research_speed`` (multiplier applied to progress).
     ``rewards``: optional focus_apply effects (research_slots, tech_bonuses, idea_changes); see
-    ``focus_apply.SIMPLIFICATIONS``."""
+    ``focus_apply.SIMPLIFICATIONS``. ``fill``: ``parse_fill`` result with ``until`` (Y.M.D): once a slot has no
+    target left it researches by that policy; those rows are reported separately as ``fill_rows`` and never
+    change the target rows or totals."""
     techs = index["technologies"]
     s = speed["multiplier"]["value"] if speed else 1.0
     factor_t = index["defines"]["BASE_YEAR_AHEAD_PENALTY_FACTOR"]
@@ -287,6 +409,28 @@ def schedule(index, route_ids, granted, slots, start_date, speed=None, rewards=N
         makespan = max([r["end_day"] for r in rows], default=0)
         out[bound] = {"rows": rows, "total_days": round(makespan, 3),
                       "completion_date": day_to_date(t0 + math.ceil(makespan - 1e-9))}
+        if fill:
+            def speed_at(t, day):
+                s_now = _speed_at(s, r_ideas, day, floor) if r_ideas else s
+                gained = (sum(c["value"] for c in speed_changes[bound] if c["day"] <= day + 1e-9)
+                          + sum(b["value"] for b in cat_bonuses if b["category"] in t.get("categories", [])))
+                if gained:
+                    s_now += gained
+                    if floor is not None:
+                        s_now = max(s_now, floor)
+                if s_now <= 0:
+                    raise ScheduleError(f"research speed multiplier is not positive ({s_now})")
+                return s_now
+            end_day = date_to_day(until)
+            # speed technologies among the filled ones apply to later starts, like route technologies
+            filled = _fill_slots_with_speed(techs, fill, free, owned, route, done, end_day, speed_at,
+                                            speed_changes[bound])
+            out[bound]["fill_rows"] = [
+                {**{k: r[k] for k in ("id", "slot", "base_days", "effective_days")},
+                 "start": day_to_date(r["start"]), "complete": day_to_date(math.ceil(r["end"] - 1e-9)),
+                 "start_day": round(r["start"] - t0, 3), "end_day": round(r["end"] - t0, 3)} for r in filled]
+            if bound == "lower":
+                skipped = fill_skipped(techs, fill, owned, route, done, end_day)
     return {
         "slots": slots,
         "start": start_date,
@@ -317,4 +461,10 @@ def schedule(index, route_ids, granted, slots, start_date, speed=None, rewards=N
         "calendar": tagged("365-day years, no leap days", "APPROXIMATED"),
         "lower": out["lower"],
         "upper": out["upper"],
+        **({"fill_idle": tagged({"policy": fill["policy"], "until": until,
+                                 "simplifications": list(FILL_SIMPLIFICATIONS)}, "APPROXIMATED",
+                                "named idle-slot fill policy; not a statement of what a player would research"),
+            "fill_skipped": tagged(skipped, "UNRESOLVED",
+                                   "never filled; name an exclusive side or conditional technology as a research "
+                                   "target to schedule it")} if fill else {}),
     }

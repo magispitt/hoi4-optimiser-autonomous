@@ -110,10 +110,10 @@ def conditional_start_technologies(zf, files, unresolved_blocks):
 
 
 def build_report(zf, tag, date, targets=(), start=DEFAULT_START, slots=None, speed_bonus=None, save_start=None,
-                 rewards=None):
+                 rewards=None, fill_idle=None):
     from tools.approx.country_start import CountryStartError, build_summary
     from tools.approx.tech_path import TechPathError, plan, resolve_slots, start_ideas
-    from tools.approx.tech_schedule import ScheduleError, date_to_day, resolve_research_speed, schedule
+    from tools.approx.tech_schedule import ScheduleError, date_to_day, parse_fill, resolve_research_speed, schedule
     tag = tag.strip().upper()
     if save_start is not None:
         if save_start["tag"] != tag:
@@ -141,7 +141,11 @@ def build_report(zf, tag, date, targets=(), start=DEFAULT_START, slots=None, spe
     per = {t: {"status": "start", "tag": STATUS_OF["start"], "note": start_note} for t in granted}
     research = None
     targets = list(dict.fromkeys(targets))
-    if targets:
+    try:
+        fill = parse_fill(index, fill_idle)
+    except ScheduleError as exc:
+        raise TechAtDateError(str(exc)) from exc
+    if targets or fill:
         unknown = [t for t in targets if t not in techs]
         if unknown:
             raise TechAtDateError(f"unknown technology {unknown}")
@@ -163,7 +167,8 @@ def build_report(zf, tag, date, targets=(), start=DEFAULT_START, slots=None, spe
                     save_fallbacks.append(tagged("research slots and research-speed ideas: history files at "
                                                  f"{start}", "APPROXIMATED", "fallback to history files"))
             speed = resolve_research_speed(zf, index, s_ideas, speed_bonus, granted)
-            sch = schedule(index, [r["id"] for r in rep["route"]], granted, n["value"], start, speed, rewards)
+            sch = schedule(index, [r["id"] for r in rep["route"]], granted, n["value"], start, speed, rewards,
+                           fill, date)
         except (TechPathError, ScheduleError) as exc:
             raise TechAtDateError(str(exc)) from exc
         upper = {r["id"]: r for r in sch["upper"]["rows"]}
@@ -174,6 +179,8 @@ def build_report(zf, tag, date, targets=(), start=DEFAULT_START, slots=None, spe
             per[lo["id"]] = {"status": st, "tag": STATUS_OF[st], "complete_lower": lo["complete"],
                              "complete_upper": up["complete"], "slot": lo["slot"],
                              "start_lower": lo["start"], "start_upper": up["start"]}
+        if fill:
+            per.update(_filled_entries(sch, t_date, date_to_day))
         research = {"targets": targets, "research_slots": n, "start": start,
                     "heuristic": sch["heuristic"], "research_speed": sch["research_speed"],
                     "research_speed_contributions": sch["research_speed_contributions"],
@@ -181,7 +188,8 @@ def build_report(zf, tag, date, targets=(), start=DEFAULT_START, slots=None, spe
                     "ahead_of_time_penalty": sch["ahead_of_time_penalty"], "calendar": sch["calendar"],
                     "or_choices": rep["or_choices"], "locked_out_by_route": rep["locked_out_by_route"],
                     "unresolved_conditions": rep["unresolved_conditions"],
-                    **({k: sch[k] for k in ("focus_reward_uses", "focus_research_slots")} if rewards else {})}
+                    **({k: sch[k] for k in ("focus_reward_uses", "focus_research_slots")} if rewards else {}),
+                    **({k: sch[k] for k in ("fill_idle", "fill_skipped")} if fill else {})}
     owned = [t for t in per if per[t]["status"] in ("start", "scheduled")]
     return {
         "schema": SCHEMA,
@@ -202,12 +210,35 @@ def build_report(zf, tag, date, targets=(), start=DEFAULT_START, slots=None, spe
         "unresolved": [
             tagged("technologies gained from focuses, events, decisions, tech sharing or capture are not added",
                    "UNRESOLVED"),
-            tagged("research beyond the given targets (idle slots) is not modelled", "UNRESOLVED"),
+            tagged("research beyond the given targets (idle slots) is not modelled", "UNRESOLVED") if not fill else
+            tagged("idle slots are filled by the named policy only; conditional and mutually exclusive "
+                   "technologies are never filled (research.fill_skipped)", "UNRESOLVED"),
         ] + ([tagged("research in progress in the save (partial points) is not carried over; scheduled "
                      "technologies start from zero progress", "UNRESOLVED")] if save_start is not None else []),
         **({"save_start": __import__("tools.approx.save_start", fromlist=["section"]).section(
             save_start, save_fallbacks)} if save_start is not None else {}),
     }
+
+
+def _filled_entries(sch, t_date, date_to_day):
+    """per_technology entries for the idle-slot rows; a technology filled under one bound only is UNRESOLVED."""
+    lower = {r["id"]: r for r in sch["lower"]["fill_rows"]}
+    upper = {r["id"]: r for r in sch["upper"]["fill_rows"]}
+    out = {}
+    for tid in sorted(set(lower) | set(upper)):
+        lo, up = lower.get(tid), upper.get(tid)
+        done = [r is not None and date_to_day(r["complete"]) <= t_date for r in (lo, up)]
+        st = "scheduled" if all(done) else ("scheduled_bound_dependent" if any(done) else "pending")
+        entry = {"status": st, "tag": STATUS_OF[st], "filled": True}
+        if lo and up:
+            entry.update(complete_lower=lo["complete"], complete_upper=up["complete"], slot=lo["slot"],
+                         start_lower=lo["start"], start_upper=up["start"])
+        else:
+            r = lo or up
+            entry.update(slot=r["slot"], only_bound="lower" if lo else "upper", start=r["start"],
+                         complete=r["complete"])
+        out[tid] = entry
+    return out
 
 
 def render_text(rep):
@@ -219,7 +250,12 @@ def render_text(rep):
          f"[UNRESOLVED, excluded]; {c['pending']} pending"]
     for t, v in rep["per_technology"].items():
         if v["status"] != "start":
-            L.append(f"    {t:<40} {v['status']:<26} complete {v['complete_lower']} .. {v['complete_upper']}")
+            L.append(f"    {t:<40} {v['status']:<26} complete {v.get('complete_lower', v.get('complete'))} .. "
+                     f"{v.get('complete_upper', v.get('complete'))}" + (" (idle-slot fill)" if v.get("filled") else ""))
+    fill = (rep.get("research") or {}).get("fill_idle")
+    if fill:
+        L.append(f"  idle-slot fill policy {fill['value']['policy']} [{fill['status']}]; exclusive pairs skipped "
+                 f"[UNRESOLVED]: {rep['research']['fill_skipped']['value']['exclusive_pairs']}")
     if rep["conditional_start_technologies"] is not None:
         n_cond = sum(len(x["value"]) for x in rep["conditional_start_technologies"])
         L.append(f"  conditional start technologies [UNRESOLVED, excluded]: {n_cond} in "
@@ -239,6 +275,8 @@ def main(argv=None):
     ap.add_argument("--start", default=DEFAULT_START)
     ap.add_argument("--slots", type=int, default=None)
     ap.add_argument("--research-speed-bonus", type=float, default=None)
+    ap.add_argument("--fill-idle", default="none",
+                    help="idle research slots: none (default), cheapest or categories:<comma list>")
     ap.add_argument("--format", choices=("json", "text"), default="json")
     ap.add_argument("--zip", default=None)
     from tools.approx import save_start as sst
@@ -250,7 +288,8 @@ def main(argv=None):
         if a.priority_file:
             targets += read_priority_file(a.priority_file)
         with open_pinned(a.zip) as zf:
-            rep = build_report(zf, a.tag, a.date, targets, a.start, a.slots, a.research_speed_bonus, save)
+            rep = build_report(zf, a.tag, a.date, targets, a.start, a.slots, a.research_speed_bonus, save,
+                               fill_idle=a.fill_idle)
     except (TechAtDateError, sst.SaveStartError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2

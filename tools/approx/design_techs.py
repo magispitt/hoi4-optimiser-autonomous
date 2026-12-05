@@ -150,7 +150,7 @@ def _where(e):
 
 
 def build_report(zf, tag, design, kind=None, targets=(), assume=(), start="1936.1.1", save_start=None,
-                 cache=None):
+                 cache=None, fill_idle=None):
     """``cache``: optional dict reused across calls with the same zip/tag/start/save (unlock index and the
     no-target technology report)."""
     from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
@@ -179,6 +179,21 @@ def build_report(zf, tag, design, kind=None, targets=(), assume=(), start="1936.
                     needed.append(e["technology"])
     user_targets = list(dict.fromkeys(targets))
     per, research, sched_error = {}, None, None
+    filled = {}
+    if needed and fill_idle not in (None, "none"):
+        # unlock technologies that idle slots reach under the user's own targets keep that date
+        try:
+            if "fill" not in cache:
+                cache["fill"] = tech_report(zf, tag, HORIZON, user_targets, start, save_start=save_start,
+                                            fill_idle=fill_idle)
+        except TechAtDateError as exc:
+            raise DesignTechsError(str(exc)) from exc
+        filled = {t: v for t, v in cache["fill"]["per_technology"].items()
+                  if v.get("filled") and v.get("complete_upper")}
+        research = cache["fill"]["research"]
+        for r in rows:
+            if any(e["technology"] in filled for e in r["unlocked_by"]):
+                needed = [t for t in needed if t not in {e["technology"] for e in r["unlocked_by"]}]
     if needed:
         try:
             rep = tech_report(zf, tag, HORIZON, user_targets + [t for t in needed if t not in user_targets],
@@ -202,6 +217,7 @@ def build_report(zf, tag, design, kind=None, targets=(), assume=(), start="1936.
                                      "alphabetically first unlock technology of each part was scheduled")
             except TechAtDateError as exc2:
                 sched_error = tagged(str(exc2), "UNRESOLVED", "unlock technologies could not be scheduled")
+    per = {**per, **filled}
     start_day = date_to_day(start)
     latest, unresolved = None, []
     for r in rows:

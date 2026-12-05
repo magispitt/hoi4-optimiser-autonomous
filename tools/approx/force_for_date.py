@@ -130,7 +130,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                  top=None, tank_limit=None, division_limit=None, max_support=None, air_limit=None,
                  ship_limit=None, max_hulls=None, grid_step=None, save_start=None, war_date_auto=None,
                  design_availability=False, user_objective=None, checklist=False, apply_rewards=True,
-                 target_laws=None, resources=None, slot_cap=True):
+                 target_laws=None, resources=None, slot_cap=True, fill_idle=None):
     from tools.approx import air_designs as ad
     from tools.approx import construction_plan as cp
     from tools.approx import land_force_design as lfd
@@ -231,12 +231,19 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
         sec["construction"] = cp.build_plan(zf, tag, months, policy, start, save_start=save_start, rewards=effects,
                                             law_changes=law_changes, slot_cap=slot_cap)
         # 2. technologies at the war date
+        fill_idle = None if fill_idle == "none" else fill_idle
         sec["technologies"] = tech_report(zf, tag, war_date, list(targets), start, save_start=save_start,
-                                          rewards=effects)
+                                          rewards=effects, fill_idle=fill_idle)
         design_assume = list(assume)
+        if fill_idle:
+            # technologies idle slots completed by the war date are passed to the design stages
+            per = sec["technologies"]["per_technology"]
+            design_assume += [t for t, v in per.items()
+                              if v.get("filled") and v["status"] == "scheduled" and t not in design_assume]
         if effects and targets:
             # technologies the rewards bring in before the war date are passed to the design stages
-            plain = set(tech_report(zf, tag, war_date, list(targets), start)["technologies"]["value"])
+            plain = set(tech_report(zf, tag, war_date, list(targets), start,
+                                    fill_idle=fill_idle)["technologies"]["value"])
             design_assume += [t for t in sec["technologies"]["technologies"]["value"]
                               if t not in plain and t not in design_assume]
         # 3. land
@@ -313,7 +320,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
         # 8. optional: when each recommended design becomes available (X038)
         if design_availability:
             sec["design_availability"] = design_availability_section(zf, tag, sec, list(targets), list(assume),
-                                                                     start, save_start)
+                                                                     start, save_start, fill_idle)
     except (cp.PlanError, TechAtDateError, lfd.LandForceDesignError, ad.AirDesignsError, sd.ShipDesignsError,
             pp.ProductionPlanError) as exc:
         raise ForceForDateError(str(exc)) from exc
@@ -369,14 +376,14 @@ def ai_enemy_estimate(zf, enemy, war_date, params, targets, assume, dlcs):
     return ai_enemy.section(zf, enemy, techs, params["division_roles"], params["top"], _land(), sim, adapter, dlcs)
 
 
-def design_availability_section(zf, tag, sec, targets, assume, start, save_start):
+def design_availability_section(zf, tag, sec, targets, assume, start, save_start, fill_idle=None):
     """Per recommended design: unlock technologies and earliest availability date (design_techs, X038)."""
     from tools.approx import design_techs as dt
     cache, rows = {}, []
 
     def add(kind, group, ident, design):
         try:
-            r = dt.build_report(zf, tag, design, kind, targets, assume, start, save_start, cache)
+            r = dt.build_report(zf, tag, design, kind, targets, assume, start, save_start, cache, fill_idle)
         except dt.DesignTechsError as exc:
             rows.append({"kind": kind, "group": group, "id": ident,
                          "available_from": tagged(None, "UNRESOLVED", str(exc)), "required_technologies": []})
@@ -604,6 +611,8 @@ def main(argv=None):
     ap.add_argument("--allocation", default=None, help="JSON {equipment_id: share}; skips the allocation search")
     ap.add_argument("--construction-policy", nargs="+", default=None)
     ap.add_argument("--research-targets", nargs="*", default=[])
+    ap.add_argument("--fill-idle", default="none",
+                    help="idle research slots: none (default), cheapest or categories:<comma list> (tech_at_date)")
     ap.add_argument("--assume-technologies", nargs="*", default=[])
     ap.add_argument("--division-roles", nargs="+", default=None)
     ap.add_argument("--tank-roles", nargs="+", default=None)
@@ -656,7 +665,8 @@ def main(argv=None):
                       ship_limit=a.ship_limit, max_hulls=a.max_hulls, grid_step=a.grid_step, save_start=save,
                       design_availability=a.design_availability, user_objective=uobj, checklist=a.checklist,
                       apply_rewards=not a.no_focus_rewards, target_laws=a.target_law, resources=a.resources,
-                      slot_cap=not a.no_slot_cap)
+                      slot_cap=not a.no_slot_cap,
+                      **({"fill_idle": a.fill_idle} if a.fill_idle != "none" else {}))
         if dates is not None and a.target_law:
             raise ForceForDateError("--target-law is not supported with a war-date sweep")
         if dates is not None and a.resources:

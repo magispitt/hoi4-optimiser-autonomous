@@ -1,0 +1,62 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-05T14:05:13Z",
+ "run_finished_at": "2026-12-05T14:32:38Z",
+ "starting_commit": "06e3f386d309c5855aebe6e6193402ba6b205753",
+ "precommit_head": "26cac771991b1f7069e7b4285548f577355ed56b",
+ "topic": "X070: named fill policy for idle research slots",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261205T143238Z_x070_fill_idle.json",
+  "tools/approx/README.md",
+  "tools/approx/design_techs.py",
+  "tools/approx/force_for_date.py",
+  "tools/approx/tech_at_date.py",
+  "tools/approx/tech_schedule.py",
+  "tools/approx/tests/test_fill_idle.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_fill_idle, test_tech_at_date, test_tech_schedule, test_design_techs, test_playalong, test_save_start, test_tech_check, test_ci_workflow, test_front_door (138 passed; test_fill_idle then had 7 tests)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_fill_idle (8 tests), test_force_for_date (15 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python3 -m tools.approx.examples --check (EXAMPLES_OK)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "remaining test files, smoke and acceptance jobs of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "26cac771991b1f7069e7b4285548f577355ed56b",
+  "status": "PASS",
+  "details": "HOI4 repository validation 47529179344 success; HOI4 approximation tools 47529179413 success (all jobs)."
+ },
+ "evidence_used": [
+  "pinned HOI4 1.19.2 zip common/technologies (read-only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then the queue task at the new cursor (X071).",
+ "notes": "Choices a reader should know: conditional (allow/allow_branch) and all XOR technologies are never auto-filled, so 'available' excludes them (listed UNRESOLVED); only slots past their last target are filled, not waiting gaps between targets; design availability uses a filled technology's date for parts it unlocks while other unlocks come from a separate targeted schedule (APPROXIMATED).",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZVxfrbZEcXo9WD8mZxp",
+  "scheduled_for": "2026-12-05T14:00:00Z",
+  "started_at": "2026-12-05T14:05:13Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-05/session_015GHZVxfrbZEcXo9WD8mZxp.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-05/session_015GHZVxfrbZEcXo9WD8mZxp.end.json"
+ }
+}

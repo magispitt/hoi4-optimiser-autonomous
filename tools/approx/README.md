@@ -859,6 +859,20 @@ Runs the single-date pipeline once per war date, with all other `force_for_date`
 
 PLANNING_APPROXIMATION only, never exactness evidence; trust status is that of `force_for_date` and its stages (EXPERIMENTAL). Limitations: days between swept dates are not evaluated; without `--allocation` the candidates and split are searched again at each date, so scores need not rise with a later date; a value that is UNRESOLVED at a date is listed as such, never counted as zero or as a miss; `--war-date auto` cannot be used to start a sweep.
 
+## Idle research slots (`--fill-idle`, X070)
+
+```
+python -m tools.approx.tech_at_date --tag <TAG> --date D [--research-targets ID ...] --fill-idle none|cheapest|categories:<a,b> [--format text|json]
+python -m tools.approx.force_for_date --tag <TAG> --war-date D --fill-idle cheapest
+```
+
+By default (`none`) nothing is researched beyond the targets and the output is unchanged. With a policy, each slot that has run out of targets keeps researching up to the date:
+
+- `cheapest`: the lowest base days among the technologies available at that moment;
+- `categories:<a,b>`: only the listed technology categories, the first category with an available technology winning, then lowest base days. An unknown category fails closed (exit 2).
+
+"Available" means prerequisites completed and no ahead-of-time penalty (1 January of `start_year` reached). The fill is `APPROXIMATED` (`research.fill_idle` names the policy and its simplifications): waiting gaps between targets are not filled, and focus technology bonuses are not spent on filled technologies. Technologies with `allow` / `allow_branch` conditions, mutually exclusive technologies, special projects and technologies outside a tree folder are never filled; `research.fill_skipped` lists them and the exclusive pairs as `UNRESOLVED`. Name one side as a research target to schedule it. Filled entries are marked `filled` in `per_technology`; one completed under only one penalty bound is not counted as held. `force_for_date` passes filled technologies completed by the war date to the design stages, and design availability (X038) uses a filled technology's completion date for parts it unlocks (other unlocks are still scheduled as targets, a separate schedule). Planning approximation only, never exactness evidence.
+
 ## Design availability (`design_techs.py`, X038)
 
 ```
