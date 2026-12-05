@@ -1,0 +1,22 @@
+{
+ "run_id": "session_015GHZW2Ua4KgSb3vDc6J9sx",
+ "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+ "role": "WORKER",
+ "scheduled_for": "2026-12-05T06:00:00Z",
+ "started_at": "2026-12-05T06:05:06Z",
+ "finished_at": "2026-12-05T06:48:14Z",
+ "duration_seconds": 2588,
+ "ran_over_one_hour": false,
+ "next_hour_boundary": "2026-12-05T07:00:00Z",
+ "overlap_into_next_slot_seconds": 0,
+ "project_start_head": "ede017f9599e70f39231060ad3bc6d515bb51c9d",
+ "project_end_head": "8d2fb5153bec1bdd4ae6c0a48b07b963a9b95dbc",
+ "project_commit_sha": "8d2fb5153bec1bdd4ae6c0a48b07b963a9b95dbc",
+ "project_commits": [
+  "92fde2c8d34b8f08d07acc09459d907cec244d72",
+  "8d2fb5153bec1bdd4ae6c0a48b07b963a9b95dbc"
+ ],
+ "outcome": "PROGRESS_COMMITTED",
+ "ci_state_at_finish": "92fde2c FAIL (approximation tools 47489403173: smoke and tests shard 1; validation 47489403104 PASS). 8d2fb51 at finish: HOI4 approximation tools in_progress  (run 47490743120); HOI4 repository validation completed success (run 47490743063)",
+ "notes": "X069 committed (cursor 93 -> 94), then one CI repair (no cursor advance). The X069 receipt wrongly lists generalization_smoke --check as passed (it timed out locally); corrected in the repair receipt. Next run must check 8d2fb51 exact-SHA CI before tasks[94]. capacity_stop_reason=time limit; substantive_stages=1; project_commits=2; ci_cycles=1 completed, 1 pending."
+}
