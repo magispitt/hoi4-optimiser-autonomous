@@ -229,6 +229,31 @@ def build_report(zf, tag, date, mission, objective=None, top=DEFAULT_TOP, limit=
     }
 
 
+def modifier_section(zf, rep, mods, top, limit):
+    """X063: separate APPROXIMATED overlay; the designer's report keys are unchanged."""
+    from tools.approx import modifier_overlay as mo
+    scopes = mo.Scopes(zf)
+    o = rep["objective"]["value"]
+    stat, per_ic = o["stat"], o["per_ic"]
+    rerank = stat != COMBAT_OBJECTIVE
+    rows = rep["designs"]
+    if rerank:
+        techs = rep["technologies"]["value"] + (rep["assumed_technologies"] or {"value": []})["value"]
+        rows = designs_for(rep["mission"], techs, tuple(rep["enabled_dlcs"]["value"]),
+                           stat + ("/ic" if per_ic else ""), mo.ALL_ROWS, limit)["designs"]
+
+    def overlaid(row, factors):
+        stats = mo.scale(row["stats"], factors)
+        value = None
+        if rerank:
+            views = {k: {"stats": mo.scale(v, factors)} for k, v in row["mission_stats"].items()}
+            value = objective_value({"mission_stats": views}, MISSIONS[rep["mission"]][1], stat, per_ic)
+        return stats, value, stats.get("build_cost_ic")
+
+    return mo.section(mods, rows, "design_id", lambda r: mo.equipment_factors(mods, *scopes.design(r["design"], "air")),
+                      overlaid, top, rerank)
+
+
 def render_text(rep):
     b = rep["search_bounds"]["value"]
     o = rep["objective"]["value"]
@@ -247,6 +272,9 @@ def render_text(rep):
                  f"IC={r['build_cost_ic']} [stats SOURCE_DERIVED]")
     for u in rep["unresolved"]:
         L.append(f"  [{u['status']}] {u['value']}")
+    if "modifier_overlay" in rep:
+        from tools.approx.modifier_overlay import text_lines
+        L += text_lines(rep["modifier_overlay"])
     return "\n".join(L)
 
 
@@ -268,10 +296,13 @@ def main(argv=None):
     ap.add_argument("--zip", default=None)
     ap.add_argument("--thrust-agility", action="store_true",
                     help="also report the APPROXIMATED excess-thrust agility overlay and whether ranking changes")
+    from tools.approx import modifier_overlay as mo
+    mo.add_argument(ap)
     a = ap.parse_args(argv)
     from tools.approx.designer_bridge import DesignerBridgeError
     from tools.approx.tech_at_date import TechAtDateError, read_priority_file
     try:
+        mods = mo.load(a.modifiers) if a.modifiers else []
         targets = list(a.research_targets)
         if a.priority_file:
             targets += read_priority_file(a.priority_file)
@@ -279,7 +310,9 @@ def main(argv=None):
         with open_pinned(a.zip) as zf:
             rep = build_report(zf, a.tag, a.date, a.mission, a.objective, a.top, a.limit, targets,
                                a.assume_technologies, dlcs, a.start, a.enemy, a.thrust_agility)
-    except (AirDesignsError, DesignerBridgeError, TechAtDateError) as exc:
+            if mods:
+                rep["modifier_overlay"] = modifier_section(zf, rep, mods, a.top, a.limit)
+    except (mo.ModifierOverlayError, AirDesignsError, DesignerBridgeError, TechAtDateError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED",
                           "tag": "UNRESOLVED", "error": str(exc)}))
         return 2

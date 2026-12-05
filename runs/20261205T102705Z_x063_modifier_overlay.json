@@ -1,0 +1,65 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-05T10:05:16Z",
+ "run_finished_at": "2026-12-05T10:27:05Z",
+ "starting_commit": "96b341ef07ca78a19d7bdd4eb626ed92384aeff0",
+ "precommit_head": "139da769fdd13f30596167fc3d22e53fedfe11d1",
+ "topic": "X063: --modifiers overlay on tank, division, air and ship designs",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261205T102705Z_x063_modifier_overlay.json",
+  "tools/approx/README.md",
+  "tools/approx/air_designs.py",
+  "tools/approx/division_designs.py",
+  "tools/approx/modifier_overlay.py",
+  "tools/approx/ship_designs.py",
+  "tools/approx/tank_designs.py",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_modifier_overlay.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_modifier_overlay, test_front_door, test_ci_workflow, test_division_designs, test_air_designs, test_ship_designs (114 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_tank_designs, test_objective (31 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python3 -m tools.approx.examples --check (EXAMPLES_OK)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "remaining test files, smoke and acceptance jobs of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "139da769fdd13f30596167fc3d22e53fedfe11d1",
+  "status": "PASS",
+  "details": "HOI4 repository validation 47507820079 success; HOI4 approximation tools 47507820071 success (all jobs)."
+ },
+ "evidence_used": [
+  "tools/approx/stat_modifiers.py (X062) index of the pinned zip",
+  "certified designers, unmodified, via the existing bridge"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then the queue task at the new cursor (X092).",
+ "notes": "Limitation against the task text: re-ranking applies to single-stat and weighted objectives. With the default combat objective the overlay is not fed into the certified combat simulators; overlaid order is reported UNRESOLVED and only the listed designs' overlaid stats are shown. Division templates apply attack/defence-type stats only (flat-or-factor semantics of other sub-unit stats unresolved), weighted by matching sub-unit share. A follow-up to fight overlaid stats would be a planner decision.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZVxZ4ZmSbFGgPmyDANY",
+  "scheduled_for": "2026-12-05T10:00:00Z",
+  "started_at": "2026-12-05T10:05:16Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-05/session_015GHZVxZ4ZmSbFGgPmyDANY.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-05/session_015GHZVxZ4ZmSbFGgPmyDANY.end.json"
+ }
+}

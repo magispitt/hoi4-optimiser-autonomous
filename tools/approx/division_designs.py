@@ -389,6 +389,31 @@ def combat_note(row):
     return f"win={x['mean_win_rate']:.3f} exchange={x['mean_exchange']:.3f} " if x else ""
 
 
+def modifier_section(zf, rep, mods, a, objective):
+    """X063: separate APPROXIMATED overlay; the designer's report keys are unchanged."""
+    from tools.approx import modifier_overlay as mo
+    scopes = mo.Scopes(zf)
+    objective = objective or DEFAULT_OBJECTIVE
+    rerank = objective != dc.OBJECTIVE
+    rows = rep["templates"]
+    if rerank:
+        techs = rep["technologies"]["value"] + (rep["assumed_technologies"] or {"value": []})["value"]
+        rows = designs_for(techs, a.width, a.role, a.line_units, a.support_units, tuple(a.dlc), objective,
+                           mo.ALL_ROWS, a.limit, a.width_slack, a.max_support, a.stat_context, _land())["templates"]
+
+    def overlaid(row, factors):
+        stats = mo.scale(row["stats"], factors)
+        value = None
+        if isinstance(objective, Objective):
+            value = objective.score(stats, IC_STAT)
+        elif rerank:
+            value = objective_value(stats, *parse_objective(objective))
+        return stats, value, stats.get(IC_STAT)
+
+    return mo.section(mods, rows, "template_id", lambda r: mo.division_factors(mods, r["composition"], scopes),
+                      overlaid, a.top, rerank)
+
+
 def render_text(rep):
     b = rep["search_bounds"]["value"]
     o = rep["objective"]["value"]
@@ -409,6 +434,9 @@ def render_text(rep):
                  f"IC={s.get('equipment_ic')} [stats SOURCE_DERIVED]")
     for u in rep["unresolved"]:
         L.append(f"  [{u['status']}] {u['value']}")
+    if "modifier_overlay" in rep:
+        from tools.approx.modifier_overlay import text_lines
+        L += text_lines(rep["modifier_overlay"])
     return "\n".join(L)
 
 
@@ -449,10 +477,13 @@ def main(argv=None):
     ap.add_argument("--start", default="1936.1.1")
     ap.add_argument("--format", choices=("json", "text"), default="json")
     ap.add_argument("--zip", default=None)
+    from tools.approx import modifier_overlay as mo
+    mo.add_argument(ap)
     a = ap.parse_args(argv)
     from tools.approx.designer_bridge import DesignerBridgeError
     from tools.approx.tech_at_date import TechAtDateError, read_priority_file
     try:
+        mods = mo.load(a.modifiers) if a.modifiers else []
         if a.objective_file:
             if a.objective:
                 raise DivisionDesignsError("give --objective or --objective-file, not both")
@@ -464,7 +495,9 @@ def main(argv=None):
             rep = build_report(zf, a.tag, a.date, a.width, a.role, a.line_units, a.support_units, a.objective,
                                a.top, a.limit, a.width_slack, a.max_support, a.stat_context, targets,
                                a.assume_technologies, tuple(a.dlc), a.start, a.enemy, combat_options(a))
-    except (DivisionDesignsError, DesignerBridgeError, TechAtDateError, ObjectiveError) as exc:
+            if mods:
+                rep["modifier_overlay"] = modifier_section(zf, rep, mods, a, a.objective)
+    except (mo.ModifierOverlayError, DivisionDesignsError, DesignerBridgeError, TechAtDateError, ObjectiveError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED",
                           "tag": "UNRESOLVED", "error": str(exc)}))
         return 2

@@ -325,6 +325,26 @@ def build_report(zf, tag, date, role="armor", classes=None, objective=None, top=
     }
 
 
+def modifier_section(zf, rep, mods, top, limit, upgrades, classes):
+    """X063: separate APPROXIMATED overlay; the designer's report keys are unchanged."""
+    from tools.approx import modifier_overlay as mo
+    scopes = mo.Scopes(zf)
+    stat, per_ic = rep["objective"]["value"]["stat"], rep["objective"]["value"]["per_ic"]
+    rerank = stat != COMBAT_OBJECTIVE
+    rows = rep["designs"]
+    if rerank:
+        techs = rep["technologies"]["value"] + (rep["assumed_technologies"] or {"value": []})["value"]
+        rows = designs_for(techs, rep["role"], classes, tuple(rep["enabled_dlcs"]["value"]),
+                           stat + ("/ic" if per_ic else ""), mo.ALL_ROWS, limit, upgrades, _land())["designs"]
+
+    def overlaid(row, factors):
+        stats = mo.scale(row["stats"], factors)
+        return stats, objective_value(stats, stat, per_ic) if rerank else None, stats.get("build_cost_ic")
+
+    return mo.section(mods, rows, "design_id", lambda r: mo.equipment_factors(mods, *scopes.design(r["design"], "tank")),
+                      overlaid, top, rerank)
+
+
 def render_text(rep):
     b = rep["search_bounds"]["value"]
     o = rep["objective"]["value"]
@@ -350,6 +370,9 @@ def render_text(rep):
                  f"IC={r['build_cost_ic']} res={r['resources']} [stats SOURCE_DERIVED]")
     for u in rep["unresolved"]:
         L.append(f"  [{u['status']}] {u['value']}")
+    if "modifier_overlay" in rep:
+        from tools.approx.modifier_overlay import text_lines
+        L += text_lines(rep["modifier_overlay"])
     return "\n".join(L)
 
 
@@ -373,10 +396,13 @@ def main(argv=None):
     ap.add_argument("--start", default="1936.1.1")
     ap.add_argument("--format", choices=("json", "text"), default="json")
     ap.add_argument("--zip", default=None)
+    from tools.approx import modifier_overlay as mo
+    mo.add_argument(ap)
     a = ap.parse_args(argv)
     from tools.approx.designer_bridge import DesignerBridgeError
     from tools.approx.tech_at_date import TechAtDateError, read_priority_file
     try:
+        mods = mo.load(a.modifiers) if a.modifiers else []
         targets = list(a.research_targets)
         if a.priority_file:
             targets += read_priority_file(a.priority_file)
@@ -385,7 +411,9 @@ def main(argv=None):
             rep = build_report(zf, a.tag, a.date, a.role, a.chassis_class, a.objective, a.top, a.limit,
                                a.upgrades, targets, a.assume_technologies, dlcs, a.start, a.enemy,
                                combat_options(a))
-    except (TankDesignsError, DesignerBridgeError, TechAtDateError) as exc:
+            if mods:
+                rep["modifier_overlay"] = modifier_section(zf, rep, mods, a.top, a.limit, a.upgrades, a.chassis_class)
+    except (mo.ModifierOverlayError, TankDesignsError, DesignerBridgeError, TechAtDateError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED",
                           "tag": "UNRESOLVED", "error": str(exc)}))
         return 2
