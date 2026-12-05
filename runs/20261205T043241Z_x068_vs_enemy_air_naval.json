@@ -1,0 +1,64 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-05T04:05:21Z",
+ "run_finished_at": "2026-12-05T04:32:41Z",
+ "starting_commit": "8f92e26d4a1c990eacb72d9dafd122a31460dae1",
+ "precommit_head": "65ad332c3fd8c2f8813fd1f68f0b5975e1d8ae5a",
+ "topic": "X068: opponent-aware split for air and naval lines",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261205T043241Z_x068_vs_enemy_air_naval.json",
+  "tools/approx/README.md",
+  "tools/approx/enemy_air_naval.py",
+  "tools/approx/objective.py",
+  "tools/approx/production_plan.py",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_vs_domains.py",
+  "tools/approx/vs_domains.py",
+  "tools/approx/vs_enemy.py"
+ ],
+ "tests": [
+  {
+   "name": "test_production_plan, test_production_plan_search, test_production_land, test_production_modifiers, test_vs_enemy, test_objective, test_force_for_date, test_examples, test_enemy_air_naval, test_enemy_force, test_ci_workflow, test_front_door, test_field_force, test_production_check (195 passed; before the last small CLI-check and text-output edit)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "test_vs_domains and test_production_plan after that edit (20 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python3 -m tools.approx.examples --check",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "65ad332c3fd8c2f8813fd1f68f0b5975e1d8ae5a",
+  "status": "PASS",
+  "details": "HOI4 approximation tools run 47477516370 (all jobs) and HOI4 repository validation run 47477516373 success."
+ },
+ "evidence_used": [
+  "pinned game-files ZIP (read-only); certified Air/Ship Designers and Air/Naval Combat Simulators through the bridge, unmodified"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[93].",
+ "notes": "PLANNING_APPROXIMATION; land values EXPERIMENTAL. Air and ship lines are opt-in (--air-candidates, --ship-candidates) and use top single-stat designs. Objective file gains optional domain_weights (default 1 each); a zero-weight domain is not searched. Own start air/naval units are not counted while the enemy's are; enemy fighters only fight in the air; unfought enemy ships are listed UNRESOLVED. The empty-enemy cases are tested at the score functions and simulators, not through the CLI. Queue cursor 92 -> 93.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZVzBt9e13QDby3rYpqo",
+  "scheduled_for": "2026-12-05T04:00:00Z",
+  "started_at": "2026-12-05T04:05:21Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-05/session_015GHZVzBt9e13QDby3rYpqo.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-05/session_015GHZVzBt9e13QDby3rYpqo.end.json"
+ }
+}

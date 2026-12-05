@@ -19,7 +19,7 @@ accepted by the certified adapter (the X032 assumption: same research targets, i
 UNRESOLVED). Enemy divisions: user count, or as many as fit in the terrain's base combat width.
 
 Not modelled / UNRESOLVED: naval (X036) and air (X037) lines are not scored here -- they are searched on the plain
-weighted-units objective only; enemy production, stockpiles, existing divisions, generals, doctrine, air and supply.
+weighted-units objective only (X068 `vs_domains` scores them when `--air-candidates` / `--ship-candidates` are given); enemy production, stockpiles, existing divisions, generals, doctrine, air and supply.
 Land-derived values stay EXPERIMENTAL because the Land Designer goldens are unrecoverable
 (HAR-2026-11-30-X014-LAND-GOLDENS, CLOSED_UNRECOVERABLE). Read-only on the pinned game files; never feeds certified
 v0.89, frozen designers/simulators, exact owners, evidence or audits; never exactness evidence; country-general.

@@ -5,6 +5,7 @@ A planning score chosen by the user, never a combat prediction and never exactne
 Schema ``approx-objective/1`` (JSON object):
 
   {
+    "domain_weights": {"land": 1, "air": 0.5},      # production_plan vs-enemy (X068): >= 0, default 1 each
     "schema": "approx-objective/1",                 # optional; if present it must match
     "weights": {"soft_attack/ic": 1.0, "defense": 0.25},   # stat -> finite weight; "/ic" divides by the IC stat
     "equipment_weights": {"infantry_equipment_1": 2},      # production_plan: value per unit (as --weights)
@@ -25,7 +26,8 @@ import math
 SCHEMA = "approx-objective/1"
 CLASSIFICATION = "PLANNING_APPROXIMATION"
 CONSTRAINTS = ("max_factory_share", "max_dockyard_share", "min_divisions", "max_width")
-TOP_KEYS = {"schema", "weights", "equipment_weights", "constraints", "tie_breaks"}
+TOP_KEYS = {"schema", "weights", "equipment_weights", "constraints", "tie_breaks", "domain_weights"}
+DOMAINS = ("land", "air", "naval")
 
 
 class ObjectiveError(ValueError):
@@ -39,7 +41,9 @@ def _num(name, v):
 
 
 class Objective:
-    def __init__(self, weights, equipment_weights=None, constraints=None, tie_breaks=None, source=None):
+    def __init__(self, weights, equipment_weights=None, constraints=None, tie_breaks=None, source=None,
+                 domain_weights=None):
+        self.domain_weights = dict(domain_weights or {})
         self.weights = dict(weights)
         self.equipment_weights = dict(equipment_weights or {})
         self.constraints = dict(constraints or {})
@@ -104,8 +108,14 @@ def parse(data, source=None):
     eq = data.get("equipment_weights", {})
     if not isinstance(eq, dict):
         raise ObjectiveError("equipment_weights must be an object {equipment_id: value}")
-    if not weights and not eq:
-        raise ObjectiveError("give at least one of weights / equipment_weights")
+    dw = data.get("domain_weights", {})
+    if not isinstance(dw, dict) or set(dw) - set(DOMAINS):
+        raise ObjectiveError(f"domain_weights must be an object over {list(DOMAINS)}")
+    dw = {k: _num(f"domain_weights[{k}]", v) for k, v in dw.items()}
+    if any(v < 0 for v in dw.values()):
+        raise ObjectiveError("domain_weights must be >= 0")
+    if not weights and not eq and not dw:
+        raise ObjectiveError("give at least one of weights / equipment_weights / domain_weights")
     w = {}
     for k, v in weights.items():
         if not isinstance(k, str) or not k or k in ("/ic",):
@@ -131,7 +141,7 @@ def parse(data, source=None):
     tb = data.get("tie_breaks", [])
     if not isinstance(tb, list) or not all(isinstance(t, str) and t.lstrip("-") for t in tb):
         raise ObjectiveError("tie_breaks must be a list of stat names (optional '-' prefix)")
-    return Objective(w, ew, c, tb, source)
+    return Objective(w, ew, c, tb, source, dw)
 
 
 def load(path):

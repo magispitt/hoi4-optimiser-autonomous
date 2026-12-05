@@ -697,6 +697,12 @@ python -m tools.approx.production_plan --tag ROM --war-date 1939.9.1 --optimise 
 - **Empty enemy:** `--enemy-divisions 0` makes the matchup term constant, so the result is exactly the X024 `weighted_units` search (no `--enemy` or `--field` needed).
 - **Not scored (`UNRESOLVED`):** naval (X036) and air (X037) lines are not scored against the enemy; naval candidates in the same search use the plain weighted-units objective. Enemy production, stockpiles and existing divisions are not modelled. Land-derived values stay **EXPERIMENTAL** (Land Designer goldens unrecoverable, HAR-2026-11-30-X014-LAND-GOLDENS, CLOSED_UNRECOVERABLE). Never exactness evidence.
 
+#### Air and naval lines (`--air-candidates`, `--ship-candidates`, X068)
+
+`--optimise vs-enemy ... --air-candidates fighter --ship-candidates destroyer submarine --dlc none` adds one military line per air mission (`fighter`, `heavy`) and one dockyard line per ship class, each the top single-stat `air_designs` / `ship_designs` design at the war date, and scores them against the X067 enemy estimate (`--enemy-allocation`, `--enemy-assume-technologies`) with the certified simulators. Domain scores are in [-1, 1]: land is the X044 cell score; air is your remaining fraction minus the enemy's after a 30-day X036 campaign; naval is enemy HP fraction lost minus yours after a 72 h X037 battle. The combined score is their weighted mean, with `domain_weights` from the `--objective-file` (default 1 each), and the report shows every domain score, the best split per pool and the combined score. A domain with weight 0 is not searched, so `{"domain_weights": {"air": 0, "naval": 0}}` gives the X044 land-only output byte for byte.
+
+APPROXIMATED, a planning score and not a combat prediction: your start air wings and ships are not counted while the enemy's are; only enemy land-based fighters fight in the air; battle cruisers fight as battleships; several air designs are scored separately and averaged. Enemy ships without a buildable design at the date are listed UNRESOLVED and not fought. Fails closed (exit 2) when the enemy start units are UNRESOLVED (declare `--dlc`), when an enemy aircraft's role is unknown (airframe variants), or when a requested line has no buildable design. With no enemy units the domain score is 0; with enemy units and none of yours it is -1.
+
 ### Land lines (X034)
 
 ```

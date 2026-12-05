@@ -211,6 +211,7 @@ def section(zf, tag, date, targets=(), assume=(), allocation=None, dlcs=None, bo
     naval_out = _pool(naval["ships"], tagged(naval["by_hull"], naval["ships"]["status"], "read from the files"),
                       produced.get("naval", []), "start_by_hull")
     naval_out["start_fleets"] = tagged(naval["fleets"], naval["ships"]["status"])
+    naval_out["files_read"] = oob["files_read"]
     air_out["design_trust"] = trust.get("designer_bridge` / `air_designs", "EXPERIMENTAL (no README row)")
     naval_out["design_trust"] = trust.get("ship_designs", "EXPERIMENTAL (no README row)")
     unresolved = [tagged(u, "UNRESOLVED") for u in UNRESOLVED]
