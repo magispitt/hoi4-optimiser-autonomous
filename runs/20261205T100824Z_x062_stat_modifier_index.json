@@ -1,0 +1,51 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-05T10:05:16Z",
+ "run_finished_at": "2026-12-05T10:08:24Z",
+ "starting_commit": "96b341ef07ca78a19d7bdd4eb626ed92384aeff0",
+ "precommit_head": "96b341ef07ca78a19d7bdd4eb626ed92384aeff0",
+ "topic": "X062: source-resolved doctrine and MIO stat-modifier index",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261205T100824Z_x062_stat_modifier_index.json",
+  "tools/approx/README.md",
+  "tools/approx/__main__.py",
+  "tools/approx/stat_modifiers.py",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_stat_modifiers.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest tools/approx/tests/test_stat_modifiers.py test_front_door.py test_ci_workflow.py (70 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "full approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "96b341ef07ca78a19d7bdd4eb626ed92384aeff0",
+  "status": "PASS",
+  "details": "HOI4 repository validation 47493128839 success; approximation tools path-filtered (queue-only). Preceding code HEAD 8d2fb51: validation 47490743063 and approximation tools 47490743120 success."
+ },
+ "evidence_used": [
+  "pinned zip: common/doctrines, common/military_industrial_organization/organizations, common/units, common/equipment_groups"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then the queue task at the new cursor (X063).",
+ "notes": "Source-location difference from the task text: X062 names common/technologies for doctrine techs, but the pinned 1.19.2 files define doctrines in common/doctrines and common/technologies holds none; the index reads common/doctrines and says so. navy_submarine_doctrines.txt and BRA_organization.txt each have one unclosed brace in the pinned files; reported under parse_errors. No stacking or application (X063).",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZVxZ4ZmSbFGgPmyDANY",
+  "scheduled_for": "2026-12-05T10:00:00Z",
+  "started_at": "2026-12-05T10:05:16Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-05/session_015GHZVxZ4ZmSbFGgPmyDANY.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-05/session_015GHZVxZ4ZmSbFGgPmyDANY.end.json"
+ }
+}
