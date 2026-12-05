@@ -794,6 +794,9 @@ def _carried_rows(carried, days, sim):
     return out
 
 
+_NOT_COUNTED = "equipment stockpiles at the start, existing divisions and their equipment"
+
+
 def field_force(zf, tag, rep, template_data, rows=None, pre=None):
     """X035: divisions of a count template equipped from the planned production and supported by manpower.
 
@@ -846,8 +849,7 @@ def field_force(zf, tag, rep, template_data, rows=None, pre=None):
     binding = None if fielded is None else ("equipment" if eq_lim < mp_lim else
                                             "manpower" if mp_lim < eq_lim else "equipment and manpower")
     if save is None:
-        unresolved = [tagged("equipment stockpiles at the start, existing divisions and their equipment",
-                             "UNRESOLVED", "not counted; divisions are from planned production only")]
+        unresolved = [tagged(_NOT_COUNTED, "UNRESOLVED", "not counted; divisions are from planned production only")]
     else:
         unresolved = [tagged("existing divisions and their equipment; stockpile use or losses between the save "
                              "date and the war date; manpower observed in the save", "UNRESOLVED",
@@ -868,6 +870,32 @@ def field_force(zf, tag, rep, template_data, rows=None, pre=None):
             "divisions_fielded": tagged(fielded, "APPROXIMATED" if fielded is not None else "UNRESOLVED",
                                         f"min(equipped, manned); binding: {binding}"),
             "unresolved": unresolved}
+
+
+def add_start_oob(field, oob):
+    """X065 (``--count-start-oob``): add the tag's start divisions to an X035 ``field_force`` section."""
+    new = field["divisions_fielded"]
+    start = oob["land"]["divisions"]
+    tpl = field["template_composition"]
+    same = sum(t["divisions"]["value"] for t in oob["land"]["templates"].values()
+               if t["line"] == tpl["line"] and sorted(t["support"]) == sorted(tpl["support"]))
+    total = (None if new["value"] is None or start["value"] is None else new["value"] + start["value"])
+    field = {k: v for k, v in field.items() if k != "template_composition"}
+    field["divisions_fielded_from_production"] = new
+    field["start_oob"] = {
+        "divisions": start, "files_read": oob["files_read"], "declared_dlcs": oob["declared_dlcs"],
+        "by_template": {name: t["divisions"] for name, t in oob["land"]["templates"].items()},
+        "same_composition_as_field_template": tagged(same if start["value"] is not None else None, start["status"])}
+    field["divisions_fielded"] = tagged(
+        total, "APPROXIMATED" if total is not None else "UNRESOLVED",
+        "start order-of-battle divisions of every template plus divisions fielded from planned production")
+    extra = [tagged("reinforcement equipment and manpower of the start divisions", "UNRESOLVED",
+                    "they are counted whatever their template, as if present and combat ready; nothing is deducted "
+                    "from planned production or recruitable manpower")]
+    extra += [u for u in oob["unresolved"] if not isinstance(u["value"], dict) or "land" in u["value"]["kinds"]]
+    field["unresolved"] = [u for u in field["unresolved"] if u["value"] != _NOT_COUNTED] + [
+        tagged("equipment stockpiles at the start", "UNRESOLVED", "not counted")] + extra
+    return field
 
 
 def _line_rows(kind, alloc, res, cost_tags):
@@ -1007,6 +1035,12 @@ def render_text(rep):
                      f"{d['resources']['value']} [SOURCE_DERIVED; EXPERIMENTAL, Land goldens unrecoverable]")
     if rep.get("field"):
         f = rep["field"]
+        if "start_oob" in f:
+            o = f["start_oob"]
+            L.append(f"  start order of battle (X065): {o['divisions']['value']} division(s) "
+                     f"[{o['divisions']['status']}], same composition as the field template "
+                     f"{o['same_composition_as_field_template']['value']}; from production "
+                     f"{f['divisions_fielded_from_production']['value']}")
         L.append(f"  field {f['template']['name']}: manpower/division {f['template']['manpower']['value']} "
                  f"[SOURCE_DERIVED]; law {f['manpower']['mobilization_law']['value']} factor "
                  f"{f['manpower']['recruitable_factor']['value']} -> recruitable "
@@ -1069,6 +1103,10 @@ def main(argv=None):
                     help="do not apply start idea/law/technology production modifiers (pre-X033 output)")
     ap.add_argument("--field", default=None,
                     help="count template JSON file or bundled example name: divisions equipped and manned (X035)")
+    ap.add_argument("--count-start-oob", action="store_true",
+                    help="with --field: add the tag's start divisions (history/units, X065) to the fielded force")
+    ap.add_argument("--dlc", nargs="*", default=None,
+                    help="with --count-start-oob: declared DLC names, or 'none' / 'all'")
     ap.add_argument("--format", choices=("json", "text"), default="text")
     ap.add_argument("--zip", default=None)
     from tools.approx import save_start as sst
@@ -1077,7 +1115,13 @@ def main(argv=None):
     from tools.approx.designer_bridge import DesignerBridgeError
     from tools.approx.division_eval import DivisionEvalError, load_template_arg
     from tools.approx.vs_enemy import VsEnemyError
+    from tools.approx.start_oob import StartOobError
     try:
+        if a.count_start_oob and (not a.field or a.save or a.optimise == "vs-enemy"):
+            raise ProductionPlanError("--count-start-oob needs --field and cannot be combined with --save "
+                                      "(the history order of battle is not the save state) or --optimise vs-enemy")
+        if a.dlc is not None and not a.count_start_oob:
+            raise ProductionPlanError("--dlc needs --count-start-oob")
         with open_pinned(a.zip) as zf:
             search, naval = None, a.naval_allocation
             if a.optimise != "vs-enemy" and (a.enemy or a.enemy_template or a.enemy_divisions is not None):
@@ -1127,14 +1171,22 @@ def main(argv=None):
                 if rep.get("resources", {}).get("unsupplied_lines", {}).get("value"):
                     raise ProductionPlanError("--field with unsupplied lines: fielded divisions are UNRESOLVED "
                                               "(use --resources import or change the allocation)")
-                rep["field"] = field_force(zf, a.tag, rep, load_template_arg(a.field))
+                tpl_data = load_template_arg(a.field)
+                rep["field"] = field_force(zf, a.tag, rep, tpl_data)
+                if a.count_start_oob:
+                    from tools.approx import start_oob
+                    rep["field"]["template_composition"] = {"line": dict(tpl_data.get("line", {})),
+                                                            "support": list(tpl_data.get("support", []))}
+                    rep["field"] = add_start_oob(rep["field"], start_oob.build_report(
+                        zf, a.tag, a.dlc, evaluate_templates=False))
     except DivisionEvalError as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2
     except json.JSONDecodeError as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": f"bad JSON: {exc}"}))
         return 2
-    except (ProductionPlanError, DesignerBridgeError, ObjectiveError, VsEnemyError, sst.SaveStartError) as exc:
+    except (ProductionPlanError, DesignerBridgeError, ObjectiveError, VsEnemyError, sst.SaveStartError,
+            StartOobError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2
     print(json.dumps(rep, indent=1) if a.format == "json" else render_text(rep))
