@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-05T23:11:13Z",
+  "run_finished_at": "2026-12-05T23:20:00Z",
+  "starting_commit": "50ebb1562027dab4cf1effc5c4804db390f70183",
+  "precommit_head": "50ebb1562027dab4cf1effc5c4804db390f70183",
+  "topic": "Planner option (b): update FEATURE_TIMELINE.md (stale since cursor 98; now cursor 100, actuals for R015 and X071; yield re-estimated from the 4-hour cadence)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "FEATURE_TIMELINE.md",
+    "runs/20261205T232000Z_planner_feature_timeline.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head CI",
+      "status": "PASS",
+      "environment": "GitHub Actions",
+      "details": "Exact SHA 50ebb15: HOI4 repository validation run 47576379876 success; HOI4 approximation tools run 47576379755 success."
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "CONTROL_PLANE_OK"
+    },
+    {
+      "name": "exact-SHA CI lookup for commits since the previous timeline update",
+      "status": "PASS",
+      "environment": "GitHub REST API",
+      "details": "43cc833 (owner R015 insertion): repo 47536205786 success. 9f5c5d3 (R015): approx 47552417638 + repo 47552417686 success. 0b90ee8 (owner review-inbox doc): repo 47571830389 success. 50ebb15 (X071): approx 47576379755 + repo 47576379876 success."
+    },
+    {
+      "name": "first-estimate column unchanged for all 138 previously existing task rows; every one of the 139 queue task ids has a row (scripted comparison against HEAD)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "receipt JSON Schema validation against RUN_RECEIPT_SCHEMA.json",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "50ebb1562027dab4cf1effc5c4804db390f70183",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "All workflow runs for exact starting HEAD 50ebb15 completed success (repository validation and approximation tools)."
+  },
+  "evidence_used": [
+    "AUTOMATION_PROVIDER.md: planner order of precedence, timeline rules, read-only review inbox (0b90ee8)",
+    "AUTONOMOUS_ATOMIC_QUEUE.json: cursor 100 (X072), 139 tasks, A013 last, 38 non-refill tasks before it; no pending_owner_reprioritization or owner_reorder_request",
+    "HUMAN_ACTION_REQUEST.json: HAR-2026-11-30-X014-LAND-GOLDENS CLOSED_UNRECOVERABLE (cursor not blocked)",
+    "automation-telemetry END records 2026-12-05 18:05Z and 22:05Z (both PROGRESS_COMMITTED, one task each)",
+    "runs/ receipts for R015 and X071",
+    "GitHub issue #1 body by owner account 96706608 (advisory; no comments)",
+    "tools/approx/save_start.py and save_summary.py at 50ebb15 (verification of the issue #1 finding)",
+    "git log f7620d7..50ebb15 and exact-SHA workflow runs via GitHub REST"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker executes X072 (cursor 100) at the next worker slot (2026-12-06 02:00Z). A top-up is due at the first planner run that finds fewer than 24 non-refill tasks before A013 (38 remain now; expected after X094, ESTIMATE the 2026-12-07 23:00Z planner run); that top-up should consider the issue #1 finding below.",
+  "notes": "Precedence: no pending_owner_reprioritization or owner_reorder_request; tasks[100]=X072 is not blocked (only human action request is CLOSED_UNRECOVERABLE) and is not a refill task; 38 non-refill tasks remain before A013 (>= 24), so no top-up; FEATURE_TIMELINE.md was last updated at HEAD f7620d7 (cursor 98) and R015 and X071 completed since, so option (b) applies. Docs-only commit. First estimates unchanged; R015 (owner-inserted, completed between updates) added as a new row; actuals recorded only with exact-SHA CI; no tool marked TRUSTED and no milestone marked complete. Estimates: 7 tasks in 5 invocations at the 4-hour cadence = 1.4 per invocation x 6/day = central 8/day, range 12-5/day, from 2026-12-06 02:00Z. Review inbox: issue #1 body (owner 96706608, created 2026-12-05T21:32:58Z, no comments) 'Review: validate usable wartime factory counts' on 26cac77 (X092). Verified against 50ebb15: tools/approx/save_start.py factory_gap sums civilian/military factory and dockyard levels over states whose owner is the tag (controller read separately and reported only as controlled_states), and that sum seeds construction/production capacity; no queued task covers owned-vs-controlled usable capacity (queue text search for controller/controlled/occupied: none). Disposition: substantiated, not duplicate; DEFERRED to the next top-up (this run is option (b), docs-only; no top-up is due), to be queued as an evidence-honest task reporting owned buildings separately from usable (controlled) capacity, with any in-game comparison left UNRESOLVED unless pinned-patch wartime evidence already exists (no new capture). The note is advisory, not owner reprioritization or audit evidence.",
+  "automation_execution": {
+    "automation_id": "trig_01WSGzeErnP3qAhNzpWovbt7",
+    "run_id": "session_015GHZW1CX8eqeeUNafWptdd",
+    "scheduled_for": "2026-12-05T23:00:00Z",
+    "started_at": "2026-12-05T23:11:13Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-05/session_015GHZW1CX8eqeeUNafWptdd.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-05/session_015GHZW1CX8eqeeUNafWptdd.end.json"
+  }
+}
