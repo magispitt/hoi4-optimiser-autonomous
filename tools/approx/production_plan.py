@@ -35,7 +35,7 @@ import sys
 
 from tools.approx.clausewitz import open_pinned
 from tools.approx.objective import ObjectiveError, load as load_objective
-from tools.approx.construction_plan import PlanError, build_plan, parse_policy
+from tools.approx.construction_plan import PlanError, add_slot_cap_arg, build_plan, parse_policy
 from tools.approx.production_table import read_production_defines
 from tools.approx.tech_schedule import ScheduleError, date_to_day, day_to_date
 
@@ -207,7 +207,7 @@ def _months_between(start, end):
 
 
 def factories_series(zf, tag, war_date, policy_args, rewards=None, law_changes=None, trade=None,
-                     save_start=None):
+                     save_start=None, slot_cap=True):
     """Military factories per day from START (or the save date) up to (not including) war_date."""
     start = START if save_start is None else save_start["date"]
     try:
@@ -236,7 +236,7 @@ def factories_series(zf, tag, war_date, policy_args, rewards=None, law_changes=N
         policy = parse_policy(policy_args[0], policy_args[1] if len(policy_args) > 1 else None)
         months = _months_between(start, war_date)
         plan = build_plan(zf, tag, months, policy, start, rewards=rewards, law_changes=law_changes,
-                          trade=trade, save_start=save_start)
+                          trade=trade, save_start=save_start, slot_cap=slot_cap)
     except PlanError as exc:
         raise ProductionPlanError(f"construction_plan: {exc}") from exc
     mil0 = plan["inputs"]["start_military_factories"]["value"]
@@ -578,7 +578,7 @@ def _combined(pools, weights):
 
 def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_override=None,
                  naval_allocation=None, search=None, apply_modifiers=True, tank_allocation=None, tank_limit=100,
-                 assume=(), rewards=None, law_changes=None, resources=None, save_start=None):
+                 assume=(), rewards=None, law_changes=None, resources=None, save_start=None, slot_cap=True):
     """``save_start`` (X056): start at the save date; observed lines continue and ``allocation`` (optional) applies
     to the military factories not on them.
     ``resources`` (X055): None, "import" (civilian factories pay for shortfalls) or "none" (short lines are
@@ -674,8 +674,8 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
                                        v["DEFAULT_MAX_NAV_FACTORIES_PER_LINE"], dockyards, equipment)
         except res_mod.ResourcesError as exc:
             raise ProductionPlanError(str(exc)) from exc
-    series, fsrc = factories_series(zf, tag, war_date, list(policy_args), rewards, law_changes,
-                                    tplan.factories if resources == "import" else None, save_start)
+    series, fsrc = factories_series(zf, tag, war_date, list(policy_args), rewards, law_changes, slot_cap=slot_cap,
+                                    trade=tplan.factories if resources == "import" else None, save_start=save_start)
     mapped, total_series = None, series
     if save_start is not None:
         from tools.approx import save_lines
@@ -1201,6 +1201,7 @@ def main(argv=None):
     ap.add_argument("--efficiency-rate", type=float, default=None)
     ap.add_argument("--resources", choices=("import", "none"), default=None,
                     help="import: civilian factories pay for resource shortfalls; none: short lines are unsupplied")
+    add_slot_cap_arg(ap)
     ap.add_argument("--no-start-modifiers", action="store_true",
                     help="do not apply start idea/law/technology production modifiers (pre-X033 output)")
     ap.add_argument("--field", default=None,
@@ -1290,7 +1291,7 @@ def main(argv=None):
                                naval, search, apply_modifiers=not a.no_start_modifiers,
                                tank_allocation=a.tank_allocation, tank_limit=a.tank_limit,
                                assume=a.assume_technologies, resources=a.resources,
-                               save_start=sst.from_args(a))
+                               save_start=sst.from_args(a), slot_cap=not a.no_slot_cap)
             if a.field:
                 if rep.get("resources", {}).get("unsupplied_lines", {}).get("value"):
                     raise ProductionPlanError("--field with unsupplied lines: fielded divisions are UNRESOLVED "

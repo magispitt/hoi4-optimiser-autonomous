@@ -134,7 +134,7 @@ def collect(zf, tag, route_steps, tree_id, start_ideas, owned_states, details=No
                     if not isinstance(amount, int) or amount < 1:
                         skip("UNSUPPORTED_AMOUNT")
                         continue
-                    effects["extra_slots"].append({"day": day, "amount": amount, "ref": ref})
+                    effects["extra_slots"].append({"day": day, "amount": amount, "ref": ref, "state_id": state})
                     apply(amount=amount, state_id=state)
                 elif v["type"] not in FACTORY_TYPES:
                     skip("BUILDING_TYPE_NOT_MODELLED")
@@ -143,7 +143,8 @@ def collect(zf, tag, route_steps, tree_id, start_ideas, owned_states, details=No
                 elif not isinstance(v["level"], int) or v["level"] < 1:
                     skip("UNSUPPORTED_LEVEL")
                 else:
-                    effects["buildings"].append({"day": day, "type": v["type"], "level": v["level"], "ref": ref})
+                    effects["buildings"].append({"day": day, "type": v["type"], "level": v["level"], "ref": ref,
+                                                 "state_id": state})
                     apply(type=v["type"], level=v["level"], state_id=state)
             elif kind == "add_research_slot":
                 if not isinstance(v["amount"], int) or v["amount"] < 1:
@@ -203,11 +204,17 @@ def for_route(zf, tag, route_steps, tree_id, start="1936.1.1"):
     return collect(zf, tag, route_steps, tree_id, [i for i, _ in start_ideas(zf, tag, start)], owned)
 
 
-def section(rewards, applied_to, extra_skipped=()):
+SLOT_MODEL_PLACEMENT = (
+    "Construction slots are per state (X069): reward factories and extra shared slots go to their own state where its "
+    "slots are tracked; only states the tag owns at the start are accepted (later ownership changes are not checked).")
+
+
+def section(rewards, applied_to, extra_skipped=(), slot_cap=False):
     """Report section: dated applied rewards and skipped rewards with reasons."""
     return {"classification": CLASSIFICATION, "applied_to": list(applied_to),
             "applied": rewards["applied"], "skipped": rewards["skipped"] + list(extra_skipped),
-            "simplifications": {"value": SIMPLIFICATIONS, "status": "APPROXIMATED"}}
+            "simplifications": {"value": [SLOT_MODEL_PLACEMENT if slot_cap and s.startswith("Building placement") else s
+                                          for s in SIMPLIFICATIONS], "status": "APPROXIMATED"}}
 
 
 def lines(sec):

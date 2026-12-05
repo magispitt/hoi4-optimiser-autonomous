@@ -26,7 +26,7 @@ import sys
 
 from tools.approx import focus_apply, law_path
 from tools.approx.clausewitz import open_pinned
-from tools.approx.construction_plan import PlanError, build_plan, parse_policy
+from tools.approx.construction_plan import PlanError, add_slot_cap_arg, build_plan, parse_policy
 from tools.approx.focus_branch import branch_report
 from tools.approx.focus_index import build_index as build_focus_index
 from tools.approx.focus_path import RouteError, route_report
@@ -132,7 +132,7 @@ def _research_section(zf, tag, targets, slots, rewards=None):
 
 
 def build_opening_plan(zf, tag, goal, research_targets=(), policy=None, tree=None, slots=None,
-                       cp_per_factory=None, consumer_goods=None, apply_rewards=True, target_laws=()):
+                       cp_per_factory=None, consumer_goods=None, apply_rewards=True, target_laws=(), slot_cap=True):
     tag = tag.strip().upper()
     if not goal:
         raise OpeningPlanError("--goal is required (focus id or branch:<ideology>)")
@@ -148,7 +148,7 @@ def build_opening_plan(zf, tag, goal, research_targets=(), policy=None, tree=Non
         if target_laws:
             laws = law_section(zf, tag, list(target_laws), focus if apply_rewards else None, START, END)
         cons = build_plan(zf, tag, MONTHS, policy, START, cp_per_factory, consumer_goods, rewards=effects,
-                          law_changes=laws["changes"] if laws else None)
+                          law_changes=laws["changes"] if laws else None, slot_cap=slot_cap)
     except PlanError as exc:
         raise OpeningPlanError(f"construction: {exc}") from exc
     except law_path.LawPathError as exc:
@@ -156,6 +156,7 @@ def build_opening_plan(zf, tag, goal, research_targets=(), policy=None, tree=Non
     construction = {"policy": cons["policy"], "inputs": cons["inputs"], "monthly": cons["monthly"],
                     "final": cons["final"], "slots_exhausted_on": cons["slots_exhausted_on"],
                     "simplifications": cons["simplifications"],
+                    **({"state_slots": cons["state_slots"]} if "state_slots" in cons else {}),
                     **({"focus_reward_log": cons["focus_reward_log"]} if rewards else {}),
                     **({"law_changes": cons["law_changes"]} if "law_changes" in cons else {})}
     unresolved = ([dict(u, track="focus") for u in u_focus] + [dict(u, track="research") for u in u_research]
@@ -173,7 +174,7 @@ def build_opening_plan(zf, tag, goal, research_targets=(), policy=None, tree=Non
         "construction": construction,
         **({"laws": laws} if laws else {}),
         **({"focus_rewards": focus_apply.section(
-            rewards, ["construction"] + (["research"] if research else []))} if rewards else {}),
+            rewards, ["construction"] + (["research"] if research else []), slot_cap=slot_cap)} if rewards else {}),
         "unresolved": unresolved,
     }
 
@@ -222,8 +223,14 @@ def render_markdown(rep):
     c = rep["construction"]
     L += ["", f"## Factories by month ({rep['classification']})", "", f"Policy `{c['policy']}`.", "",
           "| Month start | Civilian | Military |", "|---|---|---|"]
+    capped = "state_slots" in c  # X069
+    if capped:
+        L[-2:] = [L[-2] + " Free slots |", L[-1] + "---|"]
     for m in c["monthly"]["value"]:
-        L.append(f"| {m['date']} | {m['civilian_factories']} | {m['military_factories']} |")
+        L.append(f"| {m['date']} | {m['civilian_factories']} | {m['military_factories']} |"
+                 + (f" {m['free_shared_slots']} |" if capped else ""))
+    if capped and c["slots_exhausted_on"]:
+        L += ["", f"Construction stalls for lack of shared slots from {c['slots_exhausted_on']}."]
     if "focus_rewards" in rep:
         fr = rep["focus_rewards"]
         L += ["", f"## Focus rewards ({rep['classification']})", ""]
@@ -272,6 +279,7 @@ def main(argv=None):
     ap.add_argument("--slots", type=int, default=None)
     ap.add_argument("--cp-per-factory", type=float, default=None)
     ap.add_argument("--consumer-goods", type=float, default=None)
+    add_slot_cap_arg(ap)
     ap.add_argument("--no-focus-rewards", action="store_true", help="do not apply focus rewards to the plan")
     ap.add_argument("--target-law", nargs="+", action="extend", default=[],
                     help="law idea ids adopted in order as political power allows (law_path, X053)")
@@ -286,7 +294,7 @@ def main(argv=None):
         with open_pinned(a.zip) as zf:
             rep = build_opening_plan(zf, a.tag, a.goal, a.research_targets, policy, a.tree, a.slots,
                                      a.cp_per_factory, a.consumer_goods, not a.no_focus_rewards,
-                                     a.target_law)
+                                     a.target_law, slot_cap=not a.no_slot_cap)
     except (OpeningPlanError, PlanError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2

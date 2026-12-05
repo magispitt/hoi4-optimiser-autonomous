@@ -16,6 +16,7 @@
 ## Industry by the war date
 
 - {"civilian_factories": 11, "military_factories": 11} [APPROXIMATED]
+- free shared building slots 15 on 1939.9.1; no stall for lack of slots [APPROXIMATED]
 
 ## Technologies by the war date
 
@@ -86,6 +87,7 @@
 - [construction] {"production_speed_industrial_complex_factor": "-0.3", "production_speed_arms_factory_factor": "-0.3", "conversion_cost_civ_to_mil_factor": "0.3", "conversio...
 - [construction] infrastructure construction-speed effect
 - [construction] conditional, scripted, country-leader-trait, dynamic and state construction modifiers
+- [construction] conditional, event, decision, leader-trait, dynamic and state building-slot modifiers, and those gained after the start
 - [technologies] ["aa_lmg", "bba_early_transport_plane", "early_fighter", "early_transport_plane", "engines_1", "iw_small_airframe"]
 - [technologies] ["basic_light_tank", "gwtank"]
 - [technologies] ["basic_light_tank_chassis", "gwtank_chassis"]

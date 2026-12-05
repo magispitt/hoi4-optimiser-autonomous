@@ -17,7 +17,9 @@ Model (every simplification is named in ``SIMPLIFICATIONS`` and in the output):
     approximation, NProduction.BASE_FACTORY_SPEED;
   * a completed factory joins the pool the next day; progress beyond a building's cost on
     its completion day is discarded;
-  * construction is limited to the free shared slots of resolved owned states (X007);
+  * construction is limited by each resolved owned state's shared building slots, including source-resolved
+    start slot modifiers and history extra slots, with a named placement order (X069, ``state_slots``;
+    ``--no-slot-cap`` restores the pooled history-only count of X007);
   * construction speed is multiplied by 1 + the production_speed_buildings_factor and
     production_speed_<building>_factor modifiers of start ideas, laws and unconditional start
     technologies (X011), plus an optional ``--construction-speed-bonus`` (APPROXIMATED);
@@ -37,6 +39,7 @@ import math
 import re
 import sys
 
+from tools.approx import state_slots as slot_model
 from tools.approx.clausewitz import entries, open_pinned, parse_text, read_member
 from tools.approx.construction_table import ConstructionTableError, build_table
 from tools.approx.tech_schedule import ScheduleError, date_to_day, day_to_date
@@ -120,7 +123,7 @@ def consumer_goods(civ, fraction, min_value, min_percent):
 
 def simulate(*, civ, mil, start_day, days, policy, cp_per_factory, line_cap, costs,
              cg_fraction, cg_min_value, cg_min_percent, slots=None, speed_mult=None, rewards=None,
-             law_changes=None, trade=None):
+             law_changes=None, trade=None, state_free=None, max_shared=None, state_total=None):
     """Pure daily simulation. Returns dict with monthly snapshots and completions.
 
     ``rewards``: optional focus_apply effects (extra_slots, buildings, idea_changes) applied at the start of
@@ -131,11 +134,19 @@ def simulate(*, civ, mil, start_day, days, policy, cp_per_factory, line_cap, cos
     of their day (X053).
 
     ``trade``: optional function(military factories) -> civilian factories given to resource imports that day (X055);
-    monthly rows then carry ``trade_factories`` and ``unfunded_trade_factories``."""
+    monthly rows then carry ``trade_factories`` and ``unfunded_trade_factories``.
+
+    ``state_free``: optional {state id: free shared slots} (X069; replaces ``slots``). Each opening line takes a
+    slot in the state chosen by ``state_slots.pick``; monthly rows then carry ``free_shared_slots`` and
+    ``factories_idle_for_slots`` (that day's available factories left without a line for lack of slots).
+    ``state_total`` and ``max_shared`` cap the extra slots granted by rewards."""
     lines = []  # each: {"type", "progress"}
     started = {CIV: 0, MIL: 0}
     completed = {CIV: 0, MIL: 0}
-    free_slots = slots
+    free = None if state_free is None else dict(state_free)
+    totals = dict(state_total or {})
+    placed = {}
+    free_slots = slots if free is None else slot_model.free_total(free)
     pending = {CIV: 0, MIL: 0}
     months = []
     events = []
@@ -153,12 +164,34 @@ def simulate(*, civ, mil, start_day, days, policy, cp_per_factory, line_cap, cos
         # source order within a focus: slot grants are listed before the buildings that need them
         for gday, kind, g in sorted(grants.get(day, []), key=lambda x: (x[0], _grant_order(x[2]))):
             if kind == "extra_slots":
-                if free_slots is not None:
+                if free is not None:
+                    sid, amount = g.get("state_id"), g["amount"]
+                    if sid not in free:
+                        sid = min(free, key=lambda s: (-free[s], s), default=None)
+                    if sid is not None:
+                        if max_shared is not None and sid in totals:
+                            amount = max(0, min(amount, int(max_shared) - totals[sid]))
+                            totals[sid] += amount
+                        free[sid] += amount
+                        free_slots = slot_model.free_total(free)
+                elif free_slots is not None:
                     free_slots += g["amount"]
             elif kind == "buildings":
-                n = g["level"] if free_slots is None else min(g["level"], free_slots)
-                if free_slots is not None:
-                    free_slots -= n
+                if free is not None:
+                    n = 0
+                    for _ in range(g["level"]):
+                        sid = g.get("state_id")
+                        if sid not in free:
+                            sid = slot_model.pick(free)
+                        if sid is None or free[sid] <= 0:
+                            break
+                        free[sid] -= 1
+                        n += 1
+                    free_slots = slot_model.free_total(free)
+                else:
+                    n = g["level"] if free_slots is None else min(g["level"], free_slots)
+                    if free_slots is not None:
+                        free_slots -= n
                 if g["type"] == CIV:
                     civ += n
                 else:
@@ -201,7 +234,13 @@ def simulate(*, civ, mil, start_day, days, policy, cp_per_factory, line_cap, cos
             t = _choose(policy, day, started)
             lines.append({"type": t, "progress": 0.0})
             started[t] += 1
-            if free_slots is not None:
+            if free is not None:
+                sid = slot_model.pick(free)
+                free[sid] -= 1
+                lines[-1]["state"] = sid
+                placed.setdefault(sid, {CIV: 0, MIL: 0})
+                free_slots = slot_model.free_total(free)
+            elif free_slots is not None:
                 free_slots -= 1
         if free_slots == 0 and slots_exhausted_day is None and len(lines) < need:
             slots_exhausted_day = day
@@ -217,13 +256,19 @@ def simulate(*, civ, mil, start_day, days, policy, cp_per_factory, line_cap, cos
             lines.remove(ln)
             completed[ln["type"]] += 1
             pending[ln["type"]] += 1
-            events.append({"day": day, "date": day_to_date(day), "type": ln["type"]})
+            events.append({"day": day, "date": day_to_date(day), "type": ln["type"],
+                           **({} if free is None else {"state": ln["state"]})})
+            if free is not None:
+                placed[ln["state"]][ln["type"]] += 1
         nxt = day_to_date(day + 1)
         if nxt.split(".")[2] == "1" or d == days - 1:
             months.append({"date": nxt, "civilian_factories": civ + pending[CIV],
                            "military_factories": mil + pending[MIL],
                            "completed_civilian": completed[CIV], "completed_military": completed[MIL],
                            "consumer_goods_factories": cg,
+                           **({} if free is None else
+                              {"free_shared_slots": free_slots,
+                               "factories_idle_for_slots": remaining if free_slots == 0 and len(lines) < need else 0}),
                            **({"trade_factories": imports, "unfunded_trade_factories": unfunded}
                               if trade is not None else {})})
     return {"months": months, "completions": events, "completed": completed,
@@ -231,6 +276,7 @@ def simulate(*, civ, mil, start_day, days, policy, cp_per_factory, line_cap, cos
             "slots_exhausted_on": day_to_date(slots_exhausted_day) if slots_exhausted_day is not None else None,
             "unused_slots": free_slots,
             **({"max_unfunded_trade_factories": worst_unfunded} if trade is not None else {}),
+            **({} if free is None else {"state_free": free, "state_completed": placed}),
             **({"reward_log": reward_log} if rewards else {})}
 
 
@@ -486,7 +532,8 @@ def law_effects(law_changes, user_consumer_fraction=None):
 
 
 def build_plan(zf, tag, months, policy, start="1936.1.1", cp_per_factory=None, consumer_fraction=None,
-               construction_speed_bonus=None, save_start=None, rewards=None, law_changes=None, trade=None):
+               construction_speed_bonus=None, save_start=None, rewards=None, law_changes=None, trade=None,
+               slot_cap=True):
     if months <= 0 or months > 240:
         raise PlanError("--months must be in 1..240")
     save_fallbacks = []
@@ -594,11 +641,22 @@ def build_plan(zf, tag, months, policy, start="1936.1.1", cp_per_factory=None, c
     end_day = date_to_day(f"{y + m2 // 12}.{m2 % 12 + 1}.{d if d <= 28 else 28}")
     law_rows, law_unresolved = law_effects(law_changes or (), consumer_fraction)
     unresolved += law_unresolved
+    per_state = None
+    if slot_cap:
+        per_state = slot_model.build(zf, table, start, start_ideas, techs)
+        unresolved += per_state["unresolved"]
+        slots = tagged(slot_model.free_total({k: v["free"] for k, v in per_state["states"].items()}), "APPROXIMATED",
+                       f"sum of free shared slots over {len(per_state['states'])} of {len(table['states'])} owned "
+                       "states under the per-state slot model (X069)")
     sim = simulate(trade=trade, law_changes=law_rows, civ=f[CIV], mil=f[MIL], start_day=start_day, days=end_day - start_day, policy=policy,
                    cp_per_factory=cp["value"], line_cap=line_cap["value"], costs=costs,
                    cg_fraction=cg["value"], cg_min_value=cg_min_value["value"],
                    cg_min_percent=cg_min_percent["value"], slots=slots["value"],
-                   speed_mult=speed["multipliers"], rewards=rewards)
+                   speed_mult=speed["multipliers"], rewards=rewards,
+                   **({} if per_state is None else
+                      {"state_free": {k: v["free"] for k, v in per_state["states"].items()},
+                       "state_total": {k: v["total"] for k, v in per_state["states"].items()},
+                       "max_shared": per_state["max_shared"]}))
     return {
         "classification": CLASSIFICATION,
         "exactness_evidence": False,
@@ -607,7 +665,8 @@ def build_plan(zf, tag, months, policy, start="1936.1.1", cp_per_factory=None, c
         "end": day_to_date(end_day),
         "months": months,
         "policy": {k: v for k, v in policy.items() if k != "until_day"},
-        "simplifications": tagged(SIMPLIFICATIONS, "APPROXIMATED"),
+        "simplifications": tagged(SIMPLIFICATIONS if per_state is None else
+                                  SIMPLIFICATIONS[:-1] + [slot_model.SIMPLIFICATION], "APPROXIMATED"),
         "inputs": {
             "start_civilian_factories": tagged(f[CIV], f_status, f_note),
             "start_military_factories": tagged(f[MIL], f_status, f_note),
@@ -631,6 +690,14 @@ def build_plan(zf, tag, months, policy, start="1936.1.1", cp_per_factory=None, c
         "final": tagged(sim["final"], "APPROXIMATED"),
         "slots_exhausted_on": sim["slots_exhausted_on"],
         "unresolved": unresolved,
+        **({} if per_state is None else {"state_slots": {
+            "placement": tagged(slot_model.PLACEMENT_RULE, "APPROXIMATED"),
+            "modifiers": per_state["modifiers"],
+            "states": tagged([{"state": k, **v, "free_at_start": v["free"], "free_at_end": sim["state_free"][k],
+                               "completed_civilian": sim["state_completed"].get(k, {}).get(CIV, 0),
+                               "completed_military": sim["state_completed"].get(k, {}).get(MIL, 0)}
+                              for k, v in sorted(per_state["states"].items())], "APPROXIMATED",
+                             "category slots, used slots and history extra slots are source reads")}}),
         **({"focus_reward_log": tagged(sim["reward_log"], "APPROXIMATED",
                                        "focus reward factories (focus_apply); not counted in completions")}
            if rewards else {}),
@@ -657,9 +724,15 @@ def render_text(rep):
          f"{i['construction_speed_multiplier']['value']} [{i['construction_speed_multiplier']['status']}]"]
     for mth in rep["monthly"]["value"]:
         L.append(f"  {mth['date']}: civ {mth['civilian_factories']} mil {mth['military_factories']} "
-                 f"(built civ {mth['completed_civilian']}, mil {mth['completed_military']})")
+                 f"(built civ {mth['completed_civilian']}, mil {mth['completed_military']})"
+                 + ("" if "free_shared_slots" not in mth else
+                    f"; free slots {mth['free_shared_slots']}, factories idle for slots "
+                    f"{mth['factories_idle_for_slots']}"))
     if rep["slots_exhausted_on"]:
         L.append(f"  free shared slots exhausted on {rep['slots_exhausted_on']}")
+    if "state_slots" in rep:
+        L.append(f"  slot placement [APPROXIMATED]: {rep['state_slots']['placement']['value']}")
+        L += [f"  slot modifier {m['value']:+g} [{m['status']}]: {m['note']}" for m in rep["state_slots"]["modifiers"]]
     L.append("  simplifications:")
     L += [f"    - {s}" for s in rep["simplifications"]["value"]]
     for u in rep["unresolved"]:
@@ -674,9 +747,15 @@ def render_markdown(rep):
     L = [f"# Construction plan — {rep['tag']} {rep['start']} to {rep['end']}", "",
          f"**{rep['classification']}** — not exactness evidence. Policy: `{rep['policy']}`.", "",
          "| Month start | Civilian | Military | Built civ | Built mil |", "|---|---|---|---|---|"]
+    capped = "state_slots" in rep
+    if capped:
+        L[-2:] = [L[-2] + " Free slots | Idle for slots |", L[-1] + "---|---|"]
     for m in rep["monthly"]["value"]:
         L.append(f"| {m['date']} | {m['civilian_factories']} | {m['military_factories']} | "
-                 f"{m['completed_civilian']} | {m['completed_military']} |")
+                 f"{m['completed_civilian']} | {m['completed_military']} |"
+                 + (f" {m['free_shared_slots']} | {m['factories_idle_for_slots']} |" if capped else ""))
+    if capped and rep["slots_exhausted_on"]:
+        L += ["", f"Construction stalls for lack of shared slots from {rep['slots_exhausted_on']}."]
     L += ["", "## Simplifications", ""] + [f"- {s}" for s in rep["simplifications"]["value"]]
     L += ["", "## UNRESOLVED", ""] + [f"- {u['note']}: {u['value']}" for u in rep["unresolved"]]
     if "save_start" in rep:
@@ -684,6 +763,11 @@ def render_markdown(rep):
                                                          __import__("tools.approx.save_start", fromlist=["x"])
                                                          .text_lines(rep["save_start"])]
     return "\n".join(L)
+
+
+def add_slot_cap_arg(ap):
+    ap.add_argument("--no-slot-cap", action="store_true",
+                    help="turn off the per-state building-slot model (X069); the pooled history-only count applies")
 
 
 def main(argv=None):
@@ -697,6 +781,7 @@ def main(argv=None):
     ap.add_argument("--consumer-goods", type=float, default=None)
     ap.add_argument("--construction-speed-bonus", type=float, default=None,
                     help="additive construction-speed factor (e.g. 0.1 = +10%%), APPROXIMATED")
+    add_slot_cap_arg(ap)
     ap.add_argument("--format", choices=("text", "json", "markdown"), default="text")
     ap.add_argument("--zip", default=None)
     from tools.approx import save_start as sst
@@ -709,7 +794,7 @@ def main(argv=None):
         policy = parse_policy(a.policy[0], a.policy[1] if len(a.policy) > 1 else None)
         with open_pinned(a.zip) as zf:
             rep = build_plan(zf, a.tag, a.months, policy, a.start, a.cp_per_factory, a.consumer_goods,
-                             a.construction_speed_bonus, save)
+                             a.construction_speed_bonus, save, slot_cap=not a.no_slot_cap)
     except (PlanError, sst.SaveStartError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2

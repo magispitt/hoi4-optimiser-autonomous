@@ -130,7 +130,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                  top=None, tank_limit=None, division_limit=None, max_support=None, air_limit=None,
                  ship_limit=None, max_hulls=None, grid_step=None, save_start=None, war_date_auto=None,
                  design_availability=False, user_objective=None, checklist=False, apply_rewards=True,
-                 target_laws=None, resources=None):
+                 target_laws=None, resources=None, slot_cap=True):
     from tools.approx import air_designs as ad
     from tools.approx import construction_plan as cp
     from tools.approx import land_force_design as lfd
@@ -229,7 +229,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
         if months < 1:
             raise ForceForDateError(f"--war-date {war_date} is less than one month after the start {start}")
         sec["construction"] = cp.build_plan(zf, tag, months, policy, start, save_start=save_start, rewards=effects,
-                                            law_changes=law_changes)
+                                            law_changes=law_changes, slot_cap=slot_cap)
         # 2. technologies at the war date
         sec["technologies"] = tech_report(zf, tag, war_date, list(targets), start, save_start=save_start,
                                           rewards=effects)
@@ -274,7 +274,8 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                                "APPROXIMATED", "candidates are the equipment of the top-ranked template of the first "
                                                "division role; weights 1 per unit unless the objective is ic")
         sec["production"] = pp.build_report(zf, tag, war_date, alloc, p["construction_policy"], None, None, search,
-                                              rewards=effects, law_changes=law_changes, save_start=save_start)
+                                              rewards=effects, law_changes=law_changes, save_start=save_start,
+                                              slot_cap=slot_cap)
         if resources is not None:  # X055: apply to the chosen allocation, then to the construction stage
             if save_start is not None:
                 raise ForceForDateError("--resources cannot be combined with --save")
@@ -282,7 +283,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
             searched = sec["production"].get("search")
             sec["production"] = pp.build_report(zf, tag, war_date, chosen if alloc is None else alloc,
                                                 p["construction_policy"], rewards=effects, law_changes=law_changes,
-                                                resources=resources)
+                                                resources=resources, slot_cap=slot_cap)
             if searched is not None:
                 sec["production"]["search"] = searched
                 sec["production"]["resources"]["unresolved"].append(
@@ -294,7 +295,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                           if ln["kind"] == "military"}
                 cap = sec["production"]["inputs"]["max_factories_per_line"]["value"]
                 sec["construction"] = cp.build_plan(zf, tag, months, policy, start, rewards=effects,
-                                                    law_changes=law_changes,
+                                                    law_changes=law_changes, slot_cap=slot_cap,
                                                     trade=res_mod.trade_plan(zf, tag, shares, cap).factories)
         sec["production"]["candidates"] = cand_note
         # 7. focus (optional)
@@ -304,7 +305,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                 from tools.approx import focus_apply
                 applied_to = [] if effects is None else ["construction", "production"] + (
                     ["technologies", "land", "air", "navy"] if targets else [])
-                sec["focus"]["rewards"] = focus_apply.section(rewards, applied_to, reward_skips)
+                sec["focus"]["rewards"] = focus_apply.section(rewards, applied_to, reward_skips, slot_cap=slot_cap)
                 if sec.get("design_availability") is None and design_availability and effects:
                     f_unres = f_unres + [tagged("design_availability dates do not include focus rewards",
                                                 "UNRESOLVED")]
@@ -470,6 +471,13 @@ def _lines(rep):
         from tools.approx.save_start import text_lines
         L += [("Save start and fallbacks", x.strip()) for x in text_lines(rep["save_start"])]
     L.append(("Industry by the war date", f"{_short(s['factories_on_war_date']['value'])} [APPROXIMATED]"))
+    con = rep.get("construction") or {}
+    if "state_slots" in con:  # X069
+        last = con["monthly"]["value"][-1]
+        stall = (f"construction stalls for lack of slots from {con['slots_exhausted_on']}"
+                 if con["slots_exhausted_on"] else "no stall for lack of slots")
+        L.append(("Industry by the war date", f"free shared building slots {last['free_shared_slots']} on "
+                                              f"{last['date']}; {stall} [APPROXIMATED]"))
     L.append(("Technologies by the war date", f"{s['technologies_on_war_date']['value']} technologies [APPROXIMATED]"))
     for r, v in s["division_templates"].items():
         L.append(("Recommended designs", f"division {r}: {v or 'none legal [UNRESOLVED]'} [stats SOURCE_DERIVED]"))
@@ -570,6 +578,7 @@ def sweep_dates(a):
 
 
 def main(argv=None):
+    from tools.approx.construction_plan import add_slot_cap_arg as cp_add_slot_cap_arg
     ap = argparse.ArgumentParser(description="Force-for-date advisor v0 (PLANNING_APPROXIMATION)")
     ap.add_argument("--tag", required=True)
     ap.add_argument("--war-date", default=None,
@@ -587,6 +596,7 @@ def main(argv=None):
                     help="law idea ids adopted in order as political power allows (law_path, X053)")
     ap.add_argument("--resources", choices=("import", "none"), default=None,
                     help="resource trade mode (production_plan, X055)")
+    cp_add_slot_cap_arg(ap)
     ap.add_argument("--no-focus-rewards", action="store_true",
                     help="with --goal: do not apply focus rewards to the plan")
     ap.add_argument("--objective", choices=("weighted_units", "ic"), default=None)
@@ -645,7 +655,8 @@ def main(argv=None):
                       division_limit=a.division_limit, max_support=a.max_support, air_limit=a.air_limit,
                       ship_limit=a.ship_limit, max_hulls=a.max_hulls, grid_step=a.grid_step, save_start=save,
                       design_availability=a.design_availability, user_objective=uobj, checklist=a.checklist,
-                      apply_rewards=not a.no_focus_rewards, target_laws=a.target_law, resources=a.resources)
+                      apply_rewards=not a.no_focus_rewards, target_laws=a.target_law, resources=a.resources,
+                      slot_cap=not a.no_slot_cap)
         if dates is not None and a.target_law:
             raise ForceForDateError("--target-law is not supported with a war-date sweep")
         if dates is not None and a.resources:

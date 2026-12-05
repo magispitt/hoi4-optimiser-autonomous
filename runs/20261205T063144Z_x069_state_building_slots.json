@@ -1,0 +1,78 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-05T06:05:06Z",
+ "run_finished_at": "2026-12-05T06:31:44Z",
+ "starting_commit": "ede017f9599e70f39231060ad3bc6d515bb51c9d",
+ "precommit_head": "ede017f9599e70f39231060ad3bc6d515bb51c9d",
+ "topic": "X069: per-state shared building slots in construction_plan",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "docs/approx_examples/eng_major_democracy.md",
+  "docs/approx_examples/rom_minor_communist_branch.md",
+  "docs/approx_examples/sov_major_non_democracy.md",
+  "runs/20261205T063144Z_x069_state_building_slots.json",
+  "tools/approx/README.md",
+  "tools/approx/construction_plan.py",
+  "tools/approx/focus_apply.py",
+  "tools/approx/force_for_date.py",
+  "tools/approx/opening_plan.py",
+  "tools/approx/production_plan.py",
+  "tools/approx/state_slots.py",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_state_slots.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest on 433 tests: construction, opening, force_for_date, focus, production, playalong, save, law, branch, war-date, vs-enemy, resources, field, objective, front-door, CI-workflow, examples and state_slots files (433 passed; before the last opening_plan/force_for_date markdown additions)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "test_opening_plan, test_force_for_date, test_state_slots, test_focus_apply, test_front_door after those additions (89 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "--no-slot-cap output byte-equal to starting HEAD for construction_plan (3 runs), opening_plan, production_plan, force_for_date",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "generalization_smoke --check; construction_check",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python3 -m tools.approx.examples --write (regenerated; default output now includes the slot lines)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of the approximation-tools workflow (other test files, other smoke steps, acceptance jobs)",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "ede017f9599e70f39231060ad3bc6d515bb51c9d",
+  "status": "PASS",
+  "details": "HOI4 repository validation run 47482400908 success on ede017f (approximation tools not applicable to that commit); previous tools commit 77ac964: runs 47479221979 and 47479222012 success."
+ },
+ "evidence_used": [
+  "pinned game-files ZIP (read-only): common/state_category, history/states, common/technologies, common/ideas, common/buildings"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[94] (X062).",
+ "notes": "PLANNING_APPROXIMATION. Slot formula order, rounding and placement are APPROXIMATED. --no-slot-cap restores the earlier pooled history-only limit (it is not an uncapped mode). production_plan also takes the flag and uses the model by default. No start tag checked had a start-idea/technology slot modifier; the modifier path is tested on concentrated_industry directly. Queue cursor 93 -> 94.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZW2Ua4KgSb3vDc6J9sx",
+  "scheduled_for": "2026-12-05T06:00:00Z",
+  "started_at": "2026-12-05T06:05:06Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-05/session_015GHZW2Ua4KgSb3vDc6J9sx.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-05/session_015GHZW2Ua4KgSb3vDc6J9sx.end.json"
+ }
+}
