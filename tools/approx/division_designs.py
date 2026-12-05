@@ -483,7 +483,7 @@ def main(argv=None):
     from tools.approx.designer_bridge import DesignerBridgeError
     from tools.approx.tech_at_date import TechAtDateError, read_priority_file
     try:
-        mods = mo.load(a.modifiers) if a.modifiers else []
+        mods = mo.load_for_run(a.modifiers, a.tag, a.date, a.modifiers_what_if)
         if a.objective_file:
             if a.objective:
                 raise DivisionDesignsError("give --objective or --objective-file, not both")
@@ -495,7 +495,7 @@ def main(argv=None):
             rep = build_report(zf, a.tag, a.date, a.width, a.role, a.line_units, a.support_units, a.objective,
                                a.top, a.limit, a.width_slack, a.max_support, a.stat_context, targets,
                                a.assume_technologies, tuple(a.dlc), a.start, a.enemy, combat_options(a))
-            if mods:
+            if mo.wanted(mods):
                 rep["modifier_overlay"] = modifier_section(zf, rep, mods, a, a.objective)
     except (mo.ModifierOverlayError, DivisionDesignsError, DesignerBridgeError, TechAtDateError, ObjectiveError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED",

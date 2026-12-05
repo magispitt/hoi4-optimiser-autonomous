@@ -302,7 +302,7 @@ def main(argv=None):
     from tools.approx.designer_bridge import DesignerBridgeError
     from tools.approx.tech_at_date import TechAtDateError, read_priority_file
     try:
-        mods = mo.load(a.modifiers) if a.modifiers else []
+        mods = mo.load_for_run(a.modifiers, a.tag, a.date, a.modifiers_what_if)
         targets = list(a.research_targets)
         if a.priority_file:
             targets += read_priority_file(a.priority_file)
@@ -310,7 +310,7 @@ def main(argv=None):
         with open_pinned(a.zip) as zf:
             rep = build_report(zf, a.tag, a.date, a.mission, a.objective, a.top, a.limit, targets,
                                a.assume_technologies, dlcs, a.start, a.enemy, a.thrust_agility)
-            if mods:
+            if mo.wanted(mods):
                 rep["modifier_overlay"] = modifier_section(zf, rep, mods, a.top, a.limit)
     except (mo.ModifierOverlayError, AirDesignsError, DesignerBridgeError, TechAtDateError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED",

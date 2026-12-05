@@ -1,0 +1,63 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-05T18:05:18Z",
+ "run_finished_at": "2026-12-05T18:13:27Z",
+ "starting_commit": "43cc8333316653f6d343215cbc8686b00974d762",
+ "precommit_head": "43cc8333316653f6d343215cbc8686b00974d762",
+ "topic": "R015: --modifiers country/date guardrail with opt-in WHAT_IF",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261205T181327Z_r015_modifier_guardrail.json",
+  "tools/approx/README.md",
+  "tools/approx/air_designs.py",
+  "tools/approx/division_designs.py",
+  "tools/approx/modifier_overlay.py",
+  "tools/approx/ship_designs.py",
+  "tools/approx/tank_designs.py",
+  "tools/approx/tests/test_modifier_overlay.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_modifier_overlay, test_stat_modifiers (15 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_division_designs, test_tank_designs, test_air_designs, test_ship_designs, test_ci_workflow, test_front_door (117 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python3 -m tools.approx.examples --check (EXAMPLES_OK)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "remaining test files, smoke and acceptance jobs of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "43cc8333316653f6d343215cbc8686b00974d762",
+  "status": "PASS",
+  "details": "HOI4 repository validation success (only applicable workflow run for this SHA)."
+ },
+ "evidence_used": [
+  "pinned HOI4 1.19.2 zip (read-only, through the designer regressions)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then the queue task at the new cursor (X071).",
+ "notes": "X062 already records tag and date, so its format is unchanged. The existing X063 test helper now writes tag/date because untagged files are rejected by this task's requirement; no assertion was removed. --modifiers-what-if without --modifiers exits 2. What-if never accepts a file lacking a valid tag/date. With an empty modifier list the output stays byte-equal only when no date note or WHAT_IF label is due.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZW1LVbwsF7aP5VdWuu5",
+  "scheduled_for": "2026-12-05T18:00:00Z",
+  "started_at": "2026-12-05T18:05:18Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-05/session_015GHZW1LVbwsF7aP5VdWuu5.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-05/session_015GHZW1LVbwsF7aP5VdWuu5.end.json"
+ }
+}

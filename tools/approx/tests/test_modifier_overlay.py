@@ -32,9 +32,10 @@ def _run(module, argv):
     return rc, buf.getvalue()
 
 
-def _file(tmp_path, mods):
+def _file(tmp_path, mods, tag="ROM", date="1936.6.1"):
     p = tmp_path / "mods.json"
-    p.write_text(json.dumps({"modifiers": mods}), encoding="utf-8")
+    doc = {"tag": tag, "date": date, "modifiers": mods}
+    p.write_text(json.dumps({k: v for k, v in doc.items() if v is not None}), encoding="utf-8")
     return str(p)
 
 
@@ -113,3 +114,48 @@ def test_stat_modifiers_output_is_accepted_and_bad_files_exit_2(tmp_path):
     for bad in (str(p), str(tmp_path / "missing.json")):
         rc, out = _run(division_designs, DIV + ["--modifiers", bad])
         assert rc == 2 and json.loads(out)["status"] == "FAILED_CLOSED"
+
+
+def test_mismatched_or_unlabelled_file_fails_closed(tmp_path):
+    mods = [_mod("soft_attack", 0.5, "sub_unit", ["category_army"])]
+    for tag, date, named in (("GER", "1936.6.1", ("GER", "ROM")), ("ROM", "1940.1.1", ("1940.1.1", "1936.6.1")),
+                             (None, "1936.6.1", ("tag",)), ("ROM", None, ("date",)), ("ROM", "1936", ("date",))):
+        path = _file(tmp_path, mods, tag, date)
+        rc, out = _run(division_designs, DIV + ["--modifiers", path])
+        rep = json.loads(out)
+        assert rc == 2 and rep["status"] == "FAILED_CLOSED", (tag, date)
+        assert all(n in rep["error"] for n in named), rep["error"]
+        if None in (tag, date) or date == "1936":  # what-if never accepts a file that records no tag/date
+            rc, _out = _run(division_designs, DIV + ["--modifiers", path, "--modifiers-what-if"])
+            assert rc == 2
+    rc, out = _run(division_designs, DIV + ["--modifiers-what-if"])
+    assert rc == 2 and "--modifiers" in json.loads(out)["error"]
+
+
+@pytest.mark.parametrize("module,argv", [(air_designs, AIR), (ship_designs, SHIP), (tank_designs, TANK)])
+def test_every_equipment_designer_rejects_another_tag(tmp_path, module, argv):
+    rc, out = _run(module, argv + ["--modifiers", _file(tmp_path, [], tag="GER")])
+    assert rc == 2 and "GER" in json.loads(out)["error"] and "ROM" in json.loads(out)["error"]
+
+
+def test_what_if_is_labelled_and_earlier_date_is_noted(tmp_path):
+    mods = [_mod("soft_attack", 0.5, "sub_unit", ["category_army"])]
+    path = _file(tmp_path, mods, "GER", "1940.1.1")
+    rc, out = _run(division_designs, DIV + ["--modifiers", path, "--modifiers-what-if"])
+    assert rc == 0, out
+    over = json.loads(out)["modifier_overlay"]
+    assert over["label"] == "WHAT_IF" and any(r["factors"] for r in over["rows"])
+    assert over["file"] == {"tag": "GER", "date": "1940.1.1"} and over["run"] == {"tag": "ROM", "date": "1936.6.1"}
+    rc, text = _run(division_designs, DIV + ["--modifiers", path, "--modifiers-what-if", "--format", "text"])
+    assert rc == 0
+    assert "modifier overlay WHAT_IF" in text and "GER 1940.1.1; run ROM 1936.6.1" in text
+
+    path = _file(tmp_path, mods, date="1936.1.1")
+    rc, out = _run(division_designs, DIV + ["--modifiers", path])
+    over = json.loads(out)["modifier_overlay"]
+    assert rc == 0 and "label" not in over and "1936.1.1" in over["date_note"]
+    rc, text = _run(division_designs, DIV + ["--modifiers", path, "--format", "text"])
+    assert rc == 0 and "note: file date 1936.1.1 is earlier" in text and "WHAT_IF" not in text
+
+    rc, out = _run(division_designs, DIV + ["--modifiers", _file(tmp_path, mods)])
+    assert rc == 0 and not {"label", "date_note", "file", "run"} & set(json.loads(out)["modifier_overlay"])
