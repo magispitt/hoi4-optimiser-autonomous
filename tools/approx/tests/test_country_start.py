@@ -7,7 +7,8 @@ from contextlib import redirect_stdout
 import pytest
 
 from tools.approx.clausewitz import open_pinned, parse_text, read_member
-from tools.approx.country_start import CountryStartError, build_summary, country_files, main
+from tools.approx.country_start import (CountryStartError, build_summary, country_files, expand_conditionals,
+                                        load_states, main, make_context)
 
 
 @pytest.fixture(scope="module")
@@ -191,3 +192,72 @@ def test_cli_formats(zf):
         with redirect_stdout(buf):
             assert main(["--tag", "ROM", "--format", fmt]) == 0
         assert "PLANNING_APPROXIMATION" in buf.getvalue()
+
+
+# ---------------------------------------------------------------- X078: declared DLC / game-rule conditions
+
+def test_has_dlc_block_applied_under_one_set_and_not_another(zf):
+    # hand-checked: ROM history gates early_submarine on NOT Man the Guns and early_ship_hull_light on Man the Guns
+    mtg = build_summary(zf, "ROM", dlcs=["Man the Guns"])
+    none = build_summary(zf, "ROM", dlcs=["none"])
+    assert "early_ship_hull_light" in mtg["technologies"]["value"]
+    assert "early_submarine" not in mtg["technologies"]["value"]
+    assert "early_submarine" in none["technologies"]["value"]
+    assert "early_ship_hull_light" not in none["technologies"]["value"]
+    assert none["declared"]["dlcs"] == [] and mtg["declared"]["dlcs"] == ["Man the Guns"]
+    assert {b["result"] for b in mtg["evaluated_country_blocks"]} == {True, False}
+
+
+def test_state_country_scope_transfers_follow_the_declared_set(zf):
+    # history/states/594 and 599: 1938.10.25 `if NOT Waking the Tiger { CHI = { transfer_state = PREV } }`
+    def states(dlcs):
+        return {s["id"]: s for s in load_states(zf, (1939, 1, 1), make_context(zf, dlcs))[0]}
+    default, without, with_ = states(None), states(["none"]), states(["Waking the Tiger"])
+    for sid in (594, 599):
+        assert default[sid]["owner"] == "GXC" and with_[sid]["owner"] == "GXC"
+        assert without[sid]["owner"] == without[sid]["controller"] == "CHI"
+    assert "GXC" not in without[594]["cores"] and "GXC" in without[599]["cores"]
+    # history/states/592: JAP = { set_province_controller = 1047 } does not change the state controller
+    assert any(p["tag"] == "JAP" and p["province"] == 1047 for p in without[592]["province_controllers"])
+    assert without[592]["controller"] != "JAP"
+
+
+def test_non_dlc_limit_and_its_chain_stay_unresolved():
+    block, errors = parse_text(
+        'if = { limit = { has_dlc = "A" has_war = yes } a = 1 else = { b = 1 } }\n'
+        'if = { limit = { has_dlc = "B" } c = 1 }\n'
+        'else_if = { limit = { has_game_rule = { rule = r option = o } } d = 1 }\n'
+        'else = { e = 1 }\n'
+        'if = { limit = { NOT = { has_dlc = "A" has_dlc = "B" } } f = 1 }')
+    assert errors == []
+
+    def run(dlcs, rules=()):
+        unresolved, evaluated = [], []
+        out = expand_conditionals([(None, e) for e in block], make_context(None, dlcs, rules),
+                                  unresolved, evaluated)
+        return [e["key"] for _, e in out], unresolved
+
+    keys, unresolved = run(["A"])
+    assert keys == []  # undeclared game rule: else_if and else unknown; mixed NOT unknown
+    assert unresolved[0]["conditions"] == ["has_dlc=A", "has_war=yes"]
+    assert len(unresolved) == 5 and all(u["status"] == "UNRESOLVED" for u in unresolved)
+    assert run(["B"])[0] == ["c"]
+    assert run(["A"], ["r=o"])[0] == ["d"]
+    assert run(["A"], ["r=other"])[0] == ["e"]
+    assert run(["none"], ["r=other"])[0] == ["e", "f"]
+    assert make_context(None) is None
+    for bad in (dict(dlcs=["none", "A"]), dict(game_rules=["r"])):
+        with pytest.raises(CountryStartError):
+            make_context(None, **bad)
+
+
+def test_default_is_unchanged_and_declared_set_is_printed(zf, rom):
+    assert build_summary(zf, "ROM", dlcs=None) == rom and "declared" not in rom
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        assert main(["--tag", "ROM", "--dlc", "none"]) == 0
+    assert "declared DLC set: none" in buf.getvalue()
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        assert main(["--tag", "ROM", "--dlc", "Waking the Tiger", "--format", "markdown"]) == 0
+    assert "Declared DLC set: ['Waking the Tiger']" in buf.getvalue()

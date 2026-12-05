@@ -20,7 +20,13 @@ History semantics (named simplifications, see ``SIMPLIFICATIONS``):
     effect keys they contain;
   * country-scope blocks (``TAG = { ... }``) are not evaluated and listed as UNRESOLVED.
 
-CLI:  python -m tools.approx.country_start --tag ROM [--date 1936.1.1] [--format text|json|markdown]
+The four points above are the default: no DLC set is declared. With ``--dlc`` and/or ``--game-rule`` (X078,
+fix 2/3) an ``if`` chain whose limit tests only ``has_dlc`` / declared game rules (with AND/OR/NOT) is
+evaluated, and country-scope blocks in state history files apply ``transfer_state = PREV`` and
+``set_province_controller``. Any other limit stays UNRESOLVED together with the rest of its chain.
+
+CLI:  python -m tools.approx.country_start --tag ROM [--date 1936.1.1] [--dlc NAME ... | --dlc none|all]
+          [--game-rule RULE=OPTION ...] [--format text|json|markdown]
 """
 from __future__ import annotations
 
@@ -62,8 +68,138 @@ SIMPLIFICATIONS = [
 ]
 
 
+DECLARED_SIMPLIFICATIONS = [
+    "Declared mode: has_dlc is true exactly for the declared DLC names; game rules are known only when declared.",
+    "A limit holding any other test, or a NOT whose children disagree, is UNRESOLVED; so is the rest of its "
+    "if/else_if/else chain.",
+    "In state history files transfer_state_to = TAG and TAG = { transfer_state = PREV } set owner and controller; "
+    "TAG = { set_province_controller = N } is recorded per province and does not change the state controller.",
+    "Country-scope blocks in country history files are still not applied.",
+]
+HAS_DLC_RE = re.compile(r'has_dlc\s*=\s*(?:"([^"\n]+)"|(\w+))')
+
+
 class CountryStartError(ValueError):
     """Fail-closed error (CLI exit 2)."""
+
+
+# ---------------------------------------------------------------- declared conditions (X078)
+
+def referenced_dlcs(zf):
+    """Every DLC name a ``has_dlc`` test in a history file refers to."""
+    names = set()
+    for n in zf.namelist():
+        if n.startswith((COUNTRY_DIR, STATE_DIR)) and n.endswith(".txt"):
+            text = re.sub(r"#[^\n]*", "", read_member(zf, n))
+            names.update((a or b).strip() for a, b in HAS_DLC_RE.findall(text))
+    return sorted(names)
+
+
+def make_context(zf, dlcs=None, game_rules=None):
+    """None (default: nothing evaluated) or (sorted DLC tuple or None, sorted (rule, option) tuple).
+
+    ``dlcs``: None = not declared; ["none"] or [] = no DLC; ["all"] = every name tested in history files."""
+    if dlcs is not None:
+        names = [str(x).strip() for x in dlcs]
+        words = {x.lower() for x in names} & {"none", "all"}
+        if words and len(names) != 1:
+            raise CountryStartError("--dlc none/all cannot be combined with other names")
+        if words == {"none"}:
+            names = []
+        elif words == {"all"}:
+            names = referenced_dlcs(zf)
+        dlcs = tuple(sorted(set(names)))
+    rules = {}
+    for item in game_rules or ():
+        rule, sep, option = str(item).partition("=")
+        if not sep or not rule.strip() or not option.strip():
+            raise CountryStartError(f"invalid game rule {item!r}; expected RULE=OPTION")
+        if rules.setdefault(rule.strip(), option.strip()) != option.strip():
+            raise CountryStartError(f"game rule {rule.strip()!r} declared twice with different options")
+    if dlcs is None and not rules:
+        return None
+    return dlcs, tuple(sorted(rules.items()))
+
+
+def _test(e, ctx):
+    """True / False / None (not decidable from the declarations) for one limit entry."""
+    dlcs, rules = ctx[0], dict(ctx[1])
+    k, v = (e["key"] or "").lower(), e["value"]
+    if k == "has_dlc" and isinstance(v, str):
+        return None if dlcs is None else v in dlcs
+    if k == "has_game_rule" and isinstance(v, list):
+        fields = {x["key"]: x["value"] for x in v}
+        if set(fields) != {"rule", "option"} or fields["rule"] not in rules:
+            return None
+        return rules[fields["rule"]] == fields["option"]
+    if k in ("and", "or", "not") and isinstance(v, list) and v:
+        results = [_test(x, ctx) for x in v]
+        if any(r is None for r in results):
+            return None
+        if k == "and":
+            return all(results)
+        if k == "or":
+            return any(results)
+        return (not results[0]) if len(set(results)) == 1 else None
+    return None
+
+
+def evaluate_limit(block, ctx):
+    """Value of an if/else_if block's limit; None if absent or anything in it is undecidable."""
+    limits = [e["value"] for e in block if e["key"] == "limit" and isinstance(e["value"], list)]
+    tests = [x for lim in limits for x in lim]
+    if not tests:
+        return None
+    results = [_test(x, ctx) for x in tests]
+    return None if any(r is None for r in results) else all(results)
+
+
+def expand_conditionals(items, ctx, unresolved, evaluated):
+    """Flatten if/else_if/else chains of ``[(date, entry)]`` under the declarations, keeping source order.
+
+    A chain is an ``if`` with its sibling and/or nested ``else_if``/``else`` blocks."""
+    def is_else(x):
+        return (x["key"] or "").lower() in ("else", "else_if") and isinstance(x["value"], list)
+
+    def record(d, e, result):
+        row = {"key": e["key"], "line": e["line"], "date": d, "conditions": _limit_summary(e["value"]),
+               "effects": [x["key"] or "<list item>" for x in e["value"] if x["key"] != "limit" and not is_else(x)]}
+        if result is None:
+            unresolved.append(dict(row, kind="conditional_block", status="UNRESOLVED"))
+        else:
+            evaluated.append(dict(row, result=result, status="SOURCE_DERIVED"))
+
+    def branch(d, e, chain):
+        """One block of a chain whose state is None (no ``if``), open, taken or unknown."""
+        key, block = e["key"].lower(), e["value"]
+        if key == "if":
+            chain = "open"
+        if chain in (None, "unknown"):
+            result = None
+        elif chain == "taken":
+            result = False
+        elif key == "else" and not any(x["key"] == "limit" for x in block):
+            result = True
+        else:
+            result = evaluate_limit(block, ctx)
+        record(d, e, result)
+        chain = "unknown" if result is None else "taken" if result or chain == "taken" else "open"
+        own = [(d, x) for x in block if x["key"] != "limit" and not is_else(x)]
+        produced = expand_conditionals(own, ctx, unresolved, evaluated) if result else []
+        for child in (x for x in block if is_else(x)):  # nested else/else_if continue this chain
+            chain, more = branch(d, child, chain)
+            produced += more
+        return chain, produced
+
+    out, chain = [], None
+    for d, e in items:
+        if (e["key"] or "").lower() in CONDITIONAL_KEYS and isinstance(e["value"], list):
+            chain, produced = branch(d, e, chain)
+            out += produced
+        else:
+            chain = None
+            out.append((d, e))
+    return out
 
 
 def tagged(value, status, note=None):
@@ -114,7 +250,7 @@ def _limit_summary(block):
     return out
 
 
-def split_history(block, date):
+def split_history(block, date, ctx=None, evaluated=None, keep_scopes=False):
     """Return (ordered applied entries, unresolved list, excluded dated blocks).
 
     Applied entries are the undated top-level entries followed by the entries of dated
@@ -134,15 +270,22 @@ def split_history(block, date):
             undated.append((None, e))
     dated.sort(key=lambda x: x[0])
     applied, unresolved = [], []
-    for d, e in undated + [(d, x) for d, blk in dated for x in blk["value"]]:
+    ordered = [(None, e) for _, e in undated] + [(".".join(map(str, d)), x) for d, blk in dated
+                                                  for x in blk["value"]]
+    if ctx is not None:
+        # expand per block so an else never pairs with an if of another dated block
+        groups = [[(None, e) for _, e in undated]] + [[(".".join(map(str, d)), x) for x in blk["value"]]
+                                                      for d, blk in dated]
+        ordered = [item for g in groups
+                   for item in expand_conditionals(g, ctx, unresolved, [] if evaluated is None else evaluated)]
+    for dstr, e in ordered:
         k = e["key"]
-        dstr = ".".join(map(str, d)) if d else None
         if k is not None and k.lower() in CONDITIONAL_KEYS and isinstance(e["value"], list):
             unresolved.append({"kind": "conditional_block", "key": k, "line": e["line"],
                                "date": dstr, "conditions": _limit_summary(e["value"]),
                                "effects": [x for x in _effect_keys(e["value"]) if x != "limit"],
                                "status": "UNRESOLVED"})
-        elif k is not None and TAG_KEY.match(k) and isinstance(e["value"], list):
+        elif k is not None and TAG_KEY.match(k) and isinstance(e["value"], list) and not keep_scopes:
             unresolved.append({"kind": "country_scope_block", "key": k, "line": e["line"],
                                "date": dstr, "effects": _effect_keys(e["value"]),
                                "status": "UNRESOLVED"})
@@ -241,7 +384,30 @@ def state_files(zf):
     return sorted(n for n in zf.namelist() if n.startswith(STATE_DIR) and n.endswith(".txt"))
 
 
-def summarise_state(zf, name, date):
+def _unresolved_scope(k, e, dstr, entries_):
+    return {"kind": "country_scope_block", "key": k, "line": e["line"], "date": dstr,
+            "effects": _effect_keys(entries_), "status": "UNRESOLVED"}
+
+
+def _apply_state_scope(out, sid, u_entry, dstr, ctx, evaluated):
+    """Apply a ``TAG = { ... }`` block of a state history file (declared mode only)."""
+    tag, left = u_entry["key"], []
+    for dstr2, x in expand_conditionals([(dstr, y) for y in u_entry["value"]], ctx, out["unresolved"], evaluated):
+        k, v = x["key"], x["value"]
+        if k == "transfer_state" and isinstance(v, str) and v in ("PREV", str(sid)):
+            out["owner"] = out["controller"] = tag
+            out["applied_transfers"].append({"tag": tag, "line": x["line"], "date": dstr2})
+        elif k == "set_province_controller" and isinstance(v, str) and NUMBER.match(v):
+            out["province_controllers"].append({"tag": tag, "province": _num(v), "line": x["line"],
+                                                "date": dstr2, "status": "APPROXIMATED",
+                                                "note": "state controller unchanged"})
+        else:
+            left.append(x)
+    if left:
+        out["unresolved"].append(_unresolved_scope(tag, u_entry, dstr, left))
+
+
+def summarise_state(zf, name, date, ctx=None):
     block, errors = parse_text(read_member(zf, name))
     st = next((e["value"] for e in block if e["key"] == "state" and isinstance(e["value"], list)), None)
     if st is None:
@@ -257,7 +423,12 @@ def summarise_state(zf, name, date):
            "buildings": {}, "province_buildings": {}, "province_controllers": [],
            "unresolved": [], "excluded_dated_blocks": []}
     hist = next((e["value"] for e in st if e["key"] == "history" and isinstance(e["value"], list)), [])
-    applied, unresolved, excluded = split_history(hist, date)
+    evaluated = []
+    # declared mode keeps country-scope blocks in source order so they can be applied below
+    applied, unresolved, excluded = split_history(hist, date, ctx, evaluated, keep_scopes=ctx is not None)
+    if ctx is not None:
+        out["evaluated_blocks"] = evaluated
+        out["applied_transfers"] = []
     out["unresolved"] = unresolved
     out["excluded_dated_blocks"] = excluded
     for dstr, e in applied:
@@ -272,7 +443,15 @@ def summarise_state(zf, name, date):
         elif k == "remove_core_of" and isinstance(v, str):
             if v in out["cores"]:
                 out["cores"].remove(v)
+        elif ctx is not None and k == "transfer_state_to" and isinstance(v, str) and TAG_KEY.match(v):
+            out["owner"] = out["controller"] = v
+            out["applied_transfers"].append({"tag": v, "line": e["line"], "date": dstr})
+        elif ctx is not None and k is not None and TAG_KEY.match(k) and isinstance(v, list):
+            _apply_state_scope(out, out["id"], e, dstr, ctx, out["evaluated_blocks"])
         elif k == "buildings" and isinstance(v, list):
+            if ctx is not None:
+                v = [x for _, x in expand_conditionals([(dstr, y) for y in v], ctx, out["unresolved"],
+                                                       out["evaluated_blocks"])]
             for b in v:
                 if b["key"] is None:
                     continue
@@ -294,7 +473,7 @@ def summarise_state(zf, name, date):
         else:
             out.setdefault("other_effects", []).append({"key": k, "line": e["line"], "date": dstr})
     # tag-scope blocks inside state history that set province controllers are recorded
-    for u in unresolved:
+    for u in unresolved if ctx is None else ():
         if u["kind"] == "country_scope_block" and "set_province_controller" in u["effects"]:
             out["province_controllers"].append({"tag": u["key"], "line": u["line"], "date": u["date"],
                                                 "status": "UNRESOLVED",
@@ -305,15 +484,16 @@ def summarise_state(zf, name, date):
     return out, errors
 
 
-def load_states(zf, date):
+def load_states(zf, date, ctx=None):
     """Per-state ownership/history summaries at a date. Read-through cached (see cache.py)."""
-    return cache.read_through("country_states", _load_states, zf, (date,), (__file__,))
+    params = (date,) if ctx is None else (date, ctx)
+    return cache.read_through("country_states", _load_states, zf, params, (__file__,))
 
 
-def _load_states(zf, date):
+def _load_states(zf, date, ctx=None):
     states, malformed = [], []
     for name in state_files(zf):
-        s, errors = summarise_state(zf, name, date)
+        s, errors = summarise_state(zf, name, date, ctx)
         if errors:
             malformed.append({"file": name, "errors": errors})
         if s is not None:
@@ -334,7 +514,7 @@ def _idea_list(v):
     return [x["value"] if x["key"] is None else x["key"] for x in v if isinstance(x["value"], str) or x["key"]]
 
 
-def summarise_country(zf, tag, date):
+def summarise_country(zf, tag, date, ctx=None):
     files = country_files(zf, tag)
     if not files:
         raise CountryStartError(f"unknown tag {tag!r}: no {COUNTRY_DIR}{tag}*.txt in pinned files")
@@ -345,7 +525,9 @@ def summarise_country(zf, tag, date):
         block, errors = parse_text(read_member(zf, name))
         if errors:
             out["malformed"].append({"file": name, "errors": errors})
-        applied, unresolved, excluded = split_history(block, date)
+        evaluated = []
+        applied, unresolved, excluded = split_history(block, date, ctx, evaluated)
+        out.setdefault("evaluated", []).extend(dict(x, file=name) for x in evaluated)
         for u in unresolved:
             u["file"] = name
         out["unresolved"] += unresolved
@@ -445,13 +627,14 @@ def _leader(country, chars, ideology_groups):
     return leader, resolved
 
 
-def build_summary(zf, tag, date=DEFAULT_DATE):
+def build_summary(zf, tag, date=DEFAULT_DATE, dlcs=None, game_rules=None):
     tag = tag.strip().upper()
     if not TAG_KEY.match(tag):
         raise CountryStartError(f"invalid tag {tag!r}")
     d = parse_date(date)
-    country = summarise_country(zf, tag, d)
-    states, malformed_states = load_states(zf, d)
+    ctx = make_context(zf, dlcs, game_rules)
+    country = summarise_country(zf, tag, d, ctx)
+    states, malformed_states = load_states(zf, d, ctx)
     ideas_db = load_ideas(zf)
     chars = load_characters(zf)
     groups = load_ideologies(zf)
@@ -490,7 +673,7 @@ def build_summary(zf, tag, date=DEFAULT_DATE):
     idea_rows, laws = _ideas_report(country["ideas"], ideas_db)
     leader, recruited = _leader(country, chars, groups)
     ruling = country["politics"].get("ruling_party")
-    return {
+    report = {
         "classification": CLASSIFICATION,
         "exactness_evidence": False,
         "tag": tag,
@@ -521,6 +704,21 @@ def build_summary(zf, tag, date=DEFAULT_DATE):
         "excluded_dated_blocks": country["excluded_dated_blocks"],
         "malformed_files": country["malformed"] + malformed_states,
     }
+    if ctx is not None:
+        known = set(referenced_dlcs(zf))
+        report["simplifications"] = tagged(SIMPLIFICATIONS[:1] + SIMPLIFICATIONS[3:] + DECLARED_SIMPLIFICATIONS,
+                                           "APPROXIMATED")
+        report["technologies"]["note"] = ("set_technology entries applied unconditionally or under the "
+                                          "declarations; other conditional ones are UNRESOLVED")
+        report["declared"] = {
+            "dlcs": None if ctx[0] is None else list(ctx[0]), "game_rules": dict(ctx[1]),
+            "dlcs_not_tested_by_any_history_file": sorted(set(ctx[0] or ()) - known)}
+        owned_ids = {s["id"] for s in owned}
+        report["evaluated_country_blocks"] = country.get("evaluated", [])
+        report["evaluated_state_blocks"] = [dict(b, state=s["id"], file=s["file"]) for s in states
+                                            if s["id"] in owned_ids or tag in s["cores"]
+                                            for b in s.get("evaluated_blocks", [])]
+    return report
 
 
 # ---------------------------------------------------------------- output
@@ -528,6 +726,11 @@ def build_summary(zf, tag, date=DEFAULT_DATE):
 def render_text(rep):
     L = [f"{rep['classification']} country start summary: {rep['tag']} at {rep['date']} "
          "(not exactness evidence)"]
+    if "declared" in rep:
+        d = rep["declared"]
+        L.append(f"  declared DLC set: {'not declared' if d['dlcs'] is None else d['dlcs'] or 'none'}; "
+                 f"game rules: {d['game_rules'] or 'none'}; evaluated blocks: country "
+                 f"{len(rep['evaluated_country_blocks'])}, state {len(rep['evaluated_state_blocks'])}")
     L.append(f"  capital: {rep['capital']['value']} [{rep['capital']['status']}]")
     for k, v in rep["scalars"].items():
         L.append(f"  {k}: {v['value']} [{v['status']}]")
@@ -562,8 +765,12 @@ def render_text(rep):
 
 def render_markdown(rep):
     L = [f"# Country start summary — {rep['tag']} at {rep['date']}", "",
-         f"**{rep['classification']}** — not exactness evidence.", "",
-         "| Field | Value | Status |", "|---|---|---|",
+         f"**{rep['classification']}** — not exactness evidence.", ""]
+    if "declared" in rep:
+        d = rep["declared"]
+        L += [f"Declared DLC set: {'not declared' if d['dlcs'] is None else d['dlcs'] or 'none'}; "
+              f"game rules: {d['game_rules'] or 'none'}.", ""]
+    L += ["| Field | Value | Status |", "|---|---|---|",
          f"| Capital | {rep['capital']['value']} | {rep['capital']['status']} |"]
     for k, v in rep["scalars"].items():
         L.append(f"| {k} | {v['value']} | {v['status']} |")
@@ -590,12 +797,15 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Country start summary (PLANNING_APPROXIMATION)")
     ap.add_argument("--tag", required=True)
     ap.add_argument("--date", default=DEFAULT_DATE)
+    ap.add_argument("--dlc", nargs="*", default=None,
+                    help="declared DLC names, or 'none' / 'all' (default: not declared, conditions unevaluated)")
+    ap.add_argument("--game-rule", action="append", default=[], help="declared RULE=OPTION (repeatable)")
     ap.add_argument("--format", choices=("text", "json", "markdown"), default="text")
     ap.add_argument("--zip", default=None)
     a = ap.parse_args(cache.consume_no_cache(argv))
     try:
         with open_pinned(a.zip) as zf:
-            rep = build_summary(zf, a.tag, a.date)
+            rep = build_summary(zf, a.tag, a.date, a.dlc, a.game_rule)
     except CountryStartError as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED",
                           "error": str(exc)}))

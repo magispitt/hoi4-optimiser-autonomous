@@ -1,0 +1,66 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-05T00:05:10Z",
+ "run_finished_at": "2026-12-05T00:16:21Z",
+ "starting_commit": "9f51802742511a6be4557b6b0a166b461f56e9ad",
+ "precommit_head": "9f51802742511a6be4557b6b0a166b461f56e9ad",
+ "topic": "X078: country_start trust fix 2/3, declared DLC/game-rule conditions and state country-scope blocks",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261205T001621Z_x078_country_start_conditions.json",
+  "tools/approx/README.md",
+  "tools/approx/country_start.py",
+  "tools/approx/country_start_check.py",
+  "tools/approx/tests/test_country_start.py"
+ ],
+ "tests": [
+  {
+   "name": "test_cache, test_ci_workflow, test_country_start, test_country_start_check, test_examples, test_front_door, test_generalization_smoke, test_production_check, test_resources_check (147 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "examples --check",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "default country_start JSON byte-equal to starting version (ROM, GER, ENG, GXC, COG at 1936.1.1 and 1939.9.1)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "country_start_check on the melted fixture, default and --dlc all: 0 PASS, 0 CONTRADICTION, 7 NOT_COMPARABLE (NO_REFERENCE)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "Check executed; NO_REFERENCE is not agreement."
+  },
+  {
+   "name": "rest of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "9f51802742511a6be4557b6b0a166b461f56e9ad",
+  "status": "PASS",
+  "details": "HOI4 repository validation success; approximation tools path-filtered (NOT_APPLICABLE)."
+ },
+ "evidence_used": [
+  "pinned game-files ZIP (read-only): history/countries, history/states"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[88].",
+ "notes": "PLANNING_APPROXIMATION. Conditions are evaluated only when --dlc or --game-rule is given; the previous default is unchanged and downstream tools use it. State country-scope blocks are applied in declared mode only. country_start stays EXPERIMENTAL. Queue cursor 87 -> 88.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZVxzbUSwv1UAYLhwnuj",
+  "scheduled_for": "2026-12-05T00:00:00Z",
+  "started_at": "2026-12-05T00:05:10Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-05/session_015GHZVxzbUSwv1UAYLhwnuj.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-05/session_015GHZVxzbUSwv1UAYLhwnuj.end.json"
+ }
+}

@@ -13,7 +13,7 @@ a campaign start; no reference is made up when it cannot supply one. Read-only o
 save; never writes to or feeds back into certified v0.89, exact owners, evidence or audits; never exactness
 evidence; nothing is specific to a country.
 
-CLI:  python -m tools.approx.country_start_check [--save PATH] [--tag TAG ...] [--decoder PATH] [--format text|json]
+CLI:  python -m tools.approx.country_start_check [--save PATH] [--tag TAG ...] [--decoder PATH] [--dlc NAME ...] [--format text|json]
 """
 from __future__ import annotations
 
@@ -121,7 +121,7 @@ def compare(history, summary):
     return rows
 
 
-def build_report(zf, save=None, tags=None, decoder=None):
+def build_report(zf, save=None, tags=None, decoder=None, dlcs=None):
     save = Path(save) if save else ss.FIXTURE
     if not save.is_file():
         raise CountryStartCheckError(f"save not found: {save}")
@@ -130,16 +130,18 @@ def build_report(zf, save=None, tags=None, decoder=None):
     for tag in tags:
         try:
             summary = ss.summarize(save, tag, decoder)
-            history = history_values(build_summary(zf, tag, START))
+            built = build_summary(zf, tag, START, dlcs)
+            history = history_values(built)
         except (ss.SaveSummaryError, CountryStartError) as exc:
             raise CountryStartCheckError(f"{tag}: {exc}") from exc
+        declared = built.get("declared")
         countries.append({"tag": tag, "save_date": summary["date"], "fields": compare(history, summary)})
     counts = {r: sum(f["result"] == r for c in countries for f in c["fields"])
               for r in (PASS, CONTRADICTION, NOT_COMPARABLE)}
     verdict = (CONTRADICTION if counts[CONTRADICTION] else
                "NO_REFERENCE" if not counts[PASS] else "AGREES_ON_COMPARED_FIELDS")
     return {"schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
-            "start": START, "save": save.name, "is_repository_fixture": save.resolve() == ss.FIXTURE.resolve(),
+            "start": START, "declared_dlcs": declared["dlcs"] if declared else None, "save": save.name, "is_repository_fixture": save.resolve() == ss.FIXTURE.resolve(),
             "countries": countries, "counts": counts,
             "verdict": tagged(verdict, "APPROXIMATED", "NO_REFERENCE means no field could be compared; it is not "
                                                        "a pass and country_start stays EXPERIMENTAL")}
@@ -147,7 +149,8 @@ def build_report(zf, save=None, tags=None, decoder=None):
 
 def render_text(rep):
     out = [f"{rep['classification']} country_start check against {rep['save']} (start {rep['start']}; "
-           f"not exactness evidence; schema {rep['schema']})"]
+           f"not exactness evidence; schema {rep['schema']})",
+           f"declared DLC set: {'not declared' if rep['declared_dlcs'] is None else rep['declared_dlcs'] or 'none'}"]
     for c in rep["countries"]:
         out.append(f"{c['tag']} (save date {c['save_date']['value']}):")
         for f in c["fields"]:
@@ -162,12 +165,13 @@ def main(argv=None):
     ap.add_argument("--save", default=None, help="1.19.2 save (default: the repository's melted fixture)")
     ap.add_argument("--tag", nargs="+", default=None, help="tags to compare (default: every tag in the save)")
     ap.add_argument("--decoder", default=None, help="local pinned Rakaly 0.8.19 executable (HOI4bin5 only)")
+    ap.add_argument("--dlc", nargs="*", default=None, help="declared DLC names, 'none' or 'all' (see country_start)")
     ap.add_argument("--format", choices=("text", "json"), default="text")
     ap.add_argument("--zip", default=None)
     a = ap.parse_args(argv)
     try:
         with open_pinned(a.zip) as zf:
-            rep = build_report(zf, a.save, a.tag, a.decoder)
+            rep = build_report(zf, a.save, a.tag, a.decoder, a.dlc)
     except CountryStartCheckError as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2
