@@ -1332,6 +1332,19 @@
       "done_when": "Option, README section and regressions (with `none` byte-equal; with `cheapest` no slot is idle while an available technology remains within the horizon; every filled technology's prerequisites are completed before it starts; unknown category exits 2) are committed with approx-tools CI passing; queue cursor advances by exactly one."
     },
     {
+      "id": "R015",
+      "title": "Modifier overlay guardrail: reject a stat_modifiers file whose country or date does not match the design run",
+      "track": "approximation (robustness)",
+      "objective": "tools/approx/modifier_overlay.load() reads only the 'modifiers' list and ignores the file's recorded country and date, so a Germany 1940 file can silently overlay a Romania 1938 ranking (owner-relayed external review of 06e3f38/X063). Make load() also read the file's country tag and date (as written by the X062 stat_modifiers index) and have division_designs, tank_designs, air_designs and ship_designs compare them with the run's --tag and --date before applying the overlay. A mismatch (different tag, or a file date later than the run date) fails closed with ModifierOverlayError (CLI exit 2) naming both values. A file missing its country or date also fails closed. Add an explicit --modifiers-what-if flag that allows a mismatch: the overlay is then applied, but the section header and text/JSON output are labelled WHAT_IF and print the file's tag/date next to the run's. An earlier file date than the run date is allowed but printed as a note.",
+      "constraints": [
+        "Fail closed by default; the what-if path must be opt-in and visibly labelled in every output format.",
+        "No change to the X062 index format beyond reading fields it already records; if it does not record them, add them there in the same commit and regenerate any committed examples.",
+        "Output stays PLANNING_APPROXIMATION."
+      ],
+      "done_when": "Code, README note and regressions committed with approx-tools CI passing. Regressions show for at least one designer: a matching file applies; a mismatched tag is rejected (exit 2); a file dated after the run is rejected; a file missing tag/date is rejected; with --modifiers-what-if the mismatched file applies and the output carries the WHAT_IF label and both tag/date pairs. Queue cursor advances by one.",
+      "owner_inserted": "owner direction 2026-12-05 (external review of X063 relayed by the owner); inserted directly at the cursor by the owner session"
+    },
+    {
       "id": "X071",
       "track": "APPROXIMATION",
       "title": "Coalition enemies: plan against several opponents at once",
