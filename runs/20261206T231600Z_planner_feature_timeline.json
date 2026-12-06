@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-06T23:11:15Z",
+  "run_finished_at": "2026-12-06T23:16:00Z",
+  "starting_commit": "f1fe2fc8d8f6b8afee1358c22ed8307d9f4585af",
+  "precommit_head": "f1fe2fc8d8f6b8afee1358c22ed8307d9f4585af",
+  "topic": "Planner option (b): update FEATURE_TIMELINE.md (stale since cursor 105; now cursor 107, actuals for X080 and X082)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "FEATURE_TIMELINE.md",
+    "runs/20261206T231600Z_planner_feature_timeline.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head CI",
+      "status": "PASS",
+      "environment": "GitHub Actions",
+      "details": "Exact SHA f1fe2fc: HOI4 repository validation run 47709234003 success; HOI4 approximation tools run 47709233982 success."
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "CONTROL_PLANE_OK"
+    },
+    {
+      "name": "exact-SHA CI lookup for commits since the previous timeline update",
+      "status": "PASS",
+      "environment": "GitHub REST API",
+      "details": "c6f9d8c (X080): repo 47683520841 + approx 47683521105 success. f1fe2fc (X082): repo 47709234003 + approx 47709233982 success. bbd1a2b (previous timeline update): repo 47665615839 success, approximation tools path-filtered."
+    },
+    {
+      "name": "first-estimate column unchanged for all previously existing task rows; every queue task id has a row (scripted comparison against HEAD)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "receipt JSON Schema validation against RUN_RECEIPT_SCHEMA.json",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "f1fe2fc8d8f6b8afee1358c22ed8307d9f4585af",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "All workflow runs for exact starting HEAD f1fe2fc completed success (repository validation and approximation tools)."
+  },
+  "evidence_used": [
+    "AUTOMATION_PROVIDER.md: planner order of precedence, timeline rules, read-only review inbox",
+    "AUTONOMOUS_ATOMIC_QUEUE.json: cursor 107 (X083), 139 tasks, A013 last, 31 non-refill tasks before it; no pending_owner_reprioritization or owner_reorder_request",
+    "HUMAN_ACTION_REQUEST.json: HAR-2026-11-30-X014-LAND-GOLDENS is CLOSED_UNRECOVERABLE; no OPEN request blocks the cursor",
+    "automation-telemetry END records 2026-12-06 18:05Z (session_015GHZVsvTbrQ1Vjn7AHLKsMLz) and 22:05Z (fallback-20261206T220510Z), both PROGRESS_COMMITTED with one task each",
+    "runs/20261206T1810Z_x080_campaign_plan.json, runs/20261206T2220Z_x082_switch_date_optimiser.json, tools/approx/README.md (campaign_plan and switch_optimiser EXPERIMENTAL)",
+    "GitHub issue #1 body and comments 7448225131, 7451397085, 7454069950, 7457422549, 7460782517, 7464084495 by owner account 96706608 (advisory)",
+    "tools/approx/strategy_search.py and campaign_plan.py, force_for_date.py, production_plan.py at f1fe2fc (verification of comments 7460782517 and 7464084495)",
+    "git log 2415077..f1fe2fc and exact-SHA workflow runs via GitHub REST"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker executes X083 (cursor 107) at the next worker slot (2026-12-07 02:00Z). A top-up is due at the first planner run that finds fewer than 24 non-refill tasks before A013 (31 remain; expected after X094, ESTIMATE the 2026-12-08 07:00Z planner run); that top-up should consider the seven deferred issue #1 findings (body, comments 7448225131, 7451397085, 7454069950, 7457422549, 7460782517, 7464084495).",
+  "notes": "Precedence: no pending_owner_reprioritization or owner_reorder_request; tasks[107]=X083 is not blocked and is not a refill task; 31 non-refill tasks remain before A013 (>= 24), so no top-up; FEATURE_TIMELINE.md was last updated at HEAD 2415077 (cursor 105) and X080, X082 completed since, so option (b) applies. Docs-only commit. First estimates unchanged; actuals recorded only with exact-SHA CI; no tool marked TRUSTED and no milestone marked complete. Estimates: 14 tasks in 11 invocations at the 4-hour cadence = 1.27 per invocation and the last five invocations did one task each, so central lowered to about 1.17 x 6 = 7/day, range 9-5/day, from 2026-12-07 02:00Z; 13 central dates move one day later. Review inbox (owner 96706608 only): body and comments 7448225131, 7451397085, 7454069950, 7457422549 unchanged, still DEFERRED to the next top-up as recorded in earlier planner receipts. New comment 7460782517 (X079 war-date provenance): verified at f1fe2fc, tools/approx/strategy_search.py dates_from_conflict_dates() returns only parse_dates of the candidate dates, dropping focus/route/target, and enumerate_candidates crosses every date with every goal; no queued task covers it; substantiated, nonduplicate, DEFERRED to the next top-up (keep trigger provenance, mark or exclude branches that do not take the triggering focus, explicit user dates still independent deadlines). New comment 7464084495 (X080 stockpile at the third war): verified at f1fe2fc, tools/approx/campaign_plan.py _stockpile_rows() reads rep.get('save_continuation') at the report root, whereas force_for_date reports hold it under rep['production'] (force_for_date.py line 617), so the saved-stockpile term is currently empty and only carried + new lines count; fixing the path naively would double count; the existing test covers two wars only; substantiated as a path inconsistency and missing three-stage conservation test, nonduplicate, DEFERRED to the next top-up (three-stage 100/40 -> 140 fixture, zero-production carry). The notes are advisory, not owner reprioritization or audit evidence; no write to the issue.",
+  "automation_execution": {
+    "automation_id": "trig_01WSGzeErnP3qAhNzpWovbt7",
+    "run_id": "session_015GHZVzPepsXmv2UJvoBMgd",
+    "scheduled_for": "2026-12-06T23:00:00Z",
+    "started_at": "2026-12-06T23:11:15Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-06/session_015GHZVzPepsXmv2UJvoBMgd.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-06/session_015GHZVzPepsXmv2UJvoBMgd.end.json"
+  }
+}
