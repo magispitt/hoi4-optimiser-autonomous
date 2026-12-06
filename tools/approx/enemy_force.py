@@ -20,6 +20,10 @@ Cell score (APPROXIMATED, a named summary of the simulator output, not a combat-
 ``--air-naval`` (or ``--enemy-allocation``) adds ``enemy_air_naval``: the enemy's start air wings and fleets plus
 a fixed-split production estimate at the date (X067, ``enemy_air_naval``). Without it the report is unchanged.
 
+``--border`` (X075, ``border_front``) adds the land border with the enemy from the province map. Without ``--terrain`` its
+terrain mix becomes the grid's terrains and weights the ranking mean; with ``--terrain`` the grid and ranking are
+unchanged and only the ``border`` section is added.
+
 Land-derived values stay EXPERIMENTAL: the Land Designer goldens are unrecoverable
 (HAR-2026-11-30-X014-LAND-GOLDENS, CLOSED_UNRECOVERABLE).
 
@@ -32,6 +36,7 @@ CLI:  python -m tools.approx.enemy_force --tag <TAG> --enemy <TAG> --date <YYYY.
           [--division-limit N] [--max-support N] [--tank-roles light] [--tank-limit N]
           [--research-targets ID ...] [--assume-technologies ID ...] [--attacker mine|enemy]
           [--engine expected|stochastic] [--runs N] [--seed N] [--start 1936.1.1] [--format json|text|markdown]
+          [--border [--divisions-per-border-province N]]
           [--air-naval] [--enemy-allocation JSON] [--air-limit N] [--ship-limit N] [--max-hulls N] [--dlc NAME ...]
 """
 from __future__ import annotations
@@ -40,6 +45,7 @@ import argparse
 import json
 import sys
 
+from tools.approx import province_map as pm
 from tools.approx.clausewitz import open_pinned
 from tools.approx.tech_index import CLASSIFICATION, tagged
 
@@ -106,13 +112,16 @@ def accepted_candidates(cands, top, techs, dlcs, land, sim, adapter, label):
     return kept, rejected
 
 
-def rank(grid, mine_ids):
-    """Rows {template_id, worst, mean, cells} sorted by worst desc, mean desc, template_id."""
+def rank(grid, mine_ids, weights=None):
+    """Rows {template_id, worst, mean, cells} sorted by worst desc, mean desc, template_id. ``weights``
+    ({terrain: weight}, X075) turns the mean into a terrain-weighted mean; without it the mean is unweighted."""
     out = []
     for tid in mine_ids:
-        scores = [c["score"]["value"] for c in grid if c["mine"] == tid]
-        out.append({"template_id": tid, "worst_case": min(scores), "mean": sum(scores) / len(scores),
-                    "cells": len(scores)})
+        cells = [c for c in grid if c["mine"] == tid]
+        scores = [c["score"]["value"] for c in cells]
+        mean = (sum(weights[c["terrain"]] * c["score"]["value"] for c in cells)
+                / sum(weights[c["terrain"]] for c in cells)) if weights else sum(scores) / len(scores)
+        out.append({"template_id": tid, "worst_case": min(scores), "mean": mean, "cells": len(scores)})
     out.sort(key=lambda r: (-r["worst_case"], -r["mean"], r["template_id"]))
     return out
 
@@ -121,7 +130,7 @@ def build_report(zf, tag, enemy, date, terrains=None, top=None, division_roles=N
                  division_limit=None, max_support=None, tank_roles=None, tank_limit=None, targets=(), assume=(),
                  attacker=None, engine=None, runs=None, seed=None, start="1936.1.1", combat=None, land=None,
                  pool=None, enemy_model=None, dlcs_declared=None, air_naval=False, enemy_allocation=None,
-                 air_naval_bounds=None):
+                 air_naval_bounds=None, border=False, divisions_per_border_province=None):
     from tools.approx import ai_enemy
     from tools.approx import enemy_air_naval as ean
     from tools.approx import division_matchup as dm
@@ -130,6 +139,7 @@ def build_report(zf, tag, enemy, date, terrains=None, top=None, division_roles=N
     from tools.approx.war_triggers import TAG_RE, known_tags
 
     p = dict(DEFAULTS)
+    terrains_given = terrains is not None
     for k, v in (("terrains", terrains), ("top", top), ("division_roles", division_roles), ("width", width),
                  ("division_limit", division_limit), ("max_support", max_support), ("tank_roles", tank_roles),
                  ("tank_limit", tank_limit), ("attacker", attacker), ("engine", engine), ("runs", runs),
@@ -170,6 +180,29 @@ def build_report(zf, tag, enemy, date, terrains=None, top=None, division_roles=N
             raise EnemyForceError(f"{name} {t!r} is not a country tag in common/country_tags")
     if tag == enemy:
         raise EnemyForceError("--enemy must differ from --tag")
+    border_sec, weights = None, None
+    if divisions_per_border_province is not None and not border:
+        raise EnemyForceError("--divisions-per-border-province needs --border")
+    if border:  # X075: cheap map stage first; the user's explicit --terrain always wins
+        from tools.approx import border_front as bf
+        try:
+            border_sec = bf.section(zf, tag, enemy, date, rule=divisions_per_border_province)
+        except (bf.BorderFrontError, pm.ProvinceMapError) as exc:
+            raise EnemyForceError(f"--border: {exc}") from exc
+        if terrains_given:
+            border_sec["terrain_weights_applied"] = tagged(False, "APPROXIMATED",
+                                                           "--terrain given: the grid keeps your terrains")
+        elif border_sec["terrain_weights"]["value"]:
+            weights = border_sec["terrain_weights"]["value"]
+            terrains = sorted(weights)
+            p["terrains"] = terrains
+            border_sec["terrain_weights_applied"] = tagged(True, "APPROXIMATED",
+                                                           "grid terrains are the border terrains; the ranking mean "
+                                                           "is weighted by them")
+        else:
+            border_sec["terrain_weights_applied"] = tagged(False, "APPROXIMATED",
+                                                           "no border terrain weights: the grid keeps the default "
+                                                           "terrain")
     land = land or _land()
     sim, adapter, creport = combat or dm._combat()
     for t in terrains:
@@ -219,7 +252,7 @@ def build_report(zf, tag, enemy, date, terrains=None, top=None, division_roles=N
                              "summary": tagged(view, "APPROXIMATED", dm.SIM_NOTE + "; re-expressed from your side"),
                              "score": tagged(cell_score(view, p["engine"]), "APPROXIMATED", SCORE_NOTE)})
     grid.sort(key=lambda c: (c["mine"], c["enemy"], c["terrain"]))
-    ranking = rank(grid, sorted(c["template_id"] for c in sides["mine"]["candidates"]))
+    ranking = rank(grid, sorted(c["template_id"] for c in sides["mine"]["candidates"]), weights)
 
     def side_out(s, note):
         return {"tag": s["tag"],
@@ -245,7 +278,8 @@ def build_report(zf, tag, enemy, date, terrains=None, top=None, division_roles=N
         "enemy_estimate": side_out(sides["enemy"], ENEMY_NOTE),
         "grid": grid,
         "ranking": tagged(ranking, "APPROXIMATED",
-                          "order: worst-case cell score desc, mean cell score desc, template_id; " + SCORE_NOTE),
+                          "order: worst-case cell score desc, mean cell score desc, template_id; " + SCORE_NOTE
+                          + ("; mean weighted by the border terrain weights (X075)" if weights else "")),
         "sources": {**creport, "designer": land[1]["bundle"]},
         "land_status": LAND_STATUS,
         "unresolved": [tagged(u, "UNRESOLVED") for u in dm.UNRESOLVED_ALWAYS] + [
@@ -254,6 +288,8 @@ def build_report(zf, tag, enemy, date, terrains=None, top=None, division_roles=N
                    "UNRESOLVED"),
         ],
     }
+    if border_sec is not None:
+        report["border"] = border_sec
     if ai is not None:
         report["enemy_model"] = "ai-files"
         report["enemy_estimate"] = side_out(sides["enemy"], ai_enemy.NOTE)
@@ -311,6 +347,10 @@ def render_text(rep, markdown=False):
               for r in est["rejected_templates"]["value"]]
         L += [f"{b}AI design preference {g['role']}: {g['group']} priority {g['priority_factor']} ({g['source']})"
               for g in est["equipment_preferences"]["value"]]
+    if "border" in rep:
+        from tools.approx import border_front
+        L += [f"{b}border: {x}" for x in border_front.lines(rep["border"])]
+        L.append(f"{b}border terrain weights applied to the grid: {rep['border']['terrain_weights_applied']['value']}")
     for r in rep["ranking"]["value"]:
         L.append(f"{b}rank: {r['template_id']} worst={r['worst_case']:+.3f} mean={r['mean']:+.3f} "
                  f"({r['cells']} cells) [APPROXIMATED]")
@@ -356,6 +396,11 @@ def main(argv=None):
     ap.add_argument("--air-limit", type=int, default=None, help="air designs generated per line (default 100)")
     ap.add_argument("--ship-limit", type=int, default=None, help="ship designs generated per hull (default 50)")
     ap.add_argument("--max-hulls", type=int, default=None, help="newest hulls searched per class (default 1)")
+    ap.add_argument("--border", action="store_true",
+                    help="add the border with the enemy; without --terrain its terrain mix becomes the grid terrains "
+                         "and weights the ranking mean (X075)")
+    ap.add_argument("--divisions-per-border-province", type=float, default=None,
+                    help="with --border: divisions per land province on your side of the border (default 1)")
     ap.add_argument("--format", choices=("json", "text", "markdown"), default="json")
     ap.add_argument("--zip", default=None)
     a = ap.parse_args(argv)
@@ -373,6 +418,9 @@ def main(argv=None):
                            enemy_model=a.enemy_model, air_naval=a.air_naval, enemy_allocation=a.enemy_allocation,
                            air_naval_bounds={"air_limit": a.air_limit, "ship_limit": a.ship_limit,
                                              "max_hulls": a.max_hulls})
+            if coalition.is_list(a.enemy) and (a.border or a.divisions_per_border_province is not None):
+                raise EnemyForceError("--border supports a single --enemy tag")
+            options.update(border=a.border, divisions_per_border_province=a.divisions_per_border_province)
             if coalition.is_list(a.enemy):
                 rep = coalition.enemy_force_report(zf, a.tag, a.enemy, a.date, a.dlc, **options)
             else:

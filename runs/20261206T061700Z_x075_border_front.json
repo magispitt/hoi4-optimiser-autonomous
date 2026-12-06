@@ -1,0 +1,62 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-06T06:05:10Z",
+ "run_finished_at": "2026-12-06T06:17:00Z",
+ "starting_commit": "c5e79ec5c4ca2c79385b1553ccf67f30e0a851d6",
+ "precommit_head": "c5e79ec5c4ca2c79385b1553ccf67f30e0a851d6",
+ "topic": "X075: border with the enemy (shared land provinces, terrain mix, frontage) for enemy_force and force_for_date",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261206T061700Z_x075_border_front.json",
+  "tools/approx/README.md",
+  "tools/approx/border_front.py",
+  "tools/approx/enemy_force.py",
+  "tools/approx/force_for_date.py",
+  "tools/approx/save_start.py",
+  "tools/approx/tests/test_border_front.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_border_front (15 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_enemy_force, test_force_for_date, test_coalition, test_save_lines, test_plan_progress (42 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_front_door, test_examples, test_ci_workflow, test_save_start, test_province_map (100 passed); python3 -m tools.approx.examples --check (EXAMPLES_OK)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "remaining test files, smoke and acceptance jobs of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "c5e79ec5c4ca2c79385b1553ccf67f30e0a851d6",
+  "status": "PASS",
+  "details": "HOI4 repository validation 47598572388 and HOI4 approximation tools 47598572376 success."
+ },
+ "evidence_used": [
+  "pinned HOI4 1.19.2 zip (read-only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then the queue task at the new cursor (X077).",
+ "notes": "Interpretations: border = land provinces of the two owners joined by a bitmap pixel contact (adjacencies.csv not counted); terrain weights are equal-weight shares over simulator terrains, others listed; with --terrain given the enemy_force report is unchanged apart from the added border section (regression compares JSON); frontage rule default 1 division per border province on your side is a named APPROXIMATED planning parameter; save ownership added as save_start.state_owners (not part of section()); --border with several enemies or a sweep fails closed. The ROM/HUN hand check is an automated independent re-read (regex over history/states, definition.csv, byte search in the raw bitmap).",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZVwnJmTAoPr8dtGnYHG",
+  "scheduled_for": "2026-12-06T06:00:00Z",
+  "started_at": "2026-12-06T06:05:10Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-06/session_015GHZVwnJmTAoPr8dtGnYHG.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-06/session_015GHZVwnJmTAoPr8dtGnYHG.end.json"
+ }
+}

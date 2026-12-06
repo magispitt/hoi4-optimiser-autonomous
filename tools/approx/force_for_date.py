@@ -357,6 +357,38 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
     return out
 
 
+def border_section(zf, tag, enemy, war_date, save_start=None, rule=None):
+    """X075: the land border with ``enemy``. Ownership comes from the save's states block when ``save_start`` has
+    one (APPROXIMATED, at the save date), otherwise from the state history files at the war date."""
+    from tools.approx import border_front as bf
+    from tools.approx import province_map as pm
+    from tools.approx.war_triggers import known_tags
+    enemy = str(enemy).strip().upper()
+    if enemy not in known_tags(zf):
+        raise ForceForDateError(f"--enemy {enemy!r} is not a country tag in common/country_tags")
+    if enemy == tag:
+        raise ForceForDateError("--border needs an --enemy different from --tag")
+    owners = note = None
+    extra = []
+    if save_start is not None:
+        saved = save_start["state_owners"]
+        if saved["value"]:
+            owners = {int(k): v for k, v in saved["value"].items()}
+            note = f"save states block owners ({save_start['save']}, save date {save_start['date']})"
+            if save_start["date"] != war_date:
+                extra.append(tagged(f"ownership is the save's at {save_start['date']}; changes up to the war date "
+                                    f"{war_date} are not followed", "UNRESOLVED"))
+        else:
+            extra.append(tagged(f"save ownership unavailable ({saved['note']}); history files at the war date are "
+                                "used instead", "APPROXIMATED", "fallback to history files"))
+    try:
+        sec = bf.section(zf, tag, enemy, war_date, owners=owners, ownership_note=note, rule=rule)
+    except (bf.BorderFrontError, pm.ProvinceMapError) as exc:
+        raise ForceForDateError(f"--border: {exc}") from exc
+    sec["unresolved"] += extra
+    return sec
+
+
 def ai_enemy_estimate(zf, enemy, war_date, params, targets, assume, dlcs):
     """X066: the enemy's land templates, design preferences and start divisions from the AI files."""
     from tools.approx import ai_enemy
@@ -534,6 +566,9 @@ def _lines(rep):
             L += [(head, f"UNRESOLVED {u['value']}") for u in e["unresolved"]]
         for e in (e["per_enemy"].values() if "per_enemy" in e else [e]):
             _enemy_lines(L, head, e)
+    if "border" in rep:
+        from tools.approx import border_front
+        L += [("Border with the enemy (PLANNING_APPROXIMATION)", x) for x in border_front.lines(rep["border"])]
     for u in rep["unresolved"]:
         L.append(("Unresolved (aggregated)", f"[{', '.join(u['sections'])}] {_short(u['value'])}"))
     return L
@@ -646,6 +681,10 @@ def main(argv=None):
                          "AI files at the war date (X066)")
     ap.add_argument("--dlc", nargs="*", default=None,
                     help="with ai-files: DLC set for the enemy start divisions (names, 'none' or 'all')")
+    ap.add_argument("--border", action="store_true",
+                    help="add the land border with --enemy: provinces, terrain mix and divisions to cover it (X075)")
+    ap.add_argument("--divisions-per-border-province", type=float, default=None,
+                    help="with --border: divisions per land province on your side of the border (default 1)")
     a = ap.parse_args(argv)
     from tools.approx import coalition, war_date_sweep as wds
     from tools.approx.designer_bridge import DesignerBridgeError
@@ -660,6 +699,11 @@ def main(argv=None):
             raise ForceForDateError("--enemy-model ai-files needs --enemy and a single war date")
         if model != "ai-files" and a.dlc is not None:
             raise ForceForDateError("--dlc needs --enemy-model ai-files")
+        if a.divisions_per_border_province is not None and not a.border:
+            raise ForceForDateError("--divisions-per-border-province needs --border")
+        if a.border and (not a.enemy or coalition.is_list(a.enemy) or a.war_date_sweep is not None
+                         or a.sweep_every is not None):
+            raise ForceForDateError("--border needs one --enemy tag and a single war date")
         alloc = json.loads(a.allocation) if a.allocation else None
         save = sst.from_args(a)
         uobj = load_objective(a.objective_file) if a.objective_file else None
@@ -692,6 +736,9 @@ def main(argv=None):
                 else:
                     war_date, auto = resolve_war_date(zf, a.tag, a.war_date, enemies[0], save)
                 rep = build_report(zf, a.tag, war_date, war_date_auto=auto, **kwargs)
+                if a.border:
+                    rep["border"] = border_section(zf, rep["tag"], enemies[0], rep["war_date"]["value"], save,
+                                                   a.divisions_per_border_province)
                 if model == "ai-files":
                     per = {e: ai_enemy_estimate(zf, e, war_date, rep["parameters"]["value"], a.research_targets,
                                                 a.assume_technologies, a.dlc) for e in enemies}

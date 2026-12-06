@@ -126,6 +126,37 @@ def read_states(melted, tag):
         f"{len(owned)} owned states in the save states block")
 
 
+def read_owners(melted):
+    """({state id: owner tag}, note) from the save's top-level states block (APPROXIMATED; see STATES_READER).
+
+    Only states with a numeric id and a readable ``owner`` are returned; the others are counted in the note, never
+    assigned to anyone. ``({}, note)`` when the save has no usable states block."""
+    text = _states_text(melted)
+    if text is None:
+        return {}, "the save has no top-level states block"
+    parsed = parse_text(text)
+    block, errors = parsed if isinstance(parsed, tuple) else (parsed, [])
+    if errors:
+        raise SaveStartError(f"save states block not parsable: {errors[:3]}")
+    top = next((e for e in block if e["key"] == "states" and isinstance(e["value"], list)), None)
+    if top is None:
+        return {}, "the save states block is empty or malformed"
+    owners, skipped = {}, 0
+    for st in top["value"]:
+        if st["key"] is None or not isinstance(st["value"], list):
+            continue
+        owner = _scalar(st["value"], "owner")
+        try:
+            sid = int(st["key"])
+        except (TypeError, ValueError):
+            sid = None
+        if owner is None or sid is None:
+            skipped += 1
+            continue
+        owners[sid] = owner
+    return owners, f"{len(owners)} states with an owner in the save states block ({skipped} without a readable id or owner)"
+
+
 def factory_gap(info, tag):
     """Why factory totals cannot be summed from ``read_states`` info, or None."""
     if not info["owned"]:
@@ -167,6 +198,7 @@ def load_save_start(save, tag, decoder=None):
         raise SaveStartError(f"{exc.code}: {exc}") from exc
     tag = summ["tag"]
     counts, note = read_state_factories(melted, tag)
+    owners, owners_note = read_owners(melted)
     fallbacks = []
     if counts is None:
         factories = tagged(None, "UNRESOLVED", note)
@@ -179,6 +211,8 @@ def load_save_start(save, tag, decoder=None):
         "date": save_date(summ["date"]["value"]),
         "date_tagged": tagged(save_date(summ["date"]["value"]), "SOURCE_DERIVED", "save header"),
         "factories": factories,
+        "state_owners": tagged(owners, "APPROXIMATED", f"{owners_note}; {STATES_READER}") if owners
+        else tagged(None, "UNRESOLVED", owners_note),
         "technologies": summ["researched_technologies"],
         "ideas_and_laws": summ["ideas_and_laws"],
         "research_slots": summ["research_slots"],
