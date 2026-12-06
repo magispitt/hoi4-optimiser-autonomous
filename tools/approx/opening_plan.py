@@ -133,11 +133,14 @@ def _research_section(zf, tag, targets, slots, rewards=None):
 
 def build_opening_plan(zf, tag, goal, research_targets=(), policy=None, tree=None, slots=None,
                        cp_per_factory=None, consumer_goods=None, apply_rewards=True, target_laws=(), slot_cap=True,
-                       decisions=()):
+                       decisions=(), war_date=None):
     tag = tag.strip().upper()
     if not goal:
         raise OpeningPlanError("--goal is required (focus id or branch:<ideology>)")
-    policy = policy or parse_policy("civ-first-until", "1937.1.1")
+    auto = policy == "auto"  # X082: choose the switch date for the war date
+    if war_date is not None and not auto:
+        raise OpeningPlanError("--war-date is only used with --construction-policy auto")
+    policy = None if auto else (policy or parse_policy("civ-first-until", "1937.1.1"))
     focus, u_focus = _focus_section(zf, tag, goal, tree)
     rewards = None
     try:
@@ -152,8 +155,32 @@ def build_opening_plan(zf, tag, goal, research_targets=(), policy=None, tree=Non
         if target_laws:
             laws = law_section(zf, tag, list(target_laws), focus if apply_rewards else None, START, END,
                                extra_pp=decision_rewards.pp_rows(selection))
-        cons = build_plan(zf, tag, MONTHS, policy, START, cp_per_factory, consumer_goods, rewards=effects,
-                          law_changes=laws["changes"] if laws else None, slot_cap=slot_cap)
+        def _build(pol):
+            return build_plan(zf, tag, MONTHS, pol, START, cp_per_factory, consumer_goods, rewards=effects,
+                              law_changes=laws["changes"] if laws else None, slot_cap=slot_cap)
+        switch = None
+        if auto:
+            from tools.approx import switch_optimiser as so
+            wd = war_date or END
+            try:
+                late = date_to_day(wd) > date_to_day(END)
+            except ScheduleError as exc:
+                raise OpeningPlanError(str(exc)) from exc
+            if late:
+                raise OpeningPlanError(f"--war-date {wd} is after the plan period end {END}")
+            cache = {}
+
+            def build_pol(pl):
+                if tuple(pl) not in cache:
+                    cache[tuple(pl)] = _build(parse_policy(pl[0], pl[1] if len(pl) > 1 else None))
+                return cache[tuple(pl)]
+            try:
+                switch, best = so.optimise(START, wd, build=build_pol)
+            except so.SwitchError as exc:
+                raise OpeningPlanError(str(exc)) from exc
+            cons = build_pol(best)
+        else:
+            cons = _build(policy)
     except PlanError as exc:
         raise OpeningPlanError(f"construction: {exc}") from exc
     except law_path.LawPathError as exc:
@@ -164,6 +191,7 @@ def build_opening_plan(zf, tag, goal, research_targets=(), policy=None, tree=Non
                     "final": cons["final"], "slots_exhausted_on": cons["slots_exhausted_on"],
                     "simplifications": cons["simplifications"],
                     **({"state_slots": cons["state_slots"]} if "state_slots" in cons else {}),
+                    **({"switch_optimisation": switch} if switch is not None else {}),
                     **({"focus_reward_log": cons["focus_reward_log"]} if rewards else {}),
                     **({"law_changes": cons["law_changes"]} if "law_changes" in cons else {})}
     unresolved = ([dict(u, track="focus") for u in u_focus] + [dict(u, track="research") for u in u_research]
@@ -244,6 +272,10 @@ def render_markdown(rep):
                  + (f" {m['free_shared_slots']} |" if capped else ""))
     if capped and c["slots_exhausted_on"]:
         L += ["", f"Construction stalls for lack of shared slots from {c['slots_exhausted_on']}."]
+    if "switch_optimisation" in c:
+        from tools.approx import switch_optimiser
+        L += ["", "## Switch-date optimisation", ""] + [f"- {x.strip()}" for x in
+                                                         switch_optimiser.text_lines(c["switch_optimisation"])]
     if "focus_rewards" in rep:
         fr = rep["focus_rewards"]
         L += ["", f"## Focus rewards ({rep['classification']})", ""]
@@ -280,6 +312,9 @@ def render_text(rep):
                  f"{rep['research']['lower']['completion_date']} / {rep['research']['upper']['completion_date']}")
     last = c["monthly"]["value"][-1]
     L.append(f"  factories at {last['date']}: civ {last['civilian_factories']}, mil {last['military_factories']}")
+    if "switch_optimisation" in c:
+        from tools.approx import switch_optimiser
+        L += switch_optimiser.text_lines(c["switch_optimisation"])
     if "focus_rewards" in rep:
         L += [f"  focus reward {x}" for x in focus_apply.lines(rep["focus_rewards"])]
     if "decision_rewards" in rep:
@@ -298,6 +333,9 @@ def main(argv=None):
     ap.add_argument("--tree", default=None)
     ap.add_argument("--research-targets", nargs="*", default=[])
     ap.add_argument("--construction-policy", nargs="+", default=["civ-first-until", "1937.1.1"])
+    ap.add_argument("--war-date", default=None,
+                    help="with --construction-policy auto: war date the switch date is optimised for (default "
+                         f"{END})")
     ap.add_argument("--slots", type=int, default=None)
     ap.add_argument("--cp-per-factory", type=float, default=None)
     ap.add_argument("--consumer-goods", type=float, default=None)
@@ -313,12 +351,18 @@ def main(argv=None):
     try:
         if len(a.construction_policy) > 2:
             raise OpeningPlanError(f"too many construction policy arguments: {a.construction_policy}")
-        policy = parse_policy(a.construction_policy[0],
-                              a.construction_policy[1] if len(a.construction_policy) > 1 else None)
+        if a.construction_policy[0] == "auto":
+            if len(a.construction_policy) > 1:
+                raise OpeningPlanError("--construction-policy auto takes no further arguments")
+            policy = "auto"
+        else:
+            policy = parse_policy(a.construction_policy[0],
+                                  a.construction_policy[1] if len(a.construction_policy) > 1 else None)
         with open_pinned(a.zip) as zf:
             rep = build_opening_plan(zf, a.tag, a.goal, a.research_targets, policy, a.tree, a.slots,
                                      a.cp_per_factory, a.consumer_goods, not a.no_focus_rewards,
-                                     a.target_law, slot_cap=not a.no_slot_cap, decisions=a.decisions)
+                                     a.target_law, slot_cap=not a.no_slot_cap, decisions=a.decisions,
+                                     war_date=a.war_date)
     except (OpeningPlanError, PlanError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2

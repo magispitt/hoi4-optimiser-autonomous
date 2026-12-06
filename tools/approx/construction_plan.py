@@ -740,6 +740,9 @@ def render_text(rep):
     if "save_start" in rep:
         from tools.approx.save_start import text_lines
         L += text_lines(rep["save_start"])
+    if "switch_optimisation" in rep:
+        from tools.approx import switch_optimiser
+        L += switch_optimiser.text_lines(rep["switch_optimisation"])
     return "\n".join(L)
 
 
@@ -762,6 +765,10 @@ def render_markdown(rep):
         L += ["", "## Save start and fallbacks", ""] + [f"- {x.strip()}" for x in
                                                          __import__("tools.approx.save_start", fromlist=["x"])
                                                          .text_lines(rep["save_start"])]
+    if "switch_optimisation" in rep:
+        from tools.approx import switch_optimiser
+        L += ["", "## Switch-date optimisation", ""] + [f"- {x.strip()}" for x in
+                                                         switch_optimiser.text_lines(rep["switch_optimisation"])]
     return "\n".join(L)
 
 
@@ -773,9 +780,14 @@ def add_slot_cap_arg(ap):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Factory build-order simulation (PLANNING_APPROXIMATION)")
     ap.add_argument("--tag", required=True)
-    ap.add_argument("--months", type=int, required=True)
-    ap.add_argument("--policy", nargs="+", required=True,
-                    metavar="POLICY", help="civ-first-until <date> | mil-only | split <ratio>")
+    ap.add_argument("--months", type=int, default=None, help="required unless --optimise-switch")
+    ap.add_argument("--policy", nargs="+", default=None,
+                    metavar="POLICY", help="civ-first-until <date> | mil-only | split <ratio> (required unless "
+                                           "--optimise-switch)")
+    ap.add_argument("--optimise-switch", action="store_true",
+                    help="choose the civ-first-until switch date (or mil-only) that maximises military-factory-days "
+                         "up to --war-date (X082); replaces --policy and --months")
+    ap.add_argument("--war-date", default=None, help="with --optimise-switch: the war date (YYYY.M.D)")
     ap.add_argument("--start", default="1936.1.1")
     ap.add_argument("--cp-per-factory", type=float, default=None)
     ap.add_argument("--consumer-goods", type=float, default=None)
@@ -789,12 +801,40 @@ def main(argv=None):
     a = ap.parse_args(argv)
     try:
         save = sst.from_args(a, "start", "1936.1.1")
-        if len(a.policy) > 2:
-            raise PlanError(f"too many policy arguments: {a.policy}")
-        policy = parse_policy(a.policy[0], a.policy[1] if len(a.policy) > 1 else None)
-        with open_pinned(a.zip) as zf:
-            rep = build_plan(zf, a.tag, a.months, policy, a.start, a.cp_per_factory, a.consumer_goods,
-                             a.construction_speed_bonus, save, slot_cap=not a.no_slot_cap)
+        if a.optimise_switch:
+            from tools.approx import switch_optimiser as so
+            if not a.war_date:
+                raise PlanError("--optimise-switch needs --war-date")
+            if a.policy is not None or a.months is not None:
+                raise PlanError("--optimise-switch replaces --policy and --months; do not pass them")
+            first = save["date"] if save is not None else a.start
+            try:
+                months = so.months_to_cover(first, a.war_date)
+                with open_pinned(a.zip) as zf:
+                    cache = {}
+
+                    def build(pol):
+                        key = tuple(pol)
+                        if key not in cache:
+                            cache[key] = build_plan(zf, a.tag, months, parse_policy(pol[0], pol[1] if len(pol) > 1 else None),
+                                                    a.start, a.cp_per_factory, a.consumer_goods,
+                                                    a.construction_speed_bonus, save, slot_cap=not a.no_slot_cap)
+                        return cache[key]
+                    sec, best = so.optimise(first, a.war_date, build=build)
+                    rep = dict(build(best), switch_optimisation=sec)
+            except so.SwitchError as exc:
+                raise PlanError(str(exc)) from exc
+        else:
+            if a.policy is None or a.months is None:
+                raise PlanError("--policy and --months are required (or use --optimise-switch --war-date)")
+            if a.war_date:
+                raise PlanError("--war-date is only used with --optimise-switch")
+            if len(a.policy) > 2:
+                raise PlanError(f"too many policy arguments: {a.policy}")
+            policy = parse_policy(a.policy[0], a.policy[1] if len(a.policy) > 1 else None)
+            with open_pinned(a.zip) as zf:
+                rep = build_plan(zf, a.tag, a.months, policy, a.start, a.cp_per_factory, a.consumer_goods,
+                                 a.construction_speed_bonus, save, slot_cap=not a.no_slot_cap)
     except (PlanError, sst.SaveStartError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2

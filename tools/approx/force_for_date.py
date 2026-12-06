@@ -238,13 +238,41 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                 raise ForceForDateError(str(exc)) from exc
         law_changes = laws["changes"] if laws else None
         # 1. construction
-        policy = cp.parse_policy(p["construction_policy"][0],
-                                 p["construction_policy"][1] if len(p["construction_policy"]) > 1 else None)
+        auto = p["construction_policy"][0] == "auto"  # X082
         months = _months_between(start, war_date)
         if months < 1:
             raise ForceForDateError(f"--war-date {war_date} is less than one month after the start {start}")
+        switch = None
+        objective_scored = auto and allocation is None and user_objective is not None
+        if auto:
+            from tools.approx import switch_optimiser as so
+            if len(p["construction_policy"]) > 1:
+                raise ForceForDateError("--construction-policy auto takes no further arguments")
+            if objective_scored:  # scored after the land stage supplies the production candidates (step 6)
+                policy = cp.parse_policy("mil-only")
+            else:
+                cache = {}
+
+                def _build_pol(pl):
+                    if tuple(pl) not in cache:
+                        cache[tuple(pl)] = cp.build_plan(
+                            zf, tag, so.months_to_cover(start, war_date),
+                            cp.parse_policy(pl[0], pl[1] if len(pl) > 1 else None), start, save_start=save_start,
+                            rewards=effects, law_changes=law_changes, slot_cap=slot_cap)
+                    return cache[tuple(pl)]
+                try:
+                    switch, best = so.optimise(start, war_date, build=_build_pol)
+                except so.SwitchError as exc:
+                    raise ForceForDateError(str(exc)) from exc
+                p["construction_policy"] = best
+                policy = cp.parse_policy(best[0], best[1] if len(best) > 1 else None)
+        else:
+            policy = cp.parse_policy(p["construction_policy"][0],
+                                     p["construction_policy"][1] if len(p["construction_policy"]) > 1 else None)
         sec["construction"] = cp.build_plan(zf, tag, months, policy, start, save_start=save_start, rewards=effects,
                                             law_changes=law_changes, slot_cap=slot_cap)
+        if switch is not None:
+            sec["construction"]["switch_optimisation"] = switch
         # 2. technologies at the war date
         fill_idle = None if fill_idle == "none" else fill_idle
         sec["technologies"] = tech_report(zf, tag, war_date, list(targets), start, save_start=save_start,
@@ -295,6 +323,26 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
             cand_note = tagged({"role": role, "template_id": tpls[0]["template_id"], "candidates": cands},
                                "APPROXIMATED", "candidates are the equipment of the top-ranked template of the first "
                                                "division role; weights 1 per unit unless the objective is ic")
+        if objective_scored:  # X082: score each switch candidate by the X043 objective of its production plan
+            def _score(pl):
+                r = pp.build_report(zf, tag, war_date, None, pl, None, None, search, rewards=effects,
+                                    law_changes=law_changes, save_start=save_start, slot_cap=slot_cap)
+                try:
+                    return r["search"]["value"]["pools"]["military"]["best"]["objective"]
+                except KeyError as exc:
+                    raise ForceForDateError("no military production objective value to score the switch "
+                                            "candidates") from exc
+            try:
+                switch, best = so.optimise(start, war_date, score_fn=_score, score_text=(
+                    "X043 objective of the candidate's production plan (military pool, best allocation found on "
+                    "the grid); inherits construction_plan's CONTRADICTED speed status"))
+            except so.SwitchError as exc:
+                raise ForceForDateError(str(exc)) from exc
+            p["construction_policy"] = best
+            policy = cp.parse_policy(best[0], best[1] if len(best) > 1 else None)
+            sec["construction"] = cp.build_plan(zf, tag, months, policy, start, save_start=save_start,
+                                                rewards=effects, law_changes=law_changes, slot_cap=slot_cap)
+            sec["construction"]["switch_optimisation"] = switch
         sec["production"] = pp.build_report(zf, tag, war_date, alloc, p["construction_policy"], None, None, search,
                                               rewards=effects, law_changes=law_changes, save_start=save_start,
                                               slot_cap=slot_cap)

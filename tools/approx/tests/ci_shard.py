@@ -62,6 +62,7 @@ WEIGHTS = {
     "test_research_speed.py": 3,
     "test_resource_trade.py": 10,
     "test_resources.py": 8,
+    "test_switch_optimiser.py": 160,
     "test_save_lines.py": 20,
     "test_save_start.py": 13,
     "test_ship_designs.py": 12,

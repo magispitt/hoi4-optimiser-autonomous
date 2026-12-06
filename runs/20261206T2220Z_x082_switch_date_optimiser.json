@@ -1,0 +1,46 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-06T22:05:10Z",
+ "run_finished_at": "2026-12-06T22:20:00Z",
+ "starting_commit": "c6f9d8c8ee21871c1a368811c7139e1fb47500f1",
+ "precommit_head": "c6f9d8c8ee21871c1a368811c7139e1fb47500f1",
+ "topic": "X082: civilian-to-military switch date optimiser",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261206T2220Z_x082_switch_date_optimiser.json",
+  "tools/approx/README.md",
+  "tools/approx/construction_plan.py",
+  "tools/approx/force_for_date.py",
+  "tools/approx/opening_plan.py",
+  "tools/approx/switch_optimiser.py",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_switch_optimiser.py"
+ ],
+ "tests": [
+  {"name": "pytest test_switch_optimiser (20 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "pytest test_front_door, test_ci_workflow, test_examples, test_construction_plan, test_opening_plan (109 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "pytest test_force_for_date, test_campaign_plan (18 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "default construction_plan and opening_plan json outputs byte-compared with the starting HEAD (identical)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "remaining test files, smoke and acceptance jobs of the approximation-tools workflow", "status": "NOT_RUN", "environment": "local Claude Code checkout (Python 3.13)"}
+ ],
+ "ci_observation": {
+  "checked_head": "c6f9d8c8ee21871c1a368811c7139e1fb47500f1",
+  "status": "PASS",
+  "details": "HOI4 repository validation 47683520841 and HOI4 approximation tools 47683521105 both success at the starting HEAD."
+ },
+ "evidence_used": ["pinned HOI4 1.19.2 zip (read-only)"],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then the queue task at the new cursor (X083).",
+ "notes": "New switch_optimiser module ranks mil-only plus civ-first-until on a first-of-month grid (start < D <= war date) by military-factory-days in service up to the war date (earlier switch wins ties). Wired as construction_plan --optimise-switch --war-date, opening_plan --construction-policy auto [--war-date] and force_for_date --construction-policy auto (X043 production objective as score when an objective file is given and the allocation is searched). All output PLANNING_APPROXIMATION, values APPROXIMATED; speed inherits CONTRADICTED status. Grid limited to monthly dates; split policy not searched. Receipt finish time is an estimate written before commit.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "fallback-20261206T220510Z",
+  "scheduled_for": "2026-12-06T22:00:00Z",
+  "started_at": "2026-12-06T22:05:10Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-06/fallback-20261206T220510Z.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-06/fallback-20261206T220510Z.end.json"
+ }
+}
