@@ -1,0 +1,71 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-06T15:10:55Z",
+  "run_finished_at": "2026-12-06T15:16:00Z",
+  "starting_commit": "2415077cdc0f14e133f4f6f0d1bb71aaf96b4848",
+  "precommit_head": "2415077cdc0f14e133f4f6f0d1bb71aaf96b4848",
+  "topic": "Planner option (b): update FEATURE_TIMELINE.md (stale since cursor 103; now cursor 105, actuals for X077 and X079)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "FEATURE_TIMELINE.md",
+    "runs/20261206T151500Z_planner_feature_timeline.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head CI",
+      "status": "PASS",
+      "environment": "GitHub Actions",
+      "details": "Exact SHA 2415077: HOI4 repository validation run 47659469948 success; HOI4 approximation tools run 47659469868 success."
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "CONTROL_PLANE_OK"
+    },
+    {
+      "name": "exact-SHA CI lookup for commits since the previous timeline update",
+      "status": "PASS",
+      "environment": "GitHub REST API",
+      "details": "a82ae1b (X077): repo 47637926021 + approx 47637926080 success. 2415077 (X079): repo 47659469948 + approx 47659469868 success."
+    },
+    {
+      "name": "first-estimate column unchanged for all 139 previously existing task rows; every one of the 139 queue task ids has a row (scripted comparison against HEAD)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "receipt JSON Schema validation against RUN_RECEIPT_SCHEMA.json",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "2415077cdc0f14e133f4f6f0d1bb71aaf96b4848",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "All workflow runs for exact starting HEAD 2415077 completed success (repository validation and approximation tools)."
+  },
+  "evidence_used": [
+    "AUTOMATION_PROVIDER.md: planner order of precedence, timeline rules, read-only review inbox",
+    "AUTONOMOUS_ATOMIC_QUEUE.json: cursor 105 (X080), 139 tasks, A013 last, 33 non-refill tasks before it; no pending_owner_reprioritization or owner_reorder_request",
+    "HUMAN_ACTION_REQUEST.json: HAR-2026-11-30-X014-LAND-GOLDENS is CLOSED_UNRECOVERABLE; no OPEN request blocks the cursor",
+    "automation-telemetry END records 2026-12-06 10:05Z (fallback-20261206T100532Z) and 14:05Z (session_015GHZVMEk5MqB), both PROGRESS_COMMITTED with one task each",
+    "GitHub issue #1 body and comments 7448225131, 7451397085, 7454069950, 7457422549 by owner account 96706608 (advisory)",
+    "tools/approx/border_front.py, enemy_force.py, decision_rewards.py and opening_plan.py at 2415077 (verification of comments 7454069950 and 7457422549)",
+    "git log 5484874..2415077 and exact-SHA workflow runs via GitHub REST"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker executes X080 (cursor 105) at the next worker slot (2026-12-06 18:00Z). A top-up is due at the first planner run that finds fewer than 24 non-refill tasks before A013 (33 remain; expected after X094, ESTIMATE the 2026-12-07 23:00Z planner run); that top-up should consider the five deferred issue #1 findings (body, comments 7448225131, 7451397085, 7454069950, 7457422549).",
+  "notes": "Precedence: no pending_owner_reprioritization or owner_reorder_request; tasks[105]=X080 is not blocked and is not a refill task; 33 non-refill tasks remain before A013 (>= 24), so no top-up; FEATURE_TIMELINE.md was last updated at HEAD 5484874 (cursor 103) and X077, X079 completed since, so option (b) applies. Docs-only commit. First estimates unchanged; actuals recorded only with exact-SHA CI; no tool marked TRUSTED and no milestone marked complete. Estimates: 12 tasks in 9 invocations at the 4-hour cadence = 1.33 per invocation x 6/day = central 8/day, range 12-5/day, from 2026-12-06 18:00Z; low-side risk noted (approximation-tools CI now about 21-30 min per commit; last three invocations did one task each). Review inbox (owner 96706608 only): (1) issue body (wartime owned-vs-controlled capacity), (2) comment 7448225131 (X071 weakest matchup) and (3) comment 7451397085 (X072 line presence vs creation): unchanged, still DEFERRED to the next top-up as recorded in the 07:17Z receipt. (4) comment 7454069950, X075 border terrain direction: verified at 2415077, tools/approx/border_front.py section() tags terrain_mix 'border provinces counted once each (both sides)' and enemy_force --border applies the single terrain_weights to the matchup grid regardless of --attacker; no queued task covers it; substantiated, nonduplicate, DEFERRED to the next top-up (separate friendly/enemy weights, attacker-side selection, plains-vs-mountains fixture, explicit --terrain still wins). (5) comment 7457422549, X077 decision affordability: verified at 2415077, tools/approx/decision_rewards.py pp_rows() emits the decision cost and its add_political_power rewards as rows dated the same completion day, which opening_plan passes to law_path as extra_pp, so same-day netting can hide an up-front shortfall; no queued task covers it; substantiated, nonduplicate, DEFERRED to the next top-up (gross cost and pre-decision balance, 0 PP vs 50 PP fixture, unaffordable flag or explicit what-if). The notes are advisory, not owner reprioritization or audit evidence; no write to the issue.",
+  "automation_execution": {
+    "automation_id": "trig_01WSGzeErnP3qAhNzpWovbt7",
+    "run_id": "session_015GHZVwrCB7VipHb11G22xt",
+    "scheduled_for": "2026-12-06T15:00:00Z",
+    "started_at": "2026-12-06T15:10:55Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-06/session_015GHZVwrCB7VipHb11G22xt.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-06/session_015GHZVwrCB7VipHb11G22xt.end.json"
+  }
+}
