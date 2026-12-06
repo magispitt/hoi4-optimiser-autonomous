@@ -16,7 +16,7 @@ README = HERE / "README.md"
 
 # Every approximation tool with a command line. A regression compares this tuple with the modules that define `main`.
 TOOLS = (
-    "acceptance", "air_designs", "air_matchup", "air_stat_check", "branch_compare", "conflict_dates", "construction_check", "construction_plan",
+    "acceptance", "air_designs", "air_matchup", "air_stat_check", "branch_compare", "campaign_plan", "conflict_dates", "construction_check", "construction_plan",
     "construction_table", "country_start", "country_start_check", "decision_rewards", "design_techs", "designer_bridge", "division_designs", "division_eval",
     "division_matchup", "enemy_force", "examples", "focus_branch", "focus_check", "focus_index", "focus_path", "focus_rewards", "force_for_date",
     "generalization_smoke",

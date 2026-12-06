@@ -1,0 +1,56 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-06T18:05:21Z",
+ "run_finished_at": "2026-12-06T18:12:00Z",
+ "starting_commit": "bbd1a2b55ac1fc5b1bc4fc71e713dfad22f55db1",
+ "precommit_head": "bbd1a2b55ac1fc5b1bc4fc71e713dfad22f55db1",
+ "topic": "X080: sequential-war campaign plan (campaign_plan)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261206T1810Z_x080_campaign_plan.json",
+  "tools/approx/README.md",
+  "tools/approx/__main__.py",
+  "tools/approx/campaign_plan.py",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_campaign_plan.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_campaign_plan (11 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_front_door, test_ci_workflow, test_examples (83 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "remaining test files, smoke and acceptance jobs of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "bbd1a2b55ac1fc5b1bc4fc71e713dfad22f55db1",
+  "status": "PASS",
+  "details": "HOI4 repository validation success at the starting HEAD (47665615839); the approximation-tools workflow is path-filtered and NOT_APPLICABLE for this docs-only planner commit."
+ },
+ "evidence_used": [
+  "pinned HOI4 1.19.2 zip (read-only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then the queue task at the new cursor (X082).",
+ "notes": "Stage 1 is the direct force_for_date run; a one-war campaign prints through force_for_date's own renderers (byte-equal regression, json and markdown). Later stages start from a synthetic save start built from the previous stage: final civilian/military factories, held technologies, produced whole units as stockpile. Carry without losses, line restart, 1936 ideas/laws and dockyards are named APPROXIMATED; combat losses, territory, captured resources, occupation and between-war focus/decision/law changes are UNRESOLVED. Enemy is recorded, not modelled. Registered in the front door and README trust table; test file added to CI shard weights. receipt finish time is an estimate written before commit.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZVsvTbrQ1Vjn7AHLKsMLz",
+  "scheduled_for": "2026-12-06T18:00:00Z",
+  "started_at": "2026-12-06T18:05:21Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-06/session_015GHZVsvTbrQ1Vjn7AHLKsMLz.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-06/session_015GHZVsvTbrQ1Vjn7AHLKsMLz.end.json"
+ }
+}
