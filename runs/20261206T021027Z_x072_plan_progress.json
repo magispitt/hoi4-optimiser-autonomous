@@ -1,0 +1,60 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-06T02:05:08Z",
+ "run_finished_at": "2026-12-06T02:10:27Z",
+ "starting_commit": "3b9bfe620f799b4813abb0c9d6da579945a74395",
+ "precommit_head": "3b9bfe620f799b4813abb0c9d6da579945a74395",
+ "topic": "X072: plan-versus-save playalong progress tracker",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261206T021027Z_x072_plan_progress.json",
+  "tools/approx/README.md",
+  "tools/approx/__main__.py",
+  "tools/approx/plan_progress.py",
+  "tools/approx/tests/test_plan_progress.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_plan_progress (5 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_front_door, test_examples, test_playalong, test_save_start, test_save_summary, test_save_lines, test_ci_workflow (113 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python3 -m tools.approx.examples --check (EXAMPLES_OK)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "remaining test files, smoke and acceptance jobs of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "3b9bfe620f799b4813abb0c9d6da579945a74395",
+  "status": "PASS",
+  "details": "HOI4 repository validation success (only workflow run for this SHA; others path-filtered)."
+ },
+ "evidence_used": [
+  "pinned HOI4 1.19.2 zip (read-only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then the queue task at the new cursor (X074).",
+ "notes": "Interpretations: factory actions stay UNRESOLVED because the certified parser does not read factories; the separate factory ahead/behind summary uses the save_start states-block reader (APPROXIMATED) and needs the full force_for_date JSON report for the start counts. Undated observable actions not observed are UNRESOLVED. An action dated on the save date and not observed is DUE.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZVyXAFTBPDQ6de3WHus",
+  "scheduled_for": "2026-12-06T02:00:00Z",
+  "started_at": "2026-12-06T02:05:08Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-06/session_015GHZVyXAFTBPDQ6de3WHus.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-06/session_015GHZVyXAFTBPDQ6de3WHus.end.json"
+ }
+}
