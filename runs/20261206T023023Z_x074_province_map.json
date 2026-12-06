@@ -1,0 +1,60 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-06T02:05:08Z",
+ "run_finished_at": "2026-12-06T02:30:23Z",
+ "starting_commit": "3b9bfe620f799b4813abb0c9d6da579945a74395",
+ "precommit_head": "37fd0055a8f977965f08715c2434ad06504556fe",
+ "topic": "X074: province adjacency and terrain index from the map files",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261206T023023Z_x074_province_map.json",
+  "tools/approx/README.md",
+  "tools/approx/__main__.py",
+  "tools/approx/province_map.py",
+  "tools/approx/tests/test_province_map.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_province_map (11 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_front_door, test_examples, test_ci_workflow, test_cache, test_country_start (117 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python3 -m tools.approx.examples --check (EXAMPLES_OK); province_map --state 1 manual run",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "remaining test files, smoke and acceptance jobs of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "37fd0055a8f977965f08715c2434ad06504556fe",
+  "status": "PASS",
+  "details": "HOI4 repository validation 47596839927 and HOI4 approximation tools 47596839931 success."
+ },
+ "evidence_used": [
+  "pinned HOI4 1.19.2 zip (read-only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then the queue task at the new cursor (X075).",
+ "notes": "Interpretations: bitmap left/right edges are not joined (listed UNRESOLVED); adjacencies.csv rows are added beside pixel contacts and never remove them; a province in two states fails closed. The hand check is an automated independent re-read of one province from the files.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZVyXAFTBPDQ6de3WHus",
+  "scheduled_for": "2026-12-06T02:00:00Z",
+  "started_at": "2026-12-06T02:05:08Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-06/session_015GHZVyXAFTBPDQ6de3WHus.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-06/session_015GHZVyXAFTBPDQ6de3WHus.end.json"
+ }
+}
