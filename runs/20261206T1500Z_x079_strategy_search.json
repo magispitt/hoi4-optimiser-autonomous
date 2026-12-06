@@ -1,0 +1,56 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-06T14:05:26Z",
+ "run_finished_at": "2026-12-06T14:12:28Z",
+ "starting_commit": "a82ae1be57ed6fd8f9fcde10c7858274ec481e69",
+ "precommit_head": "a82ae1be57ed6fd8f9fcde10c7858274ec481e69",
+ "topic": "X079: strategy search v0 (bounded search over branch, war date and production split)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261206T1500Z_x079_strategy_search.json",
+  "tools/approx/README.md",
+  "tools/approx/__main__.py",
+  "tools/approx/strategy_search.py",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_strategy_search.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_strategy_search (12 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_front_door, test_ci_workflow, test_examples (82 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "remaining test files, smoke and acceptance jobs of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "a82ae1be57ed6fd8f9fcde10c7858274ec481e69",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools both completed success at the starting HEAD."
+ },
+ "evidence_used": [
+  "pinned HOI4 1.19.2 zip (read-only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then the queue task at the new cursor (X080).",
+ "notes": "Candidates are evaluated with branch_compare._side unchanged, so each candidate equals a direct run (regression: byte-equal for the searched split and for an explicit allocation). Production-split dimension is 'searched' (force_for_date allocation search) plus user --allocations; the enemy-aware split search (X044/X068) is not included in v0 and this is documented. Score is not normalised by war date (documented). Ties on score (ROM communism vs neutrality at 1938.1.1 both 2423) break by earlier date, goal id, split label. Unreachable goals and candidates failing closed (e.g. date not after the start) are listed, never scored as zero. The tool is registered in the front door and the README trust table; test file added to the CI shard weights.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZVMEk5MqB",
+  "scheduled_for": "2026-12-06T14:00:00Z",
+  "started_at": "2026-12-06T14:05:26Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-06/session_015GHZVMEk5MqB.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-06/session_015GHZVMEk5MqB.end.json"
+ }
+}

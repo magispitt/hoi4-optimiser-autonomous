@@ -68,6 +68,7 @@ WEIGHTS = {
     "test_ship_stat_check.py": 1,
     "test_stat_modifiers.py": 8,
     "test_state_slots.py": 5,
+    "test_strategy_search.py": 200,
     "test_tank_combat.py": 120,
     "test_tank_designs.py": 130,
     "test_tech_at_date.py": 8,
