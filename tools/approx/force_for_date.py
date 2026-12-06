@@ -130,7 +130,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                  top=None, tank_limit=None, division_limit=None, max_support=None, air_limit=None,
                  ship_limit=None, max_hulls=None, grid_step=None, save_start=None, war_date_auto=None,
                  design_availability=False, user_objective=None, checklist=False, apply_rewards=True,
-                 target_laws=None, resources=None, slot_cap=True, fill_idle=None):
+                 target_laws=None, resources=None, slot_cap=True, fill_idle=None, decisions=None):
     from tools.approx import air_designs as ad
     from tools.approx import construction_plan as cp
     from tools.approx import land_force_design as lfd
@@ -139,6 +139,9 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
     from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
 
     design_availability = design_availability or checklist  # the checklist dates each design (X045)
+    if decisions and save_start is not None:
+        raise ForceForDateError("--decisions cannot be combined with --save (the save's completed decisions and "
+                                "state are not wired into the reward model)")
     p = dict(DEFAULTS)
     for k, v in (("construction_policy", construction_policy), ("objective", objective),
                  ("division_roles", division_roles), ("tank_roles", tank_roles), ("air_missions", air_missions),
@@ -184,7 +187,14 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
         raise ForceForDateError(f"unknown air mission / ship hull {bad} (UNRESOLVED)")
     sec = {}
     rewards, effects, reward_skips = None, None, []
+    selection = []
     try:
+        if decisions:  # X077: user-selected decisions, applied at user-given dates before the war date
+            from tools.approx import decision_rewards as dr
+            try:
+                selection = dr.select(zf, tag.strip().upper(), decisions, start, war_date)
+            except dr.DecisionError as exc:
+                raise ForceForDateError(f"decisions: {exc}") from exc
         # 0. optional focus route and its unconditional rewards (X050)
         if goal:
             from tools.approx.opening_plan import OpeningPlanError, _focus_section
@@ -206,8 +216,13 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                                      "reasons": ["NOT_COMPLETED_BEFORE_WAR_DATE"], "effect_on_plan": "omitted"}
                                     for s in steps if date_to_day(s["complete"]) >= until]
                     steps = [s for s in steps if date_to_day(s["complete"]) < until]
-                rewards = focus_apply.for_route(zf, tag.strip().upper(), steps, focus["tree"]["value"], start)
+                rewards = focus_apply.for_route(zf, tag.strip().upper(), steps, focus["tree"]["value"], start,
+                                                extra_steps=dr.as_steps(selection) if selection else ())
                 effects = rewards["effects"] if save_start is None else None
+        if selection and rewards is None:  # no focus goal, or --no-focus-rewards
+            from tools.approx import focus_apply
+            rewards = focus_apply.for_route(zf, tag.strip().upper(), [], None, start, extra_steps=dr.as_steps(selection))
+            effects = rewards["effects"]
         # 0b. optional law route (X053): adopted laws feed construction, production and manpower
         laws = None
         if target_laws:
@@ -218,7 +233,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
             from tools.approx.opening_plan import OpeningPlanError, law_section
             try:
                 laws = law_section(zf, tag, list(target_laws), focus if goal and apply_rewards else None, start,
-                                   war_date)
+                                   war_date, extra_pp=dr.pp_rows(selection) if selection else ())
             except (law_path.LawPathError, OpeningPlanError) as exc:
                 raise ForceForDateError(str(exc)) from exc
         law_changes = laws["changes"] if laws else None
@@ -312,11 +327,15 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                 from tools.approx import focus_apply
                 applied_to = [] if effects is None else ["construction", "production"] + (
                     ["technologies", "land", "air", "navy"] if targets else [])
-                sec["focus"]["rewards"] = focus_apply.section(rewards, applied_to, reward_skips, slot_cap=slot_cap)
+                focus_part = {**rewards, **dr.split(rewards)[0]} if selection else rewards
+                sec["focus"]["rewards"] = focus_apply.section(focus_part, applied_to, reward_skips, slot_cap=slot_cap)
                 if sec.get("design_availability") is None and design_availability and effects:
                     f_unres = f_unres + [tagged("design_availability dates do not include focus rewards",
                                                 "UNRESOLVED")]
                     sec["focus"]["unresolved"] = f_unres
+        if selection:
+            dsplit = dr.split(rewards)[1]
+            sec["decisions"] = dr.section(selection, dsplit["applied"], dsplit["skipped"], bool(laws))
         # 8. optional: when each recommended design becomes available (X038)
         if design_availability:
             sec["design_availability"] = design_availability_section(zf, tag, sec, list(targets), list(assume),
@@ -540,6 +559,10 @@ def _lines(rep):
         if "rewards" in f:
             from tools.approx import focus_apply
             L += [("Focus rewards (PLANNING_APPROXIMATION)", x) for x in focus_apply.lines(f["rewards"])]
+    if "decisions" in rep:
+        from tools.approx import decision_rewards
+        L += [("Decision rewards (PLANNING_APPROXIMATION)", x) for x in decision_rewards.lines(rep["decisions"])]
+        L.append(("Decision rewards (PLANNING_APPROXIMATION)", rep["decisions"]["pp_cost_handling"]["value"]))
     if "checklist" in rep:
         from tools.approx import playalong
         L += [("Dated checklist (PLANNING_APPROXIMATION)", f"{d}: {t}") for d, t in playalong.lines(rep["checklist"])]
@@ -650,6 +673,8 @@ def main(argv=None):
     ap.add_argument("--resources", choices=("import", "none"), default=None,
                     help="resource trade mode (production_plan, X055)")
     cp_add_slot_cap_arg(ap)
+    ap.add_argument("--decisions", nargs="+", action="extend", default=[], metavar="ID@DATE",
+                    help="apply these decisions' unconditional rewards on the given dates before the war date (X077)")
     ap.add_argument("--no-focus-rewards", action="store_true",
                     help="with --goal: do not apply focus rewards to the plan")
     ap.add_argument("--objective", choices=("weighted_units", "ic"), default=None)
@@ -720,10 +745,12 @@ def main(argv=None):
                       ship_limit=a.ship_limit, max_hulls=a.max_hulls, grid_step=a.grid_step, save_start=save,
                       design_availability=a.design_availability, user_objective=uobj, checklist=a.checklist,
                       apply_rewards=not a.no_focus_rewards, target_laws=a.target_law, resources=a.resources,
-                      slot_cap=not a.no_slot_cap,
+                      slot_cap=not a.no_slot_cap, decisions=a.decisions or None,
                       **({"fill_idle": a.fill_idle} if a.fill_idle != "none" else {}))
         if dates is not None and a.target_law:
             raise ForceForDateError("--target-law is not supported with a war-date sweep")
+        if dates is not None and a.decisions:
+            raise ForceForDateError("--decisions is not supported with a war-date sweep")
         if dates is not None and a.resources:
             raise ForceForDateError("--resources is not supported with a war-date sweep")
         with open_pinned(a.zip) as zf:

@@ -71,16 +71,27 @@ def empty_rewards():
     return {"extra_slots": [], "buildings": [], "idea_changes": [], "research_slots": [], "tech_bonuses": []}
 
 
-def collect(zf, tag, route_steps, tree_id, start_ideas, owned_states, details=None):
+def collect(zf, tag, route_steps, tree_id, start_ideas, owned_states, details=None, extra_steps=()):
     """``route_steps``: rows with ``id`` and ``complete`` (date). ``start_ideas``: idea ids active at the start.
-    ``owned_states``: state ids owned at the start. Returns {"effects", "applied", "skipped"}."""
+    ``owned_states``: state ids owned at the start. ``extra_steps`` (X077): user-selected decisions as rows with
+    ``id``, ``complete`` and ``rewards`` (X049 extraction); they are merged by date after the focus rows and their
+    result rows carry ``decision: True``. Returns {"effects", "applied", "skipped"}."""
     steps = list(route_steps)
     effects, applied, skipped = empty_rewards(), [], []
-    if not steps:
+    if not steps and not extra_steps:
         return {"effects": effects, "applied": applied, "skipped": skipped}
-    ids = [s["id"] for s in steps]
-    rep = focus_rewards(build_index(zf, keep_raw=True), zf, tag, focus_ids=ids, tree_id=tree_id)
-    rewards = {f["focus"]: f["rewards"] for f in rep["focuses"]}
+    rewards = {}
+    if steps:
+        ids = [s["id"] for s in steps]
+        rep = focus_rewards(build_index(zf, keep_raw=True), zf, tag, focus_ids=ids, tree_id=tree_id)
+        rewards = {f["focus"]: f["rewards"] for f in rep["focuses"]}
+    if extra_steps:
+        decision_ids = {x["id"] for x in extra_steps}
+        rewards.update({x["id"]: x["rewards"] for x in extra_steps})
+        steps = sorted(steps + [{"id": x["id"], "complete": x["complete"]} for x in extra_steps],
+                       key=lambda x: date_to_day(x["complete"]))  # stable: focus rows before same-day decisions
+    else:
+        decision_ids = set()
     details = load_idea_details(zf) if details is None else details
     active = set(start_ideas)
     expiries = []  # (day, idea id)
@@ -109,6 +120,8 @@ def collect(zf, tag, route_steps, tree_id, start_ideas, owned_states, details=No
         expire(day)
         for r in rewards[step["id"]]:
             base = {"focus": step["id"], "date": date, "kind": r["kind"], "source": f"{r['file']}:{r['line']}"}
+            if step["id"] in decision_ids:
+                base["decision"] = True
             v = r["values"]
             if r["status"] != "SOURCE_DERIVED":
                 skipped.append(row(base, {"reasons": r["reasons"], "values": v,
@@ -196,12 +209,13 @@ def collect(zf, tag, route_steps, tree_id, start_ideas, owned_states, details=No
     return {"effects": effects, "applied": applied, "skipped": skipped}
 
 
-def for_route(zf, tag, route_steps, tree_id, start="1936.1.1"):
+def for_route(zf, tag, route_steps, tree_id, start="1936.1.1", extra_steps=()):
     """``collect`` with start ideas/laws and owned states read from country history at ``start``."""
     from tools.approx.construction_table import build_table
     from tools.approx.tech_path import start_ideas
     owned = {s["state"] for s in build_table(zf, tag, start)["states"]}
-    return collect(zf, tag, route_steps, tree_id, [i for i, _ in start_ideas(zf, tag, start)], owned)
+    return collect(zf, tag, route_steps, tree_id, [i for i, _ in start_ideas(zf, tag, start)], owned,
+                   extra_steps=extra_steps)
 
 
 SLOT_MODEL_PLACEMENT = (

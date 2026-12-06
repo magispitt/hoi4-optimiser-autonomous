@@ -17,6 +17,7 @@ A tool is `TRUSTED` only when it has been checked against a real reference, has 
 | `focus_index` | EXPERIMENTAL | none yet | Tree selection is lexical; `available` / `bypass` / `allow_branch` and weights are not evaluated. |
 | `focus_path` / `focus_check` | EXPERIMENTAL (fix 2/3 done) | `focus_check` (X059): base days of every indexed focus, and route totals of the checked focuses, equal `cost` x `NFocus.FOCUS_POINT_DAYS` re-read from source; the frozen UK snapshot's current-focus progress lies within its duration (a bound only). No focus duration or completion date is observed. | Greedy OR-group choice (on base days); peace/war FOCUS_PROGRESS defines applied (both 1 in the pinned files, read as progress per day, APPROXIMATED); no focus-speed modifier key found (X087), so none applied; scripted focus-cost reductions (`reduce_focus_completion_cost`) not applied; conditions UNRESOLVED; the save's progress unit is undocumented (read as days, APPROXIMATED); completion dates NOT_COMPARABLE. |
 | `focus_rewards` | EXPERIMENTAL | none yet | Lexical extraction of selected effect kinds only; conditional, random, scoped and scripted effects UNRESOLVED; focus `available`/`bypass` and events not evaluated. |
+| `decision_rewards` | EXPERIMENTAL | none yet | Lexical reach by tag (allowed/visible/available text, id prefix); conditions never evaluated; only user-selected decisions (`--decisions ID@DATE`) are applied, and only their unconditional `complete_effect` rewards; non-literal costs UNRESOLVED; re-enable timers and duration not applied; PP cost deducted only from the X053 pool (`--target-law`). |
 | `focus_branch` | EXPERIMENTAL | none yet | Ideology effects matched lexically; conditional and scripted effects not followed. |
 | `country_start` | EXPERIMENTAL | `country_start_check` (X052; fix 2/3 done, X078): no field comparable with the repository fixture (NO_REFERENCE), by default or with `--dlc all`. | By default `if` / DLC blocks and country-scope blocks are not applied; `--dlc` / `--game-rule` evaluate only DLC and declared game-rule limits (other limits UNRESOLVED), and country-scope blocks in country history stay unapplied; default laws APPROXIMATED; transfers by effects not followed. Not checked against any real save: the fixture is dated 1936.5.1 and has no states block, so owned states and factories have no reference (the X092 states-block reading is exercised only on synthetic test saves). |
 | `country_start_check` | EXPERIMENTAL | itself a check; PASS / CONTRADICTION paths exercised only on synthetic test saves | Compares only at a 1936.1.1 save; owned states, factories and dockyards need a save states block (read by an APPROXIMATED reader, tested only on synthetic saves) and are otherwise NOT_COMPARABLE; the save lists laws and ideas together and may omit default laws. |
@@ -129,6 +130,21 @@ Tree selection is lexical only. A tree is a candidate for a tag when its `countr
 Malformed or unparseable files are reported in `malformed_files`, never silently skipped. In 1.19.2, `TSR_lingguang_incident_joint_branch.txt` has an extra closing brace.
 
 Tokenising reuses `working/v090/source_provenance/source_semantic_candidates.py` by import, unmodified. `clausewitz.py` protects quoted strings and builds the nested structure.
+
+## Decision rewards (`decision_rewards.py`, X077)
+
+```
+python -m tools.approx.decision_rewards --tag ENG --decision ENG_operation_valentine
+python -m tools.approx.decision_rewards --tag BUL --format json          # every decision lexically reachable by BUL
+python -m tools.approx.opening_plan --tag BUL --goal branch:communism --decisions SOME_DECISION@1936.6.1
+python -m tools.approx.force_for_date --tag BUL --war-date 1938.1.1 --decisions SOME_DECISION@1936.6.1 --target-law low_economic_mobilisation
+```
+
+Reads `common/decisions` read-only from the pinned zip. For each decision it lists the cost as written (`cost`, `command_power_cost`, custom cost keys), `days_remove`, `days_re_enable`, the text of `allowed` / `visible` / `available` (UNRESOLVED, never evaluated) and the planning effects of `complete_effect` and `remove_effect` using the X049 extraction, each traced to file and line. A non-literal cost (a script variable) is `UNRESOLVED`, never zero.
+
+Reach is lexical only: the tag is named in `allowed` / `visible` / `available` (outside `NOT`), or the id starts with `<TAG>_`, or no tag is named and the id has no other all-capitals prefix (`UNRESTRICTED_LEXICAL`, a wide net that includes generic and debug decisions). Events and scripted effects are not followed.
+
+`--decisions ID@DATE` (opening_plan and force_for_date; not with `--save` or a war-date sweep) applies a decision the user selected, once, at the start of that day. Only unconditional (SOURCE_DERIVED) `complete_effect` rewards are applied, with the same limits as focus rewards (instant factories in start-owned states, shared slots, research slots, tech bonuses, supported idea modifiers); everything else is listed as skipped with reasons. `remove_effect` is never applied. The political-power `cost` (and any unconditional `add_political_power`) is added to the X053 PP pool when `--target-law` is given, even if the pool is smaller than the cost; without a pool the cost is only reported. Decisions are never chosen automatically; without `--decisions` the output is unchanged. The regressions use real decisions for costs and effects; the application path uses one clearly labelled synthetic decision, because no real decision has an unconditional factory reward in a start-owned state.
 
 ## Focus rewards (`focus_rewards.py`, X049)
 

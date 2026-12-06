@@ -1,0 +1,64 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-06T10:05:32Z",
+ "run_finished_at": "2026-12-06T10:21:00Z",
+ "starting_commit": "eab77d9f358cad140ba67fc6aae4a0c81e8acf8f",
+ "precommit_head": "eab77d9f358cad140ba67fc6aae4a0c81e8acf8f",
+ "topic": "X077: decision costs and planning rewards (decision_rewards) with opt-in --decisions application in opening_plan and force_for_date",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  ".github/workflows/approx-tools.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261206T102100Z_x077_decision_rewards.json",
+  "tools/approx/README.md",
+  "tools/approx/__main__.py",
+  "tools/approx/decision_rewards.py",
+  "tools/approx/focus_apply.py",
+  "tools/approx/force_for_date.py",
+  "tools/approx/opening_plan.py",
+  "tools/approx/tests/test_decision_rewards.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_decision_rewards (12 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_focus_apply, test_opening_plan, test_law_path, test_force_for_date (37 passed before the front-door list update)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_front_door, test_ci_workflow (69 passed); test_examples, test_cache, test_acceptance (40 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "remaining test files, other smoke and acceptance jobs of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "eab77d9f358cad140ba67fc6aae4a0c81e8acf8f",
+  "status": "PASS",
+  "details": "HOI4 repository validation 47621800592 success; approximation tools workflow path-filtered at that commit (planner docs-only)."
+ },
+ "evidence_used": [
+  "pinned HOI4 1.19.2 zip (read-only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then the queue task at the new cursor (X079).",
+ "notes": "Interpretations: reach is lexical (tag in allowed/visible/available outside NOT, id prefix, else UNRESTRICTED_LEXICAL unless the id has another all-capitals 2-5 character prefix); the UNRESTRICTED class is a deliberately wide net. Decisions apply once at the start of the user-given day; days_re_enable/days_remove are reported, not enforced; cost is deducted from the X053 PP pool even if the pool is smaller (no pool without --target-law: reported only). No real decision has an unconditional factory reward in a start-owned state, so the application regressions use one explicitly labelled SYNTHETIC decision injected by monkeypatch; real decisions are used for the cost/effect source re-read (ENG_operation_valentine; rename_guapore_to_rondonia_decision for BUL and ROM) and for the STATE_NOT_OWNED_AT_START skip. focus_apply.collect gained an optional extra_steps argument; without it behaviour is unchanged (opening_plan JSON byte-equal with and without decisions=() and force_for_date JSON equal). --decisions fails closed with --save and with a war-date sweep.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "fallback-20261206T100532Z",
+  "scheduled_for": "2026-12-06T10:00:00Z",
+  "started_at": "2026-12-06T10:05:32Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-06/fallback-20261206T100532Z.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-06/fallback-20261206T100532Z.end.json"
+ }
+}
