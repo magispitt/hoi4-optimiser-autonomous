@@ -1,0 +1,71 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-06T07:10:58Z",
+  "run_finished_at": "2026-12-06T07:18:00Z",
+  "starting_commit": "5484874a8543ff133da14bc11fb27af1e4eb643a",
+  "precommit_head": "5484874a8543ff133da14bc11fb27af1e4eb643a",
+  "topic": "Planner option (b): update FEATURE_TIMELINE.md (stale since cursor 100; now cursor 103, actuals for X072, X074 and X075)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "FEATURE_TIMELINE.md",
+    "runs/20261206T071700Z_planner_feature_timeline.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head CI",
+      "status": "PASS",
+      "environment": "GitHub Actions",
+      "details": "Exact SHA 5484874: HOI4 repository validation run 47617063832 success; HOI4 approximation tools run 47617063833 success."
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "CONTROL_PLANE_OK"
+    },
+    {
+      "name": "exact-SHA CI lookup for commits since the previous timeline update",
+      "status": "PASS",
+      "environment": "GitHub REST API",
+      "details": "37fd005 (X072): repo 47596839927 + approx 47596839931 success. c5e79ec (X074): repo 47598572388 + approx 47598572376 success. 5484874 (X075): repo 47617063832 + approx 47617063833 success."
+    },
+    {
+      "name": "first-estimate column unchanged for all 139 previously existing task rows; every one of the 139 queue task ids has a row (scripted comparison against HEAD)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "receipt JSON Schema validation against RUN_RECEIPT_SCHEMA.json",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "5484874a8543ff133da14bc11fb27af1e4eb643a",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "All workflow runs for exact starting HEAD 5484874 completed success (repository validation and approximation tools)."
+  },
+  "evidence_used": [
+    "AUTOMATION_PROVIDER.md: planner order of precedence, timeline rules, read-only review inbox",
+    "AUTONOMOUS_ATOMIC_QUEUE.json: cursor 103 (X077), 139 tasks, A013 last, 35 non-refill tasks before it; no pending_owner_reprioritization or owner_reorder_request",
+    "HUMAN_ACTION_REQUEST.json: no OPEN request blocks the cursor",
+    "automation-telemetry END records 2026-12-06 02:05Z and 06:05Z (both PROGRESS_COMMITTED; 2 and 1 tasks)",
+    "GitHub issue #1 body and comments 7448225131, 7451397085 by owner account 96706608 (advisory)",
+    "tools/approx/coalition.py and tools/approx/plan_progress.py at 5484874 (verification of the issue #1 comments)",
+    "git log 50ebb15..5484874 and exact-SHA workflow runs via GitHub REST"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker executes X077 (cursor 103) at the next worker slot (2026-12-06 10:00Z). A top-up is due at the first planner run that finds fewer than 24 non-refill tasks before A013 (35 remain; expected after X094, ESTIMATE the 2026-12-07 23:00Z planner run); that top-up should consider the three deferred issue #1 findings (body, comments 7448225131 and 7451397085).",
+  "notes": "Precedence: no pending_owner_reprioritization or owner_reorder_request; tasks[103]=X077 is not blocked and is not a refill task; 35 non-refill tasks remain before A013 (>= 24), so no top-up; FEATURE_TIMELINE.md was last updated at HEAD 50ebb15 (cursor 100) and X072, X074, X075 completed since, so option (b) applies. Docs-only commit. First estimates unchanged; actuals recorded only with exact-SHA CI; no tool marked TRUSTED and no milestone marked complete. Estimates: 10 tasks in 7 invocations at the 4-hour cadence = 1.43 per invocation x 6/day = central 8/day, range 12-5/day, from 2026-12-06 10:00Z. Review inbox (owner 96706608 only): (1) issue body, wartime owned-vs-controlled factory capacity on 26cac77: still DEFERRED to the next top-up (as in the 2026-12-05 23:11Z receipt). (2) comment 7448225131, X071 coalition weakest matchup: verified at 5484874, tools/approx/coalition.py CombinedScorer.score returns the enemy-division-weighted mean of per-enemy scores, with no per-enemy or worst-matchup exposure of the chosen allocation; no queued task covers it (R011/R014 do not); substantiated, nonduplicate, DEFERRED to the next top-up as a diagnostic (per-enemy and weakest-matchup report, synthetic (0.9,0.0) vs (0.4,0.4) test, single-enemy path unchanged). (3) comment 7451397085, X072 plan-progress line presence vs creation: verified at 5484874, tools/approx/plan_progress.py builds line_ids from the archetypes of the save's current military production lines and classifies a 'Create a military production line for ...' action DONE when its archetype is present, with no baseline comparison; no queued task covers it; substantiated, nonduplicate, DEFERRED to the next top-up as a task that reports 'present; creation not verified' for single-save matches. The notes are advisory, not owner reprioritization or audit evidence; no write to the issue.",
+  "automation_execution": {
+    "automation_id": "trig_01WSGzeErnP3qAhNzpWovbt7",
+    "run_id": "session_015GHZVyvCLusRV1CKn8Do5v",
+    "scheduled_for": "2026-12-06T07:00:00Z",
+    "started_at": "2026-12-06T07:10:58Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-06/session_015GHZVyvCLusRV1CKn8Do5v.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-06/session_015GHZVyvCLusRV1CKn8Do5v.end.json"
+  }
+}
