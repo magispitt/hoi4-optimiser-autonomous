@@ -52,8 +52,7 @@ from tools.approx.tech_schedule import ScheduleError, date_to_day
 SCHEMA = "force_for_date/1"
 START = "1936.1.1"
 README = Path(__file__).resolve().parent / "README.md"
-STAGES = ("construction", "technologies", "land", "air", "navy", "production", "focus", "design_availability",
-          "training")
+STAGES = ("construction", "technologies", "land", "air", "navy", "production", "focus", "design_availability")
 # stage -> (source tool, README trust-table row key)
 STAGE_TOOLS = {
     "construction": ("construction_plan", "construction_plan"),
@@ -418,6 +417,8 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
             continue
         tool, key = STAGE_TOOLS[s]
         stages[s] = {"tool": tool, "trust_status": trust.get(key, "EXPERIMENTAL (no README row)")}
+    if "training" in sec:  # X086: optional, only with --training (not in STAGES, which examples expect in full)
+        stages["training"] = {"tool": "training", "trust_status": trust.get("training", "EXPERIMENTAL (no README row)")}
     out = {
         "schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
         "tag": sec["technologies"]["tag"], "start": start,
