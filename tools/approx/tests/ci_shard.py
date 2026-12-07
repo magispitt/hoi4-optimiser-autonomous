@@ -1,7 +1,7 @@
 """Split the approximation-tool test files into CI shards (X081; a speed aid only).
 
 Every tests/test_*.py file is assigned to exactly one shard, so a new test file runs without editing this module.
-Weights only balance the shards (seconds measured locally on 2026-12-02); a missing or stale weight never drops a file.
+Weights only balance the shards (seconds measured locally on 2026-12-02; force_for_date-heavy files re-estimated from the CI durations of run 47800585540 after M001 made simulated combat the default division objective); a missing or stale weight never drops a file.
 """
 from __future__ import annotations
 
@@ -40,11 +40,11 @@ WEIGHTS = {
     "test_focus_index.py": 1,
     "test_focus_path.py": 1,
     "test_focus_rewards.py": 12,
-    "test_force_for_date.py": 38,
+    "test_force_for_date.py": 300,
     "test_front_door.py": 3,
     "test_generalization_smoke.py": 150,
     "test_land_bridge.py": 48,
-    "test_land_force_design.py": 17,
+    "test_land_force_design.py": 90,
     "test_land_stat_check.py": 2,
     "test_law_path.py": 8,
     "test_law_pp_check.py": 3,
@@ -60,10 +60,12 @@ WEIGHTS = {
     "test_production_plan_search.py": 6,
     "test_production_table.py": 4,
     "test_research_speed.py": 3,
-    "test_resource_trade.py": 10,
+    "test_resource_trade.py": 100,
     "test_resources.py": 8,
     "test_plan_config.py": 50,
-    "test_switch_optimiser.py": 160,
+    "test_border_front.py": 150,
+    "test_plan_progress.py": 70,
+    "test_switch_optimiser.py": 260,
     "test_save_lines.py": 20,
     "test_save_start.py": 13,
     "test_ship_designs.py": 12,

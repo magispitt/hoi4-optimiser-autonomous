@@ -1,0 +1,38 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-07T12:06:21Z",
+ "run_finished_at": "2026-12-07T12:20:00Z",
+ "starting_commit": "fe04cbd5420f33908e9956b8e6320e53678aa457",
+ "precommit_head": "fe04cbd5420f33908e9956b8e6320e53678aa457",
+ "topic": "CI repair for fe04cbd (M001): approximation-tools job timeouts and stale worked examples; cursor not advanced",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  ".github/workflows/approx-tools.yml",
+  "docs/approx_examples/eng_major_democracy.md",
+  "docs/approx_examples/rom_minor_communist_branch.md",
+  "docs/approx_examples/sov_major_non_democracy.md",
+  "tools/approx/tests/ci_shard.py",
+  "runs/20261207T1220Z_ci_repair_m001_timeout_examples.json"
+ ],
+ "tests": [
+  {"name": "python -m tools.approx.examples --check (before regeneration)", "status": "FAIL", "environment": "local Claude Code checkout (Python 3.13)", "details": "EXAMPLES_DIFFER: confirmed the stale-example failure that the cancelled smoke job would have hit"},
+  {"name": "python -m tools.approx.examples --write", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)", "details": "3 examples regenerated with the combat default"},
+  {"name": "pytest test_examples.py test_ci_workflow.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)", "details": "20 passed"},
+  {"name": "full approximation suite", "status": "NOT_RUN", "environment": "local", "details": "left to exact-SHA CI"}
+ ],
+ "ci_observation": {"checked_head": "fe04cbd5420f33908e9956b8e6320e53678aa457", "status": "FAIL", "details": "repository validation success; approximation tools run 47800585540: shards 1 and 3 and smoke cancelled at the 30-minute job timeout (shard 2 passed in 27m48s, 388 tests), approx-tools aggregate failure; the 14 acceptance jobs passed"},
+ "evidence_used": [],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI; if all PASS continue with queue cursor 112 (A018).",
+ "notes": "CI repair, cursor unchanged (112). Cause: M001 made simulated combat the default division objective, so every force_for_date call (24 test files, the smoke steps) costs far more; the tests jobs hit the 30-minute timeout, and the committed worked examples no longer matched a regeneration (the receipt of M001 said they were not regenerated). Repair: (1) timeout-minutes 30 -> 45 for the tests matrix and smoke jobs; (2) ci_shard.py weights re-estimated from run 47800585540 durations for test_force_for_date, test_switch_optimiser, test_resource_trade, test_land_force_design and new entries for test_border_front and test_plan_progress (balanced 953/952/952; weights only balance, estimates not measurements); (3) docs/approx_examples regenerated with the combat default (division stage now shows the combat ranking; production still maximises one equipment, which is M002). No test weakened, no assertion changed. Capability improved: none new; this restores the green CI gate for the M001 capability. Flagship benefits: examples now show the combat-ranked templates. Benchmarks: unchanged. Remaining deficiencies: approximation-tools CI is now roughly 30+ minutes because every force_for_date call simulates combat; a faster combat screen or cached ranking is worth a task; the 25-minute chain wait will not cover it. Receipt finish time is an estimate.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "fallback-20261207T120632Z",
+  "scheduled_for": "2026-12-07T12:05:00Z",
+  "started_at": "2026-12-07T12:06:21Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-07/fallback-20261207T120632Z.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-07/fallback-20261207T120632Z.end.json"
+ }
+}

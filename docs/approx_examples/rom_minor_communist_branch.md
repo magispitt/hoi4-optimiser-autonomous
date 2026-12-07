@@ -24,7 +24,7 @@
 
 ## Recommended designs
 
-- division infantry: [{'anti_air_brigade': 5, 'artillery': 1, 'artillery_brigade': 5}, {'anti_air_brigade': 5, 'artillery_brigade': 5, 'field_guns': 1}] [stats SOURCE_DERIVED]
+- division infantry: [{'artillery': 1, 'artillery_brigade': 4, 'infantry': 4}, {'artillery_brigade': 4, 'infantry': 4}] [stats SOURCE_DERIVED]
 - tank light: none buildable [UNRESOLVED] [stats SOURCE_DERIVED]
 - tank medium: none buildable [UNRESOLVED] [stats SOURCE_DERIVED]
 - air fighter: none buildable [UNRESOLVED]
@@ -32,14 +32,14 @@
 
 ## Production by the war date
 
-- candidates: {"role": "infantry", "template_id": "division-20955bc110d128a2", "candidates": ["anti_air_equipment_1", "artillery_equipment_1"]}
-- anti_air_equipment_1: share 0.0, units 0 [APPROXIMATED]
-- artillery_equipment_1: share 1.0, units 5634 [APPROXIMATED]
+- candidates: {"role": "infantry", "template_id": "division-f19e88fe716322bf", "candidates": ["artillery_equipment_1", "infantry_equipment_1"]}
+- artillery_equipment_1: share 0.0, units 0 [APPROXIMATED]
+- infantry_equipment_1: share 1.0, units 39442 [APPROXIMATED]
 
 ## Design availability
 
-- division infantry division-20955bc110d128a2: from None [UNRESOLVED]; unlock technologies ['gw_artillery', 'interwar_antiair']
-- division infantry division-921b8b8d0e6ec6c1: from None [UNRESOLVED]; unlock technologies ['gw_artillery', 'interwar_antiair']
+- division infantry division-f19e88fe716322bf: from None [UNRESOLVED]; unlock technologies ['gw_artillery', 'infantry_weapons', 'infantry_weapons1']
+- division infantry division-2e4924a2522b1713: from None [UNRESOLVED]; unlock technologies ['gw_artillery', 'infantry_weapons', 'infantry_weapons1']
 
 ## Focus goal
 
@@ -69,7 +69,7 @@
 
 - 1936.1.1: Put all construction capacity into military factories (arms_factory) [APPROXIMATED; construction: EXPERIMENTAL (final after fix 3/3)]
 - 1936.1.1: Start researching infantry_weapons2 in research slot 1 [APPROXIMATED; technologies: EXPERIMENTAL]
-- 1936.1.1: Create a military production line for artillery_equipment_1 [APPROXIMATED; production: EXPERIMENTAL (final after fix 3/3)]
+- 1936.1.1: Create a military production line for infantry_equipment_1 [APPROXIMATED; production: EXPERIMENTAL (final after fix 3/3)]
 - 1936.11.18: Expect an arms_factory to complete [APPROXIMATED; construction: EXPERIMENTAL (final after fix 3/3)]
 - 1936.11.19: Assign the newly completed military factory to the production lines [APPROXIMATED; production: EXPERIMENTAL (final after fix 3/3)]
 - 1937.10.6: Expect an arms_factory to complete [APPROXIMATED; construction: EXPERIMENTAL (final after fix 3/3)]
@@ -79,8 +79,8 @@
 - 1939.7.12: Expect an arms_factory to complete [APPROXIMATED; construction: EXPERIMENTAL (final after fix 3/3)]
 - 1939.7.13: Assign the newly completed military factory to the production lines [APPROXIMATED; production: EXPERIMENTAL (final after fix 3/3)]
 - 1939.9.1: Expected force on the war date (no combat prediction) [APPROXIMATED; production: EXPERIMENTAL (final after fix 3/3)]
-- date UNRESOLVED: Create the division template division-20955bc110d128a2 (infantry) [UNRESOLVED; design_availability: EXPERIMENTAL]
-- date UNRESOLVED: Create the division template division-921b8b8d0e6ec6c1 (infantry) [UNRESOLVED; design_availability: EXPERIMENTAL]
+- date UNRESOLVED: Create the division template division-f19e88fe716322bf (infantry) [UNRESOLVED; design_availability: EXPERIMENTAL]
+- date UNRESOLVED: Create the division template division-2e4924a2522b1713 (infantry) [UNRESOLVED; design_availability: EXPERIMENTAL]
 
 ## Unresolved (aggregated)
 
@@ -100,12 +100,16 @@
 - [land] no buildable armor design on chassis class(es) ['light'] for this technology/DLC set
 - [land] no buildable armor design on chassis class(es) ['medium'] for this technology/DLC set
 - [land] sub-units left out, equipment has no unlocked variant: ["anti_tank_brigade: ['anti_tank_equipment']", "rocket_artillery_brigade: ['rocket_artillery_equipment...
+- [land] combat ranking does not model generals, doctrines and combat tactics; air support and air superiority
+- [land] combat ranking does not model planning, entrenchment, experience, supply, weather, rivers and forts
+- [land] combat ranking does not model strategic movement, speed advantages, breakthroughs on the map, and multi-battle attrition
+- [land] combat ranking does not model manpower, resources, training time and production-efficiency cost of each template (only equipment IC is equalised)
+- [land] combat ranking does not model mixed forces: each side fields one template; enemy composition and AI behaviour
 - [land] [{"value": ["aa_lmg", "bba_early_transport_plane", "early_fighter", "early_transport_plane", "engines_1", "iw_small_airframe"], "status": "UNRESOLVED", "note...
 - [land] the tank designs are not inserted into the armor division templates: modular tank sub-units need a design and are left out of the division candidate pools
 - [land] doctrines, ideas, MIO/design-company bonuses, Army-XP costs and other country stat modifiers are not applied
 - [land] tank designs are ranked by a single stat, not by simulated combat
 - [land, air, navy] conditional (e.g. DLC-gated) start technologies are excluded by tech_at_date; name them with --assume-technologies if wanted
-- [land] division templates are ranked by a single stat, not by simulated combat; no combat-effectiveness claim is made
 - [air] no buildable fighter design for this technology/DLC set
 - [air] MIO, doctrine and other equipment modifiers are not applied
 - [navy] no ship_hull_light hull unlocked by this technology set

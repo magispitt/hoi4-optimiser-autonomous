@@ -22,7 +22,7 @@
 
 ## Recommended designs
 
-- division infantry: [{'anti_air_brigade': 5, 'artillery': 1, 'artillery_brigade': 5}, {'anti_air_brigade': 5, 'artillery_brigade': 5, 'field_guns': 1}] [stats SOURCE_DERIVED]
+- division infantry: [{'artillery': 1, 'artillery_brigade': 4, 'infantry': 4}, {'artillery_brigade': 4, 'infantry': 4, 'military_police': 1}] [stats SOURCE_DERIVED]
 - tank light: none buildable [UNRESOLVED] [stats SOURCE_DERIVED]
 - tank medium: none buildable [UNRESOLVED] [stats SOURCE_DERIVED]
 - air fighter: none buildable [UNRESOLVED]
@@ -30,9 +30,9 @@
 
 ## Production by the war date
 
-- candidates: {"role": "infantry", "template_id": "division-20955bc110d128a2", "candidates": ["anti_air_equipment_1", "artillery_equipment_1"]}
-- anti_air_equipment_1: share 0.0, units 0 [APPROXIMATED]
-- artillery_equipment_1: share 1.0, units 26793 [APPROXIMATED]
+- candidates: {"role": "infantry", "template_id": "division-f19e88fe716322bf", "candidates": ["artillery_equipment_1", "infantry_equipment_1"]}
+- artillery_equipment_1: share 0.0, units 0 [APPROXIMATED]
+- infantry_equipment_1: share 1.0, units 187551 [APPROXIMATED]
 
 ## Unresolved (aggregated)
 
@@ -55,12 +55,16 @@
 - [land] no buildable armor design on chassis class(es) ['light'] for this technology/DLC set
 - [land] no buildable armor design on chassis class(es) ['medium'] for this technology/DLC set
 - [land] sub-units left out, equipment has no unlocked variant: ["anti_tank_brigade: ['anti_tank_equipment']", "rocket_artillery_brigade: ['rocket_artillery_equipment...
+- [land] combat ranking does not model generals, doctrines and combat tactics; air support and air superiority
+- [land] combat ranking does not model planning, entrenchment, experience, supply, weather, rivers and forts
+- [land] combat ranking does not model strategic movement, speed advantages, breakthroughs on the map, and multi-battle attrition
+- [land] combat ranking does not model manpower, resources, training time and production-efficiency cost of each template (only equipment IC is equalised)
+- [land] combat ranking does not model mixed forces: each side fields one template; enemy composition and AI behaviour
 - [land] [{"value": ["aa_cannon_1", "aa_lmg", "air_torpedoe_1", "aircraft_construction", "basic_medium_airframe", "basic_small_airframe", "bba_early_transport_plane",...
 - [land] the tank designs are not inserted into the armor division templates: modular tank sub-units need a design and are left out of the division candidate pools
 - [land] doctrines, ideas, MIO/design-company bonuses, Army-XP costs and other country stat modifiers are not applied
 - [land] tank designs are ranked by a single stat, not by simulated combat
 - [land, air, navy] conditional (e.g. DLC-gated) start technologies are excluded by tech_at_date; name them with --assume-technologies if wanted
-- [land] division templates are ranked by a single stat, not by simulated combat; no combat-effectiveness claim is made
 - [air] no buildable fighter design for this technology/DLC set
 - [air] MIO, doctrine and other equipment modifiers are not applied
 - [navy] no ship_hull_light hull unlocked by this technology set
