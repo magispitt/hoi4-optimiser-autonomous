@@ -33,8 +33,8 @@
 ## Production by the war date
 
 - candidates: {"role": "infantry", "template_id": "division-f19e88fe716322bf", "candidates": ["artillery_equipment_1", "infantry_equipment_1"]}
-- artillery_equipment_1: share 0.0, units 0 [APPROXIMATED]
-- infantry_equipment_1: share 1.0, units 39442 [APPROXIMATED]
+- artillery_equipment_1: share 0.653979239, units 3684 [APPROXIMATED]
+- infantry_equipment_1: share 0.346020761, units 13647 [APPROXIMATED]
 
 ## Design availability
 
@@ -69,6 +69,7 @@
 
 - 1936.1.1: Put all construction capacity into military factories (arms_factory) [APPROXIMATED; construction: EXPERIMENTAL (final after fix 3/3)]
 - 1936.1.1: Start researching infantry_weapons2 in research slot 1 [APPROXIMATED; technologies: EXPERIMENTAL]
+- 1936.1.1: Create a military production line for artillery_equipment_1 [APPROXIMATED; production: EXPERIMENTAL (final after fix 3/3)]
 - 1936.1.1: Create a military production line for infantry_equipment_1 [APPROXIMATED; production: EXPERIMENTAL (final after fix 3/3)]
 - 1936.11.18: Expect an arms_factory to complete [APPROXIMATED; construction: EXPERIMENTAL (final after fix 3/3)]
 - 1936.11.19: Assign the newly completed military factory to the production lines [APPROXIMATED; production: EXPERIMENTAL (final after fix 3/3)]

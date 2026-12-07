@@ -65,7 +65,7 @@ STAGE_TOOLS = {
     "design_availability": ("design_techs", "design_techs"),
     "training": ("training", "training"),
 }
-DEFAULTS = {"construction_policy": ["mil-only"], "objective": "weighted_units", "division_roles": ["infantry"],
+DEFAULTS = {"construction_policy": ["mil-only"], "objective": None, "division_roles": ["infantry"],
             "tank_roles": ["light", "medium"], "air_missions": ["fighter"], "ship_hulls": ["destroyer"],
             "top": 2, "tank_limit": 20, "division_limit": 60, "max_support": 1, "air_limit": 100,
             "ship_limit": 50, "max_hulls": 1, "grid_step": 0.25}
@@ -106,6 +106,17 @@ def template_equipment(template):
     for s in template.get("support_companies", []):
         unit(s.get("unit", {}))
     return ids
+
+
+def template_counts(template, name="recommended template"):
+    """M002: the ``--field`` count template ({'line': {sub_unit: n}, 'support': [...]}) of a DivisionTemplate dict."""
+    line = {}
+    for col in template.get("regiments", []):
+        for b in col.get("battalions", []):
+            sub = b["unit"]["battalion"]
+            line[sub] = line.get(sub, 0) + 1
+    support = [c["unit"]["battalion"] for c in template.get("support_companies", [])]
+    return {"name": name, "line": line, "support": support}
 
 
 def resolve_war_date(zf, tag, war_date, enemy=None, save_start=None):
@@ -174,8 +185,15 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                                     + (" (the save date)" if save_start is not None else ""))
     except ScheduleError as exc:
         raise ForceForDateError(str(exc)) from exc
-    if p["objective"] not in ("weighted_units", "ic"):
-        raise ForceForDateError(f"--objective must be weighted_units or ic, got {p['objective']!r}")
+    # M002: complete fielded divisions are the default production objective; an explicit X043 weighted objective or
+    # a --save continuation keeps the weighted-units search (fieldable does not model them) unless named otherwise
+    explicit_objective = p["objective"] is not None
+    if not explicit_objective:
+        p["objective"] = "weighted_units" if (user_objective is not None or save_start is not None) else "fieldable"
+    if p["objective"] not in ("weighted_units", "ic", "fieldable"):
+        raise ForceForDateError(f"--objective must be fieldable, weighted_units or ic, got {p['objective']!r}")
+    if p["objective"] == "fieldable" and (user_objective is not None or save_start is not None):
+        raise ForceForDateError("--objective fieldable cannot be combined with --objective-file or --save")
     # M001: division templates are ranked by simulated combat unless a single-stat objective is named explicitly
     from tools.approx import division_combat as _dc
     div_obj = division_objective or _dc.OBJECTIVE
@@ -334,6 +352,8 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
             if user_objective is not None:
                 caps = {k: c for k, c in (("military", user_objective.share_cap("military")),) if c is not None}
                 search.update({"share_caps": caps, "user_objective": user_objective.describe()})
+            if p["objective"] == "fieldable":  # M002: score each split by complete divisions of the same template
+                search["fieldable"] = {"template": template_counts(tpls[0]["template"], tpls[0]["template_id"])}
             alloc = None
             cand_note = tagged({"role": role, "template_id": tpls[0]["template_id"], "candidates": cands},
                                "APPROXIMATED", "candidates are the equipment of the top-ranked template of the first "
@@ -764,7 +784,9 @@ def main(argv=None):
                     help="apply these decisions' unconditional rewards on the given dates before the war date (X077)")
     ap.add_argument("--no-focus-rewards", action="store_true",
                     help="with --goal: do not apply focus rewards to the plan")
-    ap.add_argument("--objective", choices=("weighted_units", "ic"), default=None)
+    ap.add_argument("--objective", choices=("fieldable", "weighted_units", "ic"), default=None,
+                    help="production objective (default fieldable, M002: complete equipped divisions of the "
+                         "top template; weighted_units / ic with --objective-file or --save)")
     ap.add_argument("--division-objective", default=None,
                     help="division ranking: simulated combat (default, M001) or an explicit single-stat objective, "
                          "e.g. soft_attack_per_ic (labelled single-stat in the report)")

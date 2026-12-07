@@ -510,6 +510,132 @@ def search_pool_vs_enemy(series, candidates, costs, weights, step, fielded_fn, s
     return evals, len(grid)
 
 
+FIELDABLE_MAX_EVALS = 3000   # M002: refinement stops after this many simulated allocations (printed in the report)
+FIELDABLE_MIN_DELTA_DIVISOR = 16  # M002: the finest share move is grid step / 16 (printed in the report)
+
+
+def fieldable_metrics(ff):
+    """M002: ``(whole divisions fielded, fractional divisions)`` from a ``field_force`` section.
+
+    The fractional value is the smallest available-units / need ratio over the needed archetypes, capped by the
+    manpower limit; it only breaks ties between allocations that field the same whole number of divisions."""
+    per = ff["equipment_limit"]["value"]
+    needed = [e for e in per if e["need_per_division"] > 0]
+    whole = ff["divisions_fielded"]["value"]
+    if whole is None or not needed:
+        raise ProductionPlanError("--optimise fieldable needs a template that needs equipment and a resolved "
+                                  "division count (divisions_fielded is UNRESOLVED)")
+    frac = min((e["produced_units"] + e.get("stockpile_units", 0)) / e["need_per_division"] for e in needed)
+    return whole, min(frac, ff["manpower"]["divisions_supported"]["value"])
+
+
+def fieldable_summary(ff):
+    """M002: binding constraint and unused surplus of the fielded force described by a ``field_force`` section."""
+    per = ff["equipment_limit"]["value"]
+    whole = ff["divisions_fielded"]["value"]
+    eq = ff["divisions_equipped"]["value"]
+    mp = ff["manpower"]["divisions_supported"]["value"]
+    items = []
+    for e in per:
+        need = e["need_per_division"]
+        have = e["produced_units"] + e.get("stockpile_units", 0)
+        items.append({"archetype": e["archetype"], "need_per_division": need, "produced_units": e["produced_units"],
+                      "stockpile_units": e.get("stockpile_units", 0), "units_available": have,
+                      "divisions_worth": None if need <= 0 else round(have / need, 3),
+                      "unused_surplus_units": have - whole * need})
+    if eq is None:
+        raise ProductionPlanError("fieldable summary needs a resolved equipment limit")
+    if eq < mp:
+        kind = "equipment"
+        who = [i["archetype"] for i in items if i["need_per_division"] > 0
+               and math.floor(i["units_available"] / i["need_per_division"] + 1e-9) == eq]
+    elif mp < eq:
+        kind, who = "manpower", []
+    else:
+        kind = "equipment and manpower"
+        who = [i["archetype"] for i in items if i["need_per_division"] > 0
+               and math.floor(i["units_available"] / i["need_per_division"] + 1e-9) == eq]
+    return {"divisions_fielded": whole, "divisions_equipped": eq, "divisions_manned": mp,
+            "binding_constraint": kind, "binding_archetypes": who,
+            "unused_manpower_divisions": mp - whole, "per_archetype": items,
+            "training": "not applied here; use --training (X086) for divisions ready by the war date"}
+
+
+def search_pool_fieldable(series, candidates, costs, weights, step, fielded_fn, share_cap=None, starts=(), **sim):
+    """M002: maximise complete divisions fielded (``fielded_fn(results)`` -> ``field_force`` section).
+
+    Order: whole divisions fielded, then the fractional ratio of ``fieldable_metrics`` (so allocations that field
+    the same whole number are still pushed toward a balanced bill), then the weighted-units objective, then the
+    share vector. A coarse grid (``step``) is followed by deterministic share-move refinement (coordinate descent:
+    move ``delta`` of the factory share between two lines while the key strictly improves; halve ``delta`` down to
+    ``step / 16``) from the best grid point and from each of ``starts``. Returns ``(best, others, stats)`` with
+    ``best``/``others`` items ``(key, alloc, ff)``."""
+    cands = sorted(candidates)
+    grid = grid_allocations(cands, step)
+    if share_cap is not None:
+        grid = [g for g in grid if max(g.values()) <= share_cap + 1e-9]
+        if not grid:
+            raise ProductionPlanError(f"share cap {share_cap} leaves no feasible allocation of {len(candidates)} "
+                                      f"line(s) at grid step {step}")
+    if len(grid) > MAX_GRID_POINTS:
+        raise ProductionPlanError(f"grid has {len(grid)} points > {MAX_GRID_POINTS}; use fewer candidates or a "
+                                  "coarser --grid-step")
+    evals = [0]
+
+    def evaluate(alloc):
+        evals[0] += 1
+        res, _ = simulate_lines(series, alloc, costs, **sim)
+        ff = fielded_fn(res)
+        whole, frac = fieldable_metrics(ff)
+        return ((whole, round(frac, 9), round(objective_value(res, costs, "weighted_units", weights), 9)), alloc, ff)
+
+    def order(e):
+        return (-e[0][0], -e[0][1], -e[0][2], [-e[1][c] for c in cands])
+
+    scored = sorted((evaluate(g) for g in grid), key=order)
+    cap = 1.0 if share_cap is None else share_cap
+
+    def refine(cur):
+        delta, floor_delta = step, step / FIELDABLE_MIN_DELTA_DIVISOR
+        while delta >= floor_delta - 1e-12 and evals[0] < FIELDABLE_MAX_EVALS:
+            best_move = None
+            for i in cands:
+                for j in cands:
+                    if i == j or cur[1][i] < delta - 1e-12 or cur[1][j] + delta > cap + 1e-9:
+                        continue
+                    a = dict(cur[1])
+                    a[i] = round(a[i] - delta, 9)
+                    a[j] = round(a[j] + delta, 9)
+                    e = evaluate(a)
+                    if e[0] > cur[0] and (best_move is None or order(e) < order(best_move)):
+                        best_move = e
+                    if evals[0] >= FIELDABLE_MAX_EVALS:
+                        break
+            if best_move is not None:
+                cur = best_move
+            else:
+                delta /= 2
+        return cur
+
+    seeds = [scored[0]]
+    for st in starts:
+        if st and abs(sum(st.values()) - 1) < 1e-6 and max(st.values()) <= cap + 1e-9:
+            seeds.append(evaluate({c: round(st.get(c, 0.0), 9) for c in cands}))
+    refined = sorted((refine(sd) for sd in seeds), key=order)
+    best = refined[0]
+    others = [e for e in sorted(scored[:3] + seeds + refined[1:], key=order)
+              if e[1] != best[1]]
+    seen, uniq = [], []
+    for e in others:
+        if e[1] not in seen:
+            seen.append(e[1])
+            uniq.append(e)
+    stats = {"grid_points": len(grid), "grid_step": step, "refinement_start_delta": step,
+             "refinement_min_delta": step / FIELDABLE_MIN_DELTA_DIVISOR, "evaluations": evals[0],
+             "max_evaluations": FIELDABLE_MAX_EVALS, "seeds": len(seeds)}
+    return best, uniq, stats
+
+
 def _land_fielded_fn(zf, tag, tpl, rows):
     from tools.approx.manpower_check import ManpowerCheckError, manpower_limit, read_units, template_needs
     try:
@@ -606,9 +732,16 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
             nav_c += domains.naval_keys
         if not mil_c and not nav_c:
             raise ProductionPlanError("--optimise needs --candidates and/or --naval-candidates")
-        if search.get("objective") not in ("weighted_units", "ic", "vs-enemy"):
+        if search.get("objective") not in ("weighted_units", "ic", "vs-enemy", "fieldable"):
             raise ProductionPlanError(f"unknown objective {search.get('objective')!r} (weighted_units | ic | "
-                                      "vs-enemy)")
+                                      "vs-enemy | fieldable)")
+        if search["objective"] == "fieldable":
+            if not mil_c or (search.get("fieldable") or {}).get("template") is None:
+                raise ProductionPlanError("--optimise fieldable needs --candidates and a division template "
+                                          "(CLI: --field TEMPLATE)")
+            if save_start is not None or domains is not None:
+                raise ProductionPlanError("--optimise fieldable cannot be combined with --save or air/naval "
+                                          "domain scoring")
         if search["objective"] == "vs-enemy" and not mil_c:
             raise ProductionPlanError("--optimise vs-enemy needs --candidates (military lines)")
         if search["objective"] == "vs-enemy" and search.get("vs_enemy") is None:
@@ -771,7 +904,44 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
                 pools[name] = {"grid_points": n, "best": vrow(vevals[0]),
                                "alternatives": [vrow(e) for e in vevals[1:1 + top]]}
                 continue
-            pool_obj = "weighted_units" if objective == "vs-enemy" else objective
+            if objective == "fieldable" and name == "military":
+                from tools.approx.manpower_check import ManpowerCheckError, manpower_limit, read_units, template_needs
+                tpl = search["fieldable"]["template"]
+                try:
+                    needs = template_needs(tpl, read_units(zf))
+                    pre = (needs, manpower_limit(zf, tag, needs["manpower"]["value"]))
+                except ManpowerCheckError as exc:
+                    raise ProductionPlanError(str(exc)) from None
+
+                def fielded_fn(res, tpl=tpl, pre=pre):
+                    lines = [{"equipment": e, "units": {"value": None if r["units"] is None
+                                                        else math.floor(r["units"] + 1e-9)}}
+                             for e, r in res.items()]
+                    return field_force(zf, tag, {"lines": lines}, tpl, rows, pre)
+                # balanced start: factory share proportional to the IC each archetype needs per division
+                need_ic = {}
+                for c in cands:
+                    row = rows.get(c)
+                    arch = (c if row["is_archetype"] else row["archetype"]) if row else None
+                    need = needs["equipment"]["value"].get(arch, 0)
+                    if cst.get(c) is not None and need > 0:
+                        need_ic[c] = need * cst[c]
+                starts = []
+                if need_ic and len(need_ic) == len(cands):
+                    tot = sum(need_ic.values())
+                    starts.append({c: v / tot for c, v in need_ic.items()})
+                best_e, others, stats = search_pool_fieldable(ser, cands, cst, weights, step, fielded_fn,
+                                                              share_cap=cap, starts=starts, **sim)
+                best[name] = best_e[1]
+
+                def frow(e):
+                    return {"allocation": e[1], "objective": e[0][0], "fractional_divisions": e[0][1],
+                            "units_objective": e[0][2], "divisions_fielded": e[0][0]}
+                pools[name] = {"grid_points": stats["grid_points"], "refinement": stats, "best": frow(best_e),
+                               "alternatives": [frow(e) for e in others[:top]],
+                               "fieldable": fieldable_summary(best_e[2])}
+                continue
+            pool_obj = "weighted_units" if objective in ("vs-enemy", "fieldable") else objective
             evals, n = search_pool(ser, cands, cst, pool_obj, weights, step, top, share_cap=cap, **sim)
             best[name] = evals[0][1]
             pools[name] = {"grid_points": n,
@@ -1126,6 +1296,20 @@ def render_text(rep):
         L.append(f"  search [APPROXIMATED]: objective {sv['objective']}, grid step {sv['grid_step']}")
         if sv.get("share_caps"):
             L.append(f"    user share caps (X043): {sv['share_caps']}")
+        fz = (sv.get("pools", {}).get("military") or {}).get("fieldable")
+        if fz:
+            rf = sv["pools"]["military"]["refinement"]
+            L.append(f"    fieldable [APPROXIMATED] (M002): {fz['divisions_fielded']} complete division(s) fielded "
+                     f"(equipped {fz['divisions_equipped']}, manned {fz['divisions_manned']}); binding "
+                     f"constraint: {fz['binding_constraint']}"
+                     + (f" ({', '.join(fz['binding_archetypes'])})" if fz["binding_archetypes"] else "")
+                     + f"; unused manpower divisions {fz['unused_manpower_divisions']}")
+            L.append(f"      bounds: grid {rf['grid_points']} points at step {rf['grid_step']}, refinement from "
+                     f"{rf['refinement_start_delta']} down to {rf['refinement_min_delta']}, {rf['evaluations']} of "
+                     f"max {rf['max_evaluations']} allocations simulated")
+            L += [f"      {i['archetype']}: need {i['need_per_division']}/division, available "
+                  f"{i['units_available']} (produced {i['produced_units']} + stockpile {i['stockpile_units']}), "
+                  f"surplus {i['unused_surplus_units']}" for i in fz["per_archetype"]]
         if sv.get("vs_enemy"):
             ve = sv["vs_enemy"]
             L.append(f"    vs-enemy [APPROXIMATED]: {ve['enemy']} on {ve.get('terrain')}, enemy divisions "

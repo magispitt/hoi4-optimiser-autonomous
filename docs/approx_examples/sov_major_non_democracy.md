@@ -31,8 +31,8 @@
 ## Production by the war date
 
 - candidates: {"role": "infantry", "template_id": "division-f19e88fe716322bf", "candidates": ["artillery_equipment_1", "infantry_equipment_1"]}
-- artillery_equipment_1: share 0.0, units 0 [APPROXIMATED]
-- infantry_equipment_1: share 1.0, units 187551 [APPROXIMATED]
+- artillery_equipment_1: share 0.653979239, units 17522 [APPROXIMATED]
+- infantry_equipment_1: share 0.346020761, units 64896 [APPROXIMATED]
 
 ## Unresolved (aggregated)
 
