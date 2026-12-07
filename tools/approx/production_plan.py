@@ -885,11 +885,13 @@ def _carried_rows(carried, days, sim):
 _NOT_COUNTED = "equipment stockpiles at the start, existing divisions and their equipment"
 
 
-def field_force(zf, tag, rep, template_data, rows=None, pre=None):
+def field_force(zf, tag, rep, template_data, rows=None, pre=None, start_dlcs=None):
     """X035: divisions of a count template equipped from the planned production and supported by manpower.
 
     Equipment produced per archetype = sum of whole units of the plan's lines whose equipment is that archetype
-    or one of its variants (``archetype`` field of the compiled equipment rows). Stockpiles are not counted."""
+    or one of its variants (``archetype`` field of the compiled equipment rows). Without ``--save`` the tag's start
+    equipment stockpile (X084, ``start_stockpile``; ``start_dlcs`` is the declared DLC set) is counted unless
+    ``--no-start-stockpile`` was given; a tag with no stockpile entries leaves the section unchanged."""
     from tools.approx.manpower_check import ManpowerCheckError, manpower_limit, read_units, template_needs
     save = rep.get("save_continuation")
     if pre is not None:  # X044: (needs, manpower limit) computed once for a whole search
@@ -922,12 +924,22 @@ def field_force(zf, tag, rep, template_data, rows=None, pre=None):
                 unmatched.append(eid)
                 continue
             stocked[arch] = stocked.get(arch, 0) + math.floor(amount + 1e-9)
+    start_stock = None
+    if save is None:
+        from tools.approx import start_stockpile as ss
+        if ss.enabled():
+            rep_s = ss.cached_report(zf, tag, start_dlcs)
+            if rep_s["entries"] or rep_s["unmapped"] or any(
+                    isinstance(u["value"], dict) and "reason" in u["value"] for u in rep_s["unresolved"]):
+                start_stock = rep_s
+                for arch, units in rep_s["by_archetype"]["value"].items():
+                    stocked[arch] = stocked.get(arch, 0) + units
     per_arch = []
     for arch, need in needs["equipment"]["value"].items():
         have = produced.get(arch, 0)
         entry = {"archetype": arch, "need_per_division": need, "produced_units": have,
                  "divisions": math.floor((have + stocked.get(arch, 0)) / need + 1e-9) if need > 0 else None}
-        if save is not None:
+        if save is not None or start_stock is not None:
             entry["stockpile_units"] = stocked.get(arch, 0)
         per_arch.append(entry)
     limits = [r["divisions"] for r in per_arch if r["divisions"] is not None]
@@ -936,7 +948,11 @@ def field_force(zf, tag, rep, template_data, rows=None, pre=None):
     fielded = min(eq_lim, mp_lim) if eq_lim is not None else None
     binding = None if fielded is None else ("equipment" if eq_lim < mp_lim else
                                             "manpower" if mp_lim < eq_lim else "equipment and manpower")
-    if save is None:
+    if save is None and start_stock is not None:
+        unresolved = [tagged("existing divisions and their equipment", "UNRESOLVED",
+                             "not counted; divisions are from planned production plus the start stockpile (X084)")]
+        unresolved += [u for u in start_stock["unresolved"]]
+    elif save is None:
         unresolved = [tagged(_NOT_COUNTED, "UNRESOLVED", "not counted; divisions are from planned production only")]
     else:
         unresolved = [tagged("existing divisions and their equipment; stockpile use or losses between the save "
@@ -948,16 +964,24 @@ def field_force(zf, tag, rep, template_data, rows=None, pre=None):
                                                           "unresolved units are not matched to template needs"))
     if eq_lim is None:
         unresolved.append(tagged("template needs no equipment", "UNRESOLVED", "equipment limit undefined"))
-    return {"template": needs, "manpower": lim,
+    out = {"template": needs, "manpower": lim,
             "equipment_limit": tagged(per_arch, "APPROXIMATED", "whole planned units (plus the save stockpile "
-                                      "with --save) per archetype / need per division; an archetype neither produced "
-                                      "nor stocked gives 0"),
+                                      "with --save, or the start stockpile of X084) per archetype / need per "
+                                      "division; an archetype neither produced nor stocked gives 0"),
             "divisions_equipped": tagged(eq_lim, "APPROXIMATED" if eq_lim is not None else "UNRESOLVED",
                                          "minimum over needed archetypes"),
             "divisions_manned": lim["divisions_supported"],
             "divisions_fielded": tagged(fielded, "APPROXIMATED" if fielded is not None else "UNRESOLVED",
                                         f"min(equipped, manned); binding: {binding}"),
             "unresolved": unresolved}
+    if start_stock is not None:
+        out["start_stockpile"] = {"files_read": start_stock["files_read"],
+                                  "declared_dlcs": start_stock["declared_dlcs"],
+                                  "by_archetype": start_stock["by_archetype"],
+                                  "entries": [{k: e[k] for k in ("type", "units", "archetype", "source")}
+                                              for e in start_stock["entries"]],
+                                  "rule": tagged(start_stock["simplifications"]["value"][1], "APPROXIMATED")}
+    return out
 
 
 def add_start_oob(field, oob):
@@ -981,8 +1005,9 @@ def add_start_oob(field, oob):
                     "they are counted whatever their template, as if present and combat ready; nothing is deducted "
                     "from planned production or recruitable manpower")]
     extra += [u for u in oob["unresolved"] if not isinstance(u["value"], dict) or "land" in u["value"]["kinds"]]
-    field["unresolved"] = [u for u in field["unresolved"] if u["value"] != _NOT_COUNTED] + [
-        tagged("equipment stockpiles at the start", "UNRESOLVED", "not counted")] + extra
+    stock_note = [] if "start_stockpile" in field else [
+        tagged("equipment stockpiles at the start", "UNRESOLVED", "not counted")]
+    field["unresolved"] = [u for u in field["unresolved"] if u["value"] != _NOT_COUNTED] + stock_note + extra
     return field
 
 
@@ -1220,7 +1245,8 @@ def main(argv=None):
     ap.add_argument("--zip", default=None)
     from tools.approx import save_start as sst
     sst.add_cli(ap)
-    a = ap.parse_args(argv)
+    from tools.approx import start_stockpile
+    a = ap.parse_args(start_stockpile.consume_flag(argv))
     from tools.approx.designer_bridge import DesignerBridgeError
     from tools.approx.division_eval import DivisionEvalError, load_template_arg
     from tools.approx.vs_enemy import VsEnemyError
@@ -1308,7 +1334,7 @@ def main(argv=None):
                     raise ProductionPlanError("--field with unsupplied lines: fielded divisions are UNRESOLVED "
                                               "(use --resources import or change the allocation)")
                 tpl_data = load_template_arg(a.field)
-                rep["field"] = field_force(zf, a.tag, rep, tpl_data)
+                rep["field"] = field_force(zf, a.tag, rep, tpl_data, start_dlcs=a.dlc)
                 if a.count_start_oob:
                     from tools.approx import start_oob
                     rep["field"]["template_composition"] = {"line": dict(tpl_data.get("line", {})),

@@ -1,0 +1,44 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-07T04:05:45Z",
+ "run_finished_at": "2026-12-07T04:20:00Z",
+ "starting_commit": "ecd083e9f2f4cf08206a456301a10add2704417e",
+ "precommit_head": "ecd083e9f2f4cf08206a456301a10add2704417e",
+ "topic": "X084: start stockpiles seed the production and field-a-force plans",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261207T0420Z_x084_start_stockpile.json",
+  "tools/approx/README.md",
+  "tools/approx/__main__.py",
+  "tools/approx/branch_compare.py",
+  "tools/approx/force_for_date.py",
+  "tools/approx/production_plan.py",
+  "tools/approx/start_stockpile.py",
+  "tools/approx/tests/test_start_stockpile.py"
+ ],
+ "tests": [
+  {"name": "pytest test_start_stockpile, test_field_force, test_start_oob, test_vs_enemy, test_save_lines, test_front_door (112 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "pytest test_branch_compare, test_war_date_sweep, test_force_for_date, test_plan_config, test_campaign_plan, test_ci_workflow (73 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "remaining test files, smoke and acceptance jobs of the approximation-tools workflow", "status": "NOT_RUN", "environment": "local Claude Code checkout (Python 3.13)"}
+ ],
+ "ci_observation": {
+  "checked_head": "ecd083e9f2f4cf08206a456301a10add2704417e",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools both succeeded at the starting HEAD."
+ },
+ "evidence_used": [],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then the queue task at the new cursor (X085).",
+ "notes": "New start_stockpile module reads add_equipment_to_stockpile from country history and selected OOB files (DLC branches under a declared set, else UNRESOLVED with condition). production_plan.field_force (and so branch_compare and the sweeps) counts it by default unless --no-start-stockpile; tags with no entries are byte-identical; --save keeps the save stockpile. Interpretation: no history/units file in the pinned data holds a stockpile entry, so the OOB-file scan is implemented but unexercised on real data; the double-counting rule is named (stockpile counted in addition, start-division equipment not deducted). Receipt finish time is an estimate written before commit.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "fallback-20261207T040545Z",
+  "scheduled_for": "2026-12-07T04:05:00Z",
+  "started_at": "2026-12-07T04:05:45Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-07/fallback-20261207T040545Z.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-07/fallback-20261207T040545Z.end.json"
+ }
+}

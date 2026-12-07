@@ -761,7 +761,8 @@ def main(argv=None):
                     help="with --border: divisions per land province on your side of the border (default 1)")
     plan_config.add_cli(ap)
     try:
-        a = plan_config.parse_args(ap, argv)
+        from tools.approx import start_stockpile
+        a = plan_config.parse_args(ap, start_stockpile.consume_flag(argv))
     except plan_config.ConfigError as exc:
         print(plan_config.failure(exc))
         return 2

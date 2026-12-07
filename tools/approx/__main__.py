@@ -21,7 +21,7 @@ TOOLS = (
     "division_matchup", "enemy_force", "examples", "focus_branch", "focus_check", "focus_index", "focus_path", "focus_rewards", "force_for_date",
     "generalization_smoke",
     "land_force_design", "land_stat_check", "law_path", "law_pp_check", "manpower_check", "naval_matchup", "opening_plan", "plan_progress", "production_check",
-    "production_plan", "production_table", "province_map", "resources", "resources_check", "save_summary", "ship_designs", "ship_stat_check", "start_oob", "stat_modifiers", "strategy_search", "tank_designs",
+    "production_plan", "production_table", "province_map", "resources", "resources_check", "save_summary", "ship_designs", "ship_stat_check", "start_oob", "start_stockpile", "stat_modifiers", "strategy_search", "tank_designs",
     "tech_at_date", "tech_check", "tech_index", "tech_path", "war_triggers",
 )
 STATUSES = ("TRUSTED", "EXPERIMENTAL")
