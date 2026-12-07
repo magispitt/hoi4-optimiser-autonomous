@@ -1,0 +1,67 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-07T20:05:59Z",
+ "run_finished_at": "2026-12-07T20:20:00Z",
+ "starting_commit": "092fdcdaf93cd82644f3a793ab5980b94991494a",
+ "precommit_head": "092fdcdaf93cd82644f3a793ab5980b94991494a",
+ "topic": "CI repair of 092fdcd: stale generalization smoke summary after R005 and approximation-tools shards at the 45-minute limit",
+ "task_id": "CI_REPAIR_092fdcd",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  ".github/workflows/approx-tools.yml",
+  "AUTOMATION_PROVIDER.md",
+  "tools/approx/generalization_smoke_results.json",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_ci_workflow.py",
+  "runs/20261207T202000Z_ci_repair_092fdcd.json"
+ ],
+ "tests": [
+  {
+   "name": "python -m tools.approx.generalization_smoke --write (regenerated committed summary; 32 countries, ERROR 0; runtime 585 s)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "tools/approx/tests/test_ci_workflow.py (10 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "remaining approximation-tools tests and shards (exact-SHA CI is the authority)",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "092fdcdaf93cd82644f3a793ab5980b94991494a",
+  "status": "FAIL",
+  "details": "HOI4 repository validation success; HOI4 approximation tools run 47891747847 failure: smoke (generalization_smoke --check byte mismatch), tests shard 6 (test_committed_summary_regenerates_byte_equal... failed, same cause; 36 min), tests shard 1 cancelled at the 45-minute job timeout with no output; shards 2, 4, 5 passed at 39-40 min. Source-contract v2 NOT_APPLICABLE."
+ },
+ "evidence_used": [
+  "CI job logs of run 47891747847",
+  "pinned game files read-only from baseline/v089/project/HOI4 basic information.zip"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "directive_check": "CI repair only; cursor unchanged at 115 (A019). No acceptance test, threshold, seed or bound weakened; the regenerated generalization summary differs from the committed one only by unresolved_items minus 1 for every one of the 32 sampled countries, the expected consequence of R005's removal of the single-stat tank caveat. The summary is execution evidence only (exactness_evidence false). Shard count raised 6 to 10 with every test file still in exactly one shard and no test, step or selector dropped. Certified artifacts untouched.",
+ "receipt_summary": {
+  "capability_improved": "none directly; restores a green approximation-tools gate so R005's combat-based tank ranking in the flagship land stage is verified in CI",
+  "limitation_reduced": "stale committed generalization summary; CI shards that ran at or beyond the 45-minute job limit after combat-based defaults slowed force_for_date-heavy tests",
+  "evidence": "failing run 47891747847 logs; regenerated summary diff; test_ci_workflow.py; exact-SHA CI of this commit is the authority",
+  "flagship_advisor_benefits": "indirectly: the R005 change cannot be treated as verified until CI is green",
+  "benchmark_results_changed": false,
+  "benchmark_note": "No recommendation changes in this commit.",
+  "main_deficiencies_remaining": "Milestone A-B deficiencies unchanged (see OWNER_DIRECTIVE_2026-12-07.md): worked examples, production objectives, mobile/armor acceptance (R006). CI wall time is about 30+ minutes, over the 25-minute chain wait, so each task still ends a run."
+ },
+ "next_action": "Check this commit's exact-SHA CI in the next run; if green, tasks[115] A019 (exactness), then M003.",
+ "notes": "Worker found starting-HEAD approximation-tools CI red and made one repair commit without advancing the cursor. The 10-shard split lowers estimated shard load from about 1795 to about 1042-1400 weight units (re-estimated in seconds for files measured in the failing run). Whether the shards now finish under 45 minutes is unverified until CI completes; if shard 1 (force_for_date) is still too slow, the next repair should split or trim its tests rather than raise the timeout.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZVyq22phVxE5FETkd4P",
+  "scheduled_for": "2026-12-07T20:05:00Z",
+  "started_at": "2026-12-07T20:05:59Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-07/session_015GHZVyq22phVxE5FETkd4P.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-07/session_015GHZVyq22phVxE5FETkd4P.end.json"
+ }
+}
