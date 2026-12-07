@@ -28,7 +28,7 @@ CLI:  python -m tools.approx.force_for_date --tag <TAG> --war-date <YYYY.M.D> [-
           [--objective weighted_units|ic] [--allocation JSON] [--construction-policy POLICY ...]
           [--research-targets ID ...] [--assume-technologies ID ...] [--division-roles ...] [--tank-roles ...]
           [--air-missions ...] [--ship-hulls ...] [--top N] [--tank-limit N] [--division-limit N]
-          [--air-limit N] [--ship-limit N] [--max-hulls N] [--design-availability] [--checklist]
+          [--air-limit N] [--ship-limit N] [--max-hulls N] [--declared-dlcs NAME ...] [--design-availability] [--checklist]
           [--format markdown|json|text|html|print]
       ``html`` (self-contained file) and ``print`` (print-friendly markdown) are the X058 ``report_render``
       layouts of the JSON report; single war date only.
@@ -73,6 +73,13 @@ DEFAULTS = {"construction_policy": ["mil-only"], "objective": None, "division_ro
 
 class ForceForDateError(ValueError):
     """Fail-closed error (CLI exit 2)."""
+
+
+def stage_dlcs(dlcs, stage):
+    """M003: keyword arguments giving every design stage the same declared DLC set; none keeps each stage's own
+    default (land No Step Back, air By Blood Alone, navy Man the Guns), which ``pipeline_propagation`` reports as
+    diverging. ``stage`` is only for readability of the call sites."""
+    return {} if dlcs is None else {"dlcs": tuple(dlcs)}
 
 
 def trust_status(readme=README):
@@ -143,7 +150,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                  ship_limit=None, max_hulls=None, grid_step=None, save_start=None, war_date_auto=None,
                  design_availability=False, user_objective=None, checklist=False, apply_rewards=True,
                  target_laws=None, resources=None, slot_cap=True, fill_idle=None, decisions=None,
-                 training_template=None, division_objective=None, enemy_tag=None, combat_options=None):
+                 training_template=None, division_objective=None, enemy_tag=None, combat_options=None, dlcs=None):
     from tools.approx import air_designs as ad
     from tools.approx import construction_plan as cp
     from tools.approx import land_force_design as lfd
@@ -163,6 +170,8 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                  ("ship_limit", ship_limit), ("max_hulls", max_hulls), ("grid_step", grid_step)):
         if v is not None:
             p[k] = list(v) if isinstance(v, (list, tuple)) else v
+    if dlcs is not None:  # M003: recorded only when given, so default reports are unchanged
+        p["declared_dlcs"] = list(dlcs)
     start = START
     save_fallbacks = []
     if save_start is not None:
@@ -324,15 +333,17 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                                        division_roles=p["division_roles"], division_objective=user_objective or div_obj,
                                        enemy=(enemy_tags[0] if enemy_tags and user_objective is None
                                               and div_obj == _dc.OBJECTIVE else None),
-                                       combat_options=combat_options,
+                                       combat_options=combat_options, **stage_dlcs(dlcs, "land"),
                                        top=p["top"],
                                        tank_limit=p["tank_limit"], division_limit=p["division_limit"],
                                        max_support=p["max_support"], targets=list(targets), assume=list(design_assume))
         # 4. air / 5. navy
         sec["air"] = {m: ad.build_report(zf, tag, war_date, m, ad.MISSIONS[m][2], top=p["top"], limit=p["air_limit"],
-                                         targets=list(targets), assume=list(design_assume)) for m in p["air_missions"]}
+                                         targets=list(targets), assume=list(design_assume),
+                                         **stage_dlcs(dlcs, "air")) for m in p["air_missions"]}
         sec["navy"] = {h: sd.build_report(zf, tag, war_date, h, sd.HULLS[h][2], top=p["top"], limit=p["ship_limit"],
-                                          max_hulls=p["max_hulls"], targets=list(targets), assume=list(design_assume))
+                                          max_hulls=p["max_hulls"], targets=list(targets), assume=list(design_assume),
+                          **stage_dlcs(dlcs, "navy"))
                        for h in p["ship_hulls"]}
         # 6. production
         extra = []
@@ -806,6 +817,9 @@ def main(argv=None):
     ap.add_argument("--tank-roles", nargs="+", default=None)
     ap.add_argument("--air-missions", nargs="+", default=None)
     ap.add_argument("--ship-hulls", nargs="+", default=None)
+    ap.add_argument("--declared-dlcs", nargs="+", default=None, metavar="NAME",
+                    help="M003: one declared DLC set (names) for the land, air and navy design stages; default: "
+                         "each stage keeps its own (No Step Back / By Blood Alone / Man the Guns)")
     for k in ("top", "tank-limit", "division-limit", "max-support", "air-limit", "ship-limit", "max-hulls"):
         ap.add_argument(f"--{k}", type=int, default=None)
     ap.add_argument("--grid-step", type=float, default=None)
@@ -877,7 +891,7 @@ def main(argv=None):
                       slot_cap=not a.no_slot_cap, decisions=a.decisions or None,
                       training_template=template if a.training else None,
                       division_objective=a.division_objective, enemy_tag=None,
-                      combat_options=_dd.combat_options(a),
+                      combat_options=_dd.combat_options(a), dlcs=a.declared_dlcs,
                       **({"fill_idle": a.fill_idle} if a.fill_idle != "none" else {}))
         if dates is not None and a.target_law:
             raise ForceForDateError("--target-law is not supported with a war-date sweep")

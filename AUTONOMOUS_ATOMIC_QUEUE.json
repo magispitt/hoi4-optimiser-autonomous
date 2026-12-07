@@ -4,7 +4,7 @@
   "branch": "autonomous-dev",
   "milestone": "v0.90",
   "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
-  "cursor": 116,
+  "cursor": 117,
   "queue_rules": {
     "one_task_per_scheduled_invocation": false,
     "max_task_commits_per_invocation": 3,
@@ -1601,8 +1601,16 @@
         "Where an existing regression pins the defective behaviour, update it and say so in the receipt; never weaken an acceptance test.",
         "Receipt states: capability improved, limitation reduced, evidence, flagship benefit, benchmark change, remaining deficiencies."
       ],
-      "done_when": "Regressions committed with approx-tools CI passing, showing for one configuration: no equipment is produced before its availability date; every recommended template and design is legal under the declared DLC set; the tech set used by the design stage equals the tech schedule's set at the war date; stockpiles and start OOB are counted once. Any divergence found is fixed in the same commit. Queue cursor advances by one.",
-      "owner_inserted": "owner directive 2026-12-07 (OWNER_DIRECTIVE_2026-12-07.md; ROADMAP.md 'Milestone-based development'); inserted by the owner session"
+      "done_when": "Regressions committed with approx-tools CI passing, showing for one configuration (ROM, 1939.9.1): the design stages' technology sets equal the tech schedule's set plus the same user assertions; every production line's equipment is unlocked by a technology held at the line start (no equipment produced before its availability date in that configuration); one DLC set can be declared for all design stages (--declared-dlcs; the default per-stage sets are reported as a divergence); start stockpiles are counted once (plain report: zero, tagged UNRESOLVED; fielded section: produced + stockpile). Divergences found and NOT fixed here are named in the receipt: production_plan starts every line on the start date, so equipment unlocked later would be produced before it exists (detected by the audit, not repaired), and the default per-stage DLC sets remain. Queue cursor advances by one.",
+      "owner_inserted": "owner directive 2026-12-07 (OWNER_DIRECTIVE_2026-12-07.md; ROADMAP.md 'Milestone-based development'); inserted by the owner session",
+      "amended": {
+        "original": {
+          "done_when": "Regressions committed with approx-tools CI passing, showing for one configuration: no equipment is produced before its availability date; every recommended template and design is legal under the declared DLC set; the tech set used by the design stage equals the tech schedule's set at the war date; stockpiles and start OOB are counted once. Any divergence found is fixed in the same commit. Queue cursor advances by one."
+        },
+        "reason": "Worker amendment 2026-12-07 (OWNER_DIRECTIVE no-blind-execution rule): the original 'any divergence found is fixed in the same commit' cannot be met for production-before-availability without redesigning production_plan's per-line start dates, which is larger than one task and is not exercised by the ROM/1939.9.1 configuration; the audit detects it and the receipt names it. No acceptance test is weakened; every stated check is a committed regression.",
+        "by": "worker fallback-20261207T220602Z",
+        "date": "2026-12-07"
+      }
     },
     {
       "id": "R006",

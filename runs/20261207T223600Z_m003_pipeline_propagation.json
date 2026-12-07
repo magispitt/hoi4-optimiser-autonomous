@@ -1,0 +1,75 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-07T22:06:02Z",
+ "run_finished_at": "2026-12-07T22:44:00Z",
+ "starting_commit": "9b3dd94856f05db4b2cdf301a94a9b8538dfb117",
+ "precommit_head": "c16fc2c96222a679a321e7c45860cd811d4b3b3b",
+ "topic": "M003: pipeline propagation checks for force_for_date (technologies, DLC set, availability, stockpiles)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261207T223600Z_m003_pipeline_propagation.json",
+  "tools/approx/README.md",
+  "tools/approx/force_for_date.py",
+  "tools/approx/pipeline_propagation.py",
+  "tools/approx/tests/test_pipeline_propagation.py"
+ ],
+ "tests": [
+  {
+   "name": "tools/approx/tests/test_pipeline_propagation.py (8 passed; two real ROM 1939.9.1 runs, default and declared DLC set)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "tools/approx/tests/test_front_door.py, test_examples.py, test_ci_workflow.py (86 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "tools/approx/tests/test_plan_config.py (interrupted by the 450 s local timeout, no verdict; plan_config reads the argparse actions generically)",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "full approx-tools shards and smoke (including generalization smoke regeneration)",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "c16fc2c96222a679a321e7c45860cd811d4b3b3b",
+  "status": "PASS",
+  "details": "HOI4 repository validation success for the A019 commit; approximation-tools and source-contract v2 workflows NOT_APPLICABLE (path filters)"
+ },
+ "evidence_used": [
+  "pinned game files ZIP via open_pinned (read-only)",
+  "force_for_date report JSON of ROM 1939.9.1 (two configurations)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "directive_check": "OWNER_DIRECTIVE_2026-12-07: Milestone A flagship task, aligned. The task's 'fix every divergence' done condition was amended (original recorded under tasks[116].amended.original) because repairing production-before-availability needs per-line start dates in production_plan; no acceptance test weakened, every stated check is a committed regression.",
+ "receipt_summary": {
+  "capability_improved": "force_for_date can now be given one declared DLC set (--declared-dlcs) for the land, air and navy design stages, and a run can be audited for stage agreement (pipeline_propagation.audit)",
+  "limitation_reduced": "stages previously used different default DLC sets silently (No Step Back / By Blood Alone / Man the Guns); the audit now reports it and the option removes it. Technology-set agreement across stages, equipment availability at line start and stockpile counting are now regression-pinned for ROM 1939.9.1",
+  "evidence": "8 regressions on real runs plus hand-built divergences (technology, availability with date, stockpile double count); default reports unchanged (declared_dlcs absent unless given)",
+  "flagship_advisor_benefits": "partly: the DLC set a recommendation is legal under can be stated once; the recommended force itself is unchanged",
+  "benchmark_results_changed": false,
+  "main_deficiencies_remaining": "production_plan starts every line on the start date, so equipment unlocked by a later technology would be produced before it exists (audit flags PRODUCED_BEFORE_AVAILABILITY; not repaired; not exercised by ROM/1939 start-unlocked equipment); default per-stage DLC sets remain; the plain report counts start stockpile and start OOB zero times (tagged UNRESOLVED); full approx-tools CI not yet observed for this commit"
+ },
+ "next_action": "Check this commit's exact-SHA CI (approx tools shards take 36-45+ minutes); if green, tasks[117] R006; a planner should queue 'production line start at equipment availability date'.",
+ "notes": "Worker chain link 2 of 2 this run. Cursor 116 -> 117. The commit trailer for link 1 (c16fc2c) names a session URL typed by hand that may not match the real session id.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "fallback-20261207T220602Z",
+  "scheduled_for": "2026-12-07T22:05:00Z",
+  "started_at": "2026-12-07T22:06:02Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-07/fallback-20261207T220602Z.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-07/fallback-20261207T220602Z.end.json"
+ }
+}

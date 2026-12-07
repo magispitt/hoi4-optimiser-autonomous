@@ -1,0 +1,130 @@
+"""M003: audit that one force_for_date report passes the same inputs to every stage (PLANNING_APPROXIMATION).
+
+``audit(zf, report)`` reads the JSON of one ``force_for_date`` run and compares what its stages used:
+
+* ``technologies``  the design stages' technology sets (land ``technologies.assumed`` minus its user assertions; air
+  and navy ``technologies``) against the technology schedule's set on the war date (``technologies.technologies``),
+  and that every stage carries the same user-asserted technologies;
+* ``dlc_sets``      the DLC set each design stage declares; ``single_declared_set`` is False when stages disagree
+  (each design tool keeps its own default, which is a recorded divergence, not a hidden one);
+* ``equipment_availability``  each production line's equipment against the date its unlocking technology is held
+  (``design_techs.unlock_index`` + the schedule's ``per_technology``). ``production_plan`` starts every line on the
+  start date (its recorded simplification), so a line whose unlock date is later than the start is reported as
+  ``PRODUCED_BEFORE_AVAILABILITY`` with the first date the schedule gives (an upper bound where a lower/upper pair
+  exists); equipment with no unlocking technology in the pinned files is ``NO_UNLOCKING_TECHNOLOGY``;
+* ``stockpile_and_oob``  how often start stockpiles / start order of battle enter the production result: the plain
+  report counts them zero times (``production.unresolved`` says so); a ``field`` section must satisfy
+  ``units_available == produced_units + stockpile_units`` per archetype (``check_field``).
+
+Nothing here changes any stage, promotes a status or is exactness evidence. A disagreement is reported with its
+values, never patched. Library only (no command line, so it is not a front-door tool): call ``audit(zf, report)``.
+"""
+from __future__ import annotations
+
+from tools.approx import design_techs as dt
+from tools.approx.tech_index import CLASSIFICATION, tagged
+from tools.approx.tech_schedule import date_to_day
+
+SCHEMA = "pipeline_propagation/1"
+
+
+def _val(x):
+    return x["value"] if isinstance(x, dict) and "value" in x else x
+
+
+def tech_sets(report) -> dict:
+    """Land ``technologies.assumed`` = schedule set + user assertions; air/navy ``technologies`` = schedule set with
+    their own ``assumed_technologies``. Each stage's schedule part must equal the war-date schedule and every stage must
+    carry the same user assertions."""
+    schedule = set(_val(report["technologies"]["technologies"]))
+    asserted = {"land": set(_val(report["land"]["technologies"]["user_asserted"]))}
+    used = {"land": set(_val(report["land"]["technologies"]["assumed"])) - asserted["land"]}
+    for kind in ("air", "navy"):
+        for m, a in report.get(kind, {}).items():
+            asserted[f"{kind}:{m}"] = set(_val(a.get("assumed_technologies")) or [])
+            used[f"{kind}:{m}"] = set(_val(a["technologies"]))
+    reference = asserted["land"]
+    rows = {name: {"schedule_part_equal": used[name] == schedule,
+                   "only_in_stage": sorted(used[name] - schedule), "only_in_schedule": sorted(schedule - used[name]),
+                   "assertions_equal_to_land": asserted[name] == reference, "count": len(used[name])}
+            for name in sorted(used)}
+    return {"schedule_count": len(schedule), "user_asserted_count": len(reference), "stages": rows,
+            "all_equal": all(r["schedule_part_equal"] and r["assertions_equal_to_land"] for r in rows.values())}
+
+
+def dlc_sets(report) -> dict:
+    declared = {"land": sorted(_val(report["land"]["enabled_dlcs"]))}
+    for m, a in report.get("air", {}).items():
+        declared[f"air:{m}"] = sorted(_val(a["enabled_dlcs"]))
+    for h, a in report.get("navy", {}).items():
+        declared[f"navy:{h}"] = sorted(_val(a["enabled_dlcs"]))
+    single = len({tuple(v) for v in declared.values()}) <= 1
+    out = {"declared": dict(sorted(declared.items())), "single_declared_set": single}
+    if not single:
+        out["status"] = tagged("design stages use their own default DLC sets", "UNRESOLVED",
+                               "a design is legal under its own stage's DLC set only; there is no single declared set")
+    return out
+
+
+def _available_on(per, tech, start):
+    e = per.get(tech)
+    if e is None or e["status"] not in ("start", "scheduled"):
+        return None
+    if e["status"] == "start":
+        return start
+    return e.get("complete_upper") or e.get("complete")
+
+
+def equipment_availability(zf, report) -> dict:
+    unlock = dt.unlock_index(zf)["equipment"]
+    per = report["technologies"]["per_technology"]
+    start = report["start"]
+    rows = []
+    for ln in report["production"]["lines"]:
+        eq = ln["equipment"]
+        techs = [u["technology"] for u in unlock.get(eq, [])]
+        dates = sorted(d for d in (_available_on(per, t, start) for t in techs) if d is not None)
+        if not techs:
+            status, first = "NO_UNLOCKING_TECHNOLOGY", None
+        elif not dates:
+            status, first = "UNLOCK_TECHNOLOGY_NOT_HELD_ON_WAR_DATE", None
+        else:
+            first = min(dates, key=date_to_day)
+            status = "AVAILABLE_AT_START" if date_to_day(first) <= date_to_day(start) else "PRODUCED_BEFORE_AVAILABILITY"
+        rows.append({"equipment": eq, "kind": ln["kind"], "unlocking_technologies": techs,
+                     "first_available": first, "line_start": start, "status": status,
+                     "units": _val(ln["units"])})
+    bad = [r["equipment"] for r in rows if r["status"] in ("PRODUCED_BEFORE_AVAILABILITY",
+                                                           "UNLOCK_TECHNOLOGY_NOT_HELD_ON_WAR_DATE")]
+    return {"lines": rows, "violations": bad, "all_available_at_line_start": not bad}
+
+
+def check_field(field) -> dict:
+    """Arithmetic invariant of a ``production_plan.field_force`` section: start stockpile counted once per archetype."""
+    items = _val(field["equipment_limit"])
+    wrong = [i["archetype"] for i in items
+             if i.get("units_available", i["produced_units"] + i.get("stockpile_units", 0))
+             != i["produced_units"] + i.get("stockpile_units", 0)]
+    return {"archetypes": [i["archetype"] for i in items], "counted_once": not wrong, "mismatched": wrong}
+
+
+def stockpile_and_oob(report) -> dict:
+    unresolved = [str(_val(u)) for u in report["production"].get("unresolved", [])]
+    ignored = any("stockpiles" in u for u in unresolved)
+    out = {"production_counts_start_stockpile_times": 0 if ignored else None, "start_stockpile_ignored_and_tagged": ignored}
+    if "field" in report:
+        out["field"] = check_field(report["field"])
+    return out
+
+
+def audit(zf, report) -> dict:
+    t, d = tech_sets(report), dlc_sets(report)
+    e, s = equipment_availability(zf, report), stockpile_and_oob(report)
+    return {"schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
+            "tag": report["tag"], "start": report["start"], "war_date": _val(report["war_date"]),
+            "technologies": t, "dlc_sets": d, "equipment_availability": e, "stockpile_and_oob": s,
+            "divergences": [n for n, bad in (("technology_sets", not t["all_equal"]),
+                                              ("dlc_sets", not d["single_declared_set"]),
+                                              ("equipment_availability", not e["all_available_at_line_start"]),
+                                              ("stockpile_and_oob", s.get("field", {}).get("counted_once") is False))
+                            if bad]}
