@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-07T07:10:51Z",
+  "run_finished_at": "2026-12-07T07:20:00Z",
+  "starting_commit": "3086c3308088fa658fb83f0b4a0c500ad13a328b",
+  "precommit_head": "3086c3308088fa658fb83f0b4a0c500ad13a328b",
+  "topic": "Planner option (b): update FEATURE_TIMELINE.md (stale since cursor 107; now cursor 110, actuals for X083, X084 and X085; 2-hour cadence)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "FEATURE_TIMELINE.md",
+    "runs/20261207T072000Z_planner_feature_timeline.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head CI",
+      "status": "PASS",
+      "environment": "GitHub Actions",
+      "details": "Exact SHA 3086c33: HOI4 repository validation run 47761574124 success; HOI4 approximation tools run 47761573401 success."
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "CONTROL_PLANE_OK"
+    },
+    {
+      "name": "exact-SHA CI lookup for commits since the previous timeline update",
+      "status": "PASS",
+      "environment": "GitHub REST API",
+      "details": "ecd083e (X083): repo 47734520950 + approx 47734520890 success. 5faee7b (X084): repo 47748137467 + approx 47748137540 success. 3086c33 (X085): repo 47761574124 + approx 47761573401 success. df602d2 (owner cadence change): repo 47725915216 success, approximation tools path-filtered."
+    },
+    {
+      "name": "first-estimate column unchanged for all previously existing task rows; every queue task id has a row; no queued current estimate moved later (scripted comparison against HEAD)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "receipt JSON Schema validation against RUN_RECEIPT_SCHEMA.json",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "3086c3308088fa658fb83f0b4a0c500ad13a328b",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "All workflow runs for exact starting HEAD 3086c33 completed success (repository validation and approximation tools)."
+  },
+  "evidence_used": [
+    "AUTOMATION_PROVIDER.md: planner order of precedence, timeline rules, read-only review inbox, 2-hour worker cadence (df602d2)",
+    "AUTONOMOUS_ATOMIC_QUEUE.json: cursor 110 (X086), 139 tasks, A013 last, 28 non-refill tasks before it; no pending_owner_reprioritization or owner_reorder_request",
+    "HUMAN_ACTION_REQUEST.json: HAR-2026-11-30-X014-LAND-GOLDENS is CLOSED_UNRECOVERABLE; no OPEN request blocks the cursor",
+    "automation-telemetry END records 2026-12-07 02:05Z, 04:05Z and 06:05Z worker runs (fallback-20261207T020546Z, fallback-20261207T040545Z, fallback-20261207T060635Z), all PROGRESS_COMMITTED with one task each",
+    "runs/20261207T0220Z_x083_plan_config.json, runs/20261207T0420Z_x084_start_stockpile.json, runs/20261207T0612Z_x085_1939_start.json",
+    "GitHub issue #1 body and comments 7448225131, 7451397085, 7454069950, 7457422549, 7460782517, 7464084495, 7467614207, 7471584486 by owner account 96706608 (advisory)",
+    "tools/approx/switch_optimiser.py, construction_plan.py and plan_config.py at 3086c33 (verification of comments 7467614207 and 7471584486)",
+    "git log f1fe2fc..3086c33 and exact-SHA workflow runs via GitHub REST"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker executes X086 (cursor 110) at the next worker slot (2026-12-07 08:05Z). A top-up is due at the first planner run that finds fewer than 24 non-refill tasks before A013 (28 remain; expected after X094, ESTIMATE the 2026-12-07 23:00Z planner run); that top-up should consider the nine deferred issue #1 findings (body, comments 7448225131, 7451397085, 7454069950, 7457422549, 7460782517, 7464084495, 7467614207, 7471584486).",
+  "notes": "Precedence: no pending_owner_reprioritization or owner_reorder_request; tasks[110]=X086 is not blocked and is not a refill task; 28 non-refill tasks remain before A013 (>= 24), so no top-up; FEATURE_TIMELINE.md was last updated at HEAD f1fe2fc (cursor 107) and X083, X084, X085 completed since (plus owner cadence change df602d2), so option (b) applies. Docs-only commit. First estimates unchanged; actuals recorded only with exact-SHA CI; no tool marked TRUSTED and no milestone marked complete. Estimates: worker cadence now every 2 hours (12 invocations/day); 3 tasks in 3 invocations at this cadence, one CI-gated task per invocation (approximation-tools CI ~22 min), so central raised to about 11/day, range 12-7/day, from 2026-12-07 08:00Z; 22 central dates move earlier, none later. Worker bookkeeping defects observed in telemetry (mistyped Claude-Session trailer on X083/X084 commits; duration_seconds omitted in the 06:05Z END) recorded in the timeline as not affecting counts. Review inbox (owner 96706608 only): body and comments 7448225131 through 7464084495 unchanged, still DEFERRED to the next top-up as recorded in earlier planner receipts. New comment 7467614207 (X082 switch-date score omits focus-granted factories): verified at 3086c33, tools/approx/switch_optimiser.py factory_days() counts start_military_factories and rep['completions'] only, while construction_plan records reward factories only in reward_log; substantiated, nonduplicate, DEFERRED to the next top-up (synthetic 3 + 2-on-day-4 = 42 vs 30 factory-days fixture; zero-slot candidate stays 30). New comment 7471584486 (X083 config sha256 covers option values, not input file contents such as --objective-file): verified at 3086c33, tools/approx/plan_config.py sha256() hashes the canonical resolved options only; substantiated, nonduplicate, DEFERRED to the next top-up (input fingerprint or replay mismatch; qualify the reproducibility claim). The notes are advisory, not owner reprioritization or audit evidence; no write to the issue.",
+  "automation_execution": {
+    "automation_id": "trig_01WSGzeErnP3qAhNzpWovbt7",
+    "run_id": "session_015GHZW1Cd5tDbMQmPr22bLu",
+    "scheduled_for": "2026-12-07T07:00:00Z",
+    "started_at": "2026-12-07T07:10:51Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-07/session_015GHZW1Cd5tDbMQmPr22bLu.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-07/session_015GHZW1Cd5tDbMQmPr22bLu.end.json"
+  }
+}
