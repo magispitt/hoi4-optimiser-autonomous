@@ -1,0 +1,18 @@
+{
+  "run_id": "fallback-20261207T120632Z",
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "role": "WORKER",
+  "scheduled_for": "2026-12-07T12:05:00Z",
+  "started_at": "2026-12-07T12:06:21Z",
+  "finished_at": "2026-12-07T12:25:16Z",
+  "ran_over_one_hour": false,
+  "next_hour_boundary": "2026-12-07T13:05:00Z",
+  "overlap_into_next_slot_seconds": 0,
+  "project_start_head": "fe04cbd5420f33908e9956b8e6320e53678aa457",
+  "project_end_head": "97cdb20475a26ae2841d24ddfacd44547d90b84f",
+  "project_commit_sha": "97cdb20475a26ae2841d24ddfacd44547d90b84f",
+  "project_commits": ["97cdb20475a26ae2841d24ddfacd44547d90b84f"],
+  "outcome": "PROGRESS_COMMITTED",
+  "ci_state_at_finish": "97cdb20: repository validation success; approximation tools in progress (expected about 30 min). Starting HEAD fe04cbd was FAIL (approximation tools: shards 1/3 and smoke cancelled at 30-min timeout).",
+  "notes": "Starting-HEAD CI FAIL, so one atomic CI repair, cursor unchanged at 112 (A018). Causes: M001 combat default made force_for_date much slower (job timeouts) and left worked examples stale (examples --check differed locally). Repair: timeouts 30->45, shard weights re-estimated, examples regenerated. Local: examples --check (FAIL before, regenerated), test_examples + test_ci_workflow 20 passed; full suite left to CI. Chain stopped: CI pending beyond the remaining time. Next run checks 97cdb20. capacity_stop_reason=ci_pending_time_limit; substantive_stages=1; project_commits=1; ci_cycles=0. Tool clock is unreliable; finished_at is the tool clock reading."
+}
