@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-07T15:11:35Z",
+  "run_finished_at": "2026-12-07T15:20:08Z",
+  "starting_commit": "bef775647a449897f6b58a9b5724da305b96145d",
+  "precommit_head": "bef775647a449897f6b58a9b5724da305b96145d",
+  "topic": "Planner option (b): update FEATURE_TIMELINE.md (stale since cursor 110; owner directive reorganization b190891; actuals for X086 and M001; Milestones A-E section)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "FEATURE_TIMELINE.md",
+    "runs/20261207T153000Z_planner_feature_timeline.json"
+  ],
+  "tests": [
+    {
+      "name": "starting-head CI",
+      "status": "PASS",
+      "environment": "GitHub Actions",
+      "details": "Exact SHA bef7756: HOI4 repository validation run 47844384124 success; HOI4 approximation tools run 47844384255 success (completed 15:17:09Z after this run started; waited for it before any project commit)."
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "CONTROL_PLANE_OK"
+    },
+    {
+      "name": "exact-SHA CI lookup for commits since the previous timeline update",
+      "status": "PASS",
+      "environment": "GitHub REST API",
+      "details": "ccd87b8 (X086): repo 47778262685 success, approx 47778262739 failure. f60385d (X086 repair): approx 47781819102 + repo 47781819082 success. fe04cbd (M001): repo 47800585483 success, approx 47800585540 cancelled. 97cdb20 (repair): repo 47818393434 success, approx 47818393020 cancelled. bef7756 (repair 2): repo 47844384124 + approx 47844384255 success."
+    },
+    {
+      "name": "first-estimate column unchanged for all previously existing task rows; every queue task id from the cursor has exactly one row (scripted comparison against HEAD)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "receipt JSON Schema validation against RUN_RECEIPT_SCHEMA.json",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "bef775647a449897f6b58a9b5724da305b96145d",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "All workflow runs for exact starting HEAD bef7756 completed success (repository validation and approximation tools)."
+  },
+  "evidence_used": [
+    "OWNER_DIRECTIVE_2026-12-07.md; ROADMAP.md 'Milestone-based development'; AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' (revised order of precedence)",
+    "AUTONOMOUS_ATOMIC_QUEUE.json: cursor 112 (A018), 145 tasks, A013 last; 32 non-refill tasks before it (26 active, 6 DEFERRED); no pending_owner_reprioritization or owner_reorder_request; reorganizations[-1] by owner session 2026-12-07",
+    "HUMAN_ACTION_REQUEST.json: HAR-2026-11-30-X014-LAND-GOLDENS CLOSED_UNRECOVERABLE; no OPEN request blocks the cursor",
+    "automation-telemetry END records 2026-12-07 08:06Z, 10:05Z, 12:06Z, 14:07Z worker runs (2 tasks, 3 CI repairs)",
+    "tools/approx/force_for_date.py at bef7756 lines 179-187 (M001 combat default for divisions) and 313-318 (air/ship stages called with single-stat objectives ad.MISSIONS[m][2], sd.HULLS[h][2])",
+    "docs/approx_examples/{eng_major_democracy,rom_minor_communist_branch,sov_major_non_democracy}.md at bef7756: infantry_equipment_1 share 1.0, artillery 0.0",
+    "GitHub issue #1 body and comments through 7481837026 by owner account 96706608 (advisory)",
+    "git log 3086c33..bef7756 and exact-SHA workflow runs via GitHub REST"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker executes A018 (cursor 112) at the next worker slot (2026-12-07 16:05Z). A top-up is due at the first planner run finding fewer than 24 non-refill tasks before A013 (32 remain; expected after M004). That top-up should (1) add a Milestone A/C task wiring combat-ranked air and naval designs into force_for_date (directive priority 1; force_for_date still passes single-stat objectives to air_designs/ship_designs), (2) place new active tasks ahead of the DEFERRED X088-X096 entries, and (3) consider the deferred issue #1 findings, including 7475822533 and 7481837026.",
+  "notes": "Precedence (AUTOMATION_PROVIDER.md revised order): no pending_owner_reprioritization, no owner_reorder_request; tasks[112]=A018 not blocked and not a refill task. Alignment review of the next ten (A018, M002, R005, A019, M003, R006, A020, R010, M004, A021): no change. The order was set by the owner session today (b190891) under the directive; M002/M003/M004 are directive priorities 3/4/8, R005 priority 1-2, R006 priority 6, R010 temporal-generalization acceptance; A018-A021 are the ~half exactness share on factory efficiency (the directive's top exactness priority), each with a done condition that classifies containers rather than repeating a prior diagnostic; none duplicates another or preserves a known defect. Possible overlap of M004 with R011/R012 lies outside the ten-task window and is left for a later review. Top-up not due (32 >= 24). FEATURE_TIMELINE.md last updated at 3086c33 (cursor 110); since then X086 and M001 completed and the owner reorganized the queue, so option (b) applies. Docs-only commit. First estimates unchanged; actuals only with exact-SHA CI (X086 first fully passing SHA f60385d; M001 first fully passing SHA bef7756); no tool TRUSTED; no milestone marked met. New 'Approximation milestones A-E' section: all five not met, status by demonstrated usefulness, first estimates set now (very low confidence). Rate: 2 tasks + 3 CI repairs in 4 invocations, approx-tools CI ~38 min; central 11 -> 7 tasks/day (range 10-4) from 16:00Z. Health report (b2) not evaluated this run because (b) applied; PROJECT_HEALTH_REPORT.md edition 2026-12-07 is current in age. Review inbox (owner 96706608 only): body and comments through 7471584486 unchanged and still DEFERRED to the next top-up. New 7475822533 (config replay ignores --no-start-stockpile): plausible and related to 7471584486; not code-verified this run; DEFERRED to the next top-up. New 7481837026 (X086 day-zero readiness boundary, deadline_day <= start_day returns zero): not code-verified this run; relevant to M002 (fieldable objective uses training time); DEFERRED to the next top-up. Advisory only; no write to the issue.",
+  "automation_execution": {
+    "automation_id": "trig_01WSGzeErnP3qAhNzpWovbt7",
+    "run_id": "session_015GHZVxGi4R1Pa89wZs2tKj",
+    "scheduled_for": "2026-12-07T15:00:00Z",
+    "started_at": "2026-12-07T15:11:35Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-07/session_015GHZVxGi4R1Pa89wZs2tKj.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-07/session_015GHZVxGi4R1Pa89wZs2tKj.end.json"
+  }
+}
