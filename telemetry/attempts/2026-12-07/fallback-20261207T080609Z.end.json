@@ -1,0 +1,18 @@
+{
+  "run_id": "fallback-20261207T080609Z",
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "role": "WORKER",
+  "scheduled_for": "2026-12-07T08:05:00Z",
+  "started_at": "2026-12-07T08:06:09Z",
+  "finished_at": "2026-12-07T08:49:00Z",
+  "ran_over_one_hour": false,
+  "next_hour_boundary": "2026-12-07T09:05:00Z",
+  "overlap_into_next_slot_seconds": 0,
+  "project_start_head": "2e427b6c6151f7b863859daa573e233a50957a5d",
+  "project_end_head": "f60385d17859ac9919ac9d379135c76956181057",
+  "project_commit_sha": "f60385d17859ac9919ac9d379135c76956181057",
+  "project_commits": ["ccd87b883284666223dd015557a2a6d508a5889d", "f60385d17859ac9919ac9d379135c76956181057"],
+  "outcome": "PROGRESS_COMMITTED",
+  "ci_state_at_finish": "ccd87b8: repository validation success, approximation tools FAIL (test_examples expected STAGES entries); f60385d (repair): repository validation success, approximation tools PENDING at finish",
+  "notes": "Starting-HEAD CI PASS. X086 (division training time, training.py, --training) committed in ccd87b8, cursor 110 -> 111. Its approx-tools CI failed in tests shard 2 (test_examples: new 'training' entry in force_for_date.STAGES); one atomic repair f60385d, no cursor change, locally verified (20 passed). Chain stopped: repair CI still pending near the 50-minute limit; next run checks f60385d. capacity_stop_reason=time_limit_ci_pending; substantive_stages=1; project_commits=2; ci_cycles=2. finished_at is an estimate (tool clock inconsistent with harness-reported waits)."
+}
