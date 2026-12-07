@@ -1,0 +1,69 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-07T16:06:20Z",
+ "run_finished_at": "2026-12-07T16:15:30Z",
+ "starting_commit": "413d1919d24ea14c772f4b33c414f1cff3c1fc71",
+ "precommit_head": "413d1919d24ea14c772f4b33c414f1cff3c1fc71",
+ "topic": "A018: target-effect source catalogue cross-check against the A012 coverage matrix (diagnostics)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  ".github/workflows/control-plane.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261207T161530Z_a018_target_effect_crosscheck.json",
+  "working/v090/source_universe/README.md",
+  "working/v090/source_universe/TARGET_EFFECT_CATALOGUE_CROSSCHECK_REPORT.json",
+  "working/v090/source_universe/TARGET_EXTRACTION_HASHES.json",
+  "working/v090/source_universe/catalogs/TARGET_EFFECT_SOURCE_CATALOGUE.json",
+  "working/v090/source_universe/target_effect_catalogue_crosscheck.py",
+  "working/v090/source_universe/test_target_effect_catalogue_crosscheck.py"
+ ],
+ "tests": [
+  {
+   "name": "working/v090/source_universe tests, including the 10 new cross-check regressions (28 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "target_effect_catalogue_crosscheck.py, verify_source_universe_extraction.py, verify_source_universe_zip.py, validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "remaining repository validation workflow steps",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "413d1919d24ea14c772f4b33c414f1cff3c1fc71",
+  "status": "PASS",
+  "details": "HOI4 repository validation success; source-contract v2 regression NOT_APPLICABLE (path filter)"
+ },
+ "evidence_used": [
+  "recovered Chat 3 source-universe ZIP sha256 b8e2ac34...cebd (read-only)",
+  "pinned game-files ZIP sha256 f5cda349...b845 (read-only)",
+  "accepted Chat 1 pre-turn snapshot (read-only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "directive_check": "OWNER_DIRECTIVE_2026-12-07: exactness-track task, aligned (independent exactness work alongside the current milestone); no single-stat default, known defect or acceptance test involved, so no amendment. It reduces uncertainty by verifying that the catalogue and the A012 matrix cover the same sites rather than adding another unlinked diagnostic.",
+ "receipt_summary": {
+  "capability_improved": "none user-facing; exactness evidence: the catalogue's 441 country-key sites are shown to equal the matrix's 441 sites (no gap either way) and 143 A011 MIO candidate sites are all in the catalogue",
+  "limitation_reduced": "uncertainty that the A012 matrix might omit or mis-domain a source site the independent catalogue lists (none found); MIO join defined by block line",
+  "evidence": "committed TARGET_EFFECT_CATALOGUE_CROSSCHECK_REPORT.json regenerated and compared byte-for-byte in CI; independent raw-text counts for dynamic_modifiers (127) and balance_of_power (26)",
+  "flagship_advisor_benefits": false,
+  "benchmark_results_changed": false,
+  "main_deficiencies_remaining": "121 country and all MIO sites remain UNRESOLVED (activation, scope, applicability); primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED unchanged. Infrastructure dependency: further contributor-resolution tasks rely on this site-set agreement."
+ },
+ "next_action": "Check this commit's exact-SHA CI, then tasks[113] M002 (fieldable-force production objective).",
+ "notes": "Diagnostics only. Country: 441 in both, 0 catalogue-only, 0 matrix-only, 0 domain disagreements; matrix categories RESOLVED_INACTIVE 314, UNRESOLVED 121, RESOLVED_ACTIVE 6 (unchanged from A012). MIO: 43 in both, 109 catalogue-only (102 A011 non-ENG-instance candidates, 7 not A011 candidates), 0 matrix-only. Nothing promoted. Queue cursor 112 -> 113.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZVxLMbACz4XbtdNJxqu",
+  "scheduled_for": "2026-12-07T16:05:00Z",
+  "started_at": "2026-12-07T16:06:20Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-07/session_015GHZVxLMbACz4XbtdNJxqu.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-07/session_015GHZVxLMbACz4XbtdNJxqu.end.json"
+ }
+}

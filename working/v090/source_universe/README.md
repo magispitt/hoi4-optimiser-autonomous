@@ -19,3 +19,26 @@ unparseable while the catalogue records a synthetic closing brace); 1097 organis
 in the catalogue (all `override_trait`, which A011 does not collect); 22 policies and all 119 A011 efficiency
 candidates in both; all 16 serialized organisations are in the catalogue. Selected policies, initial traits,
 activation and applicability stay `UNRESOLVED`; the v0.90 primary blocker is unchanged.
+
+## Target-effect catalogue cross-check (A018)
+
+`catalogs/TARGET_EFFECT_SOURCE_CATALOGUE.json` is a fifth byte-identical member, recorded in
+`TARGET_EXTRACTION_HASHES.json`. `target_effect_catalogue_crosscheck.py` rebuilds the A012 coverage matrix in-process
+from the pinned game files (the same chain as the source-contract workflow) and compares it, site by site
+(path, key line, modifier key), with the catalogue's explicit assignments. Every catalogue assignment's file hash is
+checked against the pinned game ZIP; any mismatch fails closed. The committed result is
+`TARGET_EFFECT_CATALOGUE_CROSSCHECK_REPORT.json` (CI regenerates it and requires an identical file).
+
+Pinned inputs: country keys `production_factory_{max_efficiency,efficiency_gain,start_efficiency}_factor`: 441 sites
+in both, none catalogue-only, none matrix-only, no domain disagreement (balance_of_power 26, country_leader_traits 65,
+decisions 10, dynamic_modifiers 127, focus 1, ideas_laws_spirits 194, static_modifiers_difficulty 6,
+technologies 12); 277 inventory scalars carry the same raw text as the catalogue and 164 are non-scalar in the
+inventory. The matrix categories of those 441 sites are unchanged (RESOLVED_INACTIVE 314, UNRESOLVED 121,
+RESOLVED_ACTIVE 6). MIO keys `production_efficiency_{cap,gain}_factor` (joined by enclosing block line, because A011
+and the matrix key MIO sites by block line and the catalogue by key line): 43 of 152 catalogue sites are in both
+(ENG save-instance scoped), 109 are catalogue-only, 0 are matrix-only. Of the catalogue-only rows 102 are A011 source
+candidates that are not ENG save instances and 7 are not A011 candidates (3 `_land_policies.txt` policy sites,
+2 `DEN_organization.txt` sites and 2 `ai_bonus_weights.txt` selection weights the catalogue classifies as not a production
+bonus); all 143 A011 candidate sites are in the catalogue. Presence in both lists is never activation, selection or
+applicability proof; every row stays `applicability: UNRESOLVED` and the v0.90 primary blocker is unchanged.
+
