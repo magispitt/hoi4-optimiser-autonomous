@@ -1,0 +1,18 @@
+{
+  "run_id": "fallback-20261207T140716Z",
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "role": "WORKER",
+  "scheduled_for": "2026-12-07T14:05:00Z",
+  "started_at": "2026-12-07T14:07:16Z",
+  "finished_at": "2026-12-07T14:41:00Z",
+  "ran_over_one_hour": false,
+  "next_hour_boundary": "2026-12-07T15:05:00Z",
+  "overlap_into_next_slot_seconds": 0,
+  "project_start_head": "97cdb20475a26ae2841d24ddfacd44547d90b84f",
+  "project_end_head": "bef775647a449897f6b58a9b5724da305b96145d",
+  "project_commit_sha": "bef775647a449897f6b58a9b5724da305b96145d",
+  "project_commits": ["bef775647a449897f6b58a9b5724da305b96145d"],
+  "outcome": "PROGRESS_COMMITTED",
+  "ci_state_at_finish": "bef7756: repository validation success; approximation tools in progress (now 6 shards). Starting HEAD 97cdb20 was FAIL (approx-tools shards 1,2 and smoke cancelled at 45-min timeout; shard 1 also had a real failing test in test_ai_enemy).",
+  "notes": "Starting-HEAD CI FAIL so one CI repair, cursor unchanged at 112 (A018). Causes: stale test_ai_enemy pin (M001 intentionally changed --enemy semantics; pin updated, bounded), stale generalization_smoke summary plus >30 min smoke (combat now bounded 3 candidates/2 runs, summary regenerated, 590 s locally), test shards 3->6. Local: test_ai_enemy target test PASS, test_ci_workflow 9 passed, smoke regenerated 0 ERROR; full suite left to CI. Chain stopped: CI pending beyond the time limit. Commit trailer Claude-Session id may be inexact. capacity_stop_reason=ci_pending_time_limit; substantive_stages=1; project_commits=1; ci_cycles=0. Tool clock may be unreliable."
+}
