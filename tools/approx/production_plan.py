@@ -1180,6 +1180,9 @@ def render_text(rep):
                  f"({f['divisions_fielded']['note']})")
         for u in f["unresolved"]:
             L.append(f"    [UNRESOLVED] {u['value']}: {u['note']}")
+        if "training" in f:
+            from tools.approx import training as trn
+            L += trn.render_lines(f["training"])
     for u in rep["unresolved"]:
         L.append(f"  [UNRESOLVED] {u['value']}: {u['note']}")
     return "\n".join(L)
@@ -1237,6 +1240,8 @@ def main(argv=None):
                     help="do not apply start idea/law/technology production modifiers (pre-X033 output)")
     ap.add_argument("--field", default=None,
                     help="count template JSON file or bundled example name: divisions equipped and manned (X035)")
+    ap.add_argument("--training", action="store_true",
+                    help="with --field: divisions ready by the war date after the template's training time (X086)")
     ap.add_argument("--count-start-oob", action="store_true",
                     help="with --field: add the tag's start divisions (history/units, X065) to the fielded force")
     ap.add_argument("--dlc", nargs="*", default=None,
@@ -1257,6 +1262,8 @@ def main(argv=None):
     from tools.approx.naval_matchup import NavalMatchupError
     from tools.approx.ship_designs import ShipDesignsError
     try:
+        if a.training and not a.field:
+            raise ProductionPlanError("--training needs --field")
         if a.count_start_oob and (not a.field or a.save or a.optimise == "vs-enemy"):
             raise ProductionPlanError("--count-start-oob needs --field and cannot be combined with --save "
                                       "(the history order of battle is not the save state) or --optimise vs-enemy")
@@ -1335,6 +1342,19 @@ def main(argv=None):
                                               "(use --resources import or change the allocation)")
                 tpl_data = load_template_arg(a.field)
                 rep["field"] = field_force(zf, a.tag, rep, tpl_data, start_dlcs=a.dlc)
+                if a.training:
+                    from tools.approx import training as trn
+                    sv = sst.from_args(a)
+
+                    def _field_at(date):
+                        r2 = build_report(zf, a.tag, date, a.allocation, a.construction_policy, a.efficiency_rate,
+                                          naval, search, apply_modifiers=not a.no_start_modifiers,
+                                          tank_allocation=a.tank_allocation, tank_limit=a.tank_limit,
+                                          assume=a.assume_technologies, resources=a.resources,
+                                          save_start=sv, slot_cap=not a.no_slot_cap)
+                        return field_force(zf, a.tag, r2, tpl_data, start_dlcs=a.dlc)
+                    rep["field"]["training"] = trn.build(zf, tpl_data, a.war_date, sv["date"] if sv else START,
+                                                         rep["field"], _field_at)
                 if a.count_start_oob:
                     from tools.approx import start_oob
                     rep["field"]["template_composition"] = {"line": dict(tpl_data.get("line", {})),

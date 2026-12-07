@@ -1,0 +1,54 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-07T08:06:09Z",
+ "run_finished_at": "2026-12-07T08:16:00Z",
+ "starting_commit": "2e427b6c6151f7b863859daa573e233a50957a5d",
+ "precommit_head": "2e427b6c6151f7b863859daa573e233a50957a5d",
+ "topic": "X086: division training time (training.py, --training for production_plan --field and force_for_date)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261207T0815Z_x086_division_training.json",
+  "tools/approx/README.md",
+  "tools/approx/force_for_date.py",
+  "tools/approx/production_plan.py",
+  "tools/approx/tests/test_training.py",
+  "tools/approx/training.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_training (11 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_field_force, test_force_for_date, test_ci_workflow, test_front_door, test_war_date_sweep (112 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "remaining test files, smoke and acceptance jobs of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "2e427b6c6151f7b863859daa573e233a50957a5d",
+  "status": "PASS",
+  "details": "HOI4 repository validation succeeded at the starting HEAD; HOI4 approximation tools not applicable (docs/queue-only planner commit)."
+ },
+ "evidence_used": [],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then the queue task at the new cursor (X088).",
+ "notes": "New training.py reads sub-unit training_time from common/units and cites BASE_DEPLOYMENT_TRAINING, MIN_DIVISION_DEPLOYMENT_TRAINING, TRAINING_MAX_LEVEL (not applied). Division training = longest sub-unit training_time (APPROXIMATED); ready = divisions fielded at war date minus training days; zero when the deadline is not after the start. ROM infantry_7_2: 120 days; at 1939.1.1 17 fielded, 15 ready. Default force_for_date/production_plan output unchanged without --training (field/training sections absent). force_for_date --field alone still exits 2. Receipt finish time is an estimate written before commit.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "fallback-20261207T080609Z",
+  "scheduled_for": "2026-12-07T08:05:00Z",
+  "started_at": "2026-12-07T08:06:09Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-07/fallback-20261207T080609Z.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-07/fallback-20261207T080609Z.end.json"
+ }
+}

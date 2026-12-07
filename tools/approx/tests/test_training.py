@@ -1,0 +1,132 @@
+"""Focused regressions for X086: division training time (PLANNING_APPROXIMATION).
+
+Training days are re-read independently from common/units by regex; ready divisions are checked never to exceed
+equipped or fielded divisions; a war date within the training time of the start gives zero ready new divisions.
+Nothing here is exactness evidence.
+"""
+import io
+import json
+import re
+from contextlib import redirect_stdout
+
+import pytest
+
+from tools.approx import force_for_date as ffd
+from tools.approx import manpower_check as mc
+from tools.approx import production_plan as pp
+from tools.approx import training as trn
+from tools.approx.clausewitz import open_pinned, read_member
+from tools.approx.division_eval import load_template_arg
+
+TAG = "ROM"
+ALLOC = {"infantry_equipment_1": 0.6, "artillery_equipment_1": 0.2, "support_equipment_1": 0.2}
+
+
+@pytest.fixture(scope="module")
+def zf():
+    with open_pinned() as z:
+        yield z
+
+
+def _raw_training_time(zf, file_line):
+    name, line = file_line.rsplit(":", 1)
+    depth, body = 0, []
+    for ln in read_member(zf, name).splitlines()[int(line) - 1:]:
+        code = ln.split("#", 1)[0]
+        body.append(code)
+        depth += code.count("{") - code.count("}")
+        if depth == 0 and "{" in "".join(body):
+            break
+    return float(re.search(r"\btraining_time\s*=\s*([\d.]+)", "\n".join(body)).group(1))
+
+
+@pytest.mark.parametrize("example", ["infantry_10", "infantry_7_2", "infantry_9_1"])
+def test_training_days_equal_independent_reread(zf, example):
+    data = load_template_arg(example)
+    tr = trn.template_training(zf, data)
+    rows = tr["sub_units"]["value"]
+    assert tr["sub_units"]["status"] == "SOURCE_DERIVED"
+    for r in rows:
+        assert r["training_time"] == _raw_training_time(zf, r["file_line"])
+    assert tr["division_training_days"]["value"] == max(_raw_training_time(zf, r["file_line"]) for r in rows)
+    assert tr["division_training_days"]["status"] == "APPROXIMATED"
+
+
+def test_defines_cited_with_lines(zf):
+    d = trn.read_defines(zf)
+    text = read_member(zf, trn.DEFINES).splitlines()
+    for key, v in d.items():
+        assert v["status"] == "SOURCE_DERIVED"
+        line = int(v["note"].rsplit(":", 1)[1])
+        assert re.match(rf"\s*{key}\s*=", text[line - 1])
+
+
+def test_missing_sub_unit_fails_closed(zf):
+    with pytest.raises(trn.TrainingError):
+        trn.template_training(zf, {"name": "x", "line": {"no_such_unit": 1}, "support": []})
+
+
+def _field(zf, date):
+    rep = pp.build_report(zf, TAG, date, ALLOC)
+    return pp.field_force(zf, TAG, rep, load_template_arg("infantry_7_2"))
+
+
+def test_ready_never_exceeds_equipped(zf):
+    tpl = load_template_arg("infantry_7_2")
+    for war in ("1937.1.1", "1938.1.1", "1939.1.1"):
+        now = _field(zf, war)
+        sec = trn.build(zf, tpl, war, "1936.1.1", now, lambda d: _field(zf, d))
+        ready = sec["divisions_ready"]["value"]
+        assert 0 <= ready <= sec["divisions_fielded"]["value"] <= sec["divisions_equipped"]["value"]
+        assert sec["divisions_ready"]["status"] == "APPROXIMATED"
+        # independent: ready equals the fielded count evaluated at war date minus training days
+        assert ready == _field(zf, sec["training_start_deadline"]["value"])["divisions_fielded"]["value"]
+    assert sec["exactness_evidence"] is False
+
+
+def test_war_date_inside_training_time_gives_zero_ready(zf):
+    tpl = load_template_arg("infantry_7_2")
+    war = "1936.3.1"  # 60 days after the start, training takes 120
+    now = _field(zf, war)
+
+    def boom(d):
+        raise AssertionError("no earlier evaluation expected")
+    sec = trn.build(zf, tpl, war, "1936.1.1", now, boom)
+    assert sec["divisions_ready"]["value"] == 0
+
+
+def test_cli_production_plan_training(zf):
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        rc = pp.main(["--tag", TAG, "--war-date", "1939.1.1", "--allocation", json.dumps(ALLOC),
+                      "--field", "infantry_7_2", "--training", "--format", "json"])
+    assert rc == 0
+    sec = json.loads(buf.getvalue())["field"]["training"]
+    assert sec["training_days"]["value"] == 120
+    assert sec["divisions_ready"]["value"] <= sec["divisions_equipped"]["value"]
+
+
+def test_training_needs_field(zf):
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        rc = pp.main(["--tag", TAG, "--war-date", "1939.1.1", "--allocation", json.dumps(ALLOC), "--training"])
+    assert rc == 2 and "FAILED_CLOSED" in buf.getvalue()
+
+
+def test_cli_force_for_date_training():
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        rc = ffd.main(["--tag", TAG, "--war-date", "1939.1.1", "--field", "infantry_7_2", "--training",
+                       "--format", "json"])
+    assert rc == 0
+    rep = json.loads(buf.getvalue())
+    t = rep["training"]
+    assert t["divisions_ready"]["value"] <= t["divisions_equipped"]["value"]
+    assert rep["stages"]["training"]["trust_status"].startswith("EXPERIMENTAL")
+
+
+def test_force_for_date_field_without_training_still_rejected():
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        rc = ffd.main(["--tag", TAG, "--war-date", "1939.1.1", "--field", "infantry_7_2"])
+    assert rc == 2

@@ -52,7 +52,8 @@ from tools.approx.tech_schedule import ScheduleError, date_to_day
 SCHEMA = "force_for_date/1"
 START = "1936.1.1"
 README = Path(__file__).resolve().parent / "README.md"
-STAGES = ("construction", "technologies", "land", "air", "navy", "production", "focus", "design_availability")
+STAGES = ("construction", "technologies", "land", "air", "navy", "production", "focus", "design_availability",
+          "training")
 # stage -> (source tool, README trust-table row key)
 STAGE_TOOLS = {
     "construction": ("construction_plan", "construction_plan"),
@@ -63,6 +64,7 @@ STAGE_TOOLS = {
     "production": ("production_plan", "production_plan"),
     "focus": ("opening_plan", "opening_plan"),
     "design_availability": ("design_techs", "design_techs"),
+    "training": ("training", "training"),
 }
 DEFAULTS = {"construction_policy": ["mil-only"], "objective": "weighted_units", "division_roles": ["infantry"],
             "tank_roles": ["light", "medium"], "air_missions": ["fighter"], "ship_hulls": ["destroyer"],
@@ -130,7 +132,8 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                  top=None, tank_limit=None, division_limit=None, max_support=None, air_limit=None,
                  ship_limit=None, max_hulls=None, grid_step=None, save_start=None, war_date_auto=None,
                  design_availability=False, user_objective=None, checklist=False, apply_rewards=True,
-                 target_laws=None, resources=None, slot_cap=True, fill_idle=None, decisions=None):
+                 target_laws=None, resources=None, slot_cap=True, fill_idle=None, decisions=None,
+                 training_template=None):
     from tools.approx import air_designs as ad
     from tools.approx import construction_plan as cp
     from tools.approx import land_force_design as lfd
@@ -368,6 +371,23 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                                                     law_changes=law_changes, slot_cap=slot_cap,
                                                     trade=res_mod.trade_plan(zf, tag, shares, cap).factories)
         sec["production"]["candidates"] = cand_note
+        if training_template is not None:  # X086: divisions ready after the template's training time
+            from tools.approx import training as trn
+            from tools.approx.manpower_check import ManpowerCheckError
+            chosen_t = {ln["equipment"]: ln["share"]["value"] for ln in sec["production"]["lines"]
+                        if ln["kind"] == "military"}
+            res_arg = resources if resources is not None else None
+
+            def _prod_at(date):
+                return pp.build_report(zf, tag, date, chosen_t, p["construction_policy"], None, None, None,
+                                       rewards=effects, law_changes=law_changes, resources=res_arg,
+                                       save_start=save_start, slot_cap=slot_cap)
+            try:
+                field_now = pp.field_force(zf, tag, sec["production"], training_template)
+                sec["training"] = trn.build(zf, training_template, war_date, start, field_now,
+                                            lambda d: pp.field_force(zf, tag, _prod_at(d), training_template))
+            except (ManpowerCheckError, trn.TrainingError) as exc:
+                raise ForceForDateError(f"--training: {exc}") from exc
         # 7. focus (optional)
         if goal:
             sec["focus"] = {**focus, "unresolved": f_unres}
@@ -637,6 +657,9 @@ def _lines(rep):
             L += [(head, f"UNRESOLVED {u['value']}") for u in e["unresolved"]]
         for e in (e["per_enemy"].values() if "per_enemy" in e else [e]):
             _enemy_lines(L, head, e)
+    if "training" in rep:
+        from tools.approx import training as trn
+        L += [("Training (X086, PLANNING_APPROXIMATION)", x.strip()) for x in trn.render_lines(rep["training"])]
     if "border" in rep:
         from tools.approx import border_front
         L += [("Border with the enemy (PLANNING_APPROXIMATION)", x) for x in border_front.lines(rep["border"])]
@@ -695,8 +718,9 @@ def sweep_dates(a):
         return wds.every_n_months(a.war_date, a.sweep_every, a.until)
     if a.war_date is None:
         raise ForceForDateError("give --war-date, or --war-date-sweep")
-    if a.field or a.threshold:
-        raise wds.SweepError("--field and --threshold apply to a sweep (--war-date-sweep or --sweep-every)")
+    if a.threshold or (a.field and not a.training):
+        raise wds.SweepError("--field and --threshold apply to a sweep (--war-date-sweep or --sweep-every); "
+                             "a single date takes --field only with --training")
     return None
 
 
@@ -741,6 +765,8 @@ def main(argv=None):
     for k in ("top", "tank-limit", "division-limit", "max-support", "air-limit", "ship-limit", "max-hulls"):
         ap.add_argument(f"--{k}", type=int, default=None)
     ap.add_argument("--grid-step", type=float, default=None)
+    ap.add_argument("--training", action="store_true",
+                    help="add divisions ready after the --field template's training time (X086); single war date")
     ap.add_argument("--design-availability", action="store_true",
                     help="report when each recommended design becomes available (design_techs, X038)")
     ap.add_argument("--checklist", action="store_true",
@@ -791,6 +817,10 @@ def main(argv=None):
         if dates is not None and a.format in ("html", "print"):
             raise ForceForDateError(f"--format {a.format} is not supported with a war-date sweep")
         template = load_template_arg(a.field) if a.field else None
+        if a.training and not a.field:
+            raise ForceForDateError("--training needs --field TEMPLATE")
+        if a.training and dates is not None:
+            raise ForceForDateError("--training applies to a single war date, not a sweep")
         thresholds = wds.parse_thresholds(a.threshold, template is not None)
         kwargs = dict(goal=a.goal, objective=a.objective, allocation=alloc,
                       construction_policy=a.construction_policy, targets=a.research_targets,
@@ -801,6 +831,7 @@ def main(argv=None):
                       design_availability=a.design_availability, user_objective=uobj, checklist=a.checklist,
                       apply_rewards=not a.no_focus_rewards, target_laws=a.target_law, resources=a.resources,
                       slot_cap=not a.no_slot_cap, decisions=a.decisions or None,
+                      training_template=template if a.training else None,
                       **({"fill_idle": a.fill_idle} if a.fill_idle != "none" else {}))
         if dates is not None and a.target_law:
             raise ForceForDateError("--target-law is not supported with a war-date sweep")
