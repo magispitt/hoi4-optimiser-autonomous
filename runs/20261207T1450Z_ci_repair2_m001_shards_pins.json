@@ -1,0 +1,69 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-07T14:07:16Z",
+ "run_finished_at": "2026-12-07T14:45:00Z",
+ "starting_commit": "97cdb20475a26ae2841d24ddfacd44547d90b84f",
+ "precommit_head": "97cdb20475a26ae2841d24ddfacd44547d90b84f",
+ "topic": "Second CI repair for M001 (cursor not advanced): stale pin in test_ai_enemy, stale generalization-smoke summary, and 3-shard CI exceeding 45 minutes",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  ".github/workflows/approx-tools.yml",
+  "AUTOMATION_PROVIDER.md",
+  "tools/approx/generalization_smoke.py",
+  "tools/approx/generalization_smoke_results.json",
+  "tools/approx/tests/test_ai_enemy.py",
+  "tools/approx/tests/test_ci_workflow.py",
+  "runs/20261207T1450Z_ci_repair2_m001_shards_pins.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_ai_enemy.py (before fix)",
+   "status": "FAIL",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "test_force_for_date_adds_only_the_enemy_section failed, matching the F in CI shard 1 of run 47818393020"
+  },
+  {
+   "name": "pytest test_ai_enemy.py -k adds_only_the_enemy (after fix)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "1 passed"
+  },
+  {
+   "name": "pytest test_ci_workflow.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "9 passed"
+  },
+  {
+   "name": "python -m tools.approx.generalization_smoke --write",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "32 countries, 0 ERROR, 590 s; summary regenerated"
+  },
+  {
+   "name": "full approximation suite",
+   "status": "NOT_RUN",
+   "environment": "local",
+   "details": "left to exact-SHA CI"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "97cdb20475a26ae2841d24ddfacd44547d90b84f",
+  "status": "FAIL",
+  "details": "run 47818393020: repository validation success; approximation tools: shards 1 and 2 and smoke cancelled at the 45-minute timeout, shard 3 passed in 38m20s (367 tests); shard 1 log showed one failing test (test_ai_enemy); 14 acceptance jobs passed"
+ },
+ "evidence_used": [],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI (approx-tools now 6 shards); if all PASS continue with cursor 112 (A018).",
+ "notes": "CI repair, cursor unchanged (112, A018). Causes: (1) test_force_for_date_adds_only_the_enemy_section pinned pre-M001 behaviour (enemy changes only the added section); M001 intentionally makes the enemy estimate the combat opponent set, so land, production, summary and parameters now differ. UPDATED the pin (changed keys bounded to those four, land must change, everything else identical, enemy section still asserted); no acceptance test weakened. (2) The committed generalization_smoke_results.json was not regenerated in M001 (unresolved_items +4 per country from the combat not-modelled notes) and the smoke itself took >30 min at default combat bounds; the smoke now bounds combat to 3 candidates and 2 runs (recorded in the summary; 590 s locally, under the test's 15-minute limit) and the summary is regenerated. (3) approximation-tools tests took 38 min in one shard; shards raised 3 -> 6 (weights balanced 477/476), pins in test_ci_workflow updated accordingly (every file still in exactly one shard). Capability improved: none new; restores the CI gate for M001 (combat-ranked default). Flagship benefit: keeps the combat default releasable. Benchmarks unchanged. Remaining deficiencies: simulated combat dominates test time (about 100 s per default force_for_date); a faster combat screen or cached ranking is still worth a task; smoke job total time and examples --check remain unmeasured under the new bounds. Receipt finish time is an estimate; exact-SHA CI not yet known at commit.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "fallback-20261207T140716Z",
+  "scheduled_for": "2026-12-07T14:05:00Z",
+  "started_at": "2026-12-07T14:07:16Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-07/fallback-20261207T140716Z.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-07/fallback-20261207T140716Z.end.json"
+ }
+}

@@ -130,5 +130,13 @@ def test_force_for_date_adds_only_the_enemy_section():
     assert code == 0, out
     with_ai = json.loads(out)
     section = with_ai.pop("enemy_estimate")
-    assert with_ai == json.loads(plain)
+    base = json.loads(plain)
+    # M001 (2026-12-07): --enemy now also sets the combat opponents of the division ranking, so the land stage, the
+    # production plan fielding it, the summary lines drawn from it and the recorded parameters legitimately differ. The earlier pin ("with_ai == plain")
+    # encoded the pre-M001 behaviour that the enemy changed nothing but the added section. Everything else stays
+    # byte-identical, and the changed keys are bounded to those four.
+    changed = {k for k in set(with_ai) | set(base) if with_ai.get(k) != base.get(k)}
+    assert changed <= {"land", "production", "summary", "parameters"}, changed
+    assert "land" in changed, "the enemy estimate must reach the division ranking"
+    assert set(with_ai) == set(base)
     assert section["enemy"] == "HUN" and section["start_divisions"]["divisions"]["value"] > 0

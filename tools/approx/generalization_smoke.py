@@ -30,8 +30,11 @@ SCHEMA = "generalization_smoke/1"
 SUMMARY = Path(__file__).resolve().parent / "generalization_smoke_results.json"
 MAJORS, OTHERS = 10, 22
 WAR_DATE = "1937.6.1"
+# M001 made simulated combat the default division objective, which cost about 100 s per country at the default combat
+# bounds (32 countries exceeded the CI job timeout). This smoke proves only that the chain runs and fails closed, so the
+# combat ranking is bounded to 3 candidates and 2 runs per cell (the certified simulator is still what ranks them).
 BOUNDS = {"tank_roles": ["light"], "top": 1, "tank_limit": 10, "division_limit": 30, "air_limit": 50,
-          "ship_limit": 20, "max_hulls": 1}
+          "ship_limit": 20, "max_hulls": 1, "combat_options": {"max_candidates": 3, "runs": 2}}
 SECTIONS = ("construction", "technologies", "land", "air", "navy", "production")
 
 
