@@ -1658,17 +1658,16 @@
       "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
     },
     {
-      "id": "M004",
-      "title": "Milestone A acceptance: Romania 1939-09-01 end-to-end against baselines, and a separate product-readiness gate",
+      "id": "M005",
+      "title": "Enemy and terrain change the decision: border terrain mix and enemy estimate feed the combat ranking and production objective",
       "track": "approximation (Milestone A: infantry force optimisation)",
-      "objective": "First end-to-end usefulness demonstration (not a country-specific target). Run force_for_date for ROM, war date 1939.9.1, enemy SOV (declared, with DLC set and search bounds in a committed plan config). Compare the recommended force (templates + production + fielded divisions) with baselines under equal industry and manpower: conventional infantry (infantry_9_1, infantry_7_2) with balanced production, a plausible historical template, and the previous soft_attack recommendation. Evaluate fielded forces in the Land Combat Simulator on attack and defence, plains and forest, with held-out seeds; report win probability, losses, exchange, stability across seeds and uncertainty. Add tools/approx/readiness.json (product-readiness gate) listing known failures; the front door prints NOT READY for the flagship while any remain. Development CI may pass with documented known failures.",
+      "objective": "Enemy estimates (X066/X067) and border terrain (X075) are presented beside the recommendation but do not change it. Feed the border terrain mix into the combat evaluation's terrain weights and the enemy estimate into the opponent set and the fieldable objective, so a different enemy or border can change the recommended templates and production.",
       "constraints": [
         "Output stays PLANNING_APPROXIMATION; certified simulators, designers and adapters are called unmodified.",
         "Where an existing regression pins the defective behaviour, update it and say so in the receipt; never weaken an acceptance test.",
-        "Receipt states: capability improved, limitation reduced, evidence, flagship benefit, benchmark change, remaining deficiencies.",
-        "Routine CI runs a bounded subset; the full run is a documented command."
+        "Receipt states: capability improved, limitation reduced, evidence, flagship benefit, benchmark change, remaining deficiencies."
       ],
-      "done_when": "Benchmark result (JSON and markdown) and acceptance test committed with approx-tools CI passing. Milestone A is marked met in readiness.json only if the recommendation beats or ties every baseline with stable ranking across held-out seeds; otherwise the gate records the failure and its cause and stays failed (that is an acceptable outcome for this task). Queue cursor advances by one.",
+      "done_when": "Regressions committed with approx-tools CI passing, showing at least one case where changing the enemy or the border terrain changes the recommended template or production split, with the reason printed, and a case where it does not (stability). Queue cursor advances by one.",
       "owner_inserted": "owner directive 2026-12-07 (OWNER_DIRECTIVE_2026-12-07.md; ROADMAP.md 'Milestone-based development'); inserted by the owner session"
     },
     {
@@ -1686,16 +1685,17 @@
       "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
     },
     {
-      "id": "M005",
-      "title": "Enemy and terrain change the decision: border terrain mix and enemy estimate feed the combat ranking and production objective",
+      "id": "M004",
+      "title": "Milestone A acceptance: Romania 1939-09-01 end-to-end against baselines, and a separate product-readiness gate",
       "track": "approximation (Milestone A: infantry force optimisation)",
-      "objective": "Enemy estimates (X066/X067) and border terrain (X075) are presented beside the recommendation but do not change it. Feed the border terrain mix into the combat evaluation's terrain weights and the enemy estimate into the opponent set and the fieldable objective, so a different enemy or border can change the recommended templates and production.",
+      "objective": "First end-to-end usefulness demonstration (not a country-specific target). Run force_for_date for ROM, war date 1939.9.1, enemy SOV (declared, with DLC set and search bounds in a committed plan config). Compare the recommended force (templates + production + fielded divisions) with baselines under equal industry and manpower: conventional infantry (infantry_9_1, infantry_7_2) with balanced production, a plausible historical template, and the previous soft_attack recommendation. Evaluate fielded forces in the Land Combat Simulator on attack and defence, plains and forest, with held-out seeds; report win probability, losses, exchange, stability across seeds and uncertainty. Add tools/approx/readiness.json (product-readiness gate) listing known failures; the front door prints NOT READY for the flagship while any remain. Development CI may pass with documented known failures.",
       "constraints": [
         "Output stays PLANNING_APPROXIMATION; certified simulators, designers and adapters are called unmodified.",
         "Where an existing regression pins the defective behaviour, update it and say so in the receipt; never weaken an acceptance test.",
-        "Receipt states: capability improved, limitation reduced, evidence, flagship benefit, benchmark change, remaining deficiencies."
+        "Receipt states: capability improved, limitation reduced, evidence, flagship benefit, benchmark change, remaining deficiencies.",
+        "Routine CI runs a bounded subset; the full run is a documented command."
       ],
-      "done_when": "Regressions committed with approx-tools CI passing, showing at least one case where changing the enemy or the border terrain changes the recommended template or production split, with the reason printed, and a case where it does not (stability). Queue cursor advances by one.",
+      "done_when": "Benchmark result (JSON and markdown) and acceptance test committed with approx-tools CI passing. Milestone A is marked met in readiness.json only if the recommendation beats or ties every baseline with stable ranking across held-out seeds; otherwise the gate records the failure and its cause and stays failed (that is an acceptable outcome for this task). Queue cursor advances by one.",
       "owner_inserted": "owner directive 2026-12-07 (OWNER_DIRECTIVE_2026-12-07.md; ROADMAP.md 'Milestone-based development'); inserted by the owner session"
     },
     {
@@ -2050,6 +2050,13 @@
       "by": "owner session",
       "authority": "OWNER_DIRECTIVE_2026-12-07.md section 17",
       "summary": "Inserted M001-M005 (Milestone A flagship integration) and E001 at the cursor; moved R005, R006, R010 forward; X097 after integration; deferred X088, X089, X091, X094, X095, X096 (Milestone B-D) before the refill task. Nothing deleted; cursor unchanged.",
+      "unnamed_tasks_kept": []
+    },
+    {
+      "date": "2026-12-07",
+      "by": "planner (Opus) session_015GHZW1JZmPLZE6MHSX7BTE",
+      "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' planner alignment review; OWNER_DIRECTIVE_2026-12-07.md sections 4-5 and 15",
+      "summary": "Alignment review of tasks[117..126]: M005 (enemy and terrain feed the combat ranking and production objective) moved from index 122 to 120, ahead of M004 (Milestone A end-to-end acceptance), which moves from 120 to 122; A021 stays at 121. Reason: ROADMAP.md 'Milestone-based development' defines Milestone A for a given terrain and enemy force, and M005's own objective records that enemy estimates and border terrain are presented beside the recommendation but do not change it. Running M004 first would record the Milestone A verdict for ROM vs SOV on an advisor known to ignore the declared enemy and terrain (directive section 2 finding; priority 5 before priority 8), so the benchmark would have to be rerun. Nothing deleted, no done condition or objective changed, cursor unchanged at 117 (R006).",
       "unnamed_tasks_kept": []
     }
   ]

@@ -1,0 +1,57 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-07T23:10:43Z",
+ "run_finished_at": "2026-12-07T23:25:58Z",
+ "starting_commit": "b25a4d38e2722dc2ec90b51d67472a93e37cd2e6",
+ "precommit_head": "b25a4d38e2722dc2ec90b51d67472a93e37cd2e6",
+ "topic": "Planner option (a3) alignment review: M005 (enemy and terrain feed the decision) ahead of M004 (Milestone A end-to-end acceptance)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261207T233000Z_planner_alignment_review.json"
+ ],
+ "tests": [
+  {
+   "name": "starting-head CI",
+   "status": "PASS",
+   "environment": "GitHub Actions",
+   "details": "Exact SHA b25a4d3: HOI4 repository validation run 47937067893 success; HOI4 approximation tools run 47937067540 success (all 10 test shards, 12 acceptance jobs, smoke and approx-tools; completed 23:23:43Z after this run started; waited for it before any project commit)."
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "CONTROL_PLANE_OK"
+  },
+  {
+   "name": "queue integrity: same multiset of 145 task ids, cursor 117 unchanged, only indices 120 and 122 swapped, A013 still last (scripted)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "receipt JSON Schema validation against RUN_RECEIPT_SCHEMA.json",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "b25a4d38e2722dc2ec90b51d67472a93e37cd2e6",
+  "status": "PASS",
+  "workflow_run_url": null,
+  "details": "Exact SHA b25a4d3: HOI4 repository validation run 47937067893 success; HOI4 approximation tools run 47937067540 success (all 10 test shards, 12 acceptance jobs, smoke and approx-tools; completed 23:23:43Z after this run started; waited for it before any project commit)."
+ },
+ "evidence_used": [
+  "OWNER_DIRECTIVE_2026-12-07.md sections 2, 4, 5, 15; ROADMAP.md 'Milestone-based development' (Milestone A defined for a given terrain and enemy force); AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' revised order of precedence",
+  "AUTONOMOUS_ATOMIC_QUEUE.json at b25a4d3: cursor 117 (R006), 145 tasks, A013 last; 27 non-refill tasks before it (21 active, 6 DEFERRED); no pending_owner_reprioritization or owner_reorder_request",
+  "HUMAN_ACTION_REQUEST.json: HAR-2026-11-30-X014-LAND-GOLDENS CLOSED_UNRECOVERABLE; no OPEN request blocks the cursor",
+  "tasks M004 and M005 objectives/done conditions (M005: enemy estimates and border terrain 'are presented beside the recommendation but do not change it')",
+  "runs/20261207T223600Z_m003_pipeline_propagation.json (production_plan starts every line on the start date; PRODUCED_BEFORE_AVAILABILITY flagged, not repaired)",
+  "runs/20261207T153000Z_planner_feature_timeline.json next_action (air/naval combat ranking not yet wired into force_for_date)",
+  "issue #1 owner (96706608) comments, read-only"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "notes": "Precedence: no pending_owner_reprioritization, no owner_reorder_request; tasks[117]=R006 not blocked (only HUMAN_ACTION_REQUEST is CLOSED_UNRECOVERABLE) and not a refill task, so (a3) alignment review applies before top-up/timeline. Window tasks[117..126]: R006, A020, R010, M004, A021, M005, X097, R007, A022, R008. Finding: M004 (Milestone A end-to-end acceptance, ROM 1939.9.1 vs declared enemy SOV, marks Milestone A in readiness.json) was ordered before M005, which is the fix for the directive section 2 finding that enemy estimates and terrain do not influence the recommendation. ROADMAP.md defines Milestone A for a given terrain and enemy force, so M004 run first would record its verdict on an advisor known to ignore the declared enemy and terrain and would need to be rerun (preserves a known defect in the benchmark). Action: swap indices 120 and 122 (M005 now 120, A021 121, M004 122). Nothing deleted, no objective or done condition changed, cursor unchanged at 117; reorganizations[] record appended. Other window tasks: R006 (directive priority 6), R010 (temporal generalization finding), X097 (owner-placed after integration), R007/R008 (priority 7) aligned; A020/A021/A022 are the exactness share on factory efficiency (directive's top exactness priority) and each can move containers from UNRESOLVED to RESOLVED from snapshot/source state, unlike A018/A019 which left categories unchanged, so kept; no duplicates (M004 overlaps R011/R012 only partly: different enemy pairs and a generic stability check). Top-up: 27 non-refill tasks remain before A013 counting the 6 DEFERRED entries, the convention used by previous planner receipts, so not due; only 21 are active. Items for the next top-up (not added here; a3 cannot add tasks): (1) wire combat-ranked air and naval designs into force_for_date (directive priority 1-2; force_for_date still passes single-stat objectives to air_designs/ship_designs per the 15:00Z planner receipt); (2) production line start at equipment availability date (M003 next_action); (3) issue #1 findings below; new active tasks should precede the DEFERRED X088-X096 block. Review inbox issue #1 (owner 96706608 only, advisory): body and comments through 7481837026 unchanged and still DEFERRED to the next top-up. New 7493968714 (R005 at 092fdcd approx CI red: X064 smoke and byte-equal generalization summary): verified that 9b3dd94 regenerated the summary and its exact-SHA approximation-tools and repository-validation runs succeeded; the requested inspection that changed fields reflect the combat-tank default rather than missing stages is not separately verified this run and is covered by queued R013 (per-stage outcomes in generalization smoke). Disposition: ALREADY COVERED (9b3dd94, R013). No write to the issue.",
+ "next_action": "Worker executes R006 (cursor 117) at the next worker slot (2026-12-08 00:05Z). Next planner run (2026-12-08 07:00Z): alignment review, then top-up when due or the timeline (stale since 413d191, cursor 112) and health report; the next top-up should add the three items listed in notes ahead of the DEFERRED entries."
+}
