@@ -132,7 +132,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                  ship_limit=None, max_hulls=None, grid_step=None, save_start=None, war_date_auto=None,
                  design_availability=False, user_objective=None, checklist=False, apply_rewards=True,
                  target_laws=None, resources=None, slot_cap=True, fill_idle=None, decisions=None,
-                 training_template=None):
+                 training_template=None, division_objective=None, enemy_tag=None, combat_options=None):
     from tools.approx import air_designs as ad
     from tools.approx import construction_plan as cp
     from tools.approx import land_force_design as lfd
@@ -176,6 +176,16 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
         raise ForceForDateError(str(exc)) from exc
     if p["objective"] not in ("weighted_units", "ic"):
         raise ForceForDateError(f"--objective must be weighted_units or ic, got {p['objective']!r}")
+    # M001: division templates are ranked by simulated combat unless a single-stat objective is named explicitly
+    from tools.approx import division_combat as _dc
+    div_obj = division_objective or _dc.OBJECTIVE
+    enemy_tags = [] if not enemy_tag else (list(enemy_tag) if isinstance(enemy_tag, (list, tuple)) else [enemy_tag])
+    p["division_objective"] = (user_objective.describe() if user_objective is not None else div_obj)
+    p["division_objective_source"] = ("explicit --objective-file (X043 weighted objective)" if user_objective is not None
+                                      else "explicit single-stat option" if div_obj != _dc.OBJECTIVE
+                                      else "default: simulated combat (certified Land Combat Simulator)")
+    p["combat_opponents"] = ("enemy estimate: " + enemy_tags[0]) if (enemy_tags and div_obj == _dc.OBJECTIVE
+                                                                     and user_objective is None) else "generic reference set"
     if user_objective is not None:
         p["user_objective"] = user_objective.describe()
         if user_objective.constraints.get("min_divisions") is not None:
@@ -293,7 +303,10 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                               if t not in plain and t not in design_assume]
         # 3. land
         sec["land"] = lfd.build_report(zf, tag, war_date, tank_roles=p["tank_roles"],
-                                       division_roles=p["division_roles"], division_objective=user_objective or "soft_attack_per_ic",
+                                       division_roles=p["division_roles"], division_objective=user_objective or div_obj,
+                                       enemy=(enemy_tags[0] if enemy_tags and user_objective is None
+                                              and div_obj == _dc.OBJECTIVE else None),
+                                       combat_options=combat_options,
                                        top=p["top"],
                                        tank_limit=p["tank_limit"], division_limit=p["division_limit"],
                                        max_support=p["max_support"], targets=list(targets), assume=list(design_assume))
@@ -752,6 +765,14 @@ def main(argv=None):
     ap.add_argument("--no-focus-rewards", action="store_true",
                     help="with --goal: do not apply focus rewards to the plan")
     ap.add_argument("--objective", choices=("weighted_units", "ic"), default=None)
+    ap.add_argument("--division-objective", default=None,
+                    help="division ranking: simulated combat (default, M001) or an explicit single-stat objective, "
+                         "e.g. soft_attack_per_ic (labelled single-stat in the report)")
+    from tools.approx import division_designs as _dd
+    ap.add_argument("--combat-candidates", type=int, default=_dd.dc.DEFAULT_CANDIDATES)
+    ap.add_argument("--combat-runs", type=int, default=_dd.dc.DEFAULT_RUNS)
+    ap.add_argument("--seed", type=int, default=_dd.dc.DEFAULT_SEED)
+    ap.add_argument("--terrain", nargs="+", default=list(_dd.dc.DEFAULT_TERRAINS))
     ap.add_argument("--objective-file", default=None, help="weighted objective/constraints JSON (X043)")
     ap.add_argument("--allocation", default=None, help="JSON {equipment_id: share}; skips the allocation search")
     ap.add_argument("--construction-policy", nargs="+", default=None)
@@ -833,6 +854,8 @@ def main(argv=None):
                       apply_rewards=not a.no_focus_rewards, target_laws=a.target_law, resources=a.resources,
                       slot_cap=not a.no_slot_cap, decisions=a.decisions or None,
                       training_template=template if a.training else None,
+                      division_objective=a.division_objective, enemy_tag=None,
+                      combat_options=_dd.combat_options(a),
                       **({"fill_idle": a.fill_idle} if a.fill_idle != "none" else {}))
         if dates is not None and a.target_law:
             raise ForceForDateError("--target-law is not supported with a war-date sweep")
@@ -845,6 +868,7 @@ def main(argv=None):
             if len(enemies) > 1 and dates is not None:
                 raise ForceForDateError("a war-date sweep does not use --enemy; several enemies are not supported")
             if dates is None:
+                kwargs["enemy_tag"] = [e for e in enemies if e]  # M001: combat opponents = the enemy estimate
                 if len(enemies) > 1 and str(a.war_date).strip().lower() == "auto":
                     war_date, auto = coalition.war_date_auto(zf, a.tag, enemies, save, resolve_war_date)
                 else:

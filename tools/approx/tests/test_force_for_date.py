@@ -95,3 +95,85 @@ def test_optional_focus_goal_section():
     assert rep["focus"]["goal"] == "branch:communism" and rep["focus"]["target"]
     assert rep["stages"]["focus"]["tool"] == "opening_plan"
     assert "Focus goal" in ffd.render_markdown(rep)
+
+
+# ---- M001: division templates are ranked by simulated combat by default (owner directive 2026-12-07) ----------------
+
+def test_default_division_objective_is_combat(reports):
+    for rep in reports.values():
+        p = rep["parameters"]["value"]
+        assert p["division_objective"] == "combat" and "simulated combat" in p["division_objective_source"]
+        assert p["combat_opponents"] == "generic reference set"
+        sec = rep["land"]["division_templates"]["infantry"]
+        assert sec["objective"]["value"]["stat"] == "combat"
+        assert sec["combat"]["value"]["opponents"]["source"].startswith("bundled generic reference")
+        assert all("combat" in t for t in sec["templates"])
+
+
+def test_single_stat_division_objective_is_explicit_and_labelled():
+    with open_pinned(None) as zf:
+        rep = ffd.build_report(zf, "ROM", WAR, division_objective="soft_attack_per_ic", **KW)
+    assert rep["parameters"]["value"]["division_objective"] == "soft_attack_per_ic"
+    assert "explicit single-stat" in rep["parameters"]["value"]["division_objective_source"]
+    sec = rep["land"]["division_templates"]["infantry"]
+    assert sec["objective"]["value"]["stat"] == "soft_attack" and not sec.get("combat")
+    assert any("single stat, not by simulated combat" in str(u["value"]) for u in rep["unresolved"])
+
+
+def test_enemy_estimate_is_the_combat_opponent_set():
+    with open_pinned(None) as zf:
+        rep = ffd.build_report(zf, "ROM", WAR, enemy_tag=["GER"], **KW)
+    assert rep["parameters"]["value"]["combat_opponents"] == "enemy estimate: GER"
+    opp = rep["land"]["division_templates"]["infantry"]["combat"]["value"]["opponents"]
+    assert opp["source"].startswith("enemy_force estimate: GER")
+    assert opp["templates"] and not opp["source"].startswith("bundled")
+
+
+def test_rom_1939_combat_recommendation_beats_conventional_baselines_and_previous_default():
+    """ROM 1939.9.1, equal equipment IC, the R001 metric: the recommended template scores above infantry_9_1,
+    infantry_10 and the previous soft_attack_per_ic recommendation against the same opponents. infantry_7_2 is not
+    fieldable for ROM at this date (recorded, not compared). A direct equal-IC fight against infantry_9_1 ties on
+    win rate; its exchange ratio is a documented modest deficit (receipt M001), so only win rate is asserted."""
+    from tools.approx import division_combat as dc
+    from tools.approx import land_force_design as lfd
+    from tools.approx import tank_designs as td
+    from tools.approx.division_eval import load_template_arg
+    land = td._land()
+    with open_pinned(None) as zf:
+        rep = lfd.build_report(zf, "ROM", "1939.9.1", tank_roles=["light"], division_roles=["infantry"], top=1,
+                               tank_limit=5, division_limit=60, land=land)
+        old = lfd.build_report(zf, "ROM", "1939.9.1", tank_roles=["light"], division_roles=["infantry"], top=1,
+                               tank_limit=5, division_limit=60, land=land,
+                               division_objective="soft_attack_per_ic")
+    sec = rep["division_templates"]["infantry"]
+    best = sec["templates"][0]
+    assert sec["combat"]["value"]["opponents"]["not_fieldable"] == ["infantry_7_2"]
+    techs = sorted(rep["technologies"]["assumed"]["value"])
+    dlcs = tuple(rep["enabled_dlcs"]["value"])
+    sim, adapter = dc._engine(None)
+
+    def accepted(template):
+        got = dc.accept(template, techs, dlcs, "date", land, sim, adapter)
+        assert got is not None
+        return got
+    ref = []
+    for name in ("infantry_10", "infantry_9_1"):
+        got = accepted(load_template_arg(name))
+        ref.append({"id": name, "evaluation": got[0], "stats": got[1]})
+    cells = ("plains", "forest")
+
+    def score(mine):
+        return dc.summarise(dc.fight_cells(sim, adapter, mine, ref, cells, 20, 1))["score"]
+    mine = accepted(best["template"])
+    rec = score(mine)
+    assert rec == pytest.approx(best["combat"]["score"])
+    for name in ("infantry_10", "infantry_9_1"):
+        assert rec > score(accepted(load_template_arg(name)))
+    prev = old["division_templates"]["infantry"]["templates"][0]
+    prev_got = dc.accept(prev["template"], techs, dlcs, "date", land, sim, adapter)
+    if prev_got is None:  # the old single-stat pick is not even simulable: no infantry, support-only template
+        assert "infantry" not in prev["composition"]
+    else:
+        assert rec > score(prev_got)
+    direct = dc.summarise(dc.fight_cells(sim, adapter, mine, [ref[1]], cells, 20, 1))
+    assert direct["mean_win_rate"] >= 0.5

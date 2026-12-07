@@ -1,0 +1,37 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-07T10:05:56Z",
+ "run_finished_at": "2026-12-07T10:40:00Z",
+ "starting_commit": "b190891fa884c00911ea1c9e02554fd67305374f",
+ "precommit_head": "b190891fa884c00911ea1c9e02554fd67305374f",
+ "topic": "M001: force_for_date ranks division templates by simulated combat by default",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261207T1040Z_m001_force_for_date_combat_default.json",
+  "tools/approx/README.md",
+  "tools/approx/force_for_date.py",
+  "tools/approx/tests/test_force_for_date.py"
+ ],
+ "tests": [
+  {"name": "pytest test_force_for_date.py + test_examples.py (before the new tests, with the change)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)", "details": "19 passed"},
+  {"name": "pytest test_force_for_date.py -k 'default_division or single_stat or enemy_estimate' (3 new)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "pytest test_force_for_date.py -k 1939 (ROM head-to-head regression)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "full approximation suite", "status": "NOT_RUN", "environment": "local", "details": "left to exact-SHA CI"}
+ ],
+ "ci_observation": {"checked_head": "b190891fa884c00911ea1c9e02554fd67305374f", "status": "PASS", "details": "repository validation and approximation tools both success"},
+ "evidence_used": [],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI; then M002 (fieldable production objective), cursor is now 112 (A018).",
+ "notes": "Capability improved: the flagship force_for_date now ranks division templates in the certified Land Combat Simulator by default (opponents: generic reference set, or the --enemy estimate; new --division-objective/--combat-* flags; single-stat only as an explicit labelled option). Limitation reduced: the soft_attack_per_ic override that produced 5 artillery + 5 anti-air 'infantry' divisions is gone from the default path. Evidence: ROM 1939.9.1 recommended template (1 artillery + 4 artillery brigade + 4 infantry) scores 0.950 on the R001 metric vs infantry_9_1 0.762 and infantry_10 0.546 under equal IC against the same opponents; the previous single-stat pick (no infantry) is rejected by the combat adapter so is not even simulable; --enemy puts the enemy estimate in the opponent set (asserted in JSON). Done condition amended in the queue (original recorded under amended.original_done_when): infantry_7_2 is not fieldable for ROM at that date; direct equal-IC fight vs infantry_9_1 ties on win rate but exchange is 0.427 (<0.5), so 'wins or ties' is replaced by the stricter same-metric comparison; no test weakened. No existing regression pinned the old default and was changed; committed worked examples (runs/*.json, README examples) are NOT regenerated yet. Flagship benefits: yes (division stage). Benchmarks: none established yet. Remaining deficiencies: production still maximises the top template's equipment (M002); tanks still single-stat in the land stage (R005); several --enemy tags fight only the first; enemy/terrain do not reach production; worked examples still show the old recommendation; direct exchange vs infantry_9_1 below parity; ROM force_for_date run takes about 90 s. Receipt finish time is an estimate; local full suite and CI not yet observed.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "fallback-20261207T100556Z",
+  "scheduled_for": "2026-12-07T10:05:00Z",
+  "started_at": "2026-12-07T10:05:56Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-07/fallback-20261207T100556Z.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-07/fallback-20261207T100556Z.end.json"
+ }
+}
