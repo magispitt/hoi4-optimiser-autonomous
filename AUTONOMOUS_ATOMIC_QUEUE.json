@@ -1514,115 +1514,18 @@
       "done_when": "Module changes, README section and regressions (training days equal an independent re-read of common/units; a war date earlier than start plus the training time gives zero ready new divisions; ready divisions never exceed equipped divisions) are committed with approx-tools CI passing; queue cursor advances by exactly one."
     },
     {
-      "id": "X088",
-      "track": "APPROXIMATION",
-      "title": "Fuel at the war date: fuel stockpile and consumption of the planned force",
-      "objective": "Add tools/approx/fuel.py and a fuel section in force_for_date: fuel capacity and daily gain from the tag's oil (X054 resources) and the fuel defines of common/defines/00_defines.lua (each cited), the stockpile accumulated by the war date, and the daily fuel use of the planned air, tank and naval force from the designers' fuel-consumption stats under named activity multipliers (ARMY_*_FUEL_MULT and similar defines where read), reporting days of operations the stockpile covers.",
-      "required_semantics": [
-        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-        "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "The activity assumptions (which units are active, how many hours of flight or sailing per day) are named, APPROXIMATED and user-overridable; refineries, fuel from trade and synthetic oil are UNRESOLVED unless source-resolved.",
-        "Land-derived values stay EXPERIMENTAL because the Land Designer goldens are unrecoverable (HAR-2026-11-30-X014-LAND-GOLDENS, CLOSED_UNRECOVERABLE)."
+      "id": "M001",
+      "title": "Flagship integration: force_for_date ranks division templates by simulated combat by default",
+      "track": "approximation (Milestone A: infantry force optimisation)",
+      "objective": "force_for_date currently passes division_objective 'soft_attack_per_ic' to the land stage (force_for_date.py, the land_force_design call), overriding the combat default R001 gave division_designs; the committed worked examples therefore recommend 5 artillery + 5 anti-air 'infantry' divisions with no infantry. Make the combat objective (division_combat, the certified Land Combat Simulator path) the default inside force_for_date. With --enemy, fight against the enemy estimate at the war date (the existing enemy_force/ai-files path); without it, against the generic reference set. Compare under equal IC and report manpower per candidate. Single-stat objectives stay available only as explicit options and are labelled as such in the output.",
+      "constraints": [
+        "Output stays PLANNING_APPROXIMATION; certified simulators, designers and adapters are called unmodified.",
+        "Where an existing regression pins the defective behaviour, update it and say so in the receipt; never weaken an acceptance test.",
+        "Receipt states: capability improved, limitation reduced, evidence, flagship benefit, benchmark change, remaining deficiencies.",
+        "CI smoke bounded by the existing candidate/opponent caps; deterministic seeds."
       ],
-      "done_when": "Module, force_for_date section, README section and regressions (fuel defines equal an independent re-read; zero oil and zero starting fuel give zero stockpile; days-covered is the stockpile divided by daily use in a hand-computed case) are committed with approx-tools CI passing; queue cursor advances by exactly one."
-    },
-    {
-      "id": "X089",
-      "track": "APPROXIMATION",
-      "title": "Design upgrade timeline: keep or switch a production line to a newer design",
-      "objective": "Add `--upgrades` to production_plan and force_for_date: for each production line, when X038 design availability shows a better-ranked design of the same role becoming available before the war date, compare keeping the line on the old design with switching it on that date under a named retooling rule (production efficiency reset or retention, and the conversion-cost defines BASE_LAND/NAVAL_EQUIPMENT_CONVERSION_IC_COST_FACTOR read from 00_defines.lua and cited), and report units and objective score at the war date for both, recommending the better.",
-      "required_semantics": [
-        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-        "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "The retooling rule is APPROXIMATED and named (the exact model-switching mechanics are UNRESOLVED_FAIL_CLOSED in PROJECT_STATE.json v0.90 and are not inferred).",
-        "Without `--upgrades` outputs are byte-unchanged.",
-        "Land-derived values stay EXPERIMENTAL because the Land Designer goldens are unrecoverable (HAR-2026-11-30-X014-LAND-GOLDENS, CLOSED_UNRECOVERABLE)."
-      ],
-      "done_when": "Module changes, README section and regressions (a line with no newer design shows no switch; switching on the war date itself equals keeping; the recommendation equals the larger of the two reported scores) are committed with approx-tools CI passing; queue cursor advances by exactly one."
-    },
-    {
-      "id": "X091",
-      "track": "APPROXIMATION",
-      "title": "Research-order search: target order that makes the recommended designs available earliest",
-      "objective": "Add `--search-order` to tech_at_date and force_for_date: a bounded, documented search over the order of the user's (or X038 design-driven) research targets — exhaustive for at most 7 targets, otherwise greedy pairwise swaps to a local optimum with a stated iteration cap — minimising the weighted availability dates of the recommended designs (or maximising the X043 objective when given), reporting the best order, its availability dates and the improvement over the given order.",
-      "required_semantics": [
-        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-        "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "Search bounds, the score and deterministic tie-breaks are named; the result is a local optimum for more than 7 targets and labelled so.",
-        "Without `--search-order` outputs are byte-unchanged."
-      ],
-      "done_when": "Module changes, README section and regressions (the result is never worse than the given order; exhaustive and greedy agree on a small case; identical inputs give identical output) are committed with approx-tools CI passing; queue cursor advances by exactly one."
-    },
-    {
-      "id": "X094",
-      "track": "APPROXIMATION",
-      "title": "Supply along the border: approximate supply capacity versus the fielded force",
-      "objective": "Using X074/X075, add `--supply` to enemy_force and force_for_date: for the own border states, read infrastructure from history/states, supply hubs from map/supply_nodes.txt and railways from map/railways.txt (each cited), approximate the supply available at the border under a named rule built from the supply defines in 00_defines.lua (cited), and compare it with the supply consumption of the divisions needed to cover the border (division_eval supply_consumption), flagging a shortfall.",
-      "required_semantics": [
-        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-        "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "The supply-flow rule is APPROXIMATED and named; motorisation, trucks, weather and attrition are UNRESOLVED.",
-        "Land-derived values stay EXPERIMENTAL because the Land Designer goldens are unrecoverable (HAR-2026-11-30-X014-LAND-GOLDENS, CLOSED_UNRECOVERABLE)."
-      ],
-      "done_when": "Module changes, README section and regressions (infrastructure, hub and railway reads equal independent re-reads; a zero-division force never reports a shortfall; supply consumption equals division_eval's value) are committed with approx-tools CI passing; queue cursor advances by exactly one."
-    },
-    {
-      "id": "X095",
-      "track": "APPROXIMATION",
-      "title": "Convoys: convoys needed for trade imports and naval movement",
-      "objective": "Add a convoy section to resources (X055 trade) and force_for_date: the convoys needed for the planned resource imports under a named rule built from the convoy defines in 00_defines.lua (cited), the tag's start convoys (history set_convoys, cited), and the convoy production needed by the war date through production_plan's naval line (convoy equipment from production_table), reporting the shortfall if any.",
-      "required_semantics": [
-        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-        "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "The convoy-per-import rule and route distance assumptions are APPROXIMATED and named; convoy losses and raiding are UNRESOLVED."
-      ],
-      "done_when": "Module changes, README section and regressions (start convoys equal the source value; no imports need zero convoys; convoy production uses production_table's convoy cost) are committed with approx-tools CI passing; queue cursor advances by exactly one."
-    },
-    {
-      "id": "X096",
-      "track": "APPROXIMATION",
-      "title": "Air regions over the border: strategic regions and airbase capacity",
-      "objective": "Using X074/X075, add `--air-regions` to force_for_date: the strategic regions (map/strategicregions) containing the border provinces, the airbase levels in own states of those regions (history/states) and the planes they can base under the airbase-capacity define (cited), compared with the planned air force and the X067 enemy air estimate per region.",
-      "required_semantics": [
-        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-        "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "Air superiority, range, weather and mission efficiency are UNRESOLVED; the region assignment rule is named."
-      ],
-      "done_when": "Module changes, README section and regressions (region membership equals an independent re-read of map/strategicregions; basing capacity equals airbase level times the cited define) are committed with approx-tools CI passing; queue cursor advances by exactly one."
-    },
-    {
-      "id": "X097",
-      "track": "APPROXIMATION",
-      "title": "Worked examples refresh: the three example countries through the newer options, with a drift check",
-      "objective": "Regenerate the X046 worked examples for its three materially different countries using the options added since (war-date auto, construction-policy auto, enemy ai-files, border, start stockpiles, training, fuel, config files where present), commit each example's config file and its markdown output, and add a CI check that re-runs the examples and fails on drift from the committed outputs.",
-      "required_semantics": [
-        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-        "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "Examples are documentation of tool output, never evidence; options not yet implemented when this task runs are omitted and listed."
-      ],
-      "done_when": "Example configs and outputs, updated quick-start guide and the drift check are committed with approx-tools CI passing; queue cursor advances by exactly one."
-    },
-    {
-      "id": "R005",
-      "track": "approximation (robustness)",
-      "title": "Tanks inside land_force_design ranked by simulated combat by default",
-      "objective": "land_force_design (and therefore force_for_date's land stage) still ranks tanks by a single stat and rejects '--tank-objective combat' (R003 notes). Wire the R003 tank_combat path (tanks evaluated inside divisions in the certified Land Combat Simulator, via the existing adapter) into land_force_design as the default tank objective, keep single-stat objectives available by flag, and print the combat metric, opponents, seeds and terrains in the report.",
-      "required_semantics": [
-        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-        "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "Certified designer, adapter and simulator are called unmodified; the documented R001/R003 metric is reused, not redefined.",
-        "Bounds that truncate the tank search are printed and named APPROXIMATED."
-      ],
-      "done_when": "Default change, CLI flag, README update and regressions (default land_force_design tank top equals the tank_designs combat top for one fixed technology set; '--tank-objective soft_attack_per_ic' still reproduces the old ranking) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
-      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+      "done_when": "Code, README note and regressions committed with approx-tools CI passing. Regressions show: force_for_date's default division objective is combat; on the ROM 1939.9.1 configuration the recommended infantry template wins or ties head-to-head against the conventional baselines infantry_9_1 and infantry_7_2 under equal IC, and against the previous soft_attack_per_ic recommendation; with --enemy the opponent set is the enemy estimate (asserted in the JSON). Queue cursor advances by one.",
+      "owner_inserted": "owner directive 2026-12-07 (OWNER_DIRECTIVE_2026-12-07.md; ROADMAP.md 'Milestone-based development'); inserted by the owner session"
     },
     {
       "id": "A018",
@@ -1639,18 +1542,32 @@
       "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
     },
     {
-      "id": "R006",
+      "id": "M002",
+      "title": "Fieldable-force production objective: produce complete, equipped divisions, not maximum units of one equipment",
+      "track": "approximation (Milestone A: infantry force optimisation)",
+      "objective": "The production search (production_plan search_pool / force_for_date auto allocation, objectives weighted_units and ic) maximises raw equipment quantities, so the worked examples put 100% of military factories on artillery and cannot equip one complete recommended division. Add a 'fieldable' objective and make it force_for_date's default: maximise the number (or combat value from M001) of complete recommended divisions fielded on the war date, given the template's full equipment bill (every equipment type, including infantry and support equipment), start stockpiles (X084) and start order of battle, manpower available, and training time (X086). Report the binding constraint (which equipment, manpower or training) and unused surplus.",
+      "constraints": [
+        "Output stays PLANNING_APPROXIMATION; certified simulators, designers and adapters are called unmodified.",
+        "Where an existing regression pins the defective behaviour, update it and say so in the receipt; never weaken an acceptance test.",
+        "Receipt states: capability improved, limitation reduced, evidence, flagship benefit, benchmark change, remaining deficiencies.",
+        "Search bounds and the allocation grid step are printed."
+      ],
+      "done_when": "Code, README note and regressions committed with approx-tools CI passing. Regressions show for ROM 1939.9.1 and one major: the plan covers every equipment type in the recommended template; at least one complete new division is fielded from planned production when the industry allows it; no single equipment type gets 100% of production unless the template needs only that type; the reported binding constraint matches a hand check on a small case; the fieldable objective beats a balanced-production baseline in fielded complete divisions. Queue cursor advances by one.",
+      "owner_inserted": "owner directive 2026-12-07 (OWNER_DIRECTIVE_2026-12-07.md; ROADMAP.md 'Milestone-based development'); inserted by the owner session"
+    },
+    {
+      "id": "R005",
       "track": "approximation (robustness)",
-      "title": "Land acceptance fix: mobile and armor recommendations that lose head-to-head (GER, ENG)",
-      "objective": "acceptance_results.json records land_force_design FAIL for GER and ENG at both dates: the mobile and armor roles recommend the same template (division-41f2a94c64490b0c) and lose head-to-head against the naive soft_attack_per_ic template. Diagnose the cause (role pool definition, candidate truncation, role classification, metric or opponent set), write the diagnosis into the README acceptance section, fix the cause in land_force_design/division_designs, and re-record the acceptance results.",
+      "title": "Tanks inside land_force_design ranked by simulated combat by default",
+      "objective": "land_force_design (and therefore force_for_date's land stage) still ranks tanks by a single stat and rejects '--tank-objective combat' (R003 notes). Wire the R003 tank_combat path (tanks evaluated inside divisions in the certified Land Combat Simulator, via the existing adapter) into land_force_design as the default tank objective, keep single-stat objectives available by flag, and print the combat metric, opponents, seeds and terrains in the report.",
       "required_semantics": [
         "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
         "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
         "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
-        "Mobile and armor roles must be distinguishable (or the README states, with source reasons, why one template serves both); a role whose fix is not possible stays FAIL with its cause recorded."
+        "Certified designer, adapter and simulator are called unmodified; the documented R001/R003 metric is reused, not redefined.",
+        "Bounds that truncate the tank search are printed and named APPROXIMATED."
       ],
-      "done_when": "Diagnosis in README, fix, regression reproducing the cause on a fixed technology set, and re-recorded acceptance_results.json (verdicts as they come out) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+      "done_when": "Default change, CLI flag, README update and regressions (default land_force_design tank top equals the tank_designs combat top for one fixed technology set; '--tank-objective soft_attack_per_ic' still reproduces the old ranking) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
       "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
     },
     {
@@ -1669,18 +1586,31 @@
       "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
     },
     {
-      "id": "R007",
+      "id": "M003",
+      "title": "Pipeline propagation checks: start techs, DLC, availability, existing forces and stockpiles reach every force_for_date stage",
+      "track": "approximation (Milestone A: infantry force optimisation)",
+      "objective": "Verify, and fix where they diverge, that force_for_date passes the same starting technologies, research-by-date, declared DLC/game-rule set, equipment availability dates, start order of battle and stockpiles to every stage (designs, combat ranking, production, fielding, enemy). Add an end-to-end regression that inspects the JSON of one run and asserts the stages agree.",
+      "constraints": [
+        "Output stays PLANNING_APPROXIMATION; certified simulators, designers and adapters are called unmodified.",
+        "Where an existing regression pins the defective behaviour, update it and say so in the receipt; never weaken an acceptance test.",
+        "Receipt states: capability improved, limitation reduced, evidence, flagship benefit, benchmark change, remaining deficiencies."
+      ],
+      "done_when": "Regressions committed with approx-tools CI passing, showing for one configuration: no equipment is produced before its availability date; every recommended template and design is legal under the declared DLC set; the tech set used by the design stage equals the tech schedule's set at the war date; stockpiles and start OOB are counted once. Any divergence found is fixed in the same commit. Queue cursor advances by one.",
+      "owner_inserted": "owner directive 2026-12-07 (OWNER_DIRECTIVE_2026-12-07.md; ROADMAP.md 'Milestone-based development'); inserted by the owner session"
+    },
+    {
+      "id": "R006",
       "track": "approximation (robustness)",
-      "title": "Usefulness acceptance tests for tank recommendations",
-      "objective": "No acceptance suite covers tanks (R003 notes). Extend tools/approx/acceptance.py (or a sibling module using the same record format and front-door NOT READY flag) with tank_designs scenarios for ROM, GER and ENG at 1936.6.1 and 1939.9.1: the combat-recommended tank per role, fielded in the same division frame, must not lose head-to-head on a holdout seed against the naive top soft_attack_per_ic tank at equal equipment IC, and must not be dominated on the documented metric by another evaluated candidate.",
+      "title": "Land acceptance fix: mobile and armor recommendations that lose head-to-head (GER, ENG)",
+      "objective": "acceptance_results.json records land_force_design FAIL for GER and ENG at both dates: the mobile and armor roles recommend the same template (division-41f2a94c64490b0c) and lose head-to-head against the naive soft_attack_per_ic template. Diagnose the cause (role pool definition, candidate truncation, role classification, metric or opponent set), write the diagnosis into the README acceptance section, fix the cause in land_force_design/division_designs, and re-record the acceptance results.",
       "required_semantics": [
         "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
         "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
         "Country-general: no country-specific hard-coding; no gameplay captures.",
         "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
-        "Roles with no candidate at a date are recorded as such (not PASS)."
+        "Mobile and armor roles must be distinguishable (or the README states, with source reasons, why one template serves both); a role whose fix is not possible stays FAIL with its cause recorded."
       ],
-      "done_when": "Tank acceptance scenarios, recorded verdicts, README section, NOT READY wiring for tank_designs and regressions committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+      "done_when": "Diagnosis in README, fix, regression reproducing the cause on a fixed technology set, and re-recorded acceptance_results.json (verdicts as they come out) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
       "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
     },
     {
@@ -1699,18 +1629,33 @@
       "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
     },
     {
-      "id": "R008",
+      "id": "R010",
       "track": "approximation (robustness)",
-      "title": "Usefulness acceptance tests for air recommendations",
-      "objective": "Add air_designs acceptance scenarios (same record format and NOT READY flag) for ROM, GER and ENG at 1936.6.1 and 1939.9.1, for every mission that has a certified combat kernel: the combat-recommended design must not lose head-to-head on a holdout seed against the naive single-stat top design at equal IC, and must not be dominated by another evaluated candidate. Missions without a combat kernel (cas, naval bomber) are recorded UNRESOLVED, not PASS.",
+      "title": "Acceptance at later dates with researched technology",
+      "objective": "The 1939.9.1 land acceptance scenarios recommend the same templates as 1936.6.1 for ENG and GER, which suggests the later date uses only start technologies. Record, per acceptance scenario, the technology set used (count and hash). Add 1939.9.1 scenarios whose technologies come from tech_at_date with design-driven research targets (X038, design_techs), so a later date reflects research, and record their verdicts for division_designs and land_force_design.",
       "required_semantics": [
         "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
         "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
         "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict."
+        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+        "Research targets used for a scenario are printed and named APPROXIMATED; idle research slots stay unmodelled unless a queued task has implemented them."
       ],
-      "done_when": "Air acceptance scenarios, recorded verdicts, README section, NOT READY wiring for air_designs and regressions committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+      "done_when": "Technology-set disclosure in acceptance output, new researched-technology scenarios with recorded verdicts, README note and regressions (a researched scenario's technology set is a strict superset of the start set for one tag) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
       "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+    },
+    {
+      "id": "M004",
+      "title": "Milestone A acceptance: Romania 1939-09-01 end-to-end against baselines, and a separate product-readiness gate",
+      "track": "approximation (Milestone A: infantry force optimisation)",
+      "objective": "First end-to-end usefulness demonstration (not a country-specific target). Run force_for_date for ROM, war date 1939.9.1, enemy SOV (declared, with DLC set and search bounds in a committed plan config). Compare the recommended force (templates + production + fielded divisions) with baselines under equal industry and manpower: conventional infantry (infantry_9_1, infantry_7_2) with balanced production, a plausible historical template, and the previous soft_attack recommendation. Evaluate fielded forces in the Land Combat Simulator on attack and defence, plains and forest, with held-out seeds; report win probability, losses, exchange, stability across seeds and uncertainty. Add tools/approx/readiness.json (product-readiness gate) listing known failures; the front door prints NOT READY for the flagship while any remain. Development CI may pass with documented known failures.",
+      "constraints": [
+        "Output stays PLANNING_APPROXIMATION; certified simulators, designers and adapters are called unmodified.",
+        "Where an existing regression pins the defective behaviour, update it and say so in the receipt; never weaken an acceptance test.",
+        "Receipt states: capability improved, limitation reduced, evidence, flagship benefit, benchmark change, remaining deficiencies.",
+        "Routine CI runs a bounded subset; the full run is a documented command."
+      ],
+      "done_when": "Benchmark result (JSON and markdown) and acceptance test committed with approx-tools CI passing. Milestone A is marked met in readiness.json only if the recommendation beats or ties every baseline with stable ranking across held-out seeds; otherwise the gate records the failure and its cause and stays failed (that is an acceptable outcome for this task). Queue cursor advances by one.",
+      "owner_inserted": "owner directive 2026-12-07 (OWNER_DIRECTIVE_2026-12-07.md; ROADMAP.md 'Milestone-based development'); inserted by the owner session"
     },
     {
       "id": "A021",
@@ -1727,18 +1672,50 @@
       "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
     },
     {
-      "id": "R009",
+      "id": "M005",
+      "title": "Enemy and terrain change the decision: border terrain mix and enemy estimate feed the combat ranking and production objective",
+      "track": "approximation (Milestone A: infantry force optimisation)",
+      "objective": "Enemy estimates (X066/X067) and border terrain (X075) are presented beside the recommendation but do not change it. Feed the border terrain mix into the combat evaluation's terrain weights and the enemy estimate into the opponent set and the fieldable objective, so a different enemy or border can change the recommended templates and production.",
+      "constraints": [
+        "Output stays PLANNING_APPROXIMATION; certified simulators, designers and adapters are called unmodified.",
+        "Where an existing regression pins the defective behaviour, update it and say so in the receipt; never weaken an acceptance test.",
+        "Receipt states: capability improved, limitation reduced, evidence, flagship benefit, benchmark change, remaining deficiencies."
+      ],
+      "done_when": "Regressions committed with approx-tools CI passing, showing at least one case where changing the enemy or the border terrain changes the recommended template or production split, with the reason printed, and a case where it does not (stability). Queue cursor advances by one.",
+      "owner_inserted": "owner directive 2026-12-07 (OWNER_DIRECTIVE_2026-12-07.md; ROADMAP.md 'Milestone-based development'); inserted by the owner session"
+    },
+    {
+      "id": "X097",
+      "track": "APPROXIMATION",
+      "title": "Worked examples refresh: the three example countries through the newer options, with a drift check",
+      "objective": "Regenerate the X046 worked examples for its three materially different countries using the options added since (war-date auto, construction-policy auto, enemy ai-files, border, start stockpiles, training, fuel, config files where present), commit each example's config file and its markdown output, and add a CI check that re-runs the examples and fails on drift from the committed outputs.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Examples are documentation of tool output, never evidence; options not yet implemented when this task runs are omitted and listed."
+      ],
+      "done_when": "Example configs and outputs, updated quick-start guide and the drift check are committed with approx-tools CI passing; queue cursor advances by exactly one.",
+      "amended": {
+        "original_position": "before R005",
+        "reason": "worked examples are regenerated after the flagship integration fixes (directive priority 9), so they show the corrected recommendations",
+        "date": "2026-12-07",
+        "by": "owner session"
+      }
+    },
+    {
+      "id": "R007",
       "track": "approximation (robustness)",
-      "title": "Usefulness acceptance tests for naval recommendations",
-      "objective": "Add ship_designs acceptance scenarios (same record format and NOT READY flag) for ROM, GER and ENG at 1936.6.1 and 1939.9.1 for destroyer and light cruiser hulls (and any other hull whose simulation fits the CI time budget): the combat-recommended design must not lose head-to-head on a holdout seed against the naive single-stat top design at equal IC, and must not be dominated by another evaluated candidate. The CI job time is measured and recorded.",
+      "title": "Usefulness acceptance tests for tank recommendations",
+      "objective": "No acceptance suite covers tanks (R003 notes). Extend tools/approx/acceptance.py (or a sibling module using the same record format and front-door NOT READY flag) with tank_designs scenarios for ROM, GER and ENG at 1936.6.1 and 1939.9.1: the combat-recommended tank per role, fielded in the same division frame, must not lose head-to-head on a holdout seed against the naive top soft_attack_per_ic tank at equal equipment IC, and must not be dominated on the documented metric by another evaluated candidate.",
       "required_semantics": [
         "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
         "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
         "Country-general: no country-specific hard-coding; no gameplay captures.",
         "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
-        "Hulls left out for time are listed with the measured per-battle time, not silently dropped."
+        "Roles with no candidate at a date are recorded as such (not PASS)."
       ],
-      "done_when": "Naval acceptance scenarios, recorded verdicts, README section, NOT READY wiring for ship_designs and regressions committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+      "done_when": "Tank acceptance scenarios, recorded verdicts, README section, NOT READY wiring for tank_designs and regressions committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
       "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
     },
     {
@@ -1756,18 +1733,32 @@
       "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
     },
     {
-      "id": "R010",
+      "id": "R008",
       "track": "approximation (robustness)",
-      "title": "Acceptance at later dates with researched technology",
-      "objective": "The 1939.9.1 land acceptance scenarios recommend the same templates as 1936.6.1 for ENG and GER, which suggests the later date uses only start technologies. Record, per acceptance scenario, the technology set used (count and hash). Add 1939.9.1 scenarios whose technologies come from tech_at_date with design-driven research targets (X038, design_techs), so a later date reflects research, and record their verdicts for division_designs and land_force_design.",
+      "title": "Usefulness acceptance tests for air recommendations",
+      "objective": "Add air_designs acceptance scenarios (same record format and NOT READY flag) for ROM, GER and ENG at 1936.6.1 and 1939.9.1, for every mission that has a certified combat kernel: the combat-recommended design must not lose head-to-head on a holdout seed against the naive single-stat top design at equal IC, and must not be dominated by another evaluated candidate. Missions without a combat kernel (cas, naval bomber) are recorded UNRESOLVED, not PASS.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict."
+      ],
+      "done_when": "Air acceptance scenarios, recorded verdicts, README section, NOT READY wiring for air_designs and regressions committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+    },
+    {
+      "id": "R009",
+      "track": "approximation (robustness)",
+      "title": "Usefulness acceptance tests for naval recommendations",
+      "objective": "Add ship_designs acceptance scenarios (same record format and NOT READY flag) for ROM, GER and ENG at 1936.6.1 and 1939.9.1 for destroyer and light cruiser hulls (and any other hull whose simulation fits the CI time budget): the combat-recommended design must not lose head-to-head on a holdout seed against the naive single-stat top design at equal IC, and must not be dominated by another evaluated candidate. The CI job time is measured and recorded.",
       "required_semantics": [
         "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
         "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
         "Country-general: no country-specific hard-coding; no gameplay captures.",
         "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
-        "Research targets used for a scenario are printed and named APPROXIMATED; idle research slots stay unmodelled unless a queued task has implemented them."
+        "Hulls left out for time are listed with the measured per-battle time, not silently dropped."
       ],
-      "done_when": "Technology-set disclosure in acceptance output, new researched-technology scenarios with recorded verdicts, README note and regressions (a researched scenario's technology set is a strict superset of the start set for one tag) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+      "done_when": "Naval acceptance scenarios, recorded verdicts, README section, NOT READY wiring for ship_designs and regressions committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
       "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
     },
     {
@@ -1801,6 +1792,36 @@
       "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
     },
     {
+      "id": "R012",
+      "track": "approximation (robustness)",
+      "title": "Ranking stability: does the combat recommendation survive a second seed and terrain order",
+      "objective": "Add a stability check to the combat rankings (divisions, tanks, air, naval): re-rank with a second rank seed and permuted terrain order and report the top's score margin over the runner-up with a bootstrap interval over battles. Mark a recommendation UNSTABLE when the top changes and the margin interval includes zero, show it in the reports and the acceptance record, and document the metric in the README.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+        "UNSTABLE is reported, never resolved by silently raising run counts; any run-count change is printed."
+      ],
+      "done_when": "Stability check, report and acceptance-record fields, README section and regressions (a constructed tie is UNSTABLE; a clear winner is stable) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+    },
+    {
+      "id": "R014",
+      "track": "approximation (robustness)",
+      "title": "Enemy force trust (fix 1/3): enemy template estimate against the enemy's source order of battle",
+      "objective": "Add a check that compares enemy_force's assumed enemy templates at the 1936.1.1 start with the templates the enemy fields in history/units (start_oob, X065) for the acceptance enemy pairs (HUN, FRA, GER): per enemy, templates matched, estimate-only and OOB-only, with regiment composition differences; record PASS, CONTRADICTED or NOT_COMPARABLE and the resulting status in the README trust row.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Trusted-tool bar (ROADMAP.md): this is fix task 1/3 for enemy_force; record TRUSTED or EXPERIMENTAL with written known limitations; a tool still contradicted after 3 fix tasks stays EXPERIMENTAL and work moves on.",
+        "Later-date estimates have no source reference and are NOT_COMPARABLE, not PASS."
+      ],
+      "done_when": "Check module, README trust row and regressions (a synthetic mismatch is CONTRADICTED; one matched template re-read from history/units) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+    },
+    {
       "id": "A024",
       "track": "EXACTNESS",
       "title": "Tri-state condition evaluation of RESOLVED_ACTIVE contributors (applicability diagnostics)",
@@ -1816,19 +1837,15 @@
       "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
     },
     {
-      "id": "R012",
-      "track": "approximation (robustness)",
-      "title": "Ranking stability: does the combat recommendation survive a second seed and terrain order",
-      "objective": "Add a stability check to the combat rankings (divisions, tanks, air, naval): re-rank with a second rank seed and permuted terrain order and report the top's score margin over the runner-up with a bootstrap interval over battles. Mark a recommendation UNSTABLE when the top changes and the margin interval includes zero, show it in the reports and the acceptance record, and document the metric in the README.",
-      "required_semantics": [
-        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-        "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
-        "UNSTABLE is reported, never resolved by silently raising run counts; any run-count change is printed."
+      "id": "E001",
+      "title": "Evidence backlog v2: migrate CAPTURE_BACKLOG entries to the directive's fields and prioritise them",
+      "track": "evidence (non-blocking)",
+      "objective": "Migrate every CAPTURE_BACKLOG.json entry to the entry_fields list (mechanic, competing hypotheses, existing evidence, procedure, required observations, expected information gain, owner effort, effect on usefulness, dependencies/affected tools, priority), keeping the old fields. Add entries for open empirical questions already recorded elsewhere (OPEN_ISSUES.json, tool README contradictions such as tech_schedule speed and construction/production forecasts). Order by information gain and strategic importance per owner effort. Write the consolidated experiment package as docs/EVIDENCE_PACKAGE.md for one future owner session.",
+      "constraints": [
+        "Docs/data only; no project mechanics change. Never request a capture; never create a human action request."
       ],
-      "done_when": "Stability check, report and acceptance-record fields, README section and regressions (a constructed tie is UNSTABLE; a clear winner is stable) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
-      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+      "done_when": "Backlog and package committed with control-plane CI passing; every entry has every entry_fields key (UNKNOWN allowed with a reason). Queue cursor advances by one.",
+      "owner_inserted": "owner directive 2026-12-07 (OWNER_DIRECTIVE_2026-12-07.md; ROADMAP.md 'Milestone-based development'); inserted by the owner session"
     },
     {
       "id": "A025",
@@ -1874,21 +1891,6 @@
       "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
     },
     {
-      "id": "R014",
-      "track": "approximation (robustness)",
-      "title": "Enemy force trust (fix 1/3): enemy template estimate against the enemy's source order of battle",
-      "objective": "Add a check that compares enemy_force's assumed enemy templates at the 1936.1.1 start with the templates the enemy fields in history/units (start_oob, X065) for the acceptance enemy pairs (HUN, FRA, GER): per enemy, templates matched, estimate-only and OOB-only, with regiment composition differences; record PASS, CONTRADICTED or NOT_COMPARABLE and the resulting status in the README trust row.",
-      "required_semantics": [
-        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-        "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "Trusted-tool bar (ROADMAP.md): this is fix task 1/3 for enemy_force; record TRUSTED or EXPERIMENTAL with written known limitations; a tool still contradicted after 3 fix tasks stays EXPERIMENTAL and work moves on.",
-        "Later-date estimates have no source reference and are NOT_COMPARABLE, not PASS."
-      ],
-      "done_when": "Check module, README trust row and regressions (a synthetic mismatch is CONTRADICTED; one matched template re-read from history/units) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
-      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
-    },
-    {
       "id": "A027",
       "track": "EXACTNESS",
       "title": "v0.90 blocker remainder report: what still keeps factory efficiency fail-closed",
@@ -1903,10 +1905,138 @@
       "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
     },
     {
+      "id": "X088",
+      "track": "APPROXIMATION",
+      "title": "Fuel at the war date: fuel stockpile and consumption of the planned force",
+      "objective": "Add tools/approx/fuel.py and a fuel section in force_for_date: fuel capacity and daily gain from the tag's oil (X054 resources) and the fuel defines of common/defines/00_defines.lua (each cited), the stockpile accumulated by the war date, and the daily fuel use of the planned air, tank and naval force from the designers' fuel-consumption stats under named activity multipliers (ARMY_*_FUEL_MULT and similar defines where read), reporting days of operations the stockpile covers.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "The activity assumptions (which units are active, how many hours of flight or sailing per day) are named, APPROXIMATED and user-overridable; refineries, fuel from trade and synthetic oil are UNRESOLVED unless source-resolved.",
+        "Land-derived values stay EXPERIMENTAL because the Land Designer goldens are unrecoverable (HAR-2026-11-30-X014-LAND-GOLDENS, CLOSED_UNRECOVERABLE)."
+      ],
+      "done_when": "Module, force_for_date section, README section and regressions (fuel defines equal an independent re-read; zero oil and zero starting fuel give zero stockpile; days-covered is the stockpile divided by daily use in a hand-computed case) are committed with approx-tools CI passing; queue cursor advances by exactly one.",
+      "disposition": {
+        "status": "DEFERRED",
+        "reason": "Milestone B constraint (fuel); deferred until Milestone A is met",
+        "date": "2026-12-07",
+        "by": "owner directive 2026-12-07 (owner session)"
+      }
+    },
+    {
+      "id": "X094",
+      "track": "APPROXIMATION",
+      "title": "Supply along the border: approximate supply capacity versus the fielded force",
+      "objective": "Using X074/X075, add `--supply` to enemy_force and force_for_date: for the own border states, read infrastructure from history/states, supply hubs from map/supply_nodes.txt and railways from map/railways.txt (each cited), approximate the supply available at the border under a named rule built from the supply defines in 00_defines.lua (cited), and compare it with the supply consumption of the divisions needed to cover the border (division_eval supply_consumption), flagging a shortfall.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "The supply-flow rule is APPROXIMATED and named; motorisation, trucks, weather and attrition are UNRESOLVED.",
+        "Land-derived values stay EXPERIMENTAL because the Land Designer goldens are unrecoverable (HAR-2026-11-30-X014-LAND-GOLDENS, CLOSED_UNRECOVERABLE)."
+      ],
+      "done_when": "Module changes, README section and regressions (infrastructure, hub and railway reads equal independent re-reads; a zero-division force never reports a shortfall; supply consumption equals division_eval's value) are committed with approx-tools CI passing; queue cursor advances by exactly one.",
+      "disposition": {
+        "status": "DEFERRED",
+        "reason": "Milestone B constraint (supply); deferred until Milestone A is met",
+        "date": "2026-12-07",
+        "by": "owner directive 2026-12-07 (owner session)"
+      }
+    },
+    {
+      "id": "X089",
+      "track": "APPROXIMATION",
+      "title": "Design upgrade timeline: keep or switch a production line to a newer design",
+      "objective": "Add `--upgrades` to production_plan and force_for_date: for each production line, when X038 design availability shows a better-ranked design of the same role becoming available before the war date, compare keeping the line on the old design with switching it on that date under a named retooling rule (production efficiency reset or retention, and the conversion-cost defines BASE_LAND/NAVAL_EQUIPMENT_CONVERSION_IC_COST_FACTOR read from 00_defines.lua and cited), and report units and objective score at the war date for both, recommending the better.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "The retooling rule is APPROXIMATED and named (the exact model-switching mechanics are UNRESOLVED_FAIL_CLOSED in PROJECT_STATE.json v0.90 and are not inferred).",
+        "Without `--upgrades` outputs are byte-unchanged.",
+        "Land-derived values stay EXPERIMENTAL because the Land Designer goldens are unrecoverable (HAR-2026-11-30-X014-LAND-GOLDENS, CLOSED_UNRECOVERABLE)."
+      ],
+      "done_when": "Module changes, README section and regressions (a line with no newer design shows no switch; switching on the war date itself equals keeping; the recommendation equals the larger of the two reported scores) are committed with approx-tools CI passing; queue cursor advances by exactly one.",
+      "disposition": {
+        "status": "DEFERRED",
+        "reason": "Milestone D (design upgrade timing); deferred",
+        "date": "2026-12-07",
+        "by": "owner directive 2026-12-07 (owner session)"
+      }
+    },
+    {
+      "id": "X091",
+      "track": "APPROXIMATION",
+      "title": "Research-order search: target order that makes the recommended designs available earliest",
+      "objective": "Add `--search-order` to tech_at_date and force_for_date: a bounded, documented search over the order of the user's (or X038 design-driven) research targets — exhaustive for at most 7 targets, otherwise greedy pairwise swaps to a local optimum with a stated iteration cap — minimising the weighted availability dates of the recommended designs (or maximising the X043 objective when given), reporting the best order, its availability dates and the improvement over the given order.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Search bounds, the score and deterministic tie-breaks are named; the result is a local optimum for more than 7 targets and labelled so.",
+        "Without `--search-order` outputs are byte-unchanged."
+      ],
+      "done_when": "Module changes, README section and regressions (the result is never worse than the given order; exhaustive and greedy agree on a small case; identical inputs give identical output) are committed with approx-tools CI passing; queue cursor advances by exactly one.",
+      "disposition": {
+        "status": "DEFERRED",
+        "reason": "Milestone D (research-order search); deferred",
+        "date": "2026-12-07",
+        "by": "owner directive 2026-12-07 (owner session)"
+      }
+    },
+    {
+      "id": "X095",
+      "track": "APPROXIMATION",
+      "title": "Convoys: convoys needed for trade imports and naval movement",
+      "objective": "Add a convoy section to resources (X055 trade) and force_for_date: the convoys needed for the planned resource imports under a named rule built from the convoy defines in 00_defines.lua (cited), the tag's start convoys (history set_convoys, cited), and the convoy production needed by the war date through production_plan's naval line (convoy equipment from production_table), reporting the shortfall if any.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "The convoy-per-import rule and route distance assumptions are APPROXIMATED and named; convoy losses and raiding are UNRESOLVED."
+      ],
+      "done_when": "Module changes, README section and regressions (start convoys equal the source value; no imports need zero convoys; convoy production uses production_table's convoy cost) are committed with approx-tools CI passing; queue cursor advances by exactly one.",
+      "disposition": {
+        "status": "DEFERRED",
+        "reason": "Milestone C (convoys); deferred",
+        "date": "2026-12-07",
+        "by": "owner directive 2026-12-07 (owner session)"
+      }
+    },
+    {
+      "id": "X096",
+      "track": "APPROXIMATION",
+      "title": "Air regions over the border: strategic regions and airbase capacity",
+      "objective": "Using X074/X075, add `--air-regions` to force_for_date: the strategic regions (map/strategicregions) containing the border provinces, the airbase levels in own states of those regions (history/states) and the planes they can base under the airbase-capacity define (cited), compared with the planned air force and the X067 enemy air estimate per region.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "Air superiority, range, weather and mission efficiency are UNRESOLVED; the region assignment rule is named."
+      ],
+      "done_when": "Module changes, README section and regressions (region membership equals an independent re-read of map/strategicregions; basing capacity equals airbase level times the cited define) are committed with approx-tools CI passing; queue cursor advances by exactly one.",
+      "disposition": {
+        "status": "DEFERRED",
+        "reason": "Milestone C (air regions); deferred",
+        "date": "2026-12-07",
+        "by": "owner directive 2026-12-07 (owner session)"
+      }
+    },
+    {
       "id": "A013",
       "title": "Refill the atomic queue from current evidence",
       "objective": "Read PROJECT_STATE.json, OPEN_ISSUES.json and the A012 coverage matrix. Append 6-12 evidence-honest atomic tasks (each a substantial but independently testable increment) that most directly reduce the remaining v0.90 blocker. Do not change product goal or exactness standards.",
       "done_when": "New atomic tasks are appended after A013 and queue cursor advances to 13 in the same queue-only commit."
+    }
+  ],
+  "reorganizations": [
+    {
+      "date": "2026-12-07",
+      "by": "owner session",
+      "authority": "OWNER_DIRECTIVE_2026-12-07.md section 17",
+      "summary": "Inserted M001-M005 (Milestone A flagship integration) and E001 at the cursor; moved R005, R006, R010 forward; X097 after integration; deferred X088, X089, X091, X094, X095, X096 (Milestone B-D) before the refill task. Nothing deleted; cursor unchanged.",
+      "unnamed_tasks_kept": []
     }
   ]
 }

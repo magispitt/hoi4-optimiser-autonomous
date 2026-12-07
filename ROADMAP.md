@@ -17,6 +17,47 @@ The corrected master seed is imported and materialized on `autonomous-dev`. Inde
 8. Assemble a v0.90 release candidate only after focused and predecessor barriers pass.
 9. Stop at READY_FOR_INDEPENDENT_AUDIT.
 
+## Milestone-based development (owner directive 2026-12-07) — governs approximation-track ordering
+
+Source: `OWNER_DIRECTIVE_2026-12-07.md` (verbatim). It supersedes conflicting earlier instructions, including the ordering in "Robustness first", the ordering rule in "Usefulness-first approximation track" and the fix-task budget in "Trusted-tool bar" below. Those sections stay for history; where they conflict, this section wins. Exactness standards, certified releases, frozen evidence and audit requirements are unchanged.
+
+**Measure of progress:** better recommendations — quality, accuracy, robustness and usefulness. Commits, completed tasks, tools, passing tests, cursor movement and usage consumed are supporting indicators only. Passing CI does not by itself make a task a meaningful improvement. Where a regression expectation preserves a known defect, fix the defect and update the expectation (historical evidence and certified artifacts are preserved; defective experimental behaviour is not).
+
+**Freeze:** no new tool families unless one is needed to resolve a demonstrated deficiency in the current milestone. Milestone E work is not prioritised merely because its infrastructure exists.
+
+**Milestones** (advance on demonstrated usefulness, not on the existence of modules; exactness work continues in parallel):
+- **A — Infantry force optimisation (CURRENT).** For a tech set, industrial budget, manpower, terrain and enemy force: legal infantry candidates → evaluated in the certified Land Combat Simulator → equipment and manpower to field them → production optimised to field a combat-effective force → shown superior or competitive against reasonable alternatives under equal constraints.
+- **B — Combined land force:** infantry, mobile and armoured divisions, tank designs inside armoured candidates, production allocation, composition, manpower/training/fuel/resource/supply constraints.
+- **C — Combined military force:** land, air and naval together; provisional models or stated limitations where no certified kernel exists.
+- **D — Preparation for war:** research, construction, focuses, laws, designs, production and force composition jointly over the preparation period; a feasible dated plan from start or save to war date.
+- **E — Campaign:** sequential wars, changing enemies, gains/losses, occupation, diplomacy.
+
+**Immediate priorities (in order; do not leave them for the end of the feature queue):**
+1. Integrate the combat-based division, tank, air and naval rankings into `force_for_date`.
+2. `force_for_date` default never relies on single-stat design objectives.
+3. Production objectives based on complete, fieldable, combat-effective forces, not maximum quantities of single equipment types.
+4. Starting technologies, DLC conditions, equipment availability, existing forces and stockpiles propagated consistently through the whole pipeline.
+5. Enemy estimates and terrain change actual design and production decisions, not just sit beside them.
+6. Fix the failing mobile and armoured acceptance scenarios (GER, ENG).
+7. Usefulness acceptance suites for tank, air and naval recommendations.
+8. End-to-end acceptance tests for the flagship advisor.
+9. Regenerate the worked examples once they show genuinely useful recommendations.
+10. Exact-engine blockers in parallel (about half of effort when productive independent work exists), prioritising factory efficiency, construction/production output, research timing, equipment identity/conservation, force allocation/consumption, equipment/division stats and operational combat. A genuine evidence blocker is documented and work is redirected; diagnostics that do not reduce uncertainty are not repeated.
+
+**Joint optimisation:** components interact (research, construction, focuses/laws, designs, compositions, production, stockpiles, manpower/resources, enemy, terrain, objective). Use bounded joint, iterative, hierarchical or Pareto search with caching and screening; state every bound, truncation and heuristic; never claim global optimality without proof. Optimise the real objective when an adequate evaluator exists.
+
+**Combat evaluation:** the certified Land, Air and Naval simulators are the primary evaluators within their supported mechanics. Compare under equal relevant constraints (IC, and where relevant manpower, resources, fuel, supply, preparation time); attack and defence; representative terrain; plausible enemy compositions and roles. No arbitrary template restrictions to look conventional — legal, operationally meaningful unconventional designs stay eligible and are judged by evaluation. Measures include win probability, equipment and manpower losses, holding ground, breaking defences, duration, reinforcement needs, mobility and replacement cost; casualty exchange alone is not every objective. Use held-out seeds, opponents and scenarios; report ranking stability and uncertainty.
+
+**Three test classes:** regression (software behaves as intended), validation (reproduces established HOI4 mechanics/observations), usefulness acceptance (beats reasonable alternatives). A regression that reproduces a known defective recommendation is not usefulness evidence. Development CI may pass with documented known failures, but a separate **product-readiness gate** stays failed until they are resolved. Acceptance tests are never weakened to pass. Baselines include conventional infantry formations, balanced production, plausible historical designs and simple construction/research policies — never only the previous defective recommendation.
+
+**Flagship requirements (eventual):** legal equipment and templates under the declared configuration; nothing produced before available; forces equippable, manned and trained within modelled constraints; production covers all equipment of the recommended forces; enemy and geography can change recommendations; competitive with or better than baselines; stable across seeds and plausible assumptions; limitations disclosed; economic and research forecasts independently validated where evidence permits.
+
+**Benchmark suite:** Romania (1939-09-01) first, as the first end-to-end usefulness demonstration (not a country-specific target). Then the persistent suite: Romania 1939-09-01, Japan 1937-07-07, Germany 1939-09-01, United Kingdom 1939-09-03, France 1939-09-03, Italy 1940-06-10, Soviet Union 1941-06-22, United States 1941-12-08 — standardised scenarios with declared enemies, DLC, start, tech assumptions, objectives and search bounds. Each reports industry, research, templates, designs, production, fieldable forces, constraints, combat performance vs representative opponents, comparison with alternatives, assumptions and sensitivity, runtime and bounds, in machine-readable and human-readable form. A practical subset runs in routine CI; full runs periodically or on materially relevant changes. Minor-country generalisation tests stay, reporting execution success separately from recommendation success.
+
+**Computational efficiency:** caching, parallelism, deterministic screening, focused tests and selective CI; comprehensive suites periodically and at release gates. Never disable important validation to save computation, and never incur unapproved costs.
+
+**Health report:** `PROJECT_HEALTH_REPORT.md` (planner-maintained) — milestone and readiness, useful tools and limits, benchmark performance, known acceptance failures, empirical contradictions, uncertainty, exact-engine blockers, changes since the last report, highest-value next tasks. Passing CI, completed tasks and commit counts are never presented as proof of usefulness.
+
 ## Usefulness-first approximation track (owner decision 2026-11-29)
 
 The owner wants the project to be **as useful as possible as early as possible**. Alongside the exactness track above (v0.90 →), the queue therefore also carries a **planning-approximation track**: runnable local tools that answer real HOI4 questions now, using the pinned 1.19.2 game files (`baseline/v089/project/HOI4 basic information.zip`) and accepted evidence. Each tool's precision improves as exact mechanics are certified.
@@ -38,6 +79,8 @@ The owner wants the project to be **as useful as possible as early as possible**
 6. **Save-state summary for arbitrary saves**, as far as save formats in evidence can be parsed.
 
 ## Robustness first (owner direction 2026-12-03)
+
+*Ordering superseded by "Milestone-based development" (2026-12-07); its evaluation rules are carried forward there.*
 
 The owner had the tools tested independently. **Finding:** they are not yet useful. `division_designs` ranks templates by a single stat ratio (default `soft_attack_per_ic`) and never fights them against anything, although the certified Land Combat Simulator is already bridged (`division_matchup`, X026). The owner prefers **a few robust tools to many untrustworthy ones**. Until the core force-for-date chain is robust, ordering is:
 
@@ -65,8 +108,8 @@ Each approximation tool is either `TRUSTED` or `EXPERIMENTAL`, and its status is
   - at least one check against a real reference (repo evidence, an accepted owner implementation, or a documented game formula);
   - written known limitations;
   - no output the reference contradicts.
-- **Budget:** at most **three** fix tasks per tool to reach TRUSTED. A tool that hasn't reached it by then stays EXPERIMENTAL, is labelled so, and work moves on. There is no open-ended refinement.
-- **Balance:** fix work is at most about **one third** of the tasks in any refill or top-up. The rest is new capability toward the flagship.
+- **Budget (revised 2026-12-07):** the three-fix-task limit is **removed** for foundational approximation mechanics. Further fix work is decided by expected usefulness, available evidence and opportunity cost, not by the count of earlier attempts. A tool that is not TRUSTED stays labelled EXPERIMENTAL meanwhile.
+- **Balance (revised 2026-12-07):** the old "fix work at most one third" rule no longer applies; milestone priorities in "Milestone-based development" decide the mix.
 
 ## Dry-run finding
 The first supervised autonomous increment found a source-interface defect before mechanics were touched: Chat 3's v1 JSON Schema placed 12 required instance fields outside root `properties` while root `additionalProperties=false`. v1 remains frozen evidence; an additive deterministic v2 repair and focused regression are introduced.

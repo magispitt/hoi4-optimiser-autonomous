@@ -10,7 +10,7 @@ Each value carries a status:
 
 ## Trust status (trusted-tool bar, `ROADMAP.md`)
 
-A tool is `TRUSTED` only when it has been checked against a real reference, has written known limitations, and no reference contradicts its output. At most three fix tasks are spent per tool; a tool still contradicted after them stays `EXPERIMENTAL`. Every tool is `EXPERIMENTAL` until a check says otherwise.
+A tool is `TRUSTED` only when it has been checked against a real reference, has written known limitations, and no reference contradicts its output. The three-fix-task limit was removed by the owner directive of 2026-12-07 (ROADMAP.md "Trusted-tool bar"): further fix work depends on expected usefulness, evidence and opportunity cost; a tool still contradicted stays `EXPERIMENTAL`. "final after fix 3/3" notes below record history, not a ban on further fixes. Every tool is `EXPERIMENTAL` until a check says otherwise.
 
 | Tool | Status | Reference check | Known limitations |
 |---|---|---|---|

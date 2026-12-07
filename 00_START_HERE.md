@@ -6,7 +6,7 @@ This repository is the mutable source of truth for the autonomous HOI4 optimizer
 1. `PRODUCT_GOAL.md`, `PROJECT_STATE.json`, and this file.
 2. Certified v0.89 baseline material once bulk-imported.
 3. Accepted v0.90 candidate/evidence material once bulk-imported.
-4. `OPEN_ISSUES.json`, `ROADMAP.md`, manifests and run receipts.
+4. `OWNER_DIRECTIVE_2026-12-07.md` (owner development direction; supersedes conflicting earlier ordering and process instructions, never exactness standards or certified material), then `OPEN_ISSUES.json`, `ROADMAP.md`, manifests and run receipts.
 5. Chat history only as explanatory context.
 
 If chat memory conflicts with repository state, the repository wins.
