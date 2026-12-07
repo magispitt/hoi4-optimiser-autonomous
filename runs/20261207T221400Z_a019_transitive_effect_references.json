@@ -1,0 +1,69 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-07T22:06:02Z",
+ "run_finished_at": "2026-12-07T22:14:00Z",
+ "starting_commit": "9b3dd94856f05db4b2cdf301a94a9b8538dfb117",
+ "precommit_head": "9b3dd94856f05db4b2cdf301a94a9b8538dfb117",
+ "topic": "A019: transitive effect-reference diagnostic against the A012 coverage matrix (diagnostics)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  ".github/workflows/control-plane.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261207T221400Z_a019_transitive_effect_references.json",
+  "working/v090/source_universe/README.md",
+  "working/v090/source_universe/TRANSITIVE_EFFECT_REFERENCE_DIAGNOSTIC_REPORT.json",
+  "working/v090/source_universe/TRANSITIVE_EXTRACTION_HASHES.json",
+  "working/v090/source_universe/catalogs/TRANSITIVE_EFFECT_SOURCE_REFERENCES.json",
+  "working/v090/source_universe/test_transitive_effect_reference_diagnostic.py",
+  "working/v090/source_universe/transitive_effect_reference_diagnostic.py"
+ ],
+ "tests": [
+  {
+   "name": "working/v090/source_universe tests incl. 11 new A019 regressions (A019, A018, extraction: 32 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "transitive_effect_reference_diagnostic.py, verify_source_universe_zip.py, validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "remaining repository validation workflow steps",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "9b3dd94856f05db4b2cdf301a94a9b8538dfb117",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools success; source-contract v2 regression NOT_APPLICABLE (path filter)"
+ },
+ "evidence_used": [
+  "recovered Chat 3 source-universe ZIP sha256 b8e2ac34...cebd (read-only)",
+  "pinned game-files ZIP sha256 f5cda349...b845 (read-only)",
+  "accepted Chat 1 pre-turn snapshot (read-only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "directive_check": "OWNER_DIRECTIVE_2026-12-07: exactness-track task, aligned (independent exactness work alongside the current milestone). No single-stat default, known defect or acceptance test involved, so no amendment. It extends the A018 site-set agreement to reference paths and surfaces a coverage gap (11 sites whose owner was never searched) rather than adding an unlinked diagnostic.",
+ "receipt_summary": {
+  "capability_improved": "none user-facing; exactness evidence: 302 searched container ids / 3246 lexical reference hits joined to catalogue owners and A012 matrix categories, grouped by referencing file kind (269 ids named by a routing-domain file)",
+  "limitation_reduced": "uncertainty about which factory-efficiency containers are referenced from scripted effects, focuses, decisions, events and on_actions; found that 296 of 302 ids own catalogue sites all classified in the matrix, 6 ids have no catalogue owner, and 11 matrix sites have owners the reference search never covered",
+  "evidence": "committed TRANSITIVE_EFFECT_REFERENCE_DIAGNOSTIC_REPORT.json regenerated and compared byte-for-byte in CI; AFG_emerging_economy re-traced independently from the pinned game text (common/ideas/afghanistan.txt:814, common/national_focus/afghanistan.txt:497)",
+  "flagship_advisor_benefits": false,
+  "benchmark_results_changed": false,
+  "main_deficiencies_remaining": "121 country sites and all MIO sites remain UNRESOLVED; no reference path is shown to fire (no condition/scope evaluation); the 11 unsearched owners need their own reference search. Primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED unchanged. Infrastructure dependency: later contributor-resolution tasks use these reference rows."
+ },
+ "next_action": "Check this commit's exact-SHA CI, then tasks[116] M003 (pipeline propagation checks).",
+ "notes": "Diagnostics only. 302 referent ids (296 with catalogue owners, all in the matrix; 6 without owner), 3246 hits (decisions 178, events 141, national_focus 431, on_actions 40, scripted_effects 311, other 2145), 33871 lexical activation sites. Matrix categories copied unchanged. Nothing promoted. Queue cursor 115 -> 116.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "fallback-20261207T220602Z",
+  "scheduled_for": "2026-12-07T22:05:00Z",
+  "started_at": "2026-12-07T22:06:02Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-07/fallback-20261207T220602Z.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-07/fallback-20261207T220602Z.end.json"
+ }
+}

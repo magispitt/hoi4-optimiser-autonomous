@@ -42,3 +42,25 @@ candidates that are not ENG save instances and 7 are not A011 candidates (3 `_la
 bonus); all 143 A011 candidate sites are in the catalogue. Presence in both lists is never activation, selection or
 applicability proof; every row stays `applicability: UNRESOLVED` and the v0.90 primary blocker is unchanged.
 
+
+## Transitive effect-reference diagnostic (A019)
+
+`catalogs/TRANSITIVE_EFFECT_SOURCE_REFERENCES.json` is a sixth byte-identical member, recorded in
+`TRANSITIVE_EXTRACTION_HASHES.json`. Its own status is `CANDIDATE_REFERENCE_NOT_EFFECT_EXECUTION`: 302 searched
+container ids, 3246 lexical `referent_hits`, 723 routing file paths and 33871 lexical activation-operation sites.
+`transitive_effect_reference_diagnostic.py` joins each searched id to the catalogue's factory-efficiency assignments
+and to the A012 matrix category of the container that owns them (the matrix is rebuilt in-process as in A018), and
+groups every reference by the kind of file that names the id (`scripted_effects`, `national_focus`, `decisions`,
+`events`, `on_actions`, else `other`). Every hit, activation-site and routing-path file hash is checked against the pinned
+game ZIP, and a hit promoted beyond `LEXICAL_REFERENCE_NOT_YET_ACTIVATION_PROOF` fails closed. The committed result is
+`TRANSITIVE_EFFECT_REFERENCE_DIAGNOSTIC_REPORT.json` (CI regenerates it and requires an identical file).
+
+Pinned inputs: 296 of the 302 ids own catalogue assignments and all of their 430 sites are classified in the matrix
+(none absent); 6 ids have no catalogue owner (`FOCUS_BLOCK_REQUIRES_ID_RESOLUTION`, `SWE_politics` and four decision
+category ids; the first has no reference hit). 269 ids are named by at least one routing-domain file (decisions 178,
+events 141, national_focus 431, on_actions 40, scripted_effects 311 hits; 2145 hits are in other files). 7 ids are named
+only in their own definition file. Eleven matrix sites (10 decision sites in `NOR.txt`, `SWE.txt`, `SWI.txt` and one
+focus site, owners such as `NOR_focus_on_training` and `PRC_bolshevik_urbanization_2`) belong to owners that the
+reference search never searched, so they have no reference rows; the report lists them with their unchanged matrix
+category. Matrix categories are copied unchanged and are presence resolution only. A reference path's existence is
+never evidence that it fired: every row stays `applicability: UNRESOLVED` and the v0.90 primary blocker is unchanged.

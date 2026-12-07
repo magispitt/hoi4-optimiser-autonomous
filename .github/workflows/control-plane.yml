@@ -52,6 +52,13 @@ jobs:
           PYTHONPATH=working/v090/source_universe python -B -m pytest -q -p no:cacheprovider \
             working/v090/source_universe/test_target_effect_catalogue_crosscheck.py
 
+      - name: Transitive effect-reference diagnostic against the A012 coverage matrix (diagnostic only)
+        run: |
+          python -B working/v090/source_universe/transitive_effect_reference_diagnostic.py "$RUNNER_TEMP/transitive-effect-reference.json"
+          cmp "$RUNNER_TEMP/transitive-effect-reference.json" working/v090/source_universe/TRANSITIVE_EFFECT_REFERENCE_DIAGNOSTIC_REPORT.json
+          PYTHONPATH=working/v090/source_universe python -B -m pytest -q -p no:cacheprovider \
+            working/v090/source_universe/test_transitive_effect_reference_diagnostic.py
+
       - name: Detect full seed import
         id: seed
         shell: bash
