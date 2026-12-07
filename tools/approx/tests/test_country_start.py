@@ -261,3 +261,70 @@ def test_default_is_unchanged_and_declared_set_is_printed(zf, rom):
     with redirect_stdout(buf):
         assert main(["--tag", "ROM", "--dlc", "Waking the Tiger", "--format", "markdown"]) == 0
     assert "Declared DLC set: ['Waking the Tiger']" in buf.getvalue()
+
+
+# ---------------------------------------------------------------- X085: --start at a bookmark year
+
+def _raw_dated_lines(zf, member, date_prefix):
+    """Independent re-read: line numbers of the first key inside a dated block 'YYYY.M.D = {'."""
+    lines = read_member(zf, member).splitlines()
+    for i, ln in enumerate(lines, 1):
+        if re.match(rf"\s*{re.escape(date_prefix)}\s*=\s*\{{", ln):
+            return i
+    return None
+
+
+def test_start_1939_ger_adds_dated_blocks(zf):
+    s36 = build_summary(zf, "GER", "1936.1.1")
+    s39 = build_summary(zf, "GER", "1939.1.1", start_mode=True)
+    assert s39["start_bookmark"]["value"]["bookmark"]["date"] == "1939.8.14"
+    assert s39["start_bookmark"]["status"] == "APPROXIMATED"
+    assert set(s36["technologies"]["value"]) < set(s39["technologies"]["value"])
+    assert (s39["owned_totals"]["factories"]["value"]["total_factories"]
+            > s36["owned_totals"]["factories"]["value"]["total_factories"])
+    assert len(s39["owned_states"]) > len(s36["owned_states"])
+    ab = s39["applied_dated_blocks"]
+    assert ab["country"] and ab["states"]
+    first = next(x for x in ab["country"] if x["date"] == "1939.1.1")
+    assert first["file"].startswith("history/countries/GER")
+    # the reported line is inside the raw dated block, which starts above it
+    block_line = _raw_dated_lines(zf, first["file"], "1939.1.1")
+    assert block_line is not None and first["line"] > block_line
+    # an Anschluss state transfer is traced to its file/line
+    st = next(x for x in ab["states"] if x["state"] == 152 and x["key"] == "owner")
+    assert st["date"] == "1938.3.12" and "Upper Austria" in st["file"]
+    assert _raw_dated_lines(zf, st["file"], "1938.3.12") < st["line"]
+    assert 152 in {r["id"] for r in s39["owned_states"]}
+    assert 152 not in {r["id"] for r in s36["owned_states"]}
+
+
+def test_start_1939_non_major_poland(zf):
+    s36 = build_summary(zf, "POL", "1936.1.1")
+    s39 = build_summary(zf, "POL", "1939.1.1", start_mode=True)
+    assert set(s36["technologies"]["value"]) < set(s39["technologies"]["value"])
+    assert any(x["key"] == "add_claim_by" and "Danzig" in x["file"]
+               for x in s39["applied_dated_blocks"]["states"])
+    assert all(tuple(map(int, x["date"].split("."))) <= (1939, 1, 1)
+               for x in s39["applied_dated_blocks"]["country"] + s39["applied_dated_blocks"]["states"])
+
+
+def test_start_without_bookmark_exits_2(zf):
+    with pytest.raises(CountryStartError, match="no bookmark"):
+        build_summary(zf, "GER", "1937.1.1", start_mode=True)
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        rc = main(["--tag", "GER", "--start", "1937.1.1"])
+    assert rc == 2 and json.loads(buf.getvalue())["status"] == "FAILED_CLOSED"
+
+
+def test_default_output_has_no_start_keys(zf):
+    s = build_summary(zf, "GER")
+    assert "start_bookmark" not in s and "applied_dated_blocks" not in s
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        assert main(["--tag", "GER", "--start", "1936.1.1", "--format", "json"]) == 0
+    r = json.loads(buf.getvalue())
+    assert r["start_bookmark"]["value"]["bookmark"]["date"] == "1936.1.1"
+    for k in s:
+        if k not in ("simplifications",):
+            assert r[k] == s[k], k

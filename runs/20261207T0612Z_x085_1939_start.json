@@ -1,0 +1,57 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-07T06:06:12Z",
+ "run_finished_at": "2026-12-07T06:12:00Z",
+ "starting_commit": "5faee7b747e8dc23b2c5dc18cd47e4f8d53ed88b",
+ "precommit_head": "5faee7b747e8dc23b2c5dc18cd47e4f8d53ed88b",
+ "topic": "X085: 1939 start for country_start (--start with bookmark check and applied dated blocks)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261207T0612Z_x085_1939_start.json",
+  "tools/approx/README.md",
+  "tools/approx/country_start.py",
+  "tools/approx/tests/test_country_start.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_country_start, test_country_start_check, test_construction_plan, test_ci_workflow, test_opening_plan (64 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_country_start, test_tech_at_date, test_front_door (95 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "GER default JSON output compared byte-for-byte with the pre-change output",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "remaining test files, smoke and acceptance jobs of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "5faee7b747e8dc23b2c5dc18cd47e4f8d53ed88b",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools both succeeded at the starting HEAD."
+ },
+ "evidence_used": [],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then the queue task at the new cursor (X086).",
+ "notes": "country_start already applied dated blocks via --date; X085 adds --start (fails closed with exit 2 when common/bookmarks has no bookmark in the start year), start_bookmark (APPROXIMATED, chosen by year: the pinned bookmarks are 1936.1.1 and 1939.8.14, so 1939.1.1 maps to the 1939.8.14 bookmark and dated blocks between are not applied) and applied_dated_blocks with file/line. GER at 1939.1.1: 42 technologies (14 at 1936), 144 factories (73), 33 owned states (24). POL: 32 technologies (12), 32 factories (unchanged), 18 states. tech_at_date and construction_plan already took --start and do not check bookmarks; opening_plan and force_for_date were not changed. Receipt finish time is an estimate written before commit.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "fallback-20261207T060635Z",
+  "scheduled_for": "2026-12-07T06:05:00Z",
+  "started_at": "2026-12-07T06:06:12Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-07/fallback-20261207T060635Z.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-07/fallback-20261207T060635Z.end.json"
+ }
+}

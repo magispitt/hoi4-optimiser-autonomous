@@ -25,7 +25,7 @@ fix 2/3) an ``if`` chain whose limit tests only ``has_dlc`` / declared game rule
 evaluated, and country-scope blocks in state history files apply ``transfer_state = PREV`` and
 ``set_province_controller``. Any other limit stays UNRESOLVED together with the rest of its chain.
 
-CLI:  python -m tools.approx.country_start --tag ROM [--date 1936.1.1] [--dlc NAME ... | --dlc none|all]
+CLI:  python -m tools.approx.country_start --tag ROM [--date 1936.1.1 | --start 1939.1.1] [--dlc NAME ... | --dlc none|all]
           [--game-rule RULE=OPTION ...] [--format text|json|markdown]
 """
 from __future__ import annotations
@@ -298,6 +298,45 @@ def split_history(block, date, ctx=None, evaluated=None, keep_scopes=False):
     return applied, unresolved, excluded
 
 
+# ---------------------------------------------------------------- bookmarks (X085)
+
+BOOKMARK_DIR = "common/bookmarks/"
+
+
+def load_bookmarks(zf):
+    """Bookmarks of common/bookmarks as dicts {file, line, name, date (YYYY.M.D), date_raw, default}."""
+    out = []
+    for n in sorted(x for x in zf.namelist() if x.startswith(BOOKMARK_DIR) and x.endswith(".txt")):
+        block, _errors = parse_text(read_member(zf, n))
+        for top in block:
+            if top["key"] != "bookmarks" or not isinstance(top["value"], list):
+                continue
+            for b in top["value"]:
+                if b["key"] != "bookmark" or not isinstance(b["value"], list):
+                    continue
+                raw = first_scalar(b["value"], "date")
+                m = re.match(r"(\d{1,4})\.(\d{1,2})\.(\d{1,2})(?:\.\d+)?\Z", raw or "")
+                if not m:
+                    continue
+                out.append({"file": n, "line": b["line"], "name": first_scalar(b["value"], "name"),
+                            "date_raw": raw, "date": ".".join(m.groups()),
+                            "default": first_scalar(b["value"], "default") == "yes"})
+    return out
+
+
+def resolve_start(zf, start):
+    """Bookmark governing a requested start date: the bookmark whose year equals the start year
+    (the latest such bookmark). Raises CountryStartError (exit 2) when no bookmark exists for that year."""
+    d = parse_date(start)
+    books = load_bookmarks(zf)
+    same_year = sorted((b for b in books if parse_date(b["date"])[0] == d[0]), key=lambda b: parse_date(b["date"]))
+    if not same_year:
+        raise CountryStartError(
+            f"no bookmark in {BOOKMARK_DIR} for start {start!r}; bookmark dates: "
+            + ", ".join(b["date"] for b in books))
+    return same_year[-1]
+
+
 # ---------------------------------------------------------------- reference data
 
 def load_ideologies(zf):
@@ -421,7 +460,7 @@ def summarise_state(zf, name, date, ctx=None):
            else tagged(None, "UNRESOLVED", "no numeric manpower"),
            "owner": None, "controller": None, "cores": [],
            "buildings": {}, "province_buildings": {}, "province_controllers": [],
-           "unresolved": [], "excluded_dated_blocks": []}
+           "unresolved": [], "excluded_dated_blocks": [], "dated_applied": []}
     hist = next((e["value"] for e in st if e["key"] == "history" and isinstance(e["value"], list)), [])
     evaluated = []
     # declared mode keeps country-scope blocks in source order so they can be applied below
@@ -433,6 +472,8 @@ def summarise_state(zf, name, date, ctx=None):
     out["excluded_dated_blocks"] = excluded
     for dstr, e in applied:
         k, v = e["key"], e["value"]
+        if dstr is not None:
+            out["dated_applied"].append({"date": dstr, "key": k, "line": e["line"]})
         if k == "owner" and isinstance(v, str):
             out["owner"] = v
         elif k == "controller" and isinstance(v, str):
@@ -520,7 +561,8 @@ def summarise_country(zf, tag, date, ctx=None):
         raise CountryStartError(f"unknown tag {tag!r}: no {COUNTRY_DIR}{tag}*.txt in pinned files")
     out = {"files": files, "scalars": {}, "technologies": [], "ideas": [], "politics": {},
            "popularities": {}, "recruited_characters": [], "promoted_characters": [],
-           "unresolved": [], "excluded_dated_blocks": [], "not_interpreted": [], "malformed": []}
+           "unresolved": [], "excluded_dated_blocks": [], "not_interpreted": [], "malformed": [],
+           "dated_applied": []}
     for name in files:
         block, errors = parse_text(read_member(zf, name))
         if errors:
@@ -535,6 +577,8 @@ def summarise_country(zf, tag, date, ctx=None):
         for dstr, e in applied:
             k, v = e["key"], e["value"]
             src = {"file": name, "line": e["line"], "date": dstr}
+            if dstr is not None:
+                out["dated_applied"].append({"file": name, "date": dstr, "key": k, "line": e["line"]})
             if k in SCALAR_EFFECTS and isinstance(v, str):
                 out["scalars"][k] = dict(tagged(_scalar_or_number(v), "SOURCE_DERIVED"), **src)
             elif k == "set_technology" and isinstance(v, list):
@@ -627,7 +671,7 @@ def _leader(country, chars, ideology_groups):
     return leader, resolved
 
 
-def build_summary(zf, tag, date=DEFAULT_DATE, dlcs=None, game_rules=None):
+def build_summary(zf, tag, date=DEFAULT_DATE, dlcs=None, game_rules=None, start_mode=False):
     tag = tag.strip().upper()
     if not TAG_KEY.match(tag):
         raise CountryStartError(f"invalid tag {tag!r}")
@@ -704,6 +748,20 @@ def build_summary(zf, tag, date=DEFAULT_DATE, dlcs=None, game_rules=None):
         "excluded_dated_blocks": country["excluded_dated_blocks"],
         "malformed_files": country["malformed"] + malformed_states,
     }
+    if start_mode:
+        bm = resolve_start(zf, date)
+        owned_ids = {s["id"] for s in owned}
+        report["start_bookmark"] = tagged(
+            {"bookmark": bm, "requested_start": date,
+             "note": "history blocks dated on or before the requested start are applied; the bookmark's own "
+                     "date may be later, and blocks dated between the start and the bookmark are not applied"
+                     if parse_date(bm["date"]) > d else "requested start is on or after the bookmark date"},
+            "APPROXIMATED", "bookmark chosen by start year (named simplification)")
+        report["applied_dated_blocks"] = {
+            "country": country["dated_applied"],
+            "states": [dict(x, state=s["id"], file=s["file"]) for s in states
+                       if s["id"] in owned_ids or tag in s["cores"] for x in s["dated_applied"]],
+            "status": "SOURCE_DERIVED"}
     if ctx is not None:
         known = set(referenced_dlcs(zf))
         report["simplifications"] = tagged(SIMPLIFICATIONS[:1] + SIMPLIFICATIONS[3:] + DECLARED_SIMPLIFICATIONS,
@@ -731,6 +789,11 @@ def render_text(rep):
         L.append(f"  declared DLC set: {'not declared' if d['dlcs'] is None else d['dlcs'] or 'none'}; "
                  f"game rules: {d['game_rules'] or 'none'}; evaluated blocks: country "
                  f"{len(rep['evaluated_country_blocks'])}, state {len(rep['evaluated_state_blocks'])}")
+    if "start_bookmark" in rep:
+        sb, ab = rep["start_bookmark"]["value"], rep["applied_dated_blocks"]
+        L.append(f"  start {sb['requested_start']}: bookmark {sb['bookmark']['name']} {sb['bookmark']['date_raw']} "
+                 f"[{rep['start_bookmark']['status']}]; dated effects applied: country {len(ab['country'])}, "
+                 f"state {len(ab['states'])}")
     L.append(f"  capital: {rep['capital']['value']} [{rep['capital']['status']}]")
     for k, v in rep["scalars"].items():
         L.append(f"  {k}: {v['value']} [{v['status']}]")
@@ -797,6 +860,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Country start summary (PLANNING_APPROXIMATION)")
     ap.add_argument("--tag", required=True)
     ap.add_argument("--date", default=DEFAULT_DATE)
+    ap.add_argument("--start", default=None,
+                    help="start date YYYY.M.D at a bookmark year: like --date, but fails closed (exit 2) when no "
+                         "bookmark exists for that year and reports the applied dated blocks")
     ap.add_argument("--dlc", nargs="*", default=None,
                     help="declared DLC names, or 'none' / 'all' (default: not declared, conditions unevaluated)")
     ap.add_argument("--game-rule", action="append", default=[], help="declared RULE=OPTION (repeatable)")
@@ -805,7 +871,10 @@ def main(argv=None):
     a = ap.parse_args(cache.consume_no_cache(argv))
     try:
         with open_pinned(a.zip) as zf:
-            rep = build_summary(zf, a.tag, a.date, a.dlc, a.game_rule)
+            if a.start is not None:
+                rep = build_summary(zf, a.tag, a.start, a.dlc, a.game_rule, start_mode=True)
+            else:
+                rep = build_summary(zf, a.tag, a.date, a.dlc, a.game_rule)
     except CountryStartError as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED",
                           "error": str(exc)}))

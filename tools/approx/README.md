@@ -244,6 +244,8 @@ Compares `country_start` at 1936.1.1 with the same fields read through `save_sum
 ```
 python -m tools.approx.country_start --tag ROM [--date 1936.1.1] [--dlc NAME ... | --dlc none|all] [--game-rule RULE=OPTION ...] [--format text|json|markdown]
 ```
+**1939 start (X085).** `--start YYYY.M.D` behaves like `--date` (dated country and state history blocks on or before it are applied in date order) but fails closed (exit 2) when `common/bookmarks` holds no bookmark in that start's year, and adds `start_bookmark` (the chosen bookmark, APPROXIMATED: chosen by year, so `--start 1939.1.1` reports the 1939.8.14 Blitzkrieg bookmark and applies nothing dated between the start and the bookmark) and `applied_dated_blocks` (each applied dated effect of the country and of its owned or core states, with file and line; SOURCE_DERIVED). Effects the tool cannot apply stay in the existing UNRESOLVED lists. Without `--start` the output is byte-unchanged. `tech_at_date` and `construction_plan` already accept `--start` and so use the 1939 state; they do not check bookmarks. PLANNING_APPROXIMATION only.
+
 
 It summarises a tag's start from `history/countries/<TAG>*.txt` and `history/states/*.txt`, with idea categories from `common/ideas/`, characters from `common/characters/` and ideology groups from `common/ideologies/`.
 
