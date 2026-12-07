@@ -211,6 +211,7 @@ def render_markdown(rep):
 
 
 def main(argv=None):
+    from tools.approx import plan_config
     ap = argparse.ArgumentParser(description="Sequential-war campaign plan (PLANNING_APPROXIMATION, X080)")
     ap.add_argument("--tag", required=True)
     ap.add_argument("--wars", required=True, help="ENEMY@YYYY.M.D,ENEMY@YYYY.M.D,... (dates strictly increasing)")
@@ -234,7 +235,12 @@ def main(argv=None):
     ap.add_argument("--zip", default=None)
     from tools.approx.construction_plan import add_slot_cap_arg
     add_slot_cap_arg(ap)
-    a = ap.parse_args(argv)
+    plan_config.add_cli(ap)
+    try:
+        a = plan_config.parse_args(ap, argv)
+    except plan_config.ConfigError as exc:
+        print(plan_config.failure(exc))
+        return 2
     from tools.approx.designer_bridge import DesignerBridgeError
     from tools.approx.start_oob import StartOobError
     try:
@@ -265,7 +271,7 @@ def main(argv=None):
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2
     if a.format == "json":
-        print(json.dumps(rep, indent=1, default=str))
+        print(json.dumps(plan_config.attach(a, rep), indent=1, default=str))
     elif single and a.format in ("html", "print"):
         from tools.approx import report_render
         sys.stdout.write(report_render.render(rep, a.format))
@@ -277,6 +283,8 @@ def main(argv=None):
         return 2
     else:
         print(render_markdown(rep))
+    if a.format != "json":
+        sys.stdout.write(plan_config.footer(a, a.format))
     return 0
 
 

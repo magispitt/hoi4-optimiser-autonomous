@@ -181,6 +181,7 @@ def render(rep, fmt="markdown"):
 
 
 def main(argv=None):
+    from tools.approx import plan_config
     ap = argparse.ArgumentParser(description="Two focus or ideology branches side by side (PLANNING_APPROXIMATION)")
     ap.add_argument("--tag", required=True)
     ap.add_argument("--branch-a", required=True, help="focus id or branch:<ideology>")
@@ -198,7 +199,12 @@ def main(argv=None):
         ap.add_argument(f"--{k}", type=int, default=None)
     ap.add_argument("--format", choices=("markdown", "json", "text", "html", "print"), default="markdown")
     ap.add_argument("--zip", default=None)
-    a = ap.parse_args(argv)
+    plan_config.add_cli(ap)
+    try:
+        a = plan_config.parse_args(ap, argv)
+    except plan_config.ConfigError as exc:
+        print(plan_config.failure(exc))
+        return 2
     from tools.approx.designer_bridge import DesignerBridgeError
     from tools.approx.division_eval import DivisionEvalError, load_template_arg
     from tools.approx.objective import ObjectiveError, load as load_objective
@@ -220,7 +226,10 @@ def main(argv=None):
         from tools.approx import report_render
         sys.stdout.write(report_render.render(rep, a.format))
     else:
-        print(json.dumps(rep, indent=1, default=str) if a.format == "json" else render(rep, a.format))
+        print(json.dumps(plan_config.attach(a, rep), indent=1, default=str) if a.format == "json"
+              else render(rep, a.format))
+    if a.format != "json":
+        sys.stdout.write(plan_config.footer(a, a.format))
     return 0 if rep["status"] == "COMPARED" else 2
 
 

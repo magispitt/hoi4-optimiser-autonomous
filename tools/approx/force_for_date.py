@@ -702,6 +702,7 @@ def sweep_dates(a):
 
 def main(argv=None):
     from tools.approx.construction_plan import add_slot_cap_arg as cp_add_slot_cap_arg
+    from tools.approx import plan_config
     ap = argparse.ArgumentParser(description="Force-for-date advisor v0 (PLANNING_APPROXIMATION)")
     ap.add_argument("--tag", required=True)
     ap.add_argument("--war-date", default=None,
@@ -758,7 +759,12 @@ def main(argv=None):
                     help="add the land border with --enemy: provinces, terrain mix and divisions to cover it (X075)")
     ap.add_argument("--divisions-per-border-province", type=float, default=None,
                     help="with --border: divisions per land province on your side of the border (default 1)")
-    a = ap.parse_args(argv)
+    plan_config.add_cli(ap)
+    try:
+        a = plan_config.parse_args(ap, argv)
+    except plan_config.ConfigError as exc:
+        print(plan_config.failure(exc))
+        return 2
     from tools.approx import coalition, war_date_sweep as wds
     from tools.approx.designer_bridge import DesignerBridgeError
     from tools.approx.division_eval import DivisionEvalError, load_template_arg
@@ -828,7 +834,7 @@ def main(argv=None):
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))
         return 2
     if a.format == "json":
-        print(json.dumps(rep, indent=1, default=str))
+        print(json.dumps(plan_config.attach(a, rep), indent=1, default=str))
     elif dates is not None:
         print(wds.render(rep, a.format))
     elif a.format in ("html", "print"):
@@ -838,6 +844,8 @@ def main(argv=None):
         print(render_markdown(rep))
     else:
         print(render_text(rep))
+    if a.format != "json":
+        sys.stdout.write(plan_config.footer(a, a.format))
     return 0
 
 

@@ -1,0 +1,44 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-07T02:05:46Z",
+ "run_finished_at": "2026-12-07T02:20:00Z",
+ "starting_commit": "df602d2655733b72a87c794048a50df14a65f34f",
+ "precommit_head": "df602d2655733b72a87c794048a50df14a65f34f",
+ "topic": "X083: plan configuration file (--config / --write-config)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261207T0220Z_x083_plan_config.json",
+  "tools/approx/README.md",
+  "tools/approx/branch_compare.py",
+  "tools/approx/campaign_plan.py",
+  "tools/approx/force_for_date.py",
+  "tools/approx/plan_config.py",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_plan_config.py"
+ ],
+ "tests": [
+  {"name": "pytest test_plan_config (22 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "pytest test_branch_compare, test_campaign_plan, test_force_for_date, test_ci_workflow, test_front_door, test_examples (104 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "remaining test files, smoke and acceptance jobs of the approximation-tools workflow", "status": "NOT_RUN", "environment": "local Claude Code checkout (Python 3.13)"}
+ ],
+ "ci_observation": {
+  "checked_head": "df602d2655733b72a87c794048a50df14a65f34f",
+  "status": "PASS",
+  "details": "HOI4 repository validation success at the starting HEAD; the approximation-tools workflow is path-filtered (docs-only commit) and its run at f1fe2fc succeeded."
+ },
+ "evidence_used": [],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then the queue task at the new cursor (X084).",
+ "notes": "New plan_config module: --config FILE.json (flat JSON of option names without --; strict type, choice and unknown-key checks exit 2; command-line options override file values, lists replaced) and --write-config FILE on force_for_date (including its sweep options), branch_compare and campaign_plan. Interpretation: the resolved configuration and its sha256 are echoed whenever --config or --write-config is used; a run with neither is byte-unchanged (so existing byte-equality regressions hold), which narrows the task's 'every report echoes' wording. war_date_sweep has no CLI of its own (it is driven through force_for_date); strategy_search was not in scope. Receipt finish time is an estimate written before commit.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "fallback-20261207T020546Z",
+  "scheduled_for": "2026-12-07T02:05:00Z",
+  "started_at": "2026-12-07T02:05:46Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-07/fallback-20261207T020546Z.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-07/fallback-20261207T020546Z.end.json"
+ }
+}
