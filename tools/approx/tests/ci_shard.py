@@ -45,7 +45,7 @@ WEIGHTS = {
     "test_front_door.py": 3,
     "test_generalization_smoke.py": 150,
     "test_land_bridge.py": 48,
-    "test_land_force_design.py": 90,
+    "test_land_force_design.py": 200,
     "test_land_stat_check.py": 2,
     "test_law_path.py": 8,
     "test_law_pp_check.py": 3,

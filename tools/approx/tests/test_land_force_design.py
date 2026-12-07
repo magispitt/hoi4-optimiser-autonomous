@@ -17,7 +17,8 @@ from tools.approx.clausewitz import open_pinned
 ASSUME = ["gwtank_chassis", "basic_medium_tank_chassis", "engine_tech_1", "armor_tech_1", "radio"]
 KW = dict(tank_roles=["light", "medium"], division_roles=["infantry", "mobile"], top=2, tank_limit=10,
           division_limit=30, max_support=1, assume=ASSUME,
-          division_objective="soft_attack_per_ic")  # R001: the default is now combat (test_division_combat.py)
+          division_objective="soft_attack_per_ic",  # R001: the default is now combat (test_division_combat.py)
+          tank_objective="soft_attack_per_ic")  # R005: the tank default is now combat too; these tests pin the explicit single-stat option
 TAGS = ("ROM", "GER")
 
 
@@ -111,3 +112,52 @@ def test_cli_json_output_parses():
     assert rc == 0
     rep = json.loads(out.getvalue())
     assert rep["schema"] == lfd.SCHEMA and rep["unresolved"]
+
+
+# ---- R005: tanks ranked by simulated combat by default ----
+COMBAT_KW = dict(tank_roles=["medium"], division_roles=["infantry"], top=2, tank_limit=10, division_limit=30,
+                 max_support=1, assume=ASSUME, division_objective="soft_attack_per_ic")
+
+
+@pytest.fixture(scope="module")
+def tank_pair(land):
+    with open_pinned(None) as zf:
+        default = lfd.build_report(zf, "ROM", "1936.6.1", land=land, **COMBAT_KW)
+        single = lfd.build_report(zf, "ROM", "1936.6.1", land=land, tank_objective="soft_attack_per_ic", **COMBAT_KW)
+        direct = td.build_report(zf, "ROM", "1936.6.1", role="medium", top=2, limit=10, assume=ASSUME)
+    return default, single, direct
+
+
+def test_default_tank_top_equals_tank_designs_combat_top(tank_pair):
+    default, _, direct = tank_pair
+    sec = default["tank_designs"]["medium"]
+    assert sec["objective"]["value"]["stat"] == "combat"
+    assert default["parameters"]["value"]["tank_objective"] == "combat"
+    assert [d["design_id"] for d in sec["designs"]] == [d["design_id"] for d in direct["designs"]]
+    assert sec["combat"] == direct["combat"]  # metric, opponents, seeds and terrains come from the same call
+    assert sec["designs"][0]["objective"]["status"] == "APPROXIMATED"
+
+
+def test_single_stat_tank_objective_reproduces_old_ranking(tank_pair, land):
+    _, single, _ = tank_pair
+    techs = single["technologies"]["assumed"]["value"]
+    assert single["tank_designs"]["medium"] == td.designs_for(techs, "medium", None, td.DEFAULT_DLCS,
+                                                             "soft_attack_per_ic", 2, 10, False, land)
+    assert any("tank designs are ranked by a single stat" in str(u["value"]) for u in single["unresolved"])
+
+
+def test_default_report_prints_combat_metric_and_no_single_stat_caveat(tank_pair):
+    default, _, _ = tank_pair
+    txt = lfd.render_text(default)
+    assert "opponents:" in txt and "seed" in txt and "terrains" in txt
+    assert not any("tank designs are ranked by a single stat" in str(u["value"]) for u in default["unresolved"])
+
+
+def test_cli_tank_objective_flag(capsys):
+    argv = ["--tag", "ROM", "--date", "1936.6.1", "--tank-roles", "light", "--division-roles", "infantry",
+            "--top", "1", "--tank-limit", "5", "--division-limit", "10", "--max-support", "0",
+            "--division-objective", "soft_attack_per_ic", "--format", "json"]
+    assert lfd.main(argv + ["--tank-objective", "soft_attack_per_ic"]) == 0
+    assert json.loads(capsys.readouterr().out)["parameters"]["value"]["tank_objective"] == "soft_attack_per_ic"
+    assert lfd.main(argv) == 0
+    assert json.loads(capsys.readouterr().out)["parameters"]["value"]["tank_objective"] == "combat"

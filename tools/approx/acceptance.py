@@ -120,6 +120,7 @@ def run_scenario(zf, tool, tag, date, land=None, cache=None):
             sections, techs = {"infantry": rep}, rep["technologies"]["value"]
         elif tool == "land_force_design":
             rep = lfd.build_report(zf, tag, date, width=BOUNDS["width"], tank_roles=["light"], tank_limit=5,
+                                   tank_objective="soft_attack_per_ic",  # R005: the verdict reads only the division sections
                                    division_roles=LAND_ROLES, top=top, division_limit=BOUNDS["division_limit"],
                                    max_support=BOUNDS["max_support"], combat_options=options, land=land)
             sections, techs = rep["division_templates"], rep["technologies"]["assumed"]["value"]

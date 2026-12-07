@@ -1,0 +1,75 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-07T18:06:01Z",
+ "run_finished_at": "2026-12-07T18:33:00Z",
+ "starting_commit": "78fdbdb5d90f948ef8bf76b1f678a584ccdf3de2",
+ "precommit_head": "78fdbdb5d90f948ef8bf76b1f678a584ccdf3de2",
+ "topic": "R005: tanks inside land_force_design (and force_for_date's land stage) ranked by simulated combat by default",
+ "task_id": "R005",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "docs/approx_examples/eng_major_democracy.md",
+  "docs/approx_examples/rom_minor_communist_branch.md",
+  "docs/approx_examples/sov_major_non_democracy.md",
+  "runs/20261207T183300Z_r005_land_tank_combat_default.json",
+  "tools/approx/README.md",
+  "tools/approx/acceptance.py",
+  "tools/approx/land_force_design.py",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_land_force_design.py"
+ ],
+ "tests": [
+  {
+   "name": "tools/approx/tests/test_land_force_design.py (11 passed, incl. 4 new R005 tests)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "tools/approx/tests/test_force_for_date.py + test_examples.py + test_acceptance.py (31 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python -m tools.approx.examples --write (regenerated; only change is removal of the single-stat tank caveat line)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "remaining approximation-tools tests and shards (exact-SHA CI is the authority)",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "78fdbdb5d90f948ef8bf76b1f678a584ccdf3de2",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools both success for the starting HEAD (source-contract v2 NOT_APPLICABLE)"
+ },
+ "evidence_used": [
+  "pinned game files read-only from baseline/v089/project/HOI4 basic information.zip"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "directive_check": "OWNER_DIRECTIVE_2026-12-07 items 1-2 (no single-stat defaults in the flagship path): R005 is aligned; no amendment of objective or done condition. Regressions that pinned the old single-stat tank default (test_land_force_design KW) now name --tank-objective soft_attack_per_ic explicitly; no acceptance test, threshold, seed or bound was weakened. acceptance.py passes the explicit single-stat tank objective only because the acceptance verdict reads the division sections alone and the tank stage is irrelevant to it (avoids spending combat time on unused tanks); acceptance_results.json is unchanged. Certified designer, adapter and simulator are unmodified.",
+ "receipt_summary": {
+  "capability_improved": "land_force_design, and therefore force_for_date's land stage, now ranks tank designs by simulated combat inside the reference armoured division (R003 tank_designs.combat_section) by default, with the same opponents, runs, seed and terrains as the division stage (or the --enemy estimate); the metric, opponents, seeds and terrains are printed per tank role. --tank-objective soft_attack_per_ic (any single stat) remains an explicit, labelled option that adds an UNRESOLVED no-combat-claim note.",
+  "limitation_reduced": "the 'tank designs are ranked by a single stat' UNRESOLVED caveat no longer applies to the default flagship land report (removed from the three regenerated worked examples).",
+  "evidence": "test_land_force_design.py: default land_force_design tank top, combat info and objective equal tank_designs.build_report's combat top for one fixed technology set; --tank-objective soft_attack_per_ic equals td.designs_for unchanged; report text prints opponents/seed/terrains; CLI flag parsed for both values. test_force_for_date/test_examples/test_acceptance pass locally (31).",
+  "flagship_advisor_benefits": "partly: the land section of force_for_date now computes combat-ranked tank designs, but the tank designs are still not inserted into armor division templates and production candidates still use the top division template's equipment, so the printed recommendation (examples) shows no change except the removed caveat",
+  "benchmark_results_changed": false,
+  "benchmark_note": "docs/approx_examples differ only by one removed caveat line each; acceptance_results.json unchanged.",
+  "main_deficiencies_remaining": "Tank designs are not used in armor/mobile division candidates (Milestone B); force_for_date's examples do not display tank designs; R006 mobile/armor acceptance failures remain; production still ignores tanks; no tank usefulness acceptance suite (R002 covers divisions only)."
+ },
+ "next_action": "Check this commit's exact-SHA CI (approximation tools about 38 minutes), repair if it fails, then tasks[115] A019.",
+ "notes": "Chain stopped after one task: the 38-minute approximation-tools CI cannot finish within the 25-minute wait and 50-minute limit. Queue cursor 114 -> 115. Local focused runs: test_land_force_design 203 s; the force_for_date/examples/acceptance run 840 s.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZW1BXbhkxbnUx77AuVG",
+  "scheduled_for": "2026-12-07T18:05:00Z",
+  "started_at": "2026-12-07T18:06:01Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-07/session_015GHZW1BXbhkxbnUx77AuVG.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-07/session_015GHZW1BXbhkxbnUx77AuVG.end.json"
+ }
+}

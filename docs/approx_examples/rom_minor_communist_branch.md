@@ -109,7 +109,6 @@
 - [land] [{"value": ["aa_lmg", "bba_early_transport_plane", "early_fighter", "early_transport_plane", "engines_1", "iw_small_airframe"], "status": "UNRESOLVED", "note...
 - [land] the tank designs are not inserted into the armor division templates: modular tank sub-units need a design and are left out of the division candidate pools
 - [land] doctrines, ideas, MIO/design-company bonuses, Army-XP costs and other country stat modifiers are not applied
-- [land] tank designs are ranked by a single stat, not by simulated combat
 - [land, air, navy] conditional (e.g. DLC-gated) start technologies are excluded by tech_at_date; name them with --assume-technologies if wanted
 - [air] no buildable fighter design for this technology/DLC set
 - [air] MIO, doctrine and other equipment modifiers are not applied
