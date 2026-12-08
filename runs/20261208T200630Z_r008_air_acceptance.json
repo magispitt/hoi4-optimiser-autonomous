@@ -1,0 +1,62 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-08T20:06:30Z",
+ "run_finished_at": "2026-12-08T20:11:00Z",
+ "starting_commit": "78a48419680c3e116ea5e90f415bfc190bfdb9e9",
+ "precommit_head": "78a48419680c3e116ea5e90f415bfc190bfdb9e9",
+ "topic": "R008: usefulness acceptance scenarios for air recommendations (air_designs), recorded verdicts, NOT READY wiring, CI job acceptance-air; queue cursor 125 -> 126",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  ".github/workflows/approx-tools.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "tools/approx/README.md",
+  "tools/approx/acceptance.py",
+  "tools/approx/acceptance_results.json",
+  "tools/approx/tests/test_acceptance.py",
+  "tools/approx/tests/test_ci_workflow.py",
+  "runs/20261208T200630Z_r008_air_acceptance.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest tools/approx/tests/test_acceptance.py tools/approx/tests/test_ci_workflow.py (31 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_acceptance, test_ci_workflow, test_air_designs, test_air_naval_combat (54 passed); python tools/validate_control_plane.py CONTROL_PLANE_OK",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python -m tools.approx.acceptance --tool air_designs for all six scenarios (recorded) and --check of air_designs GER 1939.9.1 against the record",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "full approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "78a48419680c3e116ea5e90f415bfc190bfdb9e9",
+  "status": "PASS",
+  "details": "HOI4 repository validation success and HOI4 source-contract v2 regression success on the starting head 78a4841 (A022); approximation tools NOT_APPLICABLE for that commit."
+ },
+ "evidence_used": [
+  "pinned game files read-only (baseline/v089 HOI4 basic information.zip) via air_designs, tech_at_date, design_techs unlock index and the certified Air Combat Simulator v2.7 bridge"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI (new acceptance-air jobs; approximation tools takes about 35-45 minutes). Then queue cursor 126 (R009, naval acceptance).",
+ "notes": "Capability: air recommendations now have a usefulness acceptance suite and the front door shows air_designs NOT READY (all six scenarios UNRESOLVED). Limitation reduced: no acceptance coverage for air. Findings (recorded, not hidden): (1) the ROM, GER and ENG start technologies hold no airframe, so the scenarios research the unlock technologies of the fighter parts (APPROXIMATED parameter); nothing is buildable by 1936.6.1, so fighter and heavy are NO_CANDIDATE at that date; (2) at 1939.9.1 fighter PASS for all three tags (recommended aircraft-97a099d9fdb66374 beats the naive top air_attack design aircraft-200ffc6941912073 by +0.437 held-out IC-damage balance, is dominated by none of 86 candidates; mean score +0.293 vs -0.176 for the naive top, +0.375 vs -0.118 against the held-out opponent), heavy NO_CANDIDATE; (3) cas and naval have no certified combat kernel and are UNRESOLVED, never PASS, so air_designs stays NOT READY. The certified air kernel is expected-value with no seed, so the held-out dimensions are equal-IC budgets (10000, 100000 vs ranking 35000) and a held-out opponent set (air_superiority, reliability); the budget holdout is scale-free (identical balances) and is disclosed as adding no independent information. No threshold, seed or scenario was weakened. Flagship advisor not changed; benchmark results unchanged. Remaining deficiencies: ship has no acceptance suite (R009 next); cas and naval air have no kernel; heavy fighters have no candidate; ROM, GER and ENG results are identical; one opposing family (own pool). Chain stops after this commit: the approximation-tools CI runs 35-45 minutes, beyond the remaining run window.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "fallback-20261208T200630Z",
+  "scheduled_for": "2026-12-08T20:05:00Z",
+  "started_at": "2026-12-08T20:06:30Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-08/fallback-20261208T200630Z.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-08/fallback-20261208T200630Z.end.json"
+ }
+}

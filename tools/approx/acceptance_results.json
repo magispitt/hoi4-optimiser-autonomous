@@ -42,7 +42,426 @@
    "heavy_tank_chassis_1"
   ]
  },
+ "air_bounds": {
+  "design_limit": 300,
+  "missions": [
+   "fighter",
+   "heavy",
+   "cas",
+   "naval"
+  ],
+  "combat_missions": [
+   "fighter",
+   "heavy"
+  ],
+  "rank_budget_ic": 35000.0,
+  "holdout_budgets_ic": [
+   10000.0,
+   100000.0
+  ],
+  "simulator": "Air Combat Simulator v2.7 expected-value (deterministic; no seed)",
+  "reference_set": "per-stat best of the own design pool (air_naval_combat.AIR_REFERENCE_STATS)",
+  "holdout_reference_stats": [
+   "air_superiority",
+   "reliability"
+  ],
+  "research_equipment": [
+   "small_plane_airframe_0",
+   "small_plane_airframe_1",
+   "large_plane_airframe_0",
+   "fighter_equipment_0",
+   "fighter_equipment_1",
+   "heavy_fighter_equipment_1"
+  ],
+  "research_modules": [
+   "engine_1_1x",
+   "light_mg_2x",
+   "aircraft_cannon_1_1x",
+   "radio_navigation_1"
+  ]
+ },
  "scenarios": {
+  "air_designs:ENG:1936.6.1": {
+   "verdict": "UNRESOLVED",
+   "technologies": {
+    "count": 14,
+    "sha256": "4ba1d1743beaf298af5014f462f62496dc0d1ab507dca9ee61d2c44855f287f8",
+    "research_targets": [
+     "aa_cannon_1",
+     "aa_lmg",
+     "basic_small_airframe",
+     "early_fighter",
+     "engines_1",
+     "fighter1",
+     "heavy_fighter1",
+     "iw_large_airframe",
+     "iw_small_airframe",
+     "radio"
+    ],
+    "research_targets_tag": "APPROXIMATED"
+   },
+   "opponents": [],
+   "opponents_by_role": {
+    "fighter": [],
+    "heavy": [],
+    "cas": [],
+    "naval": []
+   },
+   "roles": {
+    "fighter": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no air design could be fought at this date (no substitute is used)"
+    },
+    "heavy": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no air design could be fought at this date (no substitute is used)"
+    },
+    "cas": {
+     "verdict": "UNRESOLVED",
+     "reason": "no certified combat kernel for the 'cas' mission (the Air Combat Simulator kernel covers ['fighter', 'heavy'] only); never PASS"
+    },
+    "naval": {
+     "verdict": "UNRESOLVED",
+     "reason": "no certified combat kernel for the 'naval' mission (the Air Combat Simulator kernel covers ['fighter', 'heavy'] only); never PASS"
+    }
+   }
+  },
+  "air_designs:ENG:1939.9.1": {
+   "verdict": "UNRESOLVED",
+   "technologies": {
+    "count": 24,
+    "sha256": "f4b78c1d5af3ef1de6b738f77843562e6b0eef06167773fa5ac79307034add40",
+    "research_targets": [
+     "aa_cannon_1",
+     "aa_lmg",
+     "basic_small_airframe",
+     "early_fighter",
+     "engines_1",
+     "fighter1",
+     "heavy_fighter1",
+     "iw_large_airframe",
+     "iw_small_airframe",
+     "radio"
+    ],
+    "research_targets_tag": "APPROXIMATED"
+   },
+   "opponents": [
+    "aircraft-200ffc6941912073",
+    "aircraft-776bbbf8bb3109bf",
+    "aircraft-b1e8f87cc281c4e6"
+   ],
+   "opponents_by_role": {
+    "fighter": [
+     "aircraft-200ffc6941912073",
+     "aircraft-776bbbf8bb3109bf",
+     "aircraft-b1e8f87cc281c4e6"
+    ],
+    "heavy": [],
+    "cas": [],
+    "naval": []
+   },
+   "roles": {
+    "fighter": {
+     "verdict": "PASS",
+     "recommended": "aircraft-97a099d9fdb66374",
+     "naive": "aircraft-200ffc6941912073",
+     "head_to_head": "PASS",
+     "head_to_head_result": {
+      "balance_10000": 0.43741741005514684,
+      "balance_100000": 0.43653126792880087
+     },
+     "non_domination": "PASS",
+     "dominated_by": [],
+     "recommended_holdout": {
+      "score_35000": 0.2929214572901708,
+      "score_10000": 0.2933985118017354,
+      "score_100000": 0.2929444636788104,
+      "score_holdout_opponents": 0.3753418419098247
+     },
+     "candidates": 86,
+     "naive_scores": {
+      "score_35000": -0.17556419539764448,
+      "score_10000": -0.17597479526778345,
+      "score_100000": -0.17545067077502963,
+      "score_holdout_opponents": -0.11773647727298506
+     },
+     "reference_set": [
+      "aircraft-200ffc6941912073",
+      "aircraft-776bbbf8bb3109bf",
+      "aircraft-b1e8f87cc281c4e6"
+     ],
+     "holdout_reference_set": [
+      "aircraft-04209d0b1264167f"
+     ]
+    },
+    "heavy": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no air design could be fought at this date (no substitute is used)"
+    },
+    "cas": {
+     "verdict": "UNRESOLVED",
+     "reason": "no certified combat kernel for the 'cas' mission (the Air Combat Simulator kernel covers ['fighter', 'heavy'] only); never PASS"
+    },
+    "naval": {
+     "verdict": "UNRESOLVED",
+     "reason": "no certified combat kernel for the 'naval' mission (the Air Combat Simulator kernel covers ['fighter', 'heavy'] only); never PASS"
+    }
+   }
+  },
+  "air_designs:GER:1936.6.1": {
+   "verdict": "UNRESOLVED",
+   "technologies": {
+    "count": 14,
+    "sha256": "09a4992f45864e20b4a5a7173f228617f65ca4edf3dc04f9d0d7f103f56d4da0",
+    "research_targets": [
+     "aa_cannon_1",
+     "aa_lmg",
+     "basic_small_airframe",
+     "early_fighter",
+     "engines_1",
+     "fighter1",
+     "heavy_fighter1",
+     "iw_large_airframe",
+     "iw_small_airframe",
+     "radio"
+    ],
+    "research_targets_tag": "APPROXIMATED"
+   },
+   "opponents": [],
+   "opponents_by_role": {
+    "fighter": [],
+    "heavy": [],
+    "cas": [],
+    "naval": []
+   },
+   "roles": {
+    "fighter": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no air design could be fought at this date (no substitute is used)"
+    },
+    "heavy": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no air design could be fought at this date (no substitute is used)"
+    },
+    "cas": {
+     "verdict": "UNRESOLVED",
+     "reason": "no certified combat kernel for the 'cas' mission (the Air Combat Simulator kernel covers ['fighter', 'heavy'] only); never PASS"
+    },
+    "naval": {
+     "verdict": "UNRESOLVED",
+     "reason": "no certified combat kernel for the 'naval' mission (the Air Combat Simulator kernel covers ['fighter', 'heavy'] only); never PASS"
+    }
+   }
+  },
+  "air_designs:GER:1939.9.1": {
+   "verdict": "UNRESOLVED",
+   "technologies": {
+    "count": 26,
+    "sha256": "a0f91445e36784d5763d385f58eac5b452a6fd2de9028ccdc7a7bf2f32560b31",
+    "research_targets": [
+     "aa_cannon_1",
+     "aa_lmg",
+     "basic_small_airframe",
+     "early_fighter",
+     "engines_1",
+     "fighter1",
+     "heavy_fighter1",
+     "iw_large_airframe",
+     "iw_small_airframe",
+     "radio"
+    ],
+    "research_targets_tag": "APPROXIMATED"
+   },
+   "opponents": [
+    "aircraft-200ffc6941912073",
+    "aircraft-776bbbf8bb3109bf",
+    "aircraft-b1e8f87cc281c4e6"
+   ],
+   "opponents_by_role": {
+    "fighter": [
+     "aircraft-200ffc6941912073",
+     "aircraft-776bbbf8bb3109bf",
+     "aircraft-b1e8f87cc281c4e6"
+    ],
+    "heavy": [],
+    "cas": [],
+    "naval": []
+   },
+   "roles": {
+    "fighter": {
+     "verdict": "PASS",
+     "recommended": "aircraft-97a099d9fdb66374",
+     "naive": "aircraft-200ffc6941912073",
+     "head_to_head": "PASS",
+     "head_to_head_result": {
+      "balance_10000": 0.43741741005514684,
+      "balance_100000": 0.43653126792880087
+     },
+     "non_domination": "PASS",
+     "dominated_by": [],
+     "recommended_holdout": {
+      "score_35000": 0.2929214572901708,
+      "score_10000": 0.2933985118017354,
+      "score_100000": 0.2929444636788104,
+      "score_holdout_opponents": 0.3753418419098247
+     },
+     "candidates": 86,
+     "naive_scores": {
+      "score_35000": -0.17556419539764448,
+      "score_10000": -0.17597479526778345,
+      "score_100000": -0.17545067077502963,
+      "score_holdout_opponents": -0.11773647727298506
+     },
+     "reference_set": [
+      "aircraft-200ffc6941912073",
+      "aircraft-776bbbf8bb3109bf",
+      "aircraft-b1e8f87cc281c4e6"
+     ],
+     "holdout_reference_set": [
+      "aircraft-04209d0b1264167f"
+     ]
+    },
+    "heavy": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no air design could be fought at this date (no substitute is used)"
+    },
+    "cas": {
+     "verdict": "UNRESOLVED",
+     "reason": "no certified combat kernel for the 'cas' mission (the Air Combat Simulator kernel covers ['fighter', 'heavy'] only); never PASS"
+    },
+    "naval": {
+     "verdict": "UNRESOLVED",
+     "reason": "no certified combat kernel for the 'naval' mission (the Air Combat Simulator kernel covers ['fighter', 'heavy'] only); never PASS"
+    }
+   }
+  },
+  "air_designs:ROM:1936.6.1": {
+   "verdict": "UNRESOLVED",
+   "technologies": {
+    "count": 10,
+    "sha256": "994f4e328b1395dfe7b95852004aeb013c764d92b5821bb233193b5e46cfa1c7",
+    "research_targets": [
+     "aa_cannon_1",
+     "aa_lmg",
+     "basic_small_airframe",
+     "early_fighter",
+     "engines_1",
+     "fighter1",
+     "heavy_fighter1",
+     "iw_large_airframe",
+     "iw_small_airframe",
+     "radio"
+    ],
+    "research_targets_tag": "APPROXIMATED"
+   },
+   "opponents": [],
+   "opponents_by_role": {
+    "fighter": [],
+    "heavy": [],
+    "cas": [],
+    "naval": []
+   },
+   "roles": {
+    "fighter": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no air design could be fought at this date (no substitute is used)"
+    },
+    "heavy": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no air design could be fought at this date (no substitute is used)"
+    },
+    "cas": {
+     "verdict": "UNRESOLVED",
+     "reason": "no certified combat kernel for the 'cas' mission (the Air Combat Simulator kernel covers ['fighter', 'heavy'] only); never PASS"
+    },
+    "naval": {
+     "verdict": "UNRESOLVED",
+     "reason": "no certified combat kernel for the 'naval' mission (the Air Combat Simulator kernel covers ['fighter', 'heavy'] only); never PASS"
+    }
+   }
+  },
+  "air_designs:ROM:1939.9.1": {
+   "verdict": "UNRESOLVED",
+   "technologies": {
+    "count": 22,
+    "sha256": "b27b80bd5256421de0c482c43d2a92a2337f48b2134e440043fd5114979088d6",
+    "research_targets": [
+     "aa_cannon_1",
+     "aa_lmg",
+     "basic_small_airframe",
+     "early_fighter",
+     "engines_1",
+     "fighter1",
+     "heavy_fighter1",
+     "iw_large_airframe",
+     "iw_small_airframe",
+     "radio"
+    ],
+    "research_targets_tag": "APPROXIMATED"
+   },
+   "opponents": [
+    "aircraft-200ffc6941912073",
+    "aircraft-776bbbf8bb3109bf",
+    "aircraft-b1e8f87cc281c4e6"
+   ],
+   "opponents_by_role": {
+    "fighter": [
+     "aircraft-200ffc6941912073",
+     "aircraft-776bbbf8bb3109bf",
+     "aircraft-b1e8f87cc281c4e6"
+    ],
+    "heavy": [],
+    "cas": [],
+    "naval": []
+   },
+   "roles": {
+    "fighter": {
+     "verdict": "PASS",
+     "recommended": "aircraft-97a099d9fdb66374",
+     "naive": "aircraft-200ffc6941912073",
+     "head_to_head": "PASS",
+     "head_to_head_result": {
+      "balance_10000": 0.43741741005514684,
+      "balance_100000": 0.43653126792880087
+     },
+     "non_domination": "PASS",
+     "dominated_by": [],
+     "recommended_holdout": {
+      "score_35000": 0.2929214572901708,
+      "score_10000": 0.2933985118017354,
+      "score_100000": 0.2929444636788104,
+      "score_holdout_opponents": 0.3753418419098247
+     },
+     "candidates": 86,
+     "naive_scores": {
+      "score_35000": -0.17556419539764448,
+      "score_10000": -0.17597479526778345,
+      "score_100000": -0.17545067077502963,
+      "score_holdout_opponents": -0.11773647727298506
+     },
+     "reference_set": [
+      "aircraft-200ffc6941912073",
+      "aircraft-776bbbf8bb3109bf",
+      "aircraft-b1e8f87cc281c4e6"
+     ],
+     "holdout_reference_set": [
+      "aircraft-04209d0b1264167f"
+     ]
+    },
+    "heavy": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no air design could be fought at this date (no substitute is used)"
+    },
+    "cas": {
+     "verdict": "UNRESOLVED",
+     "reason": "no certified combat kernel for the 'cas' mission (the Air Combat Simulator kernel covers ['fighter', 'heavy'] only); never PASS"
+    },
+    "naval": {
+     "verdict": "UNRESOLVED",
+     "reason": "no certified combat kernel for the 'naval' mission (the Air Combat Simulator kernel covers ['fighter', 'heavy'] only); never PASS"
+    }
+   }
+  },
   "division_designs:ENG:1936.6.1": {
    "verdict": "PASS",
    "technologies": {

@@ -274,8 +274,30 @@ jobs:
       - name: Tank recommendation acceptance scenario (PLANNING_APPROXIMATION; R007)
         run: python -m tools.approx.acceptance --tool tank_designs --tag ${{ matrix.tag }} --date ${{ matrix.date }} --check
 
+  # R008: air recommendation acceptance, one job per tag and date (same record file, air bounds recorded beside the others)
+  acceptance-air:
+    name: acceptance-air (${{ matrix.tag }} ${{ matrix.date }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: [ROM, GER, ENG]
+        date: ["1936.6.1", "1939.9.1"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Link pinned zip at the designer bundles' author path (byte-identity checked by the bridge)
+        run: |
+          sudo mkdir -p /mnt/data
+          sudo ln -sf "$GITHUB_WORKSPACE/baseline/v089/project/HOI4 basic information.zip" "/mnt/data/HOI4 basic information.zip"
+      - name: Air recommendation acceptance scenario (PLANNING_APPROXIMATION; R008)
+        run: python -m tools.approx.acceptance --tool air_designs --tag ${{ matrix.tag }} --date ${{ matrix.date }} --check
+
   approx-tools:
-    needs: [tests, smoke, smoke-b, smoke-c, acceptance, acceptance-tank]
+    needs: [tests, smoke, smoke-b, smoke-c, acceptance, acceptance-tank, acceptance-air]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -288,3 +310,4 @@ jobs:
           test "${{ needs.smoke-c.result }}" = "success"
           test "${{ needs.acceptance.result }}" = "success"
           test "${{ needs.acceptance-tank.result }}" = "success"
+          test "${{ needs.acceptance-air.result }}" = "success"

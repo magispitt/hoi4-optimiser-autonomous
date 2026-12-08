@@ -35,8 +35,10 @@ RESULTS = Path(__file__).resolve().parent / "acceptance_results.json"
 SCHEMA = "land_acceptance/1"
 TOOLS_UNDER_TEST = ("division_designs", "land_force_design")
 TANK_TOOL = "tank_designs"  # R007: tank recommendations (own dates, roles and bounds; recorded beside the land scenarios)
-ALL_TOOLS = TOOLS_UNDER_TEST + (TANK_TOOL,)
+AIR_TOOL = "air_designs"  # R008: air recommendations (own missions, budgets and bounds; recorded beside the land scenarios)
+ALL_TOOLS = TOOLS_UNDER_TEST + (TANK_TOOL, AIR_TOOL)
 TANK_DATES = ("1936.6.1", "1939.9.1")
+AIR_DATES = TANK_DATES
 TANK_ROLES = ("light", "medium", "heavy", "super_heavy", "modern", "land_cruiser")  # chassis classes of tank_designs
 NO_CANDIDATE = "NO_CANDIDATE"
 # R007: without research targets no tank chassis is available from the start technologies (ROM, GER, ENG hold none),
@@ -45,6 +47,16 @@ NO_CANDIDATE = "NO_CANDIDATE"
 # tech_at_date's default research plan are held)
 TANK_RESEARCH_CHASSIS = ("light_tank_chassis_1", "light_tank_chassis_2", "medium_tank_chassis_1",
                          "medium_tank_chassis_2", "heavy_tank_chassis_1")
+# R008: air missions. Only missions with a certified combat kernel (``air_matchup.DESIGNER_MISSIONS``: the fighter
+# kernel of the Air Combat Simulator v2.7) can be judged; the others are recorded UNRESOLVED, never PASS.
+AIR_MISSIONS = ("fighter", "heavy", "cas", "naval")
+UNRESOLVED = "UNRESOLVED"
+# R008: like the tank scenarios, the air scenarios research the unlock technologies of these parts (a chosen gameplay
+# parameter, APPROXIMATED): the start technologies of ROM, GER and ENG hold no airframe, so without targets there is no
+# candidate. The technology ids come from the pinned files' unlock index.
+AIR_RESEARCH_EQUIPMENT = ("small_plane_airframe_0", "small_plane_airframe_1", "large_plane_airframe_0",
+                          "fighter_equipment_0", "fighter_equipment_1", "heavy_fighter_equipment_1")
+AIR_RESEARCH_MODULES = ("engine_1_1x", "light_mg_2x", "aircraft_cannon_1_1x", "radio_navigation_1")
 TAGS = ("ROM", "GER", "ENG")
 RESEARCH = "+research"
 DATES = ("1936.6.1", "1939.9.1", "1939.9.1" + RESEARCH)
@@ -66,6 +78,18 @@ TANK_BOUNDS = {"design_limit": 300, "combat_candidates": 12, "combat_runs": RUNS
                "rank_seed": RANK_SEED, "holdout_seed": HOLDOUT_SEED, "roles": list(TANK_ROLES),
                "reference_template": "tank_combat.Reference (6 tank + 4 companion battalions)",
                "research_chassis": list(TANK_RESEARCH_CHASSIS)}
+# R008 bounds of the air scenarios. The certified air kernel is an expected-value model (no random seed), so the
+# held-out dimension is the equal-IC budget per side: the ranking uses ``anc.AIR_BUDGET_IC``; the verdict reads
+# only the held-out budgets (the same reference set of opposing designs at other fleet sizes).
+AIR_RANK_BUDGET_IC = 35000.0
+AIR_HOLDOUT_BUDGETS_IC = (10000.0, 100000.0)
+AIR_HOLDOUT_REFERENCE_STATS = ("air_superiority", "reliability")  # stats the ranking's reference set never used
+AIR_BOUNDS = {"design_limit": 300, "missions": list(AIR_MISSIONS), "combat_missions": ["fighter", "heavy"],
+              "rank_budget_ic": AIR_RANK_BUDGET_IC, "holdout_budgets_ic": list(AIR_HOLDOUT_BUDGETS_IC),
+              "simulator": "Air Combat Simulator v2.7 expected-value (deterministic; no seed)",
+              "reference_set": "per-stat best of the own design pool (air_naval_combat.AIR_REFERENCE_STATS)",
+              "holdout_reference_stats": list(AIR_HOLDOUT_REFERENCE_STATS),
+              "research_equipment": list(AIR_RESEARCH_EQUIPMENT), "research_modules": list(AIR_RESEARCH_MODULES)}
 NAIVE = "soft_attack_per_ic"
 EPS = 1e-9
 
@@ -99,12 +123,21 @@ def tank_research_targets(zf):
     return sorted(dict.fromkeys(e["technology"] for part in TANK_RESEARCH_CHASSIS for e in index.get(part, [])))
 
 
+def air_research_targets(zf):
+    """Unlock technologies of ``AIR_RESEARCH_EQUIPMENT`` and ``AIR_RESEARCH_MODULES`` (APPROXIMATED design-driven targets)."""
+    from tools.approx import design_techs as dt
+    index = dt.unlock_index(zf)
+    out = [e["technology"] for part in AIR_RESEARCH_EQUIPMENT for e in index["equipment"].get(part, [])]
+    out += [e["technology"] for part in AIR_RESEARCH_MODULES for e in index["module"].get(part, [])]
+    return sorted(dict.fromkeys(out))
+
+
 def scenario_key(tool, tag, date):
     return f"{tool}:{tag}:{date}"
 
 
 def tool_dates(tool):
-    return TANK_DATES if tool == TANK_TOOL else DATES
+    return TANK_DATES if tool in (TANK_TOOL, AIR_TOOL) else DATES
 
 
 def all_keys():
@@ -121,11 +154,23 @@ def scenario_verdict(roles):
     return "PASS" if all(r["verdict"] == "PASS" for r in judged) else "FAIL"
 
 
-def dominators(top_id, scores):
-    """Ids that are at least as good as ``top_id`` in win rate and exchange and better in one."""
+def air_scenario_verdict(roles):
+    """R008: FAIL when any judged mission fails; PASS only when at least one mission was judged, every judged mission
+    passes and no mission is UNRESOLVED (a mission without a certified combat kernel is never counted as PASS and keeps
+    the scenario from PASS); ``NO_CANDIDATE`` when nothing could be judged or left unresolved."""
+    judged = [r["verdict"] for r in roles.values() if r["verdict"] not in (NO_CANDIDATE, UNRESOLVED)]
+    if any(v != "PASS" for v in judged):
+        return "FAIL"
+    if any(r["verdict"] == UNRESOLVED for r in roles.values()):
+        return UNRESOLVED
+    return "PASS" if judged else NO_CANDIDATE
+
+
+def dominators(top_id, scores, parts=("mean_win_rate", "mean_exchange")):
+    """Ids that are at least as good as ``top_id`` in every part (win rate and exchange for the land and tank scenarios;
+    the per-budget air scores for R008) and better in one. A candidate with an unknown (None) part cannot dominate."""
     top = scores[top_id]
-    parts = ("mean_win_rate", "mean_exchange")
-    return sorted(i for i, s in scores.items() if i != top_id
+    return sorted(i for i, s in scores.items() if i != top_id and None not in [s[p] for p in parts]
                   and all(s[p] >= top[p] - EPS for p in parts) and any(s[p] > top[p] + EPS for p in parts))
 
 
@@ -219,7 +264,77 @@ def run_tank_scenario(zf, tag, date, land=None):
             "opponents": opp_ids, "opponents_by_role": {r: opp_ids for r in roles}, "roles": roles}
 
 
+def run_air_scenario(zf, tag, date):
+    """R008: per air mission with a certified combat kernel (fighter, heavy), the combat-recommended design against the
+    naive top ``air_attack`` design (the fighter default of ``air_designs``) at equal IC, fought at the held-out
+    budgets, plus non-domination over every ranked candidate at the ranking and held-out budgets. Missions without a
+    certified kernel (cas, naval) are UNRESOLVED."""
+    from tools.approx import air_designs as ad
+    from tools.approx import air_matchup as am
+    from tools.approx import air_naval_combat as anc
+    sim, _ = am._sim()
+    targets = air_research_targets(zf)
+    budgets = [AIR_RANK_BUDGET_IC, *AIR_HOLDOUT_BUDGETS_IC]
+    roles, techs, ref_ids = {}, None, []
+    for mission in AIR_MISSIONS:
+        if mission not in am.DESIGNER_MISSIONS:
+            roles[mission] = {"verdict": UNRESOLVED, "reason": f"no certified combat kernel for the {mission!r} mission "
+                              f"(the Air Combat Simulator kernel covers {list(am.DESIGNER_MISSIONS)} only); never PASS"}
+            continue
+        rep = ad.build_report(zf, tag, date, mission, top=anc.ALL, limit=AIR_BOUNDS["design_limit"], targets=targets)
+        techs = list(rep["technologies"]["value"])
+        rows = rep["designs"]
+        if not rows or not rep.get("combat"):
+            roles[mission] = {"verdict": NO_CANDIDATE, "reason": "no air design could be fought at this date (no "
+                              "substitute is used)"}
+            continue
+        info = rep["combat"]["value"]
+        items, _ = anc._air_items(sim, rows, "mine")
+        by_id = {x["id"]: x for x in items}
+        refs = [o["design_id"] for o in info["reference_set"]]
+        naive_id, top_id = info["naive_top"]["design_id"], rows[0]["design_id"]
+        missing = [i for i in [*refs, naive_id, top_id] if i not in by_id]
+        if missing:
+            roles[mission] = {"verdict": UNRESOLVED, "reason": f"designs {missing} could not be fought again for the "
+                              "held-out check; not judged"}
+            continue
+        ref_ids = refs
+        opponents = [by_id[i] for i in refs]
+        # held-out opponents: the best designs by stats the ranking's reference set never used; the budgets are held out
+        # too (the expected-value combat is scale-free, so equal balances across budgets are expected and disclosed)
+        hold_idx = anc.reference_indices(items, AIR_HOLDOUT_REFERENCE_STATS, lambda x, st: x["view"].get(st))
+        hold = [items[i] for i in hold_idx]
+        hold_ids = [o["id"] for o in hold]
+        scores = {}
+        for i, x in by_id.items():
+            row = {f"score_{int(b)}": anc.mean_score([anc.air_duel(sim, x["sim"], o["sim"], b) for o in opponents])
+                   for b in budgets}
+            row["score_holdout_opponents"] = (anc.mean_score([anc.air_duel(sim, x["sim"], o["sim"], AIR_RANK_BUDGET_IC)
+                                                              for o in hold]) if hold else None)
+            scores[i] = row
+        parts = tuple(p for p in scores[top_id] if scores[top_id][p] is not None)
+        dom = dominators(top_id, scores, parts) if parts else []
+        head = None
+        if top_id != naive_id:
+            head = {f"balance_{int(b)}": anc.air_duel(sim, by_id[top_id]["sim"], by_id[naive_id]["sim"], b)
+                    for b in AIR_HOLDOUT_BUDGETS_IC}
+        head_ok = top_id == naive_id or all(v is not None and v >= -EPS for v in head.values())
+        roles[mission] = {"verdict": "PASS" if head_ok and not dom else "FAIL", "recommended": top_id, "naive": naive_id,
+                          "head_to_head": "SAME_TEMPLATE" if top_id == naive_id else ("PASS" if head_ok else "FAIL"),
+                          "head_to_head_result": head, "non_domination": "FAIL" if dom else "PASS", "dominated_by": dom,
+                          "recommended_holdout": scores[top_id], "candidates": len(scores),
+                          "naive_scores": scores[naive_id], "reference_set": refs,
+                          "holdout_reference_set": hold_ids}
+    return {"verdict": air_scenario_verdict(roles),
+            "technologies": {**tech_set_summary(techs or []), "research_targets": targets,
+                             "research_targets_tag": "APPROXIMATED"},
+            "opponents": ref_ids, "opponents_by_role": {r: v.get("reference_set", []) for r, v in roles.items()},
+            "roles": roles}
+
+
 def run_scenario(zf, tool, tag, label, land=None, cache=None):
+    if tool == AIR_TOOL:
+        return run_air_scenario(zf, tag, label)
     if tool == TANK_TOOL:
         return run_tank_scenario(zf, tag, label, land)
     date, researched = split_date(label)
@@ -282,8 +397,9 @@ def load_results(path=RESULTS):
         data = json.loads(Path(path).read_text(encoding="utf-8"))
         if data["schema"] != SCHEMA or data["bounds"] != BOUNDS:
             return {}
-        tank_ok = data.get("tank_bounds") == TANK_BOUNDS
-        return {k: v for k, v in data["scenarios"].items() if tank_ok or not k.startswith(TANK_TOOL + ":")}
+        tank_ok, air_ok = data.get("tank_bounds") == TANK_BOUNDS, data.get("air_bounds") == AIR_BOUNDS
+        return {k: v for k, v in data["scenarios"].items()
+                if (tank_ok or not k.startswith(TANK_TOOL + ":")) and (air_ok or not k.startswith(AIR_TOOL + ":"))}
     except (OSError, ValueError, KeyError, TypeError):
         return {}
 
@@ -321,7 +437,13 @@ def agreement(recorded, got):
 
 
 def describe(key, res):
-    lines = [f"{res['verdict']} {key} (seeds: ranking {RANK_SEED}, held-out {HOLDOUT_SEED}; {RUNS} runs; "
+    if key.startswith(AIR_TOOL + ":"):
+        lines = [f"{res['verdict']} {key} (expected-value kernel, no seed; ranking budget {AIR_RANK_BUDGET_IC:.0f} IC, "
+                 f"held-out budgets {list(AIR_HOLDOUT_BUDGETS_IC)} IC per side; reference sets {res.get('opponents_by_role')}; "
+                 f"technologies {res['technologies']['count']} sha256 {res['technologies']['sha256'][:12]}, "
+                 f"{len(res['technologies']['research_targets'])} research targets)"]
+    else:
+        lines = [f"{res['verdict']} {key} (seeds: ranking {RANK_SEED}, held-out {HOLDOUT_SEED}; {RUNS} runs; "
              f"opponents {res.get('opponents_by_role') or res['opponents']}; terrains {BOUNDS['terrains']}; "
              f"technologies {res['technologies']['count']} sha256 {res['technologies']['sha256'][:12]}, "
              f"{len(res['technologies']['research_targets'])} research targets)"]
@@ -330,7 +452,10 @@ def describe(key, res):
             lines.append(f"  {role}: {r['verdict']} ({r['reason']})")
             continue
         head = r["head_to_head_result"]
-        shown = f" exchange={head['mean_exchange']:.3f} win={head['mean_win_rate']:.3f}" if head else ""
+        if head and "mean_exchange" not in head:  # R008 air: IC-damage balance per held-out budget
+            shown = " " + " ".join(f"{k}={v:.3f}" if v is not None else f"{k}=None" for k, v in head.items())
+        else:
+            shown = f" exchange={head['mean_exchange']:.3f} win={head['mean_win_rate']:.3f}" if head else ""
         lines.append(f"  {role}: {r['verdict']} recommended={r['recommended']} naive={r['naive']} "
                      f"head_to_head={r['head_to_head']}{shown} non_domination={r['non_domination']} "
                      f"dominated_by={r['dominated_by']} of {r['candidates']} candidates")
@@ -340,7 +465,7 @@ def describe(key, res):
 def _write(path, scenarios):
     Path(path).write_text(json.dumps({"schema": SCHEMA, "classification": "PLANNING_APPROXIMATION",
                                       "exactness_evidence": False, "bounds": BOUNDS,
-                                      "tank_bounds": TANK_BOUNDS,
+                                      "tank_bounds": TANK_BOUNDS, "air_bounds": AIR_BOUNDS,
                                       "scenarios": dict(sorted(scenarios.items()))}, indent=1) + "\n",
                           encoding="utf-8")
 

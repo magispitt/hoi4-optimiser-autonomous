@@ -4,7 +4,7 @@
  "branch": "autonomous-dev",
  "milestone": "v0.90",
  "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
- "cursor": 125,
+ "cursor": 126,
  "queue_rules": {
   "one_task_per_scheduled_invocation": false,
   "max_task_commits_per_invocation": 3,
@@ -1743,7 +1743,8 @@
     "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict."
    ],
    "done_when": "Air acceptance scenarios, recorded verdicts, README section, NOT READY wiring for air_designs and regressions committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
-   "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+   "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'",
+   "completion_note": "R008 done: air_designs acceptance scenarios (6) recorded, NOT READY wired, CI job acceptance-air. fighter PASS at 1939.9.1 (ROM, GER, ENG); heavy NO_CANDIDATE; cas and naval UNRESOLVED (no certified combat kernel), so every air scenario verdict is UNRESOLVED and air_designs stays NOT READY. Held-out dimensions are equal-IC budgets and a held-out opponent set (the kernel is expected-value, no seed). See tools/approx/README.md 'R008'."
   },
   {
    "id": "R009",
