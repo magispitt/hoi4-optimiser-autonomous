@@ -1,7 +1,7 @@
 """Split the approximation-tool test files into CI shards (X081; a speed aid only).
 
 Every tests/test_*.py file is assigned to exactly one shard, so a new test file runs without editing this module.
-Weights only balance the shards (seconds measured locally on 2026-12-02; force_for_date-heavy files re-estimated from the CI durations of run 47800585540 after M001 made simulated combat the default division objective); a missing or stale weight never drops a file. Weights of files with durations in CI run 47891747847 (2026-12-07) were re-estimated in seconds from that run after R005 made tank ranking combat-based and pushed shards to the 45-minute job limit; shard count raised 6 -> 10.
+Weights only balance the shards (seconds measured locally on 2026-12-02; force_for_date-heavy files re-estimated from the CI durations of run 47800585540 after M001 made simulated combat the default division objective); a missing or stale weight never drops a file. Weights of files with durations in CI run 47891747847 (2026-12-07) were re-estimated in seconds from that run after R005 made tank ranking combat-based and pushed shards to the 45-minute job limit; shard count raised 6 -> 10. 2026-12-08 repair: CI run 47989397142 (R010 head a6dd005) cancelled shard 8 at the 45-minute limit with no duration output (its weights summed to about 1500, so some of its files cost far more than weighted); the weights of the four files that shared that shard other than the unambiguously light ones (generalization_smoke, border_front, war_date_sweep, coalition) were raised as ESTIMATES (not measurements) so the greedy partition spreads them, and the shard count was raised 10 -> 14. Re-measure from the next completed run's --durations output.
 """
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ TESTS = Path(__file__).resolve().parent
 REPO_ROOT = TESTS.parents[2]
 DEFAULT_WEIGHT = 10
 WEIGHTS = {
-    "test_coalition.py": 180,
+    "test_coalition.py": 400,
     "test_report_render.py": 420,
     "test_fill_idle.py": 190,
     "test_ai_enemy.py": 380,
@@ -47,7 +47,7 @@ WEIGHTS = {
     "test_focus_rewards.py": 12,
     "test_force_for_date.py": 900,
     "test_front_door.py": 3,
-    "test_generalization_smoke.py": 460,
+    "test_generalization_smoke.py": 1200,
     "test_land_bridge.py": 48,
     "test_land_force_design.py": 300,
     "test_land_stat_check.py": 2,
@@ -68,7 +68,7 @@ WEIGHTS = {
     "test_resource_trade.py": 160,
     "test_resources.py": 8,
     "test_plan_config.py": 900,
-    "test_border_front.py": 290,
+    "test_border_front.py": 700,
     "test_plan_progress.py": 70,
     "test_switch_optimiser.py": 650,
     "test_save_lines.py": 20,
@@ -87,7 +87,7 @@ WEIGHTS = {
     "test_tech_schedule.py": 2,
     "test_vs_domains.py": 30,
     "test_vs_enemy.py": 14,
-    "test_war_date_sweep.py": 45,
+    "test_war_date_sweep.py": 500,
     "test_war_triggers.py": 28,
 }
 

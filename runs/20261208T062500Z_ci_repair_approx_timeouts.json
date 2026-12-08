@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-08T06:05:54Z",
+  "run_finished_at": "2026-12-08T06:25:00Z",
+  "starting_commit": "a6dd0058c36396b2c5538d90f0fac82ed24cb287",
+  "precommit_head": "a6dd0058c36396b2c5538d90f0fac82ed24cb287",
+  "topic": "CI repair: approx-tools run 47989397142 on the R010 head failed by timeout (shard 8 at 45 minutes; acceptance land_force_design GER 1939.9.1+research at 30 minutes). Cursor not advanced.",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    ".github/workflows/approx-tools.yml",
+    "tools/approx/tests/ci_shard.py",
+    "tools/approx/tests/test_ci_workflow.py",
+    "AUTOMATION_PROVIDER.md",
+    "runs/20261208T062500Z_ci_repair_approx_timeouts.json"
+  ],
+  "tests": [
+    {"name": "approx tests test_ci_workflow.py (11 passed, includes shard partition at 14)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "python -m tools.approx.acceptance --tool land_force_design --tag GER --date 1939.9.1+research --check (completed rc=0 in 586 s locally on 2 contended cores)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "local timing of the 11 files of former shard 8: 7 of 11 finished (all rc=0; coalition 12 passed); border_front, war_date_sweep and generalization_smoke were killed unfinished after about 10 minutes under 2-core contention", "status": "PARTIAL", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "exact-SHA approx-tools CI of this repair", "status": "NOT_RUN", "environment": "CI only; takes up to about 45 minutes"}
+  ],
+  "directive_check": "Infrastructure repair only; no test weakened, no assertion or acceptance threshold touched, no recommendation changed. Longer limits and more shards are necessary because the 2026-12-07 directive work (combat-based rankings, R010 researched scenarios) made the suite slower than the 10-shard/30-minute budget.",
+  "receipt_summary": {
+    "capability_improved": "none directly (CI capacity only)",
+    "limitation_reduced": "starting-HEAD approx-tools CI could not complete: shard 8 and the GER researched acceptance job were cancelled at their time limits, so approx-tools was FAILURE at the R010 head",
+    "evidence": "run 47989397142 jobs: tests (shard 8 of 10) cancelled after 45 min (pytest at 51% after 26 min); acceptance land_force_design GER 1939.9.1+research cancelled at 30 min (ENG same scenario took 28 min); the other 9 shards finished in 11-33 min",
+    "flagship_advisor_benefits": "no",
+    "benchmark_results_changed": "no",
+    "main_deficiencies_remaining": "Shard 8 duration was never observed (cancelled before --durations output), so the new weights for generalization_smoke, border_front, war_date_sweep and coalition are ESTIMATES, not measurements; the repair is unproven until its exact-SHA CI completes. If shards still approach 45 minutes, re-weight from the --durations output, and consider reducing the cost of the heaviest tests (campaign_plan one-war equality test took 887 s)."
+  },
+  "next_action": "Check this commit's exact-SHA approx-tools CI. If PASS, execute tasks[120] M005 (cursor unchanged by this repair). If it fails again, re-weight from durations.",
+  "notes": "CI repair, cursor stays at 120. Chain stopped after the repair: approx-tools CI needs up to ~45 minutes, beyond the 25-minute wait limit and the 50-minute run limit."
+}

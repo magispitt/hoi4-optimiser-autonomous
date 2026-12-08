@@ -116,7 +116,7 @@ def job(name):
     return match.group(1)
 
 
-@pytest.mark.parametrize("count", [1, 2, 3, 5, 6, 10])
+@pytest.mark.parametrize("count", [1, 2, 3, 5, 6, 10, 14])
 def test_every_test_file_is_in_exactly_one_shard(count):
     flat = [f for shard in ci_shard.shards(count) for f in shard]
     assert sorted(flat) == ci_shard.test_files()
@@ -130,8 +130,8 @@ def test_unweighted_new_file_is_still_assigned(tmp_path):
 
 def test_matrix_covers_every_shard():
     tests = job("tests")
-    assert "shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]" in tests
-    assert "ci_shard.py --shard ${{ matrix.shard }} --of 10" in tests
+    assert "shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]" in tests
+    assert "ci_shard.py --shard ${{ matrix.shard }} --of 14" in tests
     assert "python -m pytest -q --durations=10 $files" in tests
     for forbidden in ("exclude:", "continue-on-error", " -k ", "--deselect", "--ignore"):
         assert forbidden not in WORKFLOW
