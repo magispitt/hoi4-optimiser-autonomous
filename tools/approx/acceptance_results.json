@@ -15,6 +15,33 @@
   "rank_seed": 1,
   "holdout_seed": 101
  },
+ "tank_bounds": {
+  "design_limit": 300,
+  "combat_candidates": 12,
+  "combat_runs": 20,
+  "terrains": [
+   "plains",
+   "forest"
+  ],
+  "rank_seed": 1,
+  "holdout_seed": 101,
+  "roles": [
+   "light",
+   "medium",
+   "heavy",
+   "super_heavy",
+   "modern",
+   "land_cruiser"
+  ],
+  "reference_template": "tank_combat.Reference (6 tank + 4 companion battalions)",
+  "research_chassis": [
+   "light_tank_chassis_1",
+   "light_tank_chassis_2",
+   "medium_tank_chassis_1",
+   "medium_tank_chassis_2",
+   "heavy_tank_chassis_1"
+  ]
+ },
  "scenarios": {
   "division_designs:ENG:1936.6.1": {
    "verdict": "PASS",
@@ -1223,6 +1250,530 @@
       "mean_exchange": 0.5051529512324441
      },
      "candidates": 12
+    }
+   }
+  },
+  "tank_designs:ENG:1936.6.1": {
+   "verdict": "NO_CANDIDATE",
+   "technologies": {
+    "count": 14,
+    "sha256": "4ba1d1743beaf298af5014f462f62496dc0d1ab507dca9ee61d2c44855f287f8",
+    "research_targets": [
+     "basic_heavy_tank_chassis",
+     "basic_light_tank_chassis",
+     "basic_medium_tank_chassis",
+     "improved_light_tank_chassis",
+     "improved_medium_tank_chassis"
+    ],
+    "research_targets_tag": "APPROXIMATED"
+   },
+   "opponents": [],
+   "opponents_by_role": {
+    "light": [],
+    "medium": [],
+    "heavy": [],
+    "super_heavy": [],
+    "modern": [],
+    "land_cruiser": []
+   },
+   "roles": {
+    "light": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "medium": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "heavy": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "super_heavy": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "modern": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "land_cruiser": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    }
+   }
+  },
+  "tank_designs:ENG:1939.9.1": {
+   "verdict": "FAIL",
+   "technologies": {
+    "count": 19,
+    "sha256": "f9ae9968cd2e1d75783f36768383e3f0df07533f226df2d8cc55755cf6282c4c",
+    "research_targets": [
+     "basic_heavy_tank_chassis",
+     "basic_light_tank_chassis",
+     "basic_medium_tank_chassis",
+     "improved_light_tank_chassis",
+     "improved_medium_tank_chassis"
+    ],
+    "research_targets_tag": "APPROXIMATED"
+   },
+   "opponents": [
+    "infantry_10",
+    "infantry_7_2",
+    "infantry_9_1"
+   ],
+   "opponents_by_role": {
+    "light": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ],
+    "medium": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ],
+    "heavy": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ],
+    "super_heavy": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ],
+    "modern": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ],
+    "land_cruiser": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ]
+   },
+   "roles": {
+    "light": {
+     "verdict": "FAIL",
+     "recommended": "tank-40406a3c27418bce",
+     "naive": "tank-13b5bcb2bf7c37b6",
+     "head_to_head": "FAIL",
+     "head_to_head_result": {
+      "score": 0.9951589842277884,
+      "mean_win_rate": 0.5,
+      "mean_exchange": 0.49515898422778837
+     },
+     "non_domination": "FAIL",
+     "dominated_by": [
+      "tank-4f33f285daae2657",
+      "tank-777ca2af8f13e923",
+      "tank-97f66c001417784e"
+     ],
+     "recommended_holdout": {
+      "score": 0.27370830255211054,
+      "mean_win_rate": 0.08333333333333333,
+      "mean_exchange": 0.1903749692187772
+     },
+     "candidates": 12
+    },
+    "medium": {
+     "verdict": "PASS",
+     "recommended": "tank-98a1851f846fcf40",
+     "naive": "tank-07469a5ec162828e",
+     "head_to_head": "PASS",
+     "head_to_head_result": {
+      "score": 1.0041654334176402,
+      "mean_win_rate": 0.5,
+      "mean_exchange": 0.5041654334176402
+     },
+     "non_domination": "PASS",
+     "dominated_by": [],
+     "recommended_holdout": {
+      "score": 0.27918125496626656,
+      "mean_win_rate": 0.08750000000000001,
+      "mean_exchange": 0.19168125496626656
+     },
+     "candidates": 12
+    },
+    "heavy": {
+     "verdict": "PASS",
+     "recommended": "tank-75606c7c0b3e6911",
+     "naive": "tank-7a505ce015f1d4c2",
+     "head_to_head": "PASS",
+     "head_to_head_result": {
+      "score": 0.6970649833099716,
+      "mean_win_rate": 0.1875,
+      "mean_exchange": 0.5095649833099716
+     },
+     "non_domination": "PASS",
+     "dominated_by": [],
+     "recommended_holdout": {
+      "score": 0.3241224683536792,
+      "mean_win_rate": 0.1125,
+      "mean_exchange": 0.21162246835367918
+     },
+     "candidates": 12
+    },
+    "super_heavy": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "modern": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "land_cruiser": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    }
+   }
+  },
+  "tank_designs:GER:1936.6.1": {
+   "verdict": "NO_CANDIDATE",
+   "technologies": {
+    "count": 14,
+    "sha256": "09a4992f45864e20b4a5a7173f228617f65ca4edf3dc04f9d0d7f103f56d4da0",
+    "research_targets": [
+     "basic_heavy_tank_chassis",
+     "basic_light_tank_chassis",
+     "basic_medium_tank_chassis",
+     "improved_light_tank_chassis",
+     "improved_medium_tank_chassis"
+    ],
+    "research_targets_tag": "APPROXIMATED"
+   },
+   "opponents": [],
+   "opponents_by_role": {
+    "light": [],
+    "medium": [],
+    "heavy": [],
+    "super_heavy": [],
+    "modern": [],
+    "land_cruiser": []
+   },
+   "roles": {
+    "light": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "medium": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "heavy": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "super_heavy": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "modern": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "land_cruiser": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    }
+   }
+  },
+  "tank_designs:GER:1939.9.1": {
+   "verdict": "FAIL",
+   "technologies": {
+    "count": 19,
+    "sha256": "5e9c4ab4bf0e5e9d7b992c4fb2cfe5374abd19226b6cd458b24387536f1f0512",
+    "research_targets": [
+     "basic_heavy_tank_chassis",
+     "basic_light_tank_chassis",
+     "basic_medium_tank_chassis",
+     "improved_light_tank_chassis",
+     "improved_medium_tank_chassis"
+    ],
+    "research_targets_tag": "APPROXIMATED"
+   },
+   "opponents": [
+    "infantry_10",
+    "infantry_7_2",
+    "infantry_9_1"
+   ],
+   "opponents_by_role": {
+    "light": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ],
+    "medium": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ],
+    "heavy": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ],
+    "super_heavy": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ],
+    "modern": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ],
+    "land_cruiser": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ]
+   },
+   "roles": {
+    "light": {
+     "verdict": "FAIL",
+     "recommended": "tank-40406a3c27418bce",
+     "naive": "tank-13b5bcb2bf7c37b6",
+     "head_to_head": "FAIL",
+     "head_to_head_result": {
+      "score": 0.9951589842277884,
+      "mean_win_rate": 0.5,
+      "mean_exchange": 0.49515898422778837
+     },
+     "non_domination": "FAIL",
+     "dominated_by": [
+      "tank-4f33f285daae2657",
+      "tank-777ca2af8f13e923",
+      "tank-97f66c001417784e"
+     ],
+     "recommended_holdout": {
+      "score": 0.27370830255211054,
+      "mean_win_rate": 0.08333333333333333,
+      "mean_exchange": 0.1903749692187772
+     },
+     "candidates": 12
+    },
+    "medium": {
+     "verdict": "PASS",
+     "recommended": "tank-98a1851f846fcf40",
+     "naive": "tank-07469a5ec162828e",
+     "head_to_head": "PASS",
+     "head_to_head_result": {
+      "score": 1.0041654334176402,
+      "mean_win_rate": 0.5,
+      "mean_exchange": 0.5041654334176402
+     },
+     "non_domination": "PASS",
+     "dominated_by": [],
+     "recommended_holdout": {
+      "score": 0.27918125496626656,
+      "mean_win_rate": 0.08750000000000001,
+      "mean_exchange": 0.19168125496626656
+     },
+     "candidates": 12
+    },
+    "heavy": {
+     "verdict": "PASS",
+     "recommended": "tank-75606c7c0b3e6911",
+     "naive": "tank-1cf71c3aeda98094",
+     "head_to_head": "PASS",
+     "head_to_head_result": {
+      "score": 0.6967473002498572,
+      "mean_win_rate": 0.1875,
+      "mean_exchange": 0.5092473002498572
+     },
+     "non_domination": "PASS",
+     "dominated_by": [],
+     "recommended_holdout": {
+      "score": 0.3241224683536792,
+      "mean_win_rate": 0.1125,
+      "mean_exchange": 0.21162246835367918
+     },
+     "candidates": 12
+    },
+    "super_heavy": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "modern": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "land_cruiser": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    }
+   }
+  },
+  "tank_designs:ROM:1936.6.1": {
+   "verdict": "NO_CANDIDATE",
+   "technologies": {
+    "count": 10,
+    "sha256": "994f4e328b1395dfe7b95852004aeb013c764d92b5821bb233193b5e46cfa1c7",
+    "research_targets": [
+     "basic_heavy_tank_chassis",
+     "basic_light_tank_chassis",
+     "basic_medium_tank_chassis",
+     "improved_light_tank_chassis",
+     "improved_medium_tank_chassis"
+    ],
+    "research_targets_tag": "APPROXIMATED"
+   },
+   "opponents": [],
+   "opponents_by_role": {
+    "light": [],
+    "medium": [],
+    "heavy": [],
+    "super_heavy": [],
+    "modern": [],
+    "land_cruiser": []
+   },
+   "roles": {
+    "light": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "medium": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "heavy": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "super_heavy": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "modern": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "land_cruiser": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    }
+   }
+  },
+  "tank_designs:ROM:1939.9.1": {
+   "verdict": "FAIL",
+   "technologies": {
+    "count": 15,
+    "sha256": "4ecc99bec057f09bc91d9e4a1209744fb1e89895b1c41599d7e457d705cffd50",
+    "research_targets": [
+     "basic_heavy_tank_chassis",
+     "basic_light_tank_chassis",
+     "basic_medium_tank_chassis",
+     "improved_light_tank_chassis",
+     "improved_medium_tank_chassis"
+    ],
+    "research_targets_tag": "APPROXIMATED"
+   },
+   "opponents": [
+    "infantry_10",
+    "infantry_9_1"
+   ],
+   "opponents_by_role": {
+    "light": [
+     "infantry_10",
+     "infantry_9_1"
+    ],
+    "medium": [
+     "infantry_10",
+     "infantry_9_1"
+    ],
+    "heavy": [
+     "infantry_10",
+     "infantry_9_1"
+    ],
+    "super_heavy": [
+     "infantry_10",
+     "infantry_9_1"
+    ],
+    "modern": [
+     "infantry_10",
+     "infantry_9_1"
+    ],
+    "land_cruiser": [
+     "infantry_10",
+     "infantry_9_1"
+    ]
+   },
+   "roles": {
+    "light": {
+     "verdict": "FAIL",
+     "recommended": "tank-40406a3c27418bce",
+     "naive": "tank-13b5bcb2bf7c37b6",
+     "head_to_head": "FAIL",
+     "head_to_head_result": {
+      "score": 0.9951589842277884,
+      "mean_win_rate": 0.5,
+      "mean_exchange": 0.49515898422778837
+     },
+     "non_domination": "FAIL",
+     "dominated_by": [
+      "tank-4f33f285daae2657",
+      "tank-777ca2af8f13e923",
+      "tank-97f66c001417784e"
+     ],
+     "recommended_holdout": {
+      "score": 0.33148673867704204,
+      "mean_win_rate": 0.125,
+      "mean_exchange": 0.20648673867704206
+     },
+     "candidates": 12
+    },
+    "medium": {
+     "verdict": "PASS",
+     "recommended": "tank-98a1851f846fcf40",
+     "naive": "tank-07469a5ec162828e",
+     "head_to_head": "PASS",
+     "head_to_head_result": {
+      "score": 1.0041654334176402,
+      "mean_win_rate": 0.5,
+      "mean_exchange": 0.5041654334176402
+     },
+     "non_domination": "PASS",
+     "dominated_by": [],
+     "recommended_holdout": {
+      "score": 0.3389533844698276,
+      "mean_win_rate": 0.13125,
+      "mean_exchange": 0.2077033844698276
+     },
+     "candidates": 12
+    },
+    "heavy": {
+     "verdict": "PASS",
+     "recommended": "tank-75606c7c0b3e6911",
+     "naive": "tank-1cf71c3aeda98094",
+     "head_to_head": "PASS",
+     "head_to_head_result": {
+      "score": 0.6967473002498572,
+      "mean_win_rate": 0.1875,
+      "mean_exchange": 0.5092473002498572
+     },
+     "non_domination": "PASS",
+     "dominated_by": [],
+     "recommended_holdout": {
+      "score": 0.39396358152383715,
+      "mean_win_rate": 0.16875,
+      "mean_exchange": 0.22521358152383714
+     },
+     "candidates": 12
+    },
+    "super_heavy": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "modern": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "land_cruiser": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
     }
    }
   }

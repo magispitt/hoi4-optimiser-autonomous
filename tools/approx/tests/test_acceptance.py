@@ -36,31 +36,36 @@ def test_holdout_seed_differs_from_ranking_seed():
 
 def test_record_covers_every_scenario_with_current_bounds():
     results = acc.load_results()
-    assert sorted(results) == sorted(acc.all_keys()) and len(results) == 18
-    for res in results.values():
-        assert res["verdict"] == ("PASS" if all(r["verdict"] == "PASS" for r in res["roles"].values()) else "FAIL")
+    assert sorted(results) == sorted(acc.all_keys()) and len(results) == 24
+    for key, res in results.items():
+        if key.startswith(acc.TANK_TOOL + ":"):
+            assert res["verdict"] == acc.scenario_verdict(res["roles"]), key
+        else:
+            assert res["verdict"] == ("PASS" if all(r["verdict"] == "PASS" for r in res["roles"].values()) else "FAIL")
 
 
 def test_readiness_reports_failures_missing_scenarios_and_bad_records(tmp_path):
     path = tmp_path / "r.json"
     passing = {k: {"verdict": "PASS", "roles": {}} for k in acc.all_keys()}
     acc._write(path, passing)
-    assert acc.readiness(path) == {"division_designs": [], "land_force_design": []}
+    assert acc.readiness(path) == {"division_designs": [], "land_force_design": [], "tank_designs": []}
     passing["division_designs:ROM:1936.6.1"] = {"verdict": "FAIL", "roles": {}}
     del passing["land_force_design:GER:1939.9.1"]
     acc._write(path, passing)
     assert acc.readiness(path) == {"division_designs": ["ROM:1936.6.1 FAIL"],
-                                   "land_force_design": ["GER:1939.9.1 NOT_RUN"]}
+                                   "land_force_design": ["GER:1939.9.1 NOT_RUN"], "tank_designs": []}
     data = json.loads(path.read_text())
     data["bounds"] = {}
     path.write_text(json.dumps(data))
-    assert all(len(bad) == 9 for bad in acc.readiness(path).values())
-    assert all(len(bad) == 9 for bad in acc.readiness(tmp_path / "missing.json").values())
+    assert {t: len(bad) for t, bad in acc.readiness(path).items()} == {"division_designs": 9, "land_force_design": 9,
+                                                                        "tank_designs": 6}
+    assert {t: len(bad) for t, bad in acc.readiness(tmp_path / "missing.json").items()} == {
+        "division_designs": 9, "land_force_design": 9, "tank_designs": 6}
 
 
 def test_front_door_marks_not_ready(monkeypatch):
     monkeypatch.setattr(acc, "readiness", lambda: {"division_designs": ["ROM:1936.6.1 FAIL"],
-                                                    "land_force_design": []})
+                                                    "land_force_design": [], "tank_designs": []})
     monkeypatch.setattr(ma, "flagship_not_ready", lambda: [])  # M004: the flagship gate is tested in test_milestone_a
     lines = {line.split()[0]: line for line in door.list_text().splitlines()[1:-1]}
     assert "NOT READY (acceptance: ROM:1936.6.1 FAIL)" in lines["division_designs"]
@@ -84,6 +89,11 @@ def test_workflow_runs_every_scenario():
     assert f"tag: [{', '.join(acc.TAGS)}]" in workflow
     assert "date: [" + ", ".join(f'"{d}"' for d in acc.DATES) + "]" in workflow
     assert "--date ${{ matrix.date }} --check" in workflow
+    # R007: the tank scenarios have their own job and dates
+    tank = workflow.split("  acceptance-tank:")[1].split("\n  approx-tools:")[0]
+    assert f"tag: [{', '.join(acc.TAGS)}]" in tank
+    assert "date: [" + ", ".join(f'"{d}"' for d in acc.TANK_DATES) + "]" in tank
+    assert "--tool tank_designs --tag ${{ matrix.tag }} --date ${{ matrix.date }} --check" in tank
 
 
 def test_date_labels_and_tech_set_disclosure():
@@ -96,9 +106,12 @@ def test_every_record_discloses_its_technology_set_and_research_adds_to_start_se
     results = acc.load_results()
     for key, res in results.items():
         assert res["technologies"]["count"] > 0 and len(res["technologies"]["sha256"]) == 64, key
+        if key.startswith(acc.TANK_TOOL + ":"):
+            assert res["technologies"]["research_targets"], key  # tank scenarios always research the chassis unlocks
+            continue
         assert bool(res["technologies"]["research_targets"]) == key.endswith(acc.RESEARCH), key
     # the 1939.9.1 start-technology scenarios repeat the 1936.6.1 set (the defect R010 makes visible); research differs
-    for tool in acc.TOOLS_UNDER_TEST:
+    for tool in acc.TOOLS_UNDER_TEST:  # land tools only: the tank scenarios have no +research label
         for tag in acc.TAGS:
             early = results[acc.scenario_key(tool, tag, "1936.6.1")]["technologies"]
             late = results[acc.scenario_key(tool, tag, "1939.9.1")]["technologies"]
@@ -116,3 +129,29 @@ def test_researched_set_is_strict_superset_of_start_set_for_one_tag():
     assert set(start) < set(researched)
     recorded = acc.load_results()["division_designs:GER:1939.9.1+research"]["technologies"]
     assert acc.tech_set_summary(researched) == {"count": recorded["count"], "sha256": recorded["sha256"]}
+
+
+def test_tank_scenario_verdict_never_counts_a_missing_role_as_pass():
+    p, f, n = ({"verdict": v} for v in ("PASS", "FAIL", acc.NO_CANDIDATE))
+    assert acc.scenario_verdict({"light": p, "medium": n}) == "PASS"
+    assert acc.scenario_verdict({"light": p, "medium": f, "heavy": n}) == "FAIL"
+    assert acc.scenario_verdict({"light": n, "medium": n}) == acc.NO_CANDIDATE
+    assert acc.scenario_verdict({}) == acc.NO_CANDIDATE
+
+
+def test_tank_scenarios_use_their_own_dates_bounds_and_cli_filter():
+    assert acc.tool_dates(acc.TANK_TOOL) == acc.TANK_DATES and acc.tool_dates("land_force_design") == acc.DATES
+    assert sum(k.startswith(acc.TANK_TOOL + ":") for k in acc.all_keys()) == len(acc.TAGS) * len(acc.TANK_DATES)
+    assert acc.TANK_BOUNDS["holdout_seed"] != acc.TANK_BOUNDS["rank_seed"]
+    assert acc.BOUNDS["holdout_seed"] == acc.TANK_BOUNDS["holdout_seed"]  # one held-out seed for every tool
+
+
+def test_tank_records_are_ignored_when_their_bounds_change(tmp_path):
+    path = tmp_path / "r.json"
+    acc._write(path, {"tank_designs:ROM:1936.6.1": {"verdict": "PASS", "roles": {}},
+                      "division_designs:ROM:1936.6.1": {"verdict": "PASS", "roles": {}}})
+    assert sorted(acc.load_results(path)) == ["division_designs:ROM:1936.6.1", "tank_designs:ROM:1936.6.1"]
+    data = json.loads(path.read_text())
+    data["tank_bounds"] = {}
+    path.write_text(json.dumps(data))
+    assert sorted(acc.load_results(path)) == ["division_designs:ROM:1936.6.1"]

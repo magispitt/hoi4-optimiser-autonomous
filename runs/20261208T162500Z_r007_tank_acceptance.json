@@ -1,0 +1,57 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-08T16:06:06Z",
+ "run_finished_at": "2026-12-08T16:40:00Z",
+ "starting_commit": "80127eee3749943a51ad82dbf22d1d5914951ec8",
+ "precommit_head": "80127eee3749943a51ad82dbf22d1d5914951ec8",
+ "topic": "R007: usefulness acceptance scenarios for tank recommendations (tank_designs), recorded verdicts, NOT READY wiring; queue cursor 123 -> 124",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  ".github/workflows/approx-tools.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "tools/approx/README.md",
+  "tools/approx/acceptance.py",
+  "tools/approx/acceptance_results.json",
+  "tools/approx/tests/test_acceptance.py",
+  "tools/approx/tests/test_ci_workflow.py",
+  "runs/20261208T162500Z_r007_tank_acceptance.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest tools/approx/tests/test_acceptance.py tools/approx/tests/test_ci_workflow.py (25 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python -m tools.approx.acceptance --tool tank_designs for all six scenarios (recorded) and --check of tank_designs ROM 1939.9.1 against the record",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "full approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "80127eee3749943a51ad82dbf22d1d5914951ec8",
+  "status": "PASS",
+  "details": "HOI4 repository validation success on the starting head; the previous approx-tools repair 941ad99 passed HOI4 repository validation and HOI4 approximation tools (the planner commit 80127ee is queue-only, approximation tools NOT_APPLICABLE)."
+ },
+ "evidence_used": [
+  "pinned game files read-only (baseline/v089 HOI4 basic information.zip) via tank_designs, tech_at_date and design_techs unlock index"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI (new acceptance-tank jobs; approximation tools takes about 35-45 minutes). Then queue cursor 124 (A022).",
+ "notes": "Capability: tank recommendations now have a usefulness acceptance suite (head-to-head against the naive top soft_attack_per_ic tank at equal equipment IC on held-out seed 101, plus non-domination) and the front door shows tank_designs NOT READY. Limitation reduced: no acceptance coverage for tanks. Findings (recorded, not hidden): (1) the ROM, GER and ENG start technologies hold no tank chassis, so the scenarios research the unlock technologies of five chassis levels (APPROXIMATED parameter); no tank technology completes by 1936.6.1 under tech_at_date's default plan, so all three 1936.6.1 scenarios are NO_CANDIDATE; (2) at 1939.9.1 light FAIL (head-to-head exchange 0.495 and dominated by three candidates), medium PASS, heavy PASS, other classes NO_CANDIDATE, so each 1939.9.1 scenario is FAIL; the light-class defect is the next tank usefulness fix (the combat ranking disagrees with the head-to-head, as in the land mobile role). No threshold, seed or scenario was weakened. Verdict rule: a class with no candidate is never PASS; a scenario with no evaluated class is NO_CANDIDATE. Land bounds and land records are unchanged (the tank bounds are recorded beside them; tank records are ignored if tank bounds change). Flagship advisor not changed; benchmark results unchanged. Remaining deficiencies: air and ship have no acceptance suite (R008 next for air); 1936 tank scenarios are empty; results near 0.5 exchange on 20 runs and one held-out seed are weak evidence. Chain stops after this commit: the approximation-tools CI runs 35-45 minutes, beyond the remaining run window.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "fallback-20261208T160606Z",
+  "scheduled_for": "2026-12-08T16:05:00Z",
+  "started_at": "2026-12-08T16:06:06Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-08/fallback-20261208T160606Z.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-08/fallback-20261208T160606Z.end.json"
+ }
+}
