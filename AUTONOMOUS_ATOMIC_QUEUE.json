@@ -4,7 +4,7 @@
  "branch": "autonomous-dev",
  "milestone": "v0.90",
  "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
- "cursor": 121,
+ "cursor": 122,
  "queue_rules": {
   "one_task_per_scheduled_invocation": false,
   "max_task_commits_per_invocation": 3,
@@ -1685,7 +1685,8 @@
     "How the engine applies a static modifier is taken only from source text or documented defines; an undocumented application rule is UNRESOLVED."
    ],
    "done_when": "Domain-owner module, CLI, committed report and regressions (one difficulty-scoped container classified from the observed snapshot value; an undocumented container stays UNRESOLVED) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
-   "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+   "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'",
+   "completion_note": "A021 done: source_static_modifier_state.py classifies the five pinned common/modifiers containers. diff_strong_ai_generic is source-scoped to ENG by difficulty_setting custom_diff_strong_eng and the accepted snapshot serializes an empty difficulty_settings list, so it is RESOLVED_INACTIVE (NOT_SELECTED_EMPTY_DIFFICULTY_SETTINGS). The four diff_*_player containers stay UNRESOLVED: the pinned source defines no difficulty-value-to-modifier mapping or player scope (observed difficulty normal is recorded, never used). Wired into the A012 matrix; domains_without_diagnostic is now empty."
   },
   {
    "id": "M004",

@@ -1,0 +1,74 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-08T10:05:50Z",
+ "run_finished_at": "2026-12-08T10:16:00Z",
+ "starting_commit": "9e2eb6d6b077547a7c0700a0a3b4a60056adcef1",
+ "precommit_head": "9e2eb6d6b077547a7c0700a0a3b4a60056adcef1",
+ "topic": "A021: static-modifier domain owner for the A012 coverage matrix (diagnostics)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  ".github/workflows/source-contract-v2.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261208T101500Z_A021_static_modifier_state.json",
+  "runs/20261208T101500Z_a021_static_modifier_domain_owner.json",
+  "working/v090/source_provenance/source_contributor_coverage_matrix.py",
+  "working/v090/source_provenance/source_contributor_coverage_matrix_cli.py",
+  "working/v090/source_provenance/source_static_modifier_state.py",
+  "working/v090/source_provenance/source_static_modifier_state_cli.py",
+  "working/v090/source_provenance/test_source_contributor_coverage_matrix.py",
+  "working/v090/source_provenance/test_source_static_modifier_state.py"
+ ],
+ "tests": [
+  {
+   "name": "working/v090/source_provenance/test_source_*.py incl. new A021 regressions and updated matrix regressions (408 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "source-contract v2 pipeline steps run locally from the workflow YAML through the coverage matrix",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "exact-SHA CI of this commit",
+   "status": "NOT_RUN",
+   "environment": "pending at receipt time"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "9e2eb6d6b077547a7c0700a0a3b4a60056adcef1",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools success; source-contract v2 regression NOT_APPLICABLE for the starting commit (path filter)"
+ },
+ "evidence_used": [
+  "pinned game-files ZIP baseline/v089/project/HOI4 basic information.zip (read-only; common/modifiers/00_static_modifiers.txt digest-checked, common/difficulty_settings/00_difficulty.txt digest recorded, localisation searched for diff_ references)",
+  "accepted Chat 1 pre-turn snapshot difficulty_rules_dlc (read-only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "directive_check": "OWNER_DIRECTIVE_2026-12-07: exactness-track task, aligned. No single-stat default, known defect or acceptance test involved, so no amendment.",
+ "receipt_summary": {
+  "capability_improved": "none user-facing; exactness evidence: the common/modifiers domain now has a diagnostic owner in the A012 coverage matrix",
+  "limitation_reduced": "domains_without_diagnostic is now empty. diff_strong_ai_generic (source-scoped to ENG via difficulty_setting custom_diff_strong_eng) is RESOLVED_INACTIVE because the accepted snapshot serializes an empty difficulty_settings list; non-empty lists, other-country scopes and any unparseable source stay UNRESOLVED. Stated assumption: an empty serialized list means no setting is selected.",
+  "evidence": "local pipeline through the matrix gives 332 instances: 6 ACTIVE, 209 INACTIVE, 117 UNRESOLVED (common/modifiers: 1 INACTIVE, 4 UNRESOLVED); committed runs/20261208T101500Z_A021_static_modifier_state.json; synthetic regressions cover scope, non-empty list, unattested snapshot, digest/line/name mismatches, parser rejections; one pinned-source regression",
+  "flagship_advisor_benefits": false,
+  "benchmark_results_changed": false,
+  "main_deficiencies_remaining": "117 matrix instances remain UNRESOLVED (country leaders 49, MIO 53, decisions 7, static modifiers 4, ideas 3, national focus 1). The four diff_*_player containers have no source-defined difficulty-to-modifier mapping or player scope (observed difficulty normal is not used). No condition/scope evaluation. Primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED unchanged. Infrastructure dependency: completes domain coverage of the matrix."
+ },
+ "next_action": "Check this commit's exact-SHA CI (repository validation and source-contract v2 regression, which applies), then tasks[122] M004 if time allows.",
+ "notes": "Diagnostics only; v1/v2/v3 schemas, accepted snapshot, frozen evidence and exact owners unchanged; no status field promoted; no after-state fitting. Queue cursor 121 -> 122.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "fallback-20261208T100550Z",
+  "scheduled_for": "2026-12-08T10:05:00Z",
+  "started_at": "2026-12-08T10:05:50Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-08/fallback-20261208T100550Z.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-08/fallback-20261208T100550Z.end.json"
+ }
+}

@@ -10,8 +10,7 @@ Instances:
   diagnostics (``production_factory_{max_efficiency,efficiency_gain,
   start_efficiency}_factor``), owned by exactly one diagnostic per source
   domain (ideas, technologies, dynamic modifiers, balance of power, decisions,
-  country-leader traits, national focuses). Domains without a diagnostic (e.g.
-  ``common/modifiers``), and owned containers missing
+  country-leader traits, national focuses, static modifiers). Domains without a diagnostic, and owned containers missing
   from their diagnostic, are UNRESOLVED;
 * every ENG MIO instance of the MIO identity join (line-scoped
   ``production_efficiency_{cap,gain}_factor``).
@@ -49,6 +48,9 @@ DOMAIN_OWNERS = {
     # presence only: the single serialized 'completed' value is not a complete set, so no INACTIVE mapping
     "common/national_focus": ("national_focus_state", "NON_AUTHORITATIVE_NATIONAL_FOCUS_STATE",
                               "completion_status", {"COMPLETED_EXACT_ID_MATCH": ACTIVE}),
+    # only an empty serialized difficulty_settings list resolves a source-defined setting-scoped modifier
+    "common/modifiers": ("static_modifier_state", "NON_AUTHORITATIVE_STATIC_MODIFIER_STATE",
+                         "application_status", {"NOT_SELECTED_EMPTY_DIFFICULTY_SETTINGS": INACTIVE}),
     # identity matches without resolved timing/activation stay UNRESOLVED
     "common/decisions": ("decision_identity", "NON_AUTHORITATIVE_DECISION_IDENTITY_JOIN", "identity_status", {}),
     "common/country_leader": ("leader_adviser_identity", "NON_AUTHORITATIVE_LEADER_ADVISER_IDENTITY_JOIN",

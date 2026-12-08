@@ -6,7 +6,7 @@ from pathlib import Path
 from source_contributor_coverage_matrix import build_coverage_matrix
 
 NAMES = ("idea_save_activation", "technology_save_completion", "dynamic_modifier_presence", "bop_presence",
-         "decision_identity", "leader_adviser_identity", "national_focus_state", "mio_identity")
+         "decision_identity", "leader_adviser_identity", "national_focus_state", "static_modifier_state", "mio_identity")
 
 if __name__ == "__main__":
     if len(sys.argv) != 4 + len(NAMES):

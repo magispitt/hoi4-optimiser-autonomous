@@ -33,6 +33,7 @@ STATUS = {"idea_a": "ACTIVE_EXACT_ID_MATCH", "idea_b": "INACTIVE_EXACT_ID_ABSENT
           "tech_a": "COMPLETED_EXACT_ID_MATCH", "tech_b": "NOT_COMPLETED_EXACT_ID_ABSENT",
           "dm": "NOT_APPLIED_EXACT_COUNTRY_AND_STATE_ABSENCE", "bop": "NOT_ACTIVE_FOR_ENG_EXACT_BOP_ABSENCE",
           "focus_done": "COMPLETED_EXACT_ID_MATCH", "focus_other": "UNRESOLVED",
+          "static_mod": "NOT_SELECTED_EMPTY_DIFFICULTY_SETTINGS",
           "dec": "SERIALIZED_EXACT_ID_MATCH", "trait": "APPOINTED_ADVISOR_TRAIT_MATCH"}
 
 
@@ -84,10 +85,10 @@ def test_whitelisted_categories_and_fail_closed_flags():
     assert b["dec"]["category"] == UNRESOLVED and b["trait"]["category"] == UNRESOLVED
     assert b["t"]["category"] == UNRESOLVED and b["t"]["category_reason"] == "IDENTITY_MATCH_ACTIVATION_UNRESOLVED"
     assert b["p"]["category"] == UNRESOLVED
-    assert b["static_mod"]["category_reason"] == "NO_CONTRIBUTOR_DIAGNOSTIC_FOR_DOMAIN"
-    assert out["domains_without_diagnostic"] == ["common/modifiers"]
+    assert b["static_mod"]["category"] == INACTIVE
+    assert out["domains_without_diagnostic"] == []
     assert b["focus_done"]["category"] == ACTIVE and b["focus_other"]["category"] == UNRESOLVED
-    assert out["category_counts"] == {ACTIVE: 3, INACTIVE: 4, UNRESOLVED: 6}
+    assert out["category_counts"] == {ACTIVE: 3, INACTIVE: 5, UNRESOLVED: 5}
     assert all(i["applicability"] == "UNRESOLVED" for i in out["instances"])
     assert out["all_required_contributors_resolved"] is False
     assert out["real_root_factory_efficiency_execution"] == "FAIL_CLOSED"
@@ -99,7 +100,7 @@ def test_whitelisted_categories_and_fail_closed_flags():
 def test_component_matrix_counts_each_component():
     m = build_coverage_matrix(roles(), diags(), SNAP)["component_matrix"]
     assert m["cap"]["country_modifier_container"] == {ACTIVE: 1, INACTIVE: 4, UNRESOLVED: 2}
-    assert m["gain"]["country_modifier_container"] == {ACTIVE: 1, INACTIVE: 0, UNRESOLVED: 1}
+    assert m["gain"]["country_modifier_container"] == {ACTIVE: 1, INACTIVE: 1, UNRESOLVED: 0}
     assert m["start"]["country_modifier_container"] == {ACTIVE: 2, INACTIVE: 0, UNRESOLVED: 1}
     assert m["gain"]["mio_line_scoped"][UNRESOLVED] == 1 and m["cap"]["mio_line_scoped"][UNRESOLVED] == 1
 
@@ -112,6 +113,13 @@ def test_unknown_status_and_missing_row_stay_unresolved():
     assert b["idea_a"]["category"] == UNRESOLVED
     assert b["tech_b"]["category"] == UNRESOLVED
     assert b["tech_b"]["category_reason"] == "CONTAINER_MISSING_FROM_DIAGNOSTIC"
+
+
+def test_unknown_domain_still_reports_no_diagnostic():
+    r = roles()
+    r["rows"].append(row("common/other_domain", "x"))
+    out = build_coverage_matrix(r, diags(), SNAP)
+    assert out["domains_without_diagnostic"] == ["common/other_domain"]
 
 
 def test_all_resolved_still_never_authorizes():
