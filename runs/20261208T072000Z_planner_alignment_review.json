@@ -1,0 +1,57 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-08T07:10:47Z",
+ "run_finished_at": "2026-12-08T07:12:50Z",
+ "starting_commit": "00c59a766281a18344c1d5836f8e661df4ab8236",
+ "precommit_head": "00c59a766281a18344c1d5836f8e661df4ab8236",
+ "topic": "Planner option (a3) alignment review: defer X097 (worked examples refresh) until combat-ranked air and naval designs are wired into force_for_date",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261208T072000Z_planner_alignment_review.json"
+ ],
+ "tests": [
+  {
+   "name": "starting-head CI",
+   "status": "PASS",
+   "environment": "GitHub Actions",
+   "details": "Exact SHA 00c59a7: HOI4 repository validation success and HOI4 approximation tools success (both completed; created 2026-12-08T06:18:11Z)."
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "CONTROL_PLANE_OK"
+  },
+  {
+   "name": "queue integrity: same multiset of 145 task ids, cursor 120 unchanged, only X097 moved (123 -> 143, before A013), A013 still last (scripted)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "receipt JSON Schema validation against RUN_RECEIPT_SCHEMA.json",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "00c59a766281a18344c1d5836f8e661df4ab8236",
+  "status": "PASS",
+  "workflow_run_url": null,
+  "details": "Exact SHA 00c59a7: HOI4 repository validation success and HOI4 approximation tools success (both completed; created 2026-12-08T06:18:11Z)."
+ },
+ "evidence_used": [
+  "OWNER_DIRECTIVE_2026-12-07.md sections 4 (priorities 1, 2, 9), 15; AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' revised order of precedence and alignment review rule",
+  "AUTONOMOUS_ATOMIC_QUEUE.json at 00c59a7: cursor 120 (M005), 145 tasks, A013 last; 24 non-refill tasks before it (18 active, 6 DEFERRED); no pending_owner_reprioritization or owner_reorder_request",
+  "HUMAN_ACTION_REQUEST.json: HAR-2026-11-30-X014-LAND-GOLDENS CLOSED_UNRECOVERABLE; no OPEN request blocks the cursor",
+  "tools/approx/force_for_date.py lines 341-344 at 00c59a7: air stage calls ad.build_report(..., ad.MISSIONS[m][2]) and navy stage sd.build_report(..., sd.HULLS[h][2]), i.e. single-stat objectives (air_designs.MISSIONS fighter -> air_attack; ship_designs.HULLS destroyer -> torpedo_attack), while both designers' build_report default is COMBAT_OBJECTIVE (R004)",
+  "task X097 amended record (owner session 2026-12-07: regenerate the examples after the flagship integration fixes, directive priority 9)",
+  "runs/20261207T233000Z_planner_alignment_review.json (items for the next top-up)",
+  "issue #1 owner (96706608) comments, read-only"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "notes": "Precedence: no pending_owner_reprioritization, no owner_reorder_request; tasks[120]=M005 not blocked and not a refill task, so (a3) alignment review applies before top-up/timeline/health report. Window tasks[120..129]: M005, A021, M004, X097, R007, A022, R008, R009, A023, R011. Finding: X097 regenerates the three worked examples and adds a CI drift check that pins them, but the flagship advisor still ranks air and naval designs by single-stat objectives (force_for_date.py 341-344), a directive priority 1-2 defect that no queued task fixes. Running X097 now would publish and drift-pin examples showing the single-stat air/naval defaults (preserves a known defect) and they would need regeneration again; the owner placed X097 after the integration fixes. Action: X097 gains disposition DEFERRED (reason, date, by) and moves from index 123 to 143, just before A013; reorganizations[] record appended. Nothing deleted, no objective or done condition changed, cursor unchanged at 120. Other window tasks aligned: M005 (priority 5, Milestone A enemy/terrain), M004 (priorities 8-9 Milestone A benchmark after M005), R007/R008/R009 (priority 7 usefulness suites; they test the standalone combat designers, so they remain valid before the air/naval flagship wiring), R011 (priority 8; partial overlap with M004 only: different enemy pairs), A021/A022/A023 (exactness share on factory efficiency/capacity, the directive's top exactness priority). No duplicates. Top-up: 24 non-refill tasks remain before A013 counting the DEFERRED entries (previous-receipt convention), now 17 active; not yet due under the literal rule (a3 precedes a2 in any case). Items for the next top-up, ahead of the DEFERRED block: (1) wire combat-ranked air and naval designs into force_for_date (priorities 1-2), then re-activate X097 after it; (2) production line start at equipment availability date (M003 next_action); (3) issue #1 findings 7475822533 (X083/X084 --no-start-stockpile not encoded in the written plan config) and 7481837026 (X086 day-zero training readiness boundary). Review inbox issue #1 (owner 96706608 only, advisory): no new comments since 7493968714 (ALREADY COVERED per previous receipt); 7475822533 and 7481837026 remain DEFERRED to the next top-up, not code-verified this run. No write to the issue.",
+ "next_action": "Worker executes M005 (cursor 120). Next planner run (2026-12-08 15:00Z): top-up (due once the worker completes a task) adding the air/naval force_for_date combat wiring task, then re-activating X097 behind it; the feature timeline and health report follow when no queue action is due."
+}

@@ -1702,25 +1702,6 @@
    "owner_inserted": "owner directive 2026-12-07 (OWNER_DIRECTIVE_2026-12-07.md; ROADMAP.md 'Milestone-based development'); inserted by the owner session"
   },
   {
-   "id": "X097",
-   "track": "APPROXIMATION",
-   "title": "Worked examples refresh: the three example countries through the newer options, with a drift check",
-   "objective": "Regenerate the X046 worked examples for its three materially different countries using the options added since (war-date auto, construction-policy auto, enemy ai-files, border, start stockpiles, training, fuel, config files where present), commit each example's config file and its markdown output, and add a CI check that re-runs the examples and fails on drift from the committed outputs.",
-   "required_semantics": [
-    "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-    "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-    "Country-general: no country-specific hard-coding; no gameplay captures.",
-    "Examples are documentation of tool output, never evidence; options not yet implemented when this task runs are omitted and listed."
-   ],
-   "done_when": "Example configs and outputs, updated quick-start guide and the drift check are committed with approx-tools CI passing; queue cursor advances by exactly one.",
-   "amended": {
-    "original_position": "before R005",
-    "reason": "worked examples are regenerated after the flagship integration fixes (directive priority 9), so they show the corrected recommendations",
-    "date": "2026-12-07",
-    "by": "owner session"
-   }
-  },
-  {
    "id": "R007",
    "track": "approximation (robustness)",
    "title": "Usefulness acceptance tests for tank recommendations",
@@ -2041,6 +2022,31 @@
    }
   },
   {
+   "id": "X097",
+   "track": "APPROXIMATION",
+   "title": "Worked examples refresh: the three example countries through the newer options, with a drift check",
+   "objective": "Regenerate the X046 worked examples for its three materially different countries using the options added since (war-date auto, construction-policy auto, enemy ai-files, border, start stockpiles, training, fuel, config files where present), commit each example's config file and its markdown output, and add a CI check that re-runs the examples and fails on drift from the committed outputs.",
+   "required_semantics": [
+    "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+    "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+    "Country-general: no country-specific hard-coding; no gameplay captures.",
+    "Examples are documentation of tool output, never evidence; options not yet implemented when this task runs are omitted and listed."
+   ],
+   "done_when": "Example configs and outputs, updated quick-start guide and the drift check are committed with approx-tools CI passing; queue cursor advances by exactly one.",
+   "amended": {
+    "original_position": "before R005",
+    "reason": "worked examples are regenerated after the flagship integration fixes (directive priority 9), so they show the corrected recommendations",
+    "date": "2026-12-07",
+    "by": "owner session"
+   },
+   "disposition": {
+    "status": "DEFERRED",
+    "reason": "Directive priority 9 regenerates the worked examples to show genuinely useful recommendations, and the owner placed X097 after the flagship integration fixes. Integration is incomplete: force_for_date.build_report still calls air_designs.build_report with the single-stat objective MISSIONS[m][2] (fighter: air_attack) and ship_designs.build_report with HULLS[h][2] (destroyer: torpedo_attack) (tools/approx/force_for_date.py lines 341-344 at 00c59a7), although both designers default to combat ranking (R004). Regenerating and drift-pinning the examples now would publish and pin the single-stat air and naval defaults (directive priorities 1-2), and they would have to be regenerated again. No queued task wires combat-ranked air and naval designs into force_for_date; the next top-up should queue it and re-activate X097 after it.",
+    "date": "2026-12-08",
+    "by": "planner (Opus) session_015GHZVzzt9LwabMo1DTj72H, alignment review"
+   }
+  },
+  {
    "id": "A013",
    "title": "Refill the atomic queue from current evidence",
    "objective": "Read PROJECT_STATE.json, OPEN_ISSUES.json and the A012 coverage matrix. Append 6-12 evidence-honest atomic tasks (each a substantial but independently testable increment) that most directly reduce the remaining v0.90 blocker. Do not change product goal or exactness standards.",
@@ -2060,6 +2066,13 @@
    "by": "planner (Opus) session_015GHZW1JZmPLZE6MHSX7BTE",
    "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' planner alignment review; OWNER_DIRECTIVE_2026-12-07.md sections 4-5 and 15",
    "summary": "Alignment review of tasks[117..126]: M005 (enemy and terrain feed the combat ranking and production objective) moved from index 122 to 120, ahead of M004 (Milestone A end-to-end acceptance), which moves from 120 to 122; A021 stays at 121. Reason: ROADMAP.md 'Milestone-based development' defines Milestone A for a given terrain and enemy force, and M005's own objective records that enemy estimates and border terrain are presented beside the recommendation but do not change it. Running M004 first would record the Milestone A verdict for ROM vs SOV on an advisor known to ignore the declared enemy and terrain (directive section 2 finding; priority 5 before priority 8), so the benchmark would have to be rerun. Nothing deleted, no done condition or objective changed, cursor unchanged at 117 (R006).",
+   "unnamed_tasks_kept": []
+  },
+  {
+   "date": "2026-12-08",
+   "by": "planner (Opus) session_015GHZVzzt9LwabMo1DTj72H",
+   "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' planner alignment review; OWNER_DIRECTIVE_2026-12-07.md sections 4 (priorities 1, 2, 9) and 15",
+   "summary": "Alignment review of tasks[120..129]: X097 (worked examples refresh with drift check) DEFERRED and moved from index 123 to just before the final refill task (index 143), after the existing DEFERRED block. Reason: force_for_date still ranks air and naval designs by single-stat objectives (air_attack, torpedo_attack; tools/approx/force_for_date.py lines 341-344), no queued task fixes this, and X097 would regenerate and drift-pin examples showing those defaults (preserves a known defect; owner placed X097 after the integration fixes). Re-activate after a task wiring combat-ranked air and naval designs into force_for_date is queued and done. Nothing deleted, no objective or done condition changed, cursor unchanged at 120 (M005).",
    "unnamed_tasks_kept": []
   }
  ]
