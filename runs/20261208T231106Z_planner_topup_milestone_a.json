@@ -1,0 +1,61 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-08T23:11:06Z",
+ "run_finished_at": "2026-12-08T23:17:42Z",
+ "starting_commit": "3d44ca91c04af644712fcd3438f068a2d3ed4acc",
+ "precommit_head": "3d44ca91c04af644712fcd3438f068a2d3ed4acc",
+ "topic": "Planner option (a2) top-up: 16 milestone-ordered tasks (11 approximation, 5 exactness) inserted before the DEFERRED block; cursor unchanged at 127",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261208T231106Z_planner_topup_milestone_a.json"
+ ],
+ "tests": [
+  {
+   "name": "starting-head CI",
+   "status": "PASS",
+   "environment": "GitHub Actions",
+   "details": "Exact SHA 3d44ca9: HOI4 repository validation success and HOI4 approximation tools success (both completed; created 2026-12-08T22:29:00Z, approx finished 23:06:58Z)."
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "CONTROL_PLANE_OK"
+  },
+  {
+   "name": "queue integrity: tasks[0..136] and the former tasks[137..145] byte-equal, 16 new tasks at 137..152 with unique ids, A013 last, cursor 127 unchanged, non-task keys unchanged, one reorganizations record appended (scripted)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "receipt JSON Schema validation against RUN_RECEIPT_SCHEMA.json",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "3d44ca91c04af644712fcd3438f068a2d3ed4acc",
+  "status": "PASS",
+  "workflow_run_url": null,
+  "details": "Exact SHA 3d44ca9: HOI4 repository validation success and HOI4 approximation tools success (both completed; created 2026-12-08T22:29:00Z, approx finished 23:06:58Z)."
+ },
+ "evidence_used": [
+  "OWNER_DIRECTIVE_2026-12-07.md sections 2, 4 (priorities 1-7, 10), 5, 7, 8, 10-13; AUTOMATION_PROVIDER.md 'Scheduled task roles' incl. 'Owner directive 2026-12-07' precedence (alignment review before top-up)",
+  "AUTONOMOUS_ATOMIC_QUEUE.json at 3d44ca9: cursor 127 (A023), 146 tasks, 18 non-refill entries before A013 (7 DEFERRED, 1 SUPERSEDED); no pending_owner_reprioritization or owner_reorder_request",
+  "HUMAN_ACTION_REQUEST.json: HAR-2026-11-30-X014-LAND-GOLDENS CLOSED_UNRECOVERABLE; no OPEN request blocks the cursor",
+  "tools/approx/force_for_date.py air/navy stage still passes ad.MISSIONS[m][2] and sd.HULLS[h][2] (single-stat) -> M007",
+  "tools/approx/tech_at_date.py has no DLC input; country_start.py default mode does not evaluate has_dlc blocks; history/countries/GER - Germany.txt holds airframe/tank_chassis technologies in has_dlc blocks; R007/R008/R009 receipts record 'no tank chassis/airframe/hull' at start -> M014",
+  "tools/approx/milestone_a_result.md and readiness.json: Milestone A NOT_MET (duel vs historical start template fails seeds 102/103); enemy estimate from soft_attack_per_ic SOV templates -> M008, M009",
+  "tools/approx/acceptance_results.json: land_force_design GER/ENG mobile and armor FAIL at 1936.6.1 and 1939.9.1; tank light FAIL at 1939.9.1 for ROM/GER/ENG; ship light_cruiser NO_CANDIDATE for ROM/GER -> M012, M011, M013, M015",
+  "runs/20261208T005200Z_r006 (remaining deficiencies: tanks not inside armor templates; non-transitive ranking), runs/20261207T223600Z_m003 next_action (line start at availability) -> M011, M012, M010",
+  "issue #1 owner (96706608) comments 7475822533 and 7481837026 verified against start_stockpile.consume_flag / plan_config and training.build (deadline_day <= start_day) at 3d44ca9 -> M016",
+  "working/v090/source_provenance/CHAT1_V3_PRESENCE_AWARE_RECONCILIATION.json (seven v2-blocked fields), OPEN_ISSUES.json, PROJECT_STATE.json next_priority, Chat 3 ZIP member list (MIO_SOURCE_SELECTOR_CATALOGUE.json not yet integrated) -> A028-A032",
+  "runs/20261208T152000Z_planner_alignment_review.json (top-up items listed for this run)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "notes": "Precedence: no pending_owner_reprioritization, no owner_reorder_request; tasks[127]=A023 not blocked (only HAR is CLOSED_UNRECOVERABLE) and not a refill task. (a3) alignment review of tasks[127..136] (A023, M006, R012, R014, A024, E001, A025, R013, A026, A027): no task misaligned, preserving a known defect or duplicating another. A023-A027 are exactness diagnostics each bounding a distinct part of the v0.90 factory-efficiency blocker (the directive's top exactness priority), not repeated diagnostics; M006/R012/R014 are flagship acceptance, stability and enemy-trust work; E001 is owner-inserted; R013 separates execution from recommendation success as the directive requires. (a2) top-up due: 18 non-refill entries < 24. Inserted 16 tasks at index 137 (after A027, before the DEFERRED block and superseded R011) rather than literally adjacent to A013, so that deferred/superseded tasks remain just before the final refill task as the alignment rule requires and the cursor reaches the new work before parked tasks; existing tasks and their order are unchanged. Order follows directive priorities with exactness interleaved: M014 (declared DLC start technologies; priority 4, likely changes many acceptance verdicts so first), M007 (air/naval combat default in force_for_date; priorities 1-2), A028, M008 (Milestone A fix), M010 (production at availability), A029, M009 (enemy estimate; after R014), M016 (Dot fixes), A030, M012 (non-transitive ranking; priority 6), M011 (tanks inside armor templates; priority 6 and Milestone B prerequisite), A031, M013 (light tank FAIL), M017 (provisional-mechanics sensitivity; sections 10-11), A032, M015 (CL NO_CANDIDATE). Exactness share: 5 of 16 new, 10 of 26 active tasks from the cursor (~38%); productive independent exactness work beyond the seven v2-blocked fields was not identified with evidence this run, so no padding tasks were added. No new tool families. X097 stays DEFERRED; M007 asks its worker to record that the deferral reason is resolved so a later planner can re-activate X097. Review inbox issue #1 (owner 96706608 only, advisory): no new comments since 7493968714 (ALREADY COVERED); 7475822533 and 7481837026 verified against code and queued as M016; 7471584486 (objective-file fingerprint) not re-verified this run, left for a later review. No write to the issue. Projected next planner actions: feature timeline (b) is out of date by tasks completed since its last update.",
+ "next_action": "Worker executes A023 (cursor 127), then M006, R012, R014, A024, E001, A025, R013, A026, A027, then M014 and M007. Next planner run (01:00 America/Regina, 2026-12-09T07:00Z): alignment review (consider moving M014 and M007 ahead of the remaining A02x diagnostics if they are still queued), otherwise feature timeline update."
+}

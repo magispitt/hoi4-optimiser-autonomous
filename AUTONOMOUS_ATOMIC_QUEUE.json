@@ -1905,6 +1905,256 @@
    "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
   },
   {
+   "id": "M014",
+   "track": "approximation (milestone A)",
+   "title": "Start technologies under the declared DLC set: DLC-gated set_technology blocks reach tech_at_date, the design stages and the acceptance scenarios",
+   "objective": "tools/approx/tech_at_date.py takes no DLC argument, so start technologies come from country_start's default mode, which does not evaluate history-file if/else_if blocks (country_start.py docstring); the design stages meanwhile use a DLC set (e.g. By Blood Alone airframes, No Step Back tank chassis, Man the Guns hulls). R007/R008/R009 record that ROM, GER and ENG 'start with no tank chassis, airframe or naval hull', which history/countries/GER - Germany.txt contradicts under those DLCs (its airframe and tank_chassis technologies sit in has_dlc blocks). First verify this cause on one tag (start technology list with and without the declared set). Then pass the declared DLC set (M003 --declared-dlcs, and the acceptance scenarios' DLC set) through country_start's declared mode into tech_at_date, so the technology set, the design stages and the legality checks agree; with no declared set the current default and its UNRESOLVED note stay. Re-record the tank, air and ship acceptance scenarios and the ROM vs SOV Milestone A benchmark under their declared sets, and report which verdicts change (especially the 1936.6.1 NO_CANDIDATE scenarios and the directive's finding that 1936 and 1939 scenarios share start technologies).",
+   "required_semantics": [
+    "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+    "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+    "Country-general: no country-specific hard-coding; no gameplay captures.",
+    "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+    "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+    "pipeline_propagation.audit gains a check that the start technology set was read under the same declared DLC set as the design stages; a divergence is reported, never silently reconciled.",
+    "If the cause is not confirmed, record the measured start technology lists and the actual cause in the receipt and README, change nothing else, and say so (the task then reports the finding)."
+   ],
+   "done_when": "Cause verification recorded; declared-DLC start technologies wired through tech_at_date and force_for_date; propagation audit check; re-recorded acceptance and Milestone A results with a changed-verdict table in the README; regressions (one DLC-gated start technology re-read by hand from the history file appears only under the declared set; an undeclared run is unchanged) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+   "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive priority 4 (starting technologies and DLC consistently propagated); evidence: R007/R008/R009 receipt notes and tech_at_date.py having no DLC input"
+  },
+  {
+   "id": "M007",
+   "track": "approximation (milestone A)",
+   "title": "Flagship integration: force_for_date ranks air and naval designs by simulated combat by default",
+   "objective": "force_for_date still calls ad.build_report(..., ad.MISSIONS[m][2], ...) and sd.build_report(..., sd.HULLS[h][2], ...) (tools/approx/force_for_date.py, air/navy stage), passing the single-stat objective explicitly and so overriding R004's combat default in the standalone designers (the directive's R001/R004 finding, still present for air and navy). Make the combat objective (COMBAT_OBJECTIVE, with the declared enemy's technologies where --enemy is given, as in the standalone designers) the force_for_date default for every mission and hull the certified kernels support; keep single-stat ranking only behind an explicit option; missions or hulls with no certified combat kernel (e.g. cas, naval air) keep their stat ranking labelled UNRESOLVED-combat with the reason printed, never presented as combat-ranked. Regenerate the affected pinned outputs (generalization smoke, worked-example regressions) and state each drift in the receipt. Record in the receipt that X097's deferral reason is resolved so the next planner run can re-activate it.",
+   "required_semantics": [
+    "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+    "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+    "Country-general: no country-specific hard-coding; no gameplay captures.",
+    "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+    "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+    "The plan configuration (X083) records which objective each air mission and hull used; replaying a config reproduces it."
+   ],
+   "done_when": "force_for_date air/navy default changed with the option kept; per-mission/hull objective shown in the report; regressions (a supported mission's first design equals the standalone combat-ranked first design for the same inputs; an unsupported mission is labelled, not combat-ranked); regenerated pins with drift listed committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+   "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive priorities 1-2; planner reviews 2026-12-08 (X097 deferral, R011 supersession) named this as the next integration item"
+  },
+  {
+   "id": "A028",
+   "track": "EXACTNESS",
+   "title": "MIO selector catalogue cross-check: bound the military-industrial-organisation contribution over every serialized MIO (diagnostics)",
+   "objective": "mio_instances is one of the seven v2-blocked root fields (CHAT1_V3_PRESENCE_AWARE_RECONCILIATION.json: no selected-policy/trait field is serialized). Extract catalogs/MIO_SOURCE_SELECTOR_CATALOGUE.json from the A014-verified Chat 3 ZIP with sha256 recorded, and for every MIO in the accepted snapshot resolve from the pinned sources which of its traits and policies carry factory-efficiency cap/gain/start keys. If none of an MIO's candidate traits/policies carries one, record its contribution as bounded to none whatever is selected; otherwise list the alternatives with file/line. Selection state stays UNRESOLVED.",
+   "required_semantics": [
+    "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
+    "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
+    "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
+    "Members are extracted byte-identically; any hash mismatch fails closed and is reported, never patched.",
+    "Selected traits and policies are never inferred from unlocked lists, order or after-state values; only the bound over all candidates is reported."
+   ],
+   "done_when": "Extraction with hash record, diagnostic, committed report, the `next` text of V090-SOURCE-CONTRACT-V2-SEMANTICS updated to cite it, and regressions (one MIO trait's modifiers re-read from source with file/line) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+   "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md (exactness share, section 13); PROJECT_STATE next_priority 'MIO selector resolution'; remaining unintegrated Chat 3 catalogue"
+  },
+  {
+   "id": "M008",
+   "track": "approximation (milestone A)",
+   "title": "Milestone A fix: why the recommended ROM force only ties the start-OOB template, and remedy the cause",
+   "objective": "M004 (milestone_a_result.md) records Milestone A NOT_MET: the recommended force (32 divisions) loses the duel to the historical start template force (28 divisions) on held-out seeds 102 and 103 (win rate 0.000 vs 0.013, exchange 0.506). Diagnose from the recorded battles: share of time-limit draws, width and frontage use, organisation/HP, and whether the combat ranking's objective (exchange-based) disagrees with the duel verdict. Then remedy the identified cause in the ranking or force construction (e.g. a ranking objective that also scores win probability, breakthrough and holding per directive section 7, or the duel-relevant force-level evaluation), re-run the M004 benchmark with unchanged baselines, seeds and threshold, and update readiness.json from the result whatever it is.",
+   "required_semantics": [
+    "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+    "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+    "Country-general: no country-specific hard-coding; no gameplay captures.",
+    "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+    "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+    "The duel threshold (every held-out seed exchange >= 0.5 and win rate >= the opponent's) and the baselines are unchanged; a remedy that passes only by changing seeds, runs, terrains or baselines is not a remedy.",
+    "If no remedy is supported by the diagnosis, commit the diagnosis and the measured alternatives, leave Milestone A NOT_MET and say so."
+   ],
+   "done_when": "Diagnosis report (machine-readable and markdown), remedy with its evidence, re-run benchmark results and readiness gate, README update, regressions (diagnosis counts re-derived from the recorded battles; the gate stays failed if the duel still fails) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+   "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive section 5 Milestone A and section 8; M004 receipt next_action"
+  },
+  {
+   "id": "M010",
+   "track": "approximation (milestone A)",
+   "title": "Production lines start at the equipment's availability date",
+   "objective": "Directive acceptance requirement: 'equipment is not produced before it becomes available'. M003's next_action records that force_for_date's production plan can start a line before the equipment's technology completes under the research plan. Make each production line's start date the later of the plan start and the availability date from tech_at_date (or the start stockpile/OOB for equipment already owned), with factories idle or assigned to available equipment until then, and propagate this into the fieldable-force objective (M002) and the fielded-force count at the war date.",
+   "required_semantics": [
+    "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+    "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+    "Country-general: no country-specific hard-coding; no gameplay captures.",
+    "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+    "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+    "Availability dates are taken from the same research schedule the design stages use; an equipment with no availability date is UNRESOLVED, never assumed available at start."
+   ],
+   "done_when": "Line start dates and the idle/reassigned factory-days shown in the report; pipeline_propagation availability check passes on real runs; regressions (a design whose technology completes mid-plan produces nothing before that date; ROM 1939.9.1 fielded count recomputed by hand for one line); changed Milestone A numbers stated committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+   "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive section 8 acceptance requirement; M003 receipt next_action"
+  },
+  {
+   "id": "A029",
+   "track": "EXACTNESS",
+   "title": "Subject factory-transfer bound: does any autonomy transfer rule reach factory-efficiency cap, gain or start (diagnostics)",
+   "objective": "active_subjects is v2-blocked because per-subject factory counts are absent from the accepted snapshot. Using A023's source-defined transfer rules, determine whether any rule that applies to the snapshot's 11 observed subject relations can change the overlord's factory-efficiency cap, gain or start (as distinct from factory counts or output). If none can, record active_subjects as bounded to no effect on the v0.90 blocker with the rules cited; otherwise list the affected component and the missing observation.",
+   "required_semantics": [
+    "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
+    "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
+    "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
+    "Depends on A023's extraction; a transfer rule's existence is not observed runtime capacity; the field itself stays UNRESOLVED in v3."
+   ],
+   "done_when": "Diagnostic, committed report and regressions (one transfer rule re-read from source with file/line and its effect keys listed) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+   "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md (exactness share, section 13); seven v2-blocked root fields (CHAT1_V3_PRESENCE_AWARE_RECONCILIATION.json); follows A023"
+  },
+  {
+   "id": "M009",
+   "track": "approximation (milestone A)",
+   "title": "Enemy estimate from combat-ranked and start-OOB templates, not soft_attack_per_ic",
+   "objective": "M004's enemy estimate is 'SOV top land_force_design templates (soft_attack_per_ic)' (milestone_a_result.md), i.e. the single-stat objective the directive has removed from the flagship elsewhere, and the benchmark shows every candidate force winning against it (win rate 1.000), so the enemy contributes little to the decision. Using R014's trust result, make enemy_force's default estimate the enemy's start-OOB templates at the start date and its combat-ranked templates (with the enemy's own technologies) at later dates, with the ai-files model still selectable; re-run the Milestone A benchmark and M006's scenarios that exist by then, and report whether the recommendation and the 'each force against the enemy' table change.",
+   "required_semantics": [
+    "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+    "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+    "Country-general: no country-specific hard-coding; no gameplay captures.",
+    "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+    "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+    "The estimate's source and assumptions are printed with every result; later-date enemy templates remain an APPROXIMATED estimate, never presented as the enemy's actual order of battle."
+   ],
+   "done_when": "enemy_force default changed with the old model selectable; re-run benchmark results; README trust row updated; regressions (start-date estimate equals the OOB templates re-read from history/units; a later-date estimate is labelled APPROXIMATED) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+   "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive priority 5 and section 2 finding (enemy estimates not adequately incorporated); follows R014"
+  },
+  {
+   "id": "M016",
+   "track": "approximation (milestone A)",
+   "title": "Plan reproducibility and training boundary fixes (owner Dot reviews 7475822533 and 7481837026)",
+   "objective": "Two verified defects: (1) force_for_date and branch_compare strip --no-start-stockpile (start_stockpile.consume_flag) before plan_config parses arguments, so the written plan configuration does not record the choice and replaying it alone includes the starting stockpile; (2) training.build returns zero ready divisions when the latest training start equals the plan start (deadline_day <= start_day), although with X084 stockpiles a division can be equipped and manned on day zero, so the readiness count jumps one day late. Record the stockpile choice in the resolved options and config (default-on unchanged and distinct), and fix or explicitly document and consistently apply the day-zero convention.",
+   "required_semantics": [
+    "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+    "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+    "Country-general: no country-specific hard-coding; no gameplay captures.",
+    "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+    "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+    "Old configs without the field replay with the default (stockpile included) and say so."
+   ],
+   "done_when": "Both fixes with regressions: a config saved with --no-start-stockpile replays with the stockpile excluded and the same plan output; a division fully equipped and manned at setup with 60 training days gives 0 ready at start+59 and 1 at start+60 (or the documented convention, reported consistently) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+   "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; issue #1 owner comments 7475822533 and 7481837026 (advisory), verified against force_for_date.py/start_stockpile.py/training.py at 3d44ca9"
+  },
+  {
+   "id": "A030",
+   "track": "EXACTNESS",
+   "title": "original_tag and country variables: bound their reach into factory-efficiency conditions (diagnostics)",
+   "objective": "country_state (original_tag not serialized) and variable_values (random array not representable) are v2-blocked. Over the v2 coverage matrix (A022), list every factory-efficiency contributor whose gating conditions or effects reference original_tag, tag tests that need it, or country variables (check_variable, var:, set_variable chains), with file/line. If none do, record both fields as bounded to no effect on the blocker; otherwise list the contributors and the observation each would need.",
+   "required_semantics": [
+    "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
+    "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
+    "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
+    "The ENG target context is never promoted to an observed original_tag; variable values are never inferred."
+   ],
+   "done_when": "Diagnostic, committed report and regressions (one referencing or non-referencing contributor re-derived by hand from source) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+   "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md (exactness share, section 13); seven v2-blocked root fields"
+  },
+  {
+   "id": "M012",
+   "track": "approximation (milestone A)",
+   "title": "Combat ranking robust to non-transitive matchups: worst-case or held-out-rival scoring for land roles",
+   "objective": "R006 recorded that GER and ENG mobile and armor recommendations still lose head-to-head (exchange about 0.26) to a cheap artillery + 10 cavalry template that the ranking metric places below them (non-transitive); R007 records the same disagreement for light tanks. Add a ranking mode that scores each candidate by its worst cell (or against a held-out rival drawn from the top candidates) as well as the mean, measure on the acceptance scenarios which choice removes the head-to-head failures without new failures, and make the better one the land default if the evidence supports it; re-record the land and tank acceptance results.",
+   "required_semantics": [
+    "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+    "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+    "Country-general: no country-specific hard-coding; no gameplay captures.",
+    "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+    "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+    "The choice of scoring is made from the recorded acceptance and held-out results, printed with both modes' verdicts; if neither mode fixes the failures, keep the default, record the measurements and say so."
+   ],
+   "done_when": "Ranking mode, measured comparison table, default decision with evidence, re-recorded acceptance, README, regressions (a constructed rock-paper-scissors set ranks differently under the two modes) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+   "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive priority 6 (failing mobile and armored acceptance); R006 remaining deficiencies"
+  },
+  {
+   "id": "M011",
+   "track": "approximation (milestone A/B: directive priority 6)",
+   "title": "Tank designs inside armored division candidates",
+   "objective": "R006 records that mobile and armor template pools are identical until tank designs are inserted into armor templates, and the directive requires tank designs to be incorporated into candidate armored divisions rather than evaluated as disconnected equipment. In land_force_design, build armor-role candidates whose tank battalions use the combat-ranked tank designs (top few per class, bounded and printed) so the tank's stats enter the division's combat evaluation, cost and production; force_for_date's production then plans the chosen tank design. Re-record land acceptance and report the effect on the GER/ENG armor verdicts.",
+   "required_semantics": [
+    "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+    "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+    "Country-general: no country-specific hard-coding; no gameplay captures.",
+    "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+    "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+    "Search bounds (tank designs per class, templates per design) are printed; a template whose tank equipment is not available by the war date is excluded and listed, never repaired."
+   ],
+   "done_when": "Armor candidates carry a tank design id; production plans that design; re-recorded land acceptance; regressions (an armor template's soft attack changes when its tank design changes; equipment list includes the tank design) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+   "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive priority 6 and Milestone B requirement; prerequisite for armored recommendations to be meaningful"
+  },
+  {
+   "id": "A031",
+   "track": "EXACTNESS",
+   "title": "Tri-state evaluation of UNRESOLVED coverage-matrix instances against observed flags, decisions, focuses and timed ideas (diagnostics)",
+   "objective": "A024 evaluates only RESOLVED_ACTIVE instances. For the 117 UNRESOLVED instances of the v2 coverage matrix, run the source_condition_tristate machinery against the pre-turn snapshot's observed country flags, decisions, completed focuses and timed ideas (the active_persistent_effects evidence) and report how many become TRUE or FALSE and, for each remaining UNKNOWN, the missing state. Commit the report and the count change; no instance's category in the matrix is rewritten.",
+   "required_semantics": [
+    "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
+    "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
+    "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
+    "Only pre-turn observations are inputs; after-state endpoints are never used.",
+    "TRUE is applicability of the condition only; magnitude and stacking are not resolved and no ledger is emitted."
+   ],
+   "done_when": "Evaluation run, committed report with counts, regressions (one TRUE, one FALSE and one UNKNOWN UNRESOLVED instance re-derived by hand from source and snapshot) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+   "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md (exactness share, section 13); active_persistent_effects v2-blocked field; extends A024"
+  },
+  {
+   "id": "M013",
+   "track": "approximation (milestone A)",
+   "title": "Light tank recommendation fix: the combat ranking disagrees with head-to-head at 1939.9.1",
+   "objective": "R007 records light-class FAIL for ROM, GER and ENG at 1939.9.1: the recommended light tank loses head-to-head (exchange 0.495) to the naive top soft_attack_per_ic design and is dominated by three candidates, while medium and heavy pass. Diagnose (ranking opponents, IC normalisation, reliability or speed effects not in the kernel) and fix the cause, or apply M012's ranking mode if it is the cause; re-record tank acceptance.",
+   "required_semantics": [
+    "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+    "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+    "Country-general: no country-specific hard-coding; no gameplay captures.",
+    "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+    "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+    "If the cause is a mechanic the certified kernel does not model, record it as a limitation with the measured effect and leave the verdict FAIL."
+   ],
+   "done_when": "Diagnosis, fix or recorded limitation, re-recorded tank acceptance, regressions (the diagnosed effect reproduced on a constructed pair) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+   "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive priority 7 (tank usefulness acceptance failures); R007 findings"
+  },
+  {
+   "id": "M017",
+   "track": "approximation (milestone A)",
+   "title": "Provisional-mechanics sensitivity: does the Milestone A recommendation survive the plausible range of production and construction parameters",
+   "objective": "The directive (sections 10-11) requires uncertain mechanics to be modelled with plausible alternatives and the recommendation's sensitivity measured. Production efficiency growth/cap and construction speed forecasts are contradicted by empirical evidence (README trust rows). Label these parameters PROVISIONAL with a documented plausible range (from existing evidence and calibration records, never invented), re-run the Milestone A benchmark at the low, central and high values, and report whether the recommended template, production split and duel verdicts change; name the mechanic responsible for any change and add it to the evidence backlog (CAPTURE_BACKLOG.json, non-blocking).",
+   "required_semantics": [
+    "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+    "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+    "Country-general: no country-specific hard-coding; no gameplay captures.",
+    "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+    "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+    "Calibration evidence is labelled as calibration, never as validation; ranges come with their sources; no capture is requested."
+   ],
+   "done_when": "Sensitivity table (JSON and markdown), PROVISIONAL labels in the report, backlog entry where a change is found, regressions (range endpoints read from the committed calibration record) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+   "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive sections 10-11 (non-blocking provisional mechanics and uncertainty propagation)"
+  },
+  {
+   "id": "A032",
+   "track": "EXACTNESS",
+   "title": "v0.90 blocker remainder report v2: fold in the MIO, subject, original_tag/variable and UNRESOLVED-instance bounds",
+   "objective": "Extend A027's aggregator with A028-A031 results: for each of the seven v2-blocked fields state RESOLVED, BOUNDED_NO_EFFECT (with the bound's evidence) or UNRESOLVED (with the next evidence needed), and regenerate the report; update only the `next` texts of V090-MODIFIER-PROVENANCE and V090-SOURCE-CONTRACT-V2-SEMANTICS. If every remaining contributor is bounded or resolved, say which further step the existing standards require before any ledger attempt; do not attempt it here.",
+   "required_semantics": [
+    "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
+    "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
+    "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
+    "The report is a summary of existing diagnostics; it resolves nothing itself and authorizes no execution."
+   ],
+   "done_when": "Aggregator update, regenerated report, the two wording updates and regression (report counts equal the inputs' counts) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+   "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md (exactness share, section 13); PROJECT_STATE next_priority; consolidates A027-A031"
+  },
+  {
+   "id": "M015",
+   "track": "approximation (milestone A)",
+   "title": "Light cruiser NO_CANDIDATE for ROM and GER at 1939.9.1: find the cause",
+   "objective": "R009 records that the ship designer reports no buildable light cruiser for ROM and GER at 1939.9.1 although the scenarios research cruiser hulls, engines and batteries (cause not investigated). Find the cause (missing module technology, slot rules, DLC set, or research schedule) and fix it if it is a tool defect, else record it as a correct result with the evidence; re-record ship acceptance.",
+   "required_semantics": [
+    "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+    "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+    "Country-general: no country-specific hard-coding; no gameplay captures.",
+    "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+    "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+    "A correct NO_CANDIDATE stays NO_CANDIDATE; nothing is repaired into legality."
+   ],
+   "done_when": "Cause recorded, fix or evidence, re-recorded ship acceptance, regression (the missing requirement re-derived from source) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+   "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive priority 7 (naval usefulness acceptance); R009 findings"
+  },
+  {
    "id": "X088",
    "track": "APPROXIMATION",
    "title": "Fuel at the war date: fuel stockpile and consumption of the planned force",
@@ -2104,6 +2354,13 @@
    "by": "planner (Opus) session_015GHZVxAjdrqBJVoQo6qN1W",
    "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' planner alignment review (reorder, consolidate, supersede or defer); OWNER_DIRECTIVE_2026-12-07.md sections 4 (priority 8), 8, 9 and 15",
    "summary": "Alignment review of tasks[123..132]: R011 (end-to-end force_for_date acceptance against a naive top-soft_attack_per_ic force) SUPERSEDED by new task M006 and moved from index 128 to just before the final refill task (index 145); M006 takes index 128. Reason: M004 (6c6eb37) already built the end-to-end flagship benchmark harness with conventional, historical start-OOB and previous single-stat baselines, and recorded that the soft_attack top templates are adapter-rejected all-artillery/AA designs, so R011's sole comparator is the obviously dysfunctional previous recommendation (directive section 8) and its harness would duplicate M004's. M006 carries R011's enemy pairs (ROM vs HUN, GER vs FRA, ENG vs GER) onto the M004 harness with M004's baselines and per-benchmark readiness entries; no acceptance threshold weakened. Nothing deleted; no other objective or done condition changed; cursor unchanged at 123 (R007).",
+   "unnamed_tasks_kept": []
+  },
+  {
+   "date": "2026-12-08",
+   "by": "planner (Opus) session_015GHZVwvPvo7N8LkhuWb8SD",
+   "authority": "AUTOMATION_PROVIDER.md 'Planner: top-ups and batch size' and 'Owner directive 2026-12-07' (planner ordering); OWNER_DIRECTIVE_2026-12-07.md sections 4, 5, 8, 10-13",
+   "summary": "Top-up: 16 tasks (11 approximation: M014, M007, M008, M010, M009, M016, M012, M011, M013, M017, M015; 5 exactness: A028-A032) inserted at index 137, after A027 and before the DEFERRED block (X088, X094, X089, X091, X095, X096, X097) and superseded R011, so deferred and superseded tasks stay just before the final refill task A013 as the alignment rule requires and the cursor path reaches the new work first. Nothing deleted, no existing objective or done condition changed, cursor unchanged at 127 (A023).",
    "unnamed_tasks_kept": []
   }
  ]
