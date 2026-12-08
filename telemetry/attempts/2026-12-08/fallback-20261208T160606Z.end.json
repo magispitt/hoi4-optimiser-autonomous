@@ -1,0 +1,19 @@
+{
+  "run_id": "fallback-20261208T160606Z",
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "role": "WORKER",
+  "scheduled_for": "2026-12-08T16:05:00Z",
+  "started_at": "2026-12-08T16:06:06Z",
+  "finished_at": "2026-12-08T16:36:00Z",
+  "duration_seconds": 1794,
+  "ran_over_one_hour": false,
+  "next_hour_boundary": "2026-12-08T17:05:00Z",
+  "overlap_into_next_slot_seconds": 0,
+  "project_start_head": "80127eee3749943a51ad82dbf22d1d5914951ec8",
+  "project_end_head": "0690bf1466ca34d20ae814e01e516ec8c676bff4",
+  "project_commit_sha": "0690bf1466ca34d20ae814e01e516ec8c676bff4",
+  "project_commits": ["0690bf1466ca34d20ae814e01e516ec8c676bff4"],
+  "outcome": "PROGRESS_COMMITTED",
+  "ci_state_at_finish": "Starting HEAD 80127ee: repository validation PASS (approx tools NOT_APPLICABLE; prior repair 941ad99 approx tools PASS). 0690bf1: repository validation in_progress, approximation tools queued (35-45 min, cannot finish within the run window).",
+  "notes": "Worker run (Claude Sonnet 5.5). R007 committed (0690bf1, cursor 123->124): tank_designs acceptance scenarios, NOT READY wiring, acceptance-tank CI job. Recorded: 1936.6.1 NO_CANDIDATE (no tank technology completes), 1939.9.1 FAIL (light FAIL, medium and heavy PASS). Local tests: test_acceptance + test_ci_workflow 25 passed; tank --check ROM 1939.9.1 agrees with record; full approx workflow NOT_RUN locally. capacity_stop_reason=approx-tools CI 35-45 min beyond run window; substantive_stages=1; project_commits=1; ci_cycles=1. Next run: check 0690bf1 exact-SHA CI; if green execute A022 (cursor 124); if acceptance-tank fails, repair first. Run id is a fallback id."
+}
