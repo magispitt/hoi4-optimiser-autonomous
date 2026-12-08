@@ -1,0 +1,19 @@
+{
+  "run_id": "fallback-20261208T220549Z",
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "role": "WORKER",
+  "scheduled_for": "2026-12-08T22:05:00Z",
+  "started_at": "2026-12-08T22:05:49Z",
+  "finished_at": "2026-12-08T22:31:00Z",
+  "duration_seconds": 1511,
+  "ran_over_one_hour": false,
+  "next_hour_boundary": "2026-12-08T23:05:00Z",
+  "overlap_into_next_slot_seconds": 0,
+  "project_start_head": "df1036761457303837c3009084999c43377115cf",
+  "project_end_head": "3d44ca91c04af644712fcd3438f068a2d3ed4acc",
+  "project_commit_sha": "3d44ca91c04af644712fcd3438f068a2d3ed4acc",
+  "project_commits": ["3d44ca91c04af644712fcd3438f068a2d3ed4acc"],
+  "outcome": "PROGRESS_COMMITTED",
+  "ci_state_at_finish": "Starting HEAD df10367 PASS (repository validation and approximation tools success). 3d44ca9: repository validation in_progress, approximation tools queued (35-45 min, beyond the run window).",
+  "notes": "Worker run (Claude Sonnet 5.5). R009 committed (3d44ca9, cursor 126->127): ship_designs acceptance scenarios (destroyer PASS at 1939.9.1 for ROM/GER/ENG, light cruiser PASS for ENG only, ROM/GER CL NO_CANDIDATE, all 1936.6.1 NO_CANDIDATE), NOT READY wiring, acceptance-ship CI job, README section, regressions. Hulls not run listed in bounds. Local tests: test_acceptance + test_ci_workflow 36 passed; front_door/milestone_a/ship_designs 88 passed; validate_control_plane OK; --check ENG 1939.9.1 agrees with record (6.7 min alone); full approx workflow NOT_RUN locally. capacity_stop_reason=approx-tools CI 35-45 min beyond run window; substantive_stages=1; project_commits=1; ci_cycles=1. Next run: check 3d44ca9 exact-SHA CI (record acceptance-ship job times); if green execute A023 (cursor 127); if acceptance-ship fails, repair first. Run id is a fallback id."
+}
