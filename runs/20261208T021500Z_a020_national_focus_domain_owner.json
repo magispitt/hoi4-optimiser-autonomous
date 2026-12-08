@@ -1,0 +1,69 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-08T02:05:55Z",
+ "run_finished_at": "2026-12-08T02:08:49Z",
+ "starting_commit": "1b4599a8bf5db9883049609d1d33578ec5c6b05e",
+ "precommit_head": "1b4599a8bf5db9883049609d1d33578ec5c6b05e",
+ "topic": "A020: national-focus domain owner for the A012 coverage matrix (diagnostics)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  ".github/workflows/source-contract-v2.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261208T021500Z_A020_national_focus_state.json",
+  "runs/20261208T021500Z_a020_national_focus_domain_owner.json",
+  "working/v090/source_provenance/source_contributor_coverage_matrix.py",
+  "working/v090/source_provenance/source_contributor_coverage_matrix_cli.py",
+  "working/v090/source_provenance/source_national_focus_state.py",
+  "working/v090/source_provenance/source_national_focus_state_cli.py",
+  "working/v090/source_provenance/test_source_contributor_coverage_matrix.py",
+  "working/v090/source_provenance/test_source_national_focus_state.py"
+ ],
+ "tests": [
+  {
+   "name": "working/v090/source_provenance/test_source_*.py incl. 22 new A020 regressions and 2 updated matrix regressions (384 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3)"
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3)"
+  },
+  {
+   "name": "full source-contract v2 workflow incl. new national-focus step and matrix wiring",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (pipeline steps run locally through the matrix; workflow itself runs in CI)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "1b4599a8bf5db9883049609d1d33578ec5c6b05e",
+  "status": "PASS",
+  "details": "HOI4 repository validation 47957110893 and HOI4 approximation tools 47957110888 success; source-contract v2 regression NOT_APPLICABLE for the starting commit (path filter)"
+ },
+ "evidence_used": [
+  "pinned game-files ZIP baseline/v089/project/HOI4 basic information.zip (read-only; common/national_focus/china_communist_sea.txt, digest-checked)",
+  "accepted Chat 1 pre-turn snapshot dynamic_conditional_state.focus_state (read-only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "directive_check": "OWNER_DIRECTIVE_2026-12-07: exactness-track task, aligned (independent exactness work alongside the current milestone). No single-stat default, known defect or acceptance test involved, so no amendment.",
+ "receipt_summary": {
+  "capability_improved": "none user-facing; exactness evidence: the common/national_focus domain now has a diagnostic owner in the A012 coverage matrix instead of NO_CONTRIBUTOR_DIAGNOSTIC_FOR_DOMAIN",
+  "limitation_reduced": "The single pinned national_focus factory-efficiency container (PRC_bolshevik_urbanization_2, start-efficiency -0.05 in a completion_reward) is identified by exact id from the digest-checked source and joined to snapshot ENG.focus. Result: UNRESOLVED (snapshot 'completed' is the single value 'radar_focus'; completed-set completeness is not attested, so absence is not read as not-completed; in-progress is not promoted). Matrix domains_without_diagnostic is now only common/modifiers (A021).",
+  "evidence": "committed runs/20261208T021500Z_A020_national_focus_state.json from the pinned source and accepted snapshot; local pipeline through the matrix gives 332 instances: 6 ACTIVE, 208 INACTIVE, 118 UNRESOLVED (national_focus: 1 UNRESOLVED); synthetic regressions cover completed match, current, absent, missing id, digest mismatch, malformed/unattested snapshot",
+  "flagship_advisor_benefits": false,
+  "benchmark_results_changed": false,
+  "main_deficiencies_remaining": "118 matrix instances remain UNRESOLVED (country leaders 49, MIO 53, decisions 7, static modifiers 5, ideas 3, national focus 1); no condition/scope evaluation; the completed-focus set completeness is unproven so no focus can be classified INACTIVE. Primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED unchanged. Infrastructure dependency: closes the coverage-matrix domain gap for focuses ahead of A021."
+ },
+ "next_action": "Check this commit's exact-SHA CI (repository validation and source-contract v2 regression, which applies), then tasks[119] R010 (acceptance at later dates with researched technology) if time allows.",
+ "notes": "Diagnostics only; v1/v2/v3 schemas, accepted snapshot, frozen evidence and exact owners unchanged; no status field promoted; no after-state fitting. Queue cursor 118 -> 119.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZW1RFMXrrx5FE8javJw",
+  "scheduled_for": "2026-12-08T02:05:00Z",
+  "started_at": "2026-12-08T02:05:55Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-08/session_015GHZW1RFMXrrx5FE8javJw.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-08/session_015GHZW1RFMXrrx5FE8javJw.end.json"
+ }
+}

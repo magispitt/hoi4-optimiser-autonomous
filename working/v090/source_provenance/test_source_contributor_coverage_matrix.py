@@ -27,10 +27,12 @@ ROWS = [row("common/ideas", "idea_a", (MAX, GAIN)), row("common/ideas", "idea_b"
         row("common/technologies", "tech_a", (START,)), row("common/technologies", "tech_b", line=9),
         row("common/dynamic_modifiers", "dm"), row("common/bop", "bop"),
         row("common/decisions", "dec"), row("common/country_leader", "trait"),
+        row("common/national_focus", "focus_done", (START,)), row("common/national_focus", "focus_other", (START,), 7),
         row("common/modifiers", "static_mod", (GAIN,))]
 STATUS = {"idea_a": "ACTIVE_EXACT_ID_MATCH", "idea_b": "INACTIVE_EXACT_ID_ABSENT",
           "tech_a": "COMPLETED_EXACT_ID_MATCH", "tech_b": "NOT_COMPLETED_EXACT_ID_ABSENT",
           "dm": "NOT_APPLIED_EXACT_COUNTRY_AND_STATE_ABSENCE", "bop": "NOT_ACTIVE_FOR_ENG_EXACT_BOP_ABSENCE",
+          "focus_done": "COMPLETED_EXACT_ID_MATCH", "focus_other": "UNRESOLVED",
           "dec": "SERIALIZED_EXACT_ID_MATCH", "trait": "APPOINTED_ADVISOR_TRAIT_MATCH"}
 
 
@@ -84,7 +86,8 @@ def test_whitelisted_categories_and_fail_closed_flags():
     assert b["p"]["category"] == UNRESOLVED
     assert b["static_mod"]["category_reason"] == "NO_CONTRIBUTOR_DIAGNOSTIC_FOR_DOMAIN"
     assert out["domains_without_diagnostic"] == ["common/modifiers"]
-    assert out["category_counts"] == {ACTIVE: 2, INACTIVE: 4, UNRESOLVED: 5}
+    assert b["focus_done"]["category"] == ACTIVE and b["focus_other"]["category"] == UNRESOLVED
+    assert out["category_counts"] == {ACTIVE: 3, INACTIVE: 4, UNRESOLVED: 6}
     assert all(i["applicability"] == "UNRESOLVED" for i in out["instances"])
     assert out["all_required_contributors_resolved"] is False
     assert out["real_root_factory_efficiency_execution"] == "FAIL_CLOSED"
@@ -97,7 +100,7 @@ def test_component_matrix_counts_each_component():
     m = build_coverage_matrix(roles(), diags(), SNAP)["component_matrix"]
     assert m["cap"]["country_modifier_container"] == {ACTIVE: 1, INACTIVE: 4, UNRESOLVED: 2}
     assert m["gain"]["country_modifier_container"] == {ACTIVE: 1, INACTIVE: 0, UNRESOLVED: 1}
-    assert m["start"]["country_modifier_container"] == {ACTIVE: 1, INACTIVE: 0, UNRESOLVED: 0}
+    assert m["start"]["country_modifier_container"] == {ACTIVE: 2, INACTIVE: 0, UNRESOLVED: 1}
     assert m["gain"]["mio_line_scoped"][UNRESOLVED] == 1 and m["cap"]["mio_line_scoped"][UNRESOLVED] == 1
 
 

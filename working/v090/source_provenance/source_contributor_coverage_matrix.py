@@ -10,8 +10,8 @@ Instances:
   diagnostics (``production_factory_{max_efficiency,efficiency_gain,
   start_efficiency}_factor``), owned by exactly one diagnostic per source
   domain (ideas, technologies, dynamic modifiers, balance of power, decisions,
-  country-leader traits). Domains without a diagnostic (e.g.
-  ``common/modifiers``, ``common/national_focus``), and owned containers missing
+  country-leader traits, national focuses). Domains without a diagnostic (e.g.
+  ``common/modifiers``), and owned containers missing
   from their diagnostic, are UNRESOLVED;
 * every ENG MIO instance of the MIO identity join (line-scoped
   ``production_efficiency_{cap,gain}_factor``).
@@ -46,6 +46,9 @@ DOMAIN_OWNERS = {
                                  "presence_status", {"NOT_APPLIED_EXACT_COUNTRY_AND_STATE_ABSENCE": INACTIVE}),
     "common/bop": ("bop_presence", "NON_AUTHORITATIVE_BOP_PRESENCE", "presence_status",
                    {"NOT_ACTIVE_FOR_ENG_EXACT_BOP_ABSENCE": INACTIVE}),
+    # presence only: the single serialized 'completed' value is not a complete set, so no INACTIVE mapping
+    "common/national_focus": ("national_focus_state", "NON_AUTHORITATIVE_NATIONAL_FOCUS_STATE",
+                              "completion_status", {"COMPLETED_EXACT_ID_MATCH": ACTIVE}),
     # identity matches without resolved timing/activation stay UNRESOLVED
     "common/decisions": ("decision_identity", "NON_AUTHORITATIVE_DECISION_IDENTITY_JOIN", "identity_status", {}),
     "common/country_leader": ("leader_adviser_identity", "NON_AUTHORITATIVE_LEADER_ADVISER_IDENTITY_JOIN",
