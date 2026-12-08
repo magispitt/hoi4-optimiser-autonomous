@@ -1,0 +1,46 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-08T22:05:49Z",
+ "run_finished_at": "2026-12-08T22:31:00Z",
+ "starting_commit": "df1036761457303837c3009084999c43377115cf",
+ "precommit_head": "df1036761457303837c3009084999c43377115cf",
+ "topic": "R009: usefulness acceptance scenarios for naval recommendations (ship_designs), recorded verdicts, NOT READY wiring, CI job acceptance-ship; queue cursor 126 -> 127",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  ".github/workflows/approx-tools.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "tools/approx/README.md",
+  "tools/approx/acceptance.py",
+  "tools/approx/acceptance_results.json",
+  "tools/approx/tests/test_acceptance.py",
+  "tools/approx/tests/test_ci_workflow.py",
+  "runs/20261208T220549Z_r009_ship_acceptance.json"
+ ],
+ "tests": [
+  {"name": "pytest tools/approx/tests/test_acceptance.py tools/approx/tests/test_ci_workflow.py (36 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "pytest test_front_door, test_milestone_a, test_ship_designs (88 passed); python tools/validate_control_plane.py CONTROL_PLANE_OK", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "python -m tools.approx.acceptance --tool ship_designs for all six scenarios (recorded) and --check of ship_designs ENG 1939.9.1 against the record (exit 0, about 6.7 min alone)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "full approximation-tools workflow", "status": "NOT_RUN", "environment": "local Claude Code checkout (Python 3.13)"}
+ ],
+ "ci_observation": {
+  "checked_head": "df1036761457303837c3009084999c43377115cf",
+  "status": "PASS",
+  "details": "HOI4 repository validation success and HOI4 approximation tools success on the starting head df10367 (R008); source-contract v2 NOT_APPLICABLE."
+ },
+ "evidence_used": [
+  "pinned game files read-only (baseline/v089 HOI4 basic information.zip) via ship_designs, tech_at_date, design_techs unlock index and the certified Ship Designer v0.5 and Naval Combat Simulator v2.2 bridges"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI (new acceptance-ship jobs; record their measured job time; approximation tools takes about 35-45 minutes). Then queue cursor 127 (A023).",
+ "notes": "Capability: naval recommendations (ship_designs, combat objective) now have a usefulness acceptance suite and the front door shows ship_designs NOT READY. Limitation reduced: no acceptance coverage for ships. Directive check: R009 as specified is aligned (adds a test that can fail, no known defect preserved, no amendment). Findings (recorded, not hidden): (1) ROM, GER and ENG start technologies hold no naval hull, so scenarios research the unlock technologies of light and cruiser hulls and their engines, armor, batteries, secondaries and torpedoes (APPROXIMATED parameter); no hull completes by 1936.6.1 so all three 1936 scenarios are NO_CANDIDATE; (2) at 1939.9.1 destroyer PASS for all tags (recommended ship-4a834cb96c82ebc0 beats the naive top torpedo_attack design ship-b09d2d8bc91187f8 with held-out IC-damage balance +0.135 at 6 ships and +0.156 (ROM, GER) / +0.135 (ENG) at 24; mean ranking score +0.157 vs +0.026 for the naive top; +0.409 vs +0.290 against the held-out armor/speed opponent; dominated by none of 8); light cruiser PASS for ENG only (ship-0ace885d40f1153c, +0.099), NO_CANDIDATE for ROM and GER (designer reports no buildable CL design; cause not investigated); (3) ship_designs stays NOT READY because 1936 scenarios have no candidate. Held-out dimensions: fleet size (6 and 24 vs ranking 12) and a held-out opponent set (armor, speed); the kernel has no seed and the fleet-size balance is nearly scale-free (disclosed). Hulls not run (listed, not dropped): heavy_cruiser, battleship, carrier, submarine; no research targets defined and per-battle time not measured. Local time: destroyer about 300 s and light cruiser about 200 s per 1939.9.1 scenario with three in parallel; ENG 1939.9.1 --check alone 6.7 min. CI job time to be recorded from the first CI run. No threshold, seed or scenario was weakened. Flagship advisor not changed; benchmark results unchanged. Remaining deficiencies: heavy hulls and submarines have no acceptance coverage; ROM and GER light cruisers have no candidate; destroyer Pareto set is a generated prefix (300 limit) with 8 of 600 designs fought; one opposing family (own pool). Chain stops after this commit: the approximation-tools CI runs 35-45 minutes, beyond the remaining run window.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "fallback-20261208T220549Z",
+  "scheduled_for": "2026-12-08T22:05:00Z",
+  "started_at": "2026-12-08T22:05:49Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-08/fallback-20261208T220549Z.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-08/fallback-20261208T220549Z.end.json"
+ }
+}

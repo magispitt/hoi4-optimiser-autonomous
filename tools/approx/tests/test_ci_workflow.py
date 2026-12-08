@@ -147,10 +147,11 @@ def test_every_original_step_and_command_is_kept():
 
 def test_aggregate_job_requires_all_jobs_and_no_step_is_conditional():
     final = job("approx-tools")
-    assert "needs: [tests, smoke, smoke-b, smoke-c, acceptance, acceptance-tank, acceptance-air]" in final and "if: always()" in final
+    assert "needs: [tests, smoke, smoke-b, smoke-c, acceptance, acceptance-tank, acceptance-air, acceptance-ship]" in final and "if: always()" in final
     assert 'needs.acceptance.result }}" = "success"' in final
     assert 'needs.acceptance-tank.result }}" = "success"' in final
     assert 'needs.acceptance-air.result }}" = "success"' in final
+    assert 'needs.acceptance-ship.result }}" = "success"' in final
     assert 'needs.tests.result }}" = "success"' in final
     for smoke_job in ("smoke", "smoke-b", "smoke-c"):
         assert f'needs.{smoke_job}.result }}}}" = "success"' in final

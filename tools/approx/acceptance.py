@@ -36,9 +36,11 @@ SCHEMA = "land_acceptance/1"
 TOOLS_UNDER_TEST = ("division_designs", "land_force_design")
 TANK_TOOL = "tank_designs"  # R007: tank recommendations (own dates, roles and bounds; recorded beside the land scenarios)
 AIR_TOOL = "air_designs"  # R008: air recommendations (own missions, budgets and bounds; recorded beside the land scenarios)
-ALL_TOOLS = TOOLS_UNDER_TEST + (TANK_TOOL, AIR_TOOL)
+SHIP_TOOL = "ship_designs"  # R009: naval recommendations (own hulls, fleet budgets and bounds; recorded beside the others)
+ALL_TOOLS = TOOLS_UNDER_TEST + (TANK_TOOL, AIR_TOOL, SHIP_TOOL)
 TANK_DATES = ("1936.6.1", "1939.9.1")
 AIR_DATES = TANK_DATES
+SHIP_DATES = TANK_DATES
 TANK_ROLES = ("light", "medium", "heavy", "super_heavy", "modern", "land_cruiser")  # chassis classes of tank_designs
 NO_CANDIDATE = "NO_CANDIDATE"
 # R007: without research targets no tank chassis is available from the start technologies (ROM, GER, ENG hold none),
@@ -57,6 +59,19 @@ UNRESOLVED = "UNRESOLVED"
 AIR_RESEARCH_EQUIPMENT = ("small_plane_airframe_0", "small_plane_airframe_1", "large_plane_airframe_0",
                           "fighter_equipment_0", "fighter_equipment_1", "heavy_fighter_equipment_1")
 AIR_RESEARCH_MODULES = ("engine_1_1x", "light_mg_2x", "aircraft_cannon_1_1x", "radio_navigation_1")
+# R009: hulls judged (those whose combat ranking fits the CI time budget). The other hulls of ``ship_designs.HULLS`` are
+# listed in SHIP_BOUNDS["hulls_not_run"], never silently dropped.
+SHIP_HULLS = ("destroyer", "light_cruiser")
+SHIP_HULLS_NOT_RUN = ("heavy_cruiser", "battleship", "carrier", "submarine")
+# R009: the start technologies of ROM, GER and ENG hold no naval hull, so (like the tank and air scenarios) every ship
+# scenario researches the unlock technologies of these parts (a chosen gameplay parameter, APPROXIMATED; the technology
+# ids come from the pinned files' unlock index; only those completed by the date under tech_at_date's default plan are held)
+SHIP_RESEARCH_EQUIPMENT = ("ship_hull_light_1", "ship_hull_light_2", "ship_hull_cruiser_1", "ship_hull_cruiser_2")
+SHIP_RESEARCH_MODULES = ("light_ship_engine_1", "light_ship_engine_2", "cruiser_ship_engine_1", "cruiser_ship_engine_2",
+                         "ship_armor_cruiser_1", "ship_armor_cruiser_2", "ship_light_battery_1", "ship_light_battery_2",
+                         "ship_light_medium_battery_1", "ship_light_medium_battery_2", "ship_medium_battery_1",
+                         "ship_medium_battery_2", "ship_secondaries_1", "ship_secondaries_2", "ship_torpedo_1",
+                         "ship_torpedo_2")
 TAGS = ("ROM", "GER", "ENG")
 RESEARCH = "+research"
 DATES = ("1936.6.1", "1939.9.1", "1939.9.1" + RESEARCH)
@@ -90,6 +105,18 @@ AIR_BOUNDS = {"design_limit": 300, "missions": list(AIR_MISSIONS), "combat_missi
               "reference_set": "per-stat best of the own design pool (air_naval_combat.AIR_REFERENCE_STATS)",
               "holdout_reference_stats": list(AIR_HOLDOUT_REFERENCE_STATS),
               "research_equipment": list(AIR_RESEARCH_EQUIPMENT), "research_modules": list(AIR_RESEARCH_MODULES)}
+# R009 bounds of the ship scenarios. The certified naval kernel is an expected-value model (no random seed), so the
+# held-out dimensions are the fleet size (ships of the most expensive design per side; the ranking uses
+# ``anc.NAVAL_SHIPS``) and an opposing reference set built from stats the ranking never used.
+SHIP_HOLDOUT_SHIPS = (6, 24)
+SHIP_HOLDOUT_REFERENCE_STATS = ("armor", "speed")  # stats the ranking's reference set (anc.NAVAL_REFERENCE_STATS) never used
+SHIP_BOUNDS = {"design_limit": 300, "combat_candidates": 8, "hulls": list(SHIP_HULLS),
+               "hulls_not_run": list(SHIP_HULLS_NOT_RUN), "max_hulls": 2, "rank_ships": 12,
+               "holdout_ships": list(SHIP_HOLDOUT_SHIPS), "duration_hours": 72,
+               "simulator": "Naval Combat Simulator v2.2 expected-value workbook timeline (deterministic; no seed)",
+               "reference_set": "per-stat best of the own design pool (air_naval_combat.NAVAL_REFERENCE_STATS)",
+               "holdout_reference_stats": list(SHIP_HOLDOUT_REFERENCE_STATS),
+               "research_equipment": list(SHIP_RESEARCH_EQUIPMENT), "research_modules": list(SHIP_RESEARCH_MODULES)}
 NAIVE = "soft_attack_per_ic"
 EPS = 1e-9
 
@@ -132,12 +159,21 @@ def air_research_targets(zf):
     return sorted(dict.fromkeys(out))
 
 
+def ship_research_targets(zf):
+    """Unlock technologies of ``SHIP_RESEARCH_EQUIPMENT`` and ``SHIP_RESEARCH_MODULES`` (APPROXIMATED design-driven targets)."""
+    from tools.approx import design_techs as dt
+    index = dt.unlock_index(zf)
+    out = [e["technology"] for part in SHIP_RESEARCH_EQUIPMENT for e in index["equipment"].get(part, [])]
+    out += [e["technology"] for part in SHIP_RESEARCH_MODULES for e in index["module"].get(part, [])]
+    return sorted(dict.fromkeys(out))
+
+
 def scenario_key(tool, tag, date):
     return f"{tool}:{tag}:{date}"
 
 
 def tool_dates(tool):
-    return TANK_DATES if tool in (TANK_TOOL, AIR_TOOL) else DATES
+    return TANK_DATES if tool in (TANK_TOOL, AIR_TOOL, SHIP_TOOL) else DATES
 
 
 def all_keys():
@@ -332,7 +368,81 @@ def run_air_scenario(zf, tag, date):
             "roles": roles}
 
 
+def run_ship_scenario(zf, tag, date):
+    """R009: per hull (destroyer, light cruiser), the combat-recommended design (top of ``ship_designs --objective
+    combat``) against the naive top single-stat design (``torpedo_attack`` / ``light_attack`` of the hull default) at equal
+    IC, fought at held-out fleet sizes, plus non-domination over every simulated candidate at the ranking and held-out
+    fleet sizes and against a held-out opposing set. Hull-level result; hulls not run are listed in the bounds."""
+    import time
+    from tools.approx import air_naval_combat as anc
+    from tools.approx import naval_matchup as nm
+    from tools.approx import ship_designs as sd
+    from tools.approx.designer_bridge import load_designer
+    from tools.approx.tech_at_date import build_report as tech_report
+    targets = ship_research_targets(zf)
+    techs = list(tech_report(zf, tag, date, targets)["technologies"]["value"])
+    sim, _ = nm._sim()
+    ship, _ = load_designer("ship")
+    roles, ref_by_hull = {}, {}
+    for hull in SHIP_HULLS:
+        started = time.monotonic()
+        sec = sd.designs_for(hull, techs, sd.DEFAULT_DLCS, None, anc.ALL, SHIP_BOUNDS["design_limit"],
+                             SHIP_BOUNDS["max_hulls"], keep_stat_result=True)
+        pool = sec["designs"]
+        ranked, info, _rej = anc.naval_combat_rank(pool, pool, sd.HULLS[hull][2], SHIP_BOUNDS["combat_candidates"])
+        if not ranked:
+            roles[hull] = {"verdict": NO_CANDIDATE, "reason": "no ship design could be fought at this date (no "
+                           "substitute is used)", "designer_notes": [u["value"] for u in sec["unresolved"]],
+                           "measured_seconds": round(time.monotonic() - started, 1)}
+            continue
+        items, _ = anc._naval_items(ship, sim, pool, "mine")
+        by_id = {x["id"]: x for x in items}
+        c = info["value"]
+        refs = [o["design_id"] for o in c["reference_set"]]
+        top_id, naive_id = ranked[0]["design_id"], c["naive_top"]["design_id"]
+        cand_ids = [r["design_id"] for r in ranked]
+        missing = [i for i in [*refs, naive_id, top_id] if i not in by_id]
+        if missing or naive_id not in cand_ids:
+            roles[hull] = {"verdict": UNRESOLVED, "reason": f"designs {missing or [naive_id]} could not be fought again "
+                           "for the held-out check (not ranked or not adaptable); not judged"}
+            continue
+        ref_by_hull[hull] = refs
+        opponents = [by_id[i] for i in refs]
+        hold_idx = anc.reference_indices(items, SHIP_HOLDOUT_REFERENCE_STATS, lambda x, st: getattr(x["sim"], st))
+        hold = [items[i] for i in hold_idx]
+        top_cost = max(by_id[i]["ic"] for i in cand_ids + refs)
+        budgets = {"rank": c["budget_ic_per_side"], **{f"ships_{n}": n * top_cost for n in SHIP_HOLDOUT_SHIPS}}
+        scores = {}
+        for i in cand_ids:
+            row = {f"score_{k}": anc.mean_score([anc.naval_duel(sim, by_id[i]["sim"], o["sim"], b) for o in opponents])
+                   for k, b in budgets.items()}
+            row["score_holdout_opponents"] = (anc.mean_score([anc.naval_duel(sim, by_id[i]["sim"], o["sim"], budgets["rank"])
+                                                              for o in hold]) if hold else None)
+            scores[i] = row
+        parts = tuple(p for p in scores[top_id] if scores[top_id][p] is not None)
+        dom = dominators(top_id, scores, parts) if parts else []
+        head = None
+        if top_id != naive_id:
+            head = {f"balance_ships_{n}": anc.naval_duel(sim, by_id[top_id]["sim"], by_id[naive_id]["sim"], budgets[f"ships_{n}"])
+                    for n in SHIP_HOLDOUT_SHIPS}
+        head_ok = top_id == naive_id or all(v is not None and v >= -EPS for v in head.values())
+        roles[hull] = {"verdict": "PASS" if head_ok and not dom else "FAIL", "recommended": top_id, "naive": naive_id,
+                       "head_to_head": "SAME_TEMPLATE" if top_id == naive_id else ("PASS" if head_ok else "FAIL"),
+                       "head_to_head_result": head, "non_domination": "FAIL" if dom else "PASS", "dominated_by": dom,
+                       "recommended_holdout": scores[top_id], "candidates": len(scores), "naive_scores": scores[naive_id],
+                       "reference_set": refs, "holdout_reference_set": [o["id"] for o in hold],
+                       "pareto_size": c["pareto_size"], "budgets_ic_per_side": budgets,
+                       "measured_seconds": round(time.monotonic() - started, 1)}
+    return {"verdict": scenario_verdict(roles),
+            "technologies": {**tech_set_summary(techs), "research_targets": targets,
+                             "research_targets_tag": "APPROXIMATED"},
+            "opponents": next(iter(ref_by_hull.values()), []),
+            "opponents_by_role": {h: ref_by_hull.get(h, []) for h in roles}, "roles": roles}
+
+
 def run_scenario(zf, tool, tag, label, land=None, cache=None):
+    if tool == SHIP_TOOL:
+        return run_ship_scenario(zf, tag, label)
     if tool == AIR_TOOL:
         return run_air_scenario(zf, tag, label)
     if tool == TANK_TOOL:
@@ -398,8 +508,10 @@ def load_results(path=RESULTS):
         if data["schema"] != SCHEMA or data["bounds"] != BOUNDS:
             return {}
         tank_ok, air_ok = data.get("tank_bounds") == TANK_BOUNDS, data.get("air_bounds") == AIR_BOUNDS
+        ship_ok = data.get("ship_bounds") == SHIP_BOUNDS
         return {k: v for k, v in data["scenarios"].items()
-                if (tank_ok or not k.startswith(TANK_TOOL + ":")) and (air_ok or not k.startswith(AIR_TOOL + ":"))}
+                if (tank_ok or not k.startswith(TANK_TOOL + ":")) and (air_ok or not k.startswith(AIR_TOOL + ":"))
+                and (ship_ok or not k.startswith(SHIP_TOOL + ":"))}
     except (OSError, ValueError, KeyError, TypeError):
         return {}
 
@@ -437,7 +549,13 @@ def agreement(recorded, got):
 
 
 def describe(key, res):
-    if key.startswith(AIR_TOOL + ":"):
+    if key.startswith(SHIP_TOOL + ":"):
+        lines = [f"{res['verdict']} {key} (expected-value kernel, no seed; ranking fleet {SHIP_BOUNDS['rank_ships']} ships of "
+                 f"the dearest design, held-out fleets {list(SHIP_HOLDOUT_SHIPS)} ships; {SHIP_BOUNDS['duration_hours']} h; "
+                 f"reference sets {res.get('opponents_by_role')}; hulls not run {list(SHIP_HULLS_NOT_RUN)}; "
+                 f"technologies {res['technologies']['count']} sha256 {res['technologies']['sha256'][:12]}, "
+                 f"{len(res['technologies']['research_targets'])} research targets)"]
+    elif key.startswith(AIR_TOOL + ":"):
         lines = [f"{res['verdict']} {key} (expected-value kernel, no seed; ranking budget {AIR_RANK_BUDGET_IC:.0f} IC, "
                  f"held-out budgets {list(AIR_HOLDOUT_BUDGETS_IC)} IC per side; reference sets {res.get('opponents_by_role')}; "
                  f"technologies {res['technologies']['count']} sha256 {res['technologies']['sha256'][:12]}, "
@@ -452,7 +570,7 @@ def describe(key, res):
             lines.append(f"  {role}: {r['verdict']} ({r['reason']})")
             continue
         head = r["head_to_head_result"]
-        if head and "mean_exchange" not in head:  # R008 air: IC-damage balance per held-out budget
+        if head and "mean_exchange" not in head:  # R008 air / R009 ship: IC-damage balance per held-out budget
             shown = " " + " ".join(f"{k}={v:.3f}" if v is not None else f"{k}=None" for k, v in head.items())
         else:
             shown = f" exchange={head['mean_exchange']:.3f} win={head['mean_win_rate']:.3f}" if head else ""
@@ -466,6 +584,7 @@ def _write(path, scenarios):
     Path(path).write_text(json.dumps({"schema": SCHEMA, "classification": "PLANNING_APPROXIMATION",
                                       "exactness_evidence": False, "bounds": BOUNDS,
                                       "tank_bounds": TANK_BOUNDS, "air_bounds": AIR_BOUNDS,
+                                      "ship_bounds": SHIP_BOUNDS,
                                       "scenarios": dict(sorted(scenarios.items()))}, indent=1) + "\n",
                           encoding="utf-8")
 

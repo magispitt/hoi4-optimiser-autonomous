@@ -80,6 +80,57 @@
    "radio_navigation_1"
   ]
  },
+ "ship_bounds": {
+  "design_limit": 300,
+  "combat_candidates": 8,
+  "hulls": [
+   "destroyer",
+   "light_cruiser"
+  ],
+  "hulls_not_run": [
+   "heavy_cruiser",
+   "battleship",
+   "carrier",
+   "submarine"
+  ],
+  "max_hulls": 2,
+  "rank_ships": 12,
+  "holdout_ships": [
+   6,
+   24
+  ],
+  "duration_hours": 72,
+  "simulator": "Naval Combat Simulator v2.2 expected-value workbook timeline (deterministic; no seed)",
+  "reference_set": "per-stat best of the own design pool (air_naval_combat.NAVAL_REFERENCE_STATS)",
+  "holdout_reference_stats": [
+   "armor",
+   "speed"
+  ],
+  "research_equipment": [
+   "ship_hull_light_1",
+   "ship_hull_light_2",
+   "ship_hull_cruiser_1",
+   "ship_hull_cruiser_2"
+  ],
+  "research_modules": [
+   "light_ship_engine_1",
+   "light_ship_engine_2",
+   "cruiser_ship_engine_1",
+   "cruiser_ship_engine_2",
+   "ship_armor_cruiser_1",
+   "ship_armor_cruiser_2",
+   "ship_light_battery_1",
+   "ship_light_battery_2",
+   "ship_light_medium_battery_1",
+   "ship_light_medium_battery_2",
+   "ship_medium_battery_1",
+   "ship_medium_battery_2",
+   "ship_secondaries_1",
+   "ship_secondaries_2",
+   "ship_torpedo_1",
+   "ship_torpedo_2"
+  ]
+ },
  "scenarios": {
   "air_designs:ENG:1936.6.1": {
    "verdict": "UNRESOLVED",
@@ -1669,6 +1720,420 @@
       "mean_exchange": 0.5051529512324441
      },
      "candidates": 12
+    }
+   }
+  },
+  "ship_designs:ENG:1936.6.1": {
+   "verdict": "NO_CANDIDATE",
+   "technologies": {
+    "count": 14,
+    "sha256": "4ba1d1743beaf298af5014f462f62496dc0d1ab507dca9ee61d2c44855f287f8",
+    "research_targets": [
+     "basic_battery",
+     "basic_cruiser_armor_scheme",
+     "basic_heavy_battery",
+     "basic_light_battery",
+     "basic_ship_hull_cruiser",
+     "basic_ship_hull_light",
+     "basic_torpedo",
+     "early_ship_hull_cruiser",
+     "early_ship_hull_light",
+     "improved_ship_torpedo_launcher"
+    ],
+    "research_targets_tag": "APPROXIMATED"
+   },
+   "opponents": [],
+   "opponents_by_role": {
+    "destroyer": [],
+    "light_cruiser": []
+   },
+   "roles": {
+    "destroyer": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no ship design could be fought at this date (no substitute is used)",
+     "designer_notes": [
+      "no ship_hull_light hull unlocked by this technology set"
+     ],
+     "measured_seconds": 0.1
+    },
+    "light_cruiser": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no ship design could be fought at this date (no substitute is used)",
+     "designer_notes": [
+      "no ship_hull_cruiser hull unlocked by this technology set"
+     ],
+     "measured_seconds": 0.0
+    }
+   }
+  },
+  "ship_designs:ENG:1939.9.1": {
+   "verdict": "PASS",
+   "technologies": {
+    "count": 24,
+    "sha256": "956011fb897348f0560518b6dc8e64558c38c49af99cb45c1243aeb40025038c",
+    "research_targets": [
+     "basic_battery",
+     "basic_cruiser_armor_scheme",
+     "basic_heavy_battery",
+     "basic_light_battery",
+     "basic_ship_hull_cruiser",
+     "basic_ship_hull_light",
+     "basic_torpedo",
+     "early_ship_hull_cruiser",
+     "early_ship_hull_light",
+     "improved_ship_torpedo_launcher"
+    ],
+    "research_targets_tag": "APPROXIMATED"
+   },
+   "opponents": [
+    "ship-b09d2d8bc91187f8",
+    "ship-4a834cb96c82ebc0",
+    "ship-84f3bf6e5dbfea49"
+   ],
+   "opponents_by_role": {
+    "destroyer": [
+     "ship-b09d2d8bc91187f8",
+     "ship-4a834cb96c82ebc0",
+     "ship-84f3bf6e5dbfea49"
+    ],
+    "light_cruiser": [
+     "ship-5165c8cead9a4edf",
+     "ship-ba66d7eafbd0f9a1",
+     "ship-a45e18c411117d8b"
+    ]
+   },
+   "roles": {
+    "destroyer": {
+     "verdict": "PASS",
+     "recommended": "ship-4a834cb96c82ebc0",
+     "naive": "ship-b09d2d8bc91187f8",
+     "head_to_head": "PASS",
+     "head_to_head_result": {
+      "balance_ships_6": 0.1346601322390816,
+      "balance_ships_24": 0.13466013223908452
+     },
+     "non_domination": "PASS",
+     "dominated_by": [],
+     "recommended_holdout": {
+      "score_rank": 0.15653074921603694,
+      "score_ships_6": 0.15653074921603694,
+      "score_ships_24": 0.1619108409059641,
+      "score_holdout_opponents": 0.4089195450708931
+     },
+     "candidates": 8,
+     "naive_scores": {
+      "score_rank": 0.025915304607485756,
+      "score_ships_6": 0.025915304607485756,
+      "score_ships_24": 0.031889062203451106,
+      "score_holdout_opponents": 0.2904602076748487
+     },
+     "reference_set": [
+      "ship-b09d2d8bc91187f8",
+      "ship-4a834cb96c82ebc0",
+      "ship-84f3bf6e5dbfea49"
+     ],
+     "holdout_reference_set": [
+      "ship-041b34a2f4d48839"
+     ],
+     "pareto_size": 600,
+     "budgets_ic_per_side": {
+      "rank": 12015.0,
+      "ships_6": 6007.5,
+      "ships_24": 24030.0
+     },
+     "measured_seconds": 303.9
+    },
+    "light_cruiser": {
+     "verdict": "PASS",
+     "recommended": "ship-0ace885d40f1153c",
+     "naive": "ship-ba66d7eafbd0f9a1",
+     "head_to_head": "PASS",
+     "head_to_head_result": {
+      "balance_ships_6": 0.0990399354803085,
+      "balance_ships_24": 0.0990399354803085
+     },
+     "non_domination": "PASS",
+     "dominated_by": [],
+     "recommended_holdout": {
+      "score_rank": 0.3523566826776338,
+      "score_ships_6": 0.36025724563518446,
+      "score_ships_24": 0.3485019452008089,
+      "score_holdout_opponents": 0.7996298294723562
+     },
+     "candidates": 8,
+     "naive_scores": {
+      "score_rank": 0.27791348470464805,
+      "score_ships_6": 0.28673698403575326,
+      "score_ships_24": 0.2736231178132316,
+      "score_holdout_opponents": 0.7707835647171709
+     },
+     "reference_set": [
+      "ship-5165c8cead9a4edf",
+      "ship-ba66d7eafbd0f9a1",
+      "ship-a45e18c411117d8b"
+     ],
+     "holdout_reference_set": [
+      "ship-a06fd3dc4347199c"
+     ],
+     "pareto_size": 546,
+     "budgets_ic_per_side": {
+      "rank": 37125.0,
+      "ships_6": 18562.5,
+      "ships_24": 74250.0
+     },
+     "measured_seconds": 198.6
+    }
+   }
+  },
+  "ship_designs:GER:1936.6.1": {
+   "verdict": "NO_CANDIDATE",
+   "technologies": {
+    "count": 14,
+    "sha256": "09a4992f45864e20b4a5a7173f228617f65ca4edf3dc04f9d0d7f103f56d4da0",
+    "research_targets": [
+     "basic_battery",
+     "basic_cruiser_armor_scheme",
+     "basic_heavy_battery",
+     "basic_light_battery",
+     "basic_ship_hull_cruiser",
+     "basic_ship_hull_light",
+     "basic_torpedo",
+     "early_ship_hull_cruiser",
+     "early_ship_hull_light",
+     "improved_ship_torpedo_launcher"
+    ],
+    "research_targets_tag": "APPROXIMATED"
+   },
+   "opponents": [],
+   "opponents_by_role": {
+    "destroyer": [],
+    "light_cruiser": []
+   },
+   "roles": {
+    "destroyer": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no ship design could be fought at this date (no substitute is used)",
+     "designer_notes": [
+      "no ship_hull_light hull unlocked by this technology set"
+     ],
+     "measured_seconds": 0.1
+    },
+    "light_cruiser": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no ship design could be fought at this date (no substitute is used)",
+     "designer_notes": [
+      "no ship_hull_cruiser hull unlocked by this technology set"
+     ],
+     "measured_seconds": 0.0
+    }
+   }
+  },
+  "ship_designs:GER:1939.9.1": {
+   "verdict": "PASS",
+   "technologies": {
+    "count": 24,
+    "sha256": "c9c4fb3b4aa009b37423abc03e028a5b1524177dede10040c7dba6efc7dc47f2",
+    "research_targets": [
+     "basic_battery",
+     "basic_cruiser_armor_scheme",
+     "basic_heavy_battery",
+     "basic_light_battery",
+     "basic_ship_hull_cruiser",
+     "basic_ship_hull_light",
+     "basic_torpedo",
+     "early_ship_hull_cruiser",
+     "early_ship_hull_light",
+     "improved_ship_torpedo_launcher"
+    ],
+    "research_targets_tag": "APPROXIMATED"
+   },
+   "opponents": [
+    "ship-b09d2d8bc91187f8",
+    "ship-4a834cb96c82ebc0",
+    "ship-84f3bf6e5dbfea49"
+   ],
+   "opponents_by_role": {
+    "destroyer": [
+     "ship-b09d2d8bc91187f8",
+     "ship-4a834cb96c82ebc0",
+     "ship-84f3bf6e5dbfea49"
+    ],
+    "light_cruiser": []
+   },
+   "roles": {
+    "destroyer": {
+     "verdict": "PASS",
+     "recommended": "ship-4a834cb96c82ebc0",
+     "naive": "ship-b09d2d8bc91187f8",
+     "head_to_head": "PASS",
+     "head_to_head_result": {
+      "balance_ships_6": 0.1346601322390816,
+      "balance_ships_24": 0.1559245680774099
+     },
+     "non_domination": "PASS",
+     "dominated_by": [],
+     "recommended_holdout": {
+      "score_rank": 0.18142489079313387,
+      "score_ships_6": 0.15653074921603694,
+      "score_ships_24": 0.1705578118389932,
+      "score_holdout_opponents": 0.4209215143929161
+     },
+     "candidates": 8,
+     "naive_scores": {
+      "score_rank": 0.011572654665756419,
+      "score_ships_6": 0.025915304607485756,
+      "score_ships_24": 0.02078725016038302,
+      "score_holdout_opponents": 0.2716688352984446
+     },
+     "reference_set": [
+      "ship-b09d2d8bc91187f8",
+      "ship-4a834cb96c82ebc0",
+      "ship-84f3bf6e5dbfea49"
+     ],
+     "holdout_reference_set": [
+      "ship-041b34a2f4d48839"
+     ],
+     "pareto_size": 600,
+     "budgets_ic_per_side": {
+      "rank": 12285.0,
+      "ships_6": 6142.5,
+      "ships_24": 24570.0
+     },
+     "measured_seconds": 302.7
+    },
+    "light_cruiser": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no ship design could be fought at this date (no substitute is used)",
+     "designer_notes": [
+      "no buildable CL design for this technology/DLC set"
+     ],
+     "measured_seconds": 1.9
+    }
+   }
+  },
+  "ship_designs:ROM:1936.6.1": {
+   "verdict": "NO_CANDIDATE",
+   "technologies": {
+    "count": 10,
+    "sha256": "994f4e328b1395dfe7b95852004aeb013c764d92b5821bb233193b5e46cfa1c7",
+    "research_targets": [
+     "basic_battery",
+     "basic_cruiser_armor_scheme",
+     "basic_heavy_battery",
+     "basic_light_battery",
+     "basic_ship_hull_cruiser",
+     "basic_ship_hull_light",
+     "basic_torpedo",
+     "early_ship_hull_cruiser",
+     "early_ship_hull_light",
+     "improved_ship_torpedo_launcher"
+    ],
+    "research_targets_tag": "APPROXIMATED"
+   },
+   "opponents": [],
+   "opponents_by_role": {
+    "destroyer": [],
+    "light_cruiser": []
+   },
+   "roles": {
+    "destroyer": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no ship design could be fought at this date (no substitute is used)",
+     "designer_notes": [
+      "no ship_hull_light hull unlocked by this technology set"
+     ],
+     "measured_seconds": 0.1
+    },
+    "light_cruiser": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no ship design could be fought at this date (no substitute is used)",
+     "designer_notes": [
+      "no ship_hull_cruiser hull unlocked by this technology set"
+     ],
+     "measured_seconds": 0.0
+    }
+   }
+  },
+  "ship_designs:ROM:1939.9.1": {
+   "verdict": "PASS",
+   "technologies": {
+    "count": 20,
+    "sha256": "59d7d1577611ae1c3b984cf9ae8a441e2192d77843b34be9e6a355e93365af88",
+    "research_targets": [
+     "basic_battery",
+     "basic_cruiser_armor_scheme",
+     "basic_heavy_battery",
+     "basic_light_battery",
+     "basic_ship_hull_cruiser",
+     "basic_ship_hull_light",
+     "basic_torpedo",
+     "early_ship_hull_cruiser",
+     "early_ship_hull_light",
+     "improved_ship_torpedo_launcher"
+    ],
+    "research_targets_tag": "APPROXIMATED"
+   },
+   "opponents": [
+    "ship-b09d2d8bc91187f8",
+    "ship-4a834cb96c82ebc0",
+    "ship-84f3bf6e5dbfea49"
+   ],
+   "opponents_by_role": {
+    "destroyer": [
+     "ship-b09d2d8bc91187f8",
+     "ship-4a834cb96c82ebc0",
+     "ship-84f3bf6e5dbfea49"
+    ],
+    "light_cruiser": []
+   },
+   "roles": {
+    "destroyer": {
+     "verdict": "PASS",
+     "recommended": "ship-4a834cb96c82ebc0",
+     "naive": "ship-b09d2d8bc91187f8",
+     "head_to_head": "PASS",
+     "head_to_head_result": {
+      "balance_ships_6": 0.1346601322390816,
+      "balance_ships_24": 0.1559245680774099
+     },
+     "non_domination": "PASS",
+     "dominated_by": [],
+     "recommended_holdout": {
+      "score_rank": 0.18142489079313387,
+      "score_ships_6": 0.15653074921603694,
+      "score_ships_24": 0.1705578118389932,
+      "score_holdout_opponents": 0.4209215143929161
+     },
+     "candidates": 8,
+     "naive_scores": {
+      "score_rank": 0.011572654665756419,
+      "score_ships_6": 0.025915304607485756,
+      "score_ships_24": 0.02078725016038302,
+      "score_holdout_opponents": 0.2716688352984446
+     },
+     "reference_set": [
+      "ship-b09d2d8bc91187f8",
+      "ship-4a834cb96c82ebc0",
+      "ship-84f3bf6e5dbfea49"
+     ],
+     "holdout_reference_set": [
+      "ship-041b34a2f4d48839"
+     ],
+     "pareto_size": 600,
+     "budgets_ic_per_side": {
+      "rank": 12285.0,
+      "ships_6": 6142.5,
+      "ships_24": 24570.0
+     },
+     "measured_seconds": 304.7
+    },
+    "light_cruiser": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no ship design could be fought at this date (no substitute is used)",
+     "designer_notes": [
+      "no buildable CL design for this technology/DLC set"
+     ],
+     "measured_seconds": 1.2
     }
    }
   },

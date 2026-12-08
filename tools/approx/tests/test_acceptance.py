@@ -36,12 +36,14 @@ def test_holdout_seed_differs_from_ranking_seed():
 
 def test_record_covers_every_scenario_with_current_bounds():
     results = acc.load_results()
-    assert sorted(results) == sorted(acc.all_keys()) and len(results) == 30
+    assert sorted(results) == sorted(acc.all_keys()) and len(results) == 36
     for key, res in results.items():
         if key.startswith(acc.TANK_TOOL + ":"):
             assert res["verdict"] == acc.scenario_verdict(res["roles"]), key
         elif key.startswith(acc.AIR_TOOL + ":"):
             assert res["verdict"] == acc.air_scenario_verdict(res["roles"]), key
+        elif key.startswith(acc.SHIP_TOOL + ":"):
+            assert res["verdict"] == acc.scenario_verdict(res["roles"]), key
         else:
             assert res["verdict"] == ("PASS" if all(r["verdict"] == "PASS" for r in res["roles"].values()) else "FAIL")
 
@@ -51,26 +53,28 @@ def test_readiness_reports_failures_missing_scenarios_and_bad_records(tmp_path):
     passing = {k: {"verdict": "PASS", "roles": {}} for k in acc.all_keys()}
     acc._write(path, passing)
     assert acc.readiness(path) == {"division_designs": [], "land_force_design": [], "tank_designs": [],
-                                   "air_designs": []}
+                                   "air_designs": [], "ship_designs": []}
     passing["division_designs:ROM:1936.6.1"] = {"verdict": "FAIL", "roles": {}}
     del passing["land_force_design:GER:1939.9.1"]
     acc._write(path, passing)
     assert acc.readiness(path) == {"division_designs": ["ROM:1936.6.1 FAIL"],
                                    "land_force_design": ["GER:1939.9.1 NOT_RUN"], "tank_designs": [],
-                                   "air_designs": []}
+                                   "air_designs": [], "ship_designs": []}
     data = json.loads(path.read_text())
     data["bounds"] = {}
     path.write_text(json.dumps(data))
     assert {t: len(bad) for t, bad in acc.readiness(path).items()} == {"division_designs": 9, "land_force_design": 9,
                                                                         "tank_designs": 6,
-                                                                        "air_designs": 6}
+                                                                        "air_designs": 6, "ship_designs": 6}
     assert {t: len(bad) for t, bad in acc.readiness(tmp_path / "missing.json").items()} == {
-        "division_designs": 9, "land_force_design": 9, "tank_designs": 6, "air_designs": 6}
+        "division_designs": 9, "land_force_design": 9, "tank_designs": 6, "air_designs": 6,
+        "ship_designs": 6}
 
 
 def test_front_door_marks_not_ready(monkeypatch):
     monkeypatch.setattr(acc, "readiness", lambda: {"division_designs": ["ROM:1936.6.1 FAIL"],
-                                                    "land_force_design": [], "tank_designs": [], "air_designs": []})
+                                                    "land_force_design": [], "tank_designs": [], "air_designs": [],
+                                                    "ship_designs": []})
     monkeypatch.setattr(ma, "flagship_not_ready", lambda: [])  # M004: the flagship gate is tested in test_milestone_a
     lines = {line.split()[0]: line for line in door.list_text().splitlines()[1:-1]}
     assert "NOT READY (acceptance: ROM:1936.6.1 FAIL)" in lines["division_designs"]
@@ -104,6 +108,11 @@ def test_workflow_runs_every_scenario():
     assert f"tag: [{', '.join(acc.TAGS)}]" in air
     assert "date: [" + ", ".join(f'"{d}"' for d in acc.AIR_DATES) + "]" in air
     assert "--tool air_designs --tag ${{ matrix.tag }} --date ${{ matrix.date }} --check" in air
+    # R009: the ship scenarios have their own job and dates
+    ship = workflow.split("  acceptance-ship:")[1].split("\n  approx-tools:")[0]
+    assert f"tag: [{', '.join(acc.TAGS)}]" in ship
+    assert "date: [" + ", ".join(f'"{d}"' for d in acc.SHIP_DATES) + "]" in ship
+    assert "--tool ship_designs --tag ${{ matrix.tag }} --date ${{ matrix.date }} --check" in ship
 
 
 def test_date_labels_and_tech_set_disclosure():
@@ -116,7 +125,7 @@ def test_every_record_discloses_its_technology_set_and_research_adds_to_start_se
     results = acc.load_results()
     for key, res in results.items():
         assert res["technologies"]["count"] > 0 and len(res["technologies"]["sha256"]) == 64, key
-        if key.startswith((acc.TANK_TOOL + ":", acc.AIR_TOOL + ":")):
+        if key.startswith((acc.TANK_TOOL + ":", acc.AIR_TOOL + ":", acc.SHIP_TOOL + ":")):
             assert res["technologies"]["research_targets"], key  # tank and air scenarios always research the chassis unlocks
             continue
         assert bool(res["technologies"]["research_targets"]) == key.endswith(acc.RESEARCH), key
@@ -220,5 +229,58 @@ def test_air_records_are_ignored_when_their_bounds_change(tmp_path):
     assert sorted(acc.load_results(path)) == ["air_designs:ROM:1936.6.1", "division_designs:ROM:1936.6.1"]
     data = json.loads(path.read_text())
     data["air_bounds"] = {}
+    path.write_text(json.dumps(data))
+    assert sorted(acc.load_results(path)) == ["division_designs:ROM:1936.6.1"]
+
+
+def test_ship_scenario_verdict_never_counts_a_missing_hull_as_pass():
+    p, f, n = ({"verdict": v} for v in ("PASS", "FAIL", acc.NO_CANDIDATE))
+    assert acc.scenario_verdict({"destroyer": p, "light_cruiser": n}) == "PASS"
+    assert acc.scenario_verdict({"destroyer": f, "light_cruiser": n}) == "FAIL"
+    assert acc.scenario_verdict({"destroyer": n, "light_cruiser": n}) == acc.NO_CANDIDATE
+
+
+def test_ship_scenarios_use_their_own_dates_hulls_and_list_hulls_not_run():
+    from tools.approx import ship_designs as sd
+    assert acc.tool_dates(acc.SHIP_TOOL) == acc.SHIP_DATES
+    assert sum(k.startswith(acc.SHIP_TOOL + ":") for k in acc.all_keys()) == len(acc.TAGS) * len(acc.SHIP_DATES)
+    # every hull of the designer is either judged or listed as not run: none is silently dropped
+    assert set(acc.SHIP_HULLS) | set(acc.SHIP_HULLS_NOT_RUN) == set(sd.HULLS)
+    assert not set(acc.SHIP_HULLS) & set(acc.SHIP_HULLS_NOT_RUN)
+    assert acc.SHIP_BOUNDS["hulls_not_run"] == list(acc.SHIP_HULLS_NOT_RUN)
+
+
+def test_ship_holdout_fleets_and_reference_stats_differ_from_the_ranking_ones():
+    from tools.approx import air_naval_combat as anc
+    assert anc.NAVAL_SHIPS not in acc.SHIP_HOLDOUT_SHIPS and acc.SHIP_BOUNDS["rank_ships"] == anc.NAVAL_SHIPS
+    assert acc.SHIP_BOUNDS["duration_hours"] == anc.NAVAL_HOURS
+    assert acc.SHIP_BOUNDS["combat_candidates"] == anc.DEFAULT_NAVAL_CANDIDATES
+    assert not set(acc.SHIP_HOLDOUT_REFERENCE_STATS) & set(anc.NAVAL_REFERENCE_STATS)
+
+
+def test_ship_records_state_the_recommended_design_was_checked_on_held_out_data():
+    seen = 0
+    for key, res in acc.load_results().items():
+        if not key.startswith(acc.SHIP_TOOL + ":"):
+            continue
+        for hull, r in res["roles"].items():
+            assert hull in acc.SHIP_HULLS, (key, hull)
+            if "recommended" in r:
+                seen += 1
+                assert set(r["recommended_holdout"]) >= {f"score_ships_{n}" for n in acc.SHIP_HOLDOUT_SHIPS}, (key, hull)
+                assert r["candidates"] > 1 and r["reference_set"] and "measured_seconds" in r, (key, hull)
+                assert r["verdict"] == ("PASS" if r["head_to_head"] != "FAIL" and r["non_domination"] == "PASS" else "FAIL")
+            else:
+                assert r["verdict"] in (acc.NO_CANDIDATE, acc.UNRESOLVED) and r["reason"], (key, hull)
+    assert seen, "no recorded ship scenario judged a recommendation"
+
+
+def test_ship_records_are_ignored_when_their_bounds_change(tmp_path):
+    path = tmp_path / "r.json"
+    acc._write(path, {"ship_designs:ROM:1936.6.1": {"verdict": "PASS", "roles": {}},
+                      "division_designs:ROM:1936.6.1": {"verdict": "PASS", "roles": {}}})
+    assert sorted(acc.load_results(path)) == ["division_designs:ROM:1936.6.1", "ship_designs:ROM:1936.6.1"]
+    data = json.loads(path.read_text())
+    data["ship_bounds"] = {}
     path.write_text(json.dumps(data))
     assert sorted(acc.load_results(path)) == ["division_designs:ROM:1936.6.1"]
