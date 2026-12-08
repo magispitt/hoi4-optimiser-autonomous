@@ -172,12 +172,24 @@ def reference_opponents(technologies, dlcs, stat_context, land, combat=None, rol
                  "templates": [o["id"] for o in out], "not_fieldable": skipped}
 
 
+class PrebuiltEstimate:
+    """An enemy opponent set built elsewhere (M005: the X066 AI-files estimate); passed where an enemy tag goes."""
+
+    def __init__(self, tag, opponents, info):
+        self.tag, self.opponents, self.info = str(tag).strip().upper(), opponents, info
+
+    def __str__(self):
+        return self.tag
+
+
 def enemy_opponents(zf, enemy, date, *, assume=(), start="1936.1.1", stat_context="date", land, combat=None,
                     top=DEFAULT_OPPONENTS):
     """The enemy tag's top adapter-accepted single-stat templates at the date (the ``enemy_force`` estimate)."""
     from tools.approx import division_matchup as dm
     from tools.approx import land_force_design as lfd
     from tools.approx.enemy_force import DEFAULTS, accepted_candidates, candidates
+    if isinstance(enemy, PrebuiltEstimate):
+        return enemy.opponents, enemy.info
     sim, adapter = _engine(combat)
     enemy = str(enemy).strip().upper()
     p = DEFAULTS
@@ -236,24 +248,56 @@ def fight_cells(sim, adapter, mine, opponents, terrains, runs, seed, engine="sto
     return cells
 
 
-def summarise(cells):
-    win = sum(c["win_rate"] for c in cells) / len(cells)
-    exchange = sum(c["exchange"] for c in cells) / len(cells)
+def check_weights(weights):
+    """Normalised ``{terrain: weight}`` (sum 1, keys lower-case) or None; fail closed on an unusable mix (M005)."""
+    if weights is None:
+        return None
+    if not isinstance(weights, dict) or not weights:
+        raise CombatRankError("terrain weights must be a non-empty {terrain: weight} mapping")
+    out = {}
+    for k, v in weights.items():
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or v <= 0:
+            raise CombatRankError(f"terrain weight for {k!r} must be a positive number")
+        out[str(k).strip().lower()] = float(v)
+    total = sum(out.values())
+    return {k: out[k] / total for k in sorted(out)}
+
+
+def summarise(cells, weights=None):
+    """Mean win rate and exchange over the cells; with terrain ``weights`` (M005) each terrain's mean over its own
+    cells is weighted (e.g. the border terrain mix), otherwise every cell counts the same."""
+    if weights:
+        win = exchange = 0.0
+        for terrain, w in weights.items():
+            sub = [c for c in cells if c["terrain"] == terrain]
+            if not sub:
+                raise CombatRankError(f"no combat cell for weighted terrain {terrain!r}")
+            win += w * sum(c["win_rate"] for c in sub) / len(sub)
+            exchange += w * sum(c["exchange"] for c in sub) / len(sub)
+    else:
+        win = sum(c["win_rate"] for c in cells) / len(cells)
+        exchange = sum(c["exchange"] for c in cells) / len(cells)
     return {"score": win + exchange, "mean_win_rate": win, "mean_exchange": exchange}
 
 
 def rank(rows, technologies, opponents, opponent_info, *, dlcs=(), stat_context="date", land, combat=None,
-         max_candidates=DEFAULT_CANDIDATES, terrains=DEFAULT_TERRAINS, runs=DEFAULT_RUNS, seed=DEFAULT_SEED):
-    """Rank designer rows by simulated combat -> (ranked rows with ``combat``, combat report section)."""
+         max_candidates=DEFAULT_CANDIDATES, terrains=DEFAULT_TERRAINS, runs=DEFAULT_RUNS, seed=DEFAULT_SEED,
+         terrain_weights=None):
+    """Rank designer rows by simulated combat -> (ranked rows with ``combat``, combat report section).
+    ``terrain_weights`` (M005, e.g. the border terrain mix) replaces ``terrains`` by its keys and weights the mean."""
     _positive("--combat-candidates", max_candidates)
     _positive("--combat-runs", runs)
+    terrain_weights = check_weights(terrain_weights)
+    if terrain_weights:
+        terrains = tuple(terrain_weights)
     if not terrains:
         raise CombatRankError("at least one terrain is needed")
     sim, adapter = _engine(combat)
     techs = sorted(set(technologies))
     pool, rejected, tops = screen_pool(rows, lambda t: accept(t, techs, dlcs, stat_context, land, sim, adapter))
     screened = sorted(
-        ((summarise(fight_cells(sim, adapter, mine, opponents, terrains, 1, seed, "expected"))["score"], row, mine)
+        ((summarise(fight_cells(sim, adapter, mine, opponents, terrains, 1, seed, "expected"),
+                   terrain_weights)["score"], row, mine)
          for row, mine in pool),
         key=lambda x: (-x[0], x[1]["equipment_ic"], x[1]["template_id"]))
     picked = [(row, mine) for _, row, mine in screened[:max_candidates]]
@@ -264,12 +308,13 @@ def rank(rows, technologies, opponents, opponent_info, *, dlcs=(), stat_context=
     out = []
     for row, mine in picked:
         cells = fight_cells(sim, adapter, mine, opponents, terrains, runs, seed)
-        out.append({**row, "combat": {**summarise(cells), "cells": cells}})
+        out.append({**row, "combat": {**summarise(cells, terrain_weights), "cells": cells}})
     out.sort(key=lambda r: (-r["combat"]["score"], r["equipment_ic"], r["template_id"]))
     info = {"metric": METRIC, "candidate_cap": max_candidates, "candidates_simulated": len(out),
             "pareto_size": len(rows), "screened": len(pool), "screen_cap": MAX_SCREEN, "screen": SCREEN_NOTE,
             "adapter_rejected": len(rejected), "naive_top_by_stat": tops, "opponents": opponent_info,
             "terrains": list(terrains), "engine": "stochastic", "runs": runs, "seed": seed,
+            **({"terrain_weights": terrain_weights} if terrain_weights else {}),
             "equal_ic": f"enemy: {DEPTH} x divisions filling the terrain base width; you: same total equipment IC, "
                         "rounded down (at least 1)",
             "not_modelled": list(NOT_MODELLED)}

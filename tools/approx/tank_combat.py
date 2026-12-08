@@ -104,10 +104,13 @@ def naive_top(rows):
 
 def rank(rows, technologies, opponents, opponent_info, *, dlcs=(), stat_context="date", land, combat=None,
          max_candidates=dc.DEFAULT_CANDIDATES, terrains=dc.DEFAULT_TERRAINS, runs=dc.DEFAULT_RUNS,
-         seed=dc.DEFAULT_SEED):
+         seed=dc.DEFAULT_SEED, terrain_weights=None):
     """Rank tank designer rows by simulated combat -> (ranked rows with ``combat``, combat report section)."""
     dc._positive("--combat-candidates", max_candidates)
     dc._positive("--combat-runs", runs)
+    terrain_weights = dc.check_weights(terrain_weights)
+    if terrain_weights:
+        terrains = tuple(terrain_weights)
     if not terrains:
         raise dc.CombatRankError("at least one terrain is needed")
     ref = Reference(technologies, dlcs, stat_context, land, combat)
@@ -122,7 +125,7 @@ def rank(rows, technologies, opponents, opponent_info, *, dlcs=(), stat_context=
             skipped[mine] = skipped.get(mine, 0) + 1
             continue
         score = dc.summarise(dc.fight_cells(ref.sim, ref.adapter, mine, opponents, terrains, 1, seed,
-                                            "expected"))["score"]
+                                            "expected"), terrain_weights)["score"]
         screened.append((score, row, line, mine))
     screened.sort(key=lambda x: (-x[0], x[3][0]["stats"]["value"][dc.IC_STAT], x[1]["design_id"]))
     picked = screened[:max_candidates]
@@ -132,7 +135,7 @@ def rank(rows, technologies, opponents, opponent_info, *, dlcs=(), stat_context=
     for _, row, line, mine in picked:
         cells = dc.fight_cells(ref.sim, ref.adapter, mine, opponents, terrains, runs, seed)
         out.append({**row, "division": {"line": line, "equipment_ic": mine[0]["stats"]["value"][dc.IC_STAT]},
-                    "combat": {**dc.summarise(cells), "cells": cells}})
+                    "combat": {**dc.summarise(cells, terrain_weights), "cells": cells}})
     out.sort(key=lambda r: (-r["combat"]["score"], r["division"]["equipment_ic"], r["design_id"]))
     info = {"metric": dc.METRIC.replace("template_id", "design_id"),
             "reference_template": {"tank_battalions": TANK_BATTALIONS, "companion": ref.companion,
@@ -141,6 +144,7 @@ def rank(rows, technologies, opponents, opponent_info, *, dlcs=(), stat_context=
             "screened": len(screened), "screen_cap": dc.MAX_SCREEN, "screen": SCREEN_NOTE, "skipped": skipped,
             "naive_top_soft_attack_per_ic": naive["design_id"] if naive else None, "opponents": opponent_info,
             "terrains": list(terrains), "engine": "stochastic", "runs": runs, "seed": seed,
+            **({"terrain_weights": terrain_weights} if terrain_weights else {}),
             "equal_ic": f"enemy: {dc.DEPTH} x divisions filling the terrain base width; you: same total equipment IC, "
                         "rounded down (at least 1)",
             "not_modelled": list(dc.NOT_MODELLED) + ["tank reliability losses, fuel use and designer resource costs",

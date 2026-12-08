@@ -302,11 +302,24 @@ def test_force_for_date_cli_adds_the_border_beside_the_force(zf, index):
     assert code == 0
     rep = json.loads(out)
     want = bf.section(zf, "ROM", "HUN", "1937.6.1", rule=2.0, index=index)
-    assert rep["border"] == json.loads(json.dumps(want))
+    got = dict(rep["border"])
+    applied = got.pop("terrain_weights_applied")  # M005: whether the combat used the border mix, recorded beside it
+    assert got == json.loads(json.dumps(want))
+    assert applied["status"] == "APPROXIMATED" and isinstance(applied["value"], bool)
     assert rep["border"]["frontage"]["value"]["divisions_to_cover"] == 2 * len(want["border_provinces"]["value"]["mine"])
     code, text = _cli(ffd, FFD_ARGS + ["--border", "--format", "text"])
     assert code == 0 and "Border with the enemy (PLANNING_APPROXIMATION):" in text
     assert "divisions to cover the border" in text
     code, plain = _cli(ffd, FFD_ARGS + ["--format", "json"])
     assert code == 0 and "border" not in json.loads(plain)
-    assert {k: v for k, v in json.loads(out).items() if k != "border"} == json.loads(plain)
+    # M005 (2026-12-08): --border now also weights the combat terrains by the border mix, so the land stage, the
+    # production plan fielding it, the summary lines and the recorded parameters may legitimately differ. The earlier
+    # pin ("everything but the border section is identical") encoded the pre-M005 behaviour in which the border changed
+    # nothing but the added section; everything else stays byte-identical.
+    with_b, base = json.loads(out), json.loads(plain)
+    changed = {k for k in set(with_b) | set(base) if with_b.get(k) != base.get(k)}
+    assert changed <= {"border", "land", "production", "summary", "parameters"}, changed
+    if applied["value"]:
+        assert with_b["land"]["division_templates"]["infantry"]["combat"]["value"]["terrain_weights"]
+    else:
+        assert changed == {"border"}

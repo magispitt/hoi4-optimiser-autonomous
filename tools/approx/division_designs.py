@@ -381,6 +381,8 @@ def combat_lines(info):
             f"  opponents: {c['opponents']['source']}: {c['opponents']['templates']}; terrains {c['terrains']}; "
             f"{c['runs']} runs, seed {c['seed']}; {c['candidates_simulated']} candidates (cap {c['candidate_cap']}) "
             f"of {c['pareto_size']} Pareto, {c['screened']} screened",
+            *([f"  terrain weights [APPROXIMATED]: " + ", ".join(f"{t} {w:.3f}" for t, w in c["terrain_weights"].items())]
+              if c.get("terrain_weights") else []),
             f"  equal IC: {c['equal_ic']}"]
 
 

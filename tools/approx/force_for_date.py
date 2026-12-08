@@ -150,7 +150,8 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                  ship_limit=None, max_hulls=None, grid_step=None, save_start=None, war_date_auto=None,
                  design_availability=False, user_objective=None, checklist=False, apply_rewards=True,
                  target_laws=None, resources=None, slot_cap=True, fill_idle=None, decisions=None,
-                 training_template=None, division_objective=None, enemy_tag=None, combat_options=None, dlcs=None):
+                 training_template=None, division_objective=None, enemy_tag=None, combat_options=None, dlcs=None,
+                 border_weights=None):
     from tools.approx import air_designs as ad
     from tools.approx import construction_plan as cp
     from tools.approx import land_force_design as lfd
@@ -211,7 +212,13 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
     p["division_objective_source"] = ("explicit --objective-file (X043 weighted objective)" if user_objective is not None
                                       else "explicit single-stat option" if div_obj != _dc.OBJECTIVE
                                       else "default: simulated combat (certified Land Combat Simulator)")
-    p["combat_opponents"] = ("enemy estimate: " + enemy_tags[0]) if (enemy_tags and div_obj == _dc.OBJECTIVE
+    if border_weights:  # M005: the border terrain mix becomes the combat terrains and their weights
+        from tools.approx import division_combat as _dcw
+        border_weights = _dcw.check_weights(border_weights)
+        combat_options = {**(combat_options or {}), "terrains": tuple(border_weights),
+                          "terrain_weights": border_weights}
+        p["combat_terrain_weights"] = border_weights
+    p["combat_opponents"] = ("enemy estimate: " + str(enemy_tags[0])) if (enemy_tags and div_obj == _dc.OBJECTIVE
                                                                      and user_objective is None) else "generic reference set"
     if user_objective is not None:
         p["user_objective"] = user_objective.describe()
@@ -538,6 +545,36 @@ def ai_enemy_estimate(zf, enemy, war_date, params, targets, assume, dlcs):
     techs += [t for t in dict.fromkeys(assume) if t not in techs]
     sim, adapter, _ = dm._combat()
     return ai_enemy.section(zf, enemy, techs, params["division_roles"], params["top"], _land(), sim, adapter, dlcs)
+
+
+def ai_enemy_opponents(zf, enemy, war_date, params, targets, assume, dlcs):
+    """M005: the X066 AI-files templates as the combat opponent set (the top ``DEFAULT_OPPONENTS`` adapter-accepted
+    ones), or None when none is accepted (the caller then keeps the enemy_force opponents)."""
+    from tools.approx import ai_enemy
+    from tools.approx import division_combat as dc
+    from tools.approx import division_matchup as dm
+    from tools.approx.division_eval import _land
+    from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
+    enemy = enemy.strip().upper()
+    try:
+        techs = list(tech_report(zf, enemy, war_date, targets, START)["technologies"]["value"])
+    except TechAtDateError as exc:
+        raise ForceForDateError(f"enemy ({enemy}): {exc}") from exc
+    techs += [t for t in dict.fromkeys(assume) if t not in techs]
+    land = _land()
+    sim, adapter, _ = dm._combat()
+    kept, rejected, _ = ai_enemy.land_candidates(zf, enemy, params["division_roles"], techs, dc.DEFAULT_OPPONENTS,
+                                                 land, sim, adapter)
+    if not kept:
+        return None
+    out = []
+    for c in kept:
+        _, stats = dm.adapt_side(adapter, sim, c["evaluation"], enemy)
+        out.append({"id": c["template_id"], "evaluation": c["evaluation"], "stats": stats})
+    return dc.PrebuiltEstimate(enemy, out, {
+        "source": f"X066 ai-files estimate: {enemy} AI target templates at {war_date} (top {dc.DEFAULT_OPPONENTS} "
+                  f"adapter-accepted, roles {list(params['division_roles'])})",
+        "templates": [o["id"] for o in out], "adapter_rejected_before_them": len(rejected)})
 
 
 def design_availability_section(zf, tag, sec, targets, assume, start, save_start, fill_idle=None):
@@ -909,10 +946,33 @@ def main(argv=None):
                     war_date, auto = coalition.war_date_auto(zf, a.tag, enemies, save, resolve_war_date)
                 else:
                     war_date, auto = resolve_war_date(zf, a.tag, a.war_date, enemies[0], save)
+                border_sec = None
+                if a.border:  # M005: the border terrain mix weights the combat unless --terrain is given
+                    border_sec = border_section(zf, a.tag.strip().upper(), enemies[0], war_date, save,
+                                                a.divisions_per_border_province)
+                    w = border_sec["terrain_weights"]["value"]
+                    explicit = any(x == "--terrain" or x.startswith("--terrain=")
+                                   for x in (argv if argv is not None else sys.argv[1:]))
+                    if explicit:
+                        border_sec["terrain_weights_applied"] = tagged(
+                            False, "APPROXIMATED", "--terrain given: the combat keeps your terrains")
+                    elif w:
+                        kwargs["border_weights"] = w
+                        border_sec["terrain_weights_applied"] = tagged(
+                            True, "APPROXIMATED", "the combat terrains are the border terrains and the combat score "
+                                                  "is weighted by them (M005)")
+                    else:
+                        border_sec["terrain_weights_applied"] = tagged(
+                            False, "APPROXIMATED", "no border terrain weights: the combat keeps the default terrains")
+                if model == "ai-files" and len(enemies) == 1 and a.division_objective is None and uobj is None:
+                    est = ai_enemy_opponents(zf, enemies[0], war_date,
+                                             {"division_roles": a.division_roles or DEFAULTS["division_roles"]},
+                                             a.research_targets, a.assume_technologies, a.dlc)
+                    if est is not None:  # M005: the X066 estimate is the combat opponent set
+                        kwargs["enemy_tag"] = [est]
                 rep = build_report(zf, a.tag, war_date, war_date_auto=auto, **kwargs)
-                if a.border:
-                    rep["border"] = border_section(zf, rep["tag"], enemies[0], rep["war_date"]["value"], save,
-                                                   a.divisions_per_border_province)
+                if border_sec is not None:
+                    rep["border"] = border_sec
                 if model == "ai-files":
                     per = {e: ai_enemy_estimate(zf, e, war_date, rep["parameters"]["value"], a.research_targets,
                                                 a.assume_technologies, a.dlc) for e in enemies}

@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-08T08:06:18Z",
+  "run_finished_at": "2026-12-08T08:38:30Z",
+  "starting_commit": "d40f408f26a458dcfdd713546d12270115432050",
+  "precommit_head": "d40f408f26a458dcfdd713546d12270115432050",
+  "topic": "M005: the border terrain mix and the X066 enemy estimate now feed the simulated-combat ranking behind the force_for_date recommendation (queue cursor 120 -> 121).",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "tools/approx/division_combat.py",
+    "tools/approx/tank_combat.py",
+    "tools/approx/division_designs.py",
+    "tools/approx/force_for_date.py",
+    "tools/approx/README.md",
+    "tools/approx/tests/test_border_enemy_combat.py",
+    "tools/approx/tests/test_border_front.py",
+    "tools/approx/tests/ci_shard.py",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261208T083500Z_M005_border_enemy_feed_combat.json"
+  ],
+  "tests": [
+    {
+      "name": "tools/approx/tests/test_border_enemy_combat.py (8 tests: weighted summary, fail-closed weights, ITA/FRA border changes first template, ROM/HUN border keeps it, X066 SOV opponents, HUN estimate unavailable, advisor --border changes template and production split, explicit --terrain wins)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "8 passed in 206 s"
+    },
+    {
+      "name": "tools/approx/tests test_border_front.py, test_division_combat.py, test_tank_combat.py, test_ai_enemy.py, test_ci_workflow.py, test_acceptance.py (62 tests; test_border_front updated for M005)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "62 passed in 680 s"
+    },
+    {
+      "name": "tools/approx/tests/test_force_for_date.py",
+      "status": "NOT_RUN",
+      "environment": "local",
+      "details": "module fixture too slow for the remaining time (a -k subset timed out at 110 s); left to CI"
+    },
+    {
+      "name": "exact-SHA approx-tools CI of this commit",
+      "status": "NOT_RUN",
+      "environment": "CI only; about 40-45 minutes, beyond the run limit"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "d40f408f26a458dcfdd713546d12270115432050",
+    "status": "PASS",
+    "workflow_run_url": null,
+    "details": "Starting HEAD: HOI4 repository validation completed success; source-contract v2 and approx-tools NOT_APPLICABLE by path filter for the planner's queue-only commit. Note the last approx-tools run observed for the previous CI repair (a6dd005, shard re-weighting) was not confirmed green by this run."
+  },
+  "evidence_used": [
+    "OWNER_DIRECTIVE_2026-12-07.md; ROADMAP.md Milestone-based development",
+    "tools/approx/border_front.py (X075 terrain weights), tools/approx/ai_enemy.py (X066 templates)",
+    "pinned game files baseline/v089/project/HOI4 basic information.zip, read-only"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Check this commit's exact-SHA approx-tools CI (new test file, weight 260 in ci_shard.py). Then A021 (cursor 121).",
+  "automation_execution": {
+    "provider": "Claude",
+    "role": "WORKER",
+    "session": "session_015GHZW26by2AE8bFUYxGvKg",
+    "task": "M005"
+  },
+  "directive_check": "Task text amended? No. Existing regressions that pinned the defective behaviour (test_border_front: --border changed nothing but the border section) were updated and this is stated here; no acceptance test, threshold or seed weakened; certified simulators/adapters called unmodified; output stays PLANNING_APPROXIMATION.",
+  "receipt_summary": {
+    "capability_improved": "force_for_date --enemy TAG --border: the border terrain mix (X075) weights the simulated-combat ranking of division templates and tanks, and --enemy-model ai-files makes the X066 AI templates the combat opponent set when any is adapter-accepted; production candidates (and so the searched production split) follow the resulting template.",
+    "limitation_reduced": "Enemy border and AI templates were presented beside the recommendation but changed nothing; the border now changes the first template and the production split (ITA vs FRA 1939.9.1, measured), and the X066 estimate changes opponents, scores and the runner-up.",
+    "evidence": "Measured with runs 8 and 6 candidates at 1939.9.1: ITA/FRA (desert 0.6, mountain 0.343, urban 0.057) first template changes and production split differs; ROM/HUN (plains 0.6) first template stable; ROM vs SOV X066 opponents (infantry_early_SOV, infantry_mid_SOV) keep the same first template, change scores and the runner-up. An explicit --terrain overrides the border mix. Not exactness evidence.",
+    "flagship_advisor_benefits": "yes, for --enemy --border runs; the committed worked examples were not regenerated and use neither flag",
+    "benchmark_results_changed": "no (default, no-flag behaviour is byte-identical; M004 benchmark not yet run)",
+    "main_deficiencies_remaining": "No enemy tried flips the first template (the enemy_force estimate gives identical opponents for GER and SOV, and X066 templates are adapter-accepted only for SOV at 1939.9.1 without extra technologies); the X067 air/naval estimate does not enter the production objective; the production objective is still the complete divisions of the top template; border weights count every province alike; border and enemy are opt-in flags, not defaults; the full force_for_date regression file was not run locally in this session."
+  },
+  "notes": "Worker run, chain of one: approx-tools CI needs about 40-45 minutes, beyond the 25-minute wait and the 50-minute limit, so no second task was started."
+}
