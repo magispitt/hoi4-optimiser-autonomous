@@ -1,0 +1,87 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-08T12:06:07Z",
+ "run_finished_at": "2026-12-08T12:25:00Z",
+ "starting_commit": "9cea86da8ccd21003e99c863a5a19de01c4ebcec",
+ "precommit_head": "9cea86da8ccd21003e99c863a5a19de01c4ebcec",
+ "topic": "M004: Milestone A acceptance benchmark (ROM vs SOV, 1939.9.1) and the product-readiness gate (queue cursor 122 -> 123). Milestone A recorded NOT_MET.",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/approx/milestone_a.py",
+  "tools/approx/milestone_a_plan.json",
+  "tools/approx/milestone_a_result.json",
+  "tools/approx/milestone_a_result.md",
+  "tools/approx/readiness.json",
+  "tools/approx/__main__.py",
+  "tools/approx/README.md",
+  "tools/approx/tests/test_milestone_a.py",
+  "tools/approx/tests/test_acceptance.py",
+  "tools/approx/tests/ci_shard.py",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261208T122500Z_m004_milestone_a_benchmark.json"
+ ],
+ "tests": [
+  {
+   "name": "tools/approx/tests test_milestone_a.py, test_acceptance.py, test_front_door.py (85 tests)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "85 passed in 6.56 s"
+  },
+  {
+   "name": "tools/approx/tests/test_ci_workflow.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "11 passed"
+  },
+  {
+   "name": "python tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "CONTROL_PLANE_OK"
+  },
+  {
+   "name": "python -m tools.approx.milestone_a --update-readiness (full run: 20 runs, held-out seeds 101-103)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "completed in about 95 s; benchmark verdict NOT_MET (one duel FAIL), which the task accepts"
+  },
+  {
+   "name": "exact-SHA approx-tools CI of this commit",
+   "status": "NOT_RUN",
+   "environment": "CI only; the approx-tools workflow takes about 40-45 minutes, beyond the run limit"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "9cea86da8ccd21003e99c863a5a19de01c4ebcec",
+  "status": "PASS",
+  "workflow_run_url": null,
+  "details": "Starting HEAD: HOI4 repository validation completed success; source-contract v2 and approx-tools NOT_APPLICABLE or not required for the A021 repair."
+ },
+ "evidence_used": [
+  "OWNER_DIRECTIVE_2026-12-07.md; ROADMAP.md Milestone-based development",
+  "pinned game files baseline/v089/project/HOI4 basic information.zip, read-only",
+  "certified Land Combat Simulator and adapter, called unmodified through tools/approx/division_matchup.py"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "directive_check": "Task specification checked against the directive: aligned (flagship usefulness benchmark). No amendment. Existing regression pinning defective behaviour: none affected; test_acceptance.test_front_door_marks_not_ready now also stubs the new flagship gate so it keeps testing only the land acceptance flag (no assertion weakened). No acceptance threshold weakened: a duel passes only if every held-out seed has exchange >= 0.5 and win rate >= the opponent's.",
+ "receipt_summary": {
+  "capability_improved": "The flagship advisor (force_for_date) now has an end-to-end usefulness benchmark: ROM, 1939.9.1, enemy SOV, declared DLC set. The recommended force (division-393a..., 32 divisions on the planned production) is fought against baseline forces built on the same factories and manpower, each with its own best production split. A product-readiness gate (tools/approx/readiness.json) makes the front door print NOT READY for force_for_date while a failure is listed; a missing or malformed gate also fails closed.",
+  "limitation_reduced": "There was no measurement of whether the recommended template, production and fielded force beat conventional alternatives as a whole force rather than per template at equal IC.",
+  "evidence": "milestone_a_result.json/.md (committed). Recommended vs previous soft_attack top (first adapter-simulable): PASS, exchange 0.962, win 1.000. Vs infantry_9_1: PASS, exchange 0.511, win 0.025. Vs the start-OOB 'Divizia de Infanterie' (9 infantry + artillery + engineer): FAIL, exchange 0.506 but win rate 0.000 against the opponent's 0.013 in seeds 102 and 103. infantry_7_2 is illegal at this date (recon not unlocked: subunit_not_unlocked) and is listed as an excluded baseline, not counted as a win. Versus the SOV estimate at equal total IC every fielded force except the previous soft_attack one wins with exchange 0.969-0.974.",
+  "flagship_advisor_benefits": "Yes as measurement: Milestone A is recorded NOT_MET with the failing duel and cause; the recommendation is not changed by this task.",
+  "benchmark_results_changed": "New benchmark milestone_a:ROM:1939.9.1:SOV. Acceptance suite results (acceptance_results.json) unchanged.",
+  "main_deficiencies_remaining": "(1) Milestone A NOT_MET: the recommended force does not strictly beat the historical start template (win rate 0.000 vs 0.013; exchange margin 0.506). Most infantry duels end by time limit, so win rates are near zero and the margins are thin. (2) Held-out seeds give almost identical exchange per seed, so 'stable across seeds' is weak evidence of stability; more seeds or longer battles would not change the structure. (3) infantry_7_2 cannot be fielded without the recon technology (not a fault of the benchmark). (4) The previous soft_attack top-12 templates were all adapter-rejected all-artillery/AA divisions: the old single-stat recommendation was not simulable, which the benchmark records. (5) One template per side, no tactics, planning, supply, air or movement. (6) The approx-tools CI of this commit was not observed within the run."
+ },
+ "next_action": "Check exact-SHA CI (repository validation; approx-tools about 45 minutes). Then M005 or the next queue task at cursor 123; consider a queue task that investigates why the recommended template ties rather than beats the start template (time-limit draws, extra artillery brigades vs width).",
+ "notes": "Queue cursor 122 -> 123. Plan parameters are chosen gameplay parameters (APPROXIMATED), not historical facts.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "fallback-20261208T120607Z",
+  "scheduled_for": "2026-12-08T12:05:00Z",
+  "started_at": "2026-12-08T12:06:07Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-08/fallback-20261208T120607Z.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-08/fallback-20261208T120607Z.end.json"
+ }
+}

@@ -21,6 +21,7 @@ WEIGHTS = {
     "test_air_naval_combat.py": 75,
     "test_air_stat_check.py": 1,
     "test_border_enemy_combat.py": 260,
+    "test_milestone_a.py": 10,
     "test_campaign_plan.py": 720,
     "test_cache.py": 38,
     "test_branch_compare.py": 900,

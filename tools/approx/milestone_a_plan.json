@@ -1,0 +1,60 @@
+{
+ "_comment": "M004 committed plan config for the Milestone A benchmark (PLANNING_APPROXIMATION; chosen gameplay parameters, not historical facts). Advisor limits are force_for_date's defaults, so the benchmark matches a plain advisor run.",
+ "tag": "ROM",
+ "war_date": "1939.9.1",
+ "enemy": "SOV",
+ "declared_dlcs": [
+  "No Step Back",
+  "By Blood Alone",
+  "Man the Guns"
+ ],
+ "advisor": {
+  "tank_roles": [
+   "light",
+   "medium"
+  ],
+  "top": 2,
+  "tank_limit": 20,
+  "division_limit": 60,
+  "max_support": 1,
+  "air_limit": 100,
+  "ship_limit": 50,
+  "max_hulls": 1
+ },
+ "assume": [],
+ "construction_policy": [
+  "mil-only"
+ ],
+ "grid_step": 0.25,
+ "baselines": {
+  "infantry_9_1": {
+   "kind": "bundled_template",
+   "template": "infantry_9_1"
+  },
+  "infantry_7_2": {
+   "kind": "bundled_template",
+   "template": "infantry_7_2"
+  },
+  "historical_start_template": {
+   "kind": "start_oob_template",
+   "note": "most-used division template of the tag's start order of battle (history/units), evaluated by the certified Land Designer"
+  },
+  "previous_soft_attack": {
+   "kind": "advisor_objective",
+   "division_objective": "soft_attack_per_ic"
+  }
+ },
+ "combat": {
+  "terrains": [
+   "plains",
+   "forest"
+  ],
+  "runs": 20,
+  "heldout_seeds": [
+   101,
+   102,
+   103
+  ],
+  "enemy_templates": 2
+ }
+}

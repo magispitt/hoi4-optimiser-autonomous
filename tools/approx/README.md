@@ -14,6 +14,7 @@ A tool is `TRUSTED` only when it has been checked against a real reference, has 
 
 | Tool | Status | Reference check | Known limitations |
 |---|---|---|---|
+| `milestone_a` | EXPERIMENTAL | M004: benchmark of the force_for_date recommendation against baseline forces in the certified Land Combat Simulator on held-out seeds, and the `readiness.json` gate. No outcome reference exists for the real game. | One template per side, no tactics, planning, supply, air or movement; three held-out seeds; opponents are the enemy-force estimate; a baseline that is illegal or not simulable at the date is excluded and listed. See "Milestone A benchmark and product-readiness gate". |
 | `focus_index` | EXPERIMENTAL | none yet | Tree selection is lexical; `available` / `bypass` / `allow_branch` and weights are not evaluated. |
 | `focus_path` / `focus_check` | EXPERIMENTAL (fix 2/3 done) | `focus_check` (X059): base days of every indexed focus, and route totals of the checked focuses, equal `cost` x `NFocus.FOCUS_POINT_DAYS` re-read from source; the frozen UK snapshot's current-focus progress lies within its duration (a bound only). No focus duration or completion date is observed. | Greedy OR-group choice (on base days); peace/war FOCUS_PROGRESS defines applied (both 1 in the pinned files, read as progress per day, APPROXIMATED); no focus-speed modifier key found (X087), so none applied; scripted focus-cost reductions (`reduce_focus_completion_cost`) not applied; conditions UNRESOLVED; the save's progress unit is undocumented (read as days, APPROXIMATED); completion dates NOT_COMPARABLE. |
 | `focus_rewards` | EXPERIMENTAL | none yet | Lexical extraction of selected effect kinds only; conditional, random, scoped and scripted effects UNRESOLVED; focus `available`/`bypass` and events not evaluated. |
@@ -1239,6 +1240,32 @@ an index with each exact command line. `python -m tools.approx.examples --write`
 `--check` (run by CI) fails if a committed file differs from a regeneration. The module contains no tag-specific code;
 the examples demonstrate usage, are never exactness evidence, and are not recommendations. `examples` is a
 documentation generator, not a model, so it has no trust-table row of its own: it inherits `force_for_date`.
+
+## Milestone A benchmark and product-readiness gate (`milestone_a.py`, `readiness.json`, M004)
+
+```
+python -m tools.approx.milestone_a [--out FILE.json] [--markdown FILE.md] [--update-readiness] [--runs N] [--seeds S ...]
+```
+
+PLANNING_APPROXIMATION; never exactness evidence. The committed plan config `milestone_a_plan.json` (ROM, war date 1939.9.1,
+enemy SOV, declared DLC set No Step Back / By Blood Alone / Man the Guns, the advisor's default search bounds, plains and forest,
+20 runs, held-out seeds 101-103; the ranking uses seed 1) fixes every parameter. The command runs `force_for_date`, then builds
+the recommended force (template, planned production on the same factories, divisions fielded by equipment and manpower) and a
+baseline force for each baseline template: bundled `infantry_9_1` and `infantry_7_2`, the tag's most-used start order-of-battle
+template (`start_oob`), and the previous `soft_attack_per_ic` recommendation (the first of the top 20 single-stat templates the
+certified adapter can simulate; skipped ones are listed with the reason). Every baseline gets its own production split searched
+for its own equipment (its best plan, not a handicapped one). The Land Combat Simulator then fights (a) the recommended force
+against each baseline force and (b) every force against the SOV estimate with the enemy fielding the same total equipment IC.
+A duel passes only when, in every held-out seed, the mean exchange is at least 0.5 and the win rate is not below the opponent's.
+A baseline that is not legal or not simulable at the date (for example `infantry_7_2` needs the recon technology) cannot be fought:
+it is listed under `excluded_baselines` with the certified reason, never counted as a win.
+
+`readiness.json` is the gate. Milestone A is `MET` only when every fieldable baseline passes in every seed; otherwise it records the
+failures and causes and stays failed. While it lists a known failure, `python -m tools.approx list` prints NOT READY for
+`force_for_date`; a missing or malformed file also fails closed. Results: `milestone_a_result.json` and `milestone_a_result.md`.
+The routine CI tests (`test_milestone_a.py`) re-derive the committed verdicts from the committed per-seed numbers; the full run is the
+command above (about five minutes). **Limits:** one template per side, no tactics, planning, supply, air or movement; three
+held-out seeds are a small sample; the SOV opponents are the enemy-force estimate, not its real order of battle.
 
 ## Single front door (`__main__.py`, X047)
 

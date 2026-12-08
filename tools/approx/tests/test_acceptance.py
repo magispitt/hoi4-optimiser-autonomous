@@ -6,6 +6,7 @@ import json
 
 from tools.approx import __main__ as door
 from tools.approx import acceptance as acc
+from tools.approx import milestone_a as ma
 from tools.approx.tests import ci_shard
 
 
@@ -60,6 +61,7 @@ def test_readiness_reports_failures_missing_scenarios_and_bad_records(tmp_path):
 def test_front_door_marks_not_ready(monkeypatch):
     monkeypatch.setattr(acc, "readiness", lambda: {"division_designs": ["ROM:1936.6.1 FAIL"],
                                                     "land_force_design": []})
+    monkeypatch.setattr(ma, "flagship_not_ready", lambda: [])  # M004: the flagship gate is tested in test_milestone_a
     lines = {line.split()[0]: line for line in door.list_text().splitlines()[1:-1]}
     assert "NOT READY (acceptance: ROM:1936.6.1 FAIL)" in lines["division_designs"]
     assert [t for t, line in lines.items() if "NOT READY (" in line] == ["division_designs"]

@@ -20,7 +20,7 @@ TOOLS = (
     "construction_table", "country_start", "country_start_check", "decision_rewards", "design_techs", "designer_bridge", "division_designs", "division_eval",
     "division_matchup", "enemy_force", "examples", "focus_branch", "focus_check", "focus_index", "focus_path", "focus_rewards", "force_for_date",
     "generalization_smoke",
-    "land_force_design", "land_stat_check", "law_path", "law_pp_check", "manpower_check", "naval_matchup", "opening_plan", "plan_progress", "production_check",
+    "land_force_design", "land_stat_check", "law_path", "law_pp_check", "manpower_check", "milestone_a", "naval_matchup", "opening_plan", "plan_progress", "production_check",
     "production_plan", "production_table", "province_map", "resources", "resources_check", "save_summary", "ship_designs", "ship_stat_check", "start_oob", "start_stockpile", "stat_modifiers", "strategy_search", "tank_designs",
     "tech_at_date", "tech_check", "tech_index", "tech_path", "war_triggers",
 )
@@ -71,9 +71,14 @@ def trust_statuses(readme_text=None):
 
 
 def not_ready():
-    """Tools whose usefulness acceptance suite (``tools.approx.acceptance``, R002) is not recorded all PASS."""
-    from tools.approx import acceptance
-    return {tool: bad for tool, bad in acceptance.readiness().items() if bad}
+    """Tools whose usefulness acceptance suite (``tools.approx.acceptance``, R002) is not recorded all PASS, and the
+    flagship ``force_for_date`` while ``readiness.json`` (M004, ``tools.approx.milestone_a``) lists a known failure."""
+    from tools.approx import acceptance, milestone_a
+    out = {tool: bad for tool, bad in acceptance.readiness().items() if bad}
+    flagship = milestone_a.flagship_not_ready()  # M004: the product-readiness gate (readiness.json)
+    if flagship:
+        out["force_for_date"] = flagship
+    return out
 
 
 def list_text():

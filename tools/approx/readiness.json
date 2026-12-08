@@ -1,0 +1,39 @@
+{
+ "schema": "readiness/1",
+ "classification": "PLANNING_APPROXIMATION",
+ "exactness_evidence": false,
+ "flagship": {
+  "tool": "force_for_date",
+  "ready": false,
+  "milestones": {
+   "A": {
+    "status": "NOT_MET",
+    "benchmark": "milestone_a:ROM:1939.9.1:SOV",
+    "failures": [
+     {
+      "id": "milestone_a:duel:historical_start_template",
+      "cause": "seed 102: win rate 0.000 < opponent 0.013; seed 103: win rate 0.000 < opponent 0.013",
+      "recommended_force": 32,
+      "baseline_force": 28
+     }
+    ],
+    "excluded_baselines": [
+     {
+      "id": "milestone_a:baseline:infantry_7_2",
+      "template": "infantry_7_2",
+      "cause": "not fieldable here: candidate template is illegal for its technology/DLC set ['subunit_not_unlocked']; never repaired"
+     }
+    ]
+   }
+  }
+ },
+ "known_failures": [
+  {
+   "id": "milestone_a:duel:historical_start_template",
+   "cause": "seed 102: win rate 0.000 < opponent 0.013; seed 103: win rate 0.000 < opponent 0.013",
+   "recommended_force": 32,
+   "baseline_force": 28
+  }
+ ],
+ "note": "Gate written by tools.approx.milestone_a --update-readiness from a committed benchmark; a failed milestone stays failed until a later benchmark records it MET."
+}
