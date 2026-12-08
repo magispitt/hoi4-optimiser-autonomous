@@ -57,6 +57,11 @@ DOMAIN_OWNERS = {
                               "identity_status", {}),
 }
 MIO = ("mio_identity", "NON_AUTHORITATIVE_MIO_IDENTITY_JOIN")
+# A022: versioned owner sets. v1 is the A012-era set (focus and static modifiers had no owner and stay
+# UNRESOLVED / NO_CONTRIBUTOR_DIAGNOSTIC_FOR_DOMAIN); its output is byte-identical to the pre-A020 builder.
+# v2 adds the A020 national-focus and A021 static-modifier owners and is the default.
+V1_EXCLUDED_DOMAINS = frozenset({"common/national_focus", "common/modifiers"})
+VERSIONS = {"v1": tuple(d for d in DOMAIN_OWNERS if d not in V1_EXCLUDED_DOMAINS), "v2": tuple(DOMAIN_OWNERS)}
 
 
 def _key(row):
@@ -73,8 +78,14 @@ def _check(diag, name, classification, snapshot):
         raise ValueError("%s snapshot hash mismatch" % name)
 
 
-def build_coverage_matrix(roles, diagnostics, snapshot_sha256):
-    """diagnostics: {diagnostic name: output}; every owner listed in DOMAIN_OWNERS and MIO is required."""
+def build_coverage_matrix(roles, diagnostics, snapshot_sha256, version="v2"):
+    """diagnostics: {diagnostic name: output}; every owner of ``version`` (VERSIONS) and MIO is required.
+
+    ``version="v1"`` reproduces the A012 output byte-for-byte; ``"v2"`` (default) adds the A020/A021 owners.
+    """
+    if version not in VERSIONS:
+        raise ValueError("unknown coverage matrix version")
+    owners = {d: DOMAIN_OWNERS[d] for d in VERSIONS[version]}
     if (not isinstance(roles, dict) or roles.get("classification") != ROLE_CLASSIFICATION
             or roles.get("source_applicability_proven") is not False
             or roles.get("factory_efficiency_execution_authorized") is not False):
@@ -82,7 +93,7 @@ def build_coverage_matrix(roles, diagnostics, snapshot_sha256):
     if not isinstance(snapshot_sha256, str) or not snapshot_sha256:
         raise ValueError("snapshot hash required")
     indexes = {}
-    for domain, (name, cls, field, _) in DOMAIN_OWNERS.items():
+    for domain, (name, cls, field, _) in owners.items():
         diag = diagnostics.get(name)
         _check(diag, name, cls, snapshot_sha256)
         if diag.get("source_sha256") != roles.get("source_sha256"):
@@ -105,7 +116,7 @@ def build_coverage_matrix(roles, diagnostics, snapshot_sha256):
             raise ValueError("duplicate source container")
         seen.add(k)
         domain = row["source_domain"]
-        owner = DOMAIN_OWNERS.get(domain)
+        owner = owners.get(domain)
         inst = {"family": "country_modifier_container", "source_domain": domain, "path": row["path"],
                 "brace_path": [b.get("name") for b in row["brace_path"]],
                 "opening_lines": list(k[1]), "modifier_keys": sorted(row["modifier_keys"]),
@@ -147,7 +158,7 @@ def build_coverage_matrix(roles, diagnostics, snapshot_sha256):
             cell = matrix.setdefault(comp, {}).setdefault(i["family"], {ACTIVE: 0, INACTIVE: 0, UNRESOLVED: 0})
             cell[i["category"]] += 1
     unresolved = sum(i["category"] == UNRESOLVED for i in instances)
-    return {
+    out = {
         "classification": CLASSIFICATION,
         "source_sha256": roles.get("source_sha256"),
         "snapshot_sha256": snapshot_sha256,
@@ -168,6 +179,10 @@ def build_coverage_matrix(roles, diagnostics, snapshot_sha256):
         "factory_efficiency_execution_authorized": False,
         "authoritative_modifier_ledger": None,
     }
+    if version != "v1":  # v1 keeps the exact A012 key set
+        out["matrix_version"] = version
+        out["owner_domains"] = sorted(owners)
+    return out
 
 
 def _nested_counts(instances):

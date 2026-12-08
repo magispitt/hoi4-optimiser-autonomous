@@ -1,0 +1,75 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-08T18:05:58Z",
+  "run_finished_at": "2026-12-08T18:10:02Z",
+  "starting_commit": "0690bf1466ca34d20ae814e01e516ec8c676bff4",
+  "precommit_head": "0690bf1466ca34d20ae814e01e516ec8c676bff4",
+  "topic": "A022: coverage matrix v2 (A020 focus + A021 static-modifier owners as a versioned output) and v1->v2 delta report (diagnostics)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    ".github/workflows/source-contract-v2.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261208T181002Z_a022_coverage_matrix_v2_delta.json",
+    "working/v090/source_provenance/COVERAGE_MATRIX_V2.json",
+    "working/v090/source_provenance/COVERAGE_MATRIX_V2_DELTA.json",
+    "working/v090/source_provenance/COVERAGE_MATRIX_V2_DELTA.md",
+    "working/v090/source_provenance/source_contributor_coverage_delta.py",
+    "working/v090/source_provenance/source_contributor_coverage_delta_cli.py",
+    "working/v090/source_provenance/source_contributor_coverage_matrix.py",
+    "working/v090/source_provenance/test_source_contributor_coverage_delta.py"
+  ],
+  "tests": [
+    {
+      "name": "working/v090/source_provenance/test_source_*.py incl. 15 new A022 regressions (423 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "source-contract v2 pipeline run locally from census through all diagnostics; v1 mode output sha256 equals the pre-A020 (f5b1070^) builder's output on the same inputs; new --check step passes against the rebuilt pipeline",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "exact-SHA CI of this commit",
+      "status": "NOT_RUN",
+      "environment": "pending at receipt time"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "0690bf1466ca34d20ae814e01e516ec8c676bff4",
+    "status": "PASS",
+    "details": "HOI4 repository validation and HOI4 approximation tools success; source-contract v2 regression NOT_APPLICABLE for the starting commit (path filter)"
+  },
+  "evidence_used": [
+    "pinned game-files ZIP baseline/v089/project/HOI4 basic information.zip (read-only, via the existing pipeline)",
+    "accepted Chat 1 pre-turn snapshot (read-only)",
+    "pre-A020 builder from git history (f5b1070^) as the A012 byte reference"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "directive_check": "OWNER_DIRECTIVE_2026-12-07: exactness-track task, aligned. No single-stat default, known defect or acceptance test involved, so no amendment. Task premise adjusted in implementation only: A020/A021 had already extended the builder in place, so A012 reproducibility is provided by an explicit version='v1' mode verified byte-identical to the pre-A020 builder rather than by a separate copy.",
+  "receipt_summary": {
+    "capability_improved": "none user-facing; exactness evidence: the coverage matrix is now versioned (v1 = A012 output, v2 = with A020/A021 owners) and a committed, CI-checked delta report shows what the new owners changed",
+    "limitation_reduced": "Before/after resolution is now auditable per domain and cap/gain/start component, with every remaining UNRESOLVED instance and its reason listed; A012 output stays reproducible (sha256 1461353b...). Delta v1->v2: 332 instances; UNRESOLVED 118 -> 117, INACTIVE 208 -> 209, ACTIVE 6 -> 6; only common/modifiers (diff_strong_ai_generic -> RESOLVED_INACTIVE) and common/national_focus change; 6 instances change category or reason.",
+    "evidence": "committed working/v090/source_provenance/COVERAGE_MATRIX_V2.json, COVERAGE_MATRIX_V2_DELTA.json/.md; regressions re-derive the committed counts from the committed matrix and the synthetic delta by hand; new workflow step runs the CLI with --check against the pipeline output",
+    "flagship_advisor_benefits": false,
+    "benchmark_results_changed": false,
+    "main_deficiencies_remaining": "117 instances remain UNRESOLVED (country leaders 49, MIO 53, decisions 7, static modifiers 4, ideas 3, national focus 1); no condition/scope evaluation; presence resolution is not applicability. Primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED unchanged. Infrastructure dependency: gives later source-resolution tasks a measurable before/after baseline."
+  },
+  "next_action": "Check this commit's exact-SHA CI (repository validation and source-contract v2 regression, which applies), then tasks[125] R008 only if time and CI allow.",
+  "notes": "Diagnostics only; v1/v2/v3 schemas, accepted snapshot, frozen evidence and exact owners unchanged; no status field promoted; no after-state fitting. Queue cursor 124 -> 125.",
+  "automation_execution": {
+    "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+    "run_id": "session_015GHZW1obGFao27P1df6bP4",
+    "scheduled_for": "2026-12-08T18:05:00Z",
+    "started_at": "2026-12-08T18:05:58Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-08/session_015GHZW1obGFao27P1df6bP4.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-08/session_015GHZW1obGFao27P1df6bP4.end.json"
+  }
+}
