@@ -35,6 +35,10 @@ MAX_SCREEN = 200
 SCREEN_NOTE = ("every screened template fights every cell once in the deterministic expected-value engine; the best N "
                "by the same metric (plus the naive soft_attack_per_ic top) are then ranked with the stochastic engine")
 REFERENCE_TEMPLATES = ("infantry_10", "infantry_7_2", "infantry_9_1")
+# R006: a mobile or armoured force plausibly meets mobile enemies, not only infantry. Roles whose pools hold mobile
+# line units are also fought against these generic mobile references (APPROXIMATED opponent set, printed).
+MOBILE_REFERENCE_TEMPLATES = ("cavalry_10", "motorized_10")
+MOBILE_ROLES = ("mobile", "armor")
 PREFILTER = ("soft_attack_per_ic", "defense_per_ic", "breakthrough_per_ic", "max_organisation_per_ic", "hard_attack")
 PREFILTER_STATS = {"soft_attack_per_ic": ("soft_attack", True), "defense_per_ic": ("defense", True),
                    "breakthrough_per_ic": ("breakthrough", True),
@@ -147,19 +151,22 @@ def screen_pool(rows, accept_fn, cap=MAX_SCREEN):
     return list(picked.values()), sorted(t for t, v in seen.items() if v is None), tops
 
 
-def reference_opponents(technologies, dlcs, stat_context, land, combat=None):
-    """The bundled generic templates this technology set can field legally."""
+def reference_opponents(technologies, dlcs, stat_context, land, combat=None, role=None):
+    """The bundled generic templates this technology set can field legally. For a mobile or armour ``role`` (R006)
+    the generic mobile references (cavalry, motorized) are added to the infantry ones; a mobile reference this
+    technology set cannot field is listed under ``not_fieldable`` and skipped."""
     from tools.approx.division_eval import load_template_arg
     sim, adapter = _engine(combat)
     out, skipped = [], []
-    for name in REFERENCE_TEMPLATES:
+    names = REFERENCE_TEMPLATES + (MOBILE_REFERENCE_TEMPLATES if role in MOBILE_ROLES else ())
+    for name in names:
         got = accept(load_template_arg(name), technologies, dlcs, stat_context, land, sim, adapter)
         if got is None:
             skipped.append(name)
         else:
             out.append({"id": name, "evaluation": got[0], "stats": got[1]})
     if not out:
-        raise CombatRankError(f"no reference opponent {list(REFERENCE_TEMPLATES)} is legal and equippable with this "
+        raise CombatRankError(f"no reference opponent {list(names)} is legal and equippable with this "
                               "technology set; combat ranking UNRESOLVED")
     return out, {"source": "bundled generic reference templates at the same tag and date",
                  "templates": [o["id"] for o in out], "not_fieldable": skipped}

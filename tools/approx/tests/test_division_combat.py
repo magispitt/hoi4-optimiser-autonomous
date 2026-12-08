@@ -86,3 +86,20 @@ def test_land_force_design_default_is_combat():
     assert rep["parameters"]["value"]["division_objective"] == "combat"
     assert sec["objective"]["value"]["stat"] == "combat" and sec["combat"]["value"]["candidates_simulated"] <= 3
     assert dc.METRIC in lfd.render_text(rep)
+
+
+def test_mobile_roles_also_fight_mobile_references(combat):
+    """R006: the GER/ENG mobile and armor roles lost head-to-head to a cheap cavalry template because they were ranked
+    against infantry references only; mobile and armor roles now also face the generic cavalry and motorized ones."""
+    techs = combat["technologies"]["value"]
+    land = dd._land()
+    base, binfo = dc.reference_opponents(techs, (), "date", land)
+    assert sorted(binfo["templates"] + binfo["not_fieldable"]) == sorted(dc.REFERENCE_TEMPLATES)
+    for role in ("infantry", "mobile", "armor"):
+        got, info = dc.reference_opponents(techs, (), "date", land, role=role)
+        wanted = dc.REFERENCE_TEMPLATES + (dc.MOBILE_REFERENCE_TEMPLATES if role != "infantry" else ())
+        assert sorted(info["templates"] + info["not_fieldable"]) == sorted(wanted)
+        assert [o["id"] for o in got] == info["templates"]
+    mobile, minfo = dc.reference_opponents(techs, (), "date", land, role="mobile")
+    assert minfo["templates"][:len(binfo["templates"])] == binfo["templates"]
+    assert set(minfo["templates"]) - set(binfo["templates"]) == set(dc.MOBILE_REFERENCE_TEMPLATES) - set(minfo["not_fieldable"])

@@ -129,15 +129,19 @@ def run_scenario(zf, tool, tag, date, land=None, cache=None):
     finally:
         dc.rank = original
     dlcs = tuple(rep["enabled_dlcs"]["value"])
-    opponents, oinfo = dc.reference_opponents(techs, dlcs, "date", land)
-    roles, seen = {}, {}
+    roles, seen, opp_ids = {}, {}, {}
     for role, sec in sections.items():
-        key = json.dumps([r["template_id"] for r in sec["templates"]])
+        # R006: the non-domination check uses the opponent set the role was ranked against (infantry references,
+        # plus the generic mobile references for the mobile and armor roles)
+        opponents, oinfo = dc.reference_opponents(techs, dlcs, "date", land, role=role)
+        opp_ids[role] = oinfo["templates"]
+        key = json.dumps([[r["template_id"] for r in sec["templates"]], oinfo["templates"]])
         if key not in seen:
             seen[key] = evaluate_section(sec, techs, dlcs, opponents, land)
         roles[role] = seen[key]
     return {"verdict": "PASS" if all(r["verdict"] == "PASS" for r in roles.values()) else "FAIL",
-            "opponents": oinfo["templates"], "roles": roles}
+            "opponents": opp_ids.get("infantry") or next(iter(opp_ids.values())), "opponents_by_role": opp_ids,
+            "roles": roles}
 
 
 def load_results(path=RESULTS):
@@ -179,7 +183,7 @@ def agreement(recorded, got):
 
 def describe(key, res):
     lines = [f"{res['verdict']} {key} (seeds: ranking {RANK_SEED}, held-out {HOLDOUT_SEED}; {RUNS} runs; "
-             f"opponents {res['opponents']}; terrains {BOUNDS['terrains']})"]
+             f"opponents {res.get('opponents_by_role') or res['opponents']}; terrains {BOUNDS['terrains']})"]
     for role, r in res["roles"].items():
         if "recommended" not in r:
             lines.append(f"  {role}: {r['verdict']} ({r['reason']})")

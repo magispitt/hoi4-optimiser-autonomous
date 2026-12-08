@@ -1,0 +1,64 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-08T00:06:33Z",
+ "run_finished_at": "2026-12-08T00:52:00Z",
+ "starting_commit": "e28eff4f9f43e2f41d8aead2a5a60e2e09c5bcf3",
+ "precommit_head": "e28eff4f9f43e2f41d8aead2a5a60e2e09c5bcf3",
+ "topic": "R006: mobile/armor acceptance diagnosis; mobile references added to the mobile and armor ranking opponents",
+ "task_id": "R006",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "tools/approx/README.md",
+  "tools/approx/acceptance.py",
+  "tools/approx/acceptance_results.json",
+  "tools/approx/division_combat.py",
+  "tools/approx/division_designs.py",
+  "tools/approx/land_force_design.py",
+  "tools/approx/division_templates/cavalry_10.json",
+  "tools/approx/division_templates/motorized_10.json",
+  "tools/approx/tests/test_division_combat.py"
+ ],
+ "tests": [
+  {
+   "name": "test_acceptance.py + test_division_combat.py (15 passed, incl. 1 new R006 test)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "test_examples.py + test_land_force_design.py (23 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "acceptance --tool land_force_design for all six tags/dates, re-recorded with --merge",
+   "status": "EXECUTED",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "remaining approximation-tools tests and shards (exact-SHA CI is the authority)",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "e28eff4f9f43e2f41d8aead2a5a60e2e09c5bcf3",
+  "status": "PASS",
+  "details": "HOI4 repository validation success; approximation tools and source-contract v2 NOT_APPLICABLE (queue-only planner commit)"
+ },
+ "evidence_used": [
+  "pinned game files read-only from baseline/v089/project/HOI4 basic information.zip"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "directive_check": "Task kept; no acceptance test, threshold, seed or bound weakened. The non-domination check now uses the per-role opponent set the role was ranked against (the head-to-head criterion is unchanged). ROM mobile/armor still PASS; GER and ENG mobile/armor still FAIL. Certified designer, adapter and simulator unmodified.",
+ "receipt_summary": {
+  "capability_improved": "mobile and armor division ranking now also fights generic cavalry and motorized references (printed per role as opponents_by_role); GER/ENG mobile and armor recommendation moves from division-41f2a94c64490b0c to division-1863df6410e522e6 at 1939.9.1.",
+  "limitation_reduced": "mobile templates were ranked against infantry-only opponents.",
+  "evidence": "README 'R006 diagnosis'; re-recorded acceptance_results.json; new regression test_mobile_roles_also_fight_mobile_references.",
+  "flagship_advisor_benefit": "force_for_date's land stage uses land_force_design, so its mobile and armor ranking uses the new opponent set; worked examples (ROM/ENG/SOV) did not change under test_examples.",
+  "benchmark_change": "no verdict change: GER and ENG mobile/armor remain FAIL (head-to-head exchange about 0.26 against artillery+10 cavalry at equal IC); ROM remains PASS.",
+  "remaining_deficiencies": "mobile and armor pools are identical until tank designs are inserted into armor templates (Milestone B); the cheap cavalry template still beats motorized recommendations at equal equipment IC while the ranking metric prefers motorized (non-transitive). Candidate follow-ups: worst-case-cell ranking or a held-out rival opponent. Task only partially met 'fix the cause'; verdicts recorded as they come out."
+ }
+}

@@ -352,7 +352,7 @@ def build_report(zf, tag, date, width, role="infantry", line_units=None, support
                           max_support, stat_context, land)
         try:
             opponents, oinfo = (dc.enemy_opponents(zf, enemy, date, start=start, land=land) if enemy else
-                                dc.reference_opponents(techs + assumed, dlcs, stat_context, land))
+                                dc.reference_opponents(techs + assumed, dlcs, stat_context, land, role=role))
         except dc.CombatRankError as exc:
             raise DivisionDesignsError(str(exc)) from exc
         sec = combat_rank_section(sec, techs + assumed, opponents, oinfo, top, dlcs, stat_context, land,

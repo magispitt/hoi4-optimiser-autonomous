@@ -143,8 +143,9 @@ def build_report(zf, tag, date, width=DEFAULT_WIDTH, tank_roles=DEFAULT_TANK_ROL
                         td.designs_for(all_techs, r, None, dlcs, tank_objective, top, tank_limit, upgrades, land))
         if by_combat:
             dd._positive("--top", top)
-            opponents, oinfo = (dc.enemy_opponents(zf, enemy, date, start=start, land=land) if enemy else
-                                dc.reference_opponents(all_techs, dlcs, "date", land))
+            if enemy:
+                opponents, oinfo = dc.enemy_opponents(zf, enemy, date, start=start, land=land)
+            refs = {}  # R006: mobile/armor roles also fight generic mobile references (one set per role family)
         for r in division_roles:
             if not by_combat:
                 divisions[r] = dd.designs_for(all_techs, width, r, None, None, dlcs, division_objective, top,
@@ -152,6 +153,11 @@ def build_report(zf, tag, date, width=DEFAULT_WIDTH, tank_roles=DEFAULT_TANK_ROL
                 continue
             sec = dd.combat_pool(all_techs, width, r, None, None, dlcs, division_limit, width_slack, max_support,
                                  "date", land)
+            if not enemy:
+                fam = r in dc.MOBILE_ROLES
+                if fam not in refs:
+                    refs[fam] = dc.reference_opponents(all_techs, dlcs, "date", land, role=r)
+                opponents, oinfo = refs[fam]
             divisions[r] = dd.combat_rank_section(sec, all_techs, opponents, oinfo, top, dlcs, "date", land,
                                                   combat_options)
     except (td.TankDesignsError, dd.DivisionDesignsError, dc.CombatRankError) as exc:
