@@ -1,0 +1,19 @@
+{
+  "run_id": "fallback-20261208T140558Z",
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "role": "WORKER",
+  "scheduled_for": "2026-12-08T14:05:00Z",
+  "started_at": "2026-12-08T14:05:58Z",
+  "finished_at": "2026-12-08T14:12:30Z",
+  "duration_seconds": 392,
+  "ran_over_one_hour": false,
+  "next_hour_boundary": "2026-12-08T15:05:00Z",
+  "overlap_into_next_slot_seconds": 0,
+  "project_start_head": "6c6eb370440b2e985aaec583aaf352c08dd50871",
+  "project_end_head": "941ad991ea5060cd1229814fee295cce3158d1ab",
+  "project_commit_sha": "941ad991ea5060cd1229814fee295cce3158d1ab",
+  "project_commits": ["941ad991ea5060cd1229814fee295cce3158d1ab"],
+  "outcome": "PROGRESS_COMMITTED",
+  "ci_state_at_finish": "Starting HEAD 6c6eb37: repository validation PASS; approximation tools FAIL (smoke job cancelled at 45-minute limit, no assertion failed). Repair 941ad99 (cursor unchanged at 123): repository validation success; approximation tools queued, pending.",
+  "notes": "capacity_stop_reason=approx-tools CI of the repair queued/pending and takes 35-45 minutes, cannot complete within the chain window; substantive_stages=1; project_commits=1; ci_cycles=1. First link was a CI repair: smoke job split into smoke/smoke-b/smoke-c, no step removed, aggregate requires all, workflow test checks the union. Next run: check 941ad99 approx-tools; if green execute R007 (cursor 123). Run id is a fallback id."
+}
