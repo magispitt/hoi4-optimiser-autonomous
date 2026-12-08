@@ -1,0 +1,57 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-08T02:05:55Z",
+ "run_finished_at": "2026-12-08T02:13:14Z",
+ "starting_commit": "1b4599a8bf5db9883049609d1d33578ec5c6b05e",
+ "precommit_head": "f5b1070665c5eb8bc5052abc75f7c947eedf63bf",
+ "topic": "CI repair of A020 (f5b1070): target-effect crosscheck must build the national_focus_state diagnostic",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "working/v090/source_universe/target_effect_catalogue_crosscheck.py",
+  "working/v090/source_universe/TARGET_EFFECT_CATALOGUE_CROSSCHECK_REPORT.json",
+  "runs/20261208T022000Z_a020_ci_repair.json"
+ ],
+ "tests": [
+  {
+   "name": "source_universe test_target_effect_catalogue_crosscheck, test_transitive_effect_reference_diagnostic, test_mio_catalogue_crosscheck (28 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3)"
+  },
+  {
+   "name": "target_effect and transitive reports regenerated and compared with cmp; verify_source_universe_extraction.py; validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "f5b1070665c5eb8bc5052abc75f7c947eedf63bf",
+  "status": "FAIL",
+  "details": "HOI4 repository validation failed at step 'Target-effect catalogue cross-check against the A012 coverage matrix': build_coverage_matrix now requires the national_focus_state diagnostic (A020). Source-contract v2 regression success."
+ },
+ "evidence_used": [
+  "pinned game-files ZIP (read-only)",
+  "accepted Chat 1 pre-turn snapshot (read-only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "directive_check": "CI repair only; queue cursor not advanced (stays 119).",
+ "receipt_summary": {
+  "capability_improved": "none user-facing",
+  "limitation_reduced": "restores green CI for the A020 matrix wiring",
+  "evidence": "the only report change is one reason string for the national_focus container: NO_CONTRIBUTOR_DIAGNOSTIC_FOR_DOMAIN -> DIAGNOSTIC_STATUS_UNRESOLVED (category stays UNRESOLVED); transitive report byte-identical",
+  "flagship_advisor_benefits": false,
+  "benchmark_results_changed": false,
+  "main_deficiencies_remaining": "unchanged; see A020 receipt"
+ },
+ "next_action": "Check this commit's exact-SHA CI; then tasks[119] R010 only if enough time remains (approx-tools CI is long).",
+ "notes": "Repair of my own commit f5b1070; matrix consumers outside source_provenance (target_effect_catalogue_crosscheck) were missed because the source-contract path filter does not cover them locally.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZW1RFMXrrx5FE8javJw",
+  "scheduled_for": "2026-12-08T02:05:00Z",
+  "started_at": "2026-12-08T02:05:55Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-08/session_015GHZW1RFMXrrx5FE8javJw.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-08/session_015GHZW1RFMXrrx5FE8javJw.end.json"
+ }
+}

@@ -46,6 +46,7 @@ from source_dynamic_modifier_presence import build_dynamic_modifier_presence  # 
 from source_idea_contributor_candidates import build_idea_candidates  # noqa: E402
 from source_idea_save_activation import build_idea_save_activation  # noqa: E402
 from source_leader_adviser_identity import build_leader_adviser_identity  # noqa: E402
+from source_national_focus_state import build_national_focus_state, zip_reader  # noqa: E402
 from source_mio_identity import build_mio_identity, scan_source  # noqa: E402
 from source_technology_contributor_candidates import build_technology_candidates  # noqa: E402
 from source_technology_save_completion import build_technology_save_completion  # noqa: E402
@@ -120,6 +121,7 @@ def build_matrix_inputs(game_zip: Path = v.GAME_ZIP, snapshot_path: Path = SNAPS
         "bop_presence": build_bop_presence(roles, snapshot),
         "decision_identity": build_decision_identity(roles, snapshot),
         "leader_adviser_identity": build_leader_adviser_identity(roles, snapshot),
+        "national_focus_state": build_national_focus_state(roles, snapshot, zip_reader(str(game_zip))),
         "mio_identity": mio,
     }
     matrix = build_coverage_matrix(roles, diagnostics, snapshot.get("canonical_snapshot_sha256"))
