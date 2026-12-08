@@ -35,7 +35,7 @@ def test_holdout_seed_differs_from_ranking_seed():
 
 def test_record_covers_every_scenario_with_current_bounds():
     results = acc.load_results()
-    assert sorted(results) == sorted(acc.all_keys()) and len(results) == 12
+    assert sorted(results) == sorted(acc.all_keys()) and len(results) == 18
     for res in results.values():
         assert res["verdict"] == ("PASS" if all(r["verdict"] == "PASS" for r in res["roles"].values()) else "FAIL")
 
@@ -53,8 +53,8 @@ def test_readiness_reports_failures_missing_scenarios_and_bad_records(tmp_path):
     data = json.loads(path.read_text())
     data["bounds"] = {}
     path.write_text(json.dumps(data))
-    assert all(len(bad) == 6 for bad in acc.readiness(path).values())
-    assert all(len(bad) == 6 for bad in acc.readiness(tmp_path / "missing.json").values())
+    assert all(len(bad) == 9 for bad in acc.readiness(path).values())
+    assert all(len(bad) == 9 for bad in acc.readiness(tmp_path / "missing.json").values())
 
 
 def test_front_door_marks_not_ready(monkeypatch):
@@ -66,10 +66,13 @@ def test_front_door_marks_not_ready(monkeypatch):
 
 
 def test_agreement_flags_verdict_and_template_changes():
-    rec = {"verdict": "PASS", "roles": {"infantry": {"verdict": "PASS", "recommended": "a"}}}
+    techs = {"count": 3, "sha256": "x" * 64}
+    rec = {"verdict": "PASS", "technologies": techs, "roles": {"infantry": {"verdict": "PASS", "recommended": "a"}}}
     assert acc.agreement(rec, rec) == []
-    got = {"verdict": "PASS", "roles": {"infantry": {"verdict": "PASS", "recommended": "b"}}}
+    got = {"verdict": "PASS", "technologies": techs, "roles": {"infantry": {"verdict": "PASS", "recommended": "b"}}}
     assert acc.agreement(rec, got) == ["infantry recommended: a -> b"]
+    other = {**got, "technologies": {"count": 4, "sha256": "y" * 64}}
+    assert acc.agreement(rec, other)[0].startswith("technology set")
     assert acc.agreement(None, got) == ["scenario is not recorded"]
 
 
@@ -79,3 +82,35 @@ def test_workflow_runs_every_scenario():
     assert f"tag: [{', '.join(acc.TAGS)}]" in workflow
     assert "date: [" + ", ".join(f'"{d}"' for d in acc.DATES) + "]" in workflow
     assert "--date ${{ matrix.date }} --check" in workflow
+
+
+def test_date_labels_and_tech_set_disclosure():
+    assert acc.split_date("1939.9.1+research") == ("1939.9.1", True) and acc.split_date("1939.9.1") == ("1939.9.1", False)
+    a = acc.tech_set_summary(["b", "a", "a"])
+    assert a["count"] == 2 and a == acc.tech_set_summary(["a", "b"]) and a != acc.tech_set_summary(["a", "c"])
+
+
+def test_every_record_discloses_its_technology_set_and_research_adds_to_start_set():
+    results = acc.load_results()
+    for key, res in results.items():
+        assert res["technologies"]["count"] > 0 and len(res["technologies"]["sha256"]) == 64, key
+        assert bool(res["technologies"]["research_targets"]) == key.endswith(acc.RESEARCH), key
+    # the 1939.9.1 start-technology scenarios repeat the 1936.6.1 set (the defect R010 makes visible); research differs
+    for tool in acc.TOOLS_UNDER_TEST:
+        for tag in acc.TAGS:
+            early = results[acc.scenario_key(tool, tag, "1936.6.1")]["technologies"]
+            late = results[acc.scenario_key(tool, tag, "1939.9.1")]["technologies"]
+            res = results[acc.scenario_key(tool, tag, "1939.9.1" + acc.RESEARCH)]["technologies"]
+            assert early["sha256"] == late["sha256"] and res["sha256"] != late["sha256"]
+            assert res["count"] > late["count"]
+
+
+def test_researched_set_is_strict_superset_of_start_set_for_one_tag():
+    from tools.approx.clausewitz import open_pinned
+    with open_pinned(None) as zf:
+        start, _ = acc.scenario_technologies(zf, "GER", "1939.9.1")
+        researched, targets = acc.scenario_technologies(zf, "GER", "1939.9.1" + acc.RESEARCH)
+        assert targets == acc.land_research_targets(zf) and targets
+    assert set(start) < set(researched)
+    recorded = acc.load_results()["division_designs:GER:1939.9.1+research"]["technologies"]
+    assert acc.tech_set_summary(researched) == {"count": recorded["count"], "sha256": recorded["sha256"]}

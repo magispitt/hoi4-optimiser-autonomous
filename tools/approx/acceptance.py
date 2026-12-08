@@ -10,6 +10,11 @@ certified combat path of ``tools.approx.division_combat`` on a seed the ranking 
     other candidate has mean win rate and mean exchange (the two parts of the documented metric) both at least as
     high and one of them higher.
 
+R010: a date label ``D+research`` runs the same scenario with the technologies of ``tech_at_date`` after the design-driven
+research targets of ``land_research_targets`` (the unlock technologies of the land equipment levels and sub-units the
+division pools draw on, APPROXIMATED; idle research slots stay unmodelled). Every record states the technology set it
+used (count and sha256 of the sorted ids) so a later date that reuses the start technologies is visible.
+
 A role without a recommendation or a naive comparison template is FAIL. A scenario passes only when every role does.
 ``acceptance_results.json`` records the verdicts; ``--check`` re-runs a scenario and fails when it no longer agrees
 with the record. The front door (``python -m tools.approx list``) shows NOT READY for a tool unless every one of its
@@ -21,6 +26,7 @@ CLI:  python -m tools.approx.acceptance [--tool T ...] [--tag TAG ...] [--date D
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -29,7 +35,15 @@ RESULTS = Path(__file__).resolve().parent / "acceptance_results.json"
 SCHEMA = "land_acceptance/1"
 TOOLS_UNDER_TEST = ("division_designs", "land_force_design")
 TAGS = ("ROM", "GER", "ENG")
-DATES = ("1936.6.1", "1939.9.1")
+RESEARCH = "+research"
+DATES = ("1936.6.1", "1939.9.1", "1939.9.1" + RESEARCH)
+# R010: land parts whose unlock technologies are researched in the "+research" scenarios (a chosen gameplay parameter,
+# APPROXIMATED); the technology ids themselves come from the pinned game files' unlock index
+RESEARCH_EQUIPMENT = ("infantry_equipment_1", "infantry_equipment_2", "artillery_equipment_1", "artillery_equipment_2",
+                      "anti_tank_equipment_1", "anti_tank_equipment_2", "anti_air_equipment_1", "anti_air_equipment_2",
+                      "motorized_equipment_1", "mechanized_equipment_1")
+RESEARCH_SUBUNITS = ("field_guns", "anti_tank_battery", "anti_air_battery", "fire_support", "motorized", "mechanized",
+                     "engineer", "recon")
 LAND_ROLES = ("infantry", "mobile", "armor")
 RANK_SEED = 1
 HOLDOUT_SEED = 101
@@ -38,6 +52,28 @@ BOUNDS = {"width": 20, "division_limit": 100, "max_support": 1, "combat_candidat
           "terrains": ["plains", "forest"], "rank_seed": RANK_SEED, "holdout_seed": HOLDOUT_SEED}
 NAIVE = "soft_attack_per_ic"
 EPS = 1e-9
+
+
+def split_date(label):
+    """-> (calendar date, researched flag) of a scenario date label."""
+    return (label[:-len(RESEARCH)], True) if label.endswith(RESEARCH) else (label, False)
+
+
+def tech_set_summary(techs):
+    """Count and sha256 of the sorted technology ids (the disclosure every record carries)."""
+    ids = sorted(set(techs))
+    return {"count": len(ids), "sha256": hashlib.sha256("\n".join(ids).encode("utf-8")).hexdigest()}
+
+
+def land_research_targets(zf):
+    """Unlock technologies of ``RESEARCH_EQUIPMENT`` and ``RESEARCH_SUBUNITS`` (APPROXIMATED design-driven targets)."""
+    from tools.approx import design_techs as dt
+    index = dt.unlock_index(zf)
+    out = []
+    for cat, ids in (("equipment", RESEARCH_EQUIPMENT), ("subunit", RESEARCH_SUBUNITS)):
+        for part in ids:
+            out += [e["technology"] for e in index[cat].get(part, [])]
+    return sorted(dict.fromkeys(out))
 
 
 def scenario_key(tool, tag, date):
@@ -92,7 +128,17 @@ def evaluate_section(sec, techs, dlcs, opponents, land):
     return judge_role(top_id, naive_id, head, {i: fight(i, opponents) for i in mine})
 
 
-def run_scenario(zf, tool, tag, date, land=None, cache=None):
+def scenario_technologies(zf, tag, label):
+    """-> (technologies, research targets) a scenario uses, from tech_at_date (cheap; no combat)."""
+    from tools.approx.tech_at_date import build_report
+    date, researched = split_date(label)
+    targets = land_research_targets(zf) if researched else []
+    return list(build_report(zf, tag, date, targets)["technologies"]["value"]), targets
+
+
+def run_scenario(zf, tool, tag, label, land=None, cache=None):
+    date, researched = split_date(label)
+    targets = land_research_targets(zf) if researched else []
     from tools.approx import division_combat as dc
     from tools.approx import division_designs as dd
     from tools.approx import land_force_design as lfd
@@ -116,13 +162,13 @@ def run_scenario(zf, tool, tag, date, land=None, cache=None):
     try:
         if tool == "division_designs":
             rep = dd.build_report(zf, tag, date, BOUNDS["width"], top=top, limit=BOUNDS["division_limit"],
-                                  max_support=BOUNDS["max_support"], combat_options=options)
+                                  max_support=BOUNDS["max_support"], combat_options=options, targets=targets)
             sections, techs = {"infantry": rep}, rep["technologies"]["value"]
         elif tool == "land_force_design":
             rep = lfd.build_report(zf, tag, date, width=BOUNDS["width"], tank_roles=["light"], tank_limit=5,
                                    tank_objective="soft_attack_per_ic",  # R005: the verdict reads only the division sections
                                    division_roles=LAND_ROLES, top=top, division_limit=BOUNDS["division_limit"],
-                                   max_support=BOUNDS["max_support"], combat_options=options, land=land)
+                                   max_support=BOUNDS["max_support"], combat_options=options, land=land, targets=targets)
             sections, techs = rep["division_templates"], rep["technologies"]["assumed"]["value"]
         else:
             raise ValueError(f"unknown tool under test {tool!r}")
@@ -140,6 +186,8 @@ def run_scenario(zf, tool, tag, date, land=None, cache=None):
             seen[key] = evaluate_section(sec, techs, dlcs, opponents, land)
         roles[role] = seen[key]
     return {"verdict": "PASS" if all(r["verdict"] == "PASS" for r in roles.values()) else "FAIL",
+            "technologies": {**tech_set_summary(techs), "research_targets": targets,
+                             "research_targets_tag": "APPROXIMATED" if researched else None},
             "opponents": opp_ids.get("infantry") or next(iter(opp_ids.values())), "opponents_by_role": opp_ids,
             "roles": roles}
 
@@ -172,6 +220,9 @@ def agreement(recorded, got):
     if recorded is None:
         return ["scenario is not recorded"]
     out = []
+    a, b = recorded.get("technologies"), got.get("technologies")
+    if a is None or b is None or (a["count"], a["sha256"]) != (b["count"], b["sha256"]):
+        out.append(f"technology set {a and (a['count'], a['sha256'][:12])} -> {b and (b['count'], b['sha256'][:12])}")
     if recorded["verdict"] != got["verdict"]:
         out.append(f"verdict {recorded['verdict']} -> {got['verdict']}")
     for role in sorted(set(recorded["roles"]) | set(got["roles"])):
@@ -183,7 +234,9 @@ def agreement(recorded, got):
 
 def describe(key, res):
     lines = [f"{res['verdict']} {key} (seeds: ranking {RANK_SEED}, held-out {HOLDOUT_SEED}; {RUNS} runs; "
-             f"opponents {res.get('opponents_by_role') or res['opponents']}; terrains {BOUNDS['terrains']})"]
+             f"opponents {res.get('opponents_by_role') or res['opponents']}; terrains {BOUNDS['terrains']}; "
+             f"technologies {res['technologies']['count']} sha256 {res['technologies']['sha256'][:12]}, "
+             f"{len(res['technologies']['research_targets'])} research targets)"]
     for role, r in res["roles"].items():
         if "recommended" not in r:
             lines.append(f"  {role}: {r['verdict']} ({r['reason']})")

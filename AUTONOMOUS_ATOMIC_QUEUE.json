@@ -4,7 +4,7 @@
  "branch": "autonomous-dev",
  "milestone": "v0.90",
  "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
- "cursor": 119,
+ "cursor": 120,
  "queue_rules": {
   "one_task_per_scheduled_invocation": false,
   "max_task_commits_per_invocation": 3,
@@ -624,7 +624,7 @@
    "id": "X035",
    "track": "APPROXIMATION",
    "title": "Field-a-force objective: divisions equipped and manned by the war date",
-   "objective": "Add `--field TEMPLATE_JSON` to production_plan (and a manpower_check helper) that converts a division template into its equipment and manpower needs, and reports how many full-strength divisions can be equipped from the planned production by the war date and how many the country's manpower supports (state manpower \u00d7 the source recruitable-population factor of the active conscription law, from country_start or the X029 save).",
+   "objective": "Add `--field TEMPLATE_JSON` to production_plan (and a manpower_check helper) that converts a division template into its equipment and manpower needs, and reports how many full-strength divisions can be equipped from the planned production by the war date and how many the country's manpower supports (state manpower × the source recruitable-population factor of the active conscription law, from country_start or the X029 save).",
    "required_semantics": [
     "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
     "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
@@ -919,7 +919,7 @@
     "State ownership changes after the start or save date, resource-gain modifiers not source-resolved, and export obligations are UNRESOLVED and listed.",
     "Resource shortage effects on production speed are not modelled here (named)."
    ],
-   "done_when": "Module, CLI, README section and regressions (one state's resources re-read from source; demand equals production_table resources \u00d7 active lines for a hand case; shortfall never negative) are committed with approx-tools CI passing; queue cursor advances by exactly one."
+   "done_when": "Module, CLI, README section and regressions (one state's resources re-read from source; demand equals production_table resources × active lines for a hand case; shortfall never negative) are committed with approx-tools CI passing; queue cursor advances by exactly one."
   },
   {
    "id": "X055",
@@ -1148,7 +1148,7 @@
    "id": "X073",
    "track": "APPROXIMATION",
    "title": "Air trust (fix 2/3): excess-thrust agility as a separate overlay and re-check",
-   "objective": "Add an APPROXIMATED post-designer overlay in tools/approx (never in the frozen Air Designer) that applies the documented excess-thrust agility rule (compendium `.md` \u00a72.8 and `THRUST_WEIGHT_AGILITY_FACTOR` from 00_defines.lua, both cited) to air_designs outputs when `--thrust-agility` is given, reporting the designer's exact agility and the overlaid agility side by side and whether the ranking changes; re-run air_stat_check with the overlay and record the result.",
+   "objective": "Add an APPROXIMATED post-designer overlay in tools/approx (never in the frozen Air Designer) that applies the documented excess-thrust agility rule (compendium `.md` §2.8 and `THRUST_WEIGHT_AGILITY_FACTOR` from 00_defines.lua, both cited) to air_designs outputs when `--thrust-agility` is given, reporting the designer's exact agility and the overlaid agility side by side and whether the ranking changes; re-run air_stat_check with the overlay and record the result.",
    "required_semantics": [
     "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
     "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
@@ -1163,7 +1163,7 @@
    "id": "X076",
    "track": "APPROXIMATION",
    "title": "Ship trust (fix 2/3): submarine reliability and IC composition contradictions",
-   "objective": "Address the two X040 contradictions without modifying the frozen Ship Designer: an APPROXIMATED overlay in tools/approx reports, for each design, the hull's reliability read directly from its game file where the designer gives a value the file contradicts (traced to file/line), and both IC compositions (designer: whole design \u00d7 engine factor; compendium: hull \u00d7 engine factor + modules), using the designer's IC by default and the compendium IC under `--ic-composition compendium`; re-run ship_stat_check and record the result and whether design rankings change.",
+   "objective": "Address the two X040 contradictions without modifying the frozen Ship Designer: an APPROXIMATED overlay in tools/approx reports, for each design, the hull's reliability read directly from its game file where the designer gives a value the file contradicts (traced to file/line), and both IC compositions (designer: whole design × engine factor; compendium: hull × engine factor + modules), using the designer's IC by default and the compendium IC under `--ic-composition compendium`; re-run ship_stat_check and record the result and whether design rankings change.",
    "required_semantics": [
     "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
     "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
@@ -1419,7 +1419,7 @@
    "id": "X079",
    "track": "APPROXIMATION",
    "title": "Strategy search v0: bounded search over branch, war date and production split",
-   "objective": "Add tools/approx/strategy_search.py and CLI `--tag <TAG> --objective-file F [--branches ...|--branches-from focus_branch] [--war-dates ...|--war-dates-from conflict_dates] [--enemy ...]` that enumerates a bounded, documented candidate set of (focus/ideology branch \u00d7 war date \u00d7 production split), evaluates each with the existing chain (X057 branch_compare pieces, X051 sweep, X044/X068 vs-enemy split), ranks by the X043 objective with deterministic tie-breaks, and reports the top K with each candidate's trust statuses and the full candidate count and bound.",
+   "objective": "Add tools/approx/strategy_search.py and CLI `--tag <TAG> --objective-file F [--branches ...|--branches-from focus_branch] [--war-dates ...|--war-dates-from conflict_dates] [--enemy ...]` that enumerates a bounded, documented candidate set of (focus/ideology branch × war date × production split), evaluates each with the existing chain (X057 branch_compare pieces, X051 sweep, X044/X068 vs-enemy split), ranks by the X043 objective with deterministic tie-breaks, and reports the top K with each candidate's trust statuses and the full candidate count and bound.",
    "required_semantics": [
     "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
     "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
@@ -1657,7 +1657,8 @@
     "Research targets used for a scenario are printed and named APPROXIMATED; idle research slots stay unmodelled unless a queued task has implemented them."
    ],
    "done_when": "Technology-set disclosure in acceptance output, new researched-technology scenarios with recorded verdicts, README note and regressions (a researched scenario's technology set is a strict superset of the start set for one tag) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
-   "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+   "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'",
+   "completion_note": "R010 done: acceptance records now disclose each scenario's technology set (count, sha256, research targets); 1936.6.1 and 1939.9.1 use identical start technologies for every tag (the defect, now visible); six new 1939.9.1+research scenarios (design-driven land research targets from the unlock index; ROM 16, GER 23, ENG 23 technologies) recorded, all PASS locally; --check also compares the technology set."
   },
   {
    "id": "M005",
@@ -1985,7 +1986,7 @@
    "id": "X091",
    "track": "APPROXIMATION",
    "title": "Research-order search: target order that makes the recommended designs available earliest",
-   "objective": "Add `--search-order` to tech_at_date and force_for_date: a bounded, documented search over the order of the user's (or X038 design-driven) research targets \u2014 exhaustive for at most 7 targets, otherwise greedy pairwise swaps to a local optimum with a stated iteration cap \u2014 minimising the weighted availability dates of the recommended designs (or maximising the X043 objective when given), reporting the best order, its availability dates and the improvement over the given order.",
+   "objective": "Add `--search-order` to tech_at_date and force_for_date: a bounded, documented search over the order of the user's (or X038 design-driven) research targets — exhaustive for at most 7 targets, otherwise greedy pairwise swaps to a local optimum with a stated iteration cap — minimising the weighted availability dates of the recommended designs (or maximising the X043 objective when given), reporting the best order, its availability dates and the improvement over the given order.",
    "required_semantics": [
     "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
     "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",

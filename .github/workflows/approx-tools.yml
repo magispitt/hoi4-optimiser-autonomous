@@ -201,7 +201,7 @@ jobs:
       matrix:
         tool: [division_designs, land_force_design]
         tag: [ROM, GER, ENG]
-        date: ["1936.6.1", "1939.9.1"]
+        date: ["1936.6.1", "1939.9.1", "1939.9.1+research"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

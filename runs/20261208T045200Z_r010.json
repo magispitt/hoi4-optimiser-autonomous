@@ -1,0 +1,46 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-08T04:05:51Z",
+ "run_finished_at": "2026-12-08T04:52:00Z",
+ "starting_commit": "918204929326fa989752557e60a7f822bce76f05",
+ "precommit_head": "918204929326fa989752557e60a7f822bce76f05",
+ "topic": "R010: acceptance at later dates with researched technology (technology-set disclosure and 1939.9.1+research scenarios)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/approx/acceptance.py",
+  "tools/approx/acceptance_results.json",
+  "tools/approx/tests/test_acceptance.py",
+  "tools/approx/README.md",
+  ".github/workflows/approx-tools.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261208T045200Z_r010.json"
+ ],
+ "tests": [
+  {
+   "name": "approx tests test_acceptance.py + test_ci_workflow.py (21 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python -m tools.approx.acceptance --date 1939.9.1+research for division_designs and land_force_design, ROM/GER/ENG (6 scenarios, all PASS, recorded)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "existing 12 scenario records: technology disclosure added from tech_at_date without re-running combat; verdicts unchanged; full --check of those is left to exact-SHA CI",
+   "status": "NOT_RUN",
+   "environment": "CI only"
+  }
+ ],
+ "directive_check": "Task checked against OWNER_DIRECTIVE_2026-12-07 (priority 4, starting technologies consistently propagated; priority 8 acceptance). No defect-preserving expectation was changed; no acceptance threshold weakened; no regression pinned the identical 1936/1939 recommendations.",
+ "receipt_summary": {
+  "capability_improved": "acceptance can now judge land recommendations for a later date that reflects research (infantry/artillery/anti-tank/anti-air level 2, motorised and mechanised, support companies)",
+  "limitation_reduced": "hidden finding made visible: the 1939.9.1 acceptance scenarios used exactly the 1936.6.1 technology set (ROM 10, GER 14, ENG 14, identical hashes), so their identical recommendations proved nothing about a later date",
+  "evidence": "acceptance_results.json technologies.count/sha256 per scenario; researched sets ROM 16, GER 23, ENG 23, strict supersets of the start sets (regression)",
+  "flagship_advisor_benefits": "indirectly: land_force_design/division_designs recommendations are now checked with researched technologies",
+  "benchmark_results_changed": "six new scenarios, all PASS (infantry, mobile, armor); no existing verdict changed",
+  "main_deficiencies_remaining": "research targets are an APPROXIMATED chosen part list, idle slots and focus/event technologies unmodelled; the existing 12 records were not re-run locally (technology disclosure only); exact-SHA approx-tools CI pending at commit time (~38 min)"
+ },
+ "next_action": "Check this commit's exact-SHA CI (approx-tools); then tasks[120] M005.",
+ "notes": "Worker run; chain stopped after one task because the local acceptance runs and approx-tools CI exceed the remaining time."
+}
