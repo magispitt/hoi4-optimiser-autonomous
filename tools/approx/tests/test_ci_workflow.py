@@ -140,15 +140,16 @@ def test_matrix_covers_every_shard():
 def test_every_original_step_and_command_is_kept():
     for name in ORIGINAL_STEPS:
         assert f"- name: {name}\n" in WORKFLOW, name
-    smoke_lines = [line.strip() for line in job("smoke").splitlines()]
+    smoke_lines = [line.strip() for name in ("smoke", "smoke-b", "smoke-c") for line in job(name).splitlines()]
     for command in ORIGINAL_COMMANDS:
         assert command in smoke_lines, command
 
 
 def test_aggregate_job_requires_all_jobs_and_no_step_is_conditional():
     final = job("approx-tools")
-    assert "needs: [tests, smoke, acceptance]" in final and "if: always()" in final
+    assert "needs: [tests, smoke, smoke-b, smoke-c, acceptance]" in final and "if: always()" in final
     assert 'needs.acceptance.result }}" = "success"' in final
     assert 'needs.tests.result }}" = "success"' in final
-    assert 'needs.smoke.result }}" = "success"' in final
+    for smoke_job in ("smoke", "smoke-b", "smoke-c"):
+        assert f'needs.{smoke_job}.result }}}}" = "success"' in final
     assert len(re.findall(r"^\s+(?:- )?if:", WORKFLOW, re.M)) == 1

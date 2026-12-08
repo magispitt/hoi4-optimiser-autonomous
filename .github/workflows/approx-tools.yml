@@ -125,6 +125,25 @@ jobs:
         run: python -m tools.approx.land_force_design --tag ROM --date 1936.6.1 --tank-roles light medium --division-roles infantry --top 2 --tank-limit 20 --division-limit 50 --assume-technologies gwtank_chassis basic_medium_tank_chassis engine_tech_1 armor_tech_1 radio --format markdown
       - name: Land stat trust check (PLANNING_APPROXIMATION; X027 fix 1/3)
         run: python -m tools.approx.land_stat_check --format text
+
+  smoke-b:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --disable-pip-version-check pytest
+      - name: Link pinned zip at the Land Designer bundle's author path (byte-identity checked by the bridge)
+        run: |
+          sudo mkdir -p /mnt/data
+          sudo ln -sf "$GITHUB_WORKSPACE/baseline/v089/project/HOI4 basic information.zip" "/mnt/data/HOI4 basic information.zip"
+      - name: Restore the X048 parse cache (keyed by the pinned archive and parser sources; no partial-key restore)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/hoi4_approx
+          key: hoi4-approx-parse-${{ hashFiles('baseline/v089/project/HOI4 basic information.zip', 'tools/approx/**/*.py') }}
       - name: Force-for-date advisor v0 smoke run (PLANNING_APPROXIMATION, small bounds)
         run: python -m tools.approx.force_for_date --tag ROM --war-date 1937.6.1 --tank-roles light --top 1 --tank-limit 10 --division-limit 30 --air-limit 50 --ship-limit 20 --max-hulls 1 --assume-technologies basic_small_airframe aa_lmg engines_1 early_ship_hull_light basic_battery basic_torpedo gwtank_chassis engine_tech_1 armor_tech_1 --format markdown
       - name: Generalization smoke over a source-derived country sample (PLANNING_APPROXIMATION; X064)
@@ -183,6 +202,25 @@ jobs:
       - name: Design availability smoke run (PLANNING_APPROXIMATION; X038)
         run: |
           python -m tools.approx.design_techs --tag ROM --design '{"airframe_id": "small_plane_airframe_1", "modules": {"fixed_main_weapon_slot": "light_mg_4x"}}' --format text
+
+  smoke-c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --disable-pip-version-check pytest
+      - name: Link pinned zip at the Land Designer bundle's author path (byte-identity checked by the bridge)
+        run: |
+          sudo mkdir -p /mnt/data
+          sudo ln -sf "$GITHUB_WORKSPACE/baseline/v089/project/HOI4 basic information.zip" "/mnt/data/HOI4 basic information.zip"
+      - name: Restore the X048 parse cache (keyed by the pinned archive and parser sources; no partial-key restore)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/hoi4_approx
+          key: hoi4-approx-parse-${{ hashFiles('baseline/v089/project/HOI4 basic information.zip', 'tools/approx/**/*.py') }}
       - name: Worked examples regenerate byte-equal (PLANNING_APPROXIMATION; X046)
         run: python -m tools.approx.examples --check
       - name: Front door list and forwarded help (PLANNING_APPROXIMATION; X047)
@@ -215,7 +253,7 @@ jobs:
         run: python -m tools.approx.acceptance --tool ${{ matrix.tool }} --tag ${{ matrix.tag }} --date ${{ matrix.date }} --check
 
   approx-tools:
-    needs: [tests, smoke, acceptance]
+    needs: [tests, smoke, smoke-b, smoke-c, acceptance]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -224,4 +262,6 @@ jobs:
         run: |
           test "${{ needs.tests.result }}" = "success"
           test "${{ needs.smoke.result }}" = "success"
+          test "${{ needs.smoke-b.result }}" = "success"
+          test "${{ needs.smoke-c.result }}" = "success"
           test "${{ needs.acceptance.result }}" = "success"

@@ -1,0 +1,48 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-08T14:05:58Z",
+ "run_finished_at": "2026-12-08T14:20:00Z",
+ "starting_commit": "6c6eb370440b2e985aaec583aaf352c08dd50871",
+ "precommit_head": "6c6eb370440b2e985aaec583aaf352c08dd50871",
+ "topic": "CI repair: split the approx-tools smoke job (45-minute job limit hit at M004 head 6c6eb37); queue cursor not advanced",
+ "status": "CI_REPAIR_COMMITTED",
+ "files_changed": [
+  ".github/workflows/approx-tools.yml",
+  "AUTOMATION_PROVIDER.md",
+  "runs/20261208T142000Z_ci_repair_smoke_split.json",
+  "tools/approx/tests/test_ci_workflow.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest tools/approx/tests/test_ci_workflow.py and workflow test in test_acceptance.py (12 passed); workflow YAML parsed and step names compared with the previous file (no step removed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "full approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "6c6eb370440b2e985aaec583aaf352c08dd50871",
+  "status": "FAIL",
+  "details": "HOI4 repository validation 12:26Z success. HOI4 approximation tools run 48058992851: all tests and acceptance jobs success; job smoke cancelled at its 45-minute timeout while running 'Worked examples regenerate byte-equal' (started 13:01:11Z, after ~39 minutes of earlier steps, of which Generalization smoke 12.7 min, Land force design 5 min, Branch comparison 7.3 min); approx-tools aggregate therefore failed. No test assertion failed."
+ },
+ "evidence_used": [
+  "GitHub Actions run 48058992851 job and step timings"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI (approx-tools smoke, smoke-b, smoke-c); if the examples step in smoke-c still exceeds its limit, investigate its runtime. Then execute the queue task at cursor 123 (R007).",
+ "notes": "Capability: none user-facing; restores a green approx-tools gate so M004's benchmark and readiness gate are CI-verified. Limitation reduced: single sequential smoke job exceeded 45 minutes. The step list is unchanged (every step kept, none conditional, no test weakened); the job is split into smoke / smoke-b / smoke-c, the aggregate job requires all of them, and test_ci_workflow.py now checks the union of the three jobs' lines. Flagship advisor and benchmark results unchanged. Unknown: the runtime of 'examples --check' (did not finish in 6.7 minutes); smoke-c isolates it with a full 45-minute budget. Chain stops after the repair (no cursor advance).",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "fallback-20261208T140558Z",
+  "scheduled_for": "2026-12-08T14:05:00Z",
+  "started_at": "2026-12-08T14:05:58Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-08/fallback-20261208T140558Z.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-08/fallback-20261208T140558Z.end.json"
+ }
+}
