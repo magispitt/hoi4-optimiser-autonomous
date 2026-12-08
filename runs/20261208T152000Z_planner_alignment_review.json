@@ -1,0 +1,58 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-08T15:10:47Z",
+ "run_finished_at": "2026-12-08T15:13:24Z",
+ "starting_commit": "941ad991ea5060cd1229814fee295cce3158d1ab",
+ "precommit_head": "941ad991ea5060cd1229814fee295cce3158d1ab",
+ "topic": "Planner option (a3) alignment review: supersede R011 (end-to-end acceptance against the naive soft_attack force only) with M006 (R011's enemy pairs on the M004 Milestone A harness with M004's baselines)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261208T152000Z_planner_alignment_review.json"
+ ],
+ "tests": [
+  {
+   "name": "starting-head CI",
+   "status": "PASS",
+   "environment": "GitHub Actions",
+   "details": "Exact SHA 941ad99: HOI4 repository validation success and HOI4 approximation tools success (both completed; created 2026-12-08T14:07:46Z)."
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "CONTROL_PLANE_OK"
+  },
+  {
+   "name": "queue integrity: every pre-existing task byte-equal except R011 gaining a disposition; M006 added at 128; R011 moved 128 -> 145 before A013; A013 last; cursor 123 unchanged; 146 tasks (scripted)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "receipt JSON Schema validation against RUN_RECEIPT_SCHEMA.json",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "941ad991ea5060cd1229814fee295cce3158d1ab",
+  "status": "PASS",
+  "workflow_run_url": null,
+  "details": "Exact SHA 941ad99: HOI4 repository validation success and HOI4 approximation tools success (both completed; created 2026-12-08T14:07:46Z)."
+ },
+ "evidence_used": [
+  "OWNER_DIRECTIVE_2026-12-07.md sections 4 (priority 8), 8 (baselines: never only the obviously dysfunctional previous recommendation), 9 and 15; AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' revised order of precedence and alignment review rule",
+  "AUTONOMOUS_ATOMIC_QUEUE.json at 941ad99: cursor 123 (R007), 145 tasks, A013 last; no pending_owner_reprioritization or owner_reorder_request",
+  "HUMAN_ACTION_REQUEST.json: HAR-2026-11-30-X014-LAND-GOLDENS CLOSED_UNRECOVERABLE; no OPEN request blocks the cursor",
+  "tools/approx/milestone_a_result.md and readiness.json at 941ad99 (M004, 6c6eb37): Milestone A NOT_MET for ROM vs SOV 1939.9.1; the previous soft_attack_per_ic top-12 templates were all adapter-rejected all-artillery/AA designs; baselines infantry_9_1, infantry_7_2 (excluded, illegal), start-OOB template, previous soft_attack force",
+  "tools/approx/milestone_a.py and milestone_a_plan.json: plan-file driven, country-general harness (tag, war_date, enemy, baselines in the plan)",
+  "runs/20261208T122500Z_m004_milestone_a_benchmark.json receipt_summary and next_action",
+  "runs/20261208T072000Z_planner_alignment_review.json (previous window review and pending top-up items)",
+  "issue #1 owner (96706608) comments, read-only"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "notes": "Precedence: no pending_owner_reprioritization, no owner_reorder_request; tasks[123]=R007 not blocked and not a refill task, so (a3) alignment review is checked before top-up. Window tasks[123..132]: R007, A022, R008, R009, A023, R011, R012, R014, A024, E001. Finding (new since the previous review, from M004's committed result): R011's only comparator is a naive force built from the top soft_attack_per_ic template, which M004 showed (for ROM) to be adapter-rejected all-artillery/AA designs, i.e. the obviously dysfunctional previous recommendation the directive forbids as the exclusive baseline; and M004 already provides the end-to-end flagship harness with conventional, start-OOB and single-stat baselines, so R011 as written would duplicate it with a weaker test and likely a trivial verdict. Action: R011 gains disposition SUPERSEDED (superseded_by M006) and moves from index 128 to 145 (just before A013, after the DEFERRED block, so the cursor path does not reach it); new task M006 at 128 runs R011's enemy pairs (ROM vs HUN, GER vs FRA, ENG vs GER at standard benchmark dates) on the M004 harness with M004's baselines, per-benchmark readiness gate entries and an enemy-influence record. reorganizations[] record appended. Nothing deleted, no other objective or done condition changed, M004's duel threshold kept, cursor unchanged at 123. Other window tasks aligned: R007/R008/R009 (priority 7 usefulness suites for the standalone combat designers; their comparators include non-domination by every evaluated candidate, not only the single-stat top), R012 (ranking stability; directly addresses M004's thin margins), R014 (enemy estimate trust; M004's enemy estimate is still built from soft_attack_per_ic SOV templates), A022/A023/A024 (exactness share on factory efficiency, the directive's top exactness priority), E001 (owner-inserted evidence backlog). Top-up is also due (21 non-refill entries before A013 counting the 7 DEFERRED and now R011; 14 active) and follows at the next planner run. Items for that top-up, ahead of the DEFERRED block where the rules allow: (1) wire combat-ranked air and naval designs into force_for_date (priorities 1-2; force_for_date.py lines 341-344 still pass ad.MISSIONS[m][2] / sd.HULLS[h][2]), then re-activate X097; (2) Milestone A fix: diagnose and remedy why the recommended ROM force only ties the start-OOB template (time-limit draws; width/artillery trade-off; consider an objective including breakthrough/holding measures per directive section 7); (3) enemy_force estimate built from combat-ranked rather than soft_attack_per_ic templates; (4) production line start at equipment availability date (M003 next_action); (5) issue #1 findings 7475822533 and 7481837026. Review inbox issue #1 (owner 96706608 only, advisory): no new comments since 7493968714 (R005 CI red; ALREADY COVERED by CI repair 9b3dd94 and later green CI); 7475822533 and 7481837026 remain DEFERRED to the next top-up, not code-verified this run. No write to the issue.",
+ "next_action": "Worker executes R007 (cursor 123), then A022, R008, R009, A023, M006. Next planner run (2026-12-08 23:00Z): top-up with the items listed in notes (air/naval force_for_date combat wiring and the Milestone A fix first)."
+}

@@ -1776,19 +1776,19 @@
    "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
   },
   {
-   "id": "R011",
-   "track": "approximation (robustness)",
-   "title": "End-to-end acceptance for force_for_date against the expected enemy",
-   "objective": "Add force_for_date acceptance scenarios (same record format and NOT READY flag) for ROM vs HUN, GER vs FRA and ENG vs GER at a fixed war date with small bounds: the recommended land force (recommended templates in the plan's production mix) must not lose in the enemy_force matchup grid against a naive force of equal equipment IC built from the top soft_attack_per_ic template, on a holdout seed; record the grid and verdict per scenario.",
+   "id": "M006",
+   "track": "approximation (flagship acceptance)",
+   "title": "Flagship benchmark extension: R011's enemy pairs on the Milestone A harness with M004's baselines",
+   "objective": "Run the M004 benchmark (tools/approx/milestone_a.py) for R011's enemy pairs at standard benchmark dates: ROM vs HUN (1939.9.1), GER vs FRA (1939.9.1) and ENG vs GER (1939.9.3), each from its own committed plan file (same advisor limits, DLC set, terrains, runs and held-out seeds as milestone_a_plan.json unless a value cannot apply, which is printed). Baselines per scenario are M004's: bundled conventional infantry templates (illegal ones listed as excluded, never repaired), the tag's most-used start-OOB template, and the previous soft_attack_per_ic advisor force (adapter-rejected candidates listed, not counted as wins). Commit machine-readable and markdown results per scenario, make the readiness gate (tools/approx/readiness.json) record each benchmark separately so the front door names every failing scenario, and add a README benchmark table. Record per scenario whether the recommendation differs from the ROM vs SOV one (enemy influence) and the measured runtime; run the cheapest practical subset in CI and list the rest with their runtime.",
    "required_semantics": [
     "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
     "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-    "Country-general: no country-specific hard-coding; no gameplay captures.",
-    "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
-    "The enemy force is the enemy_force estimate (its assumptions printed); enemy pairs are scenario inputs, not country-specific code paths."
+    "Country-general: scenarios are plan files, not country-specific code paths; no gameplay captures.",
+    "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass (M004's duel rule: every held-out seed exchange >= 0.5 and win rate >= the opponent's); failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+    "The enemy force is the enemy_force estimate with its assumptions printed; the ROM vs SOV benchmark result stays reproducible (unchanged, or any change explained in the receipt)."
    ],
-   "done_when": "force_for_date acceptance scenarios, recorded verdicts, README section, NOT READY wiring for force_for_date and regressions committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
-   "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+   "done_when": "Three plan files, committed per-scenario results (JSON and markdown), per-benchmark readiness gate entries with front-door NOT READY naming each failure, README benchmark table, and regressions (gate fails closed on a missing scenario result; one duel verdict re-derived from its recorded per-seed numbers) committed with approx-tools CI passing; queue cursor advances by exactly one.",
+   "planner_inserted": "planner alignment review 2026-12-08 (session_015GHZVxAjdrqBJVoQo6qN1W): consolidates superseded R011 into the M004 harness; OWNER_DIRECTIVE_2026-12-07.md sections 4 (priority 8), 8 and 9"
   },
   {
    "id": "R012",
@@ -2048,6 +2048,28 @@
    }
   },
   {
+   "id": "R011",
+   "track": "approximation (robustness)",
+   "title": "End-to-end acceptance for force_for_date against the expected enemy",
+   "objective": "Add force_for_date acceptance scenarios (same record format and NOT READY flag) for ROM vs HUN, GER vs FRA and ENG vs GER at a fixed war date with small bounds: the recommended land force (recommended templates in the plan's production mix) must not lose in the enemy_force matchup grid against a naive force of equal equipment IC built from the top soft_attack_per_ic template, on a holdout seed; record the grid and verdict per scenario.",
+   "required_semantics": [
+    "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+    "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+    "Country-general: no country-specific hard-coding; no gameplay captures.",
+    "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+    "The enemy force is the enemy_force estimate (its assumptions printed); enemy pairs are scenario inputs, not country-specific code paths."
+   ],
+   "done_when": "force_for_date acceptance scenarios, recorded verdicts, README section, NOT READY wiring for force_for_date and regressions committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+   "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'",
+   "disposition": {
+    "status": "SUPERSEDED",
+    "reason": "M004 (6c6eb37) built the end-to-end flagship benchmark harness (tools/approx/milestone_a.py, plan-file driven, country-general) with conventional, historical start-OOB and previous single-stat baselines. R011's only comparator is a naive force from the top soft_attack_per_ic template; M004 recorded that the ROM soft_attack top-12 were all adapter-rejected all-artillery/AA designs (milestone_a_result.md), i.e. the obviously dysfunctional previous recommendation that OWNER_DIRECTIVE_2026-12-07.md section 8 forbids as the exclusive baseline. A second end-to-end harness against that baseline alone would duplicate M004 with a weaker test. R011's enemy pairs (ROM vs HUN, GER vs FRA, ENG vs GER) are carried into M006 on the M004 harness with its baselines.",
+    "date": "2026-12-08",
+    "by": "planner (Opus) session_015GHZVxAjdrqBJVoQo6qN1W",
+    "superseded_by": "M006"
+   }
+  },
+  {
    "id": "A013",
    "title": "Refill the atomic queue from current evidence",
    "objective": "Read PROJECT_STATE.json, OPEN_ISSUES.json and the A012 coverage matrix. Append 6-12 evidence-honest atomic tasks (each a substantial but independently testable increment) that most directly reduce the remaining v0.90 blocker. Do not change product goal or exactness standards.",
@@ -2074,6 +2096,13 @@
    "by": "planner (Opus) session_015GHZVzzt9LwabMo1DTj72H",
    "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' planner alignment review; OWNER_DIRECTIVE_2026-12-07.md sections 4 (priorities 1, 2, 9) and 15",
    "summary": "Alignment review of tasks[120..129]: X097 (worked examples refresh with drift check) DEFERRED and moved from index 123 to just before the final refill task (index 143), after the existing DEFERRED block. Reason: force_for_date still ranks air and naval designs by single-stat objectives (air_attack, torpedo_attack; tools/approx/force_for_date.py lines 341-344), no queued task fixes this, and X097 would regenerate and drift-pin examples showing those defaults (preserves a known defect; owner placed X097 after the integration fixes). Re-activate after a task wiring combat-ranked air and naval designs into force_for_date is queued and done. Nothing deleted, no objective or done condition changed, cursor unchanged at 120 (M005).",
+   "unnamed_tasks_kept": []
+  },
+  {
+   "date": "2026-12-08",
+   "by": "planner (Opus) session_015GHZVxAjdrqBJVoQo6qN1W",
+   "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' planner alignment review (reorder, consolidate, supersede or defer); OWNER_DIRECTIVE_2026-12-07.md sections 4 (priority 8), 8, 9 and 15",
+   "summary": "Alignment review of tasks[123..132]: R011 (end-to-end force_for_date acceptance against a naive top-soft_attack_per_ic force) SUPERSEDED by new task M006 and moved from index 128 to just before the final refill task (index 145); M006 takes index 128. Reason: M004 (6c6eb37) already built the end-to-end flagship benchmark harness with conventional, historical start-OOB and previous single-stat baselines, and recorded that the soft_attack top templates are adapter-rejected all-artillery/AA designs, so R011's sole comparator is the obviously dysfunctional previous recommendation (directive section 8) and its harness would duplicate M004's. M006 carries R011's enemy pairs (ROM vs HUN, GER vs FRA, ENG vs GER) onto the M004 harness with M004's baselines and per-benchmark readiness entries; no acceptance threshold weakened. Nothing deleted; no other objective or done condition changed; cursor unchanged at 123 (R007).",
    "unnamed_tasks_kept": []
   }
  ]
