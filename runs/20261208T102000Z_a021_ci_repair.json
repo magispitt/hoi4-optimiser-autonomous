@@ -1,0 +1,57 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-08T10:15:00Z",
+ "run_finished_at": "2026-12-08T10:20:00Z",
+ "starting_commit": "9e2eb6d6b077547a7c0700a0a3b4a60056adcef1",
+ "precommit_head": "4bc294f5e02f2fc774a8dbc0948979b54702e8c5",
+ "topic": "A021 CI repair: wire the static-modifier owner into the target-effect crosscheck and regenerate matrix-derived reports",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "runs/20261208T102000Z_a021_ci_repair.json",
+  "working/v090/source_universe/target_effect_catalogue_crosscheck.py",
+  "working/v090/source_universe/TARGET_EFFECT_CATALOGUE_CROSSCHECK_REPORT.json",
+  "working/v090/source_universe/TRANSITIVE_EFFECT_REFERENCE_DIAGNOSTIC_REPORT.json"
+ ],
+ "tests": [
+  {
+   "name": "test_target_effect_catalogue_crosscheck.py, test_transitive_effect_reference_diagnostic.py, test_mio_catalogue_crosscheck.py (10+11+7 passed); both committed reports byte-identical to regeneration (cmp)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "exact-SHA CI of this repair",
+   "status": "NOT_RUN",
+   "environment": "pending at receipt time"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "4bc294f5e02f2fc774a8dbc0948979b54702e8c5",
+  "status": "FAIL",
+  "details": "HOI4 repository validation failed at 'Target-effect catalogue cross-check against the A012 coverage matrix': build_matrix_inputs did not supply the new static_modifier_state diagnostic. Source-contract v2 regression success."
+ },
+ "evidence_used": [
+  "CI job log of the failed repository validation run"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "directive_check": "CI repair only; no cursor advance; no test weakened (reports regenerated, no assertion changed).",
+ "receipt_summary": {
+  "capability_improved": "none user-facing",
+  "limitation_reduced": "The target-effect crosscheck and transitive-reference reports now see the common/modifiers owner (static modifiers diff_strong_ai_generic: UNRESOLVED -> RESOLVED_INACTIVE; matrix 209 inactive / 117 unresolved). Cause of failure: my A021 commit missed the in-process matrix builder in the crosscheck (same miss as the A020 repair).",
+  "evidence": "local cmp of regenerated reports and focused tests",
+  "flagship_advisor_benefits": false,
+  "benchmark_results_changed": false,
+  "main_deficiencies_remaining": "unchanged from A021; cursor not advanced by this repair"
+ },
+ "next_action": "Check exact-SHA CI of this repair; chain continues to tasks[122] only if all PASS and time allows.",
+ "notes": "Queue cursor stays 122 (A021 already advanced it).",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "fallback-20261208T100550Z",
+  "scheduled_for": "2026-12-08T10:05:00Z",
+  "started_at": "2026-12-08T10:05:50Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-08/fallback-20261208T100550Z.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-08/fallback-20261208T100550Z.end.json"
+ }
+}
