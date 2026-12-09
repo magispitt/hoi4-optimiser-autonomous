@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-09T18:05:40Z",
+  "run_finished_at": "2026-12-09T18:12:00Z",
+  "starting_commit": "09b77c415e035b90ffc10ee14bc3162baa3e1b71",
+  "precommit_head": "09b77c415e035b90ffc10ee14bc3162baa3e1b71",
+  "topic": "A025: DLC-gated contributors, bound the impact of the unresolved DLC bitset (diagnostics)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    ".github/workflows/source-contract-v2.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "OPEN_ISSUES.json",
+    "runs/20261209T181200Z_a025_dlc_gated_contributors.json",
+    "working/v090/source_provenance/DLC_GATED_CONTRIBUTORS.json",
+    "working/v090/source_provenance/DLC_GATED_CONTRIBUTORS.md",
+    "working/v090/source_provenance/source_dlc_gated_contributors.py",
+    "working/v090/source_provenance/source_dlc_gated_contributors_cli.py",
+    "working/v090/source_provenance/test_source_dlc_gated_contributors.py"
+  ],
+  "tests": [
+    {
+      "name": "working/v090/source_provenance test_source_dlc_gated_contributors.py (9 new)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "exact-SHA CI of this commit",
+      "status": "NOT_RUN",
+      "environment": "pending at receipt time"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "09b77c415e035b90ffc10ee14bc3162baa3e1b71",
+    "status": "PASS",
+    "details": "HOI4 repository validation and HOI4 approximation tools success; source-contract v2 NOT_APPLICABLE for the starting commit"
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (sha256 f5cda349...cdb845, read-only; 5660 members scanned)",
+    "working/v090/source_provenance/COVERAGE_MATRIX_V2.json (A022, read-only)",
+    "accepted pre-turn snapshot (read-only; dlcs bitset 257535)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "M007 (force_for_date air/navy combat default) is next in the queue.",
+  "directive_check": "OWNER_DIRECTIVE_2026-12-07: exactness-track task, aligned; no single-stat default, known defect or acceptance test involved, so no amendment.",
+  "receipt_summary": {
+    "capability_improved": "none user-facing; exactness evidence for the v0.90 factory-efficiency provenance blocker",
+    "limitation_reduced": "The effect of the unresolved DLC bitset is bounded: no source-defined bit order exists in the pinned archive (no DLC manifest or bit-order text) or the repository, so the bitset stays undecoded. 17 of 332 contributor instances reference has_dlc lexically (5 DLC names), none of them RESOLVED_ACTIVE or UNRESOLVED, so the DLC field cannot change the 6 active technology contributors under this scan.",
+    "evidence": "committed JSON+MD rebuilt and compared in a regression; the ideas has_dlc list (16 instances) re-derived independently with a line/regex scan; identity mismatches fail closed",
+    "flagship_advisor_benefits": false,
+    "benchmark_results_changed": false,
+    "main_deficiencies_remaining": "has_dlc is lexical, not proof of gating; entry levels per domain are a lexical-structure choice; 29 instances (26 MIO add_trait/policy shapes, 3 ideas with no brace path) are not anchored by the line-pinned scan; active_dlc_ids, magnitudes and stacking stay UNRESOLVED; primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open.",
+    "infrastructure_dependency": "Reuses the A022 matrix and snapshot; no exact owner, schema, snapshot or evidence changed."
+  }
+}
