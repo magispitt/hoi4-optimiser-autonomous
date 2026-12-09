@@ -1837,74 +1837,6 @@
    "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
   },
   {
-   "id": "E001",
-   "title": "Evidence backlog v2: migrate CAPTURE_BACKLOG entries to the directive's fields and prioritise them",
-   "track": "evidence (non-blocking)",
-   "objective": "Migrate every CAPTURE_BACKLOG.json entry to the entry_fields list (mechanic, competing hypotheses, existing evidence, procedure, required observations, expected information gain, owner effort, effect on usefulness, dependencies/affected tools, priority), keeping the old fields. Add entries for open empirical questions already recorded elsewhere (OPEN_ISSUES.json, tool README contradictions such as tech_schedule speed and construction/production forecasts). Order by information gain and strategic importance per owner effort. Write the consolidated experiment package as docs/EVIDENCE_PACKAGE.md for one future owner session.",
-   "constraints": [
-    "Docs/data only; no project mechanics change. Never request a capture; never create a human action request."
-   ],
-   "done_when": "Backlog and package committed with control-plane CI passing; every entry has every entry_fields key (UNKNOWN allowed with a reason). Queue cursor advances by one.",
-   "owner_inserted": "owner directive 2026-12-07 (OWNER_DIRECTIVE_2026-12-07.md; ROADMAP.md 'Milestone-based development'); inserted by the owner session"
-  },
-  {
-   "id": "A025",
-   "track": "EXACTNESS",
-   "title": "DLC-gated contributors: bound the impact of the unresolved DLC bitset (diagnostics)",
-   "objective": "The v3 field active_dlc_ids is UNRESOLVED because the snapshot stores DLC state as bitset 257535 with no decoder. Add a diagnostic that (1) searches the pinned game files and repository evidence for a source-defined bit order and decodes the bitset only if one is found, else records the sources searched; and (2) lists every factory-efficiency contributor in the coverage matrix whose gating conditions reference has_dlc, with the DLC names, so the effect of the unresolved field on the blocker is bounded.",
-   "required_semantics": [
-    "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
-    "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
-    "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
-    "No bit order is inferred from naming, ordering heuristics or after-state values; without a source the field stays UNRESOLVED."
-   ],
-   "done_when": "Diagnostic, committed report and regressions (the has_dlc contributor list re-derived independently for one domain) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
-   "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
-  },
-  {
-   "id": "R013",
-   "track": "approximation (robustness)",
-   "title": "Generalization acceptance: per-stage outcomes over the sampled countries",
-   "objective": "generalization_smoke records all 32 sampled countries as UNRESOLVED_ONLY, which does not say whether the chain produced recommendations. Record per country and stage whether it produced a recommendation (with UNRESOLVED caveats) or no output, and why; fail the smoke when any stage errors or when the land design stage produces no combat-ranked recommendation for a country that has any land technologies; regenerate the committed results.",
-   "required_semantics": [
-    "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-    "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-    "Country-general: no country-specific hard-coding; no gameplay captures.",
-    "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
-    "The sample remains source-derived; no tag is named, excluded or special-cased."
-   ],
-   "done_when": "Per-stage outcome fields, new failure rule, regenerated generalization_smoke_results.json, README update and regressions committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
-   "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
-  },
-  {
-   "id": "A026",
-   "track": "EXACTNESS",
-   "title": "Country-leader contributors bounded over every serialized ruling-party leader (diagnostics)",
-   "objective": "active_identifiers stays UNRESOLVED partly because the snapshot has no active-leader pointer (leaders_advisers_traits.active_country_leader PRESENT_SEMANTICS_UNRESOLVED). For every leader in serialized_ruling_party_leader_refs, resolve its character and country_leader traits from the pinned sources and list which traits carry cap/gain/start keys. If no candidate carries one, record the leader contribution as bounded to none regardless of which leader is active; otherwise list the alternatives. The pointer itself stays UNRESOLVED.",
-   "required_semantics": [
-    "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
-    "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
-    "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
-    "The active leader is never inferred from list order; only the bound over all candidates is reported."
-   ],
-   "done_when": "Diagnostic, committed report and regressions (one candidate's traits re-read from source with file/line) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
-   "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
-  },
-  {
-   "id": "A027",
-   "track": "EXACTNESS",
-   "title": "v0.90 blocker remainder report: what still keeps factory efficiency fail-closed",
-   "objective": "Aggregate the v2 coverage matrix (A022), the tri-state evaluation (A024), the DLC bound (A025), the leader bound (A026) and the v3 reconciliation (A016) into one machine-readable report of every remaining reason the cap/gain/start provenance is unresolved, grouped by contributor domain and v3 field, with the next evidence each would need. Update only the `next` text of V090-MODIFIER-PROVENANCE and PROJECT_STATE next_priority wording to cite it.",
-   "required_semantics": [
-    "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
-    "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
-    "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
-    "The report is a summary of existing diagnostics; it resolves nothing itself and authorizes no execution."
-   ],
-   "done_when": "Aggregator, committed report, the two wording updates and regression (report counts equal the inputs' counts) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
-   "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
-  },
-  {
    "id": "M014",
    "track": "approximation (milestone A)",
    "title": "Start technologies under the declared DLC set: DLC-gated set_technology blocks reach tech_at_date, the design stages and the acceptance scenarios",
@@ -1920,6 +1852,20 @@
    ],
    "done_when": "Cause verification recorded; declared-DLC start technologies wired through tech_at_date and force_for_date; propagation audit check; re-recorded acceptance and Milestone A results with a changed-verdict table in the README; regressions (one DLC-gated start technology re-read by hand from the history file appears only under the declared set; an undeclared run is unchanged) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
    "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive priority 4 (starting technologies and DLC consistently propagated); evidence: R007/R008/R009 receipt notes and tech_at_date.py having no DLC input"
+  },
+  {
+   "id": "A025",
+   "track": "EXACTNESS",
+   "title": "DLC-gated contributors: bound the impact of the unresolved DLC bitset (diagnostics)",
+   "objective": "The v3 field active_dlc_ids is UNRESOLVED because the snapshot stores DLC state as bitset 257535 with no decoder. Add a diagnostic that (1) searches the pinned game files and repository evidence for a source-defined bit order and decodes the bitset only if one is found, else records the sources searched; and (2) lists every factory-efficiency contributor in the coverage matrix whose gating conditions reference has_dlc, with the DLC names, so the effect of the unresolved field on the blocker is bounded.",
+   "required_semantics": [
+    "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
+    "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
+    "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
+    "No bit order is inferred from naming, ordering heuristics or after-state values; without a source the field stays UNRESOLVED."
+   ],
+   "done_when": "Diagnostic, committed report and regressions (the has_dlc contributor list re-derived independently for one domain) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+   "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
   },
   {
    "id": "M007",
@@ -1938,19 +1884,18 @@
    "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive priorities 1-2; planner reviews 2026-12-08 (X097 deferral, R011 supersession) named this as the next integration item"
   },
   {
-   "id": "A028",
+   "id": "A026",
    "track": "EXACTNESS",
-   "title": "MIO selector catalogue cross-check: bound the military-industrial-organisation contribution over every serialized MIO (diagnostics)",
-   "objective": "mio_instances is one of the seven v2-blocked root fields (CHAT1_V3_PRESENCE_AWARE_RECONCILIATION.json: no selected-policy/trait field is serialized). Extract catalogs/MIO_SOURCE_SELECTOR_CATALOGUE.json from the A014-verified Chat 3 ZIP with sha256 recorded, and for every MIO in the accepted snapshot resolve from the pinned sources which of its traits and policies carry factory-efficiency cap/gain/start keys. If none of an MIO's candidate traits/policies carries one, record its contribution as bounded to none whatever is selected; otherwise list the alternatives with file/line. Selection state stays UNRESOLVED.",
+   "title": "Country-leader contributors bounded over every serialized ruling-party leader (diagnostics)",
+   "objective": "active_identifiers stays UNRESOLVED partly because the snapshot has no active-leader pointer (leaders_advisers_traits.active_country_leader PRESENT_SEMANTICS_UNRESOLVED). For every leader in serialized_ruling_party_leader_refs, resolve its character and country_leader traits from the pinned sources and list which traits carry cap/gain/start keys. If no candidate carries one, record the leader contribution as bounded to none regardless of which leader is active; otherwise list the alternatives. The pointer itself stays UNRESOLVED.",
    "required_semantics": [
     "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
     "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
     "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
-    "Members are extracted byte-identically; any hash mismatch fails closed and is reported, never patched.",
-    "Selected traits and policies are never inferred from unlocked lists, order or after-state values; only the bound over all candidates is reported."
+    "The active leader is never inferred from list order; only the bound over all candidates is reported."
    ],
-   "done_when": "Extraction with hash record, diagnostic, committed report, the `next` text of V090-SOURCE-CONTRACT-V2-SEMANTICS updated to cite it, and regressions (one MIO trait's modifiers re-read from source with file/line) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
-   "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md (exactness share, section 13); PROJECT_STATE next_priority 'MIO selector resolution'; remaining unintegrated Chat 3 catalogue"
+   "done_when": "Diagnostic, committed report and regressions (one candidate's traits re-read from source with file/line) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+   "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
   },
   {
    "id": "M008",
@@ -1968,6 +1913,61 @@
    ],
    "done_when": "Diagnosis report (machine-readable and markdown), remedy with its evidence, re-run benchmark results and readiness gate, README update, regressions (diagnosis counts re-derived from the recorded battles; the gate stays failed if the duel still fails) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
    "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive section 5 Milestone A and section 8; M004 receipt next_action"
+  },
+  {
+   "id": "E001",
+   "title": "Evidence backlog v2: migrate CAPTURE_BACKLOG entries to the directive's fields and prioritise them",
+   "track": "evidence (non-blocking)",
+   "objective": "Migrate every CAPTURE_BACKLOG.json entry to the entry_fields list (mechanic, competing hypotheses, existing evidence, procedure, required observations, expected information gain, owner effort, effect on usefulness, dependencies/affected tools, priority), keeping the old fields. Add entries for open empirical questions already recorded elsewhere (OPEN_ISSUES.json, tool README contradictions such as tech_schedule speed and construction/production forecasts). Order by information gain and strategic importance per owner effort. Write the consolidated experiment package as docs/EVIDENCE_PACKAGE.md for one future owner session.",
+   "constraints": [
+    "Docs/data only; no project mechanics change. Never request a capture; never create a human action request."
+   ],
+   "done_when": "Backlog and package committed with control-plane CI passing; every entry has every entry_fields key (UNKNOWN allowed with a reason). Queue cursor advances by one.",
+   "owner_inserted": "owner directive 2026-12-07 (OWNER_DIRECTIVE_2026-12-07.md; ROADMAP.md 'Milestone-based development'); inserted by the owner session"
+  },
+  {
+   "id": "A027",
+   "track": "EXACTNESS",
+   "title": "v0.90 blocker remainder report: what still keeps factory efficiency fail-closed",
+   "objective": "Aggregate the v2 coverage matrix (A022), the tri-state evaluation (A024), the DLC bound (A025), the leader bound (A026) and the v3 reconciliation (A016) into one machine-readable report of every remaining reason the cap/gain/start provenance is unresolved, grouped by contributor domain and v3 field, with the next evidence each would need. Update only the `next` text of V090-MODIFIER-PROVENANCE and PROJECT_STATE next_priority wording to cite it.",
+   "required_semantics": [
+    "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
+    "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
+    "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
+    "The report is a summary of existing diagnostics; it resolves nothing itself and authorizes no execution."
+   ],
+   "done_when": "Aggregator, committed report, the two wording updates and regression (report counts equal the inputs' counts) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+   "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+  },
+  {
+   "id": "R013",
+   "track": "approximation (robustness)",
+   "title": "Generalization acceptance: per-stage outcomes over the sampled countries",
+   "objective": "generalization_smoke records all 32 sampled countries as UNRESOLVED_ONLY, which does not say whether the chain produced recommendations. Record per country and stage whether it produced a recommendation (with UNRESOLVED caveats) or no output, and why; fail the smoke when any stage errors or when the land design stage produces no combat-ranked recommendation for a country that has any land technologies; regenerate the committed results.",
+   "required_semantics": [
+    "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+    "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+    "Country-general: no country-specific hard-coding; no gameplay captures.",
+    "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+    "The sample remains source-derived; no tag is named, excluded or special-cased."
+   ],
+   "done_when": "Per-stage outcome fields, new failure rule, regenerated generalization_smoke_results.json, README update and regressions committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+   "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+  },
+  {
+   "id": "A028",
+   "track": "EXACTNESS",
+   "title": "MIO selector catalogue cross-check: bound the military-industrial-organisation contribution over every serialized MIO (diagnostics)",
+   "objective": "mio_instances is one of the seven v2-blocked root fields (CHAT1_V3_PRESENCE_AWARE_RECONCILIATION.json: no selected-policy/trait field is serialized). Extract catalogs/MIO_SOURCE_SELECTOR_CATALOGUE.json from the A014-verified Chat 3 ZIP with sha256 recorded, and for every MIO in the accepted snapshot resolve from the pinned sources which of its traits and policies carry factory-efficiency cap/gain/start keys. If none of an MIO's candidate traits/policies carries one, record its contribution as bounded to none whatever is selected; otherwise list the alternatives with file/line. Selection state stays UNRESOLVED.",
+   "required_semantics": [
+    "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
+    "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
+    "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
+    "Members are extracted byte-identically; any hash mismatch fails closed and is reported, never patched.",
+    "Selected traits and policies are never inferred from unlocked lists, order or after-state values; only the bound over all candidates is reported."
+   ],
+   "done_when": "Extraction with hash record, diagnostic, committed report, the `next` text of V090-SOURCE-CONTRACT-V2-SEMANTICS updated to cite it, and regressions (one MIO trait's modifiers re-read from source with file/line) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+   "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md (exactness share, section 13); PROJECT_STATE next_priority 'MIO selector resolution'; remaining unintegrated Chat 3 catalogue"
   },
   {
    "id": "M010",
@@ -2361,6 +2361,13 @@
    "by": "planner (Opus) session_015GHZVwvPvo7N8LkhuWb8SD",
    "authority": "AUTOMATION_PROVIDER.md 'Planner: top-ups and batch size' and 'Owner directive 2026-12-07' (planner ordering); OWNER_DIRECTIVE_2026-12-07.md sections 4, 5, 8, 10-13",
    "summary": "Top-up: 16 tasks (11 approximation: M014, M007, M008, M010, M009, M016, M012, M011, M013, M017, M015; 5 exactness: A028-A032) inserted at index 137, after A027 and before the DEFERRED block (X088, X094, X089, X091, X095, X096, X097) and superseded R011, so deferred and superseded tasks stay just before the final refill task A013 as the alignment rule requires and the cursor path reaches the new work first. Nothing deleted, no existing objective or done condition changed, cursor unchanged at 127 (A023).",
+   "unnamed_tasks_kept": []
+  },
+  {
+   "date": "2026-12-09",
+   "by": "planner (Opus) session_015GHZW1uaBTzm6WXtSqEmgF",
+   "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' planner alignment review (reorder); OWNER_DIRECTIVE_2026-12-07.md sections 4 ('Do not postpone correcting the central flagship integration defects'), 13 and 15; ROADMAP.md 'Milestone-based development' immediate priorities ('do not leave them for the end of the feature queue')",
+   "summary": "Alignment review of tasks[131..140]: reorder only. Old order A024, E001, A025, R013, A026, A027, M014, M007, A028, M008 put the directive's immediate-priority flagship integration fixes (M014 priority 4 declared-DLC start technologies; M007 priorities 1-2 combat-ranked air/naval defaults in force_for_date, defect confirmed at force_for_date.py lines 348/351 at e310dc2; M008 the Milestone A NOT_MET fix) behind four consecutive exactness diagnostics plus E001 and R013 (about 12-14 hours of worker runs at one CI-gated task per 2-hour run). New order interleaves the tracks: A024, M014, A025, M007, A026, M008, E001, A027, R013, A028. Exactness share in the window unchanged (5 of 10); exactness relative order (A024, A025, A026, A027, A028) and approximation relative order (M014, M007, M008) unchanged; A027 still follows A024-A026 which it aggregates; R013 now follows M007, whose pin regeneration touches the same generalization smoke results. Tasks from index 141 onward unchanged. Nothing deleted, superseded or deferred; no objective or done condition changed; cursor unchanged at 131 (A024).",
    "unnamed_tasks_kept": []
   }
  ]

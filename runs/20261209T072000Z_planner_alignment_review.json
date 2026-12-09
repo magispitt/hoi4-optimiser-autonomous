@@ -1,0 +1,58 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-09T07:10:50Z",
+ "run_finished_at": "2026-12-09T07:15:00Z",
+ "starting_commit": "e310dc2545e62cd71294933449ec2bd9b3c405b5",
+ "precommit_head": "e310dc2545e62cd71294933449ec2bd9b3c405b5",
+ "topic": "Planner option (a3) alignment review: interleave the flagship integration fixes M014, M007 and M008 with the exactness diagnostics in tasks[131..140] (reorder only)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261209T072000Z_planner_alignment_review.json"
+ ],
+ "tests": [
+  {
+   "name": "starting-head CI",
+   "status": "PASS",
+   "environment": "GitHub Actions",
+   "details": "Exact SHA e310dc2: HOI4 repository validation run 48241667250 success and HOI4 approximation tools run 48241667202 success (both completed; created 2026-12-09T06:10:40Z)."
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "CONTROL_PLANE_OK"
+  },
+  {
+   "name": "queue integrity: tasks[0..130] and tasks[141..161] byte-equal; tasks[131..140] the same ten task objects unchanged, reordered; 162 tasks; A013 last; cursor 131 unchanged; non-task keys unchanged except one reorganizations record appended (scripted)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "receipt JSON Schema validation against RUN_RECEIPT_SCHEMA.json",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "e310dc2545e62cd71294933449ec2bd9b3c405b5",
+  "status": "PASS",
+  "workflow_run_url": null,
+  "details": "Exact SHA e310dc2: HOI4 repository validation success and HOI4 approximation tools success."
+ },
+ "evidence_used": [
+  "OWNER_DIRECTIVE_2026-12-07.md sections 4 ('Do not postpone correcting the central flagship integration defects'), 5, 13 and 15; ROADMAP.md 'Milestone-based development' immediate priorities ('in order; do not leave them for the end of the feature queue'); AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' revised order of precedence and alignment review rule",
+  "AUTONOMOUS_ATOMIC_QUEUE.json at e310dc2: cursor 131 (A024), 162 tasks, A013 last; no pending_owner_reprioritization or owner_reorder_request",
+  "HUMAN_ACTION_REQUEST.json: HAR-2026-11-30-X014-LAND-GOLDENS CLOSED_UNRECOVERABLE; no OPEN request blocks the cursor",
+  "tools/approx/force_for_date.py lines 348 and 351 at e310dc2 still pass ad.MISSIONS[m][2] and sd.HULLS[h][2] (single-stat air/naval objectives) -> M007 defect present",
+  "tools/approx/tech_at_date.py at e310dc2: DLC/if-conditioned start technologies not granted (lines 18, 108) -> M014 defect present",
+  "tools/approx/readiness.json at e310dc2: Milestone A benchmark entries NOT_MET -> M008 still needed",
+  "runs/20261209T0610Z_r014_enemy_oob_check.json (latest worker receipt) and runs/20261208T231106Z_planner_topup_milestone_a.json (previous planner review of this window)",
+  "issue #1 owner (96706608) comments, read-only via gh api REST"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "notes": "Precedence: no pending_owner_reprioritization, no owner_reorder_request; tasks[131]=A024 not blocked (only HAR is CLOSED_UNRECOVERABLE) and not a refill task, so (a3) is checked before top-up. Window tasks[131..140] were A024, E001, A025, R013, A026, A027, M014, M007, A028, M008. Finding: no task is individually misaligned, but the ordering is: the 2026-12-05 exactness batch (A024-A027) plus E001 and R013 sat ahead of the 2026-12-08 flagship integration fixes, so M014 (directive priority 4), M007 (priorities 1-2, defect confirmed at force_for_date.py 348/351) and M008 (current Milestone A NOT_MET fix) would run only after six other tasks (about 12-14 hours at the observed one CI-gated task per 2-hour worker run, since approx-tools CI takes 40+ minutes). The directive and roadmap say these must not be left for the end of the queue. Action: reorder only, to A024, M014, A025, M007, A026, M008, E001, A027, R013, A028. Exactness share in the window unchanged at 5 of 10 (A024 stays first because the last three completed tasks M006, R012, R014 were approximation); relative order within each track unchanged; A027 still follows the A024-A026 diagnostics it aggregates; R013 now follows M007, which regenerates the same generalization smoke pins. Considered and not done: superseding A027 in favour of A032 (A032's objective extends A027's aggregator, so consolidation would require changing A032's objective and done condition; left as is). Tasks from index 141 unchanged; nothing deleted, superseded or deferred; no objective or done condition changed; cursor unchanged at 131. Top-up not needed: 22 active non-refill tasks plus 7 DEFERRED and 1 SUPERSEDED = 30 non-refill entries before A013 (>= 24). Review inbox issue #1 (owner 96706608 only, advisory): no new comments since 7493968714 (issue updated_at 2026-12-07T19:44:36Z, 11 comments); 7475822533 and 7481837026 already queued as M016. No write to the issue.",
+ "next_action": "Worker executes A024 (cursor 131), then M014, A025, M007, A026, M008. Next planner run: alignment review/top-up as due; when M007 completes, re-activate X097 per M007's receipt."
+}
