@@ -31,6 +31,8 @@ import json
 import sys
 from pathlib import Path
 
+from tools.approx import rank_stability as rs
+
 RESULTS = Path(__file__).resolve().parent / "acceptance_results.json"
 SCHEMA = "land_acceptance/1"
 TOOLS_UNDER_TEST = ("division_designs", "land_force_design")
@@ -210,8 +212,9 @@ def dominators(top_id, scores, parts=("mean_win_rate", "mean_exchange")):
                   and all(s[p] >= top[p] - EPS for p in parts) and any(s[p] > top[p] + EPS for p in parts))
 
 
-def judge_role(top_id, naive_id, head, scores):
-    """Verdict of one role from the head-to-head summary (None when identical) and the held-out candidate scores."""
+def judge_role(top_id, naive_id, head, scores, stability=None):
+    """Verdict of one role from the head-to-head summary (None when identical) and the held-out candidate scores.
+    R012: ``stability`` (``rank_stability.assess*``) is recorded beside the verdict and never changes it."""
     if top_id is None or naive_id is None:
         return {"verdict": "FAIL", "reason": "no recommendation or no naive comparison template"}
     head_ok = top_id == naive_id or (head is not None and head["mean_exchange"] >= 0.5 - EPS)
@@ -219,7 +222,8 @@ def judge_role(top_id, naive_id, head, scores):
     return {"verdict": "PASS" if head_ok and not dom else "FAIL", "recommended": top_id, "naive": naive_id,
             "head_to_head": "SAME_TEMPLATE" if top_id == naive_id else ("PASS" if head_ok else "FAIL"),
             "head_to_head_result": head, "non_domination": "FAIL" if dom else "PASS", "dominated_by": dom,
-            "recommended_holdout": scores[top_id], "candidates": len(scores)}
+            "recommended_holdout": scores[top_id], "candidates": len(scores),
+            **({"stability": stability} if stability is not None else {})}
 
 
 def evaluate_section(sec, techs, dlcs, opponents, land):
@@ -243,7 +247,13 @@ def evaluate_section(sec, techs, dlcs, opponents, land):
     head = None
     if top_id != naive_id:
         head = fight(top_id, [{"id": naive_id, "evaluation": mine[naive_id][0], "stats": mine[naive_id][1]}])
-    return judge_role(top_id, naive_id, head, {i: fight(i, opponents) for i in mine})
+    # R012: the held-out fights double as the second ranking (second seed, terrain order reversed); the cell means do
+    # not depend on cell order, so the verdict inputs are the means of the same cells
+    second = rs.permuted_terrains(terrains)
+    cells = {i: dc.fight_cells(sim, adapter, mine[i], opponents, second, RUNS, HOLDOUT_SEED) for i in mine}
+    stability = rs.assess_cells(top_id, cells, {r["template_id"]: r["equipment_ic"] for r in rows},
+                                second_seed=HOLDOUT_SEED, terrain_order=second)
+    return judge_role(top_id, naive_id, head, {i: dc.summarise(c) for i, c in cells.items()}, stability)
 
 
 def scenario_technologies(zf, tag, label):
@@ -288,13 +298,17 @@ def run_tank_scenario(zf, tag, date, land=None):
             roles[role] = judge_role(None, None, None, {})
             continue
 
-        def fight(design_id, against, _mine=mine):
-            return dc.summarise(dc.fight_cells(ref.sim, ref.adapter, _mine[design_id], against, terrains, RUNS,
-                                               HOLDOUT_SEED))
+        def fight(design_id, against, _mine=mine, _terrains=terrains):
+            return dc.fight_cells(ref.sim, ref.adapter, _mine[design_id], against, _terrains, RUNS, HOLDOUT_SEED)
         head = None
         if top_id != naive_id:
-            head = fight(top_id, [{"id": naive_id, "evaluation": mine[naive_id][0], "stats": mine[naive_id][1]}])
-        roles[role] = judge_role(top_id, naive_id, head, {i: fight(i, opponents) for i in mine})
+            head = dc.summarise(fight(top_id, [{"id": naive_id, "evaluation": mine[naive_id][0],
+                                                "stats": mine[naive_id][1]}]))
+        # R012: the held-out fights double as the second ranking (second seed, terrain order reversed)
+        second = rs.permuted_terrains(terrains)
+        cells = {i: fight(i, opponents, _terrains=second) for i in mine}
+        stability = rs.assess_cells(top_id, cells, second_seed=HOLDOUT_SEED, terrain_order=second)
+        roles[role] = judge_role(top_id, naive_id, head, {i: dc.summarise(c) for i, c in cells.items()}, stability)
     return {"verdict": scenario_verdict(roles),
             "technologies": {**tech_set_summary(techs or []), "research_targets": targets, "research_targets_tag": "APPROXIMATED"},
             "opponents": opp_ids, "opponents_by_role": {r: opp_ids for r in roles}, "roles": roles}
@@ -355,7 +369,9 @@ def run_air_scenario(zf, tag, date):
             head = {f"balance_{int(b)}": anc.air_duel(sim, by_id[top_id]["sim"], by_id[naive_id]["sim"], b)
                     for b in AIR_HOLDOUT_BUDGETS_IC}
         head_ok = top_id == naive_id or all(v is not None and v >= -EPS for v in head.values())
+        held = [p for p in parts if p != f"score_{int(AIR_RANK_BUDGET_IC)}"]
         roles[mission] = {"verdict": "PASS" if head_ok and not dom else "FAIL", "recommended": top_id, "naive": naive_id,
+                          "stability": rs.assess_parts(top_id, scores, held),
                           "head_to_head": "SAME_TEMPLATE" if top_id == naive_id else ("PASS" if head_ok else "FAIL"),
                           "head_to_head_result": head, "non_domination": "FAIL" if dom else "PASS", "dominated_by": dom,
                           "recommended_holdout": scores[top_id], "candidates": len(scores),
@@ -426,7 +442,9 @@ def run_ship_scenario(zf, tag, date):
             head = {f"balance_ships_{n}": anc.naval_duel(sim, by_id[top_id]["sim"], by_id[naive_id]["sim"], budgets[f"ships_{n}"])
                     for n in SHIP_HOLDOUT_SHIPS}
         head_ok = top_id == naive_id or all(v is not None and v >= -EPS for v in head.values())
+        held = [p for p in parts if p != "score_rank"]
         roles[hull] = {"verdict": "PASS" if head_ok and not dom else "FAIL", "recommended": top_id, "naive": naive_id,
+                       "stability": rs.assess_parts(top_id, scores, held),
                        "head_to_head": "SAME_TEMPLATE" if top_id == naive_id else ("PASS" if head_ok else "FAIL"),
                        "head_to_head_result": head, "non_domination": "FAIL" if dom else "PASS", "dominated_by": dom,
                        "recommended_holdout": scores[top_id], "candidates": len(scores), "naive_scores": scores[naive_id],
@@ -577,6 +595,8 @@ def describe(key, res):
         lines.append(f"  {role}: {r['verdict']} recommended={r['recommended']} naive={r['naive']} "
                      f"head_to_head={r['head_to_head']}{shown} non_domination={r['non_domination']} "
                      f"dominated_by={r['dominated_by']} of {r['candidates']} candidates")
+        if "stability" in r:
+            lines.append(f"    {rs.describe(r['stability'])}")
     return "\n".join(lines)
 
 

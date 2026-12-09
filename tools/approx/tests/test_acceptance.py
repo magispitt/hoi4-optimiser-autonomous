@@ -284,3 +284,73 @@ def test_ship_records_are_ignored_when_their_bounds_change(tmp_path):
     data["ship_bounds"] = {}
     path.write_text(json.dumps(data))
     assert sorted(acc.load_results(path)) == ["division_designs:ROM:1936.6.1"]
+
+
+# R012 ranking stability ---------------------------------------------------------------------------------------------
+def _cells(win_exch):
+    return [{"opponent": "o", "terrain": t, "posture": p, "win_rate": w, "exchange": e}
+            for (t, p), (w, e) in win_exch.items()]
+
+
+def test_stability_clear_winner_is_stable_and_separated():
+    from tools.approx import rank_stability as rs
+    scores = {"a": {i: 1.5 + 0.01 * (i % 3) for i in range(8)}, "b": {i: 1.0 + 0.01 * (i % 3) for i in range(8)}}
+    st = rs.assess("a", scores, second_seed=101, terrain_order=("forest", "plains"))
+    assert st["status"] == rs.STABLE and st["margin_separated"] and st["margin"]["low"] > 0
+    assert st["margin"]["resamples"] == rs.RESAMPLES and st["margin"]["bootstrap_seed"] == rs.BOOTSTRAP_SEED
+
+
+def test_stability_constructed_tie_with_changed_top_is_unstable():
+    from tools.approx import rank_stability as rs
+    # b edges a on average but battle by battle the sign flips, so the interval of the margin includes zero
+    a = {0: 1.0, 1: 1.2, 2: 0.8, 3: 1.1, 4: 0.9, 5: 1.0}
+    b = {0: 1.2, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.1, 5: 0.8}
+    st = rs.assess("a", {"a": a, "b": {**b, 5: 0.9}}, order_key={"a": 1, "b": 1})
+    assert st["status"] == rs.UNSTABLE and st["second_top"] == "b" and st["margin"]["includes_zero"]
+    assert "UNSTABLE" in rs.describe(st)
+
+
+def test_stability_changed_top_with_clear_margin_is_reported_not_unstable():
+    from tools.approx import rank_stability as rs
+    st = rs.assess("a", {"a": {i: 1.0 for i in range(6)}, "b": {i: 1.5 for i in range(6)}})
+    assert st["status"] == rs.TOP_CHANGED and st["margin_of"] == {"top": "b", "over": "a"}
+
+
+def test_stability_exact_tie_breaks_by_order_key_and_unseparated_margin_is_flagged():
+    from tools.approx import rank_stability as rs
+    same = {i: 1.0 for i in range(4)}
+    st = rs.assess("a", {"a": dict(same), "b": dict(same)}, order_key={"a": 1, "b": 2})
+    assert st["status"] == rs.STABLE and st["margin_separated"] is False
+
+
+def test_stability_thin_input_is_not_assessed_never_stable():
+    from tools.approx import rank_stability as rs
+    assert rs.assess("a", {"a": {0: 1.0}})["status"] == rs.NOT_ASSESSED
+    assert rs.assess("a", {"a": {}, "b": {}})["status"] == rs.NOT_ASSESSED
+    assert rs.assess("a", {"a": {0: 1.0}, "b": {1: 1.0}})["status"] == rs.NOT_ASSESSED
+    assert rs.describe(None) == "stability not recorded"
+
+
+def test_stability_is_deterministic_and_cells_and_parts_adapters_work():
+    from tools.approx import rank_stability as rs
+    c = {"a": _cells({("plains", "attack"): (0.9, 0.6), ("forest", "attack"): (0.8, 0.6)}),
+         "b": _cells({("plains", "attack"): (0.1, 0.4), ("forest", "attack"): (0.2, 0.4)})}
+    assert rs.assess_cells("a", c) == rs.assess_cells("a", c)
+    p = rs.assess_parts("a", {"a": {"x": 1.0, "y": 1.2, "z": None}, "b": {"x": 0.5, "y": 0.6, "z": 0.1}}, ["x", "y", "z"])
+    assert p["status"] == rs.STABLE and p["margin"]["battles"] == 2  # a part unknown for any candidate is left out
+
+
+def test_stability_terrain_order_changes_nothing_in_the_cell_means():
+    from tools.approx import division_combat as dc
+    from tools.approx import rank_stability as rs
+    cells = _cells({("plains", "attack"): (0.9, 0.6), ("forest", "defence"): (0.2, 0.3)})
+    assert rs.permuted_terrains(("plains", "forest")) == ("forest", "plains")
+    assert dc.summarise(cells) == dc.summarise(list(reversed(cells)))
+
+
+def test_judge_role_records_stability_without_changing_the_verdict():
+    scores = {"a": _s(0.5, 0.6), "b": _s(0.4, 0.4)}
+    st = {"status": "UNSTABLE"}
+    assert acc.judge_role("a", "b", _s(1.0, 0.7), scores, st)["stability"] == st
+    assert acc.judge_role("a", "b", _s(1.0, 0.7), scores, st)["verdict"] == "PASS"
+    assert "stability" not in acc.judge_role("a", "b", _s(1.0, 0.7), scores)

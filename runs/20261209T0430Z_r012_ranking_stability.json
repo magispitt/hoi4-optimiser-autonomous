@@ -1,0 +1,76 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-09T04:05:28Z",
+  "run_finished_at": "2026-12-09T04:19:09Z",
+  "starting_commit": "ce4bf75c3d02ec61c63a135298bca9fbd3c8cc47",
+  "precommit_head": "ce4bf75c3d02ec61c63a135298bca9fbd3c8cc47",
+  "topic": "R012: ranking stability of the combat recommendation (second seed, permuted terrain order, bootstrap margin)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261209T0430Z_r012_ranking_stability.json",
+    "tools/approx/README.md",
+    "tools/approx/acceptance.py",
+    "tools/approx/rank_stability.py",
+    "tools/approx/tests/test_acceptance.py"
+  ],
+  "tests": [
+    {
+      "name": "tools/approx/tests/test_acceptance.py + test_front_door.py (98 passed, 8 new R012 regressions)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python -m tools.approx.acceptance --tool division_designs --tag ROM --date 1936.6.1 (stability field produced, STABLE)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python -m tools.approx.acceptance --tool air_designs --tag GER --date 1939.9.1 (stability field produced; fighter STABLE, margin interval includes zero)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13); scenario verdict UNRESOLVED as recorded"
+    },
+    {
+      "name": "python -m tools.approx.acceptance --tool tank_designs --tag GER --date 1939.9.1 after the signature fix",
+      "status": "NOT_RUN",
+      "environment": "stopped by a 400 s local timeout; the first attempt hit a TypeError in the new tank code (fixed); the fixed path is exercised only by the CI acceptance-tank job"
+    },
+    {
+      "name": "ship_designs scenario with stability",
+      "status": "NOT_RUN",
+      "environment": "not run locally (about 300 s per scenario); wiring mirrors the air path and is exercised by CI acceptance-ship"
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "exact-SHA CI of this commit",
+      "status": "NOT_RUN",
+      "environment": "pending at receipt time"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "ce4bf75c3d02ec61c63a135298bca9fbd3c8cc47",
+    "status": "PASS",
+    "details": "HOI4 repository validation and HOI4 approximation tools success"
+  },
+  "evidence_used": [
+    "pinned game-files ZIP baseline/v089/project/HOI4 basic information.zip (read-only)",
+    "existing acceptance scenarios and combat cells (division_combat.fight_cells)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "directive_check": "OWNER_DIRECTIVE_2026-12-07: aligned (robustness of the recommendation); no defect pinned, no test weakened. Verdict inputs unchanged: land and tank held-out fights now run with terrain order reversed, which cannot change the cell means (regression test_stability_terrain_order_changes_nothing_in_the_cell_means). Stability never alters a verdict.",
+  "receipt_summary": {
+    "capability_improved": "Each judged combat recommendation (land, tank, air, ship) in the acceptance suite now reports whether it survives a second seed and terrain order, with a bootstrap margin interval over the top vs runner-up.",
+    "limitation_reduced": "A recommendation that is a statistical tie with the runner-up was previously indistinguishable from a clear winner; it is now flagged margin_separated=false, and UNSTABLE when the top also changes.",
+    "evidence": "8 new regressions (constructed tie UNSTABLE, clear winner STABLE, changed-top-clear TOP_CHANGED, thin input NOT_ASSESSED, deterministic bootstrap). Real runs: ROM 1936.6.1 infantry STABLE margin 0.0219 [0.0083, 0.0338]; GER 1939.9.1 air fighter STABLE but margin 0.0015 [-0.0189, 0.0117] over 3 parts (top not separated).",
+    "flagship_advisor_benefits": "Not directly; it measures how much to trust the combat recommendation the flagship uses.",
+    "benchmark_results_changed": "None. acceptance_results.json is NOT regenerated (full regeneration exceeds the run time); the stability fields appear at the next regeneration. --check compares only verdict and ids.",
+    "deficiencies_remaining": "Record not regenerated; stability not printed in non-acceptance reports (division_designs/tank_designs/land_force_design outputs); tank and ship paths not run locally after wiring; the second ranking re-scores the same candidates (no re-screening); air/naval have only 3-4 battles and a scale-free kernel, so their intervals are coarse. Task done condition is therefore only partly met (reports and record fields)."
+  },
+  "next_action": "Next queue task R014 (enemy force trust fix 1/3). Follow-up worth queueing: regenerate acceptance_results.json with stability fields and print stability in division_designs/tank_designs reports."
+}
