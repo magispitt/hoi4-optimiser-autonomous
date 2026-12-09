@@ -177,3 +177,51 @@ def test_rom_1939_combat_recommendation_beats_conventional_baselines_and_previou
         assert rec > score(prev_got)
     direct = dc.summarise(dc.fight_cells(sim, adapter, mine, [ref[1]], cells, 20, 1))
     assert direct["mean_win_rate"] >= 0.5
+
+
+# M007: air and ship designs are ranked by simulated combat by default
+def test_supported_mission_and_hull_equal_standalone_combat_first_design(reports):
+    from tools.approx import air_designs as ad
+    from tools.approx import ship_designs as sd
+    rep = reports["ROM"]
+    with open_pinned(None) as zf:
+        air = ad.build_report(zf, "ROM", WAR, "fighter", top=1, limit=KW["air_limit"], assume=ASSUME)
+        ship = sd.build_report(zf, "ROM", WAR, "destroyer", top=1, limit=KW["ship_limit"], max_hulls=1,
+                               assume=ASSUME)
+    for got, want in ((rep["air"]["fighter"], air), (rep["navy"]["destroyer"], ship)):
+        assert want["designs"] and got["designs"][0]["design_id"] == want["designs"][0]["design_id"]
+        assert got["objective"]["value"]["stat"] == "combat"
+        assert got["design_ranking"]["value"].startswith("simulated combat")
+    assert rep["parameters"]["value"]["design_objective"] == "combat"
+    assert "ranked by simulated combat" in ffd.render_markdown(rep)
+
+
+def test_unsupported_mission_is_labelled_not_combat_ranked_and_stat_stays_explicit():
+    KW = {**globals()["KW"], "assume": ASSUME + ["early_bombs"]}  # CAS needs a bomb module to be buildable
+    with open_pinned(None) as zf:
+        cas = ffd.build_report(zf, "ROM", WAR, air_missions=["cas"], ship_hulls=["destroyer"],
+                               design_objective="stat", **KW)
+        default = ffd.build_report(zf, "ROM", WAR, air_missions=["cas"], **KW)
+        with pytest.raises(ffd.ForceForDateError):
+            ffd.build_report(zf, "ROM", WAR, design_objective="beauty", **KW)
+    m = default["air"]["cas"]
+    assert m["designs"] and m["objective"]["value"]["stat"] == "air_ground_attack" and not m.get("combat")
+    assert m["design_ranking"]["status"] == "UNRESOLVED" and "UNRESOLVED-combat" in m["design_ranking"]["value"]
+    assert any(str(u["value"]).startswith("UNRESOLVED-combat: cas") for u in m["unresolved"])
+    for r in (cas["air"]["cas"], cas["navy"]["destroyer"]):
+        assert r["objective"]["value"]["stat"] != "combat"
+        assert r["design_ranking"]["value"].startswith("single stat")
+
+
+def test_declared_enemy_tag_or_prebuilt_estimate_reaches_the_air_and_ship_combat():
+    from tools.approx.division_combat import PrebuiltEstimate
+    with open_pinned(None) as zf:
+        for enemy in ("HUN", PrebuiltEstimate("HUN", [], {})):  # division ranking by stat: only air/navy see it
+            rep = ffd.build_report(zf, "ROM", WAR, enemy_tag=[enemy], division_objective="soft_attack",
+                                   allocation={"infantry_equipment_1": 1.0},
+                                   **{**KW, "assume": ASSUME})
+            ship = rep["navy"]["destroyer"]
+            if ship["objective"]["value"]["stat"] == "combat":
+                assert ship["combat"]["value"]["opposing_tag"] == "HUN"
+            else:  # HUN has nothing to fight with at the date: labelled, never silently the mirror set
+                assert ship["design_ranking"]["status"] == "UNRESOLVED"

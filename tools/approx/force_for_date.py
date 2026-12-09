@@ -104,6 +104,32 @@ def _months_between(start, end):
     return max(1, (y1 - y0) * 12 + (m1 - m0) + (1 if d1 > 1 else 0))
 
 
+def _design_ranking(option, stat, enemy, build):
+    """M007: one air-mission / ship-hull report (with nothing buildable it is returned unlabelled: no ranking). ``option`` "combat" (default) ranks by simulated combat; when the
+    certified kernels rank nothing the single-stat ranking is listed instead, labelled UNRESOLVED-combat with the
+    reason, never presented as combat-ranked. ``option`` "stat" is the explicit single-stat choice."""
+    if option == "stat":
+        rep = build(stat, None)
+        rep["design_ranking"] = tagged(f"single stat {stat} (explicit --design-objective stat; not combat)",
+                                       "APPROXIMATED")
+        return rep
+    rep = build(None, enemy)
+    if rep["designs"]:
+        rep["design_ranking"] = tagged("simulated combat" + (f" against {enemy}" if enemy else
+                                       " against the own design pool"), "APPROXIMATED")
+        return rep
+    why = [u["value"] for u in rep["unresolved"]
+           if str(u["value"]).startswith(("combat ranking covers [", "no design could be"))]
+    fallback = build(stat, None)
+    if not fallback["designs"]:  # nothing buildable: there is no ranking of either kind to label
+        return fallback
+    reason = (f"UNRESOLVED-combat: {fallback.get('mission') or fallback.get('hull')} is not combat-ranked"
+              f"{' (' + why[0] + ')' if why else ''}; listed by the single stat {stat}")
+    fallback["design_ranking"] = tagged(f"single stat {stat}, UNRESOLVED-combat", "UNRESOLVED", reason)
+    fallback["unresolved"] = fallback["unresolved"] + [tagged(reason, "UNRESOLVED")]
+    return fallback
+
+
 def template_equipment(template):
     """Distinct equipment ids in a DivisionTemplate dict (line and support), in first-seen order."""
     ids = []
@@ -157,7 +183,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                  design_availability=False, user_objective=None, checklist=False, apply_rewards=True,
                  target_laws=None, resources=None, slot_cap=True, fill_idle=None, decisions=None,
                  training_template=None, division_objective=None, enemy_tag=None, combat_options=None, dlcs=None,
-                 border_weights=None):
+                 border_weights=None, design_objective=None):
     from tools.approx import air_designs as ad
     from tools.approx import construction_plan as cp
     from tools.approx import land_force_design as lfd
@@ -177,6 +203,9 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                  ("ship_limit", ship_limit), ("max_hulls", max_hulls), ("grid_step", grid_step)):
         if v is not None:
             p[k] = list(v) if isinstance(v, (list, tuple)) else v
+    if design_objective not in (None, "combat", "stat"):
+        raise ForceForDateError(f"--design-objective must be combat or stat, got {design_objective!r}")
+    p["design_objective"] = design_objective or "combat"
     if dlcs is not None:  # M003: recorded only when given, so default reports are unchanged
         p["declared_dlcs"] = list(dlcs)
     start = START
@@ -350,14 +379,22 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                                        top=p["top"],
                                        tank_limit=p["tank_limit"], division_limit=p["division_limit"],
                                        max_support=p["max_support"], targets=list(targets), assume=list(design_assume))
-        # 4. air / 5. navy
-        sec["air"] = {m: ad.build_report(zf, tag, war_date, m, ad.MISSIONS[m][2], top=p["top"], limit=p["air_limit"],
-                                         targets=list(targets), assume=list(design_assume),
-                                         start_dlcs=start_dlcs_of(dlcs), **stage_dlcs(dlcs, "air")) for m in p["air_missions"]}
-        sec["navy"] = {h: sd.build_report(zf, tag, war_date, h, sd.HULLS[h][2], top=p["top"], limit=p["ship_limit"],
-                                          max_hulls=p["max_hulls"], targets=list(targets), assume=list(design_assume),
-                          start_dlcs=start_dlcs_of(dlcs), **stage_dlcs(dlcs, "navy"))
-                       for h in p["ship_hulls"]}
+        # 4. air / 5. navy (M007: simulated combat by default; a stat ranking only where no kernel can rank)
+        opp = str(enemy_tags[0]) if enemy_tags else None  # an X066 PrebuiltEstimate prints as its tag
+        sec["air"], sec["navy"] = {}, {}
+        for m in p["air_missions"]:
+            sec["air"][m] = _design_ranking(
+                p["design_objective"], ad.MISSIONS[m][2], opp,
+                lambda objective, enemy, m=m: ad.build_report(
+                    zf, tag, war_date, m, objective, top=p["top"], limit=p["air_limit"], targets=list(targets),
+                    assume=list(design_assume), enemy=enemy, start_dlcs=start_dlcs_of(dlcs), **stage_dlcs(dlcs, "air")))
+        for h in p["ship_hulls"]:
+            sec["navy"][h] = _design_ranking(
+                p["design_objective"], sd.HULLS[h][2], opp,
+                lambda objective, enemy, h=h: sd.build_report(
+                    zf, tag, war_date, h, objective, top=p["top"], limit=p["ship_limit"], max_hulls=p["max_hulls"],
+                    targets=list(targets), assume=list(design_assume), enemy=enemy,
+                    start_dlcs=start_dlcs_of(dlcs), **stage_dlcs(dlcs, "navy")))
         # 6. production
         extra = []
         if allocation is not None:
@@ -629,7 +666,9 @@ def _final_factories(c):
 
 def summarise(sec):
     land = sec["land"]
-    out = {"factories_on_war_date": tagged(_final_factories(sec["construction"]), "APPROXIMATED",
+    out = {"design_rankings": {"air": {m: r.get("design_ranking") for m, r in sec["air"].items()},
+                               "ship": {h: r.get("design_ranking") for h, r in sec["navy"].items()}},
+           "factories_on_war_date": tagged(_final_factories(sec["construction"]), "APPROXIMATED",
                                            "construction_plan final state"),
            "technologies_on_war_date": tagged(len(sec["technologies"]["technologies"]["value"]), "APPROXIMATED",
                                               "count; tech_at_date"),
@@ -677,6 +716,11 @@ def _short(v, n=160):
     return t if len(t) <= n else t[: n - 3] + "..."
 
 
+def _ranking(summary, kind, key):
+    r = summary.get("design_rankings", {}).get(kind, {}).get(key)
+    return f" (ranked by {r['value']} [{r['status']}])" if r else ""
+
+
 def _lines(rep):
     s = rep["summary"]
     L = [("Stages and trust status", f"{k}: {v['tool']} -> {v['trust_status']}") for k, v in rep["stages"].items()]
@@ -702,9 +746,9 @@ def _lines(rep):
     for r, v in s["tank_designs"].items():
         L.append(("Recommended designs", f"tank {r}: {v or 'none buildable [UNRESOLVED]'} [stats SOURCE_DERIVED]"))
     for m, v in s["air_designs"].items():
-        L.append(("Recommended designs", f"air {m}: {v or 'none buildable [UNRESOLVED]'}"))
+        L.append(("Recommended designs", f"air {m}: {v or 'none buildable [UNRESOLVED]'}{_ranking(s, 'air', m)}"))
     for h, v in s["ship_designs"].items():
-        L.append(("Recommended designs", f"ship {h}: {v or 'none buildable [UNRESOLVED]'}"))
+        L.append(("Recommended designs", f"ship {h}: {v or 'none buildable [UNRESOLVED]'}{_ranking(s, 'ship', h)}"))
     L.append(("Production by the war date", f"candidates: {_short(rep['production']['candidates']['value'])}"))
     for ln in s["production_lines"]:
         how = f"carried {ln['line']}" if "line" in ln else f"share {ln['share']}"
@@ -853,6 +897,9 @@ def main(argv=None):
     ap.add_argument("--combat-runs", type=int, default=_dd.dc.DEFAULT_RUNS)
     ap.add_argument("--seed", type=int, default=_dd.dc.DEFAULT_SEED)
     ap.add_argument("--terrain", nargs="+", default=list(_dd.dc.DEFAULT_TERRAINS))
+    ap.add_argument("--design-objective", choices=("combat", "stat"), default=None,
+                    help="air and ship design ranking: simulated combat (default, M007) or the mission/hull single "
+                         "stat (labelled single-stat in the report)")
     ap.add_argument("--objective-file", default=None, help="weighted objective/constraints JSON (X043)")
     ap.add_argument("--allocation", default=None, help="JSON {equipment_id: share}; skips the allocation search")
     ap.add_argument("--construction-policy", nargs="+", default=None)
@@ -939,6 +986,7 @@ def main(argv=None):
                       training_template=template if a.training else None,
                       division_objective=a.division_objective, enemy_tag=None,
                       combat_options=_dd.combat_options(a), dlcs=a.declared_dlcs,
+                      design_objective=a.design_objective,
                       **({"fill_idle": a.fill_idle} if a.fill_idle != "none" else {}))
         if dates is not None and a.target_law:
             raise ForceForDateError("--target-law is not supported with a war-date sweep")

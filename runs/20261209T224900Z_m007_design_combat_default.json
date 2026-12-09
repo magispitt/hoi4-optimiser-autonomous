@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-09T22:05:31Z",
+  "run_finished_at": "2026-12-09T22:49:00Z",
+  "starting_commit": "49fafc1c147ff51bbb1ca14023933cadbe0b9cbd",
+  "precommit_head": "49fafc1c147ff51bbb1ca14023933cadbe0b9cbd",
+  "topic": "M007: force_for_date ranks air and naval designs by simulated combat by default",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261209T224900Z_m007_design_combat_default.json",
+    "tools/approx/README.md",
+    "tools/approx/force_for_date.py",
+    "tools/approx/tests/test_force_for_date.py"
+  ],
+  "tests": [
+    {"name": "test_force_for_date.py: all 14 tests passed across three local runs (the first run was cut off by its own 900 s timeout after 11 passes; the other 3 were run separately; the 11 ran before the final one-line str(enemy) edit, which only touches the enemy argument)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "tools.approx.generalization_smoke --check (byte-equal)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "tools.approx.examples --check (byte-equal)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "remaining approximation suite and acceptance jobs", "status": "NOT_RUN", "environment": "left to exact-SHA CI"},
+    {"name": "exact-SHA CI of this commit", "status": "NOT_RUN", "environment": "pending at receipt time; the next run checks it"}
+  ],
+  "ci_observation": {"checked_head": "49fafc1c147ff51bbb1ca14023933cadbe0b9cbd", "status": "PASS", "details": "HOI4 repository validation and source-contract v2 success; approximation tools not triggered (path filter)"},
+  "evidence_used": ["baseline/v089/project/HOI4 basic information.zip (read-only)", "certified Air Combat Simulator and Naval Combat Simulator through the unchanged air_designs / ship_designs combat ranking"],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "A026 (tasks[138]). X097's deferral reason (single-stat air/naval defaults in force_for_date) is resolved by this commit once its CI passes, so the next planner run can re-activate it.",
+  "directive_check": "OWNER_DIRECTIVE_2026-12-07 priorities 1-2: aligned; no amendment. No acceptance test weakened.",
+  "pin_drift": "none: the generalization smoke and the three worked examples regenerate byte-equal, because their undeclared-DLC runs have no buildable fighter or destroyer. An unlabelled report is returned in that case.",
+  "receipt_summary": {
+    "capability_improved": "force_for_date ranks fighter/heavy aircraft and ship hulls by simulated combat, against the --enemy tag's technologies when given; --design-objective stat keeps the old single-stat ranking; the report prints how each mission and hull was ranked",
+    "limitation_reduced": "the flagship advisor no longer overrides the standalone designers' combat default with single-stat air and naval objectives",
+    "evidence": "regressions: ROM fighter and destroyer first designs equal the standalone combat-ranked first designs; cas is listed by stat and labelled UNRESOLVED-combat; an enemy tag or prebuilt estimate reaches the combat sections",
+    "flagship_advisor_benefits": true,
+    "benchmark_results_changed": false,
+    "main_deficiencies_remaining": "the worked examples and generalization sample show no buildable air or naval design under the undeclared-DLC read; the Milestone A recorded benchmarks were not re-run (their land verdicts do not use air or naval designs); naval combat ranking adds runtime; no combat model links land, air and naval sections",
+    "infrastructure_dependency": "none"
+  }
+}
