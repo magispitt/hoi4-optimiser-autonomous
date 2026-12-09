@@ -1,0 +1,18 @@
+{
+  "run_id": "session_015GHZW21go18rJLKDwU26nM",
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "role": "WORKER",
+  "scheduled_for": "2026-12-09T10:05:00Z",
+  "started_at": "2026-12-09T10:06:02Z",
+  "finished_at": "2026-12-09T10:34:33Z",
+  "duration_seconds": 1711,
+  "ran_over_one_hour": false,
+  "next_hour_boundary": "2026-12-09T11:05:00Z",
+  "overlap_into_next_slot_seconds": 0,
+  "project_start_head": "f91e2eef6a51e8c546aad42e84541d602621a300",
+  "project_end_head": "754b6acf3825f81ffec87de774976bb450f5a746",
+  "project_commit_sha": "754b6acf3825f81ffec87de774976bb450f5a746",
+  "outcome": "PROGRESS_COMMITTED",
+  "ci_state_at_finish": "Starting HEAD f91e2ee PASS. 754b6ac: HOI4 repository validation success; HOI4 approximation tools queued (40+ min), so the chain could not continue within the 50-minute limit.",
+  "notes": "Worker run. M014 committed (754b6ac, cursor 132->133) as an amended task: cause verified (GER 14 start technologies undeclared vs 55 with all DLCs), declared DLC set wired through tech_at_date, tank/air/ship/division/land stages, force_for_date and a new pipeline_propagation check; opt-in acceptance --declared-start with 3 measured GER 1936.6.1 scenarios (tank NO_CANDIDATE->FAIL, air fighter+heavy NO_CANDIDATE->PASS, ship NO_CANDIDATE->PASS). Re-recording of the other 15 scenarios and the Milestone A benchmark moved unchanged to new task M014b (one tank scenario takes 7m47s locally). Local: 40 + 9 + 19 tests passed; validate_control_plane OK; full approx-tools suite and acceptance --check CI-only. capacity_stop_reason=approx-tools CI of 754b6ac pending 40+ min, cannot gate next task within limit; substantive_stages=1; project_commits=1; ci_cycles=1. Commits: 754b6acf3825f81ffec87de774976bb450f5a746."
+}
