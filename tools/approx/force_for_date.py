@@ -75,6 +75,12 @@ class ForceForDateError(ValueError):
     """Fail-closed error (CLI exit 2)."""
 
 
+def start_dlcs_of(dlcs):
+    """M014: the declared DLC set under which start technologies are read (``tech_at_date`` declared mode); ``None``
+    (no declared set) keeps the default, in which DLC-gated ``set_technology`` blocks stay UNRESOLVED."""
+    return None if dlcs is None else list(dlcs)
+
+
 def stage_dlcs(dlcs, stage):
     """M003: keyword arguments giving every design stage the same declared DLC set; none keeps each stage's own
     default (land No Step Back, air By Blood Alone, navy Man the Guns), which ``pipeline_propagation`` reports as
@@ -322,7 +328,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
         # 2. technologies at the war date
         fill_idle = None if fill_idle == "none" else fill_idle
         sec["technologies"] = tech_report(zf, tag, war_date, list(targets), start, save_start=save_start,
-                                          rewards=effects, fill_idle=fill_idle)
+                                          rewards=effects, fill_idle=fill_idle, dlcs=start_dlcs_of(dlcs))
         design_assume = list(assume)
         if fill_idle:
             # technologies idle slots completed by the war date are passed to the design stages
@@ -332,7 +338,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
         if effects and targets:
             # technologies the rewards bring in before the war date are passed to the design stages
             plain = set(tech_report(zf, tag, war_date, list(targets), start,
-                                    fill_idle=fill_idle)["technologies"]["value"])
+                                    fill_idle=fill_idle, dlcs=start_dlcs_of(dlcs))["technologies"]["value"])
             design_assume += [t for t in sec["technologies"]["technologies"]["value"]
                               if t not in plain and t not in design_assume]
         # 3. land
@@ -340,17 +346,17 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                                        division_roles=p["division_roles"], division_objective=user_objective or div_obj,
                                        enemy=(enemy_tags[0] if enemy_tags and user_objective is None
                                               and div_obj == _dc.OBJECTIVE else None),
-                                       combat_options=combat_options, **stage_dlcs(dlcs, "land"),
+                                       combat_options=combat_options, start_dlcs=start_dlcs_of(dlcs), **stage_dlcs(dlcs, "land"),
                                        top=p["top"],
                                        tank_limit=p["tank_limit"], division_limit=p["division_limit"],
                                        max_support=p["max_support"], targets=list(targets), assume=list(design_assume))
         # 4. air / 5. navy
         sec["air"] = {m: ad.build_report(zf, tag, war_date, m, ad.MISSIONS[m][2], top=p["top"], limit=p["air_limit"],
                                          targets=list(targets), assume=list(design_assume),
-                                         **stage_dlcs(dlcs, "air")) for m in p["air_missions"]}
+                                         start_dlcs=start_dlcs_of(dlcs), **stage_dlcs(dlcs, "air")) for m in p["air_missions"]}
         sec["navy"] = {h: sd.build_report(zf, tag, war_date, h, sd.HULLS[h][2], top=p["top"], limit=p["ship_limit"],
                                           max_hulls=p["max_hulls"], targets=list(targets), assume=list(design_assume),
-                          **stage_dlcs(dlcs, "navy"))
+                          start_dlcs=start_dlcs_of(dlcs), **stage_dlcs(dlcs, "navy"))
                        for h in p["ship_hulls"]}
         # 6. production
         extra = []

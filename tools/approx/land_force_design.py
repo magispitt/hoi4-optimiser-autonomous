@@ -109,7 +109,8 @@ def build_report(zf, tag, date, width=DEFAULT_WIDTH, tank_roles=DEFAULT_TANK_ROL
                  division_roles=DEFAULT_DIVISION_ROLES, tank_objective=None, division_objective=None,
                  top=DEFAULT_TOP, tank_limit=DEFAULT_TANK_LIMIT, division_limit=DEFAULT_DIVISION_LIMIT,
                  max_support=DEFAULT_MAX_SUPPORT, width_slack=0.0, upgrades=False, targets=(), assume=(),
-                 dlcs=td.DEFAULT_DLCS, start="1936.1.1", land=None, enemy=None, combat_options=None):
+                 dlcs=td.DEFAULT_DLCS, start="1936.1.1", land=None, enemy=None, combat_options=None,
+                 start_dlcs=None):
     from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
     tank_roles = _unique(tank_roles, "--tank-roles")
     division_roles = _unique(division_roles, "--division-roles")
@@ -123,7 +124,7 @@ def build_report(zf, tag, date, width=DEFAULT_WIDTH, tank_roles=DEFAULT_TANK_ROL
     if bad:
         raise LandForceDesignError(f"division role(s) {bad} UNRESOLVED: supported {sorted(dd.ROLE_GROUPS)}")
     try:
-        tr = tech_report(zf, tag, date, targets, start)
+        tr = tech_report(zf, tag, date, targets, start, dlcs=start_dlcs)
     except TechAtDateError as exc:
         raise LandForceDesignError(str(exc)) from exc
     techs = list(tr["technologies"]["value"])

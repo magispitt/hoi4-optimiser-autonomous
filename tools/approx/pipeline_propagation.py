@@ -66,6 +66,28 @@ def dlc_sets(report) -> dict:
     return out
 
 
+def start_technology_dlcs(report) -> dict:
+    """M014: the DLC set the start technologies were read under (``technologies.start_declared_dlcs``; absent or None
+    = read with no declared set, so DLC-gated ``set_technology`` blocks were not granted) against each design stage's
+    declared DLC set. A divergence is reported with both sets, never reconciled."""
+    start = report["technologies"].get("start_declared_dlcs")
+    stages = dlc_sets(report)["declared"]
+    declared = start is not None
+    rows = {name: {"stage_dlcs": dlcs, "equal_to_start_read": declared and sorted(start) == dlcs}
+            for name, dlcs in stages.items()}
+    out = {"start_read_under_declared_dlcs": declared,
+           "start_declared_dlcs": None if not declared else sorted(start), "stages": rows,
+           "all_equal": declared and all(r["equal_to_start_read"] for r in rows.values())}
+    if not declared:
+        out["status"] = tagged("start technologies were read with no declared DLC set", "UNRESOLVED",
+                               "DLC-gated set_technology blocks are not granted while the design stages assume a DLC set "
+                               "(see technologies.conditional_start_technologies); pass --declared-dlcs")
+    elif not out["all_equal"]:
+        out["status"] = tagged("start technologies and design stages use different DLC sets", "UNRESOLVED",
+                               "a divergence is reported, never silently reconciled")
+    return out
+
+
 def _available_on(per, tech, start):
     e = per.get(tech)
     if e is None or e["status"] not in ("start", "scheduled"):
@@ -120,11 +142,13 @@ def stockpile_and_oob(report) -> dict:
 def audit(zf, report) -> dict:
     t, d = tech_sets(report), dlc_sets(report)
     e, s = equipment_availability(zf, report), stockpile_and_oob(report)
+    sd = start_technology_dlcs(report)
     return {"schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
             "tag": report["tag"], "start": report["start"], "war_date": _val(report["war_date"]),
-            "technologies": t, "dlc_sets": d, "equipment_availability": e, "stockpile_and_oob": s,
+            "technologies": t, "dlc_sets": d, "start_technology_dlcs": sd, "equipment_availability": e, "stockpile_and_oob": s,
             "divergences": [n for n, bad in (("technology_sets", not t["all_equal"]),
                                               ("dlc_sets", not d["single_declared_set"]),
+                                              ("start_technology_dlcs", not sd["all_equal"]),
                                               ("equipment_availability", not e["all_available_at_line_start"]),
                                               ("stockpile_and_oob", s.get("field", {}).get("counted_once") is False))
                             if bad]}

@@ -1,0 +1,90 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-09T10:06:02Z",
+ "run_finished_at": "2026-12-09T10:35:00Z",
+ "starting_commit": "f91e2eef6a51e8c546aad42e84541d602621a300",
+ "precommit_head": "f91e2eef6a51e8c546aad42e84541d602621a300",
+ "topic": "M014: declared-DLC start technologies through tech_at_date, the design stages, force_for_date and the propagation audit (task amended; re-recording remainder moved to M014b)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261209T103500Z_m014_declared_start_technologies.json",
+  "tools/approx/README.md",
+  "tools/approx/acceptance.py",
+  "tools/approx/air_designs.py",
+  "tools/approx/division_designs.py",
+  "tools/approx/force_for_date.py",
+  "tools/approx/land_force_design.py",
+  "tools/approx/m014_declared_start_scenarios.json",
+  "tools/approx/pipeline_propagation.py",
+  "tools/approx/ship_designs.py",
+  "tools/approx/tank_designs.py",
+  "tools/approx/tech_at_date.py",
+  "tools/approx/tests/test_pipeline_propagation.py",
+  "tools/approx/tests/test_start_technologies_declared_dlcs.py"
+ ],
+ "tests": [
+  {
+   "name": "tools/approx/tests/test_start_technologies_declared_dlcs.py (7 new) + test_acceptance.py (40 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "tools/approx/tests/test_pipeline_propagation.py (9 passed; 2 updated, 1 new)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python -m tools.approx.acceptance --declared-start for tank_designs, air_designs, ship_designs GER 1936.6.1 (measured, not --check)",
+   "status": "EXECUTED",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "full approximation-tools suite and acceptance --check of the committed record",
+   "status": "NOT_RUN",
+   "environment": "CI only (40+ minutes); default behaviour is unchanged by construction, verified by the exact-SHA CI"
+  },
+  {
+   "name": "exact-SHA CI of this commit",
+   "status": "NOT_RUN",
+   "environment": "pending at receipt time"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "f91e2eef6a51e8c546aad42e84541d602621a300",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 source-contract v2 regression success on the starting HEAD"
+ },
+ "evidence_used": [
+  "baseline/v089/project/HOI4 basic information.zip (read-only; history/countries/GER - Germany.txt has_dlc blocks)",
+  "tools/approx/country_start.py declared mode (X078)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "M014b: re-record the remaining 15 tank/air/ship scenarios and the Milestone A benchmark under declared start technologies; check the exact-SHA approx-tools CI of this commit first.",
+ "directive_check": "OWNER_DIRECTIVE_2026-12-07 priority 4 (starting technologies and DLC propagated consistently). Task amended in the same commit (amended.original keeps the original text): the re-recording scope moved unchanged to M014b because one tank scenario takes 7m47s locally. No acceptance threshold, seed, bound or scenario weakened. Regressions that pinned the old audit output (test_pipeline_propagation divergences == ['dlc_sets']) were updated because the audit now also reports the undeclared start-technology read; X097 is not touched.",
+ "cause_verification": {
+  "tag": "GER",
+  "date": "1936.1.1",
+  "start_technologies_undeclared": 14,
+  "conditional_unresolved_undeclared": 65,
+  "start_technologies_dlc_all": 55,
+  "by_single_dlc": {
+   "No Step Back": 39,
+   "By Blood Alone": 43,
+   "Man the Guns": 47
+  },
+  "cause": "CONFIRMED: tank_chassis, airframe and ship-hull technologies sit in has_dlc blocks that the default country_start read does not evaluate; the design stages assume a DLC set, so the technology set and the legality context disagreed"
+ },
+ "measured_scenarios": "tools/approx/m014_declared_start_scenarios.json (GER 1936.6.1: tank NO_CANDIDATE->FAIL [light FAIL, medium PASS, heavy PASS], air UNRESOLVED->UNRESOLVED [fighter PASS, heavy PASS], ship NO_CANDIDATE->PASS)",
+ "receipt_summary": {
+  "capability_improved": "With a declared DLC set the recommender now sees the start tanks, airframes and hulls a real DLC-enabled country holds; GER 1936.6.1 tank/air/ship scenarios go from NO_CANDIDATE to actual recommendations.",
+  "limitation_reduced": "Start technologies, design stages and legality checks can agree on one declared DLC set (force_for_date --declared-dlcs, start_dlcs on each stage); the propagation audit reports any divergence.",
+  "evidence": "hand re-read of the GER history file in regressions (gated ids appear only inside has_dlc blocks and only under the declared set); measured start counts 14/39/43/47/55; three scenarios re-run with seeds, opponents and bounds unchanged",
+  "flagship_advisor_benefits": true,
+  "benchmark_results_changed": "measured only: three GER 1936.6.1 acceptance scenarios (informational file); committed acceptance_results.json and Milestone A results NOT changed",
+  "main_deficiencies_remaining": "15 tank/air/ship scenarios and the ROM vs SOV Milestone A benchmark are not re-recorded (M014b); enemy-side technologies are still read undeclared; production-stage tank-line technology dates unchanged; land acceptance scenarios keep their own DLC handling; the declared set is a user assumption, not a derived fact; the tank light class FAILs under the declared set.",
+  "infrastructure_dependency": "none beyond country_start declared mode (X078)"
+ }
+}

@@ -292,12 +292,12 @@ def combat_section(zf, tag, date, technologies, role, classes, dlcs, top, limit,
 
 def build_report(zf, tag, date, role="armor", classes=None, objective=None, top=DEFAULT_TOP, limit=DEFAULT_LIMIT,
                  upgrades=False, targets=(), assume=(), dlcs=DEFAULT_DLCS, start="1936.1.1", enemy=None,
-                 combat_options=None):
+                 combat_options=None, start_dlcs=None):
     from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
     land = _land()
     parse_role(role, land[0])  # fail before the technology schedule
     try:
-        tr = tech_report(zf, tag, date, targets, start)
+        tr = tech_report(zf, tag, date, targets, start, dlcs=start_dlcs)
     except TechAtDateError as exc:
         raise TankDesignsError(str(exc)) from exc
     techs = list(tr["technologies"]["value"])

@@ -329,13 +329,13 @@ def combat_rank_section(sec, technologies, opponents, opponent_info, top=DEFAULT
 def build_report(zf, tag, date, width, role="infantry", line_units=None, support_units=None, objective=None,
                  top=DEFAULT_TOP, limit=DEFAULT_LIMIT, width_slack=0.0, max_support=DEFAULT_MAX_SUPPORT,
                  stat_context="date", targets=(), assume=(), dlcs=(), start="1936.1.1", enemy=None,
-                 combat_options=None):
+                 combat_options=None, start_dlcs=None):
     from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
     land = _land()
     if not line_units and role not in ROLE_GROUPS:
         raise DivisionDesignsError(f"role {role!r} is UNRESOLVED: supported {sorted(ROLE_GROUPS)} or --line-units")
     try:
-        tr = tech_report(zf, tag, date, targets, start)
+        tr = tech_report(zf, tag, date, targets, start, dlcs=start_dlcs)
     except TechAtDateError as exc:
         raise DivisionDesignsError(str(exc)) from exc
     techs = list(tr["technologies"]["value"])

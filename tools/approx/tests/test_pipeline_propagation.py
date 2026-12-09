@@ -42,7 +42,11 @@ def test_default_run_stages_agree_on_technologies_and_availability_but_not_dlc_s
     assert a["equipment_availability"]["all_available_at_line_start"] and a["equipment_availability"]["lines"]
     assert a["dlc_sets"]["declared"] == {"air:fighter": ["By Blood Alone"], "land": ["No Step Back"],
                                          "navy:destroyer": ["Man the Guns"]}
-    assert a["divergences"] == ["dlc_sets"]  # each design tool keeps its own default: recorded, not hidden
+    # each design tool keeps its own default: recorded, not hidden. M014: the start technologies were also read with no
+    # declared set, which the audit now reports (the pre-M014 pin was ["dlc_sets"] only).
+    assert a["divergences"] == ["dlc_sets", "start_technology_dlcs"]
+    assert a["start_technology_dlcs"]["start_read_under_declared_dlcs"] is False
+    assert a["start_technology_dlcs"]["status"]["status"] == "UNRESOLVED"
     assert a["dlc_sets"]["status"]["status"] == "UNRESOLVED"
     assert "declared_dlcs" not in default_run["parameters"]["value"]  # default reports are unchanged
 
@@ -54,6 +58,9 @@ def test_declared_dlc_set_reaches_every_design_stage_and_clears_the_divergence(z
     assert all(v == sorted(ALL_DLCS) for v in a["dlc_sets"]["declared"].values()) and len(a["dlc_sets"]["declared"]) == 3
     assert a["divergences"] == []
     assert a["technologies"]["all_equal"]
+    sd = a["start_technology_dlcs"]  # M014: the start technologies were read under the same declared set
+    assert sd["start_read_under_declared_dlcs"] and sd["all_equal"] and sd["start_declared_dlcs"] == sorted(ALL_DLCS)
+    assert declared_run["technologies"]["start_declared_dlcs"] == sorted(ALL_DLCS)
 
 
 def test_production_equipment_not_produced_before_its_availability_date(zf, default_run):
@@ -114,3 +121,12 @@ def test_start_stockpile_counted_once_invariant():
     doubled["equipment_limit"]["value"][0]["units_available"] = 20  # stockpile added a second time
     r = pq.check_field(doubled)
     assert r["counted_once"] is False and r["mismatched"] == ["A"]
+
+
+def test_start_technology_dlc_divergence_is_detected_and_not_reconciled(declared_run):
+    bad = copy.deepcopy(declared_run)
+    bad["technologies"]["start_declared_dlcs"] = ["No Step Back"]
+    sd = pq.start_technology_dlcs(bad)
+    assert not sd["all_equal"] and sd["status"]["status"] == "UNRESOLVED"
+    assert sd["stages"]["land"]["equal_to_start_read"] is False
+    assert sd["start_declared_dlcs"] == ["No Step Back"]  # reported with both sets, never patched

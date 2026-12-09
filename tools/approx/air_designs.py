@@ -63,10 +63,10 @@ def parse_objective(obj, mission):
 COMBAT_OBJECTIVE = "combat"  # R004: build_report/CLI default; designs_for keeps the single-stat default
 
 
-def opposing_technologies(zf, enemy, date, start):
+def opposing_technologies(zf, enemy, date, start, dlcs=None):
     from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
     try:
-        tr = tech_report(zf, enemy, date, (), start)
+        tr = tech_report(zf, enemy, date, (), start, dlcs=dlcs)
     except TechAtDateError as exc:
         raise AirDesignsError(f"--enemy ({enemy}): {exc}") from exc
     return tr["tag"], list(tr["technologies"]["value"])
@@ -188,12 +188,13 @@ def designs_for(mission, technologies, dlcs=DEFAULT_DLCS, objective=None, top=DE
 
 
 def build_report(zf, tag, date, mission, objective=None, top=DEFAULT_TOP, limit=DEFAULT_LIMIT,
-                 targets=(), assume=(), dlcs=DEFAULT_DLCS, start="1936.1.1", enemy=None, thrust_agility=False):
+                 targets=(), assume=(), dlcs=DEFAULT_DLCS, start="1936.1.1", enemy=None, thrust_agility=False,
+                 start_dlcs=None):
     from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
     if mission not in MISSIONS:  # fail before the (slow) technology schedule
         designs_for(mission, (), dlcs)
     try:
-        tr = tech_report(zf, tag, date, targets, start)
+        tr = tech_report(zf, tag, date, targets, start, dlcs=start_dlcs)
     except TechAtDateError as exc:
         raise AirDesignsError(str(exc)) from exc
     techs = list(tr["technologies"]["value"])
@@ -201,7 +202,7 @@ def build_report(zf, tag, date, mission, objective=None, top=DEFAULT_TOP, limit=
     if objective in (None, COMBAT_OBJECTIVE):
         if not isinstance(limit, int) or limit < 1 or not isinstance(top, int) or top < 1:
             raise AirDesignsError("--limit and --top must be positive integers")
-        enemy_tag, enemy_techs = opposing_technologies(zf, enemy, date, start) if enemy else (None, None)
+        enemy_tag, enemy_techs = opposing_technologies(zf, enemy, date, start, start_dlcs) if enemy else (None, None)
         sec = combat_section(mission, techs + assumed, dlcs, top, limit, enemy_tag, enemy_techs)
     else:
         if enemy is not None:

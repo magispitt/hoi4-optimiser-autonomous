@@ -197,12 +197,13 @@ def designs_for(hull, technologies, dlcs=DEFAULT_DLCS, objective=None, top=DEFAU
 
 def build_report(zf, tag, date, hull, objective=None, top=DEFAULT_TOP, limit=DEFAULT_LIMIT,
                  max_hulls=DEFAULT_MAX_HULLS, targets=(), assume=(), dlcs=DEFAULT_DLCS, start="1936.1.1",
-                 enemy=None, combat_candidates=None, stat_overlay=False, ic_composition=None):
+                 enemy=None, combat_candidates=None, stat_overlay=False, ic_composition=None,
+                 start_dlcs=None):
     from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
     if hull not in HULLS:
         raise ShipDesignsError(f"hull {hull!r} is UNRESOLVED: supported {sorted(HULLS)}")
     try:
-        tr = tech_report(zf, tag, date, targets, start)
+        tr = tech_report(zf, tag, date, targets, start, dlcs=start_dlcs)
     except TechAtDateError as exc:
         raise ShipDesignsError(str(exc)) from exc
     techs = list(tr["technologies"]["value"])
@@ -215,7 +216,7 @@ def build_report(zf, tag, date, hull, objective=None, top=DEFAULT_TOP, limit=DEF
         enemy_tag, enemy_techs = None, None
         if enemy:
             try:
-                er = tech_report(zf, enemy, date, (), start)
+                er = tech_report(zf, enemy, date, (), start, dlcs=start_dlcs)
             except TechAtDateError as exc:
                 raise ShipDesignsError(f"--enemy ({enemy}): {exc}") from exc
             enemy_tag, enemy_techs = er["tag"], list(er["technologies"]["value"])

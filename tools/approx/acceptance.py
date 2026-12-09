@@ -128,6 +128,12 @@ def split_date(label):
     return (label[:-len(RESEARCH)], True) if label.endswith(RESEARCH) else (label, False)
 
 
+def declared_start_record(declared_start, dlcs):
+    """M014: the DLC set the scenario's start technologies were read under, recorded only in declared-start mode (the
+    committed record, made before M014, read them with no declared set)."""
+    return {"start_declared_dlcs": list(dlcs)} if declared_start else {}
+
+
 def tech_set_summary(techs):
     """Count and sha256 of the sorted technology ids (the disclosure every record carries)."""
     ids = sorted(set(techs))
@@ -264,7 +270,7 @@ def scenario_technologies(zf, tag, label):
     return list(build_report(zf, tag, date, targets)["technologies"]["value"]), targets
 
 
-def run_tank_scenario(zf, tag, date, land=None):
+def run_tank_scenario(zf, tag, date, land=None, declared_start=False):
     """R007: per chassis class, the combat-recommended tank against the naive top soft_attack_per_ic tank, both fielded
     in the same reference armoured division at equal equipment IC (``tank_combat.Reference``), on the held-out seed."""
     from tools.approx import division_combat as dc
@@ -278,7 +284,8 @@ def run_tank_scenario(zf, tag, date, land=None):
     targets = tank_research_targets(zf)
     for role in TANK_ROLES:
         rep = td.build_report(zf, tag, date, role=role, top=TANK_BOUNDS["combat_candidates"],
-                              limit=TANK_BOUNDS["design_limit"], combat_options=options, targets=targets)
+                              limit=TANK_BOUNDS["design_limit"], combat_options=options, targets=targets,
+                              start_dlcs=td.DEFAULT_DLCS if declared_start else None)
         techs = list(rep["technologies"]["value"])
         rows = rep["designs"]
         if not rows:
@@ -310,11 +317,12 @@ def run_tank_scenario(zf, tag, date, land=None):
         stability = rs.assess_cells(top_id, cells, second_seed=HOLDOUT_SEED, terrain_order=second)
         roles[role] = judge_role(top_id, naive_id, head, {i: dc.summarise(c) for i, c in cells.items()}, stability)
     return {"verdict": scenario_verdict(roles),
-            "technologies": {**tech_set_summary(techs or []), "research_targets": targets, "research_targets_tag": "APPROXIMATED"},
+            "technologies": {**tech_set_summary(techs or []), "research_targets": targets, "research_targets_tag": "APPROXIMATED",
+                             **declared_start_record(declared_start, td.DEFAULT_DLCS)},
             "opponents": opp_ids, "opponents_by_role": {r: opp_ids for r in roles}, "roles": roles}
 
 
-def run_air_scenario(zf, tag, date):
+def run_air_scenario(zf, tag, date, declared_start=False):
     """R008: per air mission with a certified combat kernel (fighter, heavy), the combat-recommended design against the
     naive top ``air_attack`` design (the fighter default of ``air_designs``) at equal IC, fought at the held-out
     budgets, plus non-domination over every ranked candidate at the ranking and held-out budgets. Missions without a
@@ -331,7 +339,8 @@ def run_air_scenario(zf, tag, date):
             roles[mission] = {"verdict": UNRESOLVED, "reason": f"no certified combat kernel for the {mission!r} mission "
                               f"(the Air Combat Simulator kernel covers {list(am.DESIGNER_MISSIONS)} only); never PASS"}
             continue
-        rep = ad.build_report(zf, tag, date, mission, top=anc.ALL, limit=AIR_BOUNDS["design_limit"], targets=targets)
+        rep = ad.build_report(zf, tag, date, mission, top=anc.ALL, limit=AIR_BOUNDS["design_limit"], targets=targets,
+                              start_dlcs=ad.DEFAULT_DLCS if declared_start else None)
         techs = list(rep["technologies"]["value"])
         rows = rep["designs"]
         if not rows or not rep.get("combat"):
@@ -379,12 +388,12 @@ def run_air_scenario(zf, tag, date):
                           "holdout_reference_set": hold_ids}
     return {"verdict": air_scenario_verdict(roles),
             "technologies": {**tech_set_summary(techs or []), "research_targets": targets,
-                             "research_targets_tag": "APPROXIMATED"},
+                             "research_targets_tag": "APPROXIMATED", **declared_start_record(declared_start, ad.DEFAULT_DLCS)},
             "opponents": ref_ids, "opponents_by_role": {r: v.get("reference_set", []) for r, v in roles.items()},
             "roles": roles}
 
 
-def run_ship_scenario(zf, tag, date):
+def run_ship_scenario(zf, tag, date, declared_start=False):
     """R009: per hull (destroyer, light cruiser), the combat-recommended design (top of ``ship_designs --objective
     combat``) against the naive top single-stat design (``torpedo_attack`` / ``light_attack`` of the hull default) at equal
     IC, fought at held-out fleet sizes, plus non-domination over every simulated candidate at the ranking and held-out
@@ -396,7 +405,7 @@ def run_ship_scenario(zf, tag, date):
     from tools.approx.designer_bridge import load_designer
     from tools.approx.tech_at_date import build_report as tech_report
     targets = ship_research_targets(zf)
-    techs = list(tech_report(zf, tag, date, targets)["technologies"]["value"])
+    techs = list(tech_report(zf, tag, date, targets, dlcs=sd.DEFAULT_DLCS if declared_start else None)["technologies"]["value"])
     sim, _ = nm._sim()
     ship, _ = load_designer("ship")
     roles, ref_by_hull = {}, {}
@@ -453,18 +462,21 @@ def run_ship_scenario(zf, tag, date):
                        "measured_seconds": round(time.monotonic() - started, 1)}
     return {"verdict": scenario_verdict(roles),
             "technologies": {**tech_set_summary(techs), "research_targets": targets,
-                             "research_targets_tag": "APPROXIMATED"},
+                             "research_targets_tag": "APPROXIMATED", **declared_start_record(declared_start, sd.DEFAULT_DLCS)},
             "opponents": next(iter(ref_by_hull.values()), []),
             "opponents_by_role": {h: ref_by_hull.get(h, []) for h in roles}, "roles": roles}
 
 
-def run_scenario(zf, tool, tag, label, land=None, cache=None):
+def run_scenario(zf, tool, tag, label, land=None, cache=None, declared_start=False):
     if tool == SHIP_TOOL:
-        return run_ship_scenario(zf, tag, label)
+        return run_ship_scenario(zf, tag, label, declared_start)
     if tool == AIR_TOOL:
-        return run_air_scenario(zf, tag, label)
+        return run_air_scenario(zf, tag, label, declared_start)
     if tool == TANK_TOOL:
-        return run_tank_scenario(zf, tag, label, land)
+        return run_tank_scenario(zf, tag, label, land, declared_start)
+    if declared_start:
+        raise ValueError("--declared-start applies to the tank, air and ship scenarios only (land scenarios keep their "
+                         "own DLC handling; M014)")
     date, researched = split_date(label)
     targets = land_research_targets(zf) if researched else []
     from tools.approx import division_combat as dc
@@ -619,6 +631,9 @@ def main(argv=None):
     mode.add_argument("--check", action="store_true", help="fail unless the fresh verdicts equal the record")
     mode.add_argument("--out", help="write the fresh results to this file")
     mode.add_argument("--merge", nargs="+", help="write the record from these --out files")
+    ap.add_argument("--declared-start", action="store_true",
+                    help="M014: tank/air/ship scenarios read start technologies under the scenario's declared DLC set "
+                         "(tank No Step Back, air By Blood Alone, ship Man the Guns); not the committed record's mode")
     ap.add_argument("--zip", default=None)
     a = ap.parse_args(argv)
     if a.merge:
@@ -635,7 +650,7 @@ def main(argv=None):
             for tag in a.tag:
                 for date in [d for d in a.date if d in tool_dates(tool)]:
                     key = scenario_key(tool, tag, date)
-                    fresh[key] = run_scenario(zf, tool, tag, date, cache=cache)
+                    fresh[key] = run_scenario(zf, tool, tag, date, cache=cache, declared_start=a.declared_start)
                     print(describe(key, fresh[key]), flush=True)
                     if a.out:
                         _write(a.out, fresh)

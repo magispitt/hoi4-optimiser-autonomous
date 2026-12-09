@@ -110,7 +110,10 @@ def conditional_start_technologies(zf, files, unresolved_blocks):
 
 
 def build_report(zf, tag, date, targets=(), start=DEFAULT_START, slots=None, speed_bonus=None, save_start=None,
-                 rewards=None, fill_idle=None):
+                 rewards=None, fill_idle=None, dlcs=None, game_rules=None):
+    """``dlcs``/``game_rules`` (M014): the declared DLC set (names, ``[]``/``["none"]`` or ``["all"]``) and declared
+    game rules under which the start technologies are read. ``None`` keeps the default (nothing conditional is
+    evaluated; DLC-gated ``set_technology`` stays UNRESOLVED in ``conditional_start_technologies``)."""
     from tools.approx.country_start import CountryStartError, build_summary
     from tools.approx.tech_path import TechPathError, plan, resolve_slots, start_ideas
     from tools.approx.tech_schedule import ScheduleError, date_to_day, parse_fill, resolve_research_speed, schedule
@@ -126,13 +129,16 @@ def build_report(zf, tag, date, targets=(), start=DEFAULT_START, slots=None, spe
     if t_date < t_start:
         raise TechAtDateError(f"target date {date} is before the schedule start {start}")
     try:
-        cs = build_summary(zf, tag, start)
+        cs = build_summary(zf, tag, start, dlcs, game_rules)
     except CountryStartError as exc:
         raise TechAtDateError(str(exc)) from exc
     index = build_index(zf)
     techs = index["technologies"]
     granted = list(cs["technologies"]["value"])
-    start_note = "unconditional history set_technology"
+    declared = cs.get("declared")
+    start_note = ("history set_technology with if/else_if chains evaluated under the declared DLC set "
+                  f"{declared['dlcs'] or 'none'}" if declared and declared.get("dlcs") is not None
+                  else "unconditional history set_technology")
     save_fallbacks = []
     if save_start is not None:
         granted = list(save_start["technologies"]["value"])
@@ -197,6 +203,8 @@ def build_report(zf, tag, date, targets=(), start=DEFAULT_START, slots=None, spe
         "exactness_evidence": False,
         "tag": tag,
         "date": date,
+        **({"start_declared_dlcs": declared["dlcs"], "start_declared_game_rules": declared["game_rules"]}
+           if declared and save_start is None else {}),
         "technologies": tagged(sorted(owned), "APPROXIMATED",
                                "start technologies (SOURCE_DERIVED) plus scheduled completions by the date "
                                "under both penalty bounds (APPROXIMATED); bound-dependent and conditional "

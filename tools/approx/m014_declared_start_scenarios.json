@@ -1,0 +1,632 @@
+{
+ "after": {
+  "air_designs:GER:1936.6.1": {
+   "roles": {
+    "cas": "UNRESOLVED",
+    "fighter": "PASS",
+    "heavy": "PASS",
+    "naval": "UNRESOLVED"
+   },
+   "start_declared_dlcs": [
+    "By Blood Alone"
+   ],
+   "technology_count": 43,
+   "verdict": "UNRESOLVED"
+  },
+  "ship_designs:GER:1936.6.1": {
+   "roles": {
+    "destroyer": "PASS",
+    "light_cruiser": "PASS"
+   },
+   "start_declared_dlcs": [
+    "Man the Guns"
+   ],
+   "technology_count": 47,
+   "verdict": "PASS"
+  },
+  "tank_designs:GER:1936.6.1": {
+   "roles": {
+    "heavy": "PASS",
+    "land_cruiser": "NO_CANDIDATE",
+    "light": "FAIL",
+    "medium": "PASS",
+    "modern": "NO_CANDIDATE",
+    "super_heavy": "NO_CANDIDATE"
+   },
+   "start_declared_dlcs": [
+    "No Step Back"
+   ],
+   "technology_count": 39,
+   "verdict": "FAIL"
+  }
+ },
+ "before": {
+  "air_designs:GER:1936.6.1": {
+   "roles": {
+    "cas": "UNRESOLVED",
+    "fighter": "NO_CANDIDATE",
+    "heavy": "NO_CANDIDATE",
+    "naval": "UNRESOLVED"
+   },
+   "technology_count": 14,
+   "verdict": "UNRESOLVED"
+  },
+  "ship_designs:GER:1936.6.1": {
+   "roles": {
+    "destroyer": "NO_CANDIDATE",
+    "light_cruiser": "NO_CANDIDATE"
+   },
+   "technology_count": 14,
+   "verdict": "NO_CANDIDATE"
+  },
+  "tank_designs:GER:1936.6.1": {
+   "roles": {
+    "heavy": "NO_CANDIDATE",
+    "land_cruiser": "NO_CANDIDATE",
+    "light": "NO_CANDIDATE",
+    "medium": "NO_CANDIDATE",
+    "modern": "NO_CANDIDATE",
+    "super_heavy": "NO_CANDIDATE"
+   },
+   "technology_count": 14,
+   "verdict": "NO_CANDIDATE"
+  }
+ },
+ "classification": "PLANNING_APPROXIMATION",
+ "exactness_evidence": false,
+ "note": "M014 measured re-record of three acceptance scenarios with start technologies read under each scenario's declared DLC set (`python -m tools.approx.acceptance --declared-start`). Informational: NOT the committed acceptance_results.json record, which CI still checks in the undeclared mode. The other 15 tank/air/ship scenarios and the Milestone A benchmark are not yet re-recorded (follow-up task M014b).",
+ "scenarios": {
+  "air_designs:GER:1936.6.1": {
+   "opponents": [
+    "aircraft-d1d079ab9913071d",
+    "aircraft-44fa5e73c2d738c4",
+    "aircraft-88a98eaed12233ff"
+   ],
+   "opponents_by_role": {
+    "cas": [],
+    "fighter": [
+     "aircraft-c4f1a8377a768b48",
+     "aircraft-a6365d0fccfab9bd",
+     "aircraft-276d5f47f6d5908c"
+    ],
+    "heavy": [
+     "aircraft-d1d079ab9913071d",
+     "aircraft-44fa5e73c2d738c4",
+     "aircraft-88a98eaed12233ff"
+    ],
+    "naval": []
+   },
+   "roles": {
+    "cas": {
+     "reason": "no certified combat kernel for the 'cas' mission (the Air Combat Simulator kernel covers ['fighter', 'heavy'] only); never PASS",
+     "verdict": "UNRESOLVED"
+    },
+    "fighter": {
+     "candidates": 127,
+     "dominated_by": [],
+     "head_to_head": "PASS",
+     "head_to_head_result": {
+      "balance_10000": 0.5471923536439666,
+      "balance_100000": 0.547714725206587
+     },
+     "holdout_reference_set": [
+      "aircraft-064b1983b1452069"
+     ],
+     "naive": "aircraft-c4f1a8377a768b48",
+     "naive_scores": {
+      "score_10000": 0.08659527651045369,
+      "score_100000": 0.08667914933658212,
+      "score_35000": 0.08667474898170179,
+      "score_holdout_opponents": 0.5859526346763377
+     },
+     "non_domination": "PASS",
+     "recommended": "aircraft-256d243093983b90",
+     "recommended_holdout": {
+      "score_10000": 0.568456682852876,
+      "score_100000": 0.5690122480695715,
+      "score_35000": 0.5692019170281606,
+      "score_holdout_opponents": 0.8583070872914905
+     },
+     "reference_set": [
+      "aircraft-c4f1a8377a768b48",
+      "aircraft-a6365d0fccfab9bd",
+      "aircraft-276d5f47f6d5908c"
+     ],
+     "stability": {
+      "candidates": 127,
+      "first_top": "aircraft-256d243093983b90",
+      "margin": {
+       "battles": 3,
+       "bootstrap_seed": 7,
+       "high": 0.0,
+       "includes_zero": true,
+       "level": 0.95,
+       "low": 0.0,
+       "margin": 0.0,
+       "resamples": 1000
+      },
+      "margin_of": {
+       "over": "aircraft-ef27b904936c5300",
+       "top": "aircraft-256d243093983b90"
+      },
+      "margin_separated": false,
+      "second_seed": null,
+      "second_top": "aircraft-256d243093983b90",
+      "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
+      "status": "STABLE",
+      "tag": "APPROXIMATED",
+      "terrain_order": null
+     },
+     "verdict": "PASS"
+    },
+    "heavy": {
+     "candidates": 130,
+     "dominated_by": [],
+     "head_to_head": "PASS",
+     "head_to_head_result": {
+      "balance_10000": 0.25427939018669465,
+      "balance_100000": 0.25320161798175184
+     },
+     "holdout_reference_set": [
+      "aircraft-865dc7cd3c6b83f1"
+     ],
+     "naive": "aircraft-d1d079ab9913071d",
+     "naive_scores": {
+      "score_10000": -0.06830483550761124,
+      "score_100000": -0.06816396618870972,
+      "score_35000": -0.06803574888289349,
+      "score_holdout_opponents": 0.37965727478352496
+     },
+     "non_domination": "PASS",
+     "recommended": "aircraft-1b26608e4fd932f1",
+     "recommended_holdout": {
+      "score_10000": 0.1870887916535943,
+      "score_100000": 0.1861005623662666,
+      "score_35000": 0.18627888088840847,
+      "score_holdout_opponents": 0.5895118193011137
+     },
+     "reference_set": [
+      "aircraft-d1d079ab9913071d",
+      "aircraft-44fa5e73c2d738c4",
+      "aircraft-88a98eaed12233ff"
+     ],
+     "stability": {
+      "candidates": 130,
+      "first_top": "aircraft-1b26608e4fd932f1",
+      "margin": {
+       "battles": 3,
+       "bootstrap_seed": 7,
+       "high": 0.0,
+       "includes_zero": true,
+       "level": 0.95,
+       "low": 0.0,
+       "margin": 0.0,
+       "resamples": 1000
+      },
+      "margin_of": {
+       "over": "aircraft-5bb8819368881947",
+       "top": "aircraft-1b26608e4fd932f1"
+      },
+      "margin_separated": false,
+      "second_seed": null,
+      "second_top": "aircraft-1b26608e4fd932f1",
+      "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
+      "status": "STABLE",
+      "tag": "APPROXIMATED",
+      "terrain_order": null
+     },
+     "verdict": "PASS"
+    },
+    "naval": {
+     "reason": "no certified combat kernel for the 'naval' mission (the Air Combat Simulator kernel covers ['fighter', 'heavy'] only); never PASS",
+     "verdict": "UNRESOLVED"
+    }
+   },
+   "technologies": {
+    "count": 43,
+    "research_targets": [
+     "aa_cannon_1",
+     "aa_lmg",
+     "basic_small_airframe",
+     "early_fighter",
+     "engines_1",
+     "fighter1",
+     "heavy_fighter1",
+     "iw_large_airframe",
+     "iw_small_airframe",
+     "radio"
+    ],
+    "research_targets_tag": "APPROXIMATED",
+    "sha256": "8003684776a1a5e56ce9330d280176d4f9580f373914462e4b92e1f903bee91a",
+    "start_declared_dlcs": [
+     "By Blood Alone"
+    ]
+   },
+   "verdict": "UNRESOLVED"
+  },
+  "ship_designs:GER:1936.6.1": {
+   "opponents": [
+    "ship-b09d2d8bc91187f8",
+    "ship-4a834cb96c82ebc0",
+    "ship-84f3bf6e5dbfea49"
+   ],
+   "opponents_by_role": {
+    "destroyer": [
+     "ship-b09d2d8bc91187f8",
+     "ship-4a834cb96c82ebc0",
+     "ship-84f3bf6e5dbfea49"
+    ],
+    "light_cruiser": [
+     "ship-01eef8a7e87d4cb0",
+     "ship-200ca1cc08082d3e",
+     "ship-08baafef8fa68fb8"
+    ]
+   },
+   "roles": {
+    "destroyer": {
+     "budgets_ic_per_side": {
+      "rank": 11475.0,
+      "ships_24": 22950.0,
+      "ships_6": 5737.5
+     },
+     "candidates": 8,
+     "dominated_by": [],
+     "head_to_head": "PASS",
+     "head_to_head_result": {
+      "balance_ships_24": 0.1346601322390816,
+      "balance_ships_6": 0.1346601322390816
+     },
+     "holdout_reference_set": [
+      "ship-041b34a2f4d48839"
+     ],
+     "measured_seconds": 204.7,
+     "naive": "ship-b09d2d8bc91187f8",
+     "naive_scores": {
+      "score_holdout_opponents": 0.31037191233799843,
+      "score_rank": 0.03428943036157014,
+      "score_ships_24": 0.03428943036157014,
+      "score_ships_6": 0.04323420299456598
+     },
+     "non_domination": "PASS",
+     "pareto_size": 600,
+     "recommended": "ship-4a834cb96c82ebc0",
+     "recommended_holdout": {
+      "score_holdout_opponents": 0.42639628628727927,
+      "score_rank": 0.16406498913134246,
+      "score_ships_24": 0.16406498913134246,
+      "score_ships_6": 0.17205418739914694
+     },
+     "reference_set": [
+      "ship-b09d2d8bc91187f8",
+      "ship-4a834cb96c82ebc0",
+      "ship-84f3bf6e5dbfea49"
+     ],
+     "stability": {
+      "candidates": 8,
+      "first_top": "ship-4a834cb96c82ebc0",
+      "margin": {
+       "battles": 3,
+       "bootstrap_seed": 7,
+       "high": 0.047406462282419154,
+       "includes_zero": false,
+       "level": 0.95,
+       "low": 0.02761742844360035,
+       "margin": 0.038409588651855654,
+       "resamples": 1000
+      },
+      "margin_of": {
+       "over": "ship-c4f2dea6e8b27199",
+       "top": "ship-4a834cb96c82ebc0"
+      },
+      "margin_separated": true,
+      "second_seed": null,
+      "second_top": "ship-4a834cb96c82ebc0",
+      "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
+      "status": "STABLE",
+      "tag": "APPROXIMATED",
+      "terrain_order": null
+     },
+     "verdict": "PASS"
+    },
+    "light_cruiser": {
+     "budgets_ic_per_side": {
+      "rank": 38880.0,
+      "ships_24": 77760.0,
+      "ships_6": 19440.0
+     },
+     "candidates": 8,
+     "dominated_by": [],
+     "head_to_head": "SAME_TEMPLATE",
+     "head_to_head_result": null,
+     "holdout_reference_set": [
+      "ship-9c0df70acf5ab854"
+     ],
+     "measured_seconds": 195.6,
+     "naive": "ship-200ca1cc08082d3e",
+     "naive_scores": {
+      "score_holdout_opponents": 0.7851587758577262,
+      "score_rank": 0.28907502539754565,
+      "score_ships_24": 0.29556634600977066,
+      "score_ships_6": 0.28907502539754565
+     },
+     "non_domination": "PASS",
+     "pareto_size": 278,
+     "recommended": "ship-200ca1cc08082d3e",
+     "recommended_holdout": {
+      "score_holdout_opponents": 0.7851587758577262,
+      "score_rank": 0.28907502539754565,
+      "score_ships_24": 0.29556634600977066,
+      "score_ships_6": 0.28907502539754565
+     },
+     "reference_set": [
+      "ship-01eef8a7e87d4cb0",
+      "ship-200ca1cc08082d3e",
+      "ship-08baafef8fa68fb8"
+     ],
+     "stability": {
+      "candidates": 8,
+      "first_top": "ship-200ca1cc08082d3e",
+      "margin": {
+       "battles": 3,
+       "bootstrap_seed": 7,
+       "high": 0.05248745119615289,
+       "includes_zero": false,
+       "level": 0.95,
+       "low": 0.012156276381232956,
+       "margin": 0.030715769659565777,
+       "resamples": 1000
+      },
+      "margin_of": {
+       "over": "ship-401ef7c5d6489e57",
+       "top": "ship-200ca1cc08082d3e"
+      },
+      "margin_separated": true,
+      "second_seed": null,
+      "second_top": "ship-200ca1cc08082d3e",
+      "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
+      "status": "STABLE",
+      "tag": "APPROXIMATED",
+      "terrain_order": null
+     },
+     "verdict": "PASS"
+    }
+   },
+   "technologies": {
+    "count": 47,
+    "research_targets": [
+     "basic_battery",
+     "basic_cruiser_armor_scheme",
+     "basic_heavy_battery",
+     "basic_light_battery",
+     "basic_ship_hull_cruiser",
+     "basic_ship_hull_light",
+     "basic_torpedo",
+     "early_ship_hull_cruiser",
+     "early_ship_hull_light",
+     "improved_ship_torpedo_launcher"
+    ],
+    "research_targets_tag": "APPROXIMATED",
+    "sha256": "172dc0c4df252aa5912b0ecaf3eb4d503c677dc9f103f7a6b6110b3504353b9e",
+    "start_declared_dlcs": [
+     "Man the Guns"
+    ]
+   },
+   "verdict": "PASS"
+  },
+  "tank_designs:GER:1936.6.1": {
+   "opponents": [
+    "infantry_10",
+    "infantry_7_2",
+    "infantry_9_1"
+   ],
+   "opponents_by_role": {
+    "heavy": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ],
+    "land_cruiser": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ],
+    "light": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ],
+    "medium": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ],
+    "modern": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ],
+    "super_heavy": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ]
+   },
+   "roles": {
+    "heavy": {
+     "candidates": 12,
+     "dominated_by": [],
+     "head_to_head": "PASS",
+     "head_to_head_result": {
+      "mean_exchange": 0.5092473002498572,
+      "mean_win_rate": 0.1875,
+      "score": 0.6967473002498572
+     },
+     "naive": "tank-1cf71c3aeda98094",
+     "non_domination": "PASS",
+     "recommended": "tank-75606c7c0b3e6911",
+     "recommended_holdout": {
+      "mean_exchange": 0.21162246835367918,
+      "mean_win_rate": 0.1125,
+      "score": 0.3241224683536792
+     },
+     "stability": {
+      "candidates": 12,
+      "first_top": "tank-75606c7c0b3e6911",
+      "margin": {
+       "battles": 12,
+       "bootstrap_seed": 7,
+       "high": 0.0,
+       "includes_zero": true,
+       "level": 0.95,
+       "low": 0.0,
+       "margin": 0.0,
+       "resamples": 1000
+      },
+      "margin_of": {
+       "over": "tank-be08f7a82df77d6f",
+       "top": "tank-75606c7c0b3e6911"
+      },
+      "margin_separated": false,
+      "second_seed": 101,
+      "second_top": "tank-75606c7c0b3e6911",
+      "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
+      "status": "STABLE",
+      "tag": "APPROXIMATED",
+      "terrain_order": [
+       "forest",
+       "plains"
+      ]
+     },
+     "verdict": "PASS"
+    },
+    "land_cruiser": {
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)",
+     "verdict": "NO_CANDIDATE"
+    },
+    "light": {
+     "candidates": 12,
+     "dominated_by": [
+      "tank-4f33f285daae2657",
+      "tank-777ca2af8f13e923",
+      "tank-97f66c001417784e"
+     ],
+     "head_to_head": "FAIL",
+     "head_to_head_result": {
+      "mean_exchange": 0.49515898422778837,
+      "mean_win_rate": 0.5,
+      "score": 0.9951589842277884
+     },
+     "naive": "tank-13b5bcb2bf7c37b6",
+     "non_domination": "FAIL",
+     "recommended": "tank-40406a3c27418bce",
+     "recommended_holdout": {
+      "mean_exchange": 0.1903749692187772,
+      "mean_win_rate": 0.08333333333333333,
+      "score": 0.27370830255211054
+     },
+     "stability": {
+      "candidates": 12,
+      "first_top": "tank-40406a3c27418bce",
+      "margin": {
+       "battles": 12,
+       "bootstrap_seed": 7,
+       "high": 0.0054252880186790075,
+       "includes_zero": true,
+       "level": 0.95,
+       "low": -0.0030577439391129917,
+       "margin": 0.0010395945922866063,
+       "resamples": 1000
+      },
+      "margin_of": {
+       "over": "tank-40406a3c27418bce",
+       "top": "tank-4f33f285daae2657"
+      },
+      "margin_separated": false,
+      "second_seed": 101,
+      "second_top": "tank-4f33f285daae2657",
+      "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
+      "status": "UNSTABLE",
+      "tag": "APPROXIMATED",
+      "terrain_order": [
+       "forest",
+       "plains"
+      ]
+     },
+     "verdict": "FAIL"
+    },
+    "medium": {
+     "candidates": 12,
+     "dominated_by": [],
+     "head_to_head": "PASS",
+     "head_to_head_result": {
+      "mean_exchange": 0.5041654334176402,
+      "mean_win_rate": 0.5,
+      "score": 1.0041654334176402
+     },
+     "naive": "tank-07469a5ec162828e",
+     "non_domination": "PASS",
+     "recommended": "tank-98a1851f846fcf40",
+     "recommended_holdout": {
+      "mean_exchange": 0.19168125496626656,
+      "mean_win_rate": 0.08750000000000001,
+      "score": 0.27918125496626656
+     },
+     "stability": {
+      "candidates": 12,
+      "first_top": "tank-98a1851f846fcf40",
+      "margin": {
+       "battles": 12,
+       "bootstrap_seed": 7,
+       "high": 0.0058046725791117415,
+       "includes_zero": true,
+       "level": 0.95,
+       "low": -0.0038679227055527995,
+       "margin": 0.0012012859316280248,
+       "resamples": 1000
+      },
+      "margin_of": {
+       "over": "tank-12ce7d2c7f27c7d9",
+       "top": "tank-98a1851f846fcf40"
+      },
+      "margin_separated": false,
+      "second_seed": 101,
+      "second_top": "tank-98a1851f846fcf40",
+      "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
+      "status": "STABLE",
+      "tag": "APPROXIMATED",
+      "terrain_order": [
+       "forest",
+       "plains"
+      ]
+     },
+     "verdict": "PASS"
+    },
+    "modern": {
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)",
+     "verdict": "NO_CANDIDATE"
+    },
+    "super_heavy": {
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)",
+     "verdict": "NO_CANDIDATE"
+    }
+   },
+   "technologies": {
+    "count": 39,
+    "research_targets": [
+     "basic_heavy_tank_chassis",
+     "basic_light_tank_chassis",
+     "basic_medium_tank_chassis",
+     "improved_light_tank_chassis",
+     "improved_medium_tank_chassis"
+    ],
+    "research_targets_tag": "APPROXIMATED",
+    "sha256": "d677a899b880c7ba5bdba0d0eccf6e82d66fc4abd34208ec95ae639e7e4f2e34",
+    "start_declared_dlcs": [
+     "No Step Back"
+    ]
+   },
+   "verdict": "FAIL"
+  }
+ },
+ "schema": "m014_declared_start_scenarios/1"
+}
