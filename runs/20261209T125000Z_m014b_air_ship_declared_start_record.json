@@ -1,0 +1,98 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-09T12:06:00Z",
+ "run_finished_at": "2026-12-09T12:50:00Z",
+ "starting_commit": "754b6acf3825f81ffec87de774976bb450f5a746",
+ "precommit_head": "754b6acf3825f81ffec87de774976bb450f5a746",
+ "topic": "M014b (amended): air and ship acceptance record switched to declared-start, Milestone A benchmarks re-recorded; tank remainder moved to M014c",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  ".github/workflows/approx-tools.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261209T125000Z_m014b_air_ship_declared_start_record.json",
+  "tools/approx/README.md",
+  "tools/approx/acceptance_results.json",
+  "tools/approx/milestone_a_result_eng_ger.json",
+  "tools/approx/milestone_a_result_eng_ger.md",
+  "tools/approx/milestone_a_result_ger_fra.json",
+  "tools/approx/milestone_a_result_ger_fra.md",
+  "tools/approx/readiness.json",
+  "tools/approx/tests/test_acceptance.py",
+  "tools/approx/tests/test_milestone_a.py"
+ ],
+ "tests": [
+  {
+   "name": "python -m tools.approx.acceptance --declared-start --tool air_designs ship_designs --out FILE (12 scenarios, then merged into acceptance_results.json)",
+   "status": "EXECUTED",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python -m tools.approx.milestone_a --plan <each of 4 plans> (four benchmarks, 221-340 s each)",
+   "status": "EXECUTED",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python -m tools.approx.milestone_a --rebuild-readiness",
+   "status": "EXECUTED",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "acceptance --tool air_designs --tag GER --date 1936.6.1 --check with --declared-start (agrees, rc 0) and without it (disagrees, rc 1)",
+   "status": "EXECUTED",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "tools/approx/tests/test_acceptance.py + test_milestone_a.py + test_ci_workflow.py (65 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13): CONTROL_PLANE_OK"
+  },
+  {
+   "name": "full approximation-tools suite and the acceptance --check jobs",
+   "status": "NOT_RUN",
+   "environment": "CI only"
+  },
+  {
+   "name": "exact-SHA CI of this commit",
+   "status": "NOT_RUN",
+   "environment": "pending at receipt time"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "754b6acf3825f81ffec87de774976bb450f5a746",
+  "status": "PASS",
+  "details": "HOI4 repository validation 48281917552 and HOI4 approximation tools 48281917791 success on the starting HEAD"
+ },
+ "evidence_used": [
+  "baseline/v089/project/HOI4 basic information.zip (read-only)",
+  "tools/approx/acceptance.py --declared-start (M014)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "amendment": "M014b amended in this commit (amended.original keeps the original text): tank re-recording (5 unmeasured scenarios, about 8 minutes each locally) moved unchanged to new task M014c inserted after M014b; nothing dropped or weakened; cursor 133 -> 134 (now M014c).",
+ "regressions_updated": [
+  "test_milestone_a.test_one_duel_verdict_rederived_from_recorded_seed_numbers: pinned the previous GER vs FRA recorded exchange 0.498; now 0.477 from the re-recorded declared-start result (a number tied to the old undeclared start technologies, not a defect pin)",
+  "test_acceptance.test_workflow_runs_every_scenario: air and ship steps must now carry --declared-start; the tank step must not yet (stricter, not weaker)"
+ ],
+ "measured_changes": {
+  "air": "fighter/heavy NO_CANDIDATE -> PASS for the 1936.6.1 scenarios (ROM fighter only; ROM heavy stays NO_CANDIDATE) and GER/ENG 1939.9.1 heavy; technologies 14-26 -> 18-49",
+  "ship": "1936.6.1 NO_CANDIDATE -> PASS for ROM, GER, ENG; GER 1939.9.1 light_cruiser NO_CANDIDATE -> PASS; ENG 1939.9.1 destroyer and light_cruiser recommended designs changed (verdict PASS unchanged)",
+  "benchmarks": "ROM vs SOV and ROM vs HUN identical to committed apart from runtime (files kept). GER vs FRA: recommended template division-cc25e012c96d85b2 (150) -> division-159fcb3cff5373d8 (162); infantry_9_1 and infantry_7_2 duels PASS -> FAIL (still NOT_MET). ENG vs GER: Milestone A MET -> NOT_MET (infantry_9_1 0.491, infantry_7_2 0.500, historical template 0.482 mean exchange < 0.5)."
+ },
+ "enemy_side_decision": "Recorded in README: enemy start technologies should be read under the same declared set (the DLC set describes the game); implementation deferred to M014c with measurement; not changed here.",
+ "directive_check": "OWNER_DIRECTIVE_2026-12-07 priority 4 (start technologies and DLC propagated consistently) and honest recording of failures: the benchmark verdicts got worse (ENG vs GER MET -> NOT_MET) and are shown as such; no threshold, seed, bound or scenario weakened. Certified v0.89 and evidence untouched.",
+ "next_action": "M014c (tank re-recording and the enemy-side start technology decision); then investigate why the ranked top template now loses to plain infantry_9_1 for GER and ENG under declared start technologies (flagship ranking versus fielded-force duel mismatch). Check exact-SHA approx-tools CI of this commit first.",
+ "receipt_summary": {
+  "capability_improved": "The air and ship acceptance record and CI now evaluate recommendations under the declared start technologies, so 1936.6.1 and several 1939.9.1 air/ship roles have real recommendations instead of NO_CANDIDATE; the Milestone A GER/ENG benchmarks reflect the declared set.",
+  "limitation_reduced": "Air and ship acceptance no longer understate start technologies (14-26 -> 18-49); tank record still undeclared (M014c).",
+  "evidence": "Local runs of 12 air/ship scenarios and 4 benchmarks, declared and undeclared --check agreement test, 65 unit tests; exact-SHA CI pending.",
+  "flagship_benefits": "Yes: force_for_date benchmarks GER vs FRA and ENG vs GER now measured with declared start technologies.",
+  "benchmark_results_changed": "Yes: ENG vs GER MET -> NOT_MET; GER vs FRA more failing duels; ROM benchmarks unchanged.",
+  "deficiencies_remaining": "Tank record undeclared (5 scenarios unmeasured); enemy start technologies undeclared; flagship template loses to infantry_9_1 for GER/ENG; air cas/naval no kernel."
+ }
+}

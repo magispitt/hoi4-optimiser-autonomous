@@ -4,7 +4,7 @@
  "branch": "autonomous-dev",
  "milestone": "v0.90",
  "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
- "cursor": 133,
+ "cursor": 134,
  "queue_rules": {
   "one_task_per_scheduled_invocation": false,
   "max_task_commits_per_invocation": 3,
@@ -1866,7 +1866,7 @@
    "id": "M014b",
    "track": "approximation (milestone A)",
    "title": "Re-record the tank, air and ship acceptance scenarios and the ROM vs SOV Milestone A benchmark under declared start technologies (remainder of M014)",
-   "objective": "Remainder of M014 (original text under M014.amended.original). M014 added `python -m tools.approx.acceptance --declared-start` (tank No Step Back, air By Blood Alone, ship Man the Guns) and measured tank/air/ship GER 1936.6.1 (NO_CANDIDATE -> FAIL / UNRESOLVED with fighter+heavy PASS / PASS; tools/approx/m014_declared_start_scenarios.json). Re-record the other 15 tank, air and ship scenarios in declared-start mode (a tank scenario took 7m47s on 2 cores, so run them in parts, one group per run or in parallel CI jobs, merging with --merge), switch the committed acceptance_results.json and the acceptance workflow steps to declared-start together (one commit that keeps CI agreement), and re-record the ROM vs SOV Milestone A benchmark with the declared set passed through force_for_date (milestone_a.py already passes plan['declared_dlcs']). Report every changed verdict in the README changed-verdict table, including the directive finding that 1936 and 1939 scenarios share start technologies. Also decide and record whether the enemy side should read start technologies under the declared set (currently undeclared).",
+   "objective": "(AMENDED 2026-12-09, original text under amended.original) Re-record the air and ship acceptance scenarios (12) under declared start technologies and switch the committed acceptance_results.json and the acceptance-air / acceptance-ship workflow steps to --declared-start in the same commit; re-record the four Milestone A benchmarks under their declared set and rebuild readiness.json; report every changed verdict in the README changed-verdict table; decide and record whether the enemy side should read start technologies under the declared set. The tank re-recording (5 scenarios not yet measured; ~8 minutes each locally) moves to M014c.",
    "required_semantics": [
     "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
     "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
@@ -1876,8 +1876,34 @@
     "pipeline_propagation.audit gains a check that the start technology set was read under the same declared DLC set as the design stages; a divergence is reported, never silently reconciled.",
     "If the cause is not confirmed, record the measured start technology lists and the actual cause in the receipt and README, change nothing else, and say so (the task then reports the finding)."
    ],
-   "done_when": "All 18 tank/air/ship scenarios recorded in declared-start mode with a complete changed-verdict table, Milestone A benchmark re-recorded under its declared set, acceptance workflow and record consistent, regressions updated where they pinned the undeclared verdicts (stating so in the receipt), repository validation and approx-tools CI passing; queue cursor advances by exactly one. Failures are recorded and shown as NOT READY, never hidden.",
-   "planner_inserted": "worker split of M014 2026-12-09 (session_015GHZW21go18rJLKDwU26nM); see M014.amended"
+   "done_when": "Air and ship scenarios recorded in declared-start mode with a complete changed-verdict table; Milestone A benchmarks re-recorded; acceptance workflow steps for air and ship and the record consistent; regressions updated where they pinned the previous numbers (stated in the receipt); repository validation and approx-tools CI passing; queue cursor advances by exactly one. Failures are recorded and shown as NOT READY, never hidden.",
+   "planner_inserted": "worker split of M014 2026-12-09 (session_015GHZW21go18rJLKDwU26nM); see M014.amended",
+   "amended": {
+    "original": {
+     "objective": "Remainder of M014 (original text under M014.amended.original). M014 added `python -m tools.approx.acceptance --declared-start` (tank No Step Back, air By Blood Alone, ship Man the Guns) and measured tank/air/ship GER 1936.6.1 (NO_CANDIDATE -> FAIL / UNRESOLVED with fighter+heavy PASS / PASS; tools/approx/m014_declared_start_scenarios.json). Re-record the other 15 tank, air and ship scenarios in declared-start mode (a tank scenario took 7m47s on 2 cores, so run them in parts, one group per run or in parallel CI jobs, merging with --merge), switch the committed acceptance_results.json and the acceptance workflow steps to declared-start together (one commit that keeps CI agreement), and re-record the ROM vs SOV Milestone A benchmark with the declared set passed through force_for_date (milestone_a.py already passes plan['declared_dlcs']). Report every changed verdict in the README changed-verdict table, including the directive finding that 1936 and 1939 scenarios share start technologies. Also decide and record whether the enemy side should read start technologies under the declared set (currently undeclared).",
+     "done_when": "All 18 tank/air/ship scenarios recorded in declared-start mode with a complete changed-verdict table, Milestone A benchmark re-recorded under its declared set, acceptance workflow and record consistent, regressions updated where they pinned the undeclared verdicts (stating so in the receipt), repository validation and approx-tools CI passing; queue cursor advances by exactly one. Failures are recorded and shown as NOT READY, never hidden."
+    },
+    "date": "2026-12-09",
+    "by": "worker session_015GHZVyXrRSLTmRE5EigWy7",
+    "reason": "Measured: each tank acceptance scenario takes about 8 minutes locally (more under contention) and the five unmeasured tank scenarios do not fit the run's 50-minute limit alongside air, ship and the benchmarks. The CI acceptance jobs are per tool, so the air and ship steps can be switched to declared-start in one consistent commit while the tank record and step stay undeclared. The tank scope is not dropped or weakened: it moves unchanged to M014c, inserted directly after this task."
+   }
+  },
+  {
+   "id": "M014c",
+   "track": "approximation (milestone A)",
+   "title": "Re-record the five remaining tank acceptance scenarios under declared start technologies and switch the tank record and workflow step (remainder of M014b)",
+   "objective": "Remainder of M014b. Re-record tank_designs ROM 1936.6.1, ROM 1939.9.1, GER 1939.9.1, ENG 1936.6.1 and ENG 1939.9.1 (GER 1936.6.1 was measured in M014; the local ROM 1936.6.1 declared-start run gave FAIL) with `python -m tools.approx.acceptance --declared-start --tool tank_designs --tag T --date D --out FILE` (about 8 minutes each; run one or two per process and merge with --merge, including the current record as the first merge input), switch the committed record's tank entries and the acceptance-tank workflow step to --declared-start together in one commit, update tools/approx/tests/test_acceptance.py (which pins the tank step as undeclared) and report every changed verdict in the README changed-verdict table. Also resolve the enemy-side start technology decision recorded in M014b (README).",
+   "required_semantics": [
+    "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+    "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+    "Country-general: no country-specific hard-coding; no gameplay captures.",
+    "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+    "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+    "pipeline_propagation.audit gains a check that the start technology set was read under the same declared DLC set as the design stages; a divergence is reported, never silently reconciled.",
+    "If the cause is not confirmed, record the measured start technology lists and the actual cause in the receipt and README, change nothing else, and say so (the task then reports the finding)."
+   ],
+   "done_when": "All six tank scenarios recorded in declared-start mode with a complete changed-verdict table, acceptance-tank step and record consistent, regressions updated where they pinned the undeclared verdicts (stated in the receipt), repository validation and approx-tools CI passing; queue cursor advances by exactly one. Failures are recorded and shown as NOT READY, never hidden.",
+   "planner_inserted": "worker split of M014b 2026-12-09 (session_015GHZVyXrRSLTmRE5EigWy7); see M014b.amended"
   },
   {
    "id": "A025",

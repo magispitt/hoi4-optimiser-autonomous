@@ -1290,8 +1290,8 @@ door (`python -m tools.approx list`) names each failing scenario (failure ids of
 |---|---|---|---|---|---|
 | ROM vs SOV, 1939.9.1 | NOT_MET | historical_start_template (seeds 102, 103: win rate 0.000 < opponent 0.013) | division-393a11db597c83c0 (32) | reference | about 200 s (reproduced identically; four benchmarks ran in parallel) |
 | ROM vs HUN, 1939.9.1 | NOT_MET | historical_start_template (seeds 102, 103: win rate 0.000 < opponent 0.013) | division-393a11db597c83c0 (32) | no | 206 s |
-| GER vs FRA, 1939.9.1 | NOT_MET | historical_start_template (all seeds: mean exchange 0.498 < 0.5) | division-cc25e012c96d85b2 (150) | yes (different tag) | 292 s |
-| ENG vs GER, 1939.9.3 | MET | none | division-cc25e012c96d85b2 (79) | yes (different tag) | 243 s |
+| GER vs FRA, 1939.9.1 | NOT_MET | **M014b (declared start technologies):** infantry_9_1 (all seeds: mean exchange 0.489 < 0.5), infantry_7_2 (0.500 < 0.5 in seeds 102 and 103), historical_start_template (0.477 < 0.5); previously only historical_start_template (0.498) | division-159fcb3cff5373d8 (162); previously division-cc25e012c96d85b2 (150) | yes (different tag) | 340 s |
+| ENG vs GER, 1939.9.3 | **NOT_MET (was MET)** | **M014b:** infantry_9_1 (0.491 < 0.5), infantry_7_2 (0.500 < 0.5 in seeds 101 and 103), historical_start_template (0.482 < 0.5); previously none | division-159fcb3cff5373d8 (85); previously division-cc25e012c96d85b2 (79) | yes (different tag) | 260 s |
 
 Runtimes were measured with four benchmark processes sharing one machine, so a single run alone is faster. CI does not rerun the benchmarks:
 routine CI re-derives every verdict from the committed per-seed numbers and checks the gate against them (`test_milestone_a.py`); the full
@@ -1431,3 +1431,29 @@ PLANNING_APPROXIMATION, read-only on the pinned game files, never exactness evid
 | ship_designs GER 1936.6.1 | NO_CANDIDATE | PASS: destroyer PASS, light_cruiser PASS (naive template identical, SAME_TEMPLATE) | 14 -> 47 |
 
 So the 1936.6.1 NO_CANDIDATE verdicts were an artefact of reading the start technologies without the declared DLC set; under it the recommender produces designs and the tank light-class FAIL becomes visible. Remaining (task M014b): the other 15 tank/air/ship scenarios, the committed-record switch with its CI matrix, and the ROM vs SOV Milestone A benchmark under its declared set. The 1936 and 1939 scenarios still share start technologies by construction (research targets differ), unchanged here.
+
+
+## M014b changed-verdict table (air and ship declared-start record; benchmarks)
+
+M014b re-recorded the six air and six ship acceptance scenarios with `--declared-start` (air By Blood Alone, ship Man the Guns, the stage's declared DLC set) and **switched `acceptance_results.json` and the `acceptance-air` / `acceptance-ship` workflow steps to declared-start together**; each air/ship record entry's `technologies` block carries `start_declared_dlcs`. The tank record and `acceptance-tank` step stay undeclared until task M014c (a tank scenario takes about 8 minutes locally; GER 1936.6.1 and ROM 1936.6.1 were measured declared: FAIL, see M014 table). Seeds, opponents and bounds are unchanged. PLANNING_APPROXIMATION; never exactness evidence.
+
+| Scenario | Verdict before -> after | Role changes | Technologies before -> after |
+|---|---|---|---|
+| air_designs:ENG:1936.6.1 | UNRESOLVED -> UNRESOLVED | fighter: NO_CANDIDATE -> PASS; heavy: NO_CANDIDATE -> PASS | 14 -> 37 |
+| air_designs:ENG:1939.9.1 | UNRESOLVED -> UNRESOLVED | heavy: NO_CANDIDATE -> PASS (recommended design changed: fighter) | 24 -> 42 |
+| air_designs:GER:1936.6.1 | UNRESOLVED -> UNRESOLVED | fighter: NO_CANDIDATE -> PASS; heavy: NO_CANDIDATE -> PASS | 14 -> 43 |
+| air_designs:GER:1939.9.1 | UNRESOLVED -> UNRESOLVED | heavy: NO_CANDIDATE -> PASS (recommended design changed: fighter) | 26 -> 49 |
+| air_designs:ROM:1936.6.1 | UNRESOLVED -> UNRESOLVED | fighter: NO_CANDIDATE -> PASS | 10 -> 18 |
+| air_designs:ROM:1939.9.1 | UNRESOLVED -> UNRESOLVED | none | 22 -> 27 |
+| ship_designs:ENG:1936.6.1 | NO_CANDIDATE -> PASS | destroyer: NO_CANDIDATE -> PASS; light_cruiser: NO_CANDIDATE -> PASS | 14 -> 47 |
+| ship_designs:ENG:1939.9.1 | PASS -> PASS | none (recommended design changed: destroyer, light_cruiser) | 24 -> 48 |
+| ship_designs:GER:1936.6.1 | NO_CANDIDATE -> PASS | destroyer: NO_CANDIDATE -> PASS; light_cruiser: NO_CANDIDATE -> PASS | 14 -> 47 |
+| ship_designs:GER:1939.9.1 | PASS -> PASS | light_cruiser: NO_CANDIDATE -> PASS | 24 -> 47 |
+| ship_designs:ROM:1936.6.1 | NO_CANDIDATE -> PASS | destroyer: NO_CANDIDATE -> PASS | 10 -> 22 |
+| ship_designs:ROM:1939.9.1 | PASS -> PASS | none | 20 -> 29 |
+
+Findings: the 1936.6.1 NO_CANDIDATE air and ship roles become real recommendations except where the declared set still gives no candidate (ROM heavy) under the declared start set; 1939.9.1 start technologies also grew (e.g. GER air 26 -> 49), so the old record understated both dates. Air fighter/heavy verdicts that were NO_CANDIDATE are PASS; the aircraft cas/naval roles stay UNRESOLVED (no certified kernel).
+
+**Milestone A benchmarks re-recorded under the declared set (all four plans already declared No Step Back / By Blood Alone / Man the Guns):** ROM vs SOV and ROM vs HUN are identical to the committed results apart from the measured runtime (the committed files are kept). **GER vs FRA and ENG vs GER changed** and were re-recorded (`milestone_a_result_ger_fra.*`, `milestone_a_result_eng_ger.*`, `readiness.json` rebuilt): the recommended template is now division-159fcb3cff5373d8 (162 and 85 divisions fielded) instead of division-cc25e012c96d85b2 (150 and 79), and the recommended force now **loses** the duels against infantry_9_1 (mean exchange 0.489 GER vs FRA, 0.491 ENG vs GER), infantry_7_2 (0.500) and the historical start template (0.477, 0.482). ENG vs GER Milestone A therefore moves **MET -> NOT_MET**; no threshold was changed. This is a newly visible defect (the ranking's top template does not beat plain infantry_9_1 once more technologies are available), not an improvement; it is recorded as the next flagship investigation (see the receipt).
+
+**Enemy-side decision (recorded, not yet implemented):** the enemy start technologies in `force_for_date` / `enemy_force` / `ai_enemy_estimate` are still read undeclared. Decision: the declared DLC set describes the game, not one country, so the enemy should be read under the same declared set for consistency; it is deferred to M014c with a measurement because it changes enemy strength in every benchmark and acceptance opponent set, and no change is made without measuring the changed verdicts.

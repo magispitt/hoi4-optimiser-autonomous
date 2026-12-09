@@ -294,7 +294,7 @@ jobs:
           sudo mkdir -p /mnt/data
           sudo ln -sf "$GITHUB_WORKSPACE/baseline/v089/project/HOI4 basic information.zip" "/mnt/data/HOI4 basic information.zip"
       - name: Air recommendation acceptance scenario (PLANNING_APPROXIMATION; R008)
-        run: python -m tools.approx.acceptance --tool air_designs --tag ${{ matrix.tag }} --date ${{ matrix.date }} --check
+        run: python -m tools.approx.acceptance --tool air_designs --tag ${{ matrix.tag }} --date ${{ matrix.date }} --declared-start --check
 
   # R009: naval recommendation acceptance, one job per tag and date (same record file, ship bounds recorded beside the others)
   acceptance-ship:
@@ -316,7 +316,7 @@ jobs:
           sudo mkdir -p /mnt/data
           sudo ln -sf "$GITHUB_WORKSPACE/baseline/v089/project/HOI4 basic information.zip" "/mnt/data/HOI4 basic information.zip"
       - name: Naval recommendation acceptance scenario (PLANNING_APPROXIMATION; R009)
-        run: python -m tools.approx.acceptance --tool ship_designs --tag ${{ matrix.tag }} --date ${{ matrix.date }} --check
+        run: python -m tools.approx.acceptance --tool ship_designs --tag ${{ matrix.tag }} --date ${{ matrix.date }} --declared-start --check
 
   approx-tools:
     needs: [tests, smoke, smoke-b, smoke-c, acceptance, acceptance-tank, acceptance-air, acceptance-ship]

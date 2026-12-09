@@ -217,4 +217,4 @@ def test_one_duel_verdict_rederived_from_recorded_seed_numbers():
     res = _committed("milestone_a:GER:1939.9.1:FRA")
     d = res["duels"]["historical_start_template"]
     assert d["verdict"] == "FAIL" and all(s["mean_exchange"] < 0.5 for s in d["per_seed"].values())
-    assert "mean exchange 0.498 < 0.5" in d["failures"][0]
+    assert "mean exchange 0.477 < 0.5" in d["failures"][0]

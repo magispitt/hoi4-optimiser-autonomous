@@ -75,10 +75,24 @@
     "benchmark": "milestone_a:GER:1939.9.1:FRA",
     "failures": [
      {
+      "id": "milestone_a:GER:1939.9.1:FRA:duel:infantry_9_1",
+      "benchmark": "milestone_a:GER:1939.9.1:FRA",
+      "cause": "seed 101: mean exchange 0.489 < 0.5; seed 102: mean exchange 0.489 < 0.5; seed 103: mean exchange 0.489 < 0.5",
+      "recommended_force": 162,
+      "baseline_force": 120
+     },
+     {
+      "id": "milestone_a:GER:1939.9.1:FRA:duel:infantry_7_2",
+      "benchmark": "milestone_a:GER:1939.9.1:FRA",
+      "cause": "seed 102: mean exchange 0.500 < 0.5; seed 103: mean exchange 0.500 < 0.5",
+      "recommended_force": 162,
+      "baseline_force": 119
+     },
+     {
       "id": "milestone_a:GER:1939.9.1:FRA:duel:historical_start_template",
       "benchmark": "milestone_a:GER:1939.9.1:FRA",
-      "cause": "seed 101: mean exchange 0.498 < 0.5; seed 102: mean exchange 0.498 < 0.5; seed 103: mean exchange 0.498 < 0.5",
-      "recommended_force": 150,
+      "cause": "seed 101: mean exchange 0.477 < 0.5; seed 102: mean exchange 0.477 < 0.5; seed 103: mean exchange 0.477 < 0.5",
+      "recommended_force": 162,
       "baseline_force": 136
      }
     ],
@@ -86,9 +100,31 @@
     "excluded_baselines": []
    },
    "milestone_a:ENG:1939.9.3:GER": {
-    "status": "MET",
+    "status": "NOT_MET",
     "benchmark": "milestone_a:ENG:1939.9.3:GER",
-    "failures": [],
+    "failures": [
+     {
+      "id": "milestone_a:ENG:1939.9.3:GER:duel:infantry_9_1",
+      "benchmark": "milestone_a:ENG:1939.9.3:GER",
+      "cause": "seed 101: mean exchange 0.491 < 0.5; seed 102: mean exchange 0.491 < 0.5; seed 103: mean exchange 0.491 < 0.5",
+      "recommended_force": 85,
+      "baseline_force": 63
+     },
+     {
+      "id": "milestone_a:ENG:1939.9.3:GER:duel:infantry_7_2",
+      "benchmark": "milestone_a:ENG:1939.9.3:GER",
+      "cause": "seed 101: mean exchange 0.500 < 0.5; seed 103: mean exchange 0.500 < 0.5",
+      "recommended_force": 85,
+      "baseline_force": 63
+     },
+     {
+      "id": "milestone_a:ENG:1939.9.3:GER:duel:historical_start_template",
+      "benchmark": "milestone_a:ENG:1939.9.3:GER",
+      "cause": "seed 101: mean exchange 0.481 < 0.5; seed 102: mean exchange 0.482 < 0.5; seed 103: mean exchange 0.482 < 0.5",
+      "recommended_force": 85,
+      "baseline_force": 65
+     }
+    ],
     "other_known_failures": [],
     "excluded_baselines": []
    }
@@ -110,11 +146,46 @@
    "baseline_force": 28
   },
   {
+   "id": "milestone_a:GER:1939.9.1:FRA:duel:infantry_9_1",
+   "benchmark": "milestone_a:GER:1939.9.1:FRA",
+   "cause": "seed 101: mean exchange 0.489 < 0.5; seed 102: mean exchange 0.489 < 0.5; seed 103: mean exchange 0.489 < 0.5",
+   "recommended_force": 162,
+   "baseline_force": 120
+  },
+  {
+   "id": "milestone_a:GER:1939.9.1:FRA:duel:infantry_7_2",
+   "benchmark": "milestone_a:GER:1939.9.1:FRA",
+   "cause": "seed 102: mean exchange 0.500 < 0.5; seed 103: mean exchange 0.500 < 0.5",
+   "recommended_force": 162,
+   "baseline_force": 119
+  },
+  {
    "id": "milestone_a:GER:1939.9.1:FRA:duel:historical_start_template",
    "benchmark": "milestone_a:GER:1939.9.1:FRA",
-   "cause": "seed 101: mean exchange 0.498 < 0.5; seed 102: mean exchange 0.498 < 0.5; seed 103: mean exchange 0.498 < 0.5",
-   "recommended_force": 150,
+   "cause": "seed 101: mean exchange 0.477 < 0.5; seed 102: mean exchange 0.477 < 0.5; seed 103: mean exchange 0.477 < 0.5",
+   "recommended_force": 162,
    "baseline_force": 136
+  },
+  {
+   "id": "milestone_a:ENG:1939.9.3:GER:duel:infantry_9_1",
+   "benchmark": "milestone_a:ENG:1939.9.3:GER",
+   "cause": "seed 101: mean exchange 0.491 < 0.5; seed 102: mean exchange 0.491 < 0.5; seed 103: mean exchange 0.491 < 0.5",
+   "recommended_force": 85,
+   "baseline_force": 63
+  },
+  {
+   "id": "milestone_a:ENG:1939.9.3:GER:duel:infantry_7_2",
+   "benchmark": "milestone_a:ENG:1939.9.3:GER",
+   "cause": "seed 101: mean exchange 0.500 < 0.5; seed 103: mean exchange 0.500 < 0.5",
+   "recommended_force": 85,
+   "baseline_force": 63
+  },
+  {
+   "id": "milestone_a:ENG:1939.9.3:GER:duel:historical_start_template",
+   "benchmark": "milestone_a:ENG:1939.9.3:GER",
+   "cause": "seed 101: mean exchange 0.481 < 0.5; seed 102: mean exchange 0.482 < 0.5; seed 103: mean exchange 0.482 < 0.5",
+   "recommended_force": 85,
+   "baseline_force": 65
   }
  ],
  "note": "Gate written by tools.approx.milestone_a --update-readiness from committed benchmarks, one entry per scenario (M006); a failed benchmark stays failed until a later benchmark records it MET, and a required scenario without an entry is NOT_RUN."

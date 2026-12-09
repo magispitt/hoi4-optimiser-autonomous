@@ -107,12 +107,13 @@ def test_workflow_runs_every_scenario():
     air = workflow.split("  acceptance-air:")[1].split("\n  approx-tools:")[0]
     assert f"tag: [{', '.join(acc.TAGS)}]" in air
     assert "date: [" + ", ".join(f'"{d}"' for d in acc.AIR_DATES) + "]" in air
-    assert "--tool air_designs --tag ${{ matrix.tag }} --date ${{ matrix.date }} --check" in air
+    assert "--tool air_designs --tag ${{ matrix.tag }} --date ${{ matrix.date }} --declared-start --check" in air  # M014b
     # R009: the ship scenarios have their own job and dates
     ship = workflow.split("  acceptance-ship:")[1].split("\n  approx-tools:")[0]
     assert f"tag: [{', '.join(acc.TAGS)}]" in ship
     assert "date: [" + ", ".join(f'"{d}"' for d in acc.SHIP_DATES) + "]" in ship
-    assert "--tool ship_designs --tag ${{ matrix.tag }} --date ${{ matrix.date }} --check" in ship
+    assert "--tool ship_designs --tag ${{ matrix.tag }} --date ${{ matrix.date }} --declared-start --check" in ship  # M014b
+    assert "--tool tank_designs --tag ${{ matrix.tag }} --date ${{ matrix.date }} --declared-start" not in workflow  # M014b: the tank record stays undeclared until M014c re-records it
 
 
 def test_date_labels_and_tech_set_disclosure():
