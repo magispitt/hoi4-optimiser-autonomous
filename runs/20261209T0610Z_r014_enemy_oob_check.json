@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-09T06:05:49Z",
+  "run_finished_at": "2026-12-09T06:11:00Z",
+  "starting_commit": "285d172b10bd032ce5b2472ddd44c9fe6022db0b",
+  "precommit_head": "285d172b10bd032ce5b2472ddd44c9fe6022db0b",
+  "topic": "R014: enemy force trust fix 1/3 - enemy template estimate against the enemy's start order of battle",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261209T0610Z_r014_enemy_oob_check.json",
+    "tools/approx/README.md",
+    "tools/approx/__main__.py",
+    "tools/approx/enemy_oob_check.py",
+    "tools/approx/enemy_oob_check_result.json",
+    "tools/approx/tests/test_enemy_oob_check.py"
+  ],
+  "tests": [
+    {
+      "name": "tools/approx/tests/test_enemy_oob_check.py + test_front_door.py + test_examples.py + test_ci_workflow.py + test_enemy_force.py (106 passed; 7 new R014 regressions)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python -m tools.approx.enemy_oob_check --top 2 --pool 10 --division-limit 20 (record enemy_oob_check_result.json)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13); verdicts ROM/HUN CONTRADICTED, ENG/GER CONTRADICTED, GER/FRA NOT_COMPARABLE"
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "exact-SHA CI of this commit",
+      "status": "NOT_RUN",
+      "environment": "pending at receipt time"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "285d172b10bd032ce5b2472ddd44c9fe6022db0b",
+    "status": "PASS",
+    "details": "HOI4 repository validation and HOI4 approximation tools success"
+  },
+  "evidence_used": [
+    "pinned game-files ZIP baseline/v089/project/HOI4 basic information.zip (read-only): history/units/HUN_1936.txt, FRA and GER start order of battle via start_oob (X065)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "directive_check": "OWNER_DIRECTIVE_2026-12-07: aligned (trust check of the flagship advisor's enemy input). Task specification checked, no amendment needed; no test weakened and no regression pinned a defective recommendation. The check reports the existing default enemy estimate as CONTRADICTED rather than fixing it (fix is a later task).",
+  "receipt_summary": {
+    "capability_improved": "enemy_force's assumed enemy templates can now be compared with the templates the enemy fields in its source start order of battle (python -m tools.approx.enemy_oob_check), per enemy with matched, estimate-only and OOB-only templates and the composition differences.",
+    "limitation_reduced": "The enemy estimate had no reference check; it now has one, and the README trust row records the result.",
+    "evidence": "On the pinned files at 1936.1.1 (DLC set none): ROM vs HUN CONTRADICTED (estimate 6 artillery brigades + 1 infantry; HUN fields 6-infantry and 4-cavalry brigades, 0 of 16 divisions match); ENG vs GER CONTRADICTED (estimate 5 anti-air + 5 artillery brigades; GER fields 9-infantry, panzer, motorized, mountain and cavalry templates, 0 of 30 match); GER vs FRA NOT_COMPARABLE (France's land OOB has an unclosed-block parse error, so its land units are UNRESOLVED). Regressions: synthetic mismatch CONTRADICTED, matched composition and 14 divisions re-read from HUN_1936.txt, NOT_COMPARABLE for later date, UNRESOLVED and empty OOB.",
+    "flagship_advisor_benefits": "Not yet: the check exposes that the soft-attack-per-IC enemy estimate used as the default combat opponent is not what the enemy fields. The flagship advisor's default opponents are unchanged.",
+    "benchmark_results_changed": "None. acceptance_results.json untouched.",
+    "deficiencies_remaining": "The default enemy estimate is still the defective top-ranked one (fix tasks 2/3 and 3/3: use the fielded OOB templates, or constrain the estimate, and re-run this check); France's land OOB parse error (UNCLOSED_BLOCKS) is not investigated here; only the DLC set none was compared (Hungary's divisions depend on DLC); only line battalion counts and support types are compared; later-date estimates have no reference. Task done condition is met in the repository; exact-SHA approx-tools CI was pending at receipt time."
+  },
+  "next_action": "Next queue task A024 (tri-state condition evaluation). Follow-up worth queueing: R015/R016 enemy_force fix using start_oob/ai-files templates; investigate the FRA OOB UNCLOSED_BLOCKS parse error."
+}

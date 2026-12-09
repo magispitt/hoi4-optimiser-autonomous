@@ -18,7 +18,7 @@ README = HERE / "README.md"
 TOOLS = (
     "acceptance", "air_designs", "air_matchup", "air_stat_check", "branch_compare", "campaign_plan", "conflict_dates", "construction_check", "construction_plan",
     "construction_table", "country_start", "country_start_check", "decision_rewards", "design_techs", "designer_bridge", "division_designs", "division_eval",
-    "division_matchup", "enemy_force", "examples", "focus_branch", "focus_check", "focus_index", "focus_path", "focus_rewards", "force_for_date",
+    "division_matchup", "enemy_force", "enemy_oob_check", "examples", "focus_branch", "focus_check", "focus_index", "focus_path", "focus_rewards", "force_for_date",
     "generalization_smoke",
     "land_force_design", "land_stat_check", "law_path", "law_pp_check", "manpower_check", "milestone_a", "naval_matchup", "opening_plan", "plan_progress", "production_check",
     "production_plan", "production_table", "province_map", "resources", "resources_check", "save_summary", "ship_designs", "ship_stat_check", "start_oob", "start_stockpile", "stat_modifiers", "strategy_search", "tank_designs",
