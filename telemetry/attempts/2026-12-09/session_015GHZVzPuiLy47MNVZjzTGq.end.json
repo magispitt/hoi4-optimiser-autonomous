@@ -1,0 +1,18 @@
+{
+  "run_id": "session_015GHZVzPuiLy47MNVZjzTGq",
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "role": "WORKER",
+  "scheduled_for": "2026-12-09T20:05:00Z",
+  "started_at": "2026-12-09T20:05:35Z",
+  "finished_at": "2026-12-09T20:07:01Z",
+  "duration_seconds": 86,
+  "ran_over_one_hour": false,
+  "next_hour_boundary": "2026-12-09T21:05:00Z",
+  "overlap_into_next_slot_seconds": 0,
+  "project_start_head": "49fafc1c147ff51bbb1ca14023933cadbe0b9cbd",
+  "project_end_head": "49fafc1c147ff51bbb1ca14023933cadbe0b9cbd",
+  "project_commit_sha": null,
+  "outcome": "NO_SAFE_PROGRESS",
+  "ci_state_at_finish": "Starting HEAD 49fafc1: repository validation success, source-contract v2 success; approximation tools not triggered (path filter). No new commit.",
+  "notes": "Worker run, no overlap. tasks[137]=M007 (force_for_date air/navy combat default) is implementable but its done condition needs regenerated pins (32-country generalization smoke, 3 worked examples, benchmark/readiness pins, other regressions) plus approx-tools CI (40+ min, 14 shards) on a 2-core runner; the previous run (session_015GHZW2JttVsTfi3NxzxsqR) reached the same conclusion. Committing without regenerated pins would leave red CI, so nothing was changed. Not deferred: M007 is milestone-aligned, so the worker has no basis to defer it. Recommendation for planner: split M007 into time-boxed tasks (e.g. implementation plus one pin family per task) or reorder cheaper independent tasks ahead of it; A026 (diagnostics, source-provenance CI only) is next. capacity_stop_reason=task exceeds single-run time budget; substantive_stages=0; project_commits=0; ci_cycles=0."
+}
