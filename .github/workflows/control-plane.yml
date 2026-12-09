@@ -52,6 +52,14 @@ jobs:
           PYTHONPATH=working/v090/source_universe python -B -m pytest -q -p no:cacheprovider \
             working/v090/source_universe/test_target_effect_catalogue_crosscheck.py
 
+      - name: Autonomy factory-transfer catalogue cross-check against the accepted snapshot and static audit (diagnostic only)
+        run: |
+          python -B working/v090/source_universe/autonomy_catalogue_crosscheck.py "$RUNNER_TEMP/autonomy-crosscheck.json" "$RUNNER_TEMP/autonomy-crosscheck.md"
+          cmp "$RUNNER_TEMP/autonomy-crosscheck.json" working/v090/source_universe/AUTONOMY_FACTORY_TRANSFER_CROSSCHECK_REPORT.json
+          cmp "$RUNNER_TEMP/autonomy-crosscheck.md" working/v090/source_universe/AUTONOMY_FACTORY_TRANSFER_CROSSCHECK_REPORT.md
+          PYTHONPATH=working/v090/source_universe python -B -m pytest -q -p no:cacheprovider \
+            working/v090/source_universe/test_autonomy_catalogue_crosscheck.py
+
       - name: Transitive effect-reference diagnostic against the A012 coverage matrix (diagnostic only)
         run: |
           python -B working/v090/source_universe/transitive_effect_reference_diagnostic.py "$RUNNER_TEMP/transitive-effect-reference.json"

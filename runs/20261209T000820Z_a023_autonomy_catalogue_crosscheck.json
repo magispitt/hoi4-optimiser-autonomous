@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-09T00:05:50Z",
+  "run_finished_at": "2026-12-09T00:09:02Z",
+  "starting_commit": "ceec047278212eb0445f42566e3da8904a43524c",
+  "precommit_head": "ceec047278212eb0445f42566e3da8904a43524c",
+  "topic": "A023: autonomy factory-transfer catalogue cross-check against the accepted snapshot and static capacity audit (diagnostics)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    ".github/workflows/control-plane.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "OPEN_ISSUES.json",
+    "runs/20261209T000820Z_a023_autonomy_catalogue_crosscheck.json",
+    "working/v090/source_universe/AUTONOMY_EXTRACTION_HASHES.json",
+    "working/v090/source_universe/AUTONOMY_FACTORY_TRANSFER_CROSSCHECK_REPORT.json",
+    "working/v090/source_universe/AUTONOMY_FACTORY_TRANSFER_CROSSCHECK_REPORT.md",
+    "working/v090/source_universe/autonomy_catalogue_crosscheck.py",
+    "working/v090/source_universe/catalogs/AUTONOMY_FACTORY_TRANSFER_SOURCE.json",
+    "working/v090/source_universe/test_autonomy_catalogue_crosscheck.py"
+  ],
+  "tests": [
+    {
+      "name": "working/v090/source_universe test_autonomy_catalogue_crosscheck.py (12 new) + test_source_universe_extraction.py + test_target_effect_catalogue_crosscheck.py (33 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "autonomy_catalogue_crosscheck.py output cmp against committed JSON and MD (via regression)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "exact-SHA CI of this commit",
+      "status": "NOT_RUN",
+      "environment": "pending at receipt time"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "ceec047278212eb0445f42566e3da8904a43524c",
+    "status": "PASS",
+    "details": "HOI4 repository validation success; other workflows NOT_APPLICABLE (path filters)"
+  },
+  "evidence_used": [
+    "evidence/recovered_artifacts/CHAT3_HOI4_1_19_2_FACTORY_SOURCE_UNIVERSE_NOT_RELEASE.zip (sha256 b8e2ac34...cebd, member extracted byte-identically; member sha256 640a43e3cacc2531e10ccd9cc5c6c86ba9f986e35320cf89779933661ab09271, 295286 bytes)",
+    "pinned game-files ZIP baseline/v089/project/HOI4 basic information.zip (read-only; per-state common/autonomous_states file hashes and independent factor text scan)",
+    "accepted Chat 1 pre-turn snapshot (read-only)",
+    "working/v090/save_state_evidence/V090_FACTORY_CAPACITY_STATIC_AUDIT.md (read-only)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "directive_check": "OWNER_DIRECTIVE_2026-12-07: exactness-track task, aligned; no single-stat default, known defect or acceptance test involved, so no amendment.",
+  "receipt_summary": {
+    "capability_improved": "none user-facing; exactness evidence for HOI4-ISSUE-0051 (factory capacity reconciliation)",
+    "limitation_reduced": "The audit's statement that eight subjects have no explicit transfer factor is now reproduced from source: of the 11 observed ENG subject relations, 3 (autonomy_integrated_puppet: CIC 0.25, MIC 0.75) have explicit factors and 8 (4 dominion, 4 colony) have none. Absent keys are reported as not assumed zero.",
+    "evidence": "committed report (JSON+MD) rebuilt and compared in CI; independent text scan of each state's game file equals the catalogue's factor count; 12 regressions",
+    "flagship_advisor_benefits": false,
+    "benchmark_results_changed": false,
+    "main_deficiencies_remaining": "Autonomy-state allowed/take/lose conditions are not evaluated; cross-subject aggregation, rounding and order are unproven; the +5 MIL / +5 CIV residual and GUI Subject Relations (8 MIL / 10 CIV) stay unexplained; v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED remains open; runtime capacity and reassignment stay UNRESOLVED_FAIL_CLOSED.",
+    "infrastructure_dependency": "Diagnostic reuses the A015 extraction pattern; no exact owner, schema, snapshot or evidence changed."
+  }
+}
