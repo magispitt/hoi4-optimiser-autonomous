@@ -1,0 +1,86 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-09T14:05:57Z",
+ "run_finished_at": "2026-12-09T14:46:00Z",
+ "starting_commit": "50d3a63500114154914a350b5d89a1dbd98c0899",
+ "precommit_head": "50d3a63500114154914a350b5d89a1dbd98c0899",
+ "topic": "M014c (amended): tank acceptance record and workflow switched to declared-start; enemy-side start technologies measured; enemy-side implementation split to M014d",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  ".github/workflows/approx-tools.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261209T145000Z_m014c_tank_declared_start_record.json",
+  "tools/approx/README.md",
+  "tools/approx/acceptance_results.json",
+  "tools/approx/tests/test_acceptance.py"
+ ],
+ "tests": [
+  {
+   "name": "python -m tools.approx.acceptance --declared-start --tool tank_designs (ROM 1936.6.1+1939.9.1, GER 1939.9.1, ENG 1936.6.1+1939.9.1, GER 1936.6.1; 6 scenarios, then --merge into acceptance_results.json: 36 of 36 recorded)",
+   "status": "EXECUTED",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "tech_at_date.build_report enemy start technology counts, declared vs undeclared, 6 tags x 2 dates",
+   "status": "EXECUTED",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python -m tools.approx.milestone_a --rebuild-readiness (readiness.json unchanged)",
+   "status": "EXECUTED",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13): CONTROL_PLANE_OK"
+  },
+  {
+   "name": "tools/approx/tests/test_acceptance.py + test_ci_workflow.py + test_pipeline_propagation.py + test_start_technologies_declared_dlcs.py (61 passed in 247 s)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "full approximation-tools suite and the acceptance --check jobs (tank matrix now --declared-start)",
+   "status": "NOT_RUN",
+   "environment": "CI only"
+  },
+  {
+   "name": "exact-SHA CI of this commit",
+   "status": "NOT_RUN",
+   "environment": "pending at receipt time"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "50d3a63500114154914a350b5d89a1dbd98c0899",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools completed success on the starting HEAD"
+ },
+ "evidence_used": [
+  "baseline/v089/project/HOI4 basic information.zip (read-only)",
+  "tools/approx/acceptance.py --declared-start (M014)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "amendment": "M014c amended in this commit (amended.original keeps the original text): the enemy-side implementation moved unchanged in scope to new task M014d inserted directly after M014c; the measurement and decision are recorded in the README; nothing dropped or weakened; cursor 134 -> 135 (now M014d).",
+ "regressions_updated": [
+  "test_acceptance.test_workflow_runs_every_scenario: the tank step must now carry --declared-start (it previously pinned the undeclared tank step; stricter, not weaker)",
+  "new test_committed_record_tank_air_ship_scenarios_all_carry_the_declared_start_set pins record/workflow agreement for all 18 tank/air/ship scenarios"
+ ],
+ "measured_changes": {
+  "tank": "1936.6.1 for ROM, GER and ENG: NO_CANDIDATE -> FAIL (light FAIL; medium and heavy PASS; super_heavy, modern, land_cruiser NO_CANDIDATE); 1939.9.1 for ROM, GER and ENG: FAIL -> FAIL, recommended designs unchanged; technologies 10-19 -> 16-40. Committed record is now six FAIL, zero PASS for tank design (NOT READY).",
+  "enemy_start_technologies_undeclared_to_declared": "HUN 8->12, SOV 16->35, FRA 14->41, GER 14->39, ENG 14->32, ROM 10->16 (same at 1936.6.1 and 1939.9.1)"
+ },
+ "enemy_side_decision": "Measured; the enemy must be read under the same declared set. Implementation and the four Milestone A benchmark re-runs split to M014d.",
+ "directive_check": "OWNER_DIRECTIVE_2026-12-07 priority 4 (start technologies and DLC propagated consistently) and honest recording of failures: all tank scenarios are FAIL and shown as such; no threshold, seed, bound or scenario weakened. Certified v0.89 and evidence untouched.",
+ "next_action": "Check exact-SHA approx-tools CI of this commit (acceptance-tank jobs now run --declared-start --check against the new record), then M014d.",
+ "receipt_summary": {
+  "capability_improved": "The tank acceptance record and CI now evaluate recommendations under the declared start technologies; 1936.6.1 tank scenarios have real light/medium/heavy recommendations instead of NO_CANDIDATE.",
+  "limitation_reduced": "All 18 tank, air and ship acceptance scenarios now read start technologies under the declared DLC set; the enemy-side understatement is measured (HUN 8->12 ... FRA 14->41).",
+  "evidence": "Six local tank scenario runs (about 8 minutes each), merged record, measured enemy counts, local tests, control-plane check; exact-SHA CI pending.",
+  "flagship_benefits": "Indirectly: tank recommendation readiness is now honestly FAIL under declared technologies; no force_for_date output changed.",
+  "benchmark_results_changed": "No benchmark re-run in this task.",
+  "deficiencies_remaining": "Tank light class fails head-to-head/non-domination in every scenario; enemy start technologies undeclared (M014d); flagship template loses to infantry_9_1 for GER/ENG; air cas/naval no kernel."
+ }
+}

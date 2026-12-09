@@ -102,7 +102,7 @@ def test_workflow_runs_every_scenario():
     tank = workflow.split("  acceptance-tank:")[1].split("\n  approx-tools:")[0]
     assert f"tag: [{', '.join(acc.TAGS)}]" in tank
     assert "date: [" + ", ".join(f'"{d}"' for d in acc.TANK_DATES) + "]" in tank
-    assert "--tool tank_designs --tag ${{ matrix.tag }} --date ${{ matrix.date }} --check" in tank
+    assert "--tool tank_designs --tag ${{ matrix.tag }} --date ${{ matrix.date }} --declared-start --check" in tank  # M014c
     # R008: the air scenarios have their own job and dates
     air = workflow.split("  acceptance-air:")[1].split("\n  approx-tools:")[0]
     assert f"tag: [{', '.join(acc.TAGS)}]" in air
@@ -113,7 +113,6 @@ def test_workflow_runs_every_scenario():
     assert f"tag: [{', '.join(acc.TAGS)}]" in ship
     assert "date: [" + ", ".join(f'"{d}"' for d in acc.SHIP_DATES) + "]" in ship
     assert "--tool ship_designs --tag ${{ matrix.tag }} --date ${{ matrix.date }} --declared-start --check" in ship  # M014b
-    assert "--tool tank_designs --tag ${{ matrix.tag }} --date ${{ matrix.date }} --declared-start" not in workflow  # M014b: the tank record stays undeclared until M014c re-records it
 
 
 def test_date_labels_and_tech_set_disclosure():
@@ -355,3 +354,23 @@ def test_judge_role_records_stability_without_changing_the_verdict():
     assert acc.judge_role("a", "b", _s(1.0, 0.7), scores, st)["stability"] == st
     assert acc.judge_role("a", "b", _s(1.0, 0.7), scores, st)["verdict"] == "PASS"
     assert "stability" not in acc.judge_role("a", "b", _s(1.0, 0.7), scores)
+
+
+def test_committed_record_tank_air_ship_scenarios_all_carry_the_declared_start_set():
+    """M014c: with the tank record re-recorded, every tank, air and ship scenario of the committed record was read under
+    its stage's declared DLC set, matching the workflow's --declared-start steps (land scenarios keep their own mode)."""
+    from tools.approx import air_designs as ad
+    from tools.approx import ship_designs as sd
+    from tools.approx import tank_designs as td
+    record = json.loads((ci_shard.REPO_ROOT / "tools" / "approx" / "acceptance_results.json").read_text(encoding="utf-8"))
+    expected = {"tank_designs": list(td.DEFAULT_DLCS), "air_designs": list(ad.DEFAULT_DLCS),
+                "ship_designs": list(sd.DEFAULT_DLCS)}
+    seen = {t: 0 for t in expected}
+    for key, res in record["scenarios"].items():
+        tool = key.split(":")[0]
+        if tool in expected:
+            seen[tool] += 1
+            assert res["technologies"].get("start_declared_dlcs") == expected[tool], key
+        else:
+            assert "start_declared_dlcs" not in res.get("technologies", {}), key
+    assert seen == {"tank_designs": 6, "air_designs": 6, "ship_designs": 6}

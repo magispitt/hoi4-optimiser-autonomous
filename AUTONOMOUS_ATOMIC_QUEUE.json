@@ -4,7 +4,7 @@
  "branch": "autonomous-dev",
  "milestone": "v0.90",
  "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
- "cursor": 134,
+ "cursor": 135,
  "queue_rules": {
   "one_task_per_scheduled_invocation": false,
   "max_task_commits_per_invocation": 3,
@@ -1892,7 +1892,7 @@
    "id": "M014c",
    "track": "approximation (milestone A)",
    "title": "Re-record the five remaining tank acceptance scenarios under declared start technologies and switch the tank record and workflow step (remainder of M014b)",
-   "objective": "Remainder of M014b. Re-record tank_designs ROM 1936.6.1, ROM 1939.9.1, GER 1939.9.1, ENG 1936.6.1 and ENG 1939.9.1 (GER 1936.6.1 was measured in M014; the local ROM 1936.6.1 declared-start run gave FAIL) with `python -m tools.approx.acceptance --declared-start --tool tank_designs --tag T --date D --out FILE` (about 8 minutes each; run one or two per process and merge with --merge, including the current record as the first merge input), switch the committed record's tank entries and the acceptance-tank workflow step to --declared-start together in one commit, update tools/approx/tests/test_acceptance.py (which pins the tank step as undeclared) and report every changed verdict in the README changed-verdict table. Also resolve the enemy-side start technology decision recorded in M014b (README).",
+   "objective": "(amended; original under amended.original) Re-record the six tank acceptance scenarios under declared start technologies, switch the tank record and the acceptance-tank workflow step to --declared-start together, update the regressions that pinned the undeclared step, report every changed verdict, and record the measured enemy-side start technology decision.",
    "required_semantics": [
     "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
     "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
@@ -1902,8 +1902,34 @@
     "pipeline_propagation.audit gains a check that the start technology set was read under the same declared DLC set as the design stages; a divergence is reported, never silently reconciled.",
     "If the cause is not confirmed, record the measured start technology lists and the actual cause in the receipt and README, change nothing else, and say so (the task then reports the finding)."
    ],
-   "done_when": "All six tank scenarios recorded in declared-start mode with a complete changed-verdict table, acceptance-tank step and record consistent, regressions updated where they pinned the undeclared verdicts (stated in the receipt), repository validation and approx-tools CI passing; queue cursor advances by exactly one. Failures are recorded and shown as NOT READY, never hidden.",
-   "planner_inserted": "worker split of M014b 2026-12-09 (session_015GHZVyXrRSLTmRE5EigWy7); see M014b.amended"
+   "done_when": "All six tank scenarios recorded in declared-start mode with a complete changed-verdict table, acceptance-tank step and record consistent, regressions updated, enemy-side start technology counts measured and the decision recorded (implementation in M014d), repository validation and approx-tools CI passing; queue cursor advances by exactly one. Failures are recorded and shown as NOT READY, never hidden.",
+   "planner_inserted": "worker split of M014b 2026-12-09 (session_015GHZVyXrRSLTmRE5EigWy7); see M014b.amended",
+   "amended": {
+    "original": {
+     "objective": "Remainder of M014b. Re-record tank_designs ROM 1936.6.1, ROM 1939.9.1, GER 1939.9.1, ENG 1936.6.1 and ENG 1939.9.1 (GER 1936.6.1 was measured in M014; the local ROM 1936.6.1 declared-start run gave FAIL) with `python -m tools.approx.acceptance --declared-start --tool tank_designs --tag T --date D --out FILE` (about 8 minutes each; run one or two per process and merge with --merge, including the current record as the first merge input), switch the committed record's tank entries and the acceptance-tank workflow step to --declared-start together in one commit, update tools/approx/tests/test_acceptance.py (which pins the tank step as undeclared) and report every changed verdict in the README changed-verdict table. Also resolve the enemy-side start technology decision recorded in M014b (README).",
+     "done_when": "All six tank scenarios recorded in declared-start mode with a complete changed-verdict table, acceptance-tank step and record consistent, regressions updated where they pinned the undeclared verdicts (stated in the receipt), repository validation and approx-tools CI passing; queue cursor advances by exactly one. Failures are recorded and shown as NOT READY, never hidden."
+    },
+    "date": "2026-12-09",
+    "by": "worker session_015GHZVzfW5ffMFrQvwX7h1C",
+    "reason": "Tank re-recording and the record/workflow switch are done here. The second half of the objective ('resolve the enemy-side start technology decision') is resolved as a measured decision (enemy start technologies grow under the declared set: HUN 8->12, SOV 16->35, FRA 14->41, GER 14->39, ENG 14->32, ROM 10->16; README) but its implementation changes the enemy technologies of every Milestone A benchmark and cannot be re-recorded and verified in the same run (four benchmarks of 221-340 s each after five 8-minute tank scenarios). The implementation moves unchanged in scope to new task M014d, inserted directly after this task; nothing is dropped or weakened."
+   }
+  },
+  {
+   "id": "M014d",
+   "track": "approximation (milestone A)",
+   "title": "Read enemy start technologies under the declared DLC set (enemy_force, ai-files estimates, enemy air/naval) and re-record the four Milestone A benchmarks (split from M014c)",
+   "objective": "M014c measured that enemy start technologies are read undeclared and understated (HUN 8->12, SOV 16->35, FRA 14->41, GER 14->39, ENG 14->32, ROM 10->16 under tank_designs.DEFAULT_DLCS). Pass the declared DLC set through enemy_force._ai_technologies (tech_at_date.build_report dlcs=) and every other enemy-side start-technology read (ai_enemy_estimate, enemy_air_naval, force_for_date --enemy paths), keeping undeclared runs byte-identical when no set is declared. Re-run the four Milestone A benchmarks (python -m tools.approx.milestone_a --plan <plan>, 221-340 s each, run in parts) and python -m tools.approx.milestone_a --rebuild-readiness, report every changed verdict, the changed enemy templates and technologies in the README changed-verdict table, and extend pipeline_propagation.audit so a plan whose enemy side was read under a different DLC set than the design stages is reported, never reconciled.",
+   "required_semantics": [
+    "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+    "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+    "Country-general: no country-specific hard-coding; no gameplay captures.",
+    "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+    "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+    "No acceptance threshold, seed, bound or scenario is changed to make a verdict pass; the enemy side is read under the same declared set as the design stages, and any resulting NOT_MET verdict is recorded, never hidden.",
+    "Undeclared runs are unchanged (regression)."
+   ],
+   "done_when": "Enemy side declared-DLC wiring with an opt-out-free undeclared-identity regression, four benchmarks re-recorded with a complete changed-verdict table, readiness.json rebuilt, repository validation and approx-tools CI passing; queue cursor advances by exactly one. Failures are recorded as NOT_MET/NOT READY, never hidden.",
+   "planner_inserted": "worker split of M014c 2026-12-09 (session_015GHZVzfW5ffMFrQvwX7h1C); see M014c.amended"
   },
   {
    "id": "A025",
@@ -2420,6 +2446,13 @@
    "by": "planner (Opus) session_015GHZW1uaBTzm6WXtSqEmgF",
    "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' planner alignment review (reorder); OWNER_DIRECTIVE_2026-12-07.md sections 4 ('Do not postpone correcting the central flagship integration defects'), 13 and 15; ROADMAP.md 'Milestone-based development' immediate priorities ('do not leave them for the end of the feature queue')",
    "summary": "Alignment review of tasks[131..140]: reorder only. Old order A024, E001, A025, R013, A026, A027, M014, M007, A028, M008 put the directive's immediate-priority flagship integration fixes (M014 priority 4 declared-DLC start technologies; M007 priorities 1-2 combat-ranked air/naval defaults in force_for_date, defect confirmed at force_for_date.py lines 348/351 at e310dc2; M008 the Milestone A NOT_MET fix) behind four consecutive exactness diagnostics plus E001 and R013 (about 12-14 hours of worker runs at one CI-gated task per 2-hour run). New order interleaves the tracks: A024, M014, A025, M007, A026, M008, E001, A027, R013, A028. Exactness share in the window unchanged (5 of 10); exactness relative order (A024, A025, A026, A027, A028) and approximation relative order (M014, M007, M008) unchanged; A027 still follows A024-A026 which it aggregates; R013 now follows M007, whose pin regeneration touches the same generalization smoke results. Tasks from index 141 onward unchanged. Nothing deleted, superseded or deferred; no objective or done condition changed; cursor unchanged at 131 (A024).",
+   "unnamed_tasks_kept": []
+  },
+  {
+   "date": "2026-12-09",
+   "by": "worker session_015GHZVzfW5ffMFrQvwX7h1C",
+   "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' (Worker: no blind execution; task amendment with recorded justification)",
+   "summary": "M014c amended: enemy-side implementation split into new task M014d inserted at index 135 (directly after M014c). Nothing deleted, deferred or weakened. Cursor 134 -> 135 (now M014d).",
    "unnamed_tasks_kept": []
   }
  ]

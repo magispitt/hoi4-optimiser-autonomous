@@ -272,7 +272,7 @@ jobs:
           sudo mkdir -p /mnt/data
           sudo ln -sf "$GITHUB_WORKSPACE/baseline/v089/project/HOI4 basic information.zip" "/mnt/data/HOI4 basic information.zip"
       - name: Tank recommendation acceptance scenario (PLANNING_APPROXIMATION; R007)
-        run: python -m tools.approx.acceptance --tool tank_designs --tag ${{ matrix.tag }} --date ${{ matrix.date }} --check
+        run: python -m tools.approx.acceptance --tool tank_designs --tag ${{ matrix.tag }} --date ${{ matrix.date }} --declared-start --check
 
   # R008: air recommendation acceptance, one job per tag and date (same record file, air bounds recorded beside the others)
   acceptance-air:
