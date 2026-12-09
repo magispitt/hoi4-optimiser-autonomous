@@ -1,0 +1,18 @@
+{
+  "run_id": "session_015GHZVSbuQ5xGhoi4W0209",
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "role": "WORKER",
+  "scheduled_for": "2026-12-09T02:05:00Z",
+  "started_at": "2026-12-09T02:06:05Z",
+  "finished_at": "2026-12-09T02:19:42Z",
+  "duration_seconds": 817,
+  "ran_over_one_hour": false,
+  "next_hour_boundary": "2026-12-09T03:05:00Z",
+  "overlap_into_next_slot_seconds": 0,
+  "project_start_head": "45006e59e4d3f1d2b8d470ec8407803826d6c0cc",
+  "project_end_head": "ce4bf75c3d02ec61c63a135298bca9fbd3c8cc47",
+  "project_commit_sha": "ce4bf75c3d02ec61c63a135298bca9fbd3c8cc47",
+  "outcome": "PROGRESS_COMMITTED",
+  "ci_state_at_finish": "Starting HEAD 45006e5 PASS. ce4bf75: HOI4 repository validation success; HOI4 approximation tools queued (about 40+ min), so the chain stops: next task R012 cannot be CI-gated within the 50-minute limit.",
+  "notes": "Worker run. M006 committed (ce4bf75, cursor 128->129): plan files and full results for ROM vs HUN, GER vs FRA, ENG vs GER; readiness.json now per-scenario with NOT_RUN for absent scenarios; README table. Verdicts: ROM/HUN NOT_MET, GER/FRA NOT_MET (historical_start_template duel), ENG/GER MET; ROM vs SOV reproduced identically. Finding: enemy_force returned identical enemy templates for all enemies, so enemy influence is not demonstrated (R014). Local tests: 112 passed (test_milestone_a, test_acceptance, test_front_door); validate_control_plane OK. Run id derived from session id (no scheduler metadata). capacity_stop_reason=approx-tools CI pending past remaining time; substantive_stages=1; project_commits=1; ci_cycles=1. Commits: ce4bf75c3d02ec61c63a135298bca9fbd3c8cc47."
+}
