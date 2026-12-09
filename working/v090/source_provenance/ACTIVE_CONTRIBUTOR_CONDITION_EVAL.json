@@ -1,0 +1,185 @@
+{
+  "all_required_contributors_resolved": false,
+  "authoritative_modifier_ledger": false,
+  "classification": "NON_AUTHORITATIVE_ACTIVE_CONTRIBUTOR_CONDITION_EVALUATION",
+  "condition_truth_counts": {
+    "FALSE": 0,
+    "TRUE": 6,
+    "UNKNOWN": 0
+  },
+  "excluded_scope": "RESOLVED_INACTIVE and UNRESOLVED instances are not evaluated here",
+  "factory_efficiency_execution_authorized": false,
+  "fully_decided_instance_count": 6,
+  "matrix_instance_count": 332,
+  "not_evaluated_instance_count": 326,
+  "report_version": 1,
+  "resolved_active_instance_count": 6,
+  "rows": [
+    {
+      "applicability": "UNRESOLVED",
+      "brace_path": [
+        "technologies",
+        "basic_machine_tools"
+      ],
+      "components": [
+        "cap"
+      ],
+      "condition_truth": "TRUE",
+      "condition_truth_reason": "NO_CONDITION_WRAPPER_OR_EXCLUSION_BETWEEN_MODIFIER_AND_TECHNOLOGY_ROOT",
+      "gating_conditions": [],
+      "magnitude_and_stacking": "NOT_RESOLVED",
+      "modifier_keys": [
+        "production_factory_max_efficiency_factor"
+      ],
+      "opening_lines": [
+        1,
+        3
+      ],
+      "path": "common/technologies/industry.txt",
+      "unknown_missing_state": []
+    },
+    {
+      "applicability": "UNRESOLVED",
+      "brace_path": [
+        "technologies",
+        "improved_machine_tools"
+      ],
+      "components": [
+        "cap"
+      ],
+      "condition_truth": "TRUE",
+      "condition_truth_reason": "NO_CONDITION_WRAPPER_OR_EXCLUSION_BETWEEN_MODIFIER_AND_TECHNOLOGY_ROOT",
+      "gating_conditions": [],
+      "magnitude_and_stacking": "NOT_RESOLVED",
+      "modifier_keys": [
+        "production_factory_max_efficiency_factor"
+      ],
+      "opening_lines": [
+        1,
+        41
+      ],
+      "path": "common/technologies/industry.txt",
+      "unknown_missing_state": []
+    },
+    {
+      "applicability": "UNRESOLVED",
+      "brace_path": [
+        "technologies",
+        "advanced_machine_tools"
+      ],
+      "components": [
+        "cap"
+      ],
+      "condition_truth": "TRUE",
+      "condition_truth_reason": "NO_CONDITION_WRAPPER_OR_EXCLUSION_BETWEEN_MODIFIER_AND_TECHNOLOGY_ROOT",
+      "gating_conditions": [],
+      "magnitude_and_stacking": "NOT_RESOLVED",
+      "modifier_keys": [
+        "production_factory_max_efficiency_factor"
+      ],
+      "opening_lines": [
+        1,
+        79
+      ],
+      "path": "common/technologies/industry.txt",
+      "unknown_missing_state": []
+    },
+    {
+      "applicability": "UNRESOLVED",
+      "brace_path": [
+        "technologies",
+        "dispersed_industry"
+      ],
+      "components": [
+        "start"
+      ],
+      "condition_truth": "TRUE",
+      "condition_truth_reason": "ALL_GATING_CONDITIONS_TRUE",
+      "gating_conditions": [
+        {
+          "excluded_technologies": [
+            "concentrated_industry"
+          ],
+          "key": "XOR",
+          "kind": "TECHNOLOGY_EXCLUSION",
+          "line": 553,
+          "tree": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "fact": "technology_completed:concentrated_industry",
+                    "op": "ATOM",
+                    "scope": "COUNTRY"
+                  }
+                ],
+                "op": "NOT"
+              }
+            ],
+            "op": "AND"
+          },
+          "truth": "TRUE"
+        }
+      ],
+      "magnitude_and_stacking": "NOT_RESOLVED",
+      "modifier_keys": [
+        "production_factory_start_efficiency_factor"
+      ],
+      "opening_lines": [
+        1,
+        535
+      ],
+      "path": "common/technologies/industry.txt",
+      "unknown_missing_state": []
+    },
+    {
+      "applicability": "UNRESOLVED",
+      "brace_path": [
+        "technologies",
+        "dispersed_industry2"
+      ],
+      "components": [
+        "start"
+      ],
+      "condition_truth": "TRUE",
+      "condition_truth_reason": "NO_CONDITION_WRAPPER_OR_EXCLUSION_BETWEEN_MODIFIER_AND_TECHNOLOGY_ROOT",
+      "gating_conditions": [],
+      "magnitude_and_stacking": "NOT_RESOLVED",
+      "modifier_keys": [
+        "production_factory_start_efficiency_factor"
+      ],
+      "opening_lines": [
+        1,
+        611
+      ],
+      "path": "common/technologies/industry.txt",
+      "unknown_missing_state": []
+    },
+    {
+      "applicability": "UNRESOLVED",
+      "brace_path": [
+        "technologies",
+        "dispersed_industry3"
+      ],
+      "components": [
+        "start"
+      ],
+      "condition_truth": "TRUE",
+      "condition_truth_reason": "NO_CONDITION_WRAPPER_OR_EXCLUSION_BETWEEN_MODIFIER_AND_TECHNOLOGY_ROOT",
+      "gating_conditions": [],
+      "magnitude_and_stacking": "NOT_RESOLVED",
+      "modifier_keys": [
+        "production_factory_start_efficiency_factor"
+      ],
+      "opening_lines": [
+        1,
+        654
+      ],
+      "path": "common/technologies/industry.txt",
+      "unknown_missing_state": []
+    }
+  ],
+  "snapshot_sha256": "6f043919c81deb8446463751d1ff63f07511e6db0379634336622b0110c004e9",
+  "source_applicability_proven": false,
+  "source_sha256": "f5cda349e661ab608534f15723ecc591d890873d3221a35092412c8c52cdb845"
+}

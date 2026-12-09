@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-09T08:05:44Z",
+  "run_finished_at": "2026-12-09T08:09:00Z",
+  "starting_commit": "2eb0b1996cec5949db8388d88aa1db5e0e98e2c2",
+  "precommit_head": "2eb0b1996cec5949db8388d88aa1db5e0e98e2c2",
+  "topic": "A024: tri-state condition evaluation of RESOLVED_ACTIVE contributors (applicability diagnostics)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    ".github/workflows/source-contract-v2.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "OPEN_ISSUES.json",
+    "runs/20261209T080900Z_a024_active_contributor_condition_eval.json",
+    "working/v090/source_provenance/ACTIVE_CONTRIBUTOR_CONDITION_EVAL.json",
+    "working/v090/source_provenance/ACTIVE_CONTRIBUTOR_CONDITION_EVAL.md",
+    "working/v090/source_provenance/source_active_contributor_condition_eval.py",
+    "working/v090/source_provenance/source_active_contributor_condition_eval_cli.py",
+    "working/v090/source_provenance/test_source_active_contributor_condition_eval.py"
+  ],
+  "tests": [
+    {
+      "name": "working/v090/source_provenance test_source_active_contributor_condition_eval.py (10 new) + test_source_condition_tristate.py + test_source_condition_compiler.py (30 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "exact-SHA CI of this commit",
+      "status": "NOT_RUN",
+      "environment": "pending at receipt time"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "2eb0b1996cec5949db8388d88aa1db5e0e98e2c2",
+    "status": "PASS",
+    "details": "HOI4 repository validation run 48250175270 success; other workflows NOT_APPLICABLE (queue-only commit)"
+  },
+  "evidence_used": [
+    "baseline/v089/project/HOI4 basic information.zip (sha256 f5cda349...cdb845, read-only; common/technologies/industry.txt)",
+    "working/v090/source_provenance/COVERAGE_MATRIX_V2.json (A022, read-only)",
+    "accepted pre-turn snapshot (read-only)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Run M014 (declared-DLC start technologies) next per the queue; A025 follows.",
+  "directive_check": "OWNER_DIRECTIVE_2026-12-07: exactness-track task, aligned; no single-stat default, known defect or acceptance test involved, so no amendment.",
+  "receipt_summary": {
+    "capability_improved": "none user-facing; exactness evidence for the v0.90 factory-efficiency provenance blocker",
+    "limitation_reduced": "The 6 RESOLVED_ACTIVE technology contributors now have evaluated condition status: 6 TRUE, 0 FALSE, 0 UNKNOWN. Five have no condition wrapper in the pinned source; dispersed_industry's XOR exclusion of concentrated_industry is satisfied by the snapshot. FALSE and UNKNOWN paths are regression-covered via labeled synthetic perturbations only.",
+    "evidence": "committed JSON+MD rebuilt and compared in a regression; TRUE case hand-derived from source lines 553-555 and the snapshot completed list; identity mismatches fail closed",
+    "flagship_advisor_benefits": false,
+    "benchmark_results_changed": false,
+    "main_deficiencies_remaining": "Condition applicability only: magnitudes and stacking are unresolved and no ledger is emitted; XOR-as-mutual-exclusion is an assumed HOI4 semantic, not source-proven here; 326 of 332 matrix instances (117 UNRESOLVED) are not evaluated; primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open.",
+    "infrastructure_dependency": "Reuses source_condition_compiler/source_condition_tristate; no exact owner, schema, snapshot or evidence changed."
+  }
+}
