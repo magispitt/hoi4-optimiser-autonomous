@@ -1,0 +1,18 @@
+{
+  "run_id": "session_015GHZW2JttVsTfi3NxzxsqR",
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "role": "WORKER",
+  "scheduled_for": "2026-12-09T18:05:00Z",
+  "started_at": "2026-12-09T18:05:40Z",
+  "finished_at": "2026-12-09T18:25:00Z",
+  "duration_seconds": 1160,
+  "ran_over_one_hour": false,
+  "next_hour_boundary": "2026-12-09T19:05:00Z",
+  "overlap_into_next_slot_seconds": 0,
+  "project_start_head": "09b77c415e035b90ffc10ee14bc3162baa3e1b71",
+  "project_end_head": "49fafc1c147ff51bbb1ca14023933cadbe0b9cbd",
+  "project_commit_sha": "49fafc1c147ff51bbb1ca14023933cadbe0b9cbd",
+  "outcome": "PROGRESS_COMMITTED",
+  "ci_state_at_finish": "Starting HEAD 09b77c4 PASS (repository validation, approximation tools). 49fafc1: HOI4 repository validation success, source-contract v2 regression success; approximation tools not triggered (path filter).",
+  "notes": "Worker run. A025 committed (49fafc1, cursor 136->137): no source-defined DLC bit order in the pinned archive or repository (bitset 257535 stays undecoded); 17 of 332 matrix instances reference has_dlc lexically (0 RESOLVED_ACTIVE); 29 instances not anchored. Local: 9 new + 10 existing source-provenance tests passed; validate_control_plane OK. M007 (force_for_date air/navy combat default) was prototyped and smoke-tested (ROM: fighter and destroyer combat-ranked, cas labelled UNRESOLVED-combat; ship combat adds ~30 s per country) but NOT committed and the working changes were discarded: regenerating the pinned generalization smoke (32 countries), the three worked examples and the other pins needs well over the remaining time on 2 local cores, and approx-tools CI (40+ min) could not be observed within the 50-minute limit; a half-regenerated commit would leave red CI. M007 remains at tasks[137] for the next run, which should budget for pin regeneration. capacity_stop_reason=insufficient time for M007 pin regeneration and CI gate; substantive_stages=1; project_commits=1; ci_cycles=1. Commits: 49fafc1c147ff51bbb1ca14023933cadbe0b9cbd."
+}
