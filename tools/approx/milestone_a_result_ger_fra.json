@@ -1,0 +1,1232 @@
+{
+ "schema": "milestone_a/1",
+ "classification": "PLANNING_APPROXIMATION",
+ "exactness_evidence": false,
+ "benchmark_id": "milestone_a:GER:1939.9.1:FRA",
+ "plan": {
+  "_comment": "M006 committed plan config (GER vs FRA at 1939.9.1; R011 enemy pair). Identical to milestone_a_plan.json except tag, war_date and enemy: same advisor limits, DLC set, terrains, runs and held-out seeds (PLANNING_APPROXIMATION; chosen gameplay parameters, not historical facts).",
+  "tag": "GER",
+  "war_date": "1939.9.1",
+  "enemy": "FRA",
+  "declared_dlcs": [
+   "No Step Back",
+   "By Blood Alone",
+   "Man the Guns"
+  ],
+  "advisor": {
+   "tank_roles": [
+    "light",
+    "medium"
+   ],
+   "top": 2,
+   "tank_limit": 20,
+   "division_limit": 60,
+   "max_support": 1,
+   "air_limit": 100,
+   "ship_limit": 50,
+   "max_hulls": 1
+  },
+  "assume": [],
+  "construction_policy": [
+   "mil-only"
+  ],
+  "grid_step": 0.25,
+  "baselines": {
+   "infantry_9_1": {
+    "kind": "bundled_template",
+    "template": "infantry_9_1"
+   },
+   "infantry_7_2": {
+    "kind": "bundled_template",
+    "template": "infantry_7_2"
+   },
+   "historical_start_template": {
+    "kind": "start_oob_template",
+    "note": "most-used division template of the tag's start order of battle (history/units), evaluated by the certified Land Designer"
+   },
+   "previous_soft_attack": {
+    "kind": "advisor_objective",
+    "division_objective": "soft_attack_per_ic"
+   }
+  },
+  "combat": {
+   "terrains": [
+    "plains",
+    "forest"
+   ],
+   "runs": 20,
+   "heldout_seeds": [
+    101,
+    102,
+    103
+   ],
+   "enemy_templates": 2
+  }
+ },
+ "seeds": [
+  101,
+  102,
+  103
+ ],
+ "runs": 20,
+ "forces": {
+  "recommended": {
+   "template_id": "division-cc25e012c96d85b2",
+   "production_lines": [
+    {
+     "equipment": "artillery_equipment_1",
+     "share": 0.375,
+     "units": 9021
+    },
+    {
+     "equipment": "infantry_equipment_1",
+     "share": 0.625,
+     "units": 105252
+    }
+   ],
+   "divisions_fielded": 150,
+   "divisions_equipped": 150,
+   "divisions_manned": 197,
+   "equipment_ic": 560.0
+  },
+  "previous_soft_attack": {
+   "template_id": "division-403ea9bd8c7a5ffb",
+   "production_lines": [
+    {
+     "equipment": "anti_air_equipment_1",
+     "share": 0.6,
+     "units": 12630
+    },
+    {
+     "equipment": "artillery_equipment_1",
+     "share": 0.35,
+     "units": 8420
+    },
+    {
+     "equipment": "infantry_equipment_1",
+     "share": 0.016666667,
+     "units": 2806
+    },
+    {
+     "equipment": "support_equipment_1",
+     "share": 0.033333333,
+     "units": 701
+    }
+   ],
+   "divisions_fielded": 70,
+   "divisions_equipped": 70,
+   "divisions_manned": 297,
+   "equipment_ic": 1200.0
+  },
+  "infantry_9_1": {
+   "template_id": "infantry_9_1",
+   "production_lines": [
+    {
+     "equipment": "artillery_equipment_1",
+     "share": 0.179743224,
+     "units": 4324
+    },
+    {
+     "equipment": "infantry_equipment_1",
+     "share": 0.649072753,
+     "units": 109306
+    },
+    {
+     "equipment": "support_equipment_1",
+     "share": 0.171184023,
+     "units": 3603
+    }
+   ],
+   "divisions_fielded": 120,
+   "divisions_equipped": 120,
+   "divisions_manned": 162,
+   "equipment_ic": 701.0
+  },
+  "infantry_7_2": {
+   "template_id": "infantry_7_2",
+   "production_lines": [
+    {
+     "equipment": "artillery_equipment_1",
+     "share": 0.238975818,
+     "units": 5749
+    },
+    {
+     "equipment": "infantry_equipment_1",
+     "share": 0.533428165,
+     "units": 89831
+    },
+    {
+     "equipment": "support_equipment_1",
+     "share": 0.227596017,
+     "units": 4791
+    }
+   ],
+   "divisions_fielded": 119,
+   "divisions_equipped": 119,
+   "divisions_manned": 186,
+   "equipment_ic": 703.0
+  },
+  "historical_start_template": {
+   "template_id": "Infanterie-Division",
+   "production_lines": [
+    {
+     "equipment": "artillery_equipment_1",
+     "share": 0.068071313,
+     "units": 1637
+    },
+    {
+     "equipment": "infantry_equipment_1",
+     "share": 0.737439222,
+     "units": 124187
+    },
+    {
+     "equipment": "support_equipment_1",
+     "share": 0.194489465,
+     "units": 4094
+    }
+   ],
+   "divisions_fielded": 136,
+   "divisions_equipped": 136,
+   "divisions_manned": 170,
+   "equipment_ic": 617.0
+  }
+ },
+ "duels": {
+  "previous_soft_attack": {
+   "verdict": "PASS",
+   "failures": [],
+   "mean_exchange": 0.9650206691440353,
+   "mean_win_rate": 0.9875000000000002,
+   "exchange_range_over_seeds": [
+    0.9649652548964549,
+    0.9650850849479284
+   ],
+   "win_rate_range_over_seeds": [
+    0.9875,
+    0.9875
+   ],
+   "exchange_stdev_over_seeds": 4.933275667055754e-05,
+   "stable": true,
+   "seeds": 3,
+   "per_seed": {
+    "101": {
+     "mean_win_rate": 0.9875,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.9650116675877227,
+     "mean_loss_fraction": 0.0035050595238095236,
+     "mean_enemy_loss_fraction": 0.07374709821428573
+    },
+    "102": {
+     "mean_win_rate": 0.9875,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.9649652548964549,
+     "mean_loss_fraction": 0.00337968537414966,
+     "mean_enemy_loss_fraction": 0.07196169642857143
+    },
+    "103": {
+     "mean_win_rate": 0.9875,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.9650850849479284,
+     "mean_loss_fraction": 0.0034407993197278913,
+     "mean_enemy_loss_fraction": 0.073723125
+    }
+   },
+   "cells": {
+    "101": [
+     {
+      "terrain": "plains",
+      "posture": "attack",
+      "win": 1.0,
+      "opp_win": 0.0,
+      "exchange": 0.9476273496411969,
+      "my_loss_fraction": 0.005499603174603174,
+      "enemy_loss_fraction": 0.09950946428571429
+     },
+     {
+      "terrain": "plains",
+      "posture": "defence",
+      "win": 1.0,
+      "opp_win": 0.0,
+      "exchange": 0.9940186184113162,
+      "my_loss_fraction": 0.00043097505668934246,
+      "enemy_loss_fraction": 0.07162178571428572
+     },
+     {
+      "terrain": "forest",
+      "posture": "attack",
+      "win": 0.95,
+      "opp_win": 0.0,
+      "exchange": 0.921858460994747,
+      "my_loss_fraction": 0.007986836734693878,
+      "enemy_loss_fraction": 0.09422303571428572
+     },
+     {
+      "terrain": "forest",
+      "posture": "defence",
+      "win": 1.0,
+      "opp_win": 0.0,
+      "exchange": 0.996542241303631,
+      "my_loss_fraction": 0.00010282312925170069,
+      "enemy_loss_fraction": 0.029634107142857143
+     }
+    ],
+    "102": [
+     {
+      "terrain": "plains",
+      "posture": "attack",
+      "win": 1.0,
+      "opp_win": 0.0,
+      "exchange": 0.9473680709233895,
+      "my_loss_fraction": 0.0054493537414966,
+      "enemy_loss_fraction": 0.09808767857142857
+     },
+     {
+      "terrain": "plains",
+      "posture": "defence",
+      "win": 1.0,
+      "opp_win": 0.0,
+      "exchange": 0.9940455339437985,
+      "my_loss_fraction": 0.00042876417233560097,
+      "enemy_loss_fraction": 0.07157839285714286
+     },
+     {
+      "terrain": "forest",
+      "posture": "attack",
+      "win": 0.95,
+      "opp_win": 0.0,
+      "exchange": 0.921947864343011,
+      "my_loss_fraction": 0.007538265306122448,
+      "enemy_loss_fraction": 0.08904160714285715
+     },
+     {
+      "terrain": "forest",
+      "posture": "defence",
+      "win": 1.0,
+      "opp_win": 0.0,
+      "exchange": 0.9964995503756209,
+      "my_loss_fraction": 0.00010235827664399094,
+      "enemy_loss_fraction": 0.02913910714285714
+     }
+    ],
+    "103": [
+     {
+      "terrain": "plains",
+      "posture": "attack",
+      "win": 1.0,
+      "opp_win": 0.0,
+      "exchange": 0.9473636846289316,
+      "my_loss_fraction": 0.005565498866213152,
+      "enemy_loss_fraction": 0.10016946428571429
+     },
+     {
+      "terrain": "plains",
+      "posture": "defence",
+      "win": 1.0,
+      "opp_win": 0.0,
+      "exchange": 0.9940958596133538,
+      "my_loss_fraction": 0.00042997732426303863,
+      "enemy_loss_fraction": 0.07239642857142857
+     },
+     {
+      "terrain": "forest",
+      "posture": "attack",
+      "win": 0.95,
+      "opp_win": 0.0,
+      "exchange": 0.922352882010327,
+      "my_loss_fraction": 0.0076584807256235825,
+      "enemy_loss_fraction": 0.09097339285714286
+     },
+     {
+      "terrain": "forest",
+      "posture": "defence",
+      "win": 1.0,
+      "opp_win": 0.0,
+      "exchange": 0.9965279135391012,
+      "my_loss_fraction": 0.00010924036281179138,
+      "enemy_loss_fraction": 0.03135321428571428
+     }
+    ]
+   }
+  },
+  "infantry_9_1": {
+   "verdict": "PASS",
+   "failures": [],
+   "mean_exchange": 0.5134066774346647,
+   "mean_win_rate": 0.0,
+   "exchange_range_over_seeds": [
+    0.513257138700074,
+    0.5135794788551451
+   ],
+   "win_rate_range_over_seeds": [
+    0.0,
+    0.0
+   ],
+   "exchange_stdev_over_seeds": 0.00013261889837404316,
+   "stable": true,
+   "seeds": 3,
+   "per_seed": {
+    "101": {
+     "mean_win_rate": 0.0,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.513257138700074,
+     "mean_loss_fraction": 0.0049571882086167805,
+     "mean_enemy_loss_fraction": 0.005348438871817384
+    },
+    "102": {
+     "mean_win_rate": 0.0,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.5133834147487754,
+     "mean_loss_fraction": 0.004956006235827665,
+     "mean_enemy_loss_fraction": 0.005352628402107112
+    },
+    "103": {
+     "mean_win_rate": 0.0,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.5135794788551451,
+     "mean_loss_fraction": 0.004952933673469389,
+     "mean_enemy_loss_fraction": 0.005355660118525022
+    }
+   },
+   "cells": {
+    "101": [
+     {
+      "terrain": "plains",
+      "posture": "attack",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.29127863442338214,
+      "my_loss_fraction": 0.006801814058956916,
+      "enemy_loss_fraction": 0.002795489464442494
+     },
+     {
+      "terrain": "plains",
+      "posture": "defence",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.772568331503976,
+      "my_loss_fraction": 0.0025790929705215423,
+      "enemy_loss_fraction": 0.008760985513608427
+     },
+     {
+      "terrain": "forest",
+      "posture": "attack",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.17322669387750536,
+      "my_loss_fraction": 0.008637154195011338,
+      "enemy_loss_fraction": 0.0018096685689201067
+     },
+     {
+      "terrain": "forest",
+      "posture": "defence",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.8159548949954325,
+      "my_loss_fraction": 0.001810691609977325,
+      "enemy_loss_fraction": 0.008027611940298508
+     }
+    ],
+    "102": [
+     {
+      "terrain": "plains",
+      "posture": "attack",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.29105678606190094,
+      "my_loss_fraction": 0.006799399092970522,
+      "enemy_loss_fraction": 0.0027914947322212474
+     },
+     {
+      "terrain": "plains",
+      "posture": "defence",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.7727547175276495,
+      "my_loss_fraction": 0.0025799433106575968,
+      "enemy_loss_fraction": 0.008773178226514486
+     },
+     {
+      "terrain": "forest",
+      "posture": "attack",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.1742001458574163,
+      "my_loss_fraction": 0.008629240362811793,
+      "enemy_loss_fraction": 0.0018203138718173848
+     },
+     {
+      "terrain": "forest",
+      "posture": "defence",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.8155220095481348,
+      "my_loss_fraction": 0.0018154421768707492,
+      "enemy_loss_fraction": 0.00802552677787533
+     }
+    ],
+    "103": [
+     {
+      "terrain": "plains",
+      "posture": "attack",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.2909704045880298,
+      "my_loss_fraction": 0.006802460317460318,
+      "enemy_loss_fraction": 0.002791582528533802
+     },
+     {
+      "terrain": "plains",
+      "posture": "defence",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.7737523772396844,
+      "my_loss_fraction": 0.002569614512471656,
+      "enemy_loss_fraction": 0.008787917032484634
+     },
+     {
+      "terrain": "forest",
+      "posture": "attack",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.17411735200495881,
+      "my_loss_fraction": 0.008623798185941046,
+      "enemy_loss_fraction": 0.0018181189640035132
+     },
+     {
+      "terrain": "forest",
+      "posture": "defence",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.8154777815879073,
+      "my_loss_fraction": 0.001815861678004536,
+      "enemy_loss_fraction": 0.00802502194907814
+     }
+    ]
+   }
+  },
+  "infantry_7_2": {
+   "verdict": "PASS",
+   "failures": [],
+   "mean_exchange": 0.5225899070815422,
+   "mean_win_rate": 0.0,
+   "exchange_range_over_seeds": [
+    0.5224496427569546,
+    0.522835033299341
+   ],
+   "win_rate_range_over_seeds": [
+    0.0,
+    0.0
+   ],
+   "exchange_stdev_over_seeds": 0.00017393194076250303,
+   "stable": true,
+   "seeds": 3,
+   "per_seed": {
+    "101": {
+     "mean_win_rate": 0.0,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.5224850451883308,
+     "mean_loss_fraction": 0.005590232426303856,
+     "mean_enemy_loss_fraction": 0.006292902843712403
+    },
+    "102": {
+     "mean_win_rate": 0.0,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.522835033299341,
+     "mean_loss_fraction": 0.005590065192743765,
+     "mean_enemy_loss_fraction": 0.0062991878771486405
+    },
+    "103": {
+     "mean_win_rate": 0.0,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.5224496427569546,
+     "mean_loss_fraction": 0.005598619614512472,
+     "mean_enemy_loss_fraction": 0.0062967256269877555
+    }
+   },
+   "cells": {
+    "101": [
+     {
+      "terrain": "plains",
+      "posture": "attack",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.29947273066305863,
+      "my_loss_fraction": 0.007723628117913833,
+      "enemy_loss_fraction": 0.0033018215055167473
+     },
+     {
+      "terrain": "plains",
+      "posture": "defence",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.7695230218743823,
+      "my_loss_fraction": 0.0030260430839002274,
+      "enemy_loss_fraction": 0.010103437823520087
+     },
+     {
+      "terrain": "forest",
+      "posture": "attack",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.1917878655353149,
+      "my_loss_fraction": 0.009659138321995466,
+      "enemy_loss_fraction": 0.002292103078745373
+     },
+     {
+      "terrain": "forest",
+      "posture": "defence",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.8291565626805676,
+      "my_loss_fraction": 0.0019521201814058963,
+      "enemy_loss_fraction": 0.009474248967067406
+     }
+    ],
+    "102": [
+     {
+      "terrain": "plains",
+      "posture": "attack",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.2998523956844885,
+      "my_loss_fraction": 0.007723061224489796,
+      "enemy_loss_fraction": 0.0033075574291869924
+     },
+     {
+      "terrain": "plains",
+      "posture": "defence",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.7692571683032103,
+      "my_loss_fraction": 0.0030347392290249442,
+      "enemy_loss_fraction": 0.0101173019707328
+     },
+     {
+      "terrain": "forest",
+      "posture": "attack",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.1927056095325867,
+      "my_loss_fraction": 0.009656961451247167,
+      "enemy_loss_fraction": 0.0023051697926673455
+     },
+     {
+      "terrain": "forest",
+      "posture": "defence",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.8295249596770785,
+      "my_loss_fraction": 0.0019454988662131526,
+      "enemy_loss_fraction": 0.009466722316007425
+     }
+    ],
+    "103": [
+     {
+      "terrain": "plains",
+      "posture": "attack",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.3000850468833669,
+      "my_loss_fraction": 0.007724331065759638,
+      "enemy_loss_fraction": 0.0033117684365644162
+     },
+     {
+      "terrain": "plains",
+      "posture": "defence",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.7686469075218911,
+      "my_loss_fraction": 0.003042675736961452,
+      "enemy_loss_fraction": 0.010108977886382079
+     },
+     {
+      "terrain": "forest",
+      "posture": "attack",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.19243205999070626,
+      "my_loss_fraction": 0.009670736961451248,
+      "enemy_loss_fraction": 0.0023044003394920684
+     },
+     {
+      "terrain": "forest",
+      "posture": "defence",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.8286345566318539,
+      "my_loss_fraction": 0.0019567346938775517,
+      "enemy_loss_fraction": 0.009461755845512457
+     }
+    ]
+   }
+  },
+  "historical_start_template": {
+   "verdict": "FAIL",
+   "failures": [
+    "seed 101: mean exchange 0.498 < 0.5",
+    "seed 102: mean exchange 0.498 < 0.5",
+    "seed 103: mean exchange 0.498 < 0.5"
+   ],
+   "mean_exchange": 0.49777455299497825,
+   "mean_win_rate": 0.0,
+   "exchange_range_over_seeds": [
+    0.49769383218205,
+    0.4978401772193634
+   ],
+   "win_rate_range_over_seeds": [
+    0.0,
+    0.0
+   ],
+   "exchange_stdev_over_seeds": 6.0691282876523094e-05,
+   "stable": false,
+   "seeds": 3,
+   "per_seed": {
+    "101": {
+     "mean_win_rate": 0.0,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.49769383218205,
+     "mean_loss_fraction": 0.004440969387755103,
+     "mean_enemy_loss_fraction": 0.00442825542408865
+    },
+    "102": {
+     "mean_win_rate": 0.0,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.4978401772193634,
+     "mean_loss_fraction": 0.004439447278911566,
+     "mean_enemy_loss_fraction": 0.004428651065399752
+    },
+    "103": {
+     "mean_win_rate": 0.0,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.4977896495835214,
+     "mean_loss_fraction": 0.004439719387755103,
+     "mean_enemy_loss_fraction": 0.004427580649337201
+    }
+   },
+   "cells": {
+    "101": [
+     {
+      "terrain": "plains",
+      "posture": "attack",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.25774956349269107,
+      "my_loss_fraction": 0.006482619047619048,
+      "enemy_loss_fraction": 0.0022511165337613928
+     },
+     {
+      "terrain": "plains",
+      "posture": "defence",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.7417807548699891,
+      "my_loss_fraction": 0.002461428571428573,
+      "enemy_loss_fraction": 0.007070891803024028
+     },
+     {
+      "terrain": "forest",
+      "posture": "attack",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.18011954799938687,
+      "my_loss_fraction": 0.0072361111111111116,
+      "enemy_loss_fraction": 0.0015897013514913022
+     },
+     {
+      "terrain": "forest",
+      "posture": "defence",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.811125462366133,
+      "my_loss_fraction": 0.0015837188208616796,
+      "enemy_loss_fraction": 0.00680131200807788
+     }
+    ],
+    "102": [
+     {
+      "terrain": "plains",
+      "posture": "attack",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.2572730550275959,
+      "my_loss_fraction": 0.006480408163265306,
+      "enemy_loss_fraction": 0.0022447474368268443
+     },
+     {
+      "terrain": "plains",
+      "posture": "defence",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.7421267028355194,
+      "my_loss_fraction": 0.002456678004535149,
+      "enemy_loss_fraction": 0.007070008285004144
+     },
+     {
+      "terrain": "forest",
+      "posture": "attack",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.18047675300153607,
+      "my_loss_fraction": 0.0072397165532879825,
+      "enemy_loss_fraction": 0.0015943422483430006
+     },
+     {
+      "terrain": "forest",
+      "posture": "defence",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.8114841980128022,
+      "my_loss_fraction": 0.0015809863945578247,
+      "enemy_loss_fraction": 0.0068055062914250215
+     }
+    ],
+    "103": [
+     {
+      "terrain": "plains",
+      "posture": "attack",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.25721056285210947,
+      "my_loss_fraction": 0.0064856122448979595,
+      "enemy_loss_fraction": 0.002245815425642089
+     },
+     {
+      "terrain": "plains",
+      "posture": "defence",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.7418247818075703,
+      "my_loss_fraction": 0.0024586394557823145,
+      "enemy_loss_fraction": 0.007064503288111019
+     },
+     {
+      "terrain": "forest",
+      "posture": "attack",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.18079771520667645,
+      "my_loss_fraction": 0.007232392290249433,
+      "enemy_loss_fraction": 0.0015961869562966045
+     },
+     {
+      "terrain": "forest",
+      "posture": "defence",
+      "win": 0.0,
+      "opp_win": 0.0,
+      "exchange": 0.8113255384677295,
+      "my_loss_fraction": 0.0015822335600907044,
+      "enemy_loss_fraction": 0.00680381692729909
+     }
+    ]
+   }
+  }
+ },
+ "versus_enemy_estimate": {
+  "recommended": {
+   "divisions": 150,
+   "rows": [
+    {
+     "opponent": "division-403ea9bd8c7a5ffb",
+     "enemy_divisions": 70,
+     "seed": 101,
+     "mean_win_rate": 0.9875,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.9650116675877227,
+     "mean_loss_fraction": 0.0035050595238095236,
+     "mean_enemy_loss_fraction": 0.07374709821428573
+    },
+    {
+     "opponent": "division-403ea9bd8c7a5ffb",
+     "enemy_divisions": 70,
+     "seed": 102,
+     "mean_win_rate": 0.9875,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.9649652548964549,
+     "mean_loss_fraction": 0.00337968537414966,
+     "mean_enemy_loss_fraction": 0.07196169642857143
+    },
+    {
+     "opponent": "division-403ea9bd8c7a5ffb",
+     "enemy_divisions": 70,
+     "seed": 103,
+     "mean_win_rate": 0.9875,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.9650850849479284,
+     "mean_loss_fraction": 0.0034407993197278913,
+     "mean_enemy_loss_fraction": 0.073723125
+    },
+    {
+     "opponent": "division-d2893f765f24fac5",
+     "enemy_divisions": 70,
+     "seed": 101,
+     "mean_win_rate": 0.9875,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.9650116675877227,
+     "mean_loss_fraction": 0.0035050595238095236,
+     "mean_enemy_loss_fraction": 0.07374709821428573
+    },
+    {
+     "opponent": "division-d2893f765f24fac5",
+     "enemy_divisions": 70,
+     "seed": 102,
+     "mean_win_rate": 0.9875,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.9649652548964549,
+     "mean_loss_fraction": 0.00337968537414966,
+     "mean_enemy_loss_fraction": 0.07196169642857143
+    },
+    {
+     "opponent": "division-d2893f765f24fac5",
+     "enemy_divisions": 70,
+     "seed": 103,
+     "mean_win_rate": 0.9875,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.9650850849479284,
+     "mean_loss_fraction": 0.0034407993197278913,
+     "mean_enemy_loss_fraction": 0.073723125
+    }
+   ],
+   "mean_win_rate": 0.9875000000000002,
+   "mean_exchange": 0.9650206691440353,
+   "exchange_standard_error": 2.2062279486564575e-05
+  },
+  "previous_soft_attack": {
+   "divisions": 70,
+   "rows": [
+    {
+     "opponent": "division-403ea9bd8c7a5ffb",
+     "enemy_divisions": 70,
+     "seed": 101,
+     "mean_win_rate": 0.5,
+     "opponent_win_rate": 0.5,
+     "mean_exchange": 0.5,
+     "mean_loss_fraction": 0.027501026785714287,
+     "mean_enemy_loss_fraction": 0.027501026785714287
+    },
+    {
+     "opponent": "division-403ea9bd8c7a5ffb",
+     "enemy_divisions": 70,
+     "seed": 102,
+     "mean_win_rate": 0.5,
+     "opponent_win_rate": 0.5,
+     "mean_exchange": 0.49999999999999994,
+     "mean_loss_fraction": 0.027100982142857145,
+     "mean_enemy_loss_fraction": 0.027100982142857145
+    },
+    {
+     "opponent": "division-403ea9bd8c7a5ffb",
+     "enemy_divisions": 70,
+     "seed": 103,
+     "mean_win_rate": 0.5,
+     "opponent_win_rate": 0.5,
+     "mean_exchange": 0.5,
+     "mean_loss_fraction": 0.02541830357142857,
+     "mean_enemy_loss_fraction": 0.02541830357142857
+    },
+    {
+     "opponent": "division-d2893f765f24fac5",
+     "enemy_divisions": 70,
+     "seed": 101,
+     "mean_win_rate": 0.5,
+     "opponent_win_rate": 0.5,
+     "mean_exchange": 0.5,
+     "mean_loss_fraction": 0.027501026785714287,
+     "mean_enemy_loss_fraction": 0.027501026785714287
+    },
+    {
+     "opponent": "division-d2893f765f24fac5",
+     "enemy_divisions": 70,
+     "seed": 102,
+     "mean_win_rate": 0.5,
+     "opponent_win_rate": 0.5,
+     "mean_exchange": 0.49999999999999994,
+     "mean_loss_fraction": 0.027100982142857145,
+     "mean_enemy_loss_fraction": 0.027100982142857145
+    },
+    {
+     "opponent": "division-d2893f765f24fac5",
+     "enemy_divisions": 70,
+     "seed": 103,
+     "mean_win_rate": 0.5,
+     "opponent_win_rate": 0.5,
+     "mean_exchange": 0.5,
+     "mean_loss_fraction": 0.02541830357142857,
+     "mean_enemy_loss_fraction": 0.02541830357142857
+    }
+   ],
+   "mean_win_rate": 0.5,
+   "mean_exchange": 0.5,
+   "exchange_standard_error": 1.1702778228589006e-17
+  },
+  "infantry_9_1": {
+   "divisions": 120,
+   "rows": [
+    {
+     "opponent": "division-403ea9bd8c7a5ffb",
+     "enemy_divisions": 70,
+     "seed": 101,
+     "mean_win_rate": 0.975,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.9614488460781266,
+     "mean_loss_fraction": 0.003927787532923617,
+     "mean_enemy_loss_fraction": 0.07838745535714287
+    },
+    {
+     "opponent": "division-403ea9bd8c7a5ffb",
+     "enemy_divisions": 70,
+     "seed": 102,
+     "mean_win_rate": 0.975,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.9615357558911333,
+     "mean_loss_fraction": 0.0038875027436347668,
+     "mean_enemy_loss_fraction": 0.07804151785714286
+    },
+    {
+     "opponent": "division-403ea9bd8c7a5ffb",
+     "enemy_divisions": 70,
+     "seed": 103,
+     "mean_win_rate": 0.9875,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.9615098352403135,
+     "mean_loss_fraction": 0.0037877140035118525,
+     "mean_enemy_loss_fraction": 0.07679517857142858
+    },
+    {
+     "opponent": "division-d2893f765f24fac5",
+     "enemy_divisions": 70,
+     "seed": 101,
+     "mean_win_rate": 0.975,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.9614488460781266,
+     "mean_loss_fraction": 0.003927787532923617,
+     "mean_enemy_loss_fraction": 0.07838745535714287
+    },
+    {
+     "opponent": "division-d2893f765f24fac5",
+     "enemy_divisions": 70,
+     "seed": 102,
+     "mean_win_rate": 0.975,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.9615357558911333,
+     "mean_loss_fraction": 0.0038875027436347668,
+     "mean_enemy_loss_fraction": 0.07804151785714286
+    },
+    {
+     "opponent": "division-d2893f765f24fac5",
+     "enemy_divisions": 70,
+     "seed": 103,
+     "mean_win_rate": 0.9875,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.9615098352403135,
+     "mean_loss_fraction": 0.0037877140035118525,
+     "mean_enemy_loss_fraction": 0.07679517857142858
+    }
+   ],
+   "mean_win_rate": 0.9791666666666666,
+   "mean_exchange": 0.9614981457365245,
+   "exchange_standard_error": 1.629237970478829e-05
+  },
+  "infantry_7_2": {
+   "divisions": 119,
+   "rows": [
+    {
+     "opponent": "division-403ea9bd8c7a5ffb",
+     "enemy_divisions": 69,
+     "seed": 101,
+     "mean_win_rate": 1.0,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.9604253528170741,
+     "mean_loss_fraction": 0.004131487889273357,
+     "mean_enemy_loss_fraction": 0.07912024456521739
+    },
+    {
+     "opponent": "division-403ea9bd8c7a5ffb",
+     "enemy_divisions": 69,
+     "seed": 102,
+     "mean_win_rate": 1.0,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.9603409293032532,
+     "mean_loss_fraction": 0.00418050555405292,
+     "mean_enemy_loss_fraction": 0.07950475543478261
+    },
+    {
+     "opponent": "division-403ea9bd8c7a5ffb",
+     "enemy_divisions": 69,
+     "seed": 103,
+     "mean_win_rate": 1.0,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.9603831949585913,
+     "mean_loss_fraction": 0.004231352418880982,
+     "mean_enemy_loss_fraction": 0.07957880434782609
+    },
+    {
+     "opponent": "division-d2893f765f24fac5",
+     "enemy_divisions": 69,
+     "seed": 101,
+     "mean_win_rate": 1.0,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.9604253528170741,
+     "mean_loss_fraction": 0.004131487889273357,
+     "mean_enemy_loss_fraction": 0.07912024456521739
+    },
+    {
+     "opponent": "division-d2893f765f24fac5",
+     "enemy_divisions": 69,
+     "seed": 102,
+     "mean_win_rate": 1.0,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.9603409293032532,
+     "mean_loss_fraction": 0.00418050555405292,
+     "mean_enemy_loss_fraction": 0.07950475543478261
+    },
+    {
+     "opponent": "division-d2893f765f24fac5",
+     "enemy_divisions": 69,
+     "seed": 103,
+     "mean_win_rate": 1.0,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.9603831949585913,
+     "mean_loss_fraction": 0.004231352418880982,
+     "mean_enemy_loss_fraction": 0.07957880434782609
+    }
+   ],
+   "mean_win_rate": 1.0,
+   "mean_exchange": 0.9603831590263061,
+   "exchange_standard_error": 1.5413558489471517e-05
+  },
+  "historical_start_template": {
+   "divisions": 136,
+   "rows": [
+    {
+     "opponent": "division-403ea9bd8c7a5ffb",
+     "enemy_divisions": 69,
+     "seed": 101,
+     "mean_win_rate": 0.9375,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.9639431555713257,
+     "mean_loss_fraction": 0.0030340300072493787,
+     "mean_enemy_loss_fraction": 0.07022010869565218
+    },
+    {
+     "opponent": "division-403ea9bd8c7a5ffb",
+     "enemy_divisions": 69,
+     "seed": 102,
+     "mean_win_rate": 0.9375,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.9639476694564575,
+     "mean_loss_fraction": 0.0031925947920981774,
+     "mean_enemy_loss_fraction": 0.07345475543478261
+    },
+    {
+     "opponent": "division-403ea9bd8c7a5ffb",
+     "enemy_divisions": 69,
+     "seed": 103,
+     "mean_win_rate": 0.9375,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.9638024191543129,
+     "mean_loss_fraction": 0.0032160614190658663,
+     "mean_enemy_loss_fraction": 0.07404402173913044
+    },
+    {
+     "opponent": "division-d2893f765f24fac5",
+     "enemy_divisions": 69,
+     "seed": 101,
+     "mean_win_rate": 0.9375,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.9639431555713257,
+     "mean_loss_fraction": 0.0030340300072493787,
+     "mean_enemy_loss_fraction": 0.07022010869565218
+    },
+    {
+     "opponent": "division-d2893f765f24fac5",
+     "enemy_divisions": 69,
+     "seed": 102,
+     "mean_win_rate": 0.9375,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.9639476694564575,
+     "mean_loss_fraction": 0.0031925947920981774,
+     "mean_enemy_loss_fraction": 0.07345475543478261
+    },
+    {
+     "opponent": "division-d2893f765f24fac5",
+     "enemy_divisions": 69,
+     "seed": 103,
+     "mean_win_rate": 0.9375,
+     "opponent_win_rate": 0.0,
+     "mean_exchange": 0.9638024191543129,
+     "mean_loss_fraction": 0.0032160614190658663,
+     "mean_enemy_loss_fraction": 0.07404402173913044
+    }
+   ],
+   "mean_win_rate": 0.9375,
+   "mean_exchange": 0.9638977480606986,
+   "exchange_standard_error": 3.0156909842319982e-05
+  }
+ },
+ "enemy_estimate": {
+  "source": "enemy_force estimate: FRA top land_force_design templates at 1939.9.1 (width 20.0, roles ['infantry'], soft_attack_per_ic)",
+  "templates": [
+   "division-403ea9bd8c7a5ffb",
+   "division-d2893f765f24fac5"
+  ],
+  "adapter_rejected_before_them": 5
+ },
+ "milestone_a": "NOT_MET",
+ "other_known_failures": [],
+ "excluded_baselines": [],
+ "previous_soft_attack_skipped": [
+  {
+   "template_id": "division-20955bc110d128a2",
+   "composition": {
+    "anti_air_brigade": 5,
+    "artillery": 1,
+    "artillery_brigade": 5
+   },
+   "reason": "candidate: certified adapter rejected the designer result: candidate: organization, HP, width, and speed must be positive"
+  },
+  {
+   "template_id": "division-66e795cc2db0e098",
+   "composition": {
+    "anti_air_brigade": 5,
+    "artillery": 1,
+    "artillery_brigade": 5
+   },
+   "reason": "candidate: certified adapter rejected the designer result: candidate: organization, HP, width, and speed must be positive"
+  },
+  {
+   "template_id": "division-285314c0f02bc95b",
+   "composition": {
+    "anti_air_brigade": 5,
+    "artillery_brigade": 5,
+    "field_guns": 1
+   },
+   "reason": "candidate: certified adapter rejected the designer result: candidate: organization, HP, width, and speed must be positive"
+  },
+  {
+   "template_id": "division-51cf9a9f468a6801",
+   "composition": {
+    "anti_air_brigade": 5,
+    "artillery_brigade": 5,
+    "field_guns": 1
+   },
+   "reason": "candidate: certified adapter rejected the designer result: candidate: organization, HP, width, and speed must be positive"
+  },
+  {
+   "template_id": "division-921b8b8d0e6ec6c1",
+   "composition": {
+    "anti_air_brigade": 5,
+    "artillery_brigade": 5,
+    "field_guns": 1
+   },
+   "reason": "candidate: certified adapter rejected the designer result: candidate: organization, HP, width, and speed must be positive"
+  }
+ ],
+ "not_modelled": [
+  "generals, doctrines, tactics, air support",
+  "planning, entrenchment, supply, weather, rivers, forts",
+  "multi-battle attrition and movement",
+  "mixed forces: each side fields one template",
+  "manpower and training time beyond the divisions_manned limit"
+ ],
+ "runtime_seconds": 292.1
+}

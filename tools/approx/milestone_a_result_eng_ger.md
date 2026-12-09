@@ -1,0 +1,38 @@
+# Milestone A benchmark: milestone_a:ENG:1939.9.3:GER
+
+PLANNING_APPROXIMATION; not exactness evidence. Certified Land Combat Simulator, one template per side, no tactics, planning, supply or air.
+
+Held-out seeds [101, 102, 103] (ranking used seed 1), 20 runs per cell, plains and forest, attack and defence. Milestone A: **MET**.
+
+## Forces (same factories and manpower)
+
+| Force | Template | Divisions fielded | Equipped | Manned | Equipment IC / division |
+|---|---|---|---|---|---|
+| recommended | division-cc25e012c96d85b2 | 79 | 79 | 219 | 560.0 |
+| previous_soft_attack | division-2606a3ffb8469000 | 47 | 47 | 249 | 926.0 |
+| infantry_9_1 | infantry_9_1 | 63 | 63 | 180 | 701.0 |
+| infantry_7_2 | infantry_7_2 | 63 | 63 | 206 | 703.0 |
+| historical_start_template | Infantry Division | 65 | 65 | 180 | 677.0 |
+
+## Duels: recommended force against each baseline force
+
+| Baseline | Verdict | Mean exchange (range over seeds) | Mean win rate | Failures |
+|---|---|---|---|---|
+| previous_soft_attack | PASS | 0.673 (0.673-0.674) | 0.000 | - |
+| infantry_9_1 | PASS | 0.514 (0.514-0.514) | 0.000 | - |
+| infantry_7_2 | PASS | 0.524 (0.524-0.525) | 0.000 | - |
+| historical_start_template | PASS | 0.507 (0.507-0.507) | 0.000 | - |
+
+## Each force against the enemy estimate (enemy fields the same total equipment IC)
+
+| Force | Divisions | Mean win rate | Mean exchange | Exchange standard error |
+|---|---|---|---|---|
+| recommended | 79 | 1.000 | 0.968 | 0.000 |
+| previous_soft_attack | 47 | 1.000 | 0.910 | 0.000 |
+| infantry_9_1 | 63 | 1.000 | 0.965 | 0.000 |
+| infantry_7_2 | 63 | 1.000 | 0.965 | 0.000 |
+| historical_start_template | 65 | 1.000 | 0.966 | 0.000 |
+
+Enemy estimate: {"source": "enemy_force estimate: GER top land_force_design templates at 1939.9.3 (width 20.0, roles ['infantry'], soft_attack_per_ic)", "templates": ["division-403ea9bd8c7a5ffb", "division-d2893f765f24fac5"], "adapter_rejected_before_them": 5}
+
+Not modelled: generals, doctrines, tactics, air support; planning, entrenchment, supply, weather, rivers, forts; multi-battle attrition and movement; mixed forces: each side fields one template; manpower and training time beyond the divisions_manned limit

@@ -12,6 +12,7 @@
     "failures": [
      {
       "id": "milestone_a:duel:historical_start_template",
+      "benchmark": "milestone_a:ROM:1939.9.1:SOV",
       "cause": "seed 102: win rate 0.000 < opponent 0.013; seed 103: win rate 0.000 < opponent 0.013",
       "recommended_force": 32,
       "baseline_force": 28
@@ -25,15 +26,96 @@
      }
     ]
    }
+  },
+  "benchmarks": {
+   "milestone_a:ROM:1939.9.1:SOV": {
+    "status": "NOT_MET",
+    "benchmark": "milestone_a:ROM:1939.9.1:SOV",
+    "failures": [
+     {
+      "id": "milestone_a:duel:historical_start_template",
+      "benchmark": "milestone_a:ROM:1939.9.1:SOV",
+      "cause": "seed 102: win rate 0.000 < opponent 0.013; seed 103: win rate 0.000 < opponent 0.013",
+      "recommended_force": 32,
+      "baseline_force": 28
+     }
+    ],
+    "other_known_failures": [],
+    "excluded_baselines": [
+     {
+      "id": "milestone_a:baseline:infantry_7_2",
+      "template": "infantry_7_2",
+      "cause": "not fieldable here: candidate template is illegal for its technology/DLC set ['subunit_not_unlocked']; never repaired"
+     }
+    ]
+   },
+   "milestone_a:ROM:1939.9.1:HUN": {
+    "status": "NOT_MET",
+    "benchmark": "milestone_a:ROM:1939.9.1:HUN",
+    "failures": [
+     {
+      "id": "milestone_a:ROM:1939.9.1:HUN:duel:historical_start_template",
+      "benchmark": "milestone_a:ROM:1939.9.1:HUN",
+      "cause": "seed 102: win rate 0.000 < opponent 0.013; seed 103: win rate 0.000 < opponent 0.013",
+      "recommended_force": 32,
+      "baseline_force": 28
+     }
+    ],
+    "other_known_failures": [],
+    "excluded_baselines": [
+     {
+      "id": "milestone_a:baseline:infantry_7_2",
+      "template": "infantry_7_2",
+      "cause": "not fieldable here: candidate template is illegal for its technology/DLC set ['subunit_not_unlocked']; never repaired"
+     }
+    ]
+   },
+   "milestone_a:GER:1939.9.1:FRA": {
+    "status": "NOT_MET",
+    "benchmark": "milestone_a:GER:1939.9.1:FRA",
+    "failures": [
+     {
+      "id": "milestone_a:GER:1939.9.1:FRA:duel:historical_start_template",
+      "benchmark": "milestone_a:GER:1939.9.1:FRA",
+      "cause": "seed 101: mean exchange 0.498 < 0.5; seed 102: mean exchange 0.498 < 0.5; seed 103: mean exchange 0.498 < 0.5",
+      "recommended_force": 150,
+      "baseline_force": 136
+     }
+    ],
+    "other_known_failures": [],
+    "excluded_baselines": []
+   },
+   "milestone_a:ENG:1939.9.3:GER": {
+    "status": "MET",
+    "benchmark": "milestone_a:ENG:1939.9.3:GER",
+    "failures": [],
+    "other_known_failures": [],
+    "excluded_baselines": []
+   }
   }
  },
  "known_failures": [
   {
    "id": "milestone_a:duel:historical_start_template",
+   "benchmark": "milestone_a:ROM:1939.9.1:SOV",
    "cause": "seed 102: win rate 0.000 < opponent 0.013; seed 103: win rate 0.000 < opponent 0.013",
    "recommended_force": 32,
    "baseline_force": 28
+  },
+  {
+   "id": "milestone_a:ROM:1939.9.1:HUN:duel:historical_start_template",
+   "benchmark": "milestone_a:ROM:1939.9.1:HUN",
+   "cause": "seed 102: win rate 0.000 < opponent 0.013; seed 103: win rate 0.000 < opponent 0.013",
+   "recommended_force": 32,
+   "baseline_force": 28
+  },
+  {
+   "id": "milestone_a:GER:1939.9.1:FRA:duel:historical_start_template",
+   "benchmark": "milestone_a:GER:1939.9.1:FRA",
+   "cause": "seed 101: mean exchange 0.498 < 0.5; seed 102: mean exchange 0.498 < 0.5; seed 103: mean exchange 0.498 < 0.5",
+   "recommended_force": 150,
+   "baseline_force": 136
   }
  ],
- "note": "Gate written by tools.approx.milestone_a --update-readiness from a committed benchmark; a failed milestone stays failed until a later benchmark records it MET."
+ "note": "Gate written by tools.approx.milestone_a --update-readiness from committed benchmarks, one entry per scenario (M006); a failed benchmark stays failed until a later benchmark records it MET, and a required scenario without an entry is NOT_RUN."
 }

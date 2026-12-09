@@ -1,0 +1,60 @@
+{
+ "_comment": "M006 committed plan config (GER vs FRA at 1939.9.1; R011 enemy pair). Identical to milestone_a_plan.json except tag, war_date and enemy: same advisor limits, DLC set, terrains, runs and held-out seeds (PLANNING_APPROXIMATION; chosen gameplay parameters, not historical facts).",
+ "tag": "GER",
+ "war_date": "1939.9.1",
+ "enemy": "FRA",
+ "declared_dlcs": [
+  "No Step Back",
+  "By Blood Alone",
+  "Man the Guns"
+ ],
+ "advisor": {
+  "tank_roles": [
+   "light",
+   "medium"
+  ],
+  "top": 2,
+  "tank_limit": 20,
+  "division_limit": 60,
+  "max_support": 1,
+  "air_limit": 100,
+  "ship_limit": 50,
+  "max_hulls": 1
+ },
+ "assume": [],
+ "construction_policy": [
+  "mil-only"
+ ],
+ "grid_step": 0.25,
+ "baselines": {
+  "infantry_9_1": {
+   "kind": "bundled_template",
+   "template": "infantry_9_1"
+  },
+  "infantry_7_2": {
+   "kind": "bundled_template",
+   "template": "infantry_7_2"
+  },
+  "historical_start_template": {
+   "kind": "start_oob_template",
+   "note": "most-used division template of the tag's start order of battle (history/units), evaluated by the certified Land Designer"
+  },
+  "previous_soft_attack": {
+   "kind": "advisor_objective",
+   "division_objective": "soft_attack_per_ic"
+  }
+ },
+ "combat": {
+  "terrains": [
+   "plains",
+   "forest"
+  ],
+  "runs": 20,
+  "heldout_seeds": [
+   101,
+   102,
+   103
+  ],
+  "enemy_templates": 2
+ }
+}

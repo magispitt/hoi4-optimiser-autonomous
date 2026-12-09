@@ -1,0 +1,75 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-09T02:06:05Z",
+  "run_finished_at": "2026-12-09T02:17:00Z",
+  "starting_commit": "45006e59e4d3f1d2b8d470ec8407803826d6c0cc",
+  "precommit_head": "45006e59e4d3f1d2b8d470ec8407803826d6c0cc",
+  "topic": "M006: flagship benchmark extension to ROM vs HUN, GER vs FRA and ENG vs GER on the Milestone A harness; per-scenario readiness gate",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261209T021600Z_m006_flagship_scenario_benchmarks.json",
+    "tools/approx/README.md",
+    "tools/approx/milestone_a.py",
+    "tools/approx/milestone_a_plan_eng_ger.json",
+    "tools/approx/milestone_a_plan_ger_fra.json",
+    "tools/approx/milestone_a_plan_rom_hun.json",
+    "tools/approx/milestone_a_result_eng_ger.json",
+    "tools/approx/milestone_a_result_eng_ger.md",
+    "tools/approx/milestone_a_result_ger_fra.json",
+    "tools/approx/milestone_a_result_ger_fra.md",
+    "tools/approx/milestone_a_result_rom_hun.json",
+    "tools/approx/milestone_a_result_rom_hun.md",
+    "tools/approx/readiness.json",
+    "tools/approx/tests/test_milestone_a.py"
+  ],
+  "tests": [
+    {
+      "name": "tools/approx/tests/test_milestone_a.py, test_acceptance.py, test_front_door.py (112 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python -m tools.approx.milestone_a for ROM vs HUN, GER vs FRA, ENG vs GER (full benchmarks, committed results)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13); run to completion, verdicts recorded as produced"
+    },
+    {
+      "name": "python -m tools.approx.milestone_a (ROM vs SOV default plan) rerun compared with committed milestone_a_result.json",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13); identical, byte-for-byte equal JSON content"
+    },
+    {
+      "name": "tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "exact-SHA CI of this commit (HOI4 repository validation, HOI4 approximation tools)",
+      "status": "NOT_RUN",
+      "environment": "pending at receipt time"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "45006e59e4d3f1d2b8d470ec8407803826d6c0cc",
+    "status": "PASS",
+    "details": "HOI4 repository validation success; other workflows NOT_APPLICABLE (path filters)"
+  },
+  "evidence_used": [
+    "pinned game-files ZIP baseline/v089/project/HOI4 basic information.zip (read-only)",
+    "tools/approx/milestone_a.py M004 harness and milestone_a_plan.json (limits, DLC set, terrains, runs and held-out seeds unchanged)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "directive_check": "OWNER_DIRECTIVE_2026-12-07: task is aligned (flagship acceptance, sections 4/8/9); no defect pinned, no single-stat default, no acceptance test weakened, no amendment. Existing regression test_gate_lists_failures_and_blocks_flagship and test_gate_fails_closed were reworked because the gate now requires every scenario (ready=True needs all four MET); the tightened gate is stricter, not weaker.",
+  "receipt_summary": {
+    "capability_improved": "The flagship force_for_date readiness gate now covers four scenarios (ROM vs SOV, ROM vs HUN, GER vs FRA, ENG vs GER); the front door names each failing scenario.",
+    "limitation_reduced": "The flagship was previously judged on a single scenario. A required scenario with no recorded result is now a NOT_RUN failure, so the gate cannot pass by omission.",
+    "evidence": "Committed per-scenario results (JSON and markdown) re-derived by regressions from per-seed numbers; ROM vs SOV rerun reproduced exactly. Planning approximation only, not exactness evidence.",
+    "flagship_advisor_benefits": "Yes as a measurement: ENG vs GER Milestone A is MET; ROM vs HUN (same as ROM vs SOV) and GER vs FRA are NOT_MET, each failing the historical_start_template duel (ROM: win rate 0.000 < opponent 0.013 in seeds 102, 103; GER: mean exchange 0.498 < 0.5 in all three seeds). The recommendation itself is unchanged.",
+    "benchmark_results_changed": "New results only; the ROM vs SOV result and its readiness verdict are unchanged. The gate's flagship ready flag stays false.",
+    "deficiencies_remaining": "Enemy influence is not demonstrated: enemy_force returned the same two templates for SOV, HUN, FRA and GER, so ROM vs HUN reproduces ROM vs SOV numerically (see R014). The historical start template beats or ties the recommendation in two scenarios. Runtimes (206-292 s) were measured with four processes in parallel. CI re-derives verdicts from committed numbers and does not rerun the benchmarks."
+  },
+  "next_action": "Next queue task R012 (ranking stability); the approximation-tools CI of this commit must pass before it starts."
+}

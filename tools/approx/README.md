@@ -1273,6 +1273,32 @@ The routine CI tests (`test_milestone_a.py`) re-derive the committed verdicts fr
 command above (about five minutes). **Limits:** one template per side, no tactics, planning, supply, air or movement; three
 held-out seeds are a small sample; the SOV opponents are the enemy-force estimate, not its real order of battle.
 
+### Benchmark table by scenario (M006)
+
+M006 extends the benchmark to R011's enemy pairs. Each scenario has its own committed plan file (`milestone_a_plan*.json`, identical to
+the ROM vs SOV plan except tag, war date and enemy: same advisor limits, DLC set, terrains, 20 runs and held-out seeds 101-103) and its
+own result (`milestone_a_result*.json` and `.md`). Baselines per scenario are M004's; `infantry_7_2` is excluded and listed (never repaired)
+where the DLC and technology set cannot field it. `python -m tools.approx.milestone_a --plan FILE --out FILE.json --markdown FILE.md
+--update-readiness` runs one scenario and merges its entry into `readiness.json`; `--rebuild-readiness` rewrites the gate from the committed
+results without running a benchmark. `readiness.json` records every scenario separately under `flagship.benchmarks`, and the flagship is
+ready only when every scenario in `milestone_a.SCENARIOS` is `MET`; a scenario with no recorded result is a `NOT_RUN` failure, so the front
+door (`python -m tools.approx list`) names each failing scenario (failure ids of non-primary scenarios start with the benchmark id).
+
+| Scenario (tag vs enemy, date) | Milestone A | Failing duel (every seed must hold) | Recommended template (divisions fielded) | Differs from the ROM vs SOV recommendation | Measured runtime |
+|---|---|---|---|---|---|
+| ROM vs SOV, 1939.9.1 | NOT_MET | historical_start_template (seeds 102, 103: win rate 0.000 < opponent 0.013) | division-393a11db597c83c0 (32) | reference | about 200 s (reproduced identically; four benchmarks ran in parallel) |
+| ROM vs HUN, 1939.9.1 | NOT_MET | historical_start_template (seeds 102, 103: win rate 0.000 < opponent 0.013) | division-393a11db597c83c0 (32) | no | 206 s |
+| GER vs FRA, 1939.9.1 | NOT_MET | historical_start_template (all seeds: mean exchange 0.498 < 0.5) | division-cc25e012c96d85b2 (150) | yes (different tag) | 292 s |
+| ENG vs GER, 1939.9.3 | MET | none | division-cc25e012c96d85b2 (79) | yes (different tag) | 243 s |
+
+Runtimes were measured with four benchmark processes sharing one machine, so a single run alone is faster. CI does not rerun the benchmarks:
+routine CI re-derives every verdict from the committed per-seed numbers and checks the gate against them (`test_milestone_a.py`); the full
+runs above are the listed, un-gated remainder. **Enemy influence is not demonstrated:** the enemy-force estimate returned the same two
+templates (`division-403ea9bd8c7a5ffb`, `division-d2893f765f24fac5`) for SOV, HUN, FRA and GER at these dates, so ROM vs HUN reproduces ROM vs SOV
+numerically; the recommendations differ only where the tag differs. This is a known limitation of `enemy_force` at these dates (compare R014),
+not evidence that the enemy does not matter. Two of the three new scenarios fail the same historical-start-template duel as ROM vs SOV;
+failures are recorded, never hidden or loosened.
+
 ## Single front door (`__main__.py`, X047)
 
 ```

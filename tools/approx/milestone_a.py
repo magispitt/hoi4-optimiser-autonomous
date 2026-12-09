@@ -35,6 +35,15 @@ READINESS = HERE / "readiness.json"
 SCHEMA = "milestone_a/1"
 PREVIOUS_POOL = 20  # single-stat templates inspected for the first one the adapter can simulate
 READINESS_SCHEMA = "readiness/1"
+PRIMARY_BENCHMARK = "milestone_a:ROM:1939.9.1:SOV"
+# M006: every benchmark the flagship gate requires, each from its own committed plan file and result file.  A scenario
+# listed here with no recorded gate entry keeps the flagship NOT READY (NOT_RUN); none is ever dropped to pass.
+SCENARIOS = {
+    "milestone_a:ROM:1939.9.1:SOV": {"plan": "milestone_a_plan.json", "result": "milestone_a_result"},
+    "milestone_a:ROM:1939.9.1:HUN": {"plan": "milestone_a_plan_rom_hun.json", "result": "milestone_a_result_rom_hun"},
+    "milestone_a:GER:1939.9.1:FRA": {"plan": "milestone_a_plan_ger_fra.json", "result": "milestone_a_result_ger_fra"},
+    "milestone_a:ENG:1939.9.3:GER": {"plan": "milestone_a_plan_eng_ger.json", "result": "milestone_a_result_eng_ger"},
+}
 EPS = 1e-9
 
 
@@ -68,23 +77,68 @@ def milestone_status(duels):
     return "MET" if duels and all(d["verdict"] == "PASS" for d in duels.values()) else "NOT_MET"
 
 
-def readiness_record(result):
-    """The product-readiness gate content from a benchmark result (failures and causes are never dropped)."""
-    failures = []
+def _failures(result):
+    """Duel failures of one benchmark.  The primary ROM vs SOV benchmark keeps its original ``milestone_a:duel:<baseline>``
+    ids; every other benchmark qualifies the id with its benchmark id so the front door names the failing scenario."""
+    bid = result["benchmark_id"]
+    prefix = "milestone_a" if bid == PRIMARY_BENCHMARK or bid == "milestone_a:T" else bid
+    out = []
     for name, d in result["duels"].items():
         if d["verdict"] != "PASS":
-            failures.append({"id": f"milestone_a:duel:{name}", "cause": d.get("reason") or "; ".join(d["failures"]),
-                             "recommended_force": result["forces"]["recommended"]["divisions_fielded"],
-                             "baseline_force": result["forces"][name]["divisions_fielded"]})
+            out.append({"id": f"{prefix}:duel:{name}", "benchmark": bid,
+                        "cause": d.get("reason") or "; ".join(d["failures"]),
+                        "recommended_force": result["forces"]["recommended"]["divisions_fielded"],
+                        "baseline_force": result["forces"][name]["divisions_fielded"]})
+    return out
+
+
+def benchmark_entry(result):
+    """The gate entry of one benchmark result (failures and causes are never dropped)."""
     status = milestone_status(result["duels"])
+    if result.get("other_known_failures"):
+        status = "NOT_MET"
+    return {"status": status, "benchmark": result["benchmark_id"], "failures": _failures(result),
+            "other_known_failures": list(result.get("other_known_failures", [])),
+            "excluded_baselines": result.get("excluded_baselines", [])}
+
+
+def build_gate(entries):
+    """Gate content from ``{benchmark_id: entry}``.  Ready only when every required scenario has an entry that is MET;
+    a required scenario with no entry is recorded as a NOT_RUN failure."""
+    failures = []
+    for bid in SCENARIOS:
+        e = entries.get(bid)
+        if e is None:
+            failures.append({"id": f"{bid}:not_run", "benchmark": bid,
+                             "cause": "no benchmark result recorded for this required scenario (NOT_RUN)"})
+        else:
+            failures += e["failures"] + list(e.get("other_known_failures", []))
+    for bid, e in entries.items():  # an extra (unregistered) benchmark still counts when it fails
+        if bid not in SCENARIOS:
+            failures += e["failures"] + list(e.get("other_known_failures", []))
+    ready = all(bid in entries and entries[bid]["status"] == "MET" for bid in SCENARIOS) and not failures
+    primary = entries.get(PRIMARY_BENCHMARK) or next(iter(entries.values()), None)
+    legacy = ({"status": primary["status"], "benchmark": primary["benchmark"], "failures": primary["failures"],
+               "excluded_baselines": primary["excluded_baselines"]} if primary else
+              {"status": "NOT_MET", "benchmark": None, "failures": [], "excluded_baselines": []})
     return {"schema": READINESS_SCHEMA, "classification": "PLANNING_APPROXIMATION", "exactness_evidence": False,
-            "flagship": {"tool": "force_for_date", "ready": status == "MET" and not result.get("other_known_failures"),
-                         "milestones": {"A": {"status": status, "benchmark": result["benchmark_id"],
-                                              "failures": failures,
-                                              "excluded_baselines": result.get("excluded_baselines", [])}}},
-            "known_failures": failures + list(result.get("other_known_failures", [])),
-            "note": "Gate written by tools.approx.milestone_a --update-readiness from a committed benchmark; "
-                    "a failed milestone stays failed until a later benchmark records it MET."}
+            "flagship": {"tool": "force_for_date", "ready": ready,
+                         "milestones": {"A": legacy},
+                         "benchmarks": {bid: entries[bid] for bid in entries}},
+            "known_failures": failures,
+            "note": "Gate written by tools.approx.milestone_a --update-readiness from committed benchmarks, one entry per "
+                    "scenario (M006); a failed benchmark stays failed until a later benchmark records it MET, and a "
+                    "required scenario without an entry is NOT_RUN."}
+
+
+def readiness_record(result, previous=None):
+    """The product-readiness gate content from a benchmark result merged into the previous gate's other benchmark entries
+    (those are kept unchanged)."""
+    entries = {}
+    if previous:
+        entries.update((previous.get("flagship") or {}).get("benchmarks") or {})
+    entries[result["benchmark_id"]] = benchmark_entry(result)
+    return build_gate(entries)
 
 
 def flagship_not_ready(path=READINESS):
@@ -93,11 +147,36 @@ def flagship_not_ready(path=READINESS):
         data = json.loads(Path(path).read_text(encoding="utf-8"))
         if data.get("schema") != READINESS_SCHEMA:
             raise ValueError("schema")
-        if data["flagship"]["ready"] and not data["known_failures"]:
+        bench = data["flagship"].get("benchmarks") or {}  # a gate written before M006 records only the primary benchmark
+        have = {f["id"] for f in data["known_failures"]}
+        missing = [f"{bid}:not_run: no benchmark result recorded for this required scenario (NOT_RUN)"
+                   for bid in SCENARIOS if bid not in bench and bid != PRIMARY_BENCHMARK and f"{bid}:not_run" not in have]
+        if data["flagship"]["ready"] and not data["known_failures"] and not missing:
             return []
-        return [f["id"] + ": " + f["cause"] for f in data["known_failures"]] or ["readiness gate not ready"]
+        listed = [f["id"] + ": " + f["cause"] for f in data["known_failures"]] + missing
+        return listed or ["readiness gate not ready"]
     except (OSError, ValueError, KeyError, TypeError):
         return ["readiness.json missing or unreadable (NOT_RUN)"]
+
+
+def scenario_summary(results):
+    """Per-scenario table rows from ``{benchmark_id: result}``: verdict, the recommendation's template and composition,
+    whether it differs from the primary (ROM vs SOV) recommendation (enemy influence), and the measured runtime."""
+    base = results.get(PRIMARY_BENCHMARK)
+    rows = []
+    for bid in SCENARIOS:
+        r = results.get(bid)
+        if r is None:
+            rows.append({"benchmark": bid, "milestone_a": "NOT_RUN"})
+            continue
+        rec = r["forces"].get("recommended", {})
+        rows.append({"benchmark": bid, "milestone_a": r["milestone_a"], "recommended_template": rec.get("template_id"),
+                     "recommended_divisions": rec.get("divisions_fielded"),
+                     "failing_duels": sorted(n for n, d in r["duels"].items() if d["verdict"] != "PASS"),
+                     "differs_from_primary": (None if base is None or bid == PRIMARY_BENCHMARK else
+                                              rec.get("template_id") != base["forces"]["recommended"]["template_id"]),
+                     "runtime_seconds": r.get("runtime_seconds")})
+    return rows
 
 
 # ---------------------------------------------------------------------------------------------- forces
@@ -339,17 +418,35 @@ def main(argv=None):
     ap.add_argument("--runs", type=int, default=None)
     ap.add_argument("--seeds", type=int, nargs="+", default=None)
     ap.add_argument("--zip", default=None)
+    ap.add_argument("--rebuild-readiness", action="store_true",
+                    help="rewrite readiness.json from the committed per-scenario result files (no benchmark is run)")
     a = ap.parse_args(argv)
+    if a.rebuild_readiness:
+        entries = {}
+        for bid, files in SCENARIOS.items():
+            f = HERE / (files["result"] + ".json")
+            if f.exists():
+                entries[bid] = benchmark_entry(json.loads(f.read_text(encoding="utf-8")))
+        READINESS.write_text(json.dumps(build_gate(entries), indent=1) + "\n", encoding="utf-8")
+        print(json.dumps(flagship_not_ready(), indent=1))
+        return 0
+    import time
     from tools.approx.clausewitz import open_pinned
+    t0 = time.monotonic()
     with open_pinned(a.zip) as zf:
         res = run(zf, load_plan(a.plan), a.runs, a.seeds, log=lambda m: print(m, file=sys.stderr, flush=True))
+    res["runtime_seconds"] = round(time.monotonic() - t0, 1)  # measured wall time (M006); not a deterministic value
     if a.out:
         Path(a.out).write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
     md = render_markdown(res)
     if a.markdown:
         Path(a.markdown).write_text(md, encoding="utf-8")
     if a.update_readiness:
-        READINESS.write_text(json.dumps(readiness_record(res), indent=1) + "\n", encoding="utf-8")
+        try:
+            previous = json.loads(READINESS.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            previous = None
+        READINESS.write_text(json.dumps(readiness_record(res, previous), indent=1) + "\n", encoding="utf-8")
     print(md)
     return 0 if res["milestone_a"] == "MET" else 1
 
