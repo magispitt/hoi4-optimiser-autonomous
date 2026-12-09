@@ -1,0 +1,18 @@
+{
+  "run_id": "fallback-20261209T060549Z",
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "role": "WORKER",
+  "scheduled_for": "2026-12-09T06:05:00Z",
+  "started_at": "2026-12-09T06:05:49Z",
+  "finished_at": "2026-12-09T06:15:00Z",
+  "duration_seconds": 551,
+  "ran_over_one_hour": false,
+  "next_hour_boundary": "2026-12-09T07:05:00Z",
+  "overlap_into_next_slot_seconds": 0,
+  "project_start_head": "285d172b10bd032ce5b2472ddd44c9fe6022db0b",
+  "project_end_head": "e310dc2545e62cd71294933449ec2bd9b3c405b5",
+  "project_commit_sha": "e310dc2545e62cd71294933449ec2bd9b3c405b5",
+  "outcome": "PROGRESS_COMMITTED",
+  "ci_state_at_finish": "Starting HEAD 285d172 PASS (repository validation and approximation tools). e310dc2: HOI4 repository validation success; HOI4 approximation tools queued (CI takes 40+ min).",
+  "notes": "Worker run. R014 committed (e310dc2, cursor 130->131): enemy_oob_check.py compares enemy_force's assumed enemy templates at 1936.1.1 with the start order of battle; ROM/HUN and ENG/GER CONTRADICTED, GER/FRA NOT_COMPARABLE (FRA land OOB parse error, UNRESOLVED); enemy_force stays EXPERIMENTAL, README trust row updated; 7 new regressions, 106 tests passed locally (Python 3.13), validate_control_plane OK. capacity_stop_reason=approx-tools CI of e310dc2 cannot finish within the remaining time budget (typically 40+ min vs 25-min wait limit), next task A024 not started; substantive_stages=1; project_commits=1; ci_cycles=1. Commits: e310dc2545e62cd71294933449ec2bd9b3c405b5."
+}
