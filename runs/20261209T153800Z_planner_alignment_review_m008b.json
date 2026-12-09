@@ -1,0 +1,58 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-09T15:10:49Z",
+ "run_finished_at": "2026-12-09T15:39:00Z",
+ "starting_commit": "32546b804e4b4993d34062f7c480a943873ba414",
+ "precommit_head": "32546b804e4b4993d34062f7c480a943873ba414",
+ "topic": "Planner option (a3) alignment review: M008 superseded by M008b (Milestone A diagnosis and remedy across all four benchmarks); cursor unchanged at 135",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261209T153800Z_planner_alignment_review_m008b.json"
+ ],
+ "tests": [
+  {
+   "name": "starting-head CI",
+   "status": "PASS",
+   "environment": "GitHub Actions",
+   "details": "Exact SHA 32546b8: HOI4 repository validation run 48327722419 success; HOI4 approximation tools run 48327722366 success (completed 2026-12-09T15:36:42Z; planner waited for it before committing)."
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "CONTROL_PLANE_OK"
+  },
+  {
+   "name": "queue integrity: tasks[0..138], tasks[140..163] and A013 byte-equal to 32546b8; M008b inserted at 139; M008 moved unchanged except an added disposition to index 164 just before A013; 166 unique ids; cursor 135 unchanged; one reorganizations record appended (scripted assertions)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "receipt JSON Schema validation against RUN_RECEIPT_SCHEMA.json",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "32546b804e4b4993d34062f7c480a943873ba414",
+  "status": "PASS",
+  "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/48327722366",
+  "details": "Repository validation 48327722419 success; approximation tools 48327722366 success."
+ },
+ "evidence_used": [
+  "OWNER_DIRECTIVE_2026-12-07.md sections 3, 5 (Milestone A), 7, 8 and 15; AUTOMATION_PROVIDER.md 'Scheduled task roles' incl. 'Owner directive 2026-12-07' precedence and alignment-review rule",
+  "AUTONOMOUS_ATOMIC_QUEUE.json at 32546b8: cursor 135 (M014d), 165 tasks; no pending_owner_reprioritization or owner_reorder_request",
+  "HUMAN_ACTION_REQUEST.json: HAR for X014 land goldens CLOSED_UNRECOVERABLE; no OPEN request blocks the cursor",
+  "tools/approx/readiness.json at 32546b8: all four Milestone A benchmarks NOT_MET (ROM:SOV, ROM:HUN historical_start_template win rate 0.000 < 0.013; GER:FRA infantry_9_1 0.489, infantry_7_2 0.500, historical 0.477 exchange; ENG:GER 0.491/0.500/0.482)",
+  "tools/approx/milestone_a_result.md, _rom_hun.md, _ger_fra.md, _eng_ger.md at 32546b8 (mean win rate 0.000 for the recommended force in every duel)",
+  "runs/20261209T125000Z_m014b_air_ship_declared_start_record.json (ENG vs GER MET -> NOT_MET, GER vs FRA changed), runs/20261209T145000Z_m014c_tank_declared_start_record.json (enemy-side split to M014d)",
+  "tools/approx/README.md M014/M014b/M014c changed-verdict tables",
+  "issue #1 owner (96706608) comments: none newer than 7493968714 (2026-12-07T19:44:36Z); disposition: already covered (no new findings)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "notes": "Precedence: no pending_owner_reprioritization or owner_reorder_request; tasks[135]=M014d is not blocked (only HAR is CLOSED_UNRECOVERABLE) and is not a refill task. (a3) alignment review of tasks[135..144] (M014d, A025, M007, A026, M008, E001, A027, R013, A028, M010): M008 would preserve a known defect in scope. It was written against the M004 record (ROM vs SOV only) and re-runs only that benchmark, but since M006 and M014b all four benchmarks are NOT_MET, and GER vs FRA and ENG vs GER lose every baseline duel on exchange, including plain infantry baselines; the 0.000 win rate in every duel points to a systematic cause (e.g. undecided battles, or an exchange ranking objective that disagrees with the duel verdict), not a ROM-specific one. A ROM-only remedy could be accepted while the other three stay unexamined. M008 SUPERSEDED by M008b at the same index (still after M014d, whose enemy-side re-record it builds on): M008's diagnosis items, required semantics, duel threshold and baselines are kept unchanged; scope and done condition extend to all four benchmarks, with a split rule if all four re-runs do not fit one worker run. Nothing weakened, deleted or deferred; the superseded entry moved beside R011 just before A013. Other nine tasks checked: M014d, M007 (directive priorities 4 and 1-2), M010 (section 8 availability) are current-milestone integration/acceptance work; A025, A026, A027, A028 are distinct exactness diagnostics bounding the v0.90 factory-efficiency blocker (exactness share 4/10 in the window); E001 owner-inserted; R013 separates execution from recommendation success. No duplicates. Noted outside the window, not changed: M013 targets the light-tank FAIL at 1939.9.1 only, while M014c now shows light FAIL at 1936.6.1 for ROM, GER and ENG too; the next planner run should review M013's scope when it enters the window. (a2) top-up not due: 29 non-refill entries from cursor to A013 (the count convention of the 2026-12-08 top-up receipt, including deferred/superseded entries). Timeline and health report not considered this run (one commit; alignment review takes precedence). project_commits=1.",
+ "next_action": "Worker executes M014d (cursor 135), then A025, M007, A026, M008b. Next planner run: alignment review (M013 scope vs the 1936.6.1 light-tank FAILs) or top-up as due; then FEATURE_TIMELINE.md / PROJECT_HEALTH_REPORT.md if out of date."
+}
