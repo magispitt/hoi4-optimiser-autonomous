@@ -251,7 +251,7 @@ def combat_pool(technologies, role, classes, dlcs, limit, upgrades, land):
 
 
 def combat_section(zf, tag, date, technologies, role, classes, dlcs, top, limit, upgrades, land, enemy=None,
-                   start="1936.1.1", assume=(), combat_options=None):
+                   start="1936.1.1", assume=(), combat_options=None, start_dlcs=None):
     """The whole Pareto set ranked by simulated combat inside a reference armoured division (R003)."""
     from tools.approx import division_combat as dc
     from tools.approx import tank_combat as tc
@@ -263,7 +263,8 @@ def combat_section(zf, tag, date, technologies, role, classes, dlcs, top, limit,
     if rows:
         try:
             # opponents come from the same call division_designs uses: the enemy estimate, or the reference set
-            opponents, oinfo = (dc.enemy_opponents(zf, enemy, date, assume=assume, start=start, land=land) if enemy
+            opponents, oinfo = (dc.enemy_opponents(zf, enemy, date, assume=assume, start=start, land=land,
+                                                **({} if start_dlcs is None else {"start_dlcs": start_dlcs})) if enemy
                                 else dc.reference_opponents(technologies, dlcs, "date", land))
             ranked, info = tc.rank(rows, technologies, opponents, oinfo, dlcs=dlcs, land=land,
                                    **(combat_options or {}))
@@ -305,7 +306,7 @@ def build_report(zf, tag, date, role="armor", classes=None, objective=None, top=
     objective = objective or COMBAT_OBJECTIVE
     if objective == COMBAT_OBJECTIVE:
         sec = combat_section(zf, tr["tag"], date, techs + assumed, role, classes, dlcs, top, limit, upgrades, land,
-                             enemy, start, assume, combat_options)
+                             enemy, start, assume, combat_options, start_dlcs=start_dlcs)
     elif enemy:
         raise TankDesignsError("--enemy applies only to --objective combat")
     else:

@@ -1,0 +1,93 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-09T16:05:59Z",
+ "run_finished_at": "2026-12-09T16:45:00Z",
+ "starting_commit": "0a70e092c23a173bc42ced2f8367ec9ebdc48687",
+ "precommit_head": "0a70e092c23a173bc42ced2f8367ec9ebdc48687",
+ "topic": "M014d: enemy start technologies read under the declared DLC set (enemy_opponents, enemy_force, ai-files estimates, benchmark); four Milestone A benchmarks re-recorded; enemy-side propagation audit",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261209T164500Z_m014d_enemy_declared_start.json",
+  "tools/approx/README.md",
+  "tools/approx/division_combat.py",
+  "tools/approx/division_designs.py",
+  "tools/approx/enemy_force.py",
+  "tools/approx/force_for_date.py",
+  "tools/approx/land_force_design.py",
+  "tools/approx/milestone_a.py",
+  "tools/approx/milestone_a_result.json",
+  "tools/approx/milestone_a_result.md",
+  "tools/approx/milestone_a_result_eng_ger.json",
+  "tools/approx/milestone_a_result_eng_ger.md",
+  "tools/approx/milestone_a_result_ger_fra.json",
+  "tools/approx/milestone_a_result_ger_fra.md",
+  "tools/approx/milestone_a_result_rom_hun.json",
+  "tools/approx/milestone_a_result_rom_hun.md",
+  "tools/approx/pipeline_propagation.py",
+  "tools/approx/tank_designs.py",
+  "tools/approx/tests/test_enemy_start_technologies_declared_dlcs.py"
+ ],
+ "tests": [
+  {
+   "name": "tools/approx/tests/test_enemy_start_technologies_declared_dlcs.py (8 new) + test_pipeline_propagation.py: 16 passed in 250 s",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "test_enemy_force.py + test_land_force_design.py (21 passed); test_milestone_a.py + test_division_combat.py (28 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python -m tools.approx.milestone_a --plan <each of the four plans> (declared set, seeds 101-103) then --rebuild-readiness (readiness.json unchanged)",
+   "status": "EXECUTED",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13): CONTROL_PLANE_OK"
+  },
+  {
+   "name": "full approximation-tools suite and acceptance --check jobs",
+   "status": "NOT_RUN",
+   "environment": "CI only"
+  },
+  {
+   "name": "exact-SHA CI of this commit",
+   "status": "NOT_RUN",
+   "environment": "pending at receipt time"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "0a70e092c23a173bc42ced2f8367ec9ebdc48687",
+  "status": "PASS",
+  "details": "HOI4 repository validation success on the starting HEAD (queue-only planner commit; approximation tools NOT_APPLICABLE); the previous code commit 32546b8 had both workflows success."
+ },
+ "evidence_used": [
+  "baseline/v089/project/HOI4 basic information.zip (read-only)",
+  "tools/approx/milestone_a.py benchmark plans"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "measured_changes": {
+  "enemy_start_technologies_read_declared": "ROM vs SOV: SOV 48; ROM vs HUN: HUN 14; GER vs FRA: FRA 50; ENG vs GER: GER 53 (declared No Step Back / By Blood Alone / Man the Guns)",
+  "benchmarks": "All four Milestone A benchmarks NOT_MET before and after; every duel and versus-enemy cell, recommended template and enemy template identical; readiness.json unchanged. Cause: milestone_a asserts the player's technologies onto the enemy (assume=techs), so the enemy read was already a superset."
+ },
+ "regressions_updated": [
+  "none pinned a defective value; new undeclared-identity and signature-default checks pin that undeclared calls are unchanged"
+ ],
+ "amendment": "None to the task text. Two additions inside scope: the benchmark's previous_soft_attack baseline now also reads the player's start technologies declared (cells unchanged), and tank_designs.combat_section/land_force_design pass the set to the enemy estimate.",
+ "directive_check": "OWNER_DIRECTIVE_2026-12-07 priority 4 (start technologies and DLC propagated consistently). No threshold, seed, bound or scenario changed; NOT_MET benchmark verdicts and the 8 duel failures remain visible. Certified v0.89 and evidence untouched.",
+ "next_action": "Check exact-SHA approx-tools CI. Remaining enemy-side undeclared reads (vs_enemy, vs_domains/production_table.date_technologies, division_matchup, naval_matchup, land_stat_check) are listed in the README; the milestone_a assume=techs choice belongs to M008b.",
+ "receipt_summary": {
+  "capability_improved": "The flagship advisor with --enemy and --declared-dlcs, enemy_force --declared-dlcs and the AI-files estimate now read the enemy's start technologies under the same declared DLC set as the design stages; the audit reports any divergence.",
+  "limitation_reduced": "The enemy-side start-technology understatement (e.g. GER 14 -> 53, SOV 16 -> 48 technologies) no longer reaches the enemy estimates of declared runs.",
+  "evidence": "Four local benchmark re-runs, 8 new regressions plus 49 existing tests passed locally, control-plane check; exact-SHA CI pending.",
+  "flagship_benefits": "Yes for consistency of declared runs; recommendations did not change in the four benchmarks.",
+  "benchmark_results_changed": "No verdict or number changed; only the recorded enemy estimate info (declared set, technology count) and runtime.",
+  "deficiencies_remaining": "All four benchmarks stay NOT_MET (historical_start_template, infantry_9_1, infantry_7_2 duels); milestone_a asserts the player's technologies onto the enemy (assume=techs); vs_enemy/vs_domains/matchup tools still undeclared; air cas and naval air have no kernel."
+ }
+}

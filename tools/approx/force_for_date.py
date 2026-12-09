@@ -534,7 +534,7 @@ def border_section(zf, tag, enemy, war_date, save_start=None, rule=None):
     return sec
 
 
-def ai_enemy_estimate(zf, enemy, war_date, params, targets, assume, dlcs):
+def ai_enemy_estimate(zf, enemy, war_date, params, targets, assume, dlcs, start_dlcs=None):
     """X066: the enemy's land templates, design preferences and start divisions from the AI files."""
     from tools.approx import ai_enemy
     from tools.approx import division_matchup as dm
@@ -545,15 +545,19 @@ def ai_enemy_estimate(zf, enemy, war_date, params, targets, assume, dlcs):
     if enemy not in known_tags(zf):
         raise ForceForDateError(f"--enemy {enemy!r} is not a country tag in common/country_tags")
     try:
-        techs = list(tech_report(zf, enemy, war_date, targets, START)["technologies"]["value"])
+        techs = list(tech_report(zf, enemy, war_date, targets, START, dlcs=start_dlcs_of(start_dlcs))["technologies"]["value"])
     except TechAtDateError as exc:
         raise ForceForDateError(f"enemy ({enemy}): {exc}") from exc
     techs += [t for t in dict.fromkeys(assume) if t not in techs]
     sim, adapter, _ = dm._combat()
-    return ai_enemy.section(zf, enemy, techs, params["division_roles"], params["top"], _land(), sim, adapter, dlcs)
+    est = ai_enemy.section(zf, enemy, techs, params["division_roles"], params["top"], _land(), sim, adapter, dlcs)
+    if start_dlcs is not None:  # M014d: recorded only when declared, so undeclared output is byte-identical
+        est["enemy_start_declared_dlcs"] = list(start_dlcs)
+        est["enemy_start_technologies"] = len(techs)
+    return est
 
 
-def ai_enemy_opponents(zf, enemy, war_date, params, targets, assume, dlcs):
+def ai_enemy_opponents(zf, enemy, war_date, params, targets, assume, dlcs, start_dlcs=None):
     """M005: the X066 AI-files templates as the combat opponent set (the top ``DEFAULT_OPPONENTS`` adapter-accepted
     ones), or None when none is accepted (the caller then keeps the enemy_force opponents)."""
     from tools.approx import ai_enemy
@@ -563,7 +567,7 @@ def ai_enemy_opponents(zf, enemy, war_date, params, targets, assume, dlcs):
     from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
     enemy = enemy.strip().upper()
     try:
-        techs = list(tech_report(zf, enemy, war_date, targets, START)["technologies"]["value"])
+        techs = list(tech_report(zf, enemy, war_date, targets, START, dlcs=start_dlcs_of(start_dlcs))["technologies"]["value"])
     except TechAtDateError as exc:
         raise ForceForDateError(f"enemy ({enemy}): {exc}") from exc
     techs += [t for t in dict.fromkeys(assume) if t not in techs]
@@ -973,7 +977,8 @@ def main(argv=None):
                 if model == "ai-files" and len(enemies) == 1 and a.division_objective is None and uobj is None:
                     est = ai_enemy_opponents(zf, enemies[0], war_date,
                                              {"division_roles": a.division_roles or DEFAULTS["division_roles"]},
-                                             a.research_targets, a.assume_technologies, a.dlc)
+                                             a.research_targets, a.assume_technologies, a.dlc,
+                                             start_dlcs=a.declared_dlcs)
                     if est is not None:  # M005: the X066 estimate is the combat opponent set
                         kwargs["enemy_tag"] = [est]
                 rep = build_report(zf, a.tag, war_date, war_date_auto=auto, **kwargs)
@@ -981,7 +986,8 @@ def main(argv=None):
                     rep["border"] = border_sec
                 if model == "ai-files":
                     per = {e: ai_enemy_estimate(zf, e, war_date, rep["parameters"]["value"], a.research_targets,
-                                                a.assume_technologies, a.dlc) for e in enemies}
+                                                a.assume_technologies, a.dlc,
+                                                start_dlcs=a.declared_dlcs) for e in enemies}
                     rep["enemy_estimate"] = per[enemies[0]] if len(enemies) == 1 else coalition.ai_estimate(per)
             else:
                 rep = wds.build_sweep(zf, a.tag, dates, kwargs, template, thresholds)

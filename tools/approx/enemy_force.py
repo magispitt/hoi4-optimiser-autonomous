@@ -130,7 +130,7 @@ def build_report(zf, tag, enemy, date, terrains=None, top=None, division_roles=N
                  division_limit=None, max_support=None, tank_roles=None, tank_limit=None, targets=(), assume=(),
                  attacker=None, engine=None, runs=None, seed=None, start="1936.1.1", combat=None, land=None,
                  pool=None, enemy_model=None, dlcs_declared=None, air_naval=False, enemy_allocation=None,
-                 air_naval_bounds=None, border=False, divisions_per_border_province=None):
+                 air_naval_bounds=None, border=False, divisions_per_border_province=None, start_dlcs=None):
     from tools.approx import ai_enemy
     from tools.approx import enemy_air_naval as ean
     from tools.approx import division_matchup as dm
@@ -139,6 +139,8 @@ def build_report(zf, tag, enemy, date, terrains=None, top=None, division_roles=N
     from tools.approx.war_triggers import TAG_RE, known_tags
 
     p = dict(DEFAULTS)
+    if start_dlcs is not None:  # M014d: recorded only when declared, so undeclared reports stay byte-identical
+        p["declared_dlcs"] = list(start_dlcs)
     terrains_given = terrains is not None
     for k, v in (("terrains", terrains), ("top", top), ("division_roles", division_roles), ("width", width),
                  ("division_limit", division_limit), ("max_support", max_support), ("tank_roles", tank_roles),
@@ -213,16 +215,18 @@ def build_report(zf, tag, enemy, date, terrains=None, top=None, division_roles=N
     sides, ai = {}, None
     for side, t in (("mine", tag), ("enemy", enemy)):
         if side == "enemy" and enemy_model == "ai-files":
-            ai = ai_enemy.section(zf, t, _ai_technologies(zf, t, date, targets, assume, start),
-                                  p["division_roles"], p["top"], land, sim, adapter, dlcs_declared)
-            sides[side] = _ai_side(ai, t, _ai_technologies(zf, t, date, targets, assume, start), land)
+            ai_techs = _ai_technologies(zf, t, date, targets, assume, start, start_dlcs)
+            ai = ai_enemy.section(zf, t, ai_techs, p["division_roles"], p["top"], land, sim, adapter, dlcs_declared)
+            sides[side] = _ai_side(ai, t, ai_techs, land)
             continue
         try:
             rep = lfd.build_report(zf, t, date, width=p["width"], tank_roles=p["tank_roles"],
                                    division_roles=p["division_roles"], division_objective="soft_attack_per_ic",
                                    top=p["pool"], tank_limit=p["tank_limit"],
                                    division_limit=p["division_limit"], max_support=p["max_support"],
-                                   targets=targets, assume=assume, start=start, land=land)
+                                   targets=targets, assume=assume, start=start, land=land,
+                                   **({} if start_dlcs is None else {"start_dlcs": list(start_dlcs),
+                                                                     "dlcs": tuple(start_dlcs)}))
         except lfd.LandForceDesignError as exc:
             raise EnemyForceError(f"{side} ({t}): {exc}") from exc
         techs = list(rep["technologies"]["assumed"]["value"])
@@ -302,16 +306,17 @@ def build_report(zf, tag, enemy, date, terrains=None, top=None, division_roles=N
         try:
             report["enemy_air_naval"] = ean.section(
                 zf, enemy, date, targets, assume, enemy_allocation, dlcs_declared, air_naval_bounds,
-                technologies_at=lambda day: _ai_technologies(zf, enemy, day, targets, assume, start))
+                technologies_at=lambda day: _ai_technologies(zf, enemy, day, targets, assume, start, start_dlcs))
         except ean.EnemyAirNavalError as exc:
             raise EnemyForceError(str(exc)) from exc
     return report
 
 
-def _ai_technologies(zf, tag, date, targets, assume, start):
+def _ai_technologies(zf, tag, date, targets, assume, start, start_dlcs=None):
+    """``start_dlcs`` (M014d): declared DLC set for the start-technology read; ``None`` keeps the undeclared read."""
     from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
     try:
-        techs = list(tech_report(zf, tag, date, targets, start)["technologies"]["value"])
+        techs = list(tech_report(zf, tag, date, targets, start, dlcs=start_dlcs)["technologies"]["value"])
     except TechAtDateError as exc:
         raise EnemyForceError(f"enemy ({tag}): {exc}") from exc
     return techs + [t for t in dict.fromkeys(assume) if t not in techs]
@@ -390,6 +395,9 @@ def main(argv=None):
     ap.add_argument("--enemy-model", default=None, help="top-ranked (default) or ai-files (X066)")
     ap.add_argument("--dlc", nargs="*", default=None,
                     help="with ai-files or --air-naval: DLC set for the enemy start units (names, 'none' or 'all')")
+    ap.add_argument("--declared-dlcs", nargs="+", default=None, metavar="NAME",
+                    help="M014d: one declared DLC set (names, 'none' or 'all') under which both sides' start "
+                         "technologies are read; default: undeclared (DLC-gated start technologies UNRESOLVED)")
     ap.add_argument("--air-naval", action="store_true", help="add the enemy air and naval estimate (X067)")
     ap.add_argument("--enemy-allocation", default=None,
                     help='enemy production split {"air": {...}, "naval": {...}} (implies --air-naval)')
@@ -420,7 +428,8 @@ def main(argv=None):
                                              "max_hulls": a.max_hulls})
             if coalition.is_list(a.enemy) and (a.border or a.divisions_per_border_province is not None):
                 raise EnemyForceError("--border supports a single --enemy tag")
-            options.update(border=a.border, divisions_per_border_province=a.divisions_per_border_province)
+            options.update(border=a.border, divisions_per_border_province=a.divisions_per_border_province,
+                           start_dlcs=a.declared_dlcs)
             if coalition.is_list(a.enemy):
                 rep = coalition.enemy_force_report(zf, a.tag, a.enemy, a.date, a.dlc, **options)
             else:

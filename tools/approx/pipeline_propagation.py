@@ -88,6 +88,47 @@ def start_technology_dlcs(report) -> dict:
     return out
 
 
+def _enemy_reads(node, out):
+    """Every enemy-side start-technology read recorded in the report (M014d): ``enemy_force`` estimate infos carrying
+    ``enemy_start_declared_dlcs`` and the ai-files ``enemy_estimate`` sections."""
+    if isinstance(node, dict):
+        if "enemy_start_declared_dlcs" in node:
+            out.append(("enemy_start_declared_dlcs", sorted(node["enemy_start_declared_dlcs"])))
+        elif str(node.get("source", "")).startswith("enemy_force estimate:"):
+            out.append(("enemy_start_declared_dlcs", None))
+        for v in node.values():
+            _enemy_reads(v, out)
+    elif isinstance(node, list):
+        for v in node:
+            _enemy_reads(v, out)
+    return out
+
+
+def enemy_start_technology_dlcs(report) -> dict:
+    """M014d: the DLC set each enemy-side start-technology read in the report used, against the set the design stages
+    (and the player's own start read) declare. A report with no enemy estimate has nothing to compare
+    (``enemy_read_present`` False). A read with no declared set, or a different one, is reported with both sets and
+    never reconciled."""
+    reads = _enemy_reads({k: v for k, v in report.items() if k != "enemy_estimate"}, [])
+    est = report.get("enemy_estimate")
+    for e in ([] if est is None else (est["per_enemy"].values() if "per_enemy" in est else [est])):
+        d = e.get("enemy_start_declared_dlcs")  # X066 ai-files estimate: one read per enemy
+        reads.append(("enemy_start_declared_dlcs", None if d is None else sorted(d)))
+    if not reads:
+        return {"enemy_read_present": False, "all_equal": True}
+    stages = {tuple(v) for v in dlc_sets(report)["declared"].values()}
+    declared = {tuple(s) for _, s in reads if s is not None}
+    undeclared = sum(1 for _, s in reads if s is None)
+    equal = undeclared == 0 and len(declared) == 1 and declared <= stages and len(stages) == 1
+    out = {"enemy_read_present": True, "reads": len(reads), "enemy_declared_dlc_sets": sorted(list(s) for s in declared),
+           "undeclared_reads": undeclared, "design_stage_dlc_sets": sorted(list(s) for s in stages), "all_equal": equal}
+    if not equal:
+        out["status"] = tagged("the enemy's start technologies were read under a different DLC set than the design "
+                               "stages", "UNRESOLVED",
+                               "an undeclared or divergent enemy read is reported with both sets, never reconciled")
+    return out
+
+
 def _available_on(per, tech, start):
     e = per.get(tech)
     if e is None or e["status"] not in ("start", "scheduled"):
@@ -143,12 +184,14 @@ def audit(zf, report) -> dict:
     t, d = tech_sets(report), dlc_sets(report)
     e, s = equipment_availability(zf, report), stockpile_and_oob(report)
     sd = start_technology_dlcs(report)
+    ed = enemy_start_technology_dlcs(report)
     return {"schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
             "tag": report["tag"], "start": report["start"], "war_date": _val(report["war_date"]),
-            "technologies": t, "dlc_sets": d, "start_technology_dlcs": sd, "equipment_availability": e, "stockpile_and_oob": s,
+            "technologies": t, "dlc_sets": d, "start_technology_dlcs": sd, "enemy_start_technology_dlcs": ed, "equipment_availability": e, "stockpile_and_oob": s,
             "divergences": [n for n, bad in (("technology_sets", not t["all_equal"]),
                                               ("dlc_sets", not d["single_declared_set"]),
                                               ("start_technology_dlcs", not sd["all_equal"]),
+                                              ("enemy_start_technology_dlcs", not ed["all_equal"]),
                                               ("equipment_availability", not e["all_available_at_line_start"]),
                                               ("stockpile_and_oob", s.get("field", {}).get("counted_once") is False))
                             if bad]}

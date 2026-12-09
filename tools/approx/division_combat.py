@@ -183,8 +183,11 @@ class PrebuiltEstimate:
 
 
 def enemy_opponents(zf, enemy, date, *, assume=(), start="1936.1.1", stat_context="date", land, combat=None,
-                    top=DEFAULT_OPPONENTS):
-    """The enemy tag's top adapter-accepted single-stat templates at the date (the ``enemy_force`` estimate)."""
+                    top=DEFAULT_OPPONENTS, start_dlcs=None):
+    """The enemy tag's top adapter-accepted single-stat templates at the date (the ``enemy_force`` estimate).
+
+    ``start_dlcs`` (M014d): the declared DLC set under which the enemy's start technologies are read (the same set as
+    the design stages); ``None`` keeps the undeclared read and the output byte-identical."""
     from tools.approx import division_matchup as dm
     from tools.approx import land_force_design as lfd
     from tools.approx.enemy_force import DEFAULTS, accepted_candidates, candidates
@@ -193,11 +196,12 @@ def enemy_opponents(zf, enemy, date, *, assume=(), start="1936.1.1", stat_contex
     sim, adapter = _engine(combat)
     enemy = str(enemy).strip().upper()
     p = DEFAULTS
+    declared = {} if start_dlcs is None else {"start_dlcs": list(start_dlcs), "dlcs": tuple(start_dlcs)}
     try:
         rep = lfd.build_report(zf, enemy, date, width=p["width"], tank_roles=p["tank_roles"],
                                division_roles=p["division_roles"], division_objective="soft_attack_per_ic",
                                top=p["pool"], tank_limit=p["tank_limit"], division_limit=p["division_limit"],
-                               max_support=p["max_support"], assume=assume, start=start, land=land)
+                               max_support=p["max_support"], assume=assume, start=start, land=land, **declared)
     except lfd.LandForceDesignError as exc:
         raise CombatRankError(f"enemy estimate for {enemy}: {exc}") from exc
     kept, rejected = accepted_candidates(candidates(rep, p["pool"]), top, list(rep["technologies"]["assumed"]["value"]),
@@ -208,9 +212,13 @@ def enemy_opponents(zf, enemy, date, *, assume=(), start="1936.1.1", stat_contex
     for c in kept:
         _, stats = dm.adapt_side(adapter, sim, c["evaluation"], enemy)
         out.append({"id": c["template_id"], "evaluation": c["evaluation"], "stats": stats})
-    return out, {"source": f"enemy_force estimate: {enemy} top land_force_design templates at {date} "
-                           f"(width {p['width']}, roles {p['division_roles']}, soft_attack_per_ic)",
-                 "templates": [o["id"] for o in out], "adapter_rejected_before_them": len(rejected)}
+    info = {"source": f"enemy_force estimate: {enemy} top land_force_design templates at {date} "
+                      f"(width {p['width']}, roles {p['division_roles']}, soft_attack_per_ic)",
+            "templates": [o["id"] for o in out], "adapter_rejected_before_them": len(rejected)}
+    if rep["technologies"].get("start_declared_dlcs") is not None:  # M014d: what the enemy start read was done under
+        info["enemy_start_declared_dlcs"] = list(rep["technologies"]["start_declared_dlcs"])
+        info["enemy_start_technologies"] = len(rep["technologies"]["from_schedule"]["value"])
+    return out, info
 
 
 def equal_ic_counts(sim, terrain, my_ic, enemy_ic, enemy_width):

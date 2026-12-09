@@ -351,7 +351,7 @@ def build_report(zf, tag, date, width, role="infantry", line_units=None, support
         sec = combat_pool(techs + assumed, width, role, line_units, support_units, dlcs, limit, width_slack,
                           max_support, stat_context, land)
         try:
-            opponents, oinfo = (dc.enemy_opponents(zf, enemy, date, start=start, land=land) if enemy else
+            opponents, oinfo = (dc.enemy_opponents(zf, enemy, date, start=start, land=land, **({} if start_dlcs is None else {"start_dlcs": start_dlcs})) if enemy else
                                 dc.reference_opponents(techs + assumed, dlcs, stat_context, land, role=role))
         except dc.CombatRankError as exc:
             raise DivisionDesignsError(str(exc)) from exc

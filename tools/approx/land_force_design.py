@@ -140,12 +140,12 @@ def build_report(zf, tag, date, width=DEFAULT_WIDTH, tank_roles=DEFAULT_TANK_ROL
     try:
         for r in tank_roles:
             tanks[r] = (td.combat_section(zf, tr["tag"], date, all_techs, r, None, dlcs, top, tank_limit, upgrades,
-                                          land, enemy, start, assume, combat_options) if tank_by_combat else
+                                          land, enemy, start, assume, combat_options, start_dlcs=start_dlcs) if tank_by_combat else
                         td.designs_for(all_techs, r, None, dlcs, tank_objective, top, tank_limit, upgrades, land))
         if by_combat:
             dd._positive("--top", top)
             if enemy:
-                opponents, oinfo = dc.enemy_opponents(zf, enemy, date, start=start, land=land)
+                opponents, oinfo = dc.enemy_opponents(zf, enemy, date, start=start, land=land, **({} if start_dlcs is None else {"start_dlcs": start_dlcs}))
             refs = {}  # R006: mobile/armor roles also fight generic mobile references (one set per role family)
         for r in division_roles:
             if not by_combat:
@@ -194,6 +194,7 @@ def build_report(zf, tag, date, width=DEFAULT_WIDTH, tank_roles=DEFAULT_TANK_ROL
             "from_schedule": tagged(techs, "APPROXIMATED", "tech_at_date (X013) set at the date"),
             "user_asserted": tagged(assumed, "APPROXIMATED", "user-asserted, not derived") if assumed else None,
             "counts": tr["counts"],
+            **({"start_declared_dlcs": list(tr["start_declared_dlcs"])} if tr.get("start_declared_dlcs") is not None else {}),
             "research_plan": tagged({"targets": research["targets"], "start": research["start"],
                                      "research_slots": research["research_slots"],
                                      "heuristic": research["heuristic"],

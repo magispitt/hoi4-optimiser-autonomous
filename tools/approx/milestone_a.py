@@ -279,7 +279,7 @@ def run(zf, plan, runs=None, seeds=None, log=print):
     prev = lfd.build_report(zf, tag, war, tank_roles=adv["tank_roles"], division_roles=["infantry"],
                             division_objective="soft_attack_per_ic", dlcs=dlcs, top=PREVIOUS_POOL,
                             tank_limit=adv["tank_limit"], division_limit=adv["division_limit"],
-                            max_support=adv["max_support"], assume=list(plan["assume"]))
+                            max_support=adv["max_support"], assume=list(plan["assume"]), start_dlcs=list(dlcs))
     from tools.approx import division_matchup as _dm
     _sim, _adapter, _ = _dm._combat()
     prev_rows = prev["division_templates"]["infantry"]["templates"]
@@ -320,7 +320,8 @@ def run(zf, plan, runs=None, seeds=None, log=print):
         log(f"force: {name} ({ident}) ...")
         forces[name] = {"template_id": ident, **plan_force(zf, plan, name, got[0]["template"]), "equipment_ic": got[0]["stats"]["value"][dc.IC_STAT]}
         evals[name] = got
-    ops, op_info = dc.enemy_opponents(zf, enemy, war, assume=techs, land=dm_land(), top=cb["enemy_templates"])
+    ops, op_info = dc.enemy_opponents(zf, enemy, war, assume=techs, land=dm_land(), top=cb["enemy_templates"],
+                                      start_dlcs=list(dlcs))  # M014d: same declared set as the design stages
     duels, versus = {}, {}
     rec = evals["recommended"]
     n_rec = forces["recommended"]["divisions_fielded"]

@@ -41,6 +41,6 @@ Held-out seeds [101, 102, 103] (ranking used seed 1), 20 runs per cell, plains a
 | infantry_7_2 | 119 | 1.000 | 0.960 | 0.000 |
 | historical_start_template | 136 | 0.938 | 0.964 | 0.000 |
 
-Enemy estimate: {"source": "enemy_force estimate: FRA top land_force_design templates at 1939.9.1 (width 20.0, roles ['infantry'], soft_attack_per_ic)", "templates": ["division-403ea9bd8c7a5ffb", "division-d2893f765f24fac5"], "adapter_rejected_before_them": 5}
+Enemy estimate: {"source": "enemy_force estimate: FRA top land_force_design templates at 1939.9.1 (width 20.0, roles ['infantry'], soft_attack_per_ic)", "templates": ["division-403ea9bd8c7a5ffb", "division-d2893f765f24fac5"], "adapter_rejected_before_them": 5, "enemy_start_declared_dlcs": ["By Blood Alone", "Man the Guns", "No Step Back"], "enemy_start_technologies": 50}
 
 Not modelled: generals, doctrines, tactics, air support; planning, entrenchment, supply, weather, rivers, forts; multi-battle attrition and movement; mixed forces: each side fields one template; manpower and training time beyond the divisions_manned limit
