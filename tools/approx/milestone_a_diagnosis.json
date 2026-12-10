@@ -1,0 +1,1287 @@
+{
+ "schema": "milestone_a_diagnosis/1",
+ "classification": "PLANNING_APPROXIMATION",
+ "exactness_evidence": false,
+ "benchmarks": {
+  "milestone_a:ROM:1939.9.1:SOV": {
+   "recorded": {
+    "previous_soft_attack": {
+     "verdict": "PASS",
+     "battle_cells": 12,
+     "undecided_share": 0.0,
+     "win_rate": 1.0,
+     "opponent_win_rate": 0.0,
+     "exchange": 0.9623405657205434,
+     "exchange_attacking": 0.929505452372403,
+     "exchange_defending": 0.9951756790686836,
+     "my_loss_fraction": 0.0029579745960884355,
+     "enemy_loss_fraction": 0.06883208333333334
+    },
+    "infantry_9_1": {
+     "verdict": "PASS",
+     "battle_cells": 12,
+     "undecided_share": 0.975,
+     "win_rate": 0.025000000000000005,
+     "opponent_win_rate": 0.0,
+     "exchange": 0.5107773364378936,
+     "exchange_attacking": 0.22868410600274117,
+     "exchange_defending": 0.7928705668730459,
+     "my_loss_fraction": 0.023199147888322,
+     "enemy_loss_fraction": 0.024482145269129466
+    },
+    "historical_start_template": {
+     "verdict": "FAIL",
+     "battle_cells": 12,
+     "undecided_share": 0.9916666666666667,
+     "win_rate": 0.0,
+     "opponent_win_rate": 0.008333333333333333,
+     "exchange": 0.505760981134563,
+     "exchange_attacking": 0.22520871368900416,
+     "exchange_defending": 0.786313248580122,
+     "my_loss_fraction": 0.02071923274518141,
+     "enemy_loss_fraction": 0.021606400119466806
+    }
+   },
+   "forces": {
+    "recommended": {
+     "template_id": "division-393a11db597c83c0",
+     "divisions_fielded": 32,
+     "width": 20.0,
+     "organization": 42.0,
+     "hp": 176.4,
+     "soft_attack": 107.0,
+     "defense": 180.0,
+     "breakthrough": 36.6,
+     "manpower": 8300.0,
+     "ic_cost": 560.0,
+     "front_line_divisions": {
+      "plains": 3,
+      "forest": 3
+     },
+     "front_line_share_of_force": {
+      "plains": 0.0938,
+      "forest": 0.0938
+     }
+    },
+    "historical_start_template": {
+     "template_id": "Divizia de Infanterie",
+     "divisions_fielded": 28,
+     "width": 18.0,
+     "organization": 50.909,
+     "hp": 227.2,
+     "soft_attack": 72.0,
+     "defense": 228.2,
+     "breakthrough": 35.1,
+     "manpower": 9600.0,
+     "ic_cost": 617.0,
+     "front_line_divisions": {
+      "plains": 3,
+      "forest": 3
+     },
+     "front_line_share_of_force": {
+      "plains": 0.1071,
+      "forest": 0.1071
+     }
+    }
+   },
+   "failing": {
+    "historical_start_template": {
+     "probes": {
+      "as_recorded": {
+       "undecided_share": 1.0,
+       "win": 0.0,
+       "opp_win": 0.0,
+       "exchange": 0.5060289049442961,
+       "my_loss_fraction": 0.020729512117346943,
+       "enemy_loss_fraction": 0.02161921922157948,
+       "exchange_attacking": 0.2257794635004131,
+       "exchange_defending": 0.786278346388179,
+       "terrains": [
+        "plains",
+        "forest"
+       ],
+       "divisions": {
+        "plains": [
+         32,
+         28
+        ],
+        "forest": [
+         32,
+         28
+        ]
+       },
+       "reproduces_recorded_cells": true
+      },
+      "long_time_limit": {
+       "undecided_share": 0.0,
+       "win": 0.5,
+       "opp_win": 0.5,
+       "exchange": 0.5108000297478514,
+       "my_loss_fraction": 0.10298844068877547,
+       "enemy_loss_fraction": 0.10421147195674041,
+       "exchange_attacking": 0.2624215872300667,
+       "exchange_defending": 0.7591784722656363,
+       "terrains": [
+        "plains"
+       ],
+       "divisions": {
+        "plains": [
+         32,
+         28
+        ]
+       }
+      },
+      "equal_front": {
+       "undecided_share": 0.0,
+       "win": 0.5,
+       "opp_win": 0.5,
+       "exchange": 0.5165737575350905,
+       "my_loss_fraction": 0.09911522108843539,
+       "enemy_loss_fraction": 0.09977728873239439,
+       "exchange_attacking": 0.21454382729012278,
+       "exchange_defending": 0.8186036877800582,
+       "terrains": [
+        "plains",
+        "forest"
+       ],
+       "divisions": {
+        "plains": [
+         3,
+         3
+        ],
+        "forest": [
+         3,
+         3
+        ]
+       }
+      },
+      "ranking_setup": {
+       "undecided_share": 0.0,
+       "win": 0.5,
+       "opp_win": 0.5,
+       "exchange": 0.4903672899470799,
+       "my_loss_fraction": 0.0787012471655329,
+       "enemy_loss_fraction": 0.0866938270246479,
+       "exchange_attacking": 0.1820689405081507,
+       "exchange_defending": 0.7986656393860091,
+       "terrains": [
+        "plains",
+        "forest"
+       ],
+       "divisions": {
+        "plains": [
+         6,
+         6
+        ],
+        "forest": [
+         6,
+         6
+        ]
+       }
+      }
+     },
+     "causes": [
+      "DUEL_UNDECIDED_AT_TIME_LIMIT"
+     ]
+    }
+   },
+   "seed": 101,
+   "runs": 20
+  },
+  "milestone_a:ROM:1939.9.1:HUN": {
+   "recorded": {
+    "previous_soft_attack": {
+     "verdict": "PASS",
+     "battle_cells": 12,
+     "undecided_share": 0.0,
+     "win_rate": 1.0,
+     "opponent_win_rate": 0.0,
+     "exchange": 0.9623405657205434,
+     "exchange_attacking": 0.929505452372403,
+     "exchange_defending": 0.9951756790686836,
+     "my_loss_fraction": 0.0029579745960884355,
+     "enemy_loss_fraction": 0.06883208333333334
+    },
+    "infantry_9_1": {
+     "verdict": "PASS",
+     "battle_cells": 12,
+     "undecided_share": 0.975,
+     "win_rate": 0.025000000000000005,
+     "opponent_win_rate": 0.0,
+     "exchange": 0.5107773364378936,
+     "exchange_attacking": 0.22868410600274117,
+     "exchange_defending": 0.7928705668730459,
+     "my_loss_fraction": 0.023199147888322,
+     "enemy_loss_fraction": 0.024482145269129466
+    },
+    "historical_start_template": {
+     "verdict": "FAIL",
+     "battle_cells": 12,
+     "undecided_share": 0.9916666666666667,
+     "win_rate": 0.0,
+     "opponent_win_rate": 0.008333333333333333,
+     "exchange": 0.505760981134563,
+     "exchange_attacking": 0.22520871368900416,
+     "exchange_defending": 0.786313248580122,
+     "my_loss_fraction": 0.02071923274518141,
+     "enemy_loss_fraction": 0.021606400119466806
+    }
+   },
+   "forces": {
+    "recommended": {
+     "template_id": "division-393a11db597c83c0",
+     "divisions_fielded": 32,
+     "width": 20.0,
+     "organization": 42.0,
+     "hp": 176.4,
+     "soft_attack": 107.0,
+     "defense": 180.0,
+     "breakthrough": 36.6,
+     "manpower": 8300.0,
+     "ic_cost": 560.0,
+     "front_line_divisions": {
+      "plains": 3,
+      "forest": 3
+     },
+     "front_line_share_of_force": {
+      "plains": 0.0938,
+      "forest": 0.0938
+     }
+    },
+    "historical_start_template": {
+     "template_id": "Divizia de Infanterie",
+     "divisions_fielded": 28,
+     "width": 18.0,
+     "organization": 50.909,
+     "hp": 227.2,
+     "soft_attack": 72.0,
+     "defense": 228.2,
+     "breakthrough": 35.1,
+     "manpower": 9600.0,
+     "ic_cost": 617.0,
+     "front_line_divisions": {
+      "plains": 3,
+      "forest": 3
+     },
+     "front_line_share_of_force": {
+      "plains": 0.1071,
+      "forest": 0.1071
+     }
+    }
+   },
+   "failing": {
+    "historical_start_template": {
+     "probes": {
+      "as_recorded": {
+       "undecided_share": 1.0,
+       "win": 0.0,
+       "opp_win": 0.0,
+       "exchange": 0.5060289049442961,
+       "my_loss_fraction": 0.020729512117346943,
+       "enemy_loss_fraction": 0.02161921922157948,
+       "exchange_attacking": 0.2257794635004131,
+       "exchange_defending": 0.786278346388179,
+       "terrains": [
+        "plains",
+        "forest"
+       ],
+       "divisions": {
+        "plains": [
+         32,
+         28
+        ],
+        "forest": [
+         32,
+         28
+        ]
+       },
+       "reproduces_recorded_cells": true
+      },
+      "long_time_limit": {
+       "undecided_share": 0.0,
+       "win": 0.5,
+       "opp_win": 0.5,
+       "exchange": 0.5108000297478514,
+       "my_loss_fraction": 0.10298844068877547,
+       "enemy_loss_fraction": 0.10421147195674041,
+       "exchange_attacking": 0.2624215872300667,
+       "exchange_defending": 0.7591784722656363,
+       "terrains": [
+        "plains"
+       ],
+       "divisions": {
+        "plains": [
+         32,
+         28
+        ]
+       }
+      },
+      "equal_front": {
+       "undecided_share": 0.0,
+       "win": 0.5,
+       "opp_win": 0.5,
+       "exchange": 0.5165737575350905,
+       "my_loss_fraction": 0.09911522108843539,
+       "enemy_loss_fraction": 0.09977728873239439,
+       "exchange_attacking": 0.21454382729012278,
+       "exchange_defending": 0.8186036877800582,
+       "terrains": [
+        "plains",
+        "forest"
+       ],
+       "divisions": {
+        "plains": [
+         3,
+         3
+        ],
+        "forest": [
+         3,
+         3
+        ]
+       }
+      },
+      "ranking_setup": {
+       "undecided_share": 0.0,
+       "win": 0.5,
+       "opp_win": 0.5,
+       "exchange": 0.4903672899470799,
+       "my_loss_fraction": 0.0787012471655329,
+       "enemy_loss_fraction": 0.0866938270246479,
+       "exchange_attacking": 0.1820689405081507,
+       "exchange_defending": 0.7986656393860091,
+       "terrains": [
+        "plains",
+        "forest"
+       ],
+       "divisions": {
+        "plains": [
+         6,
+         6
+        ],
+        "forest": [
+         6,
+         6
+        ]
+       }
+      }
+     },
+     "causes": [
+      "DUEL_UNDECIDED_AT_TIME_LIMIT"
+     ]
+    }
+   },
+   "seed": 101,
+   "runs": 20
+  },
+  "milestone_a:GER:1939.9.1:FRA": {
+   "recorded": {
+    "previous_soft_attack": {
+     "verdict": "PASS",
+     "battle_cells": 12,
+     "undecided_share": 0.08749999999999998,
+     "win_rate": 0.9125,
+     "opponent_win_rate": 0.0,
+     "exchange": 0.9571390794589965,
+     "exchange_attacking": 0.9198156592653213,
+     "exchange_defending": 0.9944624996526717,
+     "my_loss_fraction": 0.004521844915289864,
+     "enemy_loss_fraction": 0.08280901785714286
+    },
+    "infantry_9_1": {
+     "verdict": "FAIL",
+     "battle_cells": 12,
+     "undecided_share": 1.0,
+     "win_rate": 0.0,
+     "opponent_win_rate": 0.0,
+     "exchange": 0.4891378808119932,
+     "exchange_attacking": 0.20823410039639648,
+     "exchange_defending": 0.77004166122759,
+     "my_loss_fraction": 0.0047283363812166326,
+     "enemy_loss_fraction": 0.004397232587064677
+    },
+    "infantry_7_2": {
+     "verdict": "FAIL",
+     "battle_cells": 12,
+     "undecided_share": 1.0,
+     "win_rate": 0.0,
+     "opponent_win_rate": 0.0,
+     "exchange": 0.4999473691578644,
+     "exchange_attacking": 0.225024828326586,
+     "exchange_defending": 0.7748699099891428,
+     "my_loss_fraction": 0.005343096193999524,
+     "enemy_loss_fraction": 0.00514410225799532
+    },
+    "historical_start_template": {
+     "verdict": "FAIL",
+     "battle_cells": 12,
+     "undecided_share": 1.0,
+     "win_rate": 0.0,
+     "opponent_win_rate": 0.0,
+     "exchange": 0.47696122358507725,
+     "exchange_attacking": 0.20191883371784447,
+     "exchange_defending": 0.75200361345231,
+     "my_loss_fraction": 0.004213730188758567,
+     "enemy_loss_fraction": 0.0036469075251139202
+    }
+   },
+   "forces": {
+    "recommended": {
+     "template_id": "division-159fcb3cff5373d8",
+     "divisions_fielded": 162,
+     "width": 20.0,
+     "organization": 46.667,
+     "hp": 176.2,
+     "soft_attack": 92.0,
+     "defense": 174.0,
+     "breakthrough": 33.0,
+     "manpower": 8000.0,
+     "ic_cost": 518.0,
+     "front_line_divisions": {
+      "plains": 3,
+      "forest": 3
+     },
+     "front_line_share_of_force": {
+      "plains": 0.0185,
+      "forest": 0.0185
+     }
+    },
+    "infantry_9_1": {
+     "template_id": "infantry_9_1",
+     "divisions_fielded": 120,
+     "width": 21.0,
+     "organization": 46.667,
+     "hp": 227.8,
+     "soft_attack": 97.0,
+     "defense": 238.2,
+     "breakthrough": 41.1,
+     "manpower": 10100.0,
+     "ic_cost": 701.0,
+     "front_line_divisions": {
+      "plains": 3,
+      "forest": 2
+     },
+     "front_line_share_of_force": {
+      "plains": 0.025,
+      "forest": 0.0167
+     }
+    },
+    "infantry_7_2": {
+     "template_id": "infantry_7_2",
+     "divisions_fielded": 119,
+     "width": 20.0,
+     "organization": 41.818,
+     "hp": 180.2,
+     "soft_attack": 100.6,
+     "defense": 209.2,
+     "breakthrough": 39.0,
+     "manpower": 8800.0,
+     "ic_cost": 703.0,
+     "front_line_divisions": {
+      "plains": 3,
+      "forest": 3
+     },
+     "front_line_share_of_force": {
+      "plains": 0.0252,
+      "forest": 0.0252
+     }
+    },
+    "historical_start_template": {
+     "template_id": "Infanterie-Division",
+     "divisions_fielded": 136,
+     "width": 18.0,
+     "organization": 50.909,
+     "hp": 227.2,
+     "soft_attack": 72.0,
+     "defense": 228.2,
+     "breakthrough": 35.1,
+     "manpower": 9600.0,
+     "ic_cost": 617.0,
+     "front_line_divisions": {
+      "plains": 3,
+      "forest": 3
+     },
+     "front_line_share_of_force": {
+      "plains": 0.0221,
+      "forest": 0.0221
+     }
+    }
+   },
+   "failing": {
+    "infantry_9_1": {
+     "probes": {
+      "as_recorded": {
+       "undecided_share": 1.0,
+       "win": 0.0,
+       "opp_win": 0.0,
+       "exchange": 0.4894262801346738,
+       "my_loss_fraction": 0.004729679026358936,
+       "enemy_loss_fraction": 0.004404200504828798,
+       "exchange_attacking": 0.20878602623538012,
+       "exchange_defending": 0.7700665340339676,
+       "terrains": [
+        "plains",
+        "forest"
+       ],
+       "divisions": {
+        "plains": [
+         162,
+         120
+        ],
+        "forest": [
+         162,
+         120
+        ]
+       },
+       "reproduces_recorded_cells": true
+      },
+      "long_time_limit": {
+       "undecided_share": 1.0,
+       "win": 0.0,
+       "opp_win": 0.0,
+       "exchange": 0.5049489877804199,
+       "my_loss_fraction": 0.026237367049228563,
+       "enemy_loss_fraction": 0.027968985952589977,
+       "exchange_attacking": 0.26557628880581047,
+       "exchange_defending": 0.7443216867550292,
+       "terrains": [
+        "plains"
+       ],
+       "divisions": {
+        "plains": [
+         162,
+         120
+        ]
+       }
+      },
+      "equal_front": {
+       "undecided_share": 0.0,
+       "win": 0.5,
+       "opp_win": 0.5,
+       "exchange": 0.47907175202848284,
+       "my_loss_fraction": 0.11257988081725315,
+       "enemy_loss_fraction": 0.09090095478489904,
+       "exchange_attacking": 0.1840187109914399,
+       "exchange_defending": 0.7741247930655257,
+       "terrains": [
+        "plains",
+        "forest"
+       ],
+       "divisions": {
+        "plains": [
+         3,
+         3
+        ],
+        "forest": [
+         3,
+         2
+        ]
+       }
+      },
+      "ranking_setup": {
+       "undecided_share": 0.2375,
+       "win": 0.5,
+       "opp_win": 0.2625,
+       "exchange": 0.48354406839862774,
+       "my_loss_fraction": 0.08610175581725313,
+       "enemy_loss_fraction": 0.07502798507462688,
+       "exchange_attacking": 0.17974427532082887,
+       "exchange_defending": 0.7873438614764267,
+       "terrains": [
+        "plains",
+        "forest"
+       ],
+       "divisions": {
+        "plains": [
+         8,
+         6
+        ],
+        "forest": [
+         5,
+         4
+        ]
+       }
+      }
+     },
+     "causes": [
+      "DUEL_UNDECIDED_AT_TIME_LIMIT",
+      "STILL_UNDECIDED_AT_SIX_TIMES_THE_LIMIT",
+      "LOSES_EXCHANGE_AT_EQUAL_FRONT"
+     ]
+    },
+    "infantry_7_2": {
+     "probes": {
+      "as_recorded": {
+       "undecided_share": 1.0,
+       "win": 0.0,
+       "opp_win": 0.0,
+       "exchange": 0.5000309165833564,
+       "my_loss_fraction": 0.005339957224534411,
+       "enemy_loss_fraction": 0.005144815750939667,
+       "exchange_attacking": 0.225192616404692,
+       "exchange_defending": 0.7748692167620208,
+       "terrains": [
+        "plains",
+        "forest"
+       ],
+       "divisions": {
+        "plains": [
+         162,
+         119
+        ],
+        "forest": [
+         162,
+         119
+        ]
+       },
+       "reproduces_recorded_cells": true
+      },
+      "long_time_limit": {
+       "undecided_share": 1.0,
+       "win": 0.0,
+       "opp_win": 0.0,
+       "exchange": 0.5092364415160987,
+       "my_loss_fraction": 0.0304093097069828,
+       "enemy_loss_fraction": 0.032549324280211525,
+       "exchange_attacking": 0.2794978978067572,
+       "exchange_defending": 0.7389749852254403,
+       "terrains": [
+        "plains"
+       ],
+       "divisions": {
+        "plains": [
+         162,
+         119
+        ]
+       }
+      },
+      "equal_front": {
+       "undecided_share": 0.0,
+       "win": 0.5,
+       "opp_win": 0.5,
+       "exchange": 0.4573090215577194,
+       "my_loss_fraction": 0.1154157207718502,
+       "enemy_loss_fraction": 0.09539844617092122,
+       "exchange_attacking": 0.14752094637839225,
+       "exchange_defending": 0.7670970967370465,
+       "terrains": [
+        "plains",
+        "forest"
+       ],
+       "divisions": {
+        "plains": [
+         3,
+         3
+        ],
+        "forest": [
+         3,
+         3
+        ]
+       }
+      },
+      "ranking_setup": {
+       "undecided_share": 0.21250000000000002,
+       "win": 0.4875,
+       "opp_win": 0.3,
+       "exchange": 0.5065945887043126,
+       "my_loss_fraction": 0.09494379611237233,
+       "enemy_loss_fraction": 0.09439317425083243,
+       "exchange_attacking": 0.19657264944582115,
+       "exchange_defending": 0.8166165279628042,
+       "terrains": [
+        "plains",
+        "forest"
+       ],
+       "divisions": {
+        "plains": [
+         8,
+         6
+        ],
+        "forest": [
+         8,
+         6
+        ]
+       }
+      }
+     },
+     "causes": [
+      "DUEL_UNDECIDED_AT_TIME_LIMIT",
+      "STILL_UNDECIDED_AT_SIX_TIMES_THE_LIMIT",
+      "LOSES_EXCHANGE_AT_EQUAL_FRONT",
+      "RANKING_SETUP_DISAGREES_WITH_DUEL"
+     ]
+    },
+    "historical_start_template": {
+     "probes": {
+      "as_recorded": {
+       "undecided_share": 1.0,
+       "win": 0.0,
+       "opp_win": 0.0,
+       "exchange": 0.47678242180031677,
+       "my_loss_fraction": 0.004215290915205786,
+       "enemy_loss_fraction": 0.003645781282363299,
+       "exchange_attacking": 0.2019220608588091,
+       "exchange_defending": 0.7516427827418244,
+       "terrains": [
+        "plains",
+        "forest"
+       ],
+       "divisions": {
+        "plains": [
+         162,
+         136
+        ],
+        "forest": [
+         162,
+         136
+        ]
+       },
+       "reproduces_recorded_cells": true
+      },
+      "long_time_limit": {
+       "undecided_share": 1.0,
+       "win": 0.0,
+       "opp_win": 0.0,
+       "exchange": 0.4715914928995185,
+       "my_loss_fraction": 0.02512951927523436,
+       "enemy_loss_fraction": 0.022105829600766347,
+       "exchange_attacking": 0.23996782199676897,
+       "exchange_defending": 0.7032151638022681,
+       "terrains": [
+        "plains"
+       ],
+       "divisions": {
+        "plains": [
+         162,
+         136
+        ]
+       }
+      },
+      "equal_front": {
+       "undecided_share": 0.0,
+       "win": 0.5,
+       "opp_win": 0.5,
+       "exchange": 0.4852427600442838,
+       "my_loss_fraction": 0.11198737230419978,
+       "enemy_loss_fraction": 0.09785057218309862,
+       "exchange_attacking": 0.18652884555404056,
+       "exchange_defending": 0.783956674534527,
+       "terrains": [
+        "plains",
+        "forest"
+       ],
+       "divisions": {
+        "plains": [
+         3,
+         3
+        ],
+        "forest": [
+         3,
+         3
+        ]
+       }
+      },
+      "ranking_setup": {
+       "undecided_share": 0.6000000000000001,
+       "win": 0.1375,
+       "opp_win": 0.26249999999999996,
+       "exchange": 0.48241957198352725,
+       "my_loss_fraction": 0.08184388681692883,
+       "enemy_loss_fraction": 0.07990404929577466,
+       "exchange_attacking": 0.18190420261522888,
+       "exchange_defending": 0.7829349413518256,
+       "terrains": [
+        "plains",
+        "forest"
+       ],
+       "divisions": {
+        "plains": [
+         7,
+         6
+        ],
+        "forest": [
+         7,
+         6
+        ]
+       }
+      }
+     },
+     "causes": [
+      "DUEL_UNDECIDED_AT_TIME_LIMIT",
+      "STILL_UNDECIDED_AT_SIX_TIMES_THE_LIMIT",
+      "LOSES_EXCHANGE_AT_EQUAL_FRONT"
+     ]
+    }
+   },
+   "seed": 101,
+   "runs": 20
+  },
+  "milestone_a:ENG:1939.9.3:GER": {
+   "recorded": {
+    "previous_soft_attack": {
+     "verdict": "PASS",
+     "battle_cells": 12,
+     "undecided_share": 1.0,
+     "win_rate": 0.0,
+     "opponent_win_rate": 0.0,
+     "exchange": 0.6466094499050566,
+     "exchange_attacking": 0.38975347354541473,
+     "exchange_defending": 0.9034654262646987,
+     "my_loss_fraction": 0.010734147359284239,
+     "enemy_loss_fraction": 0.02397613557168041
+    },
+    "infantry_9_1": {
+     "verdict": "FAIL",
+     "battle_cells": 12,
+     "undecided_share": 1.0,
+     "win_rate": 0.0,
+     "opponent_win_rate": 0.0,
+     "exchange": 0.4912188227750269,
+     "exchange_attacking": 0.2097170570412593,
+     "exchange_defending": 0.7727205885087943,
+     "my_loss_fraction": 0.009020746811778063,
+     "enemy_loss_fraction": 0.00841199813258637
+    },
+    "infantry_7_2": {
+     "verdict": "FAIL",
+     "battle_cells": 12,
+     "undecided_share": 1.0,
+     "win_rate": 0.0,
+     "opponent_win_rate": 0.0,
+     "exchange": 0.4999327480961408,
+     "exchange_attacking": 0.22469392716897393,
+     "exchange_defending": 0.7751715690233077,
+     "my_loss_fraction": 0.010138470655004343,
+     "enemy_loss_fraction": 0.009770713316773252
+    },
+    "historical_start_template": {
+     "verdict": "FAIL",
+     "battle_cells": 12,
+     "undecided_share": 1.0,
+     "win_rate": 0.0,
+     "opponent_win_rate": 0.0,
+     "exchange": 0.4816126690519107,
+     "exchange_attacking": 0.2074758075413622,
+     "exchange_defending": 0.7557495305624592,
+     "my_loss_fraction": 0.008377371970354546,
+     "enemy_loss_fraction": 0.007440443348100418
+    }
+   },
+   "forces": {
+    "recommended": {
+     "template_id": "division-159fcb3cff5373d8",
+     "divisions_fielded": 85,
+     "width": 20.0,
+     "organization": 46.667,
+     "hp": 176.2,
+     "soft_attack": 92.0,
+     "defense": 174.0,
+     "breakthrough": 33.0,
+     "manpower": 8000.0,
+     "ic_cost": 518.0,
+     "front_line_divisions": {
+      "plains": 3,
+      "forest": 3
+     },
+     "front_line_share_of_force": {
+      "plains": 0.0353,
+      "forest": 0.0353
+     }
+    },
+    "infantry_9_1": {
+     "template_id": "infantry_9_1",
+     "divisions_fielded": 63,
+     "width": 21.0,
+     "organization": 46.667,
+     "hp": 227.8,
+     "soft_attack": 97.0,
+     "defense": 238.2,
+     "breakthrough": 41.1,
+     "manpower": 10100.0,
+     "ic_cost": 701.0,
+     "front_line_divisions": {
+      "plains": 3,
+      "forest": 2
+     },
+     "front_line_share_of_force": {
+      "plains": 0.0476,
+      "forest": 0.0317
+     }
+    },
+    "infantry_7_2": {
+     "template_id": "infantry_7_2",
+     "divisions_fielded": 63,
+     "width": 20.0,
+     "organization": 41.818,
+     "hp": 180.2,
+     "soft_attack": 100.6,
+     "defense": 209.2,
+     "breakthrough": 39.0,
+     "manpower": 8800.0,
+     "ic_cost": 703.0,
+     "front_line_divisions": {
+      "plains": 3,
+      "forest": 3
+     },
+     "front_line_share_of_force": {
+      "plains": 0.0476,
+      "forest": 0.0476
+     }
+    },
+    "historical_start_template": {
+     "template_id": "Infantry Division",
+     "divisions_fielded": 65,
+     "width": 18.0,
+     "organization": 48.333,
+     "hp": 229.2,
+     "soft_attack": 74.1,
+     "defense": 239.2,
+     "breakthrough": 36.6,
+     "manpower": 10100.0,
+     "ic_cost": 677.0,
+     "front_line_divisions": {
+      "plains": 3,
+      "forest": 3
+     },
+     "front_line_share_of_force": {
+      "plains": 0.0462,
+      "forest": 0.0462
+     }
+    }
+   },
+   "failing": {
+    "infantry_9_1": {
+     "probes": {
+      "as_recorded": {
+       "undecided_share": 1.0,
+       "win": 0.0,
+       "opp_win": 0.0,
+       "exchange": 0.49143024593300727,
+       "my_loss_fraction": 0.009015233357815318,
+       "enemy_loss_fraction": 0.008414952548183455,
+       "exchange_attacking": 0.20970172600233833,
+       "exchange_defending": 0.7731587658636763,
+       "terrains": [
+        "plains",
+        "forest"
+       ],
+       "divisions": {
+        "plains": [
+         85,
+         63
+        ],
+        "forest": [
+         85,
+         63
+        ]
+       },
+       "reproduces_recorded_cells": true
+      },
+      "long_time_limit": {
+       "undecided_share": 1.0,
+       "win": 0.0,
+       "opp_win": 0.0,
+       "exchange": 0.5052305462048079,
+       "my_loss_fraction": 0.05002561594444814,
+       "enemy_loss_fraction": 0.05325068982817005,
+       "exchange_attacking": 0.2655035477357266,
+       "exchange_defending": 0.7449575446738892,
+       "terrains": [
+        "plains"
+       ],
+       "divisions": {
+        "plains": [
+         85,
+         63
+        ]
+       }
+      },
+      "equal_front": {
+       "undecided_share": 0.0,
+       "win": 0.5,
+       "opp_win": 0.5,
+       "exchange": 0.47907175202848284,
+       "my_loss_fraction": 0.11257988081725315,
+       "enemy_loss_fraction": 0.09090095478489904,
+       "exchange_attacking": 0.1840187109914399,
+       "exchange_defending": 0.7741247930655257,
+       "terrains": [
+        "plains",
+        "forest"
+       ],
+       "divisions": {
+        "plains": [
+         3,
+         3
+        ],
+        "forest": [
+         3,
+         2
+        ]
+       }
+      },
+      "ranking_setup": {
+       "undecided_share": 0.2375,
+       "win": 0.5,
+       "opp_win": 0.2625,
+       "exchange": 0.48354406839862774,
+       "my_loss_fraction": 0.08610175581725313,
+       "enemy_loss_fraction": 0.07502798507462688,
+       "exchange_attacking": 0.17974427532082887,
+       "exchange_defending": 0.7873438614764267,
+       "terrains": [
+        "plains",
+        "forest"
+       ],
+       "divisions": {
+        "plains": [
+         8,
+         6
+        ],
+        "forest": [
+         5,
+         4
+        ]
+       }
+      }
+     },
+     "causes": [
+      "DUEL_UNDECIDED_AT_TIME_LIMIT",
+      "STILL_UNDECIDED_AT_SIX_TIMES_THE_LIMIT",
+      "LOSES_EXCHANGE_AT_EQUAL_FRONT"
+     ]
+    },
+    "infantry_7_2": {
+     "probes": {
+      "as_recorded": {
+       "undecided_share": 1.0,
+       "win": 0.0,
+       "opp_win": 0.0,
+       "exchange": 0.4999454520989592,
+       "my_loss_fraction": 0.010136988382186022,
+       "enemy_loss_fraction": 0.009767645737540302,
+       "exchange_attacking": 0.2250024447154959,
+       "exchange_defending": 0.7748884594824225,
+       "terrains": [
+        "plains",
+        "forest"
+       ],
+       "divisions": {
+        "plains": [
+         85,
+         63
+        ],
+        "forest": [
+         85,
+         63
+        ]
+       },
+       "reproduces_recorded_cells": true
+      },
+      "long_time_limit": {
+       "undecided_share": 1.0,
+       "win": 0.0,
+       "opp_win": 0.0,
+       "exchange": 0.5075777194379703,
+       "my_loss_fraction": 0.057853568805501764,
+       "enemy_loss_fraction": 0.06154206965805188,
+       "exchange_attacking": 0.2768718613831741,
+       "exchange_defending": 0.7382835774927663,
+       "terrains": [
+        "plains"
+       ],
+       "divisions": {
+        "plains": [
+         85,
+         63
+        ]
+       }
+      },
+      "equal_front": {
+       "undecided_share": 0.0,
+       "win": 0.5,
+       "opp_win": 0.5,
+       "exchange": 0.4573090215577194,
+       "my_loss_fraction": 0.1154157207718502,
+       "enemy_loss_fraction": 0.09539844617092122,
+       "exchange_attacking": 0.14752094637839225,
+       "exchange_defending": 0.7670970967370465,
+       "terrains": [
+        "plains",
+        "forest"
+       ],
+       "divisions": {
+        "plains": [
+         3,
+         3
+        ],
+        "forest": [
+         3,
+         3
+        ]
+       }
+      },
+      "ranking_setup": {
+       "undecided_share": 0.21250000000000002,
+       "win": 0.4875,
+       "opp_win": 0.3,
+       "exchange": 0.5065945887043126,
+       "my_loss_fraction": 0.09494379611237233,
+       "enemy_loss_fraction": 0.09439317425083243,
+       "exchange_attacking": 0.19657264944582115,
+       "exchange_defending": 0.8166165279628042,
+       "terrains": [
+        "plains",
+        "forest"
+       ],
+       "divisions": {
+        "plains": [
+         8,
+         6
+        ],
+        "forest": [
+         8,
+         6
+        ]
+       }
+      }
+     },
+     "causes": [
+      "DUEL_UNDECIDED_AT_TIME_LIMIT",
+      "STILL_UNDECIDED_AT_SIX_TIMES_THE_LIMIT",
+      "LOSES_EXCHANGE_AT_EQUAL_FRONT",
+      "RANKING_SETUP_DISAGREES_WITH_DUEL"
+     ]
+    },
+    "historical_start_template": {
+     "probes": {
+      "as_recorded": {
+       "undecided_share": 1.0,
+       "win": 0.0,
+       "opp_win": 0.0,
+       "exchange": 0.48140182911632945,
+       "my_loss_fraction": 0.008376779395072448,
+       "enemy_loss_fraction": 0.007436473016512285,
+       "exchange_attacking": 0.2072117240303617,
+       "exchange_defending": 0.7555919342022972,
+       "terrains": [
+        "plains",
+        "forest"
+       ],
+       "divisions": {
+        "plains": [
+         85,
+         65
+        ],
+        "forest": [
+         85,
+         65
+        ]
+       },
+       "reproduces_recorded_cells": true
+      },
+      "long_time_limit": {
+       "undecided_share": 1.0,
+       "win": 0.0,
+       "opp_win": 0.0,
+       "exchange": 0.47895583169404465,
+       "my_loss_fraction": 0.04990205648661279,
+       "enemy_loss_fraction": 0.045269502617801015,
+       "exchange_attacking": 0.24776731044108358,
+       "exchange_defending": 0.7101443529470057,
+       "terrains": [
+        "plains"
+       ],
+       "divisions": {
+        "plains": [
+         85,
+         65
+        ]
+       }
+      },
+      "equal_front": {
+       "undecided_share": 0.0,
+       "win": 0.5,
+       "opp_win": 0.5,
+       "exchange": 0.47797445864203325,
+       "my_loss_fraction": 0.11167622020431331,
+       "enemy_loss_fraction": 0.09219339005235604,
+       "exchange_attacking": 0.17953358353477722,
+       "exchange_defending": 0.7764153337492892,
+       "terrains": [
+        "plains",
+        "forest"
+       ],
+       "divisions": {
+        "plains": [
+         3,
+         3
+        ],
+        "forest": [
+         3,
+         3
+        ]
+       }
+      },
+      "ranking_setup": {
+       "undecided_share": 0.6,
+       "win": 0.1,
+       "opp_win": 0.30000000000000004,
+       "exchange": 0.472725044707469,
+       "my_loss_fraction": 0.08279686233176588,
+       "enemy_loss_fraction": 0.07686332897033162,
+       "exchange_attacking": 0.17146290217845972,
+       "exchange_defending": 0.7739871872364783,
+       "terrains": [
+        "plains",
+        "forest"
+       ],
+       "divisions": {
+        "plains": [
+         7,
+         6
+        ],
+        "forest": [
+         7,
+         6
+        ]
+       }
+      }
+     },
+     "causes": [
+      "DUEL_UNDECIDED_AT_TIME_LIMIT",
+      "STILL_UNDECIDED_AT_SIX_TIMES_THE_LIMIT",
+      "LOSES_EXCHANGE_AT_EQUAL_FRONT"
+     ]
+    }
+   },
+   "seed": 101,
+   "runs": 20
+  }
+ },
+ "not_run": [],
+ "common_causes": [
+  "DUEL_UNDECIDED_AT_TIME_LIMIT"
+ ],
+ "other_causes_by_benchmark": {
+  "milestone_a:ROM:1939.9.1:SOV": [],
+  "milestone_a:ROM:1939.9.1:HUN": [],
+  "milestone_a:GER:1939.9.1:FRA": [
+   "LOSES_EXCHANGE_AT_EQUAL_FRONT",
+   "RANKING_SETUP_DISAGREES_WITH_DUEL",
+   "STILL_UNDECIDED_AT_SIX_TIMES_THE_LIMIT"
+  ],
+  "milestone_a:ENG:1939.9.3:GER": [
+   "LOSES_EXCHANGE_AT_EQUAL_FRONT",
+   "RANKING_SETUP_DISAGREES_WITH_DUEL",
+   "STILL_UNDECIDED_AT_SIX_TIMES_THE_LIMIT"
+  ]
+ },
+ "cause_definitions": {
+  "DUEL_UNDECIDED_AT_TIME_LIMIT": "at least 95% of the recorded duel battles end with neither side winning",
+  "STILL_UNDECIDED_AT_SIX_TIMES_THE_LIMIT": "the probe with six times the time limit is still at least 95% undecided",
+  "LOSES_EXCHANGE_AT_EQUAL_FRONT": "with one front line per side the mean exchange is below 0.5 (per-division quality)",
+  "RANKING_SETUP_DISAGREES_WITH_DUEL": "in the ranking's own setup (equal IC, depth-limited) the mean exchange is at least 0.5 although the recorded duel is below 0.5"
+ },
+ "long_time_limit_hours": 2016,
+ "remedy": "NOT_APPLIED (task M008c)"
+}

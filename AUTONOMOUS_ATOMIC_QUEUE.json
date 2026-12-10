@@ -4,7 +4,7 @@
  "branch": "autonomous-dev",
  "milestone": "v0.90",
  "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
- "cursor": 139,
+ "cursor": 140,
  "queue_rules": {
   "one_task_per_scheduled_invocation": false,
   "max_task_commits_per_invocation": 3,
@@ -1978,8 +1978,8 @@
   {
    "id": "M008b",
    "track": "approximation (milestone A)",
-   "title": "Milestone A fix across all four benchmarks: why the recommended force loses or only ties every baseline duel, and remedy the cause",
-   "objective": "After M006, M014b and M014d, all four Milestone A benchmarks are NOT_MET (tools/approx/readiness.json at 32546b8): ROM vs SOV and ROM vs HUN lose the historical_start_template duel on win rate (0.000 vs 0.013, exchange 0.506); GER vs FRA and ENG vs GER lose every baseline duel on exchange (infantry_9_1 0.489/0.491, infantry_7_2 0.500, historical_start_template 0.477/0.482), and every duel reports a mean win rate of 0.000 for the recommended force. Starting from the benchmark results as re-recorded by M014d, diagnose from the recorded battles of all four benchmarks: share of time-limit draws (a 0.000 win rate everywhere suggests most battles end undecided), width and frontage use, organisation/HP, force size versus per-division quality, and whether the combat ranking's objective (exchange-based) disagrees with the duel verdict; state which causes are common to all four and which are country-specific. Then remedy the identified common cause in the ranking or force construction (e.g. a ranking objective that also scores win probability, breakthrough and holding per directive section 7, or a duel-relevant force-level evaluation), re-run all four benchmarks (python -m tools.approx.milestone_a --plan <plan>, run in parts) with unchanged baselines, seeds and threshold, rebuild readiness.json (--rebuild-readiness) from the results whatever they are, and report every changed verdict.",
+   "title": "Milestone A diagnosis across all four benchmarks: why the recommended force loses or only ties every baseline duel",
+   "objective": "Diagnose from the recorded battles of all four Milestone A benchmarks: undecided share, width and frontage use, organisation/HP, force size versus per-division quality, and whether the ranking setup disagrees with the duel verdict; state which causes are common and which country-specific. No ranking, force construction, baseline, seed, threshold or verdict changes. The remedy and re-runs are task M008c.",
    "required_semantics": [
     "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
     "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
@@ -1991,8 +1991,37 @@
     "All four benchmark plans (milestone_a_plan.json, milestone_a_plan_rom_hun.json, milestone_a_plan_ger_fra.json, milestone_a_plan_eng_ger.json) are diagnosed and re-run; a remedy that improves one benchmark while worsening another is reported as such, never by omitting the worsened benchmark.",
     "If the four benchmarks cannot all be re-run within the worker's time limit, commit the diagnosis and the remedy with the benchmarks actually re-run, record the rest as NOT_RUN in readiness.json and split the remaining re-runs into a new task directly after this one (unchanged scope), as M014/M014b did."
    ],
-   "done_when": "Diagnosis report over the four benchmarks (machine-readable and markdown, common versus country-specific causes), remedy with its evidence, re-run benchmark results with a changed-verdict table and rebuilt readiness gate, README update, regressions (diagnosis counts re-derived from the recorded battles for at least two benchmarks; the gate stays failed while any duel fails) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
-   "planner_inserted": "planner alignment review 2026-12-09 (session_015GHZVyLouUWLax3RhvUEAD), supersedes M008; ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md sections 5 (Milestone A), 7, 8 and 15; readiness.json and milestone_a_result*.md at 32546b8 (M006, M014b)"
+   "done_when": "Diagnosis report over the four benchmarks (machine-readable and markdown, common versus country-specific causes), README update, regressions (diagnosis counts re-derived from the recorded battles for at least two benchmarks; the gate stays failed while any duel fails) committed with approx-tools CI passing; queue cursor advances by exactly one.",
+   "planner_inserted": "planner alignment review 2026-12-09 (session_015GHZVyLouUWLax3RhvUEAD), supersedes M008; ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md sections 5 (Milestone A), 7, 8 and 15; readiness.json and milestone_a_result*.md at 32546b8 (M006, M014b)",
+   "amended": {
+    "date": "2026-12-10",
+    "by": "worker session_015GHZW2PHpJAV7P5XcB2pmJ",
+    "reason": "Split by the worker on 2026-12-10 (session_015GHZW2PHpJAV7P5XcB2pmJ): the diagnosis is committed now; the remedy changes the flagship ranking and its pinned outputs and needs four benchmark re-runs (about 11 minutes each on a shared 2-core machine, readiness.json at 32546b8), which did not fit the rest of the run. Same total scope and done conditions; nothing weakened.",
+    "original": {
+     "title": "Milestone A fix across all four benchmarks: why the recommended force loses or only ties every baseline duel, and remedy the cause",
+     "objective": "After M006, M014b and M014d, all four Milestone A benchmarks are NOT_MET (tools/approx/readiness.json at 32546b8): ROM vs SOV and ROM vs HUN lose the historical_start_template duel on win rate (0.000 vs 0.013, exchange 0.506); GER vs FRA and ENG vs GER lose every baseline duel on exchange (infantry_9_1 0.489/0.491, infantry_7_2 0.500, historical_start_template 0.477/0.482), and every duel reports a mean win rate of 0.000 for the recommended force. Starting from the benchmark results as re-recorded by M014d, diagnose from the recorded battles of all four benchmarks: share of time-limit draws (a 0.000 win rate everywhere suggests most battles end undecided), width and frontage use, organisation/HP, force size versus per-division quality, and whether the combat ranking's objective (exchange-based) disagrees with the duel verdict; state which causes are common to all four and which are country-specific. Then remedy the identified common cause in the ranking or force construction (e.g. a ranking objective that also scores win probability, breakthrough and holding per directive section 7, or a duel-relevant force-level evaluation), re-run all four benchmarks (python -m tools.approx.milestone_a --plan <plan>, run in parts) with unchanged baselines, seeds and threshold, rebuild readiness.json (--rebuild-readiness) from the results whatever they are, and report every changed verdict.",
+     "done_when": "Diagnosis report over the four benchmarks (machine-readable and markdown, common versus country-specific causes), remedy with its evidence, re-run benchmark results with a changed-verdict table and rebuilt readiness gate, README update, regressions (diagnosis counts re-derived from the recorded battles for at least two benchmarks; the gate stays failed while any duel fails) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one."
+    }
+   }
+  },
+  {
+   "id": "M008c",
+   "track": "approximation (milestone A)",
+   "title": "Milestone A remedy: act on the M008b diagnosis and re-run all four benchmarks",
+   "objective": "Using tools/approx/milestone_a_diagnosis.{json,md}: every failing duel is 100% undecided with the whole force in one battle, and the probes show how the recommendation fares with one front line per side and in the ranking's own setup. Remedy the identified common cause in the ranking or force construction (e.g. a ranking objective that also scores per-division exchange at a full front line, win probability, breakthrough and holding per directive section 7), re-run all four benchmarks (python -m tools.approx.milestone_a --plan <plan>, run in parts) with unchanged baselines, seeds, runs, time limit and threshold, rebuild readiness.json (--rebuild-readiness) from the results whatever they are, and report every changed verdict. The committed diagnosis describes the pre-remedy records: regenerate it (python -m tools.approx.milestone_a_diagnosis) or keep a copy of those records before re-recording, since its regressions compare it with the result files.",
+   "required_semantics": [
+    "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+    "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+    "Country-general: no country-specific hard-coding; no gameplay captures.",
+    "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+    "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+    "The duel threshold (every held-out seed exchange >= 0.5 and win rate >= the opponent's) and the baselines are unchanged; a remedy that passes only by changing seeds, runs, terrains or baselines is not a remedy.",
+    "If no remedy is supported by the diagnosis, commit the diagnosis and the measured alternatives, leave Milestone A NOT_MET and say so.",
+    "All four benchmark plans (milestone_a_plan.json, milestone_a_plan_rom_hun.json, milestone_a_plan_ger_fra.json, milestone_a_plan_eng_ger.json) are diagnosed and re-run; a remedy that improves one benchmark while worsening another is reported as such, never by omitting the worsened benchmark.",
+    "If the four benchmarks cannot all be re-run within the worker's time limit, commit the diagnosis and the remedy with the benchmarks actually re-run, record the rest as NOT_RUN in readiness.json and split the remaining re-runs into a new task directly after this one (unchanged scope), as M014/M014b did."
+   ],
+   "done_when": "Remedy with its evidence, re-run benchmark results with a changed-verdict table and rebuilt readiness gate, README update and regressions committed with approx-tools CI passing; if no remedy is supported, the measured alternatives are committed and Milestone A stays NOT_MET; queue cursor advances by exactly one.",
+   "worker_inserted": "split from M008b 2026-12-10 (session_015GHZW2PHpJAV7P5XcB2pmJ); AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' (task amendment with recorded justification)"
   },
   {
    "id": "E001",
@@ -2486,6 +2515,13 @@
    "by": "planner (Opus) session_015GHZVyLouUWLax3RhvUEAD",
    "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' planner alignment review (supersede); OWNER_DIRECTIVE_2026-12-07.md sections 3, 5, 8 and 15",
    "summary": "Alignment review of tasks[135..144] (M014d, A025, M007, A026, M008, E001, A027, R013, A028, M010). M008 SUPERSEDED by new task M008b at the same index 139: M008 targeted only the M004 ROM vs SOV record, but at 32546b8 all four Milestone A benchmarks are NOT_MET, with GER vs FRA and ENG vs GER losing every baseline duel on exchange; M008b keeps M008's diagnosis items, semantics, duel threshold and baselines and covers all four benchmarks after M014d re-records them. Superseded M008 entry moved to just before the final refill task A013 (beside R011). No other task moved, changed or deferred; cursor unchanged at 135 (M014d).",
+   "unnamed_tasks_kept": []
+  },
+  {
+   "date": "2026-12-10",
+   "by": "worker session_015GHZW2PHpJAV7P5XcB2pmJ",
+   "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' (Worker: task amendment with recorded justification)",
+   "summary": "M008b amended to the diagnosis; remedy and four benchmark re-runs split into new task M008c inserted at index 140 (directly after M008b). Nothing deleted, deferred or weakened. Cursor 139 -> 140 (now M008c).",
    "unnamed_tasks_kept": []
   }
  ]

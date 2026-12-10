@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-10T06:05:58Z",
+  "run_finished_at": "2026-12-10T06:27:42Z",
+  "starting_commit": "b8744286dc508b5baa9a0e0bb6461f2690eced6b",
+  "precommit_head": "184e9fc23e980c1a4ded12c511d515d878f37a3c",
+  "topic": "M008b: Milestone A diagnosis across all four benchmarks (remedy split into M008c)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "runs/20261210T062700Z_m008b_milestone_a_diagnosis.json",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "tools/approx/README.md",
+    "tools/approx/milestone_a_diagnosis.py",
+    "tools/approx/milestone_a_diagnosis.json",
+    "tools/approx/milestone_a_diagnosis.md",
+    "tools/approx/tests/test_milestone_a_diagnosis.py"
+  ],
+  "tests": [
+    {
+      "name": "pytest test_milestone_a_diagnosis.py, test_milestone_a.py, test_ci_workflow.py (41 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "python -m tools.approx.milestone_a_diagnosis over all four benchmarks in two processes, merged; all 8 failing-duel as-recorded probes reproduce the recorded cells",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "exact-SHA CI of this commit",
+      "status": "NOT_RUN",
+      "environment": "pending at receipt time"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "184e9fc23e980c1a4ded12c511d515d878f37a3c",
+    "status": "PASS",
+    "details": "repository validation and source-contract v2 regression success on 184e9fc; approximation tools not applicable to it"
+  },
+  "evidence_used": [
+    "committed per-battle cells of the four milestone_a_result*.json files",
+    "certified Land Designer and Land Combat Simulator, unmodified, on the pinned game files"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Check this commit's exact-SHA CI (approximation tools); then M008c (tasks[140]), the remedy and four benchmark re-runs.",
+  "notes": "Findings: common to all four benchmarks, 99-100% of recorded duel battles are undecided at 336 h (three divisions fit the plains front line, 1.8-10.7% of each force). ROM vs SOV/HUN: mean exchange 0.506, fails only on win rate (opponent 0.008-0.013 against 0.000). GER vs FRA and ENG vs GER: the recommended 7 infantry + 2 artillery brigade template also loses the exchange with one front line per side (0.457-0.485) and stays undecided at six times the limit; against infantry_7_2 the ranking's own setup says 0.507 where the duel says 0.500. No ranking, force, baseline, seed, threshold or verdict changed; Milestone A stays NOT_MET. Task amendment: remedy and re-runs split into M008c (reason recorded in the queue). Capability improved: the cause of the NOT_MET verdicts is measured and reproducible. Limitation reduced: unknown failure cause. Flagship advisor benefit: none yet. Benchmark results changed: none. Infrastructure dependency: M008c's remedy needs this diagnosis. Main deficiencies remaining: Milestone A NOT_MET on all four benchmarks; one-seed probes."
+}

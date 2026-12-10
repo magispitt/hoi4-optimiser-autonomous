@@ -1492,3 +1492,18 @@ The four Milestone A benchmarks were re-run (`python -m tools.approx.milestone_a
 Runtimes are wall times with two benchmarks sharing two cores, not comparable to the earlier single-process timings.
 
 **Why nothing moved (stated, not hidden).** `milestone_a.run` builds the enemy opponents with `assume=techs`, i.e. it asserts the player's declared start technologies onto the enemy before the enemy's own read, so the enemy's technologies were already a superset of the player's and the top templates by `soft_attack_per_ic` did not change when the enemy's own read grew. That assertion is a pre-existing benchmark choice; it is **not** changed here (it makes the enemy at least as advanced as the player by construction, which is a deficiency for tag pairs where the enemy is behind and belongs to the Milestone A fix, task M008b). The 8 recorded NOT_MET duel failures stand. The enemy side of `vs_enemy`, `vs_domains` (`production_table.date_technologies`), `division_matchup`, `naval_matchup` and `land_stat_check` still reads undeclared; none is used by the Milestone A benchmark or by `force_for_date` with `--enemy` (only by the separate `--vs-enemy` search and the standalone matchup tools), and their wiring is left for a later task. PLANNING_APPROXIMATION; never exactness evidence.
+
+## Milestone A diagnosis (`milestone_a_diagnosis.py`, M008b)
+
+```
+python -m tools.approx.milestone_a_diagnosis            # all four benchmarks; writes milestone_a_diagnosis.json
+python -m tools.approx.milestone_a_diagnosis --merge milestone_a_diagnosis.json --markdown milestone_a_diagnosis.md
+```
+
+Reads the recorded duel battles of every `milestone_a_result*.json`, evaluates the recommended and baseline templates
+with the certified designer, and re-fights each failing duel on the first held-out seed: as recorded (which must
+reproduce the recorded cells), with six times the time limit (first terrain only), with one front line per side, and in
+the ranking's own setup. PLANNING_APPROXIMATION; the probes are counterfactuals, not benchmark results. It changes no
+ranking, baseline, seed, threshold or verdict, so Milestone A stays NOT_MET; the remedy is task M008c. The committed
+findings are in `milestone_a_diagnosis.md`. **Limits:** one seed per probe, the same one-battle setup as the benchmark,
+and no test of what a changed ranking would recommend.
