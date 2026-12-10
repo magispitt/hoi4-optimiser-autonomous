@@ -1,0 +1,54 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-10T22:05:31Z",
+ "run_finished_at": "2026-12-10T22:20:50Z",
+ "starting_commit": "c1696827384053365be73f4f3dffe1e4bef3cf35",
+ "precommit_head": "c1696827384053365be73f4f3dffe1e4bef3cf35",
+ "topic": "CI repair after M008f: register milestone_a_bounds in the approximation front door",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "runs/20261210T222050Z_ci_repair_m008f.json",
+  "tools/approx/__main__.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_front_door (70 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_milestone_a_feasibility, test_ci_workflow (21 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_generalization_smoke committed-summary regeneration (1 passed; byte-equal in 550 s against the unchanged 900 s limit)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "full approximation suite, smoke jobs, acceptance jobs and exact-SHA CI of this commit",
+   "status": "NOT_RUN",
+   "environment": "pending at receipt time"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "c1696827384053365be73f4f3dffe1e4bef3cf35",
+  "status": "FAIL",
+  "details": "HOI4 approximation tools run 48644624094: shard 10 failed test_front_door (milestone_a_bounds has a command line but was not listed in TOOLS); shard 12 failed only the generalization-smoke time limit (1019 s > 900 s); aggregate failed. HOI4 repository validation success."
+ },
+ "evidence_used": [
+  "job logs of run 48644624094",
+  "shard job log of passing run 48619744810 (same smoke test: 594.5 s)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, watching the shard holding test_generalization_smoke; repair first if red. Then M018 (tasks[144]); cursor not advanced.",
+ "notes": "One atomic CI repair; cursor stays 144. No recommendation, benchmark, threshold or time limit changed. Smoke timeout: not fixed by this commit. Judged to be runner speed, not a code change: M008f did not touch the smoke's code path, and all three timed tests in that file were 1.7-1.9x slower than in passing run 48619744810 (594/49/28 s against 1019/87/52 s); this is an inference, not a measurement of the runner. If a later run exceeds the limit again, reduce the smoke's runtime rather than raise the limit. Capability: the new M008f tool is reachable through python -m tools.approx. Flagship advisor and benchmarks unaffected. Main deficiencies remaining: three Milestone A duels fail; approximation CI takes about 50 minutes, longer than the 25-minute chain wait."
+}
