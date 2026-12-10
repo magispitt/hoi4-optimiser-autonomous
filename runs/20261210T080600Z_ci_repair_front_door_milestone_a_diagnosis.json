@@ -1,0 +1,52 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-10T08:05:34Z",
+  "run_finished_at": "2026-12-10T08:06:42Z",
+  "starting_commit": "c4e1aded882d1b58bb4b1ec5a2f5fe9b90d55017",
+  "precommit_head": "c4e1aded882d1b58bb4b1ec5a2f5fe9b90d55017",
+  "topic": "CI repair after M008b: register milestone_a_diagnosis in the python -m tools.approx front door",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "runs/20261210T080600Z_ci_repair_front_door_milestone_a_diagnosis.json",
+    "tools/approx/__main__.py"
+  ],
+  "tests": [
+    {
+      "name": "pytest tools/approx/tests/test_front_door.py tools/approx/tests/test_milestone_a_diagnosis.py (75 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "remaining approximation suite and acceptance jobs",
+      "status": "NOT_RUN",
+      "environment": "left to exact-SHA CI"
+    },
+    {
+      "name": "exact-SHA CI of this commit",
+      "status": "NOT_RUN",
+      "environment": "pending at receipt time"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "c4e1aded882d1b58bb4b1ec5a2f5fe9b90d55017",
+    "status": "FAIL",
+    "details": "HOI4 approximation tools run 48487535363: tests (shard 8 of 14) 1 failed, 130 passed (test_tool_list_equals_modules_with_a_command_line) and the aggregate approx-tools job; every other job and repository validation success"
+  },
+  "evidence_used": [
+    "CI job 148950058195 log"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "M008c (tasks[140]) after this commit's exact-SHA CI is green.",
+  "regression_change": "none; the test was correct and is unchanged",
+  "receipt_summary": {
+    "capability_improved": "milestone_a_diagnosis is now listed and runnable through python -m tools.approx",
+    "limitation_reduced": "approximation-tools CI no longer fails on the unregistered M008b module",
+    "evidence": "the failing test passes locally",
+    "flagship_advisor_benefits": false,
+    "benchmark_results_changed": false,
+    "main_deficiencies_remaining": "Milestone A NOT_MET on all four benchmarks (M008c, not started)",
+    "infrastructure_dependency": "M008c needs a green starting HEAD"
+  }
+}
