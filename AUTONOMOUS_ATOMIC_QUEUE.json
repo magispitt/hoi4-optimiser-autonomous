@@ -4,7 +4,7 @@
  "branch": "autonomous-dev",
  "milestone": "v0.90",
  "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
- "cursor": 141,
+ "cursor": 142,
  "queue_rules": {
   "one_task_per_scheduled_invocation": false,
   "max_task_commits_per_invocation": 3,
@@ -2027,7 +2027,7 @@
    "id": "M008d",
    "track": "approximation (milestone A)",
    "title": "Milestone A remedy 2: is any legal generated template able to pass the failing duels, and why does the ranking not pick it",
-   "objective": "M008c measured three ranking setups (tools/approx/milestone_a_remedy_probe.json): none passes the 8 failing duels, and for ROM and ENG all three pick the same template, so the ranking setup is not the lever. Next, as a feasibility diagnosis, screen the whole generated infantry pool of each benchmark against its failing baselines in the recorded duel setup (expected-value screen, then stochastic held-out seeds for the best): if no pooled template passes, measure which generator bound (width, support companies, division_limit, unit list) excludes passing designs; if one passes, measure why screening or the enemy-estimate opponent set ranks it below the recommendation. Remedy only in a country-general way that does not rank against the benchmark baselines themselves (that would contaminate the acceptance comparison); then re-run the affected benchmarks with unchanged baselines, seeds, runs and threshold and rebuild readiness.json.",
+   "objective": "Diagnosis only: screen every infantry composition at the recorded width with up to two support companies against the failing baselines, confirm the best on held-out seeds, and report for all four benchmarks whether a legal template passes and whether the advisor's pool holds it. Remaining bounds and any remedy: M008e.",
    "required_semantics": [
     "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
     "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
@@ -2038,7 +2038,32 @@
     "If no remedy is supported by the diagnosis, commit the diagnosis and the measured alternatives, leave Milestone A NOT_MET and say so."
    ],
    "done_when": "Committed feasibility report for all four benchmarks (NOT_RUN recorded for any not screened), and either a remedy with re-run results and a changed-verdict table or a statement that none is supported with Milestone A left NOT_MET; regressions committed with approx-tools CI passing; queue cursor advances by exactly one.",
-   "worker_inserted": "follow-up to M008c 2026-12-10 (session_015GHZVwuHDWW99iTp2rBYZA); AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07'"
+   "worker_inserted": "follow-up to M008c 2026-12-10 (session_015GHZVwuHDWW99iTp2rBYZA); AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07'",
+   "amended": {
+    "original": {
+     "objective": "M008c measured three ranking setups (tools/approx/milestone_a_remedy_probe.json): none passes the 8 failing duels, and for ROM and ENG all three pick the same template, so the ranking setup is not the lever. Next, as a feasibility diagnosis, screen the whole generated infantry pool of each benchmark against its failing baselines in the recorded duel setup (expected-value screen, then stochastic held-out seeds for the best): if no pooled template passes, measure which generator bound (width, support companies, division_limit, unit list) excludes passing designs; if one passes, measure why screening or the enemy-estimate opponent set ranks it below the recommendation. Remedy only in a country-general way that does not rank against the benchmark baselines themselves (that would contaminate the acceptance comparison); then re-run the affected benchmarks with unchanged baselines, seeds, runs and threshold and rebuild readiness.json."
+    },
+    "date": "2026-12-10",
+    "by": "worker session_015GHZVxv5NMmrSNyF7UuLeG",
+    "reason": "For ROM and GER no screened template passed, and which further generator bound (width other than 20, three or more supports, other line units) excludes passing designs could not be measured within the run. That measurement and the remedy trial move to M008e. No threshold, seed, baseline or acceptance test changes."
+   }
+  },
+  {
+   "id": "M008e",
+   "track": "approximation (milestone A)",
+   "title": "Milestone A remedy 3: remove the generator truncation that hides passing infantry designs",
+   "objective": "M008d (tools/approx/milestone_a_feasibility.json) found legal templates passing every ENG duel (7 infantry + 2 artillery with support artillery) that the advisor never generates: division_limit 60 stops its generator. Make the advisor's infantry candidate pool complete over line compositions inside its declared width and support bounds, country-general (the full DivisionConstrainedGenerator was too slow without a limit in M008d: enumerate compositions directly or raise limits per sub-pool), then measure what the unchanged equal-IC ranking picks on all four benchmarks and re-run those whose pick changes. For ROM and GER, where nothing screened passes, measure the unscreened bounds (combat width window, three or more support companies) before concluding.",
+   "required_semantics": [
+    "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+    "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+    "Country-general: no country-specific hard-coding; no gameplay captures.",
+    "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+    "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+    "The duel threshold (every held-out seed exchange >= 0.5 and win rate >= the opponent's) and the baselines are unchanged; a remedy that passes only by changing seeds, runs, terrains or baselines is not a remedy.",
+    "If no remedy is supported by the diagnosis, commit the diagnosis and the measured alternatives, leave Milestone A NOT_MET and say so."
+   ],
+   "done_when": "Complete-pool change (or a measured statement that it does not change any pick) with regressions, re-run results and a changed-verdict table, readiness.json rebuilt from committed results, and approx-tools CI passing; Milestone A stays NOT_MET unless every duel passes; queue cursor advances by exactly one.",
+   "worker_inserted": "follow-up to M008d 2026-12-10 (session_015GHZVxv5NMmrSNyF7UuLeG); AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07'"
   },
   {
    "id": "E001",

@@ -1,0 +1,55 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-10T12:05:48Z",
+ "run_finished_at": "2026-12-10T12:46:18Z",
+ "starting_commit": "705974ebb698b12e4b458c19f40512a624208726",
+ "precommit_head": "705974ebb698b12e4b458c19f40512a624208726",
+ "topic": "M008d: feasibility screen of legal infantry templates against the failing Milestone A duels (follow-up M008e)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "runs/20261210T124618Z_m008d_milestone_a_feasibility.json",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "tools/approx/README.md",
+  "tools/approx/__main__.py",
+  "tools/approx/milestone_a_feasibility.py",
+  "tools/approx/milestone_a_feasibility.json",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_milestone_a_feasibility.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_milestone_a_feasibility.py, test_front_door.py, test_ci_workflow.py, test_milestone_a.py (106 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "milestone_a_feasibility screen and confirmations (ROM HUN reuses the identical ROM SOV duel setup)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "full approximation test suite and exact-SHA CI of this commit",
+   "status": "NOT_RUN",
+   "environment": "pending at receipt time"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "705974ebb698b12e4b458c19f40512a624208726",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools success; source-contract workflow not applicable"
+ },
+ "evidence_used": [
+  "committed milestone_a_result*.json",
+  "certified Land Designer and Land Combat Simulator, unmodified, on the pinned game files"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI; then M008e (tasks[142]).",
+ "notes": "Result: ENG vs GER has confirmed legal templates passing every duel (7 infantry + 2 artillery with support artillery; margin thin, 0.507 vs start template); the advisor never generates them because its generator stops at division_limit 60. GER vs FRA and ROM (both): no screened template passes; closest failure is the start template (GER mean exchange 0.498; ROM 7/2 forms win rate, 10 infantry exchange 0.465). Screen: width 20, up to two support companies, expected-value engine with fielded divisions approximated by equal total equipment IC; best two survivors per support class confirmed. Other widths, 3+ supports and other line units NOT screened. No remedy applied; ranking, advisor bounds, results, baselines, seeds, thresholds, verdicts and readiness.json unchanged; Milestone A stays NOT_MET. Task amendment: M008d objective narrowed to diagnosis (original kept under amended.original) because the remaining bound measurement for ROM and GER and the remedy trial did not fit; both moved to inserted M008e. Capability improved: none for users yet. Limitation reduced: ENG's failure is shown to come from candidate truncation. Flagship advisor benefit: none yet. Benchmark results changed: none. Main deficiencies remaining: Milestone A NOT_MET on all four benchmarks."
+}

@@ -1531,3 +1531,26 @@ and Milestone A stays NOT_MET (8 failing duels). This also retires the diagnosis
 ranking setup is the lever. Whether any generated template can pass these duels is task M008d. PLANNING_APPROXIMATION;
 never exactness evidence.
 
+
+## Milestone A feasibility screen (`milestone_a_feasibility.py`, M008d)
+
+```
+python -m tools.approx.milestone_a_feasibility --benchmark ID ... --out PART.json
+python -m tools.approx.milestone_a_feasibility --merge PART.json ...   # writes milestone_a_feasibility.json
+```
+
+Builds every infantry-line composition at combat width 20 with up to two of the advisor's support companies, screens each
+against the recorded failing baselines (expected-value engine, fielded divisions approximated by equal total equipment
+IC), then confirms the best two survivors per support class with the recorded production search, seeds and runs.
+
+| Benchmark | Confirmed template that passes every duel | Closest failure |
+|---|---|---|
+| ENG vs GER | yes: 7 infantry + 2 artillery with support artillery (also +recon, +engineer) | - |
+| GER vs FRA | none | start template: mean exchange 0.498 < 0.5 |
+| ROM vs SOV / HUN | none | start template (7/2 forms: win rate below the opponent's; 10 infantry: exchange 0.465) |
+
+For ENG the passing templates are not in the advisor's pool: its generator stopped at `division_limit` 60. So at least one
+benchmark's failure comes from search truncation, not from the ranking setup. Its margin against the start template is thin
+(mean exchange 0.507). **Not a remedy:** no advisor bound, ranking, result or verdict is changed, and Milestone A stays
+NOT_MET. **Limits:** the screen is a heuristic (rejected templates were not fought stochastically); width other than 20,
+three or more supports and non-infantry line units are NOT screened, so "none" is not a proof that none exists.
