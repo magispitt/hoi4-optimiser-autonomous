@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-10T04:05:25Z",
+  "run_finished_at": "2026-12-10T04:17:49Z",
+  "starting_commit": "23890c4a9caadbcee35b56ab4b7f24b28be987d0",
+  "precommit_head": "23890c4a9caadbcee35b56ab4b7f24b28be987d0",
+  "topic": "CI repair: abort a hung acceptance check inside the job limit with a Python traceback (acceptance-tank GER 1936.6.1 was cancelled at 45 minutes)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "runs/20261210T041700Z_ci_repair_acceptance_hang_traceback.json",
+    ".github/workflows/approx-tools.yml",
+    "tools/approx/tests/test_ci_workflow.py"
+  ],
+  "tests": [
+    {
+      "name": "acceptance --tool tank_designs --tag GER --date 1936.6.1 --declared-start --check on the unchanged starting HEAD, PYTHONHASHSEED 1 and 2 in parallel: both exit 0 within about 8 minutes (verdict FAIL, equal to the committed record)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "pytest test_ci_workflow.py and test_acceptance.py::test_workflow_runs_every_scenario (13 passed); workflow YAML parses; timeout --signal=ABRT with PYTHONFAULTHANDLER=1 on a spinning script prints the traceback and exits 124",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "exact-SHA CI of this commit",
+      "status": "NOT_RUN",
+      "environment": "pending at receipt time"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "23890c4a9caadbcee35b56ab4b7f24b28be987d0",
+    "status": "FAIL",
+    "details": "HOI4 approximation tools run 48453985769: acceptance-tank (GER 1936.6.1) cancelled at the 45-minute limit inside the check step with no output; the same job took about 9 minutes in runs 48437911869, 48424120736 and 48351801695; every other test, smoke and acceptance job succeeded; repository validation success"
+  },
+  "evidence_used": [
+    "CI job log and step timings of run 48453985769",
+    "job durations of earlier runs",
+    "local reproduction attempt"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Check this commit's exact-SHA CI; if PASS, A026 (tasks[138]). If an acceptance job exits 124, fix the hang at the location in its traceback.",
+  "notes": "Cause of the hang is UNRESOLVED: not reproduced locally, so this repair does not claim to prevent it; it makes a recurrence diagnosable and still fail. No check, verdict, record, threshold, seed or scenario changed. Capability improved: none (CI repair). Flagship advisor benefit: none. Benchmark results changed: none. Infrastructure dependency: CI must be green before queued tasks can start. Main deficiencies remaining: Milestone A NOT_MET on all four benchmarks (M008b)."
+}

@@ -156,3 +156,12 @@ def test_aggregate_job_requires_all_jobs_and_no_step_is_conditional():
     for smoke_job in ("smoke", "smoke-b", "smoke-c"):
         assert f'needs.{smoke_job}.result }}}}" = "success"' in final
     assert len(re.findall(r"^\s+(?:- )?if:", WORKFLOW, re.M)) == 1
+
+
+def test_acceptance_checks_dump_a_traceback_before_the_job_limit():
+    """A hung acceptance check is aborted inside the 45-minute job limit with its Python traceback, and still fails."""
+    for name in ("acceptance", "acceptance-tank", "acceptance-air", "acceptance-ship"):
+        body = job(name)
+        assert "timeout-minutes: 45\n" in body, name
+        assert 'PYTHONFAULTHANDLER: "1"' in body, name
+        assert "run: timeout --signal=ABRT 38m python -m tools.approx.acceptance --tool " in body, name
