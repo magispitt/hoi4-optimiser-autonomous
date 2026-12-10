@@ -97,18 +97,20 @@ def test_border_terrain_leaves_the_recommendation_where_it_does_not_matter(zf):
 # ---- enemy estimate: the X066 AI-files templates are the opponent set ---------------------------------------------------
 
 def test_ai_files_estimate_is_the_opponent_set_and_moves_the_ranking_but_not_the_top_here(zf):
-    """ROM vs SOV: the X066 templates replace the enemy_force opponents, scores and the runner-up change, and the
+    """ROM vs SOV: the X066 templates replace the enemy_force opponents, scores and the ranking order change, and the
     top template is stable (measured; no enemy tried at this date flips the top, a documented remaining deficiency)."""
     est = ffd.ai_enemy_opponents(zf, "SOV", DATE, {"division_roles": ["infantry"]}, [], [], None)
     assert isinstance(est, dc.PrebuiltEstimate) and str(est) == "SOV"
     assert est.info["source"].startswith("X066 ai-files estimate: SOV") and len(est.opponents) == 2
-    base, binfo = _top(zf, "ROM", "SOV")
-    ai, ainfo = _top(zf, "ROM", est)
+    base, binfo = _top(zf, "ROM", "SOV", n=6)
+    ai, ainfo = _top(zf, "ROM", est, n=6)
     assert binfo["opponents"]["source"].startswith("enemy_force estimate: SOV")
     assert ainfo["opponents"]["source"] == est.info["source"]
     assert ainfo["opponents"]["templates"] == ["infantry_SOV.infantry_early_SOV", "infantry_SOV.infantry_mid_SOV"]
     assert ai[0]["template_id"] == base[0]["template_id"]  # stability: same first template
-    assert ai[1]["template_id"] != base[1]["template_id"]  # the estimate changes the ranking
+    # the estimate changes the ranking order. M008e's complete pool left the first two places equal under both
+    # opponent sets (they differed before), so the whole ranked list is compared, not the runner-up alone.
+    assert [t["template_id"] for t in ai] != [t["template_id"] for t in base]
     assert ai[0]["combat"]["score"] != pytest.approx(base[0]["combat"]["score"])
 
 
@@ -150,10 +152,11 @@ def test_border_flag_feeds_the_combat_and_changes_the_template_and_production_sp
     assert "terrain_weights" not in _land_info(plain) and "border" not in plain
     top = lambda r: r["land"]["division_templates"]["infantry"]["templates"][0]["template_id"]  # noqa: E731
     assert top(border) != top(plain)
-    # production candidates are the equipment of the top template, so the searched split follows the template
+    # production candidates are the equipment of the top template, so the searched split follows the template. Since
+    # M008e both top templates use infantry equipment and artillery, so the equipment names no longer differ; the
+    # shares below still must.
     cand = lambda r: r["production"]["candidates"]["value"]  # noqa: E731
     assert cand(border)["template_id"] == top(border) and cand(plain)["template_id"] == top(plain)
-    assert cand(border)["candidates"] != cand(plain)["candidates"]
     split = lambda r: {ln["equipment"]: ln["share"]["value"] for ln in r["production"]["lines"]  # noqa: E731
                        if ln["kind"] == "military"}
     assert split(border) != split(plain)

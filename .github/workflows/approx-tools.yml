@@ -19,13 +19,13 @@ permissions:
 # `approx-tools` job passes only when all of them succeeded.
 jobs:
   tests:
-    name: tests (shard ${{ matrix.shard }} of 14)
+    name: tests (shard ${{ matrix.shard }} of 18)
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -43,7 +43,7 @@ jobs:
           key: hoi4-approx-parse-${{ hashFiles('baseline/v089/project/HOI4 basic information.zip', 'tools/approx/**/*.py') }}
       - name: Run approximation-tool regressions against pinned game files
         run: |
-          files="$(python tools/approx/tests/ci_shard.py --shard ${{ matrix.shard }} --of 14)"
+          files="$(python tools/approx/tests/ci_shard.py --shard ${{ matrix.shard }} --of 18)"
           test -n "$files"
           echo "$files"
           python -m pytest -q --durations=10 $files

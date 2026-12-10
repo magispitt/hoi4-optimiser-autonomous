@@ -1,0 +1,64 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-10T16:05:44Z",
+ "run_finished_at": "2026-12-10T16:46:46Z",
+ "starting_commit": "6c2a224fca6857dc0d6915ba6c0e8702d184c49c",
+ "precommit_head": "6c2a224fca6857dc0d6915ba6c0e8702d184c49c",
+ "topic": "CI repair after M008e: acceptance records, two border/enemy expectations, CI shard count",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "runs/20261210T164646Z_ci_repair_m008e_pool_followup.json",
+  ".github/workflows/approx-tools.yml",
+  "AUTOMATION_PROVIDER.md",
+  "tools/approx/acceptance_results.json",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_border_enemy_combat.py",
+  "tools/approx/tests/test_ci_workflow.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_border_enemy_combat (8 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_acceptance, test_front_door, test_ci_workflow (116 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_tech_at_date, test_division_eval, test_land_stat_check, test_start_stockpile, test_enemy_oob_check (43 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "acceptance division_designs and land_force_design, GER and ENG 1939.9.1+research, regenerated with --out then --merge (all PASS)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "remaining approximation test files, including the rest of former shard 12 (ai_enemy, air_designs, air_naval_combat, generalization_smoke, tank_designs; one run with ai_enemy stopped at a 300 s local timeout), and exact-SHA CI of this commit",
+   "status": "NOT_RUN",
+   "environment": "pending at receipt time"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "6c2a224fca6857dc0d6915ba6c0e8702d184c49c",
+  "status": "FAIL",
+  "details": "HOI4 approximation tools run 48571490744: shard 11 failed 2 tests, shard 12 cancelled at 45 minutes, four +research acceptance jobs disagreed with the record, aggregate job failed. HOI4 repository validation success."
+ },
+ "evidence_used": [
+  "job logs of run 48571490744",
+  "certified Land Designer and Land Combat Simulator, unmodified, on the pinned game files"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI; repair again first if red (watch former shard 12 tests, never completed on the complete pool, and smoke-b, which took about 40 of 45 minutes). Then M008f (tasks[143]); cursor not advanced.",
+ "notes": "One atomic CI repair; cursor stays 143. Capability: no recommendation code changed; this records the M008e recommendations. Acceptance records for the four +research scenarios now name the infantry template M008e recommends (GER c674764344585184 -> bb83c2b59f8dc7ee, ENG c674764344585184 -> 634ff2703d63a4b9); verdicts stay PASS against unchanged baselines, seeds, runs and thresholds, matching what CI computed. Regression expectations updated, not thresholds: (1) ROM vs SOV: the AI-files estimate no longer changes the runner-up under the complete pool, so the test now compares the whole six-place ranking order (it still differs); top stability and score change assertions unchanged. (2) ITA vs FRA --border: both top templates now use infantry equipment and artillery, so the equipment-name inequality was removed; template change and production-share change assertions remain (measured shares artillery 0.375 plain, 0.362 border). The first is a less specific assertion than before about which place changes. CI: shards 14 -> 18 (provider note and workflow pin updated). Main deficiencies remaining: three Milestone A duels fail; the complete pool has made CI much slower."
+}
