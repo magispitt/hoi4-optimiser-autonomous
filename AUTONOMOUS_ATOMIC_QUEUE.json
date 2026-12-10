@@ -4,7 +4,7 @@
   "branch": "autonomous-dev",
   "milestone": "v0.90",
   "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
-  "cursor": 143,
+  "cursor": 144,
   "queue_rules": {
     "one_task_per_scheduled_invocation": false,
     "max_task_commits_per_invocation": 3,
@@ -2103,6 +2103,23 @@
       ],
       "done_when": "Data file, benchmark wiring, re-recorded benchmark results and readiness.json committed with approx-tools CI passing. Regressions show: every community template appears in each benchmark either as an evaluated baseline or under excluded_baselines with a cause; the source URL and SPECULATIVE label appear in the benchmark JSON and markdown. Milestone A status reflects the new baselines (a failure against them is an acceptable outcome, recorded with its cause). Queue cursor advances by one.",
       "owner_inserted": "owner request 2026-12-10 (community-meta baselines); inserted directly after the cursor by the owner session"
+    },
+    {
+      "id": "M008g",
+      "track": "approximation (milestone A)",
+      "title": "Milestone A remedy 5: let the advisor's infantry search cover combat widths, not only 20",
+      "objective": "M008f (tools/approx/milestone_a_bounds.json) found legal templates narrower than width 20 that pass every duel (ROM vs SOV/HUN: 4-6 infantry + 1 artillery with support artillery; GER vs FRA: eight, widths 10-17), which the advisor cannot generate because its width is fixed at 20. Make the infantry candidate search of force_for_date cover a declared width range, country-general (never ranking against the benchmark baselines), within CI runtime limits; measure what the unchanged equal-IC ranking picks on all four benchmarks and re-run those whose pick changes. First check, and record in the report, how the duel engine treats many narrow divisions (combat width, reinforcement, targeting), since a narrow-template pass may be an artefact of the approximation; if the ranking changes materially with that treatment, add the question to CAPTURE_BACKLOG.json. Also screen GER vs FRA widths 21-30 (NOT_RUN in M008f).",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+        "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+        "The duel threshold (every held-out seed exchange >= 0.5 and win rate >= the opponent's) and the baselines are unchanged; a remedy that passes only by changing seeds, runs, terrains or baselines is not a remedy.",
+        "If no remedy is supported by the diagnosis, commit the diagnosis and the measured alternatives, leave Milestone A NOT_MET and say so."
+      ],
+      "done_when": "Width-range search (or a measured statement that no country-general change is supported) with regressions, re-run results and a changed-verdict table, readiness.json rebuilt from committed results, and approx-tools CI passing; Milestone A stays NOT_MET unless every duel passes; queue cursor advances by exactly one.",
+      "worker_inserted": "follow-up to M008f 2026-12-10 (session_015GHZW2YSUwUdJpg2JHg5ku), placed after the owner-inserted M018 so the owner's ordering is kept; AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07'"
     },
     {
       "id": "E001",

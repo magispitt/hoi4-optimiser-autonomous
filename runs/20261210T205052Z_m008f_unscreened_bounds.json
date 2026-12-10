@@ -1,0 +1,53 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-10T20:05:36Z",
+ "run_finished_at": "2026-12-10T20:50:52Z",
+ "starting_commit": "ebe35472f3228a8215b149bed5fcb5b0f6283c58",
+ "precommit_head": "ebe35472f3228a8215b149bed5fcb5b0f6283c58",
+ "topic": "M008f: measure the unscreened infantry bounds for the failing Milestone A duels",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "runs/20261210T205052Z_m008f_unscreened_bounds.json",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "tools/approx/README.md",
+  "tools/approx/milestone_a_bounds.py",
+  "tools/approx/milestone_a_bounds.json",
+  "tools/approx/tests/test_milestone_a_feasibility.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_milestone_a_feasibility, test_ci_workflow (21 passed, 233 s)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "GER vs FRA widths 21-30 screen (stopped to stay inside the run limit)",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "full approximation suite, acceptance jobs and exact-SHA CI of this commit",
+   "status": "NOT_RUN",
+   "environment": "pending at receipt time"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "ebe35472f3228a8215b149bed5fcb5b0f6283c58",
+  "status": "PASS",
+  "details": "HOI4 repository validation success on the queue-only starting commit; approximation tools path-filtered there, and success on its parent 6f11661 (run 48619744810)."
+ },
+ "evidence_used": [
+  "certified Land Designer and Land Combat Simulator, unmodified, on the pinned game files",
+  "committed milestone_a result files (post-M008e)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI (approximation tools about 50 minutes); repair first if red. Then M018 (tasks[144]), then M008g (width-range search).",
+ "notes": "Capability improved: none in the advisor yet; this is the measurement that locates why three duels fail. Limitation identified: the advisor's fixed combat width 20 hides legal templates that pass every duel (widths 10-19, 0-1 support: ROM vs SOV, 3 of the 8 confirmed of 29 screen passers; GER vs FRA, 8 of 8 confirmed of 24). ROM vs HUN has the identical duel setup. Three to five support companies at width 20: no confirmed template passes (GER best start-template exchange 0.4995). Widths 21-30: no ROM passer survives confirmation; GER NOT_RUN. Another width with two or more supports, widths outside 10-30 remain unscreened. At most 8 passers (3 nearest misses) confirmed per segment. Flagship benefit: none yet. Benchmark verdicts and readiness unchanged; Milestone A NOT_MET. No threshold, seed, baseline or acceptance test changed. Caveat: the duel engine's handling of many narrow divisions is unvalidated, so these passes may be partly an artefact; M008g (added after the owner-inserted M018) must check that before changing the advisor. The bounds tests live in test_milestone_a_feasibility.py so the CI shard partition does not move; they add about 3.5 local minutes to that shard."
+}

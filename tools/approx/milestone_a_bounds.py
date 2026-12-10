@@ -1,0 +1,253 @@
+"""M008f: do the bounds the M008d/M008e measurements did not screen hide a passing infantry template?
+(PLANNING_APPROXIMATION; never exactness evidence).
+
+Same screen-and-confirm method as ``milestone_a_feasibility`` (M008d), on the CURRENT committed benchmark records, over
+three declared segments for each benchmark that still has a failing duel:
+
+  * ``support_3_to_5``: every line composition at combat width 20 with three to five support companies;
+  * ``width_10_to_19`` and ``width_21_to_30``: every line composition at the integer widths of that range, with at most
+    one support company.
+
+The screen is the deterministic expected-value engine against the failing baselines, with fielded divisions
+APPROXIMATED by equal total equipment IC.  Every screen passer of a segment (at most ``CONFIRM_CAP``, best screen
+exchange first), or the ``CONFIRM_NEAR`` nearest misses when none passes, is then confirmed: recorded production search,
+every baseline, held-out seeds, runs and terrains.  The screen is a heuristic: a template it rejects was not fought
+stochastically.  Another width with two or more supports, widths outside 10-30 and line units outside the advisor's
+infantry pool stay unscreened.  No advisor bound, verdict, result file or gate changes.
+
+CLI:  python -m tools.approx.milestone_a_bounds --benchmark ID [--segment NAME ...] --out PART.json
+      python -m tools.approx.milestone_a_bounds --merge PART.json [PART.json ...]
+"""
+from __future__ import annotations
+
+import argparse
+import itertools
+import json
+from pathlib import Path
+
+from tools.approx import milestone_a as ma
+from tools.approx import milestone_a_feasibility as feas
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE / "milestone_a_bounds.json"
+SCHEMA = "milestone_a_bounds/1"
+WIDTH = 20
+WINDOWS = {"width_10_to_19": (10, 19), "width_21_to_30": (21, 30)}
+SUPPORT_RANGE = (3, 5)
+CONFIRM_CAP = 8
+CONFIRM_NEAR = 3
+SEGMENTS = ("support_3_to_5", "width_10_to_19", "width_21_to_30")
+UNSCREENED = ["combat width other than 20 together with two or more support companies",
+              "combat width below 10 or above 30, and non-integer widths",
+              "line units outside the advisor's infantry pool",
+              "templates the expected-value screen rejected, other than the recorded nearest misses, were never fought"]
+
+
+def failing_benchmarks():
+    """Benchmarks whose current committed record has a duel that did not pass."""
+    return [b for b in ma.SCENARIOS if any(d["verdict"] != "PASS" for d in feas._result(b)["duels"].values())]
+
+
+def segment_templates(segment, widths, supports):
+    """Every count template of a declared segment."""
+    if segment == "support_3_to_5":
+        sets = [list(c) for k in range(SUPPORT_RANGE[0], SUPPORT_RANGE[1] + 1)
+                for c in itertools.combinations(sorted(supports), k)]
+        return [{"line": line, "support": s} for line in feas.line_compositions(widths, WIDTH) for s in sets]
+    low, high = WINDOWS[segment]
+    sets = [[]] + [[s] for s in sorted(supports)]
+    return [{"line": line, "support": s} for w in range(low, high + 1)
+            for line in feas.line_compositions(widths, w) for s in sets]
+
+
+def to_confirm(rows, cap=CONFIRM_CAP, near=CONFIRM_NEAR):
+    """``rows`` are ``(margin, exchange, ic, key, ...)``.  Screen passers (margin >= 0), best exchange first and at
+    most ``cap``; the ``near`` best margins when none passes.  The exchange breaks the tie at margin 0 that every
+    passer has when neither side ever wins in the expected-value engine."""
+    ranked = sorted(rows, key=lambda r: (-r[0], -r[1], r[2], r[3]))
+    passers = [r for r in ranked if r[0] >= 0]
+    return passers[:cap] if passers else ranked[:near]
+
+
+def summarise(benchmarks):
+    """Per segment: which probed benchmarks have a confirmed template that passes every duel."""
+    return {seg: {bid: any(c["passes_all_fought"] for c in b["segments"][seg]["confirmed"])
+                  for bid, b in benchmarks.items() if seg in b["segments"]} for seg in SEGMENTS}
+
+
+def assemble(parts):
+    benchmarks = {}
+    for p in parts:
+        for bid, b in p["benchmarks"].items():
+            have = benchmarks.setdefault(bid, {**b, "segments": {}})
+            have["segments"].update(b["segments"])
+    ordered = {b: benchmarks[b] for b in ma.SCENARIOS if b in benchmarks}
+    covered = dict(ordered)  # a benchmark with an identical duel setup is covered by the one probed
+    for b in ordered.values():
+        covered.update({other: b for other in b.get("duel_setup_shared_with", ())})
+    return {"schema": SCHEMA, "classification": "PLANNING_APPROXIMATION", "exactness_evidence": False,
+            "benchmarks": ordered,
+            "not_run": [f"{b}:{s}" for b in failing_benchmarks() for s in SEGMENTS
+                        if s not in covered.get(b, {}).get("segments", {})],
+            "unscreened": UNSCREENED, "passing_template_confirmed": summarise(ordered)}
+
+
+class Context:
+    """One benchmark's recorded setup: engine, technologies, unit widths and baselines."""
+
+    def __init__(self, zf, benchmark_id):
+        from tools.approx import division_combat as dc
+        from tools.approx import division_designs as dd
+        from tools.approx import division_matchup as dm
+        from tools.approx import land_force_design as lfd
+        from tools.approx.division_eval import evaluate, load_template_arg
+        self.zf = zf
+        result = self.result = feas._result(benchmark_id)
+        plan = self.plan = result["plan"]
+        adv, dlcs = plan["advisor"], list(plan["declared_dlcs"])
+        self.sim, self.adapter, _ = dm._combat()
+        self.land = dd._land()
+        rep = lfd.build_report(zf, plan["tag"], plan["war_date"], tank_roles=["light"],
+                               tank_objective="breakthrough_per_ic", tank_limit=5, division_roles=["infantry"],
+                               division_objective="soft_attack_per_ic", dlcs=dlcs, division_limit=20,
+                               assume=list(plan["assume"]), start_dlcs=dlcs)
+        self.techs = list(rep["technologies"]["assumed"]["value"])
+        self.enabled = tuple(rep["enabled_dlcs"]["value"])
+        sec = dd.combat_pool(self.techs, WIDTH, "infantry", None, None, self.enabled, adv["division_limit"], 0.0,
+                             adv["max_support"], "date", self.land)
+        self.widths = {}
+        for unit in sorted(sec["line_candidates"]["value"]):
+            one = evaluate({"line": {unit: 1}, "support": []}, self.techs, self.enabled, "date", self.land, raw=True)
+            self.widths[unit] = one["stats"]["value"]["combat_width"]
+        self.supports = sorted(sec["support_candidates"]["value"])
+        self.baselines = {}
+        for name, b in plan["baselines"].items():
+            if name not in result["duels"]:
+                continue
+            if b["kind"] == "bundled_template":
+                tpl = load_template_arg(b["template"])
+            elif b["kind"] == "start_oob_template":
+                tpl = ma.historical_template(zf, plan)
+            else:
+                continue  # the previous recommendation is added below
+            got = self.accept(tpl)
+            if got is not None:
+                self.baselines[name] = (got, result["forces"][name]["divisions_fielded"])
+        prev = result["forces"].get("previous_soft_attack")
+        if prev and "previous_soft_attack" in result["duels"]:
+            got = feas._previous(zf, plan, self.techs, self.enabled, prev["template_id"], self.accept)
+            if got is not None:
+                self.baselines["previous_soft_attack"] = (got, prev["divisions_fielded"])
+        self.failing = sorted(n for n, d in result["duels"].items() if d["verdict"] != "PASS" and n in self.baselines)
+
+    def accept(self, template):
+        from tools.approx import division_combat as dc
+        return dc.accept(template, self.techs, self.enabled, "date", self.land, self.sim, self.adapter)
+
+    def screen(self, got):
+        """``(margin, lowest mean exchange, proxy divisions)`` of an accepted template against the failing baselines."""
+        from tools.approx import division_combat as dc
+        from tools.approx import division_matchup as dm
+        rec = self.result["forces"]["recommended"]
+        n = feas.proxy_divisions(rec["divisions_fielded"], rec["equipment_ic"], got[0]["stats"]["value"][dc.IC_STAT])
+        metrics = []
+        for name in self.failing:
+            other, n_other = self.baselines[name]
+            cells = []
+            for terrain in self.plan["combat"]["terrains"]:
+                for attacker in dm.SIDES:
+                    _, _, view, _ = dm.matchup(self.sim, self.adapter, got[0], other[0], terrain, attacker, n, n_other,
+                                               engine="expected", runs=1, seed=self.result["seeds"][0])
+                    s = view["expected"]
+                    m = s["my_manpower_lost"] / (n * got[1].manpower)
+                    e = s["enemy_manpower_lost"] / (n_other * other[1].manpower)
+                    cells.append((float(s["my_win"]), float(s["enemy_win"]), e / (e + m) if e + m > 0 else 0.5))
+            metrics.append({"mean_win_rate": sum(c[0] for c in cells) / len(cells),
+                            "opponent_win_rate": sum(c[1] for c in cells) / len(cells),
+                            "mean_exchange": sum(c[2] for c in cells) / len(cells)})
+        return feas.screen_margin(metrics), min(m["mean_exchange"] for m in metrics), n
+
+    def confirm(self, template):
+        """Recorded production search, then every baseline on the held-out seeds, runs and terrains."""
+        from tools.approx import division_combat as dc
+        got = self.accept(template)
+        fielded = ma.plan_force(self.zf, self.plan, "recommended", got[0]["template"])["divisions_fielded"]
+        duels = {}
+        for name, (other, n_other) in sorted(self.baselines.items()):
+            per_seed = {s: ma.summarise_cells(ma.fight_forces(
+                self.sim, self.adapter, got, fielded, other, n_other, self.plan["combat"]["terrains"],
+                self.result["runs"], s)) for s in self.result["seeds"]}
+            judged = ma.judge_duel(per_seed)
+            duels[name] = {k: judged[k] for k in ("verdict", "mean_exchange", "mean_win_rate", "failures")}
+        return {"line": template["line"], "support": template["support"],
+                "equipment_ic": got[0]["stats"]["value"][dc.IC_STAT], "divisions_fielded": fielded, "duels": duels,
+                "all_baselines_fought": set(duels) == set(self.result["duels"]),
+                "passes_all_fought": all(d["verdict"] == "PASS" for d in duels.values())}
+
+
+def probe_segment(ctx, segment, log=print, save=lambda done: None):
+    templates = segment_templates(segment, ctx.widths, ctx.supports)
+    log(f"{segment}: screening {len(templates)} templates against {ctx.failing} ...")
+    counts = {"enumerated": len(templates), "accepted": 0, "screen_pass": 0}
+    rows = []
+    for i, tpl in enumerate(templates):
+        got = ctx.accept(tpl)
+        if got is not None:
+            from tools.approx import division_combat as dc
+            counts["accepted"] += 1
+            margin, exchange, n = ctx.screen(got)
+            counts["screen_pass"] += margin >= 0
+            rows.append((margin, exchange, got[0]["stats"]["value"][dc.IC_STAT], feas.template_key(tpl), tpl, n))
+            if len(rows) > 1000:  # only the best can be confirmed
+                rows = sorted(rows, key=lambda r: (-r[0], -r[1], r[2], r[3]))[:CONFIRM_CAP]
+        if i % 2000 == 1999:
+            log(f"{segment}: {i + 1} screened, {counts['screen_pass']} pass")
+    confirmed = []
+    chosen = to_confirm(rows)
+    counts["to_confirm"] = len(chosen)
+    for margin, exchange, _, _, tpl, n in chosen:
+        row = {**ctx.confirm(tpl), "screen_margin": round(margin, 4), "screen_exchange": round(exchange, 4),
+               "proxy_divisions": n}
+        confirmed.append(row)
+        log(f"{segment}: confirm {tpl['line']} {tpl['support']}: "
+            + str({k: d["verdict"] for k, d in row["duels"].items()}))
+        save({"counts": counts, "confirmed": confirmed})
+    return {"counts": counts, "confirmed": confirmed}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Milestone A unscreened bounds (PLANNING_APPROXIMATION)")
+    ap.add_argument("--benchmark", choices=list(ma.SCENARIOS))
+    ap.add_argument("--segment", nargs="+", choices=SEGMENTS, default=list(SEGMENTS))
+    ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--merge", nargs="+")
+    a = ap.parse_args(argv)
+    if a.merge:
+        rep = assemble([json.loads(Path(p).read_text(encoding="utf-8")) for p in a.merge])
+        _write(a.out, rep)
+        print(json.dumps(rep["passing_template_confirmed"], indent=1))
+        return 0
+    from tools.approx.clausewitz import open_pinned
+    with open_pinned(None) as zf:
+        ctx = Context(zf, a.benchmark)
+        entry = {"failing_baselines": ctx.failing, "line_widths": ctx.widths, "support_units": ctx.supports,
+                 "seeds": ctx.result["seeds"], "runs": ctx.result["runs"],
+                 "terrains": ctx.plan["combat"]["terrains"], "duel_setup_shared_with": sorted(
+                     b for b in ma.SCENARIOS
+                     if b != a.benchmark and feas.duel_setup(feas._result(b)) == feas.duel_setup(ctx.result)),
+                 "segments": {}}
+        for segment in a.segment:
+            def save(done):
+                entry["segments"][segment] = done
+                _write(a.out, assemble([{"benchmarks": {a.benchmark: entry}}]))
+
+            save(probe_segment(ctx, segment, log=lambda m: print(m, flush=True), save=save))
+    return 0
+
+
+def _write(path, rep):
+    Path(path).write_text(json.dumps(rep, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1580,3 +1580,27 @@ means over the estimate's opponents):
 The new ENG and GER pick is 7 infantry + 2 artillery with support artillery. The margins are thin (ENG against the
 start template: mean exchange 0.507; no battle against it is won by either side within the time limit). The three-country
 worked examples were regenerated (their recommended templates changed).
+
+
+## Milestone A unscreened bounds (`milestone_a_bounds.py`, M008f)
+
+```
+python -m tools.approx.milestone_a_bounds --benchmark ID [--segment NAME ...] --out PART.json
+python -m tools.approx.milestone_a_bounds --merge PART.json ...   # writes milestone_a_bounds.json
+```
+
+The M008d screen-and-confirm method on the current records, for the bounds not screened before: three to five support
+companies at width 20, and widths 10-19 and 21-30 with at most one support company. Every confirmation fights every
+baseline with the recorded seeds, runs, terrains and production search; at most the 8 screen passers with the best
+screen exchange are confirmed per segment. `milestone_a_bounds.json` records counts, confirmations and `not_run`.
+It changes no advisor bound, verdict, result file or gate. A passing template here is evidence that the advisor's fixed
+width 20 truncates its search, not a recommendation: the duel engine's treatment of many narrow divisions is
+APPROXIMATED and unvalidated. PLANNING_APPROXIMATION; never exactness evidence.
+
+Measured 2026-12-10 (Milestone A stays NOT_MET; ROM vs HUN has the same duel setup as ROM vs SOV):
+
+| Segment | ROM vs SOV/HUN | GER vs FRA |
+|---|---|---|
+| 3-5 supports, width 20 | 0 screen passers; 3 nearest misses fail | 3 screen passers, all fail the start template (best 0.4995) |
+| widths 10-19, 0-1 support | 29 passers; 3 of the 8 fought pass every duel | 24 passers; 8 of the 8 fought pass every duel |
+| widths 21-30, 0-1 support | 8 passers; all 8 fought fail | NOT_RUN |

@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from tools.approx import milestone_a as ma
+from tools.approx import milestone_a_bounds as bounds
 from tools.approx import milestone_a_feasibility as feas
 from tools.approx.clausewitz import open_pinned
 
@@ -85,3 +86,71 @@ def test_a_recorded_confirmation_reproduces_on_the_pinned_files(report):
     judged = ma.judge_duel(per_seed)
     assert judged["verdict"] == row["duels"]["infantry_9_1"]["verdict"]
     assert judged["mean_exchange"] == pytest.approx(row["duels"]["infantry_9_1"]["mean_exchange"])
+
+
+# M008f unscreened bounds (kept in this file so the CI shard partition does not move): the segments are complete inside
+# their declared bounds, screen passers are fought, the report follows its confirmations, one confirmation reproduces.
+BOUND_WIDTHS = {"infantry": 2.0, "artillery_brigade": 3.0, "anti_air_brigade": 1.0}
+BOUND_SUPPORTS = ["engineer", "recon", "artillery", "anti_air", "field_guns", "anti_air_battery"]
+
+
+@pytest.fixture(scope="module")
+def bounds_report():
+    return json.loads((APPROX / "milestone_a_bounds.json").read_text(encoding="utf-8"))
+
+
+def test_segments_are_complete_inside_the_declared_bounds():
+    at20 = len(feas.line_compositions(BOUND_WIDTHS, 20))
+    three = bounds.segment_templates("support_3_to_5", BOUND_WIDTHS, BOUND_SUPPORTS)
+    assert len(three) == at20 * (20 + 15 + 6) and {len(t["support"]) for t in three} == {3, 4, 5}
+    for segment, low, high in (("width_10_to_19", 10, 19), ("width_21_to_30", 21, 30)):
+        rows = bounds.segment_templates(segment, BOUND_WIDTHS, BOUND_SUPPORTS)
+        window = sum(len(feas.line_compositions(BOUND_WIDTHS, w)) for w in range(low, high + 1))
+        assert len(rows) == window * (1 + 6) and {len(t["support"]) for t in rows} == {0, 1}
+        assert {sum(n * BOUND_WIDTHS[u] for u, n in t["line"].items()) for t in rows} == set(range(low, high + 1))
+    with pytest.raises(KeyError):
+        bounds.segment_templates("other", BOUND_WIDTHS, BOUND_SUPPORTS)
+
+
+def test_every_screen_passer_is_confirmed_and_ties_break_on_exchange():
+    rows = [(0.0, 0.51, 600, "b"), (0.0, 0.55, 900, "c"), (-0.01, 0.70, 100, "a"), (0.0, 0.51, 500, "d")]
+    assert [r[3] for r in bounds.to_confirm(rows)] == ["c", "d", "b"]
+    assert [r[3] for r in bounds.to_confirm(rows, cap=2)] == ["c", "d"]
+    misses = [(-0.2, 0.3, 1, "x"), (-0.1, 0.4, 1, "y"), (-0.3, 0.2, 1, "z")]
+    assert [r[3] for r in bounds.to_confirm(misses, near=2)] == ["y", "x"]
+
+
+def test_bounds_report_covers_the_failing_benchmarks_and_follows_its_confirmations(bounds_report):
+    assert bounds_report["passing_template_confirmed"] == bounds.summarise(bounds_report["benchmarks"])
+    assert bounds_report["not_run"] == bounds.assemble([bounds_report])["not_run"]
+    for bid, b in bounds_report["benchmarks"].items():
+        result = feas._result(bid)
+        assert b["failing_baselines"] and all(result["duels"][n]["verdict"] != "PASS" for n in b["failing_baselines"])
+        for other in b["duel_setup_shared_with"]:
+            assert feas.duel_setup(feas._result(other)) == feas.duel_setup(result)
+        for segment in b["segments"].values():
+            counts = segment["counts"]
+            assert counts["screen_pass"] <= counts["accepted"] <= counts["enumerated"]
+            passers = [c for c in segment["confirmed"] if c["screen_margin"] >= 0]
+            assert counts["to_confirm"] == min(counts["screen_pass"] or bounds.CONFIRM_NEAR,
+                                               bounds.CONFIRM_CAP if counts["screen_pass"] else counts["accepted"])
+            assert len(segment["confirmed"]) <= counts["to_confirm"]  # fewer only when a run was cut off
+            if counts["screen_pass"]:
+                assert len(passers) == len(segment["confirmed"])
+            for c in segment["confirmed"]:
+                assert c["all_baselines_fought"]
+                assert c["passes_all_fought"] == all(d["verdict"] == "PASS" for d in c["duels"].values())
+    # a measurement only: no verdict, result or gate is changed by it
+    assert ma.flagship_not_ready()
+
+
+def test_a_recorded_bounds_confirmation_reproduces_on_the_pinned_files(bounds_report):
+    bid, row = next((bid, s["confirmed"][0]) for bid, b in bounds_report["benchmarks"].items()
+                    for s in b["segments"].values() if s["confirmed"])
+    with open_pinned(None) as zf:
+        got = bounds.Context(zf, bid).confirm({"line": row["line"], "support": row["support"]})
+    assert got["divisions_fielded"] == row["divisions_fielded"]
+    assert got["equipment_ic"] == pytest.approx(row["equipment_ic"])
+    for name, duel in row["duels"].items():
+        assert got["duels"][name]["verdict"] == duel["verdict"]
+        assert got["duels"][name]["mean_exchange"] == pytest.approx(duel["mean_exchange"])
