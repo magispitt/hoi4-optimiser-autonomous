@@ -1,0 +1,34 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-10T00:05:34Z",
+  "run_finished_at": "2026-12-10T00:14:21Z",
+  "starting_commit": "4668f1b0688f53e1271b93524051d9bbbb10fdeb",
+  "precommit_head": "4668f1b0688f53e1271b93524051d9bbbb10fdeb",
+  "topic": "CI repair after M007: update the outdated test_ai_enemy assertion on which advisor sections --enemy may change",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "runs/20261210T001500Z_ci_repair_ai_enemy_after_m007.json",
+    "tools/approx/tests/test_ai_enemy.py"
+  ],
+  "tests": [
+    {"name": "tools/approx/tests/test_ai_enemy.py -k 'adds_only or bad_model' (5 passed, 6 deselected)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+    {"name": "remaining approximation suite and acceptance jobs", "status": "NOT_RUN", "environment": "left to exact-SHA CI"},
+    {"name": "exact-SHA CI of this commit", "status": "NOT_RUN", "environment": "pending at receipt time"}
+  ],
+  "ci_observation": {"checked_head": "4668f1b0688f53e1271b93524051d9bbbb10fdeb", "status": "FAIL", "details": "HOI4 approximation tools run 48424120736: tests (shard 14 of 14) 1 failed, 109 passed (test_force_for_date_adds_only_the_enemy_section); repository validation success"},
+  "evidence_used": ["baseline/v089/project/HOI4 basic information.zip (read-only)", "CI job 148733003064 log", "local diff of the ROM 1937.6.1 advisor report with and without --enemy HUN --enemy-model ai-files --dlc none"],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "A026 (tasks[138]) after this commit's exact-SHA CI is green.",
+  "regression_change": "The test's allowed changed sections now include air, navy and unresolved: M007 intentionally lets --enemy set the air and naval combat opponents. Added checks: unresolved equals the aggregation of the stages' own entries; with an enemy every air/naval ranking is either against HUN or labelled UNRESOLVED-combat; without one none names HUN. No acceptance threshold, seed or scenario changed.",
+  "receipt_summary": {
+    "capability_improved": "none (CI repair); the M007 behaviour is unchanged",
+    "limitation_reduced": "approximation-tools CI no longer fails on an assertion that predates M007",
+    "evidence": "failing assertion reproduced from the CI log; repaired test passes locally",
+    "flagship_advisor_benefits": false,
+    "benchmark_results_changed": false,
+    "main_deficiencies_remaining": "observed during the repair: for ROM 1937.6.1 against HUN, Hungary fields no opposing fighter or destroyer, so force_for_date falls back to the single-stat list (labelled UNRESOLVED-combat) although without --enemy the same stages are combat-ranked against the own design pool; falling back to the own pool, labelled, before the stat list would remove this single-stat default (for the planner to consider)",
+    "infrastructure_dependency": "none"
+  }
+}

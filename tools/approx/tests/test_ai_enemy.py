@@ -131,12 +131,21 @@ def test_force_for_date_adds_only_the_enemy_section():
     with_ai = json.loads(out)
     section = with_ai.pop("enemy_estimate")
     base = json.loads(plain)
-    # M001 (2026-12-07): --enemy now also sets the combat opponents of the division ranking, so the land stage, the
-    # production plan fielding it, the summary lines drawn from it and the recorded parameters legitimately differ. The earlier pin ("with_ai == plain")
-    # encoded the pre-M001 behaviour that the enemy changed nothing but the added section. Everything else stays
-    # byte-identical, and the changed keys are bounded to those four.
+    # M001 / M007: --enemy sets the combat opponents of the division, air and naval rankings (and --dlc, which needs
+    # --enemy-model ai-files, also declares the own design stages' DLC set; M003), so the land, air and navy stages, the
+    # production plan fielding them, the summary lines, the parameters and the unresolved list aggregated from the stages
+    # legitimately differ. Earlier pins ("with_ai == plain", then no air/navy change) encoded the behaviour before those
+    # tasks. Everything else stays byte-identical.
     changed = {k for k in set(with_ai) | set(base) if with_ai.get(k) != base.get(k)}
-    assert changed <= {"land", "production", "summary", "parameters"}, changed
+    assert changed <= {"land", "air", "navy", "production", "summary", "parameters", "unresolved"}, changed
     assert "land" in changed, "the enemy estimate must reach the division ranking"
+    for rep in (base, with_ai):
+        assert rep["unresolved"] == ffd.aggregate_unresolved(rep), "unresolved is only what the stages report"
+    ranked = lambda rep: [r["design_ranking"]["value"] for s in ("air", "navy") for r in rep[s].values()
+                          if "design_ranking" in r]
+    assert ranked(with_ai) and ranked(base)
+    # With an enemy given, an air/naval list is combat-ranked against that enemy or says it is not combat-ranked.
+    assert all(v.endswith("against HUN") or v.endswith("UNRESOLVED-combat") for v in ranked(with_ai)), ranked(with_ai)
+    assert not any("HUN" in v for v in ranked(base)), ranked(base)
     assert set(with_ai) == set(base)
     assert section["enemy"] == "HUN" and section["start_divisions"]["divisions"]["value"] > 0
