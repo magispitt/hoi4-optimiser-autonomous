@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-10T02:05:46Z",
+  "run_finished_at": "2026-12-10T02:07:40Z",
+  "starting_commit": "3b87996582be1a4b24594b60e4a7f18bf845e3f6",
+  "precommit_head": "3b87996582be1a4b24594b60e4a7f18bf845e3f6",
+  "topic": "CI repair: split the strategy-search regressions into two files so no approximation-test shard exceeds the 45-minute job limit; re-set long-file shard weights from measured CI durations",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "runs/20261210T020900Z_ci_repair_strategy_search_shard.json",
+    "tools/approx/tests/ci_shard.py",
+    "tools/approx/tests/test_strategy_search.py",
+    "tools/approx/tests/test_strategy_search_pair.py"
+  ],
+  "tests": [
+    {
+      "name": "pytest test_ci_workflow.py and the non-search tests of test_strategy_search.py (17 passed, 2 deselected); collection of both strategy-search files lists the same 12 tests as before",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "the six tests that run a strategy search (2 in test_strategy_search.py, 4 in test_strategy_search_pair.py), remaining suite and acceptance jobs",
+      "status": "NOT_RUN",
+      "environment": "left to exact-SHA CI"
+    },
+    {
+      "name": "exact-SHA CI of this commit",
+      "status": "NOT_RUN",
+      "environment": "pending at receipt time"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "3b87996582be1a4b24594b60e4a7f18bf845e3f6",
+    "status": "FAIL",
+    "details": "HOI4 approximation tools run 48437911869: tests (shard 1 of 14), which held only test_strategy_search.py, cancelled at the 45-minute limit (the same file passed in 2190 s in run 48424120736); every other test, smoke and acceptance job succeeded; repository validation success"
+  },
+  "evidence_used": [
+    "CI job logs of runs 48424120736 and 48437911869 (--durations output)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "A026 (tasks[138]) after this commit's exact-SHA CI is green.",
+  "regression_change": "Four tests and their module fixture moved verbatim to test_strategy_search_pair.py. No test, assertion, threshold, seed or scenario removed or changed.",
+  "receipt_summary": {
+    "capability_improved": "none (CI repair)",
+    "limitation_reduced": "approximation-tools CI no longer depends on a single 36-45 minute file finishing inside one 45-minute shard; simulated longest shard from measured durations is about 1814 s (test_force_for_date.py alone)",
+    "evidence": "CI job durations; partition simulation from them",
+    "flagship_advisor_benefits": false,
+    "benchmark_results_changed": false,
+    "main_deficiencies_remaining": "test_force_for_date.py alone takes about 1800 s (67% of the job limit) and will need the same split if it grows",
+    "infrastructure_dependency": "CI must be green before any queued task can start"
+  }
+}
