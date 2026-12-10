@@ -1507,3 +1507,27 @@ the ranking's own setup. PLANNING_APPROXIMATION; the probes are counterfactuals,
 ranking, baseline, seed, threshold or verdict, so Milestone A stays NOT_MET; the remedy is task M008c. The committed
 findings are in `milestone_a_diagnosis.md`. **Limits:** one seed per probe, the same one-battle setup as the benchmark,
 and no test of what a changed ranking would recommend.
+
+## Milestone A remedy probe (`milestone_a_remedy_probe.py`, M008c)
+
+```
+python -m tools.approx.milestone_a_remedy_probe --benchmark ID ... --out PART.json
+python -m tools.approx.milestone_a_remedy_probe --merge PART.json ...   # writes milestone_a_remedy_probe.json
+```
+
+Re-ranks each benchmark's infantry pool under three setups (the current equal-IC cells, one front line per side, and
+the mean of both) and fights each setup's pick against the baselines in the recorded duel setup (same fielded-division
+search, seeds 101-103, 20 runs, plains and forest). `previous_soft_attack` is not re-fought.
+
+| Benchmark | Current ranking: mean exchange vs infantry_9_1 / infantry_7_2 / historical | Front-line or mixed ranking |
+|---|---|---|
+| ROM vs SOV | 0.511 PASS / - / 0.506 FAIL | same template, same results |
+| ROM vs HUN | 0.511 PASS / - / 0.506 FAIL | same template, same results |
+| GER vs FRA | 0.489 / 0.500 / 0.477, all FAIL | 5 infantry + 5 mountaineers: 0.470 / 0.483 / 0.455, all FAIL (worse) |
+| ENG vs GER | 0.491 / 0.500 / 0.482, all FAIL | same template, same results |
+
+**No remedy is supported by these measurements**, so the ranking, the result files and `readiness.json` are unchanged
+and Milestone A stays NOT_MET (8 failing duels). This also retires the diagnosis's suggestion that the equal-IC
+ranking setup is the lever. Whether any generated template can pass these duels is task M008d. PLANNING_APPROXIMATION;
+never exactness evidence.
+

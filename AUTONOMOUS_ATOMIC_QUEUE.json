@@ -4,7 +4,7 @@
  "branch": "autonomous-dev",
  "milestone": "v0.90",
  "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
- "cursor": 140,
+ "cursor": 141,
  "queue_rules": {
   "one_task_per_scheduled_invocation": false,
   "max_task_commits_per_invocation": 3,
@@ -2024,6 +2024,23 @@
    "worker_inserted": "split from M008b 2026-12-10 (session_015GHZW2PHpJAV7P5XcB2pmJ); AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' (task amendment with recorded justification)"
   },
   {
+   "id": "M008d",
+   "track": "approximation (milestone A)",
+   "title": "Milestone A remedy 2: is any legal generated template able to pass the failing duels, and why does the ranking not pick it",
+   "objective": "M008c measured three ranking setups (tools/approx/milestone_a_remedy_probe.json): none passes the 8 failing duels, and for ROM and ENG all three pick the same template, so the ranking setup is not the lever. Next, as a feasibility diagnosis, screen the whole generated infantry pool of each benchmark against its failing baselines in the recorded duel setup (expected-value screen, then stochastic held-out seeds for the best): if no pooled template passes, measure which generator bound (width, support companies, division_limit, unit list) excludes passing designs; if one passes, measure why screening or the enemy-estimate opponent set ranks it below the recommendation. Remedy only in a country-general way that does not rank against the benchmark baselines themselves (that would contaminate the acceptance comparison); then re-run the affected benchmarks with unchanged baselines, seeds, runs and threshold and rebuild readiness.json.",
+   "required_semantics": [
+    "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+    "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+    "Country-general: no country-specific hard-coding; no gameplay captures.",
+    "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+    "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+    "The duel threshold (every held-out seed exchange >= 0.5 and win rate >= the opponent's) and the baselines are unchanged; a remedy that passes only by changing seeds, runs, terrains or baselines is not a remedy.",
+    "If no remedy is supported by the diagnosis, commit the diagnosis and the measured alternatives, leave Milestone A NOT_MET and say so."
+   ],
+   "done_when": "Committed feasibility report for all four benchmarks (NOT_RUN recorded for any not screened), and either a remedy with re-run results and a changed-verdict table or a statement that none is supported with Milestone A left NOT_MET; regressions committed with approx-tools CI passing; queue cursor advances by exactly one.",
+   "worker_inserted": "follow-up to M008c 2026-12-10 (session_015GHZVwuHDWW99iTp2rBYZA); AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07'"
+  },
+  {
    "id": "E001",
    "title": "Evidence backlog v2: migrate CAPTURE_BACKLOG entries to the directive's fields and prioritise them",
    "track": "evidence (non-blocking)",
@@ -2522,6 +2539,13 @@
    "by": "worker session_015GHZW2PHpJAV7P5XcB2pmJ",
    "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' (Worker: task amendment with recorded justification)",
    "summary": "M008b amended to the diagnosis; remedy and four benchmark re-runs split into new task M008c inserted at index 140 (directly after M008b). Nothing deleted, deferred or weakened. Cursor 139 -> 140 (now M008c).",
+   "unnamed_tasks_kept": []
+  },
+  {
+   "date": "2026-12-10",
+   "by": "worker session_015GHZVwuHDWW99iTp2rBYZA",
+   "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' (Worker: no blind execution; M008c done_when 'if no remedy is supported')",
+   "summary": "M008c completed as measured alternatives with Milestone A left NOT_MET; follow-up M008d inserted at index 141 so the current milestone stays at the cursor. Nothing deleted, deferred or weakened. Cursor 140 -> 141 (M008d).",
    "unnamed_tasks_kept": []
   }
  ]
