@@ -67,6 +67,21 @@ def _land():
     return mod, report, full
 
 
+_BUILT = []  # [(mod, full, objects)] for the compiled data most recently built from
+
+
+def designer_objects(mod, full):
+    """(BattalionCatalog, DivisionRulesCatalog, DivisionLegalityValidator, DivisionStatCalculator) of ``full``,
+    built once per compiled-data object. Building them is most of the cost of one evaluation. Callers only read
+    them and ``full``; at most one entry is held, and a different ``mod`` or ``full`` rebuilds."""
+    if not (_BUILT and _BUILT[0][0] is mod and _BUILT[0][1] is full):
+        _BUILT[:] = [(mod, full, (mod.BattalionCatalog.from_compiled(full),
+                                  mod.DivisionRulesCatalog.from_compiled(full),
+                                  mod.DivisionLegalityValidator.from_compiled(full),
+                                  mod.DivisionStatCalculator.from_compiled(full)))]
+    return _BUILT[0][2]
+
+
 def example_names():
     return sorted(p.stem for p in EXAMPLES_DIR.glob("*.json"))
 
@@ -209,8 +224,7 @@ def evaluate(template_data, technologies, dlcs=(), stat_context="date", land=Non
         raise DivisionEvalError(f"--stat-context must be one of {STAT_CONTEXTS}")
     mod, report, full = land or _land()
     techs = sorted(set(technologies))
-    bcat = mod.BattalionCatalog.from_compiled(full)
-    rules = mod.DivisionRulesCatalog.from_compiled(full)
+    bcat, rules, validator, calculator = designer_objects(mod, full)
     unresolved, conditional = [], []
     if isinstance(template_data, dict) and "regiments" in template_data:
         try:
@@ -243,7 +257,7 @@ def evaluate(template_data, technologies, dlcs=(), stat_context="date", land=Non
         out.update({"evaluated": False, "template": None, "legality": None, "stats": None})
         return out
     lctx = mod.DivisionLegalityContext(technologies=frozenset(techs), enabled_dlcs=frozenset(dlcs))
-    legal = mod.DivisionLegalityValidator.from_compiled(full).validate(tpl, lctx)
+    legal = validator.validate(tpl, lctx)
     ld = legal.to_dict()
     issues = [{"severity": i["severity"], "code": i["code"], "message": i["message"],
                "position": i.get("position")} for i in ld.get("issues", [])]
@@ -253,7 +267,7 @@ def evaluate(template_data, technologies, dlcs=(), stat_context="date", land=Non
     dctx = (mod.DivisionContext(battalion_context=mod.BattalionContext(technologies=frozenset(techs)))
             if stat_context == "date" else mod.DivisionContext())
     try:
-        res = mod.DivisionStatCalculator.from_compiled(full).calculate(tpl, dctx)
+        res = calculator.calculate(tpl, dctx)
         sd = res.to_dict(include_trace=False)
         if raw:
             out["designer_raw"] = {"stat_result": sd, "legality_result": ld}

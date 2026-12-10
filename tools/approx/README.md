@@ -65,7 +65,7 @@ A tool is `TRUSTED` only when it has been checked against a real reference, has 
 
 ## Generalization smoke (`generalization_smoke.py`, X064)
 
-Runs `force_for_date` with small bounds (war date 1937.6.1) for a source-derived sample: the 10 history-file tags owning the most factories at 1936.1.1 plus 22 tags evenly spaced through the alphabetical list of the rest. No tag is named or excluded by name. Each is `OK`, `UNRESOLVED_ONLY` or `ERROR`; any `ERROR` fails CI. Summary: `generalization_smoke_results.json` (`--write` regenerates, `--check` compares byte-equal). PLANNING_APPROXIMATION; it proves only that the chain runs and fails closed, never plan quality.
+Runs `force_for_date` with small bounds (war date 1937.6.1) for a source-derived sample: the 10 history-file tags owning the most factories at 1936.1.1 plus 22 tags evenly spaced through the alphabetical list of the rest. No tag is named or excluded by name. Its combat bounds are small and printed in the summary, including the division screen (`screen_cap` 40): M008e's complete-pool screen would otherwise apply here and exceed the CI time limit. Every other run screens the complete pool by default. Each is `OK`, `UNRESOLVED_ONLY` or `ERROR`; any `ERROR` fails CI. Summary: `generalization_smoke_results.json` (`--write` regenerates, `--check` compares byte-equal). PLANNING_APPROXIMATION; it proves only that the chain runs and fails closed, never plan quality.
 
 First run (2026-12-04, local, Python 3.13): 32 countries, 0 OK, 32 UNRESOLVED_ONLY, 0 ERROR; 163 s (smoke job limit 30 minutes).
 

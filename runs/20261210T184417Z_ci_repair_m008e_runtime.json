@@ -1,0 +1,66 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-10T18:05:32Z",
+ "run_finished_at": "2026-12-10T18:44:17Z",
+ "starting_commit": "fa2a09f7337b12e1e44bfe2ff94159d551b130ce",
+ "precommit_head": "fa2a09f7337b12e1e44bfe2ff94159d551b130ce",
+ "topic": "CI repair after M008e: restore approximation-tool runtime within the CI limits",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "runs/20261210T184417Z_ci_repair_m008e_runtime.json",
+  "tools/approx/README.md",
+  "tools/approx/division_designs.py",
+  "tools/approx/division_eval.py",
+  "tools/approx/generalization_smoke.py",
+  "tools/approx/generalization_smoke_results.json",
+  "tools/approx/tank_designs.py",
+  "tools/approx/tests/test_generalization_smoke.py",
+  "tools/approx/tests/test_infantry_pool_complete.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_generalization_smoke (11 passed; committed summary regenerates byte-equal in 562 s against the unchanged 900 s limit)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_infantry_pool_complete, test_division_eval, test_division_designs, test_division_combat, test_tank_designs, test_ci_workflow (56 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "every smoke-b workflow step from branch_compare to the end (exit 0)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "force_for_date USA report with catalogue reuse only is identical to the unchanged code except bridge temp-directory names",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "full approximation suite, acceptance jobs and exact-SHA CI of this commit",
+   "status": "NOT_RUN",
+   "environment": "pending at receipt time"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "fa2a09f7337b12e1e44bfe2ff94159d551b130ce",
+  "status": "FAIL",
+  "details": "HOI4 approximation tools run 48597035998: shard 12 failed only the generalization-smoke time limit (1541 s > 900 s); smoke-b was cancelled at 45 minutes after its generalization-smoke step took 36 minutes; aggregate failed. HOI4 repository validation success."
+ },
+ "evidence_used": [
+  "job logs of run 48597035998",
+  "local profile of force_for_date on the pinned game files"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI (watch smoke-b and the shard holding test_generalization_smoke); repair first if red. Then M008f (tasks[143]); cursor not advanced.",
+ "notes": "One atomic CI repair; cursor stays 143. No recommendation changed by catalogue reuse: division_eval and complete_compositions now build the certified designer catalogues, validator and calculator once per compiled-data object (certified designer unmodified). The generalization smoke now states a division screen bound (screen_cap 40) because M008e had silently widened its small bounds; this narrows the combat screen inside the smoke only (an execution check, not acceptance evidence; all 32 statuses and unresolved counts are unchanged). tank_designs drops screen_cap, which is a division-screen option. No threshold, time limit, seed, runs, baseline or acceptance scenario changed; default screening is still complete. Capability: advisor runs faster (one measured country 64 s to 48 s from reuse alone); no limitation of the recommendations removed. Main deficiencies remaining: three Milestone A duels fail; the complete pool still makes CI slow."
+}

@@ -266,8 +266,8 @@ def combat_section(zf, tag, date, technologies, role, classes, dlcs, top, limit,
             opponents, oinfo = (dc.enemy_opponents(zf, enemy, date, assume=assume, start=start, land=land,
                                                 **({} if start_dlcs is None else {"start_dlcs": start_dlcs})) if enemy
                                 else dc.reference_opponents(technologies, dlcs, "date", land))
-            ranked, info = tc.rank(rows, technologies, opponents, oinfo, dlcs=dlcs, land=land,
-                                   **(combat_options or {}))
+            options = {k: v for k, v in (combat_options or {}).items() if k != "screen_cap"}  # division screen only
+            ranked, info = tc.rank(rows, technologies, opponents, oinfo, dlcs=dlcs, land=land, **options)
         except dc.CombatRankError as exc:
             raise TankDesignsError(str(exc)) from exc
         c = info["value"]

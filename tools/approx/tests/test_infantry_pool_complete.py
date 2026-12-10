@@ -4,7 +4,7 @@ import pytest
 from tools.approx import division_combat as dc
 from tools.approx import division_designs as dd
 from tools.approx.clausewitz import open_pinned
-from tools.approx.division_eval import evaluate
+from tools.approx.division_eval import designer_objects, evaluate
 from tools.approx.tech_at_date import build_report as tech_report
 
 LIMIT = 5  # deliberately tiny: the generator alone then misses whole compositions
@@ -66,3 +66,11 @@ def test_screen_holds_two_templates_of_every_line_composition(techs, land):
     assert dc.screen_size(rows) == len(dc.PREFILTER) + 2 * len(compositions)
     picked, _, _ = dc.screen_pool(rows, lambda t: True, dc.screen_size(rows))
     assert {dc._line_composition(r) for r, _ in picked} == compositions
+
+
+def test_designer_objects_are_built_once_per_compiled_data(land):
+    mod, _, full = land
+    first = designer_objects(mod, full)
+    assert designer_objects(mod, full) is first
+    other = designer_objects(mod, dict(full))  # another compiled-data object never reuses these
+    assert other is not first and designer_objects(mod, full) is not first

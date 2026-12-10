@@ -33,8 +33,11 @@ WAR_DATE = "1937.6.1"
 # M001 made simulated combat the default division objective, which cost about 100 s per country at the default combat
 # bounds (32 countries exceeded the CI job timeout). This smoke proves only that the chain runs and fails closed, so the
 # combat ranking is bounded to 3 candidates and 2 runs per cell (the certified simulator is still what ranks them).
+# M008e screens a complete infantry pool by default, which silently widened these bounds (about 26 minutes in CI against
+# the 15-minute limit), so the smoke states its own screen bound too. Complete screening stays the default everywhere
+# else and is covered by test_infantry_pool_complete and the acceptance jobs.
 BOUNDS = {"tank_roles": ["light"], "top": 1, "tank_limit": 10, "division_limit": 30, "air_limit": 50,
-          "ship_limit": 20, "max_hulls": 1, "combat_options": {"max_candidates": 3, "runs": 2}}
+          "ship_limit": 20, "max_hulls": 1, "combat_options": {"max_candidates": 3, "runs": 2, "screen_cap": 40}}
 SECTIONS = ("construction", "technologies", "land", "air", "navy", "production")
 
 

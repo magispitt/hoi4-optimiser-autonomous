@@ -49,7 +49,7 @@ import sys
 from tools.approx import division_combat as dc
 from tools.approx.clausewitz import open_pinned
 from tools.approx.objective import Objective, ObjectiveError, load as load_objective
-from tools.approx.division_eval import (GOLDEN_STATUS, STAT_CONTEXTS, _land, build_count_template,
+from tools.approx.division_eval import (GOLDEN_STATUS, STAT_CONTEXTS, _land, build_count_template, designer_objects,
                                        resolve_equipment, unlocked_equipment)
 from tools.approx.tech_index import CLASSIFICATION, tagged
 
@@ -299,9 +299,8 @@ def complete_compositions(sec, technologies, dlcs, stat_context, land, have, wid
     mod, _, full = land or _land()
     techs = sorted(set(technologies))
     # the same designer calls as division_eval.evaluate, with the catalogues built once for the whole enumeration
-    catalogs = (mod.BattalionCatalog.from_compiled(full), mod.DivisionRulesCatalog.from_compiled(full), full)
-    validator = mod.DivisionLegalityValidator.from_compiled(full)
-    calculator = mod.DivisionStatCalculator.from_compiled(full)
+    bcat_, rules_, validator, calculator = designer_objects(mod, full)
+    catalogs = (bcat_, rules_, full)
     lctx = mod.DivisionLegalityContext(technologies=frozenset(techs), enabled_dlcs=frozenset(dlcs))
     dctx = (mod.DivisionContext(battalion_context=mod.BattalionContext(technologies=frozenset(techs)))
             if stat_context == "date" else mod.DivisionContext())

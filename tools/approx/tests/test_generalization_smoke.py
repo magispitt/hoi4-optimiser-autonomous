@@ -63,3 +63,23 @@ def test_classification_of_report_shapes(mutation, expected):
     report = {"schema": gs.ffd.SCHEMA, "classification": gs.CLASSIFICATION, "exactness_evidence": False,
               "tag": "TAG", "unresolved": [], **{s: {"present": True} for s in gs.SECTIONS}, **mutation}
     assert gs.classify(None, "TAG", lambda *a, **k: json.loads(json.dumps(report)))["status"] == expected
+
+
+def test_smoke_screen_bound_reaches_the_division_screen_only(zf):
+    cap = gs.BOUNDS["combat_options"]["screen_cap"]
+    tag = gs.sample(zf)[0][0]
+    report = gs.ffd.build_report(zf, tag, gs.WAR_DATE, **gs.BOUNDS)  # the tank stage must accept the same options
+    infos = []
+
+    def walk(node):
+        if isinstance(node, dict):
+            if "screen_cap" in node:
+                infos.append((node["screen_cap"], node["screened"]))
+            for v in node.values():
+                walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v)
+
+    walk(report)
+    assert infos and all(c == cap and screened <= cap for c, screened in infos)
