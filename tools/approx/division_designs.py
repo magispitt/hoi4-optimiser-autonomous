@@ -49,7 +49,8 @@ import sys
 from tools.approx import division_combat as dc
 from tools.approx.clausewitz import open_pinned
 from tools.approx.objective import Objective, ObjectiveError, load as load_objective
-from tools.approx.division_eval import GOLDEN_STATUS, STAT_CONTEXTS, _land, resolve_equipment, unlocked_equipment
+from tools.approx.division_eval import (GOLDEN_STATUS, STAT_CONTEXTS, _land, build_count_template,
+                                       resolve_equipment, unlocked_equipment)
 from tools.approx.tech_index import CLASSIFICATION, tagged
 
 SCHEMA = "division_designs/1"
@@ -62,6 +63,7 @@ DEFAULT_TOP = 5
 ALL_ROWS = 10 ** 9
 MAX_PAIR_POOLS = 15  # combat objective: bound on the two-line-unit sub-pools searched
 PAIR_POOL_LIMIT = 150  # and on the legal templates generated in each sub-pool
+COMPLETE_CAP = 6000  # M008e: bound on the directly enumerated infantry count templates (printed when hit)
 DEFAULT_LIMIT = 2000
 DEFAULT_MAX_SUPPORT = 2
 DEFAULT_OBJECTIVE = dc.OBJECTIVE  # R001: build_report/CLI default; ranked by simulated combat
@@ -265,6 +267,87 @@ def designs_for(technologies, width, role="infantry", line_units=None, support_u
     }
 
 
+def line_compositions(widths, lo, hi):
+    """Every ``{unit: count}`` with positive counts whose summed width lies in ``[lo, hi]`` (deterministic order)."""
+    units = sorted(u for u in widths if widths[u] > 0)
+
+    def walk(i, total, picked):
+        if i == len(units):
+            if picked and total >= lo - 1e-9:
+                yield dict(picked)
+            return
+        unit, n = units[i], 0
+        while total + n * widths[unit] <= hi + 1e-9:
+            yield from walk(i + 1, total + n * widths[unit], picked + ([(unit, n)] if n else []))
+            n += 1
+    return walk(0, 0.0, [])
+
+
+def _count_key(line, support):
+    counts = dict(line)
+    for s in support:
+        counts[s] = counts.get(s, 0) + 1
+    return tuple(sorted(counts.items()))
+
+
+def complete_compositions(sec, technologies, dlcs, stat_context, land, have, width, width_slack, max_support,
+                          cap=None):
+    """M008e: every line composition of the section's line units inside the width bounds, with every support set of
+    at most ``max_support``, that ``have`` (generator rows) does not already hold -> (extra legal rows, bounds).
+    Each is a count template evaluated by the certified Land Designer; illegal ones are dropped, never repaired."""
+    cap = COMPLETE_CAP if cap is None else cap
+    mod, _, full = land or _land()
+    techs = sorted(set(technologies))
+    # the same designer calls as division_eval.evaluate, with the catalogues built once for the whole enumeration
+    catalogs = (mod.BattalionCatalog.from_compiled(full), mod.DivisionRulesCatalog.from_compiled(full), full)
+    validator = mod.DivisionLegalityValidator.from_compiled(full)
+    calculator = mod.DivisionStatCalculator.from_compiled(full)
+    lctx = mod.DivisionLegalityContext(technologies=frozenset(techs), enabled_dlcs=frozenset(dlcs))
+    dctx = (mod.DivisionContext(battalion_context=mod.BattalionContext(technologies=frozenset(techs)))
+            if stat_context == "date" else mod.DivisionContext())
+
+    def calculate(line, support):
+        """(DivisionTemplate, stats dict) or None when the designer cannot build or calculate it."""
+        tpl = build_count_template(mod, catalogs, {"line": line, "support": list(support)}, techs)[0]
+        if tpl is None:
+            return None
+        try:
+            res = calculator.calculate(tpl, dctx).to_dict(include_trace=False)
+        except (mod.DivisionStatCalculationError, ValueError, KeyError):
+            return None
+        return tpl, res
+
+    widths = {}
+    for unit in sorted(sec["line_candidates"]["value"]):
+        # a lone battalion may be illegal (no organisation); only its designer combat width is read here
+        got = calculate({unit: 1}, ())
+        if got is not None:
+            widths[unit] = got[1]["stats"]["combat_width"]
+    supports = sorted(sec["support_candidates"]["value"])
+    lines = list(line_compositions(widths, width - width_slack, width))
+    seen = {tuple(sorted(r["composition"].items())) for r in have}
+    todo = []  # smallest support sets first, so a cap never hides a whole line composition behind support variants
+    for k in range(max_support + 1):
+        todo += [(line, sup) for sup in itertools.combinations(supports, k) for line in lines
+                 if _count_key(line, sup) not in seen]
+    out = []
+    for line, sup in todo[:cap]:
+        got = calculate(line, sup)
+        if got is None:
+            continue
+        tpl, res = got
+        stats = res["stats"]
+        if not width - width_slack - 1e-9 <= stats["combat_width"] <= width + 1e-9:
+            continue
+        if not validator.validate(tpl, lctx).is_legal:
+            continue
+        out.append({"template": tpl.to_dict(), "template_id": res.get("template_id"),
+                    "composition": dict(_count_key(line, sup)), "objective": None,
+                    "equipment_ic": stats.get(IC_STAT), "stats": stats, "is_legal": True})
+    return out, {"line_compositions": len(lines), "templates_evaluated": min(len(todo), cap),
+                 "legal_templates_added": len(out), "template_cap": cap, "stopped_by_cap": len(todo) > cap}
+
+
 def combat_pool(technologies, width, role, line_units, support_units, dlcs, limit, width_slack, max_support,
                 stat_context, land):
     """Candidate section for the combat objective: the whole-pool Pareto set merged with the Pareto set of every
@@ -283,13 +366,23 @@ def combat_pool(technologies, width, role, line_units, support_units, dlcs, limi
         stopped += bool(sub["search_bounds"]["value"]["stopped_by_limit"])
         for r in sub["templates"]:
             rows.setdefault(r["template_id"], r)
+    complete = None
+    if role == "infantry":  # M008e: the generator's limit must not hide whole line compositions
+        extra, complete = complete_compositions(sec, technologies, dlcs, stat_context, land, rows.values(),
+                                                float(width), float(width_slack), max_support)
+        for r in extra:
+            rows.setdefault(r["template_id"], r)
     merged = [rows[k] for k in sorted(rows)]
     unresolved = list(sec["unresolved"])
+    if complete and complete["stopped_by_cap"]:
+        unresolved.append(tagged(f"complete line-composition enumeration stopped at {COMPLETE_CAP} templates",
+                                 "APPROXIMATED"))
     if merged:
         unresolved = [u for u in unresolved if not str(u["value"]).startswith("no legal template")]
     bounds = tagged({**sec["search_bounds"]["value"], "line_pair_pools": len(pairs),
                      "line_pair_pool_cap": MAX_PAIR_POOLS,
-                     "line_pair_pool_template_limit": min(limit, PAIR_POOL_LIMIT), "line_pair_pools_stopped_by_limit": stopped},
+                     "line_pair_pool_template_limit": min(limit, PAIR_POOL_LIMIT), "line_pair_pools_stopped_by_limit": stopped,
+                     **({"complete_compositions": complete} if complete else {})},
                     "APPROXIMATED")
     return {**sec, "templates": merged, "pareto_size": len(merged), "search_bounds": bounds, "unresolved": unresolved}
 
@@ -303,8 +396,12 @@ def combat_rank_section(sec, technologies, opponents, opponent_info, top=DEFAULT
     unresolved = list(sec["unresolved"])
     if rows:
         try:
+            options = dict(combat_options or {})
+            if "complete_compositions" in (sec.get("search_bounds") or {}).get("value", {}):
+                # M008e: a complete pool is screened completely (each line composition keeps its two best templates)
+                options.setdefault("screen_cap", max(dc.MAX_SCREEN, dc.screen_size(rows)))
             ranked, info = dc.rank(rows, technologies, opponents, opponent_info, dlcs=dlcs,
-                                   stat_context=stat_context, land=land, **(combat_options or {}))
+                                   stat_context=stat_context, land=land, **options)
         except dc.CombatRankError as exc:
             raise DivisionDesignsError(str(exc)) from exc
         c = info["value"]

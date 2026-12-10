@@ -114,6 +114,11 @@ def _line_composition(row):
     return tuple(sorted(counts.items()))
 
 
+def screen_size(rows):
+    """Screen slots that hold every ranking top and two templates of every distinct line composition (M008e)."""
+    return len(PREFILTER) + 2 * len({_line_composition(r) for r in rows})
+
+
 def screen_pool(rows, accept_fn, cap=MAX_SCREEN):
     """Adapter-accepted rows to screen -> ([(row, accepted)], rejected ids, naive top id per ranking).
 
@@ -290,7 +295,7 @@ def summarise(cells, weights=None):
 
 def rank(rows, technologies, opponents, opponent_info, *, dlcs=(), stat_context="date", land, combat=None,
          max_candidates=DEFAULT_CANDIDATES, terrains=DEFAULT_TERRAINS, runs=DEFAULT_RUNS, seed=DEFAULT_SEED,
-         terrain_weights=None):
+         terrain_weights=None, screen_cap=MAX_SCREEN):
     """Rank designer rows by simulated combat -> (ranked rows with ``combat``, combat report section).
     ``terrain_weights`` (M005, e.g. the border terrain mix) replaces ``terrains`` by its keys and weights the mean."""
     _positive("--combat-candidates", max_candidates)
@@ -302,7 +307,8 @@ def rank(rows, technologies, opponents, opponent_info, *, dlcs=(), stat_context=
         raise CombatRankError("at least one terrain is needed")
     sim, adapter = _engine(combat)
     techs = sorted(set(technologies))
-    pool, rejected, tops = screen_pool(rows, lambda t: accept(t, techs, dlcs, stat_context, land, sim, adapter))
+    pool, rejected, tops = screen_pool(rows, lambda t: accept(t, techs, dlcs, stat_context, land, sim, adapter),
+                                       screen_cap)
     screened = sorted(
         ((summarise(fight_cells(sim, adapter, mine, opponents, terrains, 1, seed, "expected"),
                    terrain_weights)["score"], row, mine)
@@ -319,7 +325,7 @@ def rank(rows, technologies, opponents, opponent_info, *, dlcs=(), stat_context=
         out.append({**row, "combat": {**summarise(cells, terrain_weights), "cells": cells}})
     out.sort(key=lambda r: (-r["combat"]["score"], r["equipment_ic"], r["template_id"]))
     info = {"metric": METRIC, "candidate_cap": max_candidates, "candidates_simulated": len(out),
-            "pareto_size": len(rows), "screened": len(pool), "screen_cap": MAX_SCREEN, "screen": SCREEN_NOTE,
+            "pareto_size": len(rows), "screened": len(pool), "screen_cap": screen_cap, "screen": SCREEN_NOTE,
             "adapter_rejected": len(rejected), "naive_top_by_stat": tops, "opponents": opponent_info,
             "terrains": list(terrains), "engine": "stochastic", "runs": runs, "seed": seed,
             **({"terrain_weights": terrain_weights} if terrain_weights else {}),

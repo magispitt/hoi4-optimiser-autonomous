@@ -18,7 +18,7 @@ def report():
 
 
 def result(bid):
-    return json.loads((APPROX / (ma.SCENARIOS[bid]["result"] + ".json")).read_text(encoding="utf-8"))
+    return json.loads((APPROX / "milestone_a_pre_m008e" / (ma.SCENARIOS[bid]["result"] + ".json")).read_text(encoding="utf-8"))
 
 
 def test_covers_all_four_benchmarks_and_all_setups(report):

@@ -1,7 +1,7 @@
 """Split the approximation-tool test files into CI shards (X081; a speed aid only).
 
 Every tests/test_*.py file is assigned to exactly one shard, so a new test file runs without editing this module.
-Weights only balance the shards (seconds measured locally on 2026-12-02; force_for_date-heavy files re-estimated from the CI durations of run 47800585540 after M001 made simulated combat the default division objective); a missing or stale weight never drops a file. Weights of files with durations in CI run 47891747847 (2026-12-07) were re-estimated in seconds from that run after R005 made tank ranking combat-based and pushed shards to the 45-minute job limit; shard count raised 6 -> 10. 2026-12-08 repair: CI run 47989397142 (R010 head a6dd005) cancelled shard 8 at the 45-minute limit with no duration output (its weights summed to about 1500, so some of its files cost far more than weighted); the weights of the four files that shared that shard other than the unambiguously light ones (generalization_smoke, border_front, war_date_sweep, coalition) were raised as ESTIMATES (not measurements) so the greedy partition spreads them, and the shard count was raised 10 -> 14. Re-measure from the next completed run's --durations output. 2026-12-10 repair: test_strategy_search.py alone took 2190 s in run 48424120736 and hit the 45-minute limit in run 48437911869, so its four-candidate tests moved to test_strategy_search_pair.py; weights of the long files were re-set from the --durations output of those two runs (the pair/non-pair split of strategy_search is estimated from it).
+Weights only balance the shards (seconds measured locally on 2026-12-02; force_for_date-heavy files re-estimated from the CI durations of run 47800585540 after M001 made simulated combat the default division objective); a missing or stale weight never drops a file. Weights of files with durations in CI run 47891747847 (2026-12-07) were re-estimated in seconds from that run after R005 made tank ranking combat-based and pushed shards to the 45-minute job limit; shard count raised 6 -> 10. 2026-12-08 repair: CI run 47989397142 (R010 head a6dd005) cancelled shard 8 at the 45-minute limit with no duration output (its weights summed to about 1500, so some of its files cost far more than weighted); the weights of the four files that shared that shard other than the unambiguously light ones (generalization_smoke, border_front, war_date_sweep, coalition) were raised as ESTIMATES (not measurements) so the greedy partition spreads them, and the shard count was raised 10 -> 14. Re-measure from the next completed run's --durations output. 2026-12-10 repair: test_strategy_search.py alone took 2190 s in run 48424120736 and hit the 45-minute limit in run 48437911869, so its four-candidate tests moved to test_strategy_search_pair.py; weights of the long files were re-set from the --durations output of those two runs (the pair/non-pair split of strategy_search is estimated from it). M008e (2026-12-10): test_force_for_date.py alone took 2549 s of 2700 in run 48549068755, so the tests that build their own reports moved unchanged to test_force_for_date_combat.py (split estimated from that run's --durations).
 """
 from __future__ import annotations
 
@@ -49,7 +49,8 @@ WEIGHTS = {
     "test_focus_index.py": 1,
     "test_focus_path.py": 1,
     "test_focus_rewards.py": 12,
-    "test_force_for_date.py": 1810,
+    "test_force_for_date.py": 1400,
+    "test_force_for_date_combat.py": 1200,
     "test_front_door.py": 3,
     "test_generalization_smoke.py": 670,
     "test_land_bridge.py": 48,

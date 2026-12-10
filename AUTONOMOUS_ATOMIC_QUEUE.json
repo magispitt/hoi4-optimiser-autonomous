@@ -4,7 +4,7 @@
  "branch": "autonomous-dev",
  "milestone": "v0.90",
  "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
- "cursor": 142,
+ "cursor": 143,
  "queue_rules": {
   "one_task_per_scheduled_invocation": false,
   "max_task_commits_per_invocation": 3,
@@ -2052,7 +2052,7 @@
    "id": "M008e",
    "track": "approximation (milestone A)",
    "title": "Milestone A remedy 3: remove the generator truncation that hides passing infantry designs",
-   "objective": "M008d (tools/approx/milestone_a_feasibility.json) found legal templates passing every ENG duel (7 infantry + 2 artillery with support artillery) that the advisor never generates: division_limit 60 stops its generator. Make the advisor's infantry candidate pool complete over line compositions inside its declared width and support bounds, country-general (the full DivisionConstrainedGenerator was too slow without a limit in M008d: enumerate compositions directly or raise limits per sub-pool), then measure what the unchanged equal-IC ranking picks on all four benchmarks and re-run those whose pick changes. For ROM and GER, where nothing screened passes, measure the unscreened bounds (combat width window, three or more support companies) before concluding.",
+   "objective": "Make the advisor's infantry candidate pool complete over line compositions inside its declared width and support bounds, country-general, then measure what the unchanged equal-IC ranking picks on all four benchmarks and re-run those whose pick changes.",
    "required_semantics": [
     "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
     "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
@@ -2063,7 +2063,32 @@
     "If no remedy is supported by the diagnosis, commit the diagnosis and the measured alternatives, leave Milestone A NOT_MET and say so."
    ],
    "done_when": "Complete-pool change (or a measured statement that it does not change any pick) with regressions, re-run results and a changed-verdict table, readiness.json rebuilt from committed results, and approx-tools CI passing; Milestone A stays NOT_MET unless every duel passes; queue cursor advances by exactly one.",
-   "worker_inserted": "follow-up to M008d 2026-12-10 (session_015GHZVxv5NMmrSNyF7UuLeG); AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07'"
+   "worker_inserted": "follow-up to M008d 2026-12-10 (session_015GHZVxv5NMmrSNyF7UuLeG); AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07'",
+   "amended": {
+    "original": {
+     "objective": "M008d (tools/approx/milestone_a_feasibility.json) found legal templates passing every ENG duel (7 infantry + 2 artillery with support artillery) that the advisor never generates: division_limit 60 stops its generator. Make the advisor's infantry candidate pool complete over line compositions inside its declared width and support bounds, country-general (the full DivisionConstrainedGenerator was too slow without a limit in M008d: enumerate compositions directly or raise limits per sub-pool), then measure what the unchanged equal-IC ranking picks on all four benchmarks and re-run those whose pick changes. For ROM and GER, where nothing screened passes, measure the unscreened bounds (combat width window, three or more support companies) before concluding."
+    },
+    "date": "2026-12-10",
+    "by": "worker session_015GHZVzhxuFrn9BieY4V8mS",
+    "reason": "The complete pool, the pick measurement on all four benchmarks and the re-runs filled the run; the unscreened-bounds measurement for ROM and GER (combat width window, three or more support companies) moved unchanged to M008f. No acceptance bar changed."
+   }
+  },
+  {
+   "id": "M008f",
+   "track": "approximation (milestone A)",
+   "title": "Milestone A remedy 4: measure the unscreened bounds for the three remaining failing duels",
+   "objective": "After M008e three duels still fail, all against the start template (ROM vs SOV and HUN: win rate 0.000 < 0.013 in seeds 102 and 103; GER vs FRA: mean exchange 0.498). Measure, with the M008d screen-and-confirm method, the bounds not yet screened for ROM and GER (combat width window, three or more support companies) and state whether any legal template passes. Do not change an advisor bound unless the change is country-general and justified by the measurement.",
+   "required_semantics": [
+    "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+    "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+    "Country-general: no country-specific hard-coding; no gameplay captures.",
+    "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+    "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+    "The duel threshold (every held-out seed exchange >= 0.5 and win rate >= the opponent's) and the baselines are unchanged; a remedy that passes only by changing seeds, runs, terrains or baselines is not a remedy.",
+    "If no remedy is supported by the diagnosis, commit the diagnosis and the measured alternatives, leave Milestone A NOT_MET and say so."
+   ],
+   "done_when": "Committed measurement with regressions and approx-tools CI passing; Milestone A stays NOT_MET unless every duel passes; queue cursor advances by exactly one.",
+   "worker_inserted": "split from M008e 2026-12-10 (session_015GHZVzhxuFrn9BieY4V8mS); AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07'"
   },
   {
    "id": "E001",

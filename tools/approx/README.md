@@ -1554,3 +1554,29 @@ benchmark's failure comes from search truncation, not from the ranking setup. It
 (mean exchange 0.507). **Not a remedy:** no advisor bound, ranking, result or verdict is changed, and Milestone A stays
 NOT_MET. **Limits:** the screen is a heuristic (rejected templates were not fought stochastically); width other than 20,
 three or more supports and non-infantry line units are NOT screened, so "none" is not a proof that none exists.
+
+
+## Complete infantry candidate pool (M008e)
+
+`division_designs.combat_pool` for the `infantry` role now adds, by direct enumeration, every line composition of the
+unlocked infantry line units inside the width bounds with every support set of at most `--max-support`, whatever the
+generator's `--limit` stopped at (`search_bounds.complete_compositions`; hard cap 6000 templates, printed when hit).
+The combat screen then holds the two best templates (soft attack and defence per IC) of **every** line composition
+instead of stopping at 200. Other roles, single-stat objectives and widths outside the bounds are unchanged. The ranking
+itself is unchanged. `milestone_a_diagnosis`, `milestone_a_remedy_probe` and `milestone_a_feasibility` reports describe
+the earlier recommendations, kept in `milestone_a_pre_m008e/`. PLANNING_APPROXIMATION; never exactness evidence.
+
+
+Measured on the four benchmarks (same seeds 101-103, 20 runs, baselines and thresholds; enemy-estimate columns are
+means over the estimate's opponents):
+
+| Benchmark | Recommended template (divisions) | Failing duels before -> after | Milestone |
+|---|---|---|---|
+| ROM vs SOV | division-393a11db597c83c0 (32), unchanged | historical start -> historical start (win rate) | NOT_MET |
+| ROM vs HUN | division-393a11db597c83c0 (32), unchanged | historical start -> historical start (win rate) | NOT_MET |
+| GER vs FRA | division-e2c3524578ebbf62 (150), was 159fcb3cff5373d8 (162) | infantry_9_1, infantry_7_2, historical start -> historical start (0.498) | NOT_MET |
+| ENG vs GER | division-e2c3524578ebbf62 (79), was 159fcb3cff5373d8 (85) | infantry_9_1, infantry_7_2, historical start -> none | **MET** |
+
+The new ENG and GER pick is 7 infantry + 2 artillery with support artillery. The margins are thin (ENG against the
+start template: mean exchange 0.507; no battle against it is won by either side within the time limit). The three-country
+worked examples were regenerated (their recommended templates changed).

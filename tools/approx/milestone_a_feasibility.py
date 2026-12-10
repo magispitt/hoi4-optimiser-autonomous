@@ -3,7 +3,8 @@ evidence)?
 
 For each benchmark, every line composition of the advisor's infantry line units at the recorded combat width, with up to
 two of its support companies, is built as a count template and checked by the certified Land Designer / combat adapter
-(complete enumeration inside these bounds, unlike the advisor's generator, which stops at ``division_limit``).
+(complete enumeration inside these bounds, unlike the advisor's generator of the time, which stopped at
+``division_limit``; since M008e the advisor's pool is complete up to its own support bound).
 
   * screen: deterministic expected-value engine against the recorded failing baselines, in the recorded duel setup, with
     the fielded divisions APPROXIMATED as the recommendation's total equipment IC / the template's IC;

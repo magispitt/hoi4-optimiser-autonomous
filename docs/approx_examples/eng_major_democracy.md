@@ -22,7 +22,7 @@
 
 ## Recommended designs
 
-- division infantry: [{'artillery': 1, 'artillery_brigade': 4, 'infantry': 4}, {'artillery_brigade': 4, 'infantry': 4}] [stats SOURCE_DERIVED]
+- division infantry: [{'artillery': 1, 'artillery_brigade': 2, 'infantry': 7}, {'artillery': 1, 'artillery_brigade': 4, 'infantry': 4}] [stats SOURCE_DERIVED]
 - tank light: none buildable [UNRESOLVED] [stats SOURCE_DERIVED]
 - tank medium: none buildable [UNRESOLVED] [stats SOURCE_DERIVED]
 - air fighter: none buildable [UNRESOLVED]
@@ -30,9 +30,9 @@
 
 ## Production by the war date
 
-- candidates: {"role": "infantry", "template_id": "division-f19e88fe716322bf", "candidates": ["artillery_equipment_1", "infantry_equipment_1"]}
-- artillery_equipment_1: share 0.653979239, units 8284 [APPROXIMATED]
-- infantry_equipment_1: share 0.346020761, units 30684 [APPROXIMATED]
+- candidates: {"role": "infantry", "template_id": "division-e2c3524578ebbf62", "candidates": ["artillery_equipment_1", "infantry_equipment_1"]}
+- artillery_equipment_1: share 0.375, units 4750 [APPROXIMATED]
+- infantry_equipment_1: share 0.625, units 55423 [APPROXIMATED]
 
 ## Unresolved (aggregated)
 

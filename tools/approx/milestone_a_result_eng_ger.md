@@ -2,13 +2,13 @@
 
 PLANNING_APPROXIMATION; not exactness evidence. Certified Land Combat Simulator, one template per side, no tactics, planning, supply or air.
 
-Held-out seeds [101, 102, 103] (ranking used seed 1), 20 runs per cell, plains and forest, attack and defence. Milestone A: **NOT_MET**.
+Held-out seeds [101, 102, 103] (ranking used seed 1), 20 runs per cell, plains and forest, attack and defence. Milestone A: **MET**.
 
 ## Forces (same factories and manpower)
 
 | Force | Template | Divisions fielded | Equipped | Manned | Equipment IC / division |
 |---|---|---|---|---|---|
-| recommended | division-159fcb3cff5373d8 | 85 | 85 | 227 | 518.0 |
+| recommended | division-e2c3524578ebbf62 | 79 | 79 | 219 | 560.0 |
 | previous_soft_attack | division-2606a3ffb8469000 | 47 | 47 | 249 | 926.0 |
 | infantry_9_1 | infantry_9_1 | 63 | 63 | 180 | 701.0 |
 | infantry_7_2 | infantry_7_2 | 63 | 63 | 206 | 703.0 |
@@ -18,16 +18,16 @@ Held-out seeds [101, 102, 103] (ranking used seed 1), 20 runs per cell, plains a
 
 | Baseline | Verdict | Mean exchange (range over seeds) | Mean win rate | Failures |
 |---|---|---|---|---|
-| previous_soft_attack | PASS | 0.647 (0.646-0.647) | 0.000 | - |
-| infantry_9_1 | FAIL | 0.491 (0.491-0.491) | 0.000 | seed 101: mean exchange 0.491 < 0.5; seed 102: mean exchange 0.491 < 0.5; seed 103: mean exchange 0.491 < 0.5 |
-| infantry_7_2 | FAIL | 0.500 (0.500-0.500) | 0.000 | seed 101: mean exchange 0.500 < 0.5; seed 103: mean exchange 0.500 < 0.5 |
-| historical_start_template | FAIL | 0.482 (0.481-0.482) | 0.000 | seed 101: mean exchange 0.481 < 0.5; seed 102: mean exchange 0.482 < 0.5; seed 103: mean exchange 0.482 < 0.5 |
+| previous_soft_attack | PASS | 0.673 (0.673-0.674) | 0.000 | - |
+| infantry_9_1 | PASS | 0.514 (0.514-0.514) | 0.000 | - |
+| infantry_7_2 | PASS | 0.524 (0.524-0.525) | 0.000 | - |
+| historical_start_template | PASS | 0.507 (0.507-0.507) | 0.000 | - |
 
 ## Each force against the enemy estimate (enemy fields the same total equipment IC)
 
 | Force | Divisions | Mean win rate | Mean exchange | Exchange standard error |
 |---|---|---|---|---|
-| recommended | 85 | 1.000 | 0.960 | 0.000 |
+| recommended | 79 | 1.000 | 0.968 | 0.000 |
 | previous_soft_attack | 47 | 1.000 | 0.910 | 0.000 |
 | infantry_9_1 | 63 | 1.000 | 0.965 | 0.000 |
 | infantry_7_2 | 63 | 1.000 | 0.965 | 0.000 |

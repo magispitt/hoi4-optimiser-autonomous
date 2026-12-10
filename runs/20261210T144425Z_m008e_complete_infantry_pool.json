@@ -1,0 +1,89 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-10T14:05:49Z",
+ "run_finished_at": "2026-12-10T14:44:25Z",
+ "starting_commit": "0564a24491241911b19653bddcc09477fb91260f",
+ "precommit_head": "0564a24491241911b19653bddcc09477fb91260f",
+ "topic": "M008e: complete infantry candidate pool; four Milestone A benchmarks re-run (follow-up M008f)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "runs/20261210T144425Z_m008e_complete_infantry_pool.json",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "docs/approx_examples/eng_major_democracy.md",
+  "docs/approx_examples/rom_minor_communist_branch.md",
+  "docs/approx_examples/sov_major_non_democracy.md",
+  "tools/approx/README.md",
+  "tools/approx/division_combat.py",
+  "tools/approx/division_designs.py",
+  "tools/approx/milestone_a_feasibility.py",
+  "tools/approx/milestone_a_result_eng_ger.json",
+  "tools/approx/milestone_a_result_eng_ger.md",
+  "tools/approx/milestone_a_result_ger_fra.json",
+  "tools/approx/milestone_a_result_ger_fra.md",
+  "tools/approx/readiness.json",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_force_for_date.py",
+  "tools/approx/tests/test_milestone_a.py",
+  "tools/approx/tests/test_milestone_a_diagnosis.py",
+  "tools/approx/tests/test_milestone_a_feasibility.py",
+  "tools/approx/tests/test_milestone_a_remedy_probe.py",
+  "tools/approx/milestone_a_pre_m008e/README.md",
+  "tools/approx/milestone_a_pre_m008e/milestone_a_result.json",
+  "tools/approx/milestone_a_pre_m008e/milestone_a_result_eng_ger.json",
+  "tools/approx/milestone_a_pre_m008e/milestone_a_result_ger_fra.json",
+  "tools/approx/milestone_a_pre_m008e/milestone_a_result_rom_hun.json",
+  "tools/approx/tests/test_force_for_date_combat.py",
+  "tools/approx/tests/test_infantry_pool_complete.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_milestone_a, _diagnosis, _remedy_probe, _feasibility, test_front_door, test_ci_workflow, test_infantry_pool_complete, test_examples (138 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_infantry_pool_complete, test_division_designs, test_division_combat (21 passed, 2 failed on a test import mistake, fixed; the new file then passed 5/5)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py (CONTROL_PLANE_OK)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "milestone_a benchmark, all four scenarios, same seeds/runs/baselines",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python -m tools.approx.examples --write",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "test_land_force_design with division tests (stopped by a 300 s local timeout before finishing)",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "full approximation test suite (includes test_force_for_date*) and exact-SHA CI of this commit",
+   "status": "NOT_RUN",
+   "environment": "pending at receipt time"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "0564a24491241911b19653bddcc09477fb91260f",
+  "status": "PASS",
+  "details": "HOI4 repository validation 48549068709 and HOI4 approximation tools 48549068755 success; source-contract workflow not applicable"
+ },
+ "evidence_used": [
+  "certified Land Designer and Land Combat Simulator, unmodified, on the pinned game files",
+  "committed milestone_a results and M008d feasibility screen"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI (approximation tools about an hour); repair first if red. Then M008f (tasks[143]).",
+ "notes": "Capability improved: the force_for_date / land_force_design infantry recommendation now considers every line composition inside its width and support bounds; ENG and GER recommend 7 infantry + 2 artillery with support artillery instead of a template that lost to plain infantry. Limitation removed: generator truncation (division_limit) and the 200-template screen cap no longer hide infantry compositions. Benchmark results changed: failing duels 8 -> 3. ENG vs GER NOT_MET -> MET; GER vs FRA 3 failures -> 1 (start template, exchange 0.498); ROM vs SOV and HUN unchanged (re-run identical apart from runtime). Flagship advisor benefit: yes; flagship stays NOT READY. Regression changes: test_milestone_a GER start-template pin 0.477 -> 0.498; the M008b/c/d report regressions now read the results they were computed from, copied unchanged to tools/approx/milestone_a_pre_m008e/; worked examples regenerated. No threshold, seed, bound, baseline or scenario changed. CI infrastructure: test_force_for_date.py took 2549 of 2700 s in the starting HEAD's run, so five tests moved unchanged to test_force_for_date_combat.py. Task amendment: unscreened-bounds measurement for ROM and GER moved to M008f (original objective kept under amended.original). Main deficiencies remaining: three duels fail; ENG's margin is thin (0.507, no wins either side); added runtime may push CI jobs near their limit."
+}

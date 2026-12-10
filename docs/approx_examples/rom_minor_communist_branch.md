@@ -24,7 +24,7 @@
 
 ## Recommended designs
 
-- division infantry: [{'artillery': 1, 'artillery_brigade': 4, 'infantry': 4}, {'artillery_brigade': 4, 'infantry': 4}] [stats SOURCE_DERIVED]
+- division infantry: [{'artillery': 1, 'artillery_brigade': 4, 'infantry': 4}, {'anti_air_brigade': 1, 'artillery': 1, 'artillery_brigade': 3, 'infantry': 5}] [stats SOURCE_DERIVED]
 - tank light: none buildable [UNRESOLVED] [stats SOURCE_DERIVED]
 - tank medium: none buildable [UNRESOLVED] [stats SOURCE_DERIVED]
 - air fighter: none buildable [UNRESOLVED]
@@ -39,7 +39,7 @@
 ## Design availability
 
 - division infantry division-f19e88fe716322bf: from None [UNRESOLVED]; unlock technologies ['gw_artillery', 'infantry_weapons', 'infantry_weapons1']
-- division infantry division-2e4924a2522b1713: from None [UNRESOLVED]; unlock technologies ['gw_artillery', 'infantry_weapons', 'infantry_weapons1']
+- division infantry division-af06e768ef876624: from None [UNRESOLVED]; unlock technologies ['gw_artillery', 'infantry_weapons', 'infantry_weapons1', 'interwar_antiair']
 
 ## Focus goal
 
@@ -81,7 +81,7 @@
 - 1939.7.13: Assign the newly completed military factory to the production lines [APPROXIMATED; production: EXPERIMENTAL (final after fix 3/3)]
 - 1939.9.1: Expected force on the war date (no combat prediction) [APPROXIMATED; production: EXPERIMENTAL (final after fix 3/3)]
 - date UNRESOLVED: Create the division template division-f19e88fe716322bf (infantry) [UNRESOLVED; design_availability: EXPERIMENTAL]
-- date UNRESOLVED: Create the division template division-2e4924a2522b1713 (infantry) [UNRESOLVED; design_availability: EXPERIMENTAL]
+- date UNRESOLVED: Create the division template division-af06e768ef876624 (infantry) [UNRESOLVED; design_availability: EXPERIMENTAL]
 
 ## Unresolved (aggregated)
 
