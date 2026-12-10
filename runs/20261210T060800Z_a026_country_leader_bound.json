@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-10T06:05:58Z",
+  "run_finished_at": "2026-12-10T06:08:35Z",
+  "starting_commit": "b8744286dc508b5baa9a0e0bb6461f2690eced6b",
+  "precommit_head": "b8744286dc508b5baa9a0e0bb6461f2690eced6b",
+  "topic": "A026: country-leader contributors bounded over every serialized ruling-party leader (diagnostics)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "runs/20261210T060800Z_a026_country_leader_bound.json",
+    ".github/workflows/source-contract-v2.yml",
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "working/v090/source_provenance/source_leader_contributor_bound.py",
+    "working/v090/source_provenance/source_leader_contributor_bound_cli.py",
+    "working/v090/source_provenance/test_source_leader_contributor_bound.py",
+    "working/v090/source_provenance/COUNTRY_LEADER_CONTRIBUTOR_BOUND.json",
+    "working/v090/source_provenance/COUNTRY_LEADER_CONTRIBUTOR_BOUND.md"
+  ],
+  "tests": [
+    {
+      "name": "all test files listed in source-contract-v2.yml, including the new test_source_leader_contributor_bound.py (488 passed)",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)"
+    },
+    {
+      "name": "exact-SHA CI of this commit",
+      "status": "NOT_RUN",
+      "environment": "pending at receipt time"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "b8744286dc508b5baa9a0e0bb6461f2690eced6b",
+    "status": "PASS",
+    "details": "HOI4 repository validation run 48470896605 success; HOI4 approximation tools run 48470896699 success; source-contract regression not applicable to that commit"
+  },
+  "evidence_used": [
+    "accepted pre-turn ENG snapshot (serialized ruling-party leader refs and character records)",
+    "pinned common/characters and common/country_leader files"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Check this commit's exact-SHA CI; then M008b (tasks[139]).",
+  "notes": "Result: both serialized refs (ENG_neville_chamberlain: chamberlain_appeaser, rearmer; ENG_winston_churchill: british_bulldog) resolve and none carries a factory-efficiency cap/gain/start key, so the active leader's trait contribution is bounded to none under the stated premise that the active leader is one of these refs (not proven; pointer stays UNRESOLVED). Observed: the pinned character file gives Chamberlain ideology liberalism while the save serializes conservatism; neither is overwritten. Capability improved: one contributor route is bounded for the exact track. Limitation reduced: unknown active leader no longer widens the cap/gain/start uncertainty. Flagship advisor benefit: none (exactness diagnostic). Benchmark results changed: none. Infrastructure dependency: input to the A027 blocker remainder report. Main deficiencies remaining: v0.90 blocker open; Milestone A NOT_MET."
+}
