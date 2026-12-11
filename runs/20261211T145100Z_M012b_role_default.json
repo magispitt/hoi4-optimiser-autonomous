@@ -1,0 +1,86 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-11T14:05:35Z",
+ "run_finished_at": "2026-12-11T14:51:30Z",
+ "starting_commit": "4ed821c8fa05b30e8b1b0e43e06c8373bea18215",
+ "precommit_head": "4ed821c8fa05b30e8b1b0e43e06c8373bea18215",
+ "topic": "M012b: worst-cell is the default for mobile and armor roles; GER/ENG pass only by picking the naive template",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261211T145100Z_M012b_role_default.json",
+  "tools/approx/README.md",
+  "tools/approx/acceptance.py",
+  "tools/approx/acceptance_results.json",
+  "tools/approx/division_combat.py",
+  "tools/approx/division_designs.py",
+  "tools/approx/m012_scoring_measurement.py",
+  "tools/approx/m012b_role_default_measurement.json",
+  "tools/approx/tests/test_combat_scoring.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_acceptance.py, test_combat_scoring.py, test_front_door.py, test_ci_workflow.py (after the record update): 126 passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "pytest test_land_force_design.py, test_division_designs.py: 22 passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "mobile/armor measurement: ROM three dates and ENG +research (mean, worst-cell), GER +research (worst-cell): every verdict PASS",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "acceptance land_force_design ENG 1936.6.1 and 1939.9.1 full re-run under the new default: PASS",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "acceptance land_force_design GER 1936.6.1 and 1939.9.1 full re-run",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "python -m tools.approx.examples --check / --write (stopped at its time limit, no result)",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "exact-SHA CI of this commit",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "4ed821c8fa05b30e8b1b0e43e06c8373bea18215",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools success on the starting HEAD."
+ },
+ "evidence_used": [
+  "pinned game files (read only)",
+  "tools/approx/m012_scoring_measurement.json",
+  "tools/approx/acceptance_results.json at the starting HEAD"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "summary": {
+  "user_facing_capability": "The advisor's mobile and armor roles now rank templates by their worst simulated cell by default; --scoring mean restores the old order.",
+  "limitation_reduced": "GER and ENG start-technology mobile/armor recommendations are no longer a motorized template that the naive artillery + cavalry template beats.",
+  "evidence": "Acceptance record GER/ENG 1936.6.1 and 1939.9.1 FAIL -> PASS by SAME_TEMPLATE (the recommendation IS the naive baseline, so head-to-head passes by construction). Trade on held-out reference opponents: win rate 0.28 -> 0.08, win+exchange 0.61 -> 0.56, exchange 0.33 -> 0.49. No other land scenario changed its pick.",
+  "flagship_benefits": "Yes for mobile/armor in force_for_date; infantry and Milestone A unchanged.",
+  "benchmark_results_changed": "Four land_force_design acceptance scenarios (above). GER entries are the committed record with mobile/armor replaced by the M012 worst-cell measurement of GER 1936.6.1 (same technology set for 1939.9.1); they carry no stability field, as before. The four exact-SHA acceptance CI jobs re-check them.",
+  "updated_regressions": "None replaced; per-role default tests added.",
+  "remaining_deficiencies": [
+   "The worked examples may differ under the new default and were not regenerated: the CI smoke step `examples --check` may fail; repair with `python -m tools.approx.examples --write`",
+   "Stability (R012) re-ranks by the mean metric even for worst-cell roles, so ENG mobile/armor show UNSTABLE and this does not test the worst-cell pick",
+   "The new GER/ENG pick is only the naive baseline, not better than it",
+   "The armor role holds no tanks (Milestone B)"
+  ]
+ },
+ "next_action": "Check exact-SHA CI first (approximation tools takes about 50 minutes). If the examples check fails, make one CI repair that regenerates docs/approx_examples, without advancing the cursor; else execute tasks[150] (M008h)."
+}

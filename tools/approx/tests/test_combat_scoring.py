@@ -5,6 +5,7 @@ on a rock-paper-scissors set: rock tops the mean but has one disastrous cell and
 import pytest
 
 from tools.approx import division_combat as dc
+from tools.approx import division_designs as dd
 
 # (win_rate, exchange) per cell against the reference opponent
 REFERENCE = {"rock": [(1.0, 0.9), (0.0, 0.3)], "paper": [(0.5, 0.5), (0.5, 0.5)], "scissors": [(0.4, 0.5), (0.4, 0.5)]}
@@ -62,3 +63,24 @@ def test_unknown_mode_and_rival_without_a_rival_fail_closed(monkeypatch):
         _rank(monkeypatch, "best-case")
     with pytest.raises(dc.CombatRankError):
         _rank(monkeypatch, "rival", names=("rock",))
+
+
+def test_mobile_and_armor_roles_default_to_worst_cell_infantry_stays_mean():
+    """M012b: per-role default; an explicit --scoring still wins in combat_rank_section."""
+    assert [dc.default_scoring(r) for r in ("infantry", "mobile", "armor", None)] == [
+        "mean", "worst-cell", "worst-cell", "mean"]
+
+
+@pytest.mark.parametrize("role,asked,expected", [("mobile", None, "worst-cell"), ("armor", "mean", "mean"),
+                                                 ("infantry", None, "mean")])
+def test_combat_rank_section_passes_the_role_default_to_rank(monkeypatch, role, asked, expected):
+    seen = {}
+
+    def fake_rank(rows, technologies, opponents, opponent_info, **kw):
+        seen.update(kw)
+        return [], {"value": {"candidates_simulated": 1, "screened": 1}}
+
+    monkeypatch.setattr(dc, "rank", fake_rank)
+    sec = {"role": role, "templates": [{"template_id": "t"}], "unresolved": []}
+    dd.combat_rank_section(sec, [], [], {}, land=object(), combat_options={"scoring": asked} if asked else None)
+    assert seen["scoring"] == expected

@@ -492,7 +492,7 @@ def run_scenario(zf, tool, tag, label, land=None, cache=None, declared_start=Fal
     def memo_rank(rows, technologies, opponents, opponent_info, **kw):
         # roles with identical pools (mobile / armor without tank designs) are ranked once; rank is deterministic
         key = json.dumps([sorted(r["template_id"] for r in rows), sorted(set(technologies)), sorted(kw.get("dlcs", ())),
-                          [o["id"] for o in opponents]])
+                          [o["id"] for o in opponents], kw.get("scoring")])
         if key not in cache:
             cache[key] = original(rows, technologies, opponents, opponent_info, **kw)
         ranked, info = cache[key]

@@ -396,6 +396,7 @@ def combat_rank_section(sec, technologies, opponents, opponent_info, top=DEFAULT
     if rows:
         try:
             options = dict(combat_options or {})
+            options["scoring"] = options.get("scoring") or dc.default_scoring(sec.get("role"))  # M012b
             if "complete_compositions" in (sec.get("search_bounds") or {}).get("value", {}):
                 # M008e: a complete pool is screened completely (each line composition keeps its two best templates)
                 options.setdefault("screen_cap", max(dc.MAX_SCREEN, dc.screen_size(rows)))
@@ -545,7 +546,7 @@ def add_combat_arguments(ap):
     ap.add_argument("--seed", type=int, default=dc.DEFAULT_SEED)
     ap.add_argument("--terrain", nargs="+", default=list(dc.DEFAULT_TERRAINS))
     ap.add_argument("--scoring", choices=dc.SCORINGS, default=None,
-                    help=f"M012 combat order of land templates (default {dc.DEFAULT_SCORING}; see division_combat.SCORING_NOTES)")
+                    help=f"M012 combat order of land templates (default {dc.DEFAULT_SCORING}; mobile and armor roles: worst-cell; see division_combat.SCORING_NOTES)")
 
 
 def combat_options(a):

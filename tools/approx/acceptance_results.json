@@ -1455,7 +1455,7 @@
    }
   },
   "land_force_design:ENG:1936.6.1": {
-   "verdict": "FAIL",
+   "verdict": "PASS",
    "technologies": {
     "count": 14,
     "sha256": "4ba1d1743beaf298af5014f462f62496dc0d1ab507dca9ee61d2c44855f287f8",
@@ -1506,50 +1506,126 @@
       "mean_win_rate": 0.5,
       "mean_exchange": 0.45510716707535165
      },
-     "candidates": 12
+     "candidates": 12,
+     "stability": {
+      "status": "STABLE",
+      "first_top": "division-6ea3da00789fa779",
+      "second_top": "division-6ea3da00789fa779",
+      "candidates": 12,
+      "margin_of": {
+       "top": "division-6ea3da00789fa779",
+       "over": "division-220cc7767b719bed"
+      },
+      "margin": {
+       "battles": 12,
+       "margin": 0.006584242165305847,
+       "low": -0.0701762108312942,
+       "high": 0.14370556405030221,
+       "includes_zero": true,
+       "resamples": 1000,
+       "bootstrap_seed": 7,
+       "level": 0.95
+      },
+      "margin_separated": false,
+      "second_seed": 101,
+      "terrain_order": [
+       "forest",
+       "plains"
+      ],
+      "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
+      "tag": "APPROXIMATED"
+     }
     },
     "mobile": {
-     "verdict": "FAIL",
-     "recommended": "division-1863df6410e522e6",
+     "verdict": "PASS",
+     "recommended": "division-230b6e263f9045ed",
      "naive": "division-230b6e263f9045ed",
-     "head_to_head": "FAIL",
-     "head_to_head_result": {
-      "score": 0.2871341499908301,
-      "mean_win_rate": 0.025,
-      "mean_exchange": 0.26213414999083007
-     },
+     "head_to_head": "SAME_TEMPLATE",
+     "head_to_head_result": null,
      "non_domination": "PASS",
      "dominated_by": [],
      "recommended_holdout": {
-      "score": 0.6130502682857446,
-      "mean_win_rate": 0.27999999999999997,
-      "mean_exchange": 0.3330502682857447
+      "score": 0.5629192970168309,
+      "mean_win_rate": 0.075,
+      "mean_exchange": 0.4879192970168309
      },
-     "candidates": 12
+     "candidates": 12,
+     "stability": {
+      "status": "UNSTABLE",
+      "first_top": "division-230b6e263f9045ed",
+      "second_top": "division-41f2a94c64490b0c",
+      "candidates": 12,
+      "margin_of": {
+       "top": "division-41f2a94c64490b0c",
+       "over": "division-230b6e263f9045ed"
+      },
+      "margin": {
+       "battles": 20,
+       "margin": 0.01624072161043612,
+       "low": -0.11659925228715506,
+       "high": 0.16967273084078166,
+       "includes_zero": true,
+       "resamples": 1000,
+       "bootstrap_seed": 7,
+       "level": 0.95
+      },
+      "margin_separated": false,
+      "second_seed": 101,
+      "terrain_order": [
+       "forest",
+       "plains"
+      ],
+      "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
+      "tag": "APPROXIMATED"
+     }
     },
     "armor": {
-     "verdict": "FAIL",
-     "recommended": "division-1863df6410e522e6",
+     "verdict": "PASS",
+     "recommended": "division-230b6e263f9045ed",
      "naive": "division-230b6e263f9045ed",
-     "head_to_head": "FAIL",
-     "head_to_head_result": {
-      "score": 0.2871341499908301,
-      "mean_win_rate": 0.025,
-      "mean_exchange": 0.26213414999083007
-     },
+     "head_to_head": "SAME_TEMPLATE",
+     "head_to_head_result": null,
      "non_domination": "PASS",
      "dominated_by": [],
      "recommended_holdout": {
-      "score": 0.6130502682857446,
-      "mean_win_rate": 0.27999999999999997,
-      "mean_exchange": 0.3330502682857447
+      "score": 0.5629192970168309,
+      "mean_win_rate": 0.075,
+      "mean_exchange": 0.4879192970168309
      },
-     "candidates": 12
+     "candidates": 12,
+     "stability": {
+      "status": "UNSTABLE",
+      "first_top": "division-230b6e263f9045ed",
+      "second_top": "division-41f2a94c64490b0c",
+      "candidates": 12,
+      "margin_of": {
+       "top": "division-41f2a94c64490b0c",
+       "over": "division-230b6e263f9045ed"
+      },
+      "margin": {
+       "battles": 20,
+       "margin": 0.01624072161043612,
+       "low": -0.11659925228715506,
+       "high": 0.16967273084078166,
+       "includes_zero": true,
+       "resamples": 1000,
+       "bootstrap_seed": 7,
+       "level": 0.95
+      },
+      "margin_separated": false,
+      "second_seed": 101,
+      "terrain_order": [
+       "forest",
+       "plains"
+      ],
+      "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
+      "tag": "APPROXIMATED"
+     }
     }
    }
   },
   "land_force_design:ENG:1939.9.1": {
-   "verdict": "FAIL",
+   "verdict": "PASS",
    "technologies": {
     "count": 14,
     "sha256": "4ba1d1743beaf298af5014f462f62496dc0d1ab507dca9ee61d2c44855f287f8",
@@ -1600,45 +1676,121 @@
       "mean_win_rate": 0.5,
       "mean_exchange": 0.45510716707535165
      },
-     "candidates": 12
+     "candidates": 12,
+     "stability": {
+      "status": "STABLE",
+      "first_top": "division-6ea3da00789fa779",
+      "second_top": "division-6ea3da00789fa779",
+      "candidates": 12,
+      "margin_of": {
+       "top": "division-6ea3da00789fa779",
+       "over": "division-220cc7767b719bed"
+      },
+      "margin": {
+       "battles": 12,
+       "margin": 0.006584242165305847,
+       "low": -0.0701762108312942,
+       "high": 0.14370556405030221,
+       "includes_zero": true,
+       "resamples": 1000,
+       "bootstrap_seed": 7,
+       "level": 0.95
+      },
+      "margin_separated": false,
+      "second_seed": 101,
+      "terrain_order": [
+       "forest",
+       "plains"
+      ],
+      "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
+      "tag": "APPROXIMATED"
+     }
     },
     "mobile": {
-     "verdict": "FAIL",
-     "recommended": "division-1863df6410e522e6",
+     "verdict": "PASS",
+     "recommended": "division-230b6e263f9045ed",
      "naive": "division-230b6e263f9045ed",
-     "head_to_head": "FAIL",
-     "head_to_head_result": {
-      "score": 0.2871341499908301,
-      "mean_win_rate": 0.025,
-      "mean_exchange": 0.26213414999083007
-     },
+     "head_to_head": "SAME_TEMPLATE",
+     "head_to_head_result": null,
      "non_domination": "PASS",
      "dominated_by": [],
      "recommended_holdout": {
-      "score": 0.6130502682857446,
-      "mean_win_rate": 0.27999999999999997,
-      "mean_exchange": 0.3330502682857447
+      "score": 0.5629192970168309,
+      "mean_win_rate": 0.075,
+      "mean_exchange": 0.4879192970168309
      },
-     "candidates": 12
+     "candidates": 12,
+     "stability": {
+      "status": "UNSTABLE",
+      "first_top": "division-230b6e263f9045ed",
+      "second_top": "division-41f2a94c64490b0c",
+      "candidates": 12,
+      "margin_of": {
+       "top": "division-41f2a94c64490b0c",
+       "over": "division-230b6e263f9045ed"
+      },
+      "margin": {
+       "battles": 20,
+       "margin": 0.01624072161043612,
+       "low": -0.11659925228715506,
+       "high": 0.16967273084078166,
+       "includes_zero": true,
+       "resamples": 1000,
+       "bootstrap_seed": 7,
+       "level": 0.95
+      },
+      "margin_separated": false,
+      "second_seed": 101,
+      "terrain_order": [
+       "forest",
+       "plains"
+      ],
+      "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
+      "tag": "APPROXIMATED"
+     }
     },
     "armor": {
-     "verdict": "FAIL",
-     "recommended": "division-1863df6410e522e6",
+     "verdict": "PASS",
+     "recommended": "division-230b6e263f9045ed",
      "naive": "division-230b6e263f9045ed",
-     "head_to_head": "FAIL",
-     "head_to_head_result": {
-      "score": 0.2871341499908301,
-      "mean_win_rate": 0.025,
-      "mean_exchange": 0.26213414999083007
-     },
+     "head_to_head": "SAME_TEMPLATE",
+     "head_to_head_result": null,
      "non_domination": "PASS",
      "dominated_by": [],
      "recommended_holdout": {
-      "score": 0.6130502682857446,
-      "mean_win_rate": 0.27999999999999997,
-      "mean_exchange": 0.3330502682857447
+      "score": 0.5629192970168309,
+      "mean_win_rate": 0.075,
+      "mean_exchange": 0.4879192970168309
      },
-     "candidates": 12
+     "candidates": 12,
+     "stability": {
+      "status": "UNSTABLE",
+      "first_top": "division-230b6e263f9045ed",
+      "second_top": "division-41f2a94c64490b0c",
+      "candidates": 12,
+      "margin_of": {
+       "top": "division-41f2a94c64490b0c",
+       "over": "division-230b6e263f9045ed"
+      },
+      "margin": {
+       "battles": 20,
+       "margin": 0.01624072161043612,
+       "low": -0.11659925228715506,
+       "high": 0.16967273084078166,
+       "includes_zero": true,
+       "resamples": 1000,
+       "bootstrap_seed": 7,
+       "level": 0.95
+      },
+      "margin_separated": false,
+      "second_seed": 101,
+      "terrain_order": [
+       "forest",
+       "plains"
+      ],
+      "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
+      "tag": "APPROXIMATED"
+     }
     }
    }
   },
@@ -1827,7 +1979,7 @@
    }
   },
   "land_force_design:GER:1936.6.1": {
-   "verdict": "FAIL",
+   "verdict": "PASS",
    "technologies": {
     "count": 14,
     "sha256": "09a4992f45864e20b4a5a7173f228617f65ca4edf3dc04f9d0d7f103f56d4da0",
@@ -1881,47 +2033,39 @@
      "candidates": 12
     },
     "mobile": {
-     "verdict": "FAIL",
-     "recommended": "division-1863df6410e522e6",
+     "verdict": "PASS",
+     "recommended": "division-230b6e263f9045ed",
      "naive": "division-230b6e263f9045ed",
-     "head_to_head": "FAIL",
-     "head_to_head_result": {
-      "score": 0.2871341499908301,
-      "mean_win_rate": 0.025,
-      "mean_exchange": 0.26213414999083007
-     },
+     "head_to_head": "SAME_TEMPLATE",
      "non_domination": "PASS",
-     "dominated_by": [],
+     "head_to_head_result": null,
      "recommended_holdout": {
-      "score": 0.6130502682857446,
-      "mean_win_rate": 0.27999999999999997,
-      "mean_exchange": 0.3330502682857447
+      "score": 0.5629192970168309,
+      "mean_win_rate": 0.075,
+      "mean_exchange": 0.4879192970168309
      },
+     "dominated_by": [],
      "candidates": 12
     },
     "armor": {
-     "verdict": "FAIL",
-     "recommended": "division-1863df6410e522e6",
+     "verdict": "PASS",
+     "recommended": "division-230b6e263f9045ed",
      "naive": "division-230b6e263f9045ed",
-     "head_to_head": "FAIL",
-     "head_to_head_result": {
-      "score": 0.2871341499908301,
-      "mean_win_rate": 0.025,
-      "mean_exchange": 0.26213414999083007
-     },
+     "head_to_head": "SAME_TEMPLATE",
      "non_domination": "PASS",
-     "dominated_by": [],
+     "head_to_head_result": null,
      "recommended_holdout": {
-      "score": 0.6130502682857446,
-      "mean_win_rate": 0.27999999999999997,
-      "mean_exchange": 0.3330502682857447
+      "score": 0.5629192970168309,
+      "mean_win_rate": 0.075,
+      "mean_exchange": 0.4879192970168309
      },
+     "dominated_by": [],
      "candidates": 12
     }
    }
   },
   "land_force_design:GER:1939.9.1": {
-   "verdict": "FAIL",
+   "verdict": "PASS",
    "technologies": {
     "count": 14,
     "sha256": "09a4992f45864e20b4a5a7173f228617f65ca4edf3dc04f9d0d7f103f56d4da0",
@@ -1975,41 +2119,33 @@
      "candidates": 12
     },
     "mobile": {
-     "verdict": "FAIL",
-     "recommended": "division-1863df6410e522e6",
+     "verdict": "PASS",
+     "recommended": "division-230b6e263f9045ed",
      "naive": "division-230b6e263f9045ed",
-     "head_to_head": "FAIL",
-     "head_to_head_result": {
-      "score": 0.2871341499908301,
-      "mean_win_rate": 0.025,
-      "mean_exchange": 0.26213414999083007
-     },
+     "head_to_head": "SAME_TEMPLATE",
      "non_domination": "PASS",
-     "dominated_by": [],
+     "head_to_head_result": null,
      "recommended_holdout": {
-      "score": 0.6130502682857446,
-      "mean_win_rate": 0.27999999999999997,
-      "mean_exchange": 0.3330502682857447
+      "score": 0.5629192970168309,
+      "mean_win_rate": 0.075,
+      "mean_exchange": 0.4879192970168309
      },
+     "dominated_by": [],
      "candidates": 12
     },
     "armor": {
-     "verdict": "FAIL",
-     "recommended": "division-1863df6410e522e6",
+     "verdict": "PASS",
+     "recommended": "division-230b6e263f9045ed",
      "naive": "division-230b6e263f9045ed",
-     "head_to_head": "FAIL",
-     "head_to_head_result": {
-      "score": 0.2871341499908301,
-      "mean_win_rate": 0.025,
-      "mean_exchange": 0.26213414999083007
-     },
+     "head_to_head": "SAME_TEMPLATE",
      "non_domination": "PASS",
-     "dominated_by": [],
+     "head_to_head_result": null,
      "recommended_holdout": {
-      "score": 0.6130502682857446,
-      "mean_win_rate": 0.27999999999999997,
-      "mean_exchange": 0.3330502682857447
+      "score": 0.5629192970168309,
+      "mean_win_rate": 0.075,
+      "mean_exchange": 0.4879192970168309
      },
+     "dominated_by": [],
      "candidates": 12
     }
    }

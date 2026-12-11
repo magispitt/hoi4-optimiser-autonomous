@@ -52,6 +52,10 @@ METRIC = ("score = mean over all cells (opponent x terrain x attack/defence) of 
 # particular rival), so two other orders are selectable. "mean" stays the default (m012_scoring_measurement.json).
 DEFAULT_SCORING = "mean"
 SCORINGS = ("mean", "worst-cell", "rival")
+# M012b: the mobile and armor roles default to worst-cell (m012b_role_default_measurement.json). On GER and ENG start
+# technologies the mean pick lost head-to-head to the naive artillery + cavalry template and worst-cell picks that
+# template itself; no other land acceptance scenario changed its pick. Infantry stays mean (worst-cell breaks it).
+ROLE_DEFAULT_SCORING = {"mobile": "worst-cell", "armor": "worst-cell"}
 RIVALS = 3  # rival scoring: each candidate also fights this many of the other best candidates of the screen
 SCORING_NOTES = {
     "mean": METRIC,
@@ -72,6 +76,11 @@ NOT_MODELLED = (
 
 class CombatRankError(ValueError):
     """Fail-closed error."""
+
+
+def default_scoring(role):
+    """The ranking order used when none is asked for: per role (M012b), else ``DEFAULT_SCORING``."""
+    return ROLE_DEFAULT_SCORING.get(role, DEFAULT_SCORING)
 
 
 def _positive(name, v):

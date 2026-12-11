@@ -1,0 +1,305 @@
+{
+ "schema": "m012b_role_default_measurement/1",
+ "classification": "PLANNING_APPROXIMATION",
+ "exactness_evidence": false,
+ "bounds": {
+  "width": 20,
+  "division_limit": 100,
+  "max_support": 1,
+  "combat_candidates": 12,
+  "combat_runs": 20,
+  "terrains": [
+   "plains",
+   "forest"
+  ],
+  "rank_seed": 1,
+  "holdout_seed": 101
+ },
+ "roles": [
+  "mobile",
+  "armor"
+ ],
+ "notes": "ROM (three dates) and ENG +research: mean and worst-cell. GER +research: worst-cell only here; its mean verdicts are the acceptance record at the starting HEAD (same recommended ids). GER and ENG start technologies: m012_scoring_measurement.json (1936.6.1; 1939.9.1 has the same technology sets).",
+ "scenarios": {
+  "land_force_design:ROM:1936.6.1": {
+   "mean": {
+    "mobile": {
+     "verdict": "PASS",
+     "recommended": "division-0a3bd6f157c16f4e",
+     "naive": "division-0a3bd6f157c16f4e",
+     "head_to_head": "SAME_TEMPLATE",
+     "non_domination": "PASS",
+     "head_to_head_result": null,
+     "recommended_holdout": {
+      "score": 0.592853704821267,
+      "mean_win_rate": 0.09375,
+      "mean_exchange": 0.499103704821267
+     },
+     "dominated_by": []
+    },
+    "armor": {
+     "verdict": "PASS",
+     "recommended": "division-0a3bd6f157c16f4e",
+     "naive": "division-0a3bd6f157c16f4e",
+     "head_to_head": "SAME_TEMPLATE",
+     "non_domination": "PASS",
+     "head_to_head_result": null,
+     "recommended_holdout": {
+      "score": 0.592853704821267,
+      "mean_win_rate": 0.09375,
+      "mean_exchange": 0.499103704821267
+     },
+     "dominated_by": []
+    }
+   },
+   "worst-cell": {
+    "mobile": {
+     "verdict": "PASS",
+     "recommended": "division-0a3bd6f157c16f4e",
+     "naive": "division-0a3bd6f157c16f4e",
+     "head_to_head": "SAME_TEMPLATE",
+     "non_domination": "PASS",
+     "head_to_head_result": null,
+     "recommended_holdout": {
+      "score": 0.592853704821267,
+      "mean_win_rate": 0.09375,
+      "mean_exchange": 0.499103704821267
+     },
+     "dominated_by": []
+    },
+    "armor": {
+     "verdict": "PASS",
+     "recommended": "division-0a3bd6f157c16f4e",
+     "naive": "division-0a3bd6f157c16f4e",
+     "head_to_head": "SAME_TEMPLATE",
+     "non_domination": "PASS",
+     "head_to_head_result": null,
+     "recommended_holdout": {
+      "score": 0.592853704821267,
+      "mean_win_rate": 0.09375,
+      "mean_exchange": 0.499103704821267
+     },
+     "dominated_by": []
+    }
+   }
+  },
+  "land_force_design:ROM:1939.9.1": {
+   "mean": {
+    "mobile": {
+     "verdict": "PASS",
+     "recommended": "division-0a3bd6f157c16f4e",
+     "naive": "division-0a3bd6f157c16f4e",
+     "head_to_head": "SAME_TEMPLATE",
+     "non_domination": "PASS",
+     "head_to_head_result": null,
+     "recommended_holdout": {
+      "score": 0.592853704821267,
+      "mean_win_rate": 0.09375,
+      "mean_exchange": 0.499103704821267
+     },
+     "dominated_by": []
+    },
+    "armor": {
+     "verdict": "PASS",
+     "recommended": "division-0a3bd6f157c16f4e",
+     "naive": "division-0a3bd6f157c16f4e",
+     "head_to_head": "SAME_TEMPLATE",
+     "non_domination": "PASS",
+     "head_to_head_result": null,
+     "recommended_holdout": {
+      "score": 0.592853704821267,
+      "mean_win_rate": 0.09375,
+      "mean_exchange": 0.499103704821267
+     },
+     "dominated_by": []
+    }
+   },
+   "worst-cell": {
+    "mobile": {
+     "verdict": "PASS",
+     "recommended": "division-0a3bd6f157c16f4e",
+     "naive": "division-0a3bd6f157c16f4e",
+     "head_to_head": "SAME_TEMPLATE",
+     "non_domination": "PASS",
+     "head_to_head_result": null,
+     "recommended_holdout": {
+      "score": 0.592853704821267,
+      "mean_win_rate": 0.09375,
+      "mean_exchange": 0.499103704821267
+     },
+     "dominated_by": []
+    },
+    "armor": {
+     "verdict": "PASS",
+     "recommended": "division-0a3bd6f157c16f4e",
+     "naive": "division-0a3bd6f157c16f4e",
+     "head_to_head": "SAME_TEMPLATE",
+     "non_domination": "PASS",
+     "head_to_head_result": null,
+     "recommended_holdout": {
+      "score": 0.592853704821267,
+      "mean_win_rate": 0.09375,
+      "mean_exchange": 0.499103704821267
+     },
+     "dominated_by": []
+    }
+   }
+  },
+  "land_force_design:ROM:1939.9.1+research": {
+   "mean": {
+    "mobile": {
+     "verdict": "PASS",
+     "recommended": "division-029d3a5d2d6ca21a",
+     "naive": "division-029d3a5d2d6ca21a",
+     "head_to_head": "SAME_TEMPLATE",
+     "non_domination": "PASS",
+     "head_to_head_result": null,
+     "recommended_holdout": {
+      "score": 0.5926529512324441,
+      "mean_win_rate": 0.0875,
+      "mean_exchange": 0.5051529512324441
+     },
+     "dominated_by": []
+    },
+    "armor": {
+     "verdict": "PASS",
+     "recommended": "division-029d3a5d2d6ca21a",
+     "naive": "division-029d3a5d2d6ca21a",
+     "head_to_head": "SAME_TEMPLATE",
+     "non_domination": "PASS",
+     "head_to_head_result": null,
+     "recommended_holdout": {
+      "score": 0.5926529512324441,
+      "mean_win_rate": 0.0875,
+      "mean_exchange": 0.5051529512324441
+     },
+     "dominated_by": []
+    }
+   },
+   "worst-cell": {
+    "mobile": {
+     "verdict": "PASS",
+     "recommended": "division-029d3a5d2d6ca21a",
+     "naive": "division-029d3a5d2d6ca21a",
+     "head_to_head": "SAME_TEMPLATE",
+     "non_domination": "PASS",
+     "head_to_head_result": null,
+     "recommended_holdout": {
+      "score": 0.5926529512324441,
+      "mean_win_rate": 0.0875,
+      "mean_exchange": 0.5051529512324441
+     },
+     "dominated_by": []
+    },
+    "armor": {
+     "verdict": "PASS",
+     "recommended": "division-029d3a5d2d6ca21a",
+     "naive": "division-029d3a5d2d6ca21a",
+     "head_to_head": "SAME_TEMPLATE",
+     "non_domination": "PASS",
+     "head_to_head_result": null,
+     "recommended_holdout": {
+      "score": 0.5926529512324441,
+      "mean_win_rate": 0.0875,
+      "mean_exchange": 0.5051529512324441
+     },
+     "dominated_by": []
+    }
+   }
+  },
+  "land_force_design:ENG:1939.9.1+research": {
+   "mean": {
+    "mobile": {
+     "verdict": "PASS",
+     "recommended": "division-34f5027d8c2e6b4e",
+     "naive": "division-34f5027d8c2e6b4e",
+     "head_to_head": "SAME_TEMPLATE",
+     "non_domination": "PASS",
+     "head_to_head_result": null,
+     "recommended_holdout": {
+      "score": 0.7490475276521187,
+      "mean_win_rate": 0.2625,
+      "mean_exchange": 0.4865475276521186
+     },
+     "dominated_by": []
+    },
+    "armor": {
+     "verdict": "PASS",
+     "recommended": "division-34f5027d8c2e6b4e",
+     "naive": "division-34f5027d8c2e6b4e",
+     "head_to_head": "SAME_TEMPLATE",
+     "non_domination": "PASS",
+     "head_to_head_result": null,
+     "recommended_holdout": {
+      "score": 0.7490475276521187,
+      "mean_win_rate": 0.2625,
+      "mean_exchange": 0.4865475276521186
+     },
+     "dominated_by": []
+    }
+   },
+   "worst-cell": {
+    "mobile": {
+     "verdict": "PASS",
+     "recommended": "division-34f5027d8c2e6b4e",
+     "naive": "division-34f5027d8c2e6b4e",
+     "head_to_head": "SAME_TEMPLATE",
+     "non_domination": "PASS",
+     "head_to_head_result": null,
+     "recommended_holdout": {
+      "score": 0.7490475276521187,
+      "mean_win_rate": 0.2625,
+      "mean_exchange": 0.4865475276521186
+     },
+     "dominated_by": []
+    },
+    "armor": {
+     "verdict": "PASS",
+     "recommended": "division-34f5027d8c2e6b4e",
+     "naive": "division-34f5027d8c2e6b4e",
+     "head_to_head": "SAME_TEMPLATE",
+     "non_domination": "PASS",
+     "head_to_head_result": null,
+     "recommended_holdout": {
+      "score": 0.7490475276521187,
+      "mean_win_rate": 0.2625,
+      "mean_exchange": 0.4865475276521186
+     },
+     "dominated_by": []
+    }
+   }
+  },
+  "land_force_design:GER:1939.9.1+research": {
+   "worst-cell": {
+    "mobile": {
+     "verdict": "PASS",
+     "recommended": "division-34f5027d8c2e6b4e",
+     "naive": "division-34f5027d8c2e6b4e",
+     "head_to_head": "SAME_TEMPLATE",
+     "non_domination": "PASS",
+     "head_to_head_result": null,
+     "recommended_holdout": {
+      "score": 0.7490475276521187,
+      "mean_win_rate": 0.2625,
+      "mean_exchange": 0.4865475276521186
+     },
+     "dominated_by": []
+    },
+    "armor": {
+     "verdict": "PASS",
+     "recommended": "division-34f5027d8c2e6b4e",
+     "naive": "division-34f5027d8c2e6b4e",
+     "head_to_head": "SAME_TEMPLATE",
+     "non_domination": "PASS",
+     "head_to_head_result": null,
+     "recommended_holdout": {
+      "score": 0.7490475276521187,
+      "mean_win_rate": 0.2625,
+      "mean_exchange": 0.4865475276521186
+     },
+     "dominated_by": []
+    }
+   }
+  }
+ }
+}

@@ -50,8 +50,9 @@ def measure(argv=None):  # a one-off measurement, not a front-door tool
     ap.add_argument("--date", nargs="+", required=True)
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
-    original_fight, original_scoring = dc.fight_cells, dc.DEFAULT_SCORING
+    original_fight, original_scoring, original_roles = dc.fight_cells, dc.DEFAULT_SCORING, dc.ROLE_DEFAULT_SCORING
     dc.fight_cells = memoised(original_fight)
+    dc.ROLE_DEFAULT_SCORING = {}  # M012b: every role uses the mode being measured
     out = {}
     try:
         with open_pinned(None) as zf:
@@ -73,7 +74,7 @@ def measure(argv=None):  # a one-off measurement, not a front-door tool
                         print(key, mode, res["verdict"], {r: v["verdict"] for r, v in res["roles"].items()},
                               round(time.monotonic() - started), "s", flush=True)
     finally:
-        dc.fight_cells, dc.DEFAULT_SCORING = original_fight, original_scoring
+        dc.fight_cells, dc.DEFAULT_SCORING, dc.ROLE_DEFAULT_SCORING = original_fight, original_scoring, original_roles
 
 
 if __name__ == "__main__":
