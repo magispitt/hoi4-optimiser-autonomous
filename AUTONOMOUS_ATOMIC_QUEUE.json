@@ -4,7 +4,7 @@
   "branch": "autonomous-dev",
   "milestone": "v0.90",
   "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
-  "cursor": 148,
+  "cursor": 149,
   "queue_rules": {
     "one_task_per_scheduled_invocation": false,
     "max_task_commits_per_invocation": 3,
@@ -2181,6 +2181,22 @@
       "done_when": "Ranking mode, measured comparison table, default decision with evidence, re-recorded acceptance, README, regressions (a constructed rock-paper-scissors set ranks differently under the two modes) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
       "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive priority 6 (failing mobile and armored acceptance); R006 remaining deficiencies",
       "planner_note": "Moved ahead of M008h by the 2026-12-11 planner alignment review (session_015GHZW1adBCGvcbdxVpXHb8): its held-out-rival-from-top-candidates mode is the 'advisor's own best candidates fought against each other' option named in M008h. Verified at c50cd69: acceptance_results.json still records land_force_design mobile and armor FAIL for GER and ENG at 1936.6.1 and 1939.9.1. Objective and done condition unchanged."
+    },
+    {
+      "id": "M012b",
+      "track": "approximation (milestone A)",
+      "title": "Decide a worst-cell default for the mobile and armor roles only",
+      "objective": "M012 measured (tools/approx/m012_scoring_measurement.json) that --scoring worst-cell turns land_force_design mobile and armor from FAIL to PASS for GER and ENG with the start technologies, by picking the naive artillery + cavalry template, and turns infantry from PASS to FAIL. Run worst-cell for the mobile and armor roles on every other land scenario (ROM, and every +research one). If no new failure appears, make it the default for those two roles only (infantry stays mean), re-record the land acceptance results and state that the pass is by choosing the naive template; otherwise keep mean and record the measurements.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+        "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+        "The choice of scoring is made from the recorded acceptance and held-out results, printed with both modes' verdicts; if neither mode fixes the failures, keep the default, record the measurements and say so."
+      ],
+      "done_when": "Measurements for all nine land_force_design scenarios, default decision, re-recorded acceptance if changed, README and regressions committed with approx-tools CI passing; queue cursor advances by exactly one.",
+      "worker_inserted": "follow-up to M012 2026-12-11 (session_015GHZVxagJMtvpeDCdVD3TE); AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07'"
     },
     {
       "id": "M008h",

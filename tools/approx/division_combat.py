@@ -48,6 +48,19 @@ METRIC = ("score = mean over all cells (opponent x terrain x attack/defence) of 
           "equal equipment IC. win_rate = P(you win) over the runs (a time limit is not a win). exchange = "
           "e / (e + m), where e and m are the mean fractions of starting manpower lost by the enemy and by you "
           "(0.5 when neither loses any). Order: score desc, equipment_ic asc, template_id")
+# M012: candidate matchups are not transitive (a template can top the mean over the reference set and still lose to a
+# particular rival), so two other orders are selectable. "mean" stays the default (m012_scoring_measurement.json).
+DEFAULT_SCORING = "mean"
+SCORINGS = ("mean", "worst-cell", "rival")
+RIVALS = 3  # rival scoring: each candidate also fights this many of the other best candidates of the screen
+SCORING_NOTES = {
+    "mean": METRIC,
+    "worst-cell": "score = lowest win_rate + exchange of any single cell (opponent x terrain x attack/defence); ties by "
+                  "the mean score, then equipment_ic asc, template_id",
+    "rival": f"score = mean win_rate + exchange over the reference cells and the cells against {RIVALS} rival templates "
+             "(the best screened templates by the mean metric, never the candidate itself); ties by equipment_ic asc, "
+             "template_id",
+}
 NOT_MODELLED = (
     "generals, doctrines and combat tactics; air support and air superiority",
     "planning, entrenchment, experience, supply, weather, rivers and forts",
@@ -331,13 +344,39 @@ def summarise(cells, weights=None):
     return {"score": win + exchange, "mean_win_rate": win, "mean_exchange": exchange}
 
 
+def scored(cells, rival_cells=(), weights=None, scoring="mean"):
+    """Summary of one candidate under ``scoring``: the ``summarise`` values over the reference ``cells`` with ``score``
+    replaced for the M012 modes (``mean`` returns ``summarise`` unchanged). Returns (summary, tie-break score)."""
+    out = summarise(cells, weights)
+    mean = out["score"]
+    if scoring == "worst-cell":
+        out["score"] = min(c["win_rate"] + c["exchange"] for c in cells)
+        out["mean_score"] = mean
+    elif scoring == "rival":
+        if not rival_cells:
+            raise CombatRankError("rival scoring needs at least one rival template besides the candidate")
+        out["score"] = summarise(list(cells) + list(rival_cells))["score"] if not weights else (
+            mean + summarise(list(rival_cells), weights)["score"]) / 2
+        out["mean_score"] = mean
+        out["rival_score"] = summarise(list(rival_cells), weights)["score"]
+    return out, mean
+
+
+def rivals_of(template_id, rivals):
+    """The first ``RIVALS`` rival templates that are not the candidate itself."""
+    return [r for r in rivals if r["id"] != template_id][:RIVALS]
+
+
 def rank(rows, technologies, opponents, opponent_info, *, dlcs=(), stat_context="date", land, combat=None,
          max_candidates=DEFAULT_CANDIDATES, terrains=DEFAULT_TERRAINS, runs=DEFAULT_RUNS, seed=DEFAULT_SEED,
-         terrain_weights=None, screen_cap=MAX_SCREEN):
+         terrain_weights=None, screen_cap=MAX_SCREEN, scoring=None):
     """Rank designer rows by simulated combat -> (ranked rows with ``combat``, combat report section).
     ``terrain_weights`` (M005, e.g. the border terrain mix) replaces ``terrains`` by its keys and weights the mean."""
     _positive("--combat-candidates", max_candidates)
     _positive("--combat-runs", runs)
+    scoring = scoring or DEFAULT_SCORING
+    if scoring not in SCORINGS:
+        raise CombatRankError(f"unknown combat scoring {scoring!r}: supported {list(SCORINGS)}")
     terrain_weights = check_weights(terrain_weights)
     if terrain_weights:
         terrains = tuple(terrain_weights)
@@ -347,22 +386,44 @@ def rank(rows, technologies, opponents, opponent_info, *, dlcs=(), stat_context=
     techs = sorted(set(technologies))
     pool, rejected, tops = screen_pool(rows, lambda t: accept(t, techs, dlcs, stat_context, land, sim, adapter),
                                        screen_cap)
-    screened = sorted(
-        ((summarise(fight_cells(sim, adapter, mine, opponents, terrains, 1, seed, "expected"),
-                   terrain_weights)["score"], row, mine)
-         for row, mine in pool),
-        key=lambda x: (-x[0], x[1]["equipment_ic"], x[1]["template_id"]))
+    expected = {row["template_id"]: fight_cells(sim, adapter, mine, opponents, terrains, 1, seed, "expected")
+                for row, mine in pool}
+    rivals = []
+    if scoring == "rival":
+        best = sorted(pool, key=lambda x: (-summarise(expected[x[0]["template_id"]], terrain_weights)["score"],
+                                           x[0]["equipment_ic"], x[0]["template_id"]))
+        rivals = [{"id": row["template_id"], "evaluation": mine[0], "stats": mine[1]}
+                  for row, mine in best[:RIVALS + 1]]
+
+    def judge(row, mine, n_runs, engine, cells=None):
+        tid = row["template_id"]
+        if cells is None:
+            cells = fight_cells(sim, adapter, mine, opponents, terrains, n_runs, seed, engine)
+        extra = (fight_cells(sim, adapter, mine, rivals_of(tid, rivals), terrains, n_runs, seed, engine)
+                 if scoring == "rival" else [])
+        summary, mean = scored(cells, extra, terrain_weights, scoring)
+        return summary, mean, cells, extra
+
+    screened = []
+    for row, mine in pool:
+        summary, mean, _, _ = judge(row, mine, 1, "expected", expected[row["template_id"]])
+        screened.append(((-summary["score"], -mean if scoring == "worst-cell" else 0.0, row["equipment_ic"],
+                          row["template_id"]), row, mine))
+    screened.sort(key=lambda x: x[0])
     picked = [(row, mine) for _, row, mine in screened[:max_candidates]]
     naive_id = tops.get("soft_attack_per_ic")
     if naive_id and max_candidates > 1 and naive_id not in {row["template_id"] for row, _ in picked}:
         naive = next((row, mine) for _, row, mine in screened if row["template_id"] == naive_id)
         picked = picked[:max_candidates - 1] + [naive]  # keep the naive single-stat top for comparison
-    out = []
+    out, means = [], {}
     for row, mine in picked:
-        cells = fight_cells(sim, adapter, mine, opponents, terrains, runs, seed)
-        out.append({**row, "combat": {**summarise(cells, terrain_weights), "cells": cells}})
-    out.sort(key=lambda r: (-r["combat"]["score"], r["equipment_ic"], r["template_id"]))
-    info = {"metric": METRIC, "candidate_cap": max_candidates, "candidates_simulated": len(out),
+        summary, means[row["template_id"]], cells, extra = judge(row, mine, runs, "stochastic")
+        out.append({**row, "combat": {**summary, "cells": cells, **({"rival_cells": extra} if extra else {})}})
+    out.sort(key=lambda r: (-r["combat"]["score"], -means[r["template_id"]] if scoring == "worst-cell" else 0.0,
+                            r["equipment_ic"], r["template_id"]))
+    info = {"metric": SCORING_NOTES[scoring],
+            **({} if scoring == "mean" else {"scoring": scoring}),
+            **({"rivals": [r["id"] for r in rivals]} if rivals else {}), "candidate_cap": max_candidates, "candidates_simulated": len(out),
             "pareto_size": len(rows), "screened": len(pool), "screen_cap": screen_cap, "screen": SCREEN_NOTE,
             "adapter_rejected": len(rejected), "naive_top_by_stat": tops, "opponents": opponent_info,
             "terrains": list(terrains), "engine": "stochastic", "runs": runs, "seed": seed,

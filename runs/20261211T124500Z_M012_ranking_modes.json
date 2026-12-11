@@ -1,0 +1,83 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-11T12:05:32Z",
+ "run_finished_at": "2026-12-11T12:43:09Z",
+ "starting_commit": "0b64b1475286252c75bf3af1a9ee1d3d37844419",
+ "precommit_head": "0b64b1475286252c75bf3af1a9ee1d3d37844419",
+ "topic": "M012: worst-cell and rival ranking modes measured; mean stays the default",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261211T124500Z_M012_ranking_modes.json",
+  "tools/approx/README.md",
+  "tools/approx/division_combat.py",
+  "tools/approx/division_designs.py",
+  "tools/approx/m012_scoring_measurement.json",
+  "tools/approx/m012_scoring_measurement.py",
+  "tools/approx/tank_designs.py",
+  "tools/approx/tests/test_combat_scoring.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_front_door.py, test_acceptance.py, test_ci_workflow.py, test_combat_scoring.py: 122 passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "pytest test_division_combat.py: 7 passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "pytest test_division_designs.py, test_land_force_design.py: 22 passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "m012_scoring_measurement GER and ENG 1936.6.1, three modes; mean mode's verdicts and picks equal the committed acceptance record",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "pytest test_tank_designs.py, test_tank_combat.py, test_force_for_date_combat.py, test_milestone_a*.py",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "m012 measurement for 1939.9.1+research and ROM scenarios",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "exact-SHA CI of this commit",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "0b64b1475286252c75bf3af1a9ee1d3d37844419",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools success on the starting HEAD."
+ },
+ "evidence_used": [
+  "pinned game files (read only)",
+  "tools/approx/acceptance_results.json at the starting HEAD"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "summary": {
+  "user_facing_capability": "division_designs and land_force_design accept --scoring mean|worst-cell|rival.",
+  "limitation_reduced": "The ranking-order explanation for the GER/ENG mobile and armor failures is now measured; no default recommendation changed.",
+  "evidence": "GER and ENG, start technologies: worst-cell turns mobile/armor FAIL to PASS (pick = the naive template itself) and infantry PASS to FAIL (dominated); rival leaves mobile/armor FAIL (exchange 0.26).",
+  "flagship_benefits": "No; defaults unchanged.",
+  "benchmark_results_changed": "None.",
+  "updated_regressions": "None.",
+  "remaining_deficiencies": [
+   "GER and ENG mobile and armor acceptance still FAIL under the default",
+   "per-role worst-cell default unmeasured on +research and ROM (M012b)",
+   "each mean-mode land_force_design scenario took about 9 minutes locally"
+  ]
+ },
+ "next_action": "Check this commit's exact-SHA CI (approximation tools takes about 50 minutes); repair a failure, else execute tasks[149] (M012b)."
+}

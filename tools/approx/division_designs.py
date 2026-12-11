@@ -544,11 +544,14 @@ def add_combat_arguments(ap):
     ap.add_argument("--combat-runs", type=int, default=dc.DEFAULT_RUNS)
     ap.add_argument("--seed", type=int, default=dc.DEFAULT_SEED)
     ap.add_argument("--terrain", nargs="+", default=list(dc.DEFAULT_TERRAINS))
+    ap.add_argument("--scoring", choices=dc.SCORINGS, default=None,
+                    help=f"M012 combat order of land templates (default {dc.DEFAULT_SCORING}; see division_combat.SCORING_NOTES)")
 
 
 def combat_options(a):
     return {"max_candidates": a.combat_candidates, "runs": a.combat_runs, "seed": a.seed,
-            "terrains": tuple(dict.fromkeys(a.terrain))}
+            "terrains": tuple(dict.fromkeys(a.terrain)),
+            **({"scoring": a.scoring} if getattr(a, "scoring", None) else {})}
 
 
 def main(argv=None):

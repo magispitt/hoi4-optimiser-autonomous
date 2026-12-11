@@ -1,0 +1,441 @@
+{
+ "schema": "m012_scoring_measurement/1",
+ "classification": "PLANNING_APPROXIMATION",
+ "exactness_evidence": false,
+ "bounds": {
+  "width": 20,
+  "division_limit": 100,
+  "max_support": 1,
+  "combat_candidates": 12,
+  "combat_runs": 20,
+  "terrains": [
+   "plains",
+   "forest"
+  ],
+  "rank_seed": 1,
+  "holdout_seed": 101
+ },
+ "rivals": 3,
+ "scoring_notes": {
+  "mean": "score = mean over all cells (opponent x terrain x attack/defence) of win_rate + exchange, range 0..2, at equal equipment IC. win_rate = P(you win) over the runs (a time limit is not a win). exchange = e / (e + m), where e and m are the mean fractions of starting manpower lost by the enemy and by you (0.5 when neither loses any). Order: score desc, equipment_ic asc, template_id",
+  "worst-cell": "score = lowest win_rate + exchange of any single cell (opponent x terrain x attack/defence); ties by the mean score, then equipment_ic asc, template_id",
+  "rival": "score = mean win_rate + exchange over the reference cells and the cells against 3 rival templates (the best screened templates by the mean metric, never the candidate itself); ties by equipment_ic asc, template_id"
+ },
+ "scenarios": {
+  "land_force_design:ENG:1936.6.1": {
+   "technologies": {
+    "count": 14,
+    "sha256": "4ba1d1743beaf298af5014f462f62496dc0d1ab507dca9ee61d2c44855f287f8",
+    "research_targets": [],
+    "research_targets_tag": null
+   },
+   "opponents_by_role": {
+    "infantry": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ],
+    "mobile": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1",
+     "cavalry_10",
+     "motorized_10"
+    ],
+    "armor": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1",
+     "cavalry_10",
+     "motorized_10"
+    ]
+   },
+   "modes": {
+    "mean": {
+     "verdict": "FAIL",
+     "roles": {
+      "infantry": {
+       "verdict": "PASS",
+       "recommended": "division-6ea3da00789fa779",
+       "naive": "division-31adbd90ee23fc82",
+       "head_to_head": "PASS",
+       "non_domination": "PASS",
+       "head_to_head_result": {
+        "score": 1.4871518446959793,
+        "mean_win_rate": 0.775,
+        "mean_exchange": 0.7121518446959794
+       },
+       "recommended_holdout": {
+        "score": 0.9551071670753517,
+        "mean_win_rate": 0.5,
+        "mean_exchange": 0.45510716707535165
+       },
+       "dominated_by": []
+      },
+      "mobile": {
+       "verdict": "FAIL",
+       "recommended": "division-1863df6410e522e6",
+       "naive": "division-230b6e263f9045ed",
+       "head_to_head": "FAIL",
+       "non_domination": "PASS",
+       "head_to_head_result": {
+        "score": 0.2871341499908301,
+        "mean_win_rate": 0.025,
+        "mean_exchange": 0.26213414999083007
+       },
+       "recommended_holdout": {
+        "score": 0.6130502682857446,
+        "mean_win_rate": 0.27999999999999997,
+        "mean_exchange": 0.3330502682857447
+       },
+       "dominated_by": []
+      },
+      "armor": {
+       "verdict": "FAIL",
+       "recommended": "division-1863df6410e522e6",
+       "naive": "division-230b6e263f9045ed",
+       "head_to_head": "FAIL",
+       "non_domination": "PASS",
+       "head_to_head_result": {
+        "score": 0.2871341499908301,
+        "mean_win_rate": 0.025,
+        "mean_exchange": 0.26213414999083007
+       },
+       "recommended_holdout": {
+        "score": 0.6130502682857446,
+        "mean_win_rate": 0.27999999999999997,
+        "mean_exchange": 0.3330502682857447
+       },
+       "dominated_by": []
+      }
+     }
+    },
+    "worst-cell": {
+     "verdict": "FAIL",
+     "roles": {
+      "infantry": {
+       "verdict": "FAIL",
+       "recommended": "division-3b01fb24c74c0f10",
+       "naive": "division-31adbd90ee23fc82",
+       "head_to_head": "PASS",
+       "non_domination": "FAIL",
+       "head_to_head_result": {
+        "score": 1.7091457565757557,
+        "mean_win_rate": 0.9125,
+        "mean_exchange": 0.7966457565757559
+       },
+       "recommended_holdout": {
+        "score": 0.651260782117671,
+        "mean_win_rate": 0.14166666666666666,
+        "mean_exchange": 0.5095941154510043
+       },
+       "dominated_by": [
+        "division-220cc7767b719bed"
+       ]
+      },
+      "mobile": {
+       "verdict": "PASS",
+       "recommended": "division-230b6e263f9045ed",
+       "naive": "division-230b6e263f9045ed",
+       "head_to_head": "SAME_TEMPLATE",
+       "non_domination": "PASS",
+       "head_to_head_result": null,
+       "recommended_holdout": {
+        "score": 0.5629192970168309,
+        "mean_win_rate": 0.075,
+        "mean_exchange": 0.4879192970168309
+       },
+       "dominated_by": []
+      },
+      "armor": {
+       "verdict": "PASS",
+       "recommended": "division-230b6e263f9045ed",
+       "naive": "division-230b6e263f9045ed",
+       "head_to_head": "SAME_TEMPLATE",
+       "non_domination": "PASS",
+       "head_to_head_result": null,
+       "recommended_holdout": {
+        "score": 0.5629192970168309,
+        "mean_win_rate": 0.075,
+        "mean_exchange": 0.4879192970168309
+       },
+       "dominated_by": []
+      }
+     }
+    },
+    "rival": {
+     "verdict": "FAIL",
+     "roles": {
+      "infantry": {
+       "verdict": "PASS",
+       "recommended": "division-6ea3da00789fa779",
+       "naive": "division-31adbd90ee23fc82",
+       "head_to_head": "PASS",
+       "non_domination": "PASS",
+       "head_to_head_result": {
+        "score": 1.4871518446959793,
+        "mean_win_rate": 0.775,
+        "mean_exchange": 0.7121518446959794
+       },
+       "recommended_holdout": {
+        "score": 0.9551071670753517,
+        "mean_win_rate": 0.5,
+        "mean_exchange": 0.45510716707535165
+       },
+       "dominated_by": []
+      },
+      "mobile": {
+       "verdict": "FAIL",
+       "recommended": "division-1863df6410e522e6",
+       "naive": "division-230b6e263f9045ed",
+       "head_to_head": "FAIL",
+       "non_domination": "PASS",
+       "head_to_head_result": {
+        "score": 0.2871341499908301,
+        "mean_win_rate": 0.025,
+        "mean_exchange": 0.26213414999083007
+       },
+       "recommended_holdout": {
+        "score": 0.6130502682857446,
+        "mean_win_rate": 0.27999999999999997,
+        "mean_exchange": 0.3330502682857447
+       },
+       "dominated_by": []
+      },
+      "armor": {
+       "verdict": "FAIL",
+       "recommended": "division-1863df6410e522e6",
+       "naive": "division-230b6e263f9045ed",
+       "head_to_head": "FAIL",
+       "non_domination": "PASS",
+       "head_to_head_result": {
+        "score": 0.2871341499908301,
+        "mean_win_rate": 0.025,
+        "mean_exchange": 0.26213414999083007
+       },
+       "recommended_holdout": {
+        "score": 0.6130502682857446,
+        "mean_win_rate": 0.27999999999999997,
+        "mean_exchange": 0.3330502682857447
+       },
+       "dominated_by": []
+      }
+     }
+    }
+   }
+  },
+  "land_force_design:GER:1936.6.1": {
+   "technologies": {
+    "count": 14,
+    "sha256": "09a4992f45864e20b4a5a7173f228617f65ca4edf3dc04f9d0d7f103f56d4da0",
+    "research_targets": [],
+    "research_targets_tag": null
+   },
+   "opponents_by_role": {
+    "infantry": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ],
+    "mobile": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1",
+     "cavalry_10",
+     "motorized_10"
+    ],
+    "armor": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1",
+     "cavalry_10",
+     "motorized_10"
+    ]
+   },
+   "modes": {
+    "mean": {
+     "verdict": "FAIL",
+     "roles": {
+      "infantry": {
+       "verdict": "PASS",
+       "recommended": "division-6ea3da00789fa779",
+       "naive": "division-31adbd90ee23fc82",
+       "head_to_head": "PASS",
+       "non_domination": "PASS",
+       "head_to_head_result": {
+        "score": 1.4871518446959793,
+        "mean_win_rate": 0.775,
+        "mean_exchange": 0.7121518446959794
+       },
+       "recommended_holdout": {
+        "score": 0.9551071670753517,
+        "mean_win_rate": 0.5,
+        "mean_exchange": 0.45510716707535165
+       },
+       "dominated_by": []
+      },
+      "mobile": {
+       "verdict": "FAIL",
+       "recommended": "division-1863df6410e522e6",
+       "naive": "division-230b6e263f9045ed",
+       "head_to_head": "FAIL",
+       "non_domination": "PASS",
+       "head_to_head_result": {
+        "score": 0.2871341499908301,
+        "mean_win_rate": 0.025,
+        "mean_exchange": 0.26213414999083007
+       },
+       "recommended_holdout": {
+        "score": 0.6130502682857446,
+        "mean_win_rate": 0.27999999999999997,
+        "mean_exchange": 0.3330502682857447
+       },
+       "dominated_by": []
+      },
+      "armor": {
+       "verdict": "FAIL",
+       "recommended": "division-1863df6410e522e6",
+       "naive": "division-230b6e263f9045ed",
+       "head_to_head": "FAIL",
+       "non_domination": "PASS",
+       "head_to_head_result": {
+        "score": 0.2871341499908301,
+        "mean_win_rate": 0.025,
+        "mean_exchange": 0.26213414999083007
+       },
+       "recommended_holdout": {
+        "score": 0.6130502682857446,
+        "mean_win_rate": 0.27999999999999997,
+        "mean_exchange": 0.3330502682857447
+       },
+       "dominated_by": []
+      }
+     }
+    },
+    "worst-cell": {
+     "verdict": "FAIL",
+     "roles": {
+      "infantry": {
+       "verdict": "FAIL",
+       "recommended": "division-3b01fb24c74c0f10",
+       "naive": "division-31adbd90ee23fc82",
+       "head_to_head": "PASS",
+       "non_domination": "FAIL",
+       "head_to_head_result": {
+        "score": 1.7091457565757557,
+        "mean_win_rate": 0.9125,
+        "mean_exchange": 0.7966457565757559
+       },
+       "recommended_holdout": {
+        "score": 0.651260782117671,
+        "mean_win_rate": 0.14166666666666666,
+        "mean_exchange": 0.5095941154510043
+       },
+       "dominated_by": [
+        "division-220cc7767b719bed"
+       ]
+      },
+      "mobile": {
+       "verdict": "PASS",
+       "recommended": "division-230b6e263f9045ed",
+       "naive": "division-230b6e263f9045ed",
+       "head_to_head": "SAME_TEMPLATE",
+       "non_domination": "PASS",
+       "head_to_head_result": null,
+       "recommended_holdout": {
+        "score": 0.5629192970168309,
+        "mean_win_rate": 0.075,
+        "mean_exchange": 0.4879192970168309
+       },
+       "dominated_by": []
+      },
+      "armor": {
+       "verdict": "PASS",
+       "recommended": "division-230b6e263f9045ed",
+       "naive": "division-230b6e263f9045ed",
+       "head_to_head": "SAME_TEMPLATE",
+       "non_domination": "PASS",
+       "head_to_head_result": null,
+       "recommended_holdout": {
+        "score": 0.5629192970168309,
+        "mean_win_rate": 0.075,
+        "mean_exchange": 0.4879192970168309
+       },
+       "dominated_by": []
+      }
+     }
+    },
+    "rival": {
+     "verdict": "FAIL",
+     "roles": {
+      "infantry": {
+       "verdict": "PASS",
+       "recommended": "division-220cc7767b719bed",
+       "naive": "division-31adbd90ee23fc82",
+       "head_to_head": "PASS",
+       "non_domination": "PASS",
+       "head_to_head_result": {
+        "score": 1.7213404733419007,
+        "mean_win_rate": 0.9125,
+        "mean_exchange": 0.8088404733419007
+       },
+       "recommended_holdout": {
+        "score": 0.9485229249100459,
+        "mean_win_rate": 0.43333333333333335,
+        "mean_exchange": 0.5151895915767125
+       },
+       "dominated_by": []
+      },
+      "mobile": {
+       "verdict": "FAIL",
+       "recommended": "division-1863df6410e522e6",
+       "naive": "division-230b6e263f9045ed",
+       "head_to_head": "FAIL",
+       "non_domination": "PASS",
+       "head_to_head_result": {
+        "score": 0.2871341499908301,
+        "mean_win_rate": 0.025,
+        "mean_exchange": 0.26213414999083007
+       },
+       "recommended_holdout": {
+        "score": 0.6130502682857446,
+        "mean_win_rate": 0.27999999999999997,
+        "mean_exchange": 0.3330502682857447
+       },
+       "dominated_by": []
+      },
+      "armor": {
+       "verdict": "FAIL",
+       "recommended": "division-1863df6410e522e6",
+       "naive": "division-230b6e263f9045ed",
+       "head_to_head": "FAIL",
+       "non_domination": "PASS",
+       "head_to_head_result": {
+        "score": 0.2871341499908301,
+        "mean_win_rate": 0.025,
+        "mean_exchange": 0.26213414999083007
+       },
+       "recommended_holdout": {
+        "score": 0.6130502682857446,
+        "mean_win_rate": 0.27999999999999997,
+        "mean_exchange": 0.3330502682857447
+       },
+       "dominated_by": []
+      }
+     }
+    }
+   }
+  }
+ },
+ "mean_agrees_with_committed_record": true,
+ "decision": {
+  "default": "mean",
+  "reason": "worst-cell turns mobile and armor to PASS (by recommending the naive template itself) but turns infantry from PASS to FAIL (dominated); rival changes no mobile or armor verdict"
+ },
+ "not_run": [
+  "1939.9.1+research for GER and ENG",
+  "every ROM scenario",
+  "a per-role (mobile/armor only) worst-cell default"
+ ],
+ "same_inputs_note": "1939.9.1 holds the same start technology set as 1936.6.1 (same sha256 in acceptance_results.json); it was not run separately"
+}

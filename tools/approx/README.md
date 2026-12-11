@@ -659,6 +659,16 @@ For each role the recommended template must, on the held-out seed, (a) not lose 
 
 `acceptance_results.json` is the record. The workflow's `acceptance` matrix re-runs each scenario with `--check` and fails when verdicts or recommended templates differ from the record. A recorded FAIL does not fail CI; it is reported: `python -m tools.approx list` shows **NOT READY** for a tool unless all nine of its scenarios (six for `tank_designs`) are recorded PASS. PASS means only that the recommendation holds up inside the APPROXIMATED battle setup; it is not golden verification and not a trust-status change.
 
+**M012 ranking modes (2026-12-11).** `--scoring mean|worst-cell|rival` (`division_designs`, `land_force_design`; land templates only, ignored for tanks) selects the combat order. `mean` (default) is the metric above. `worst-cell` ranks by the lowest win rate + exchange of any single opponent x terrain x posture cell. `rival` also fights each candidate against the 3 other best templates of the screen. Measured on `land_force_design` GER and ENG with the start technologies (`m012_scoring_measurement.json`; same bounds, seeds and opponents as the acceptance suite; reproduce with `python -m tools.approx.m012_scoring_measurement --tag GER ENG --date 1936.6.1 --out FILE`):
+
+| Mode (GER and ENG alike) | infantry | mobile | armor |
+|---|---|---|---|
+| `mean` | PASS | FAIL (exchange 0.26 vs naive) | FAIL (0.26) |
+| `worst-cell` | **FAIL** (dominated by another candidate) | PASS, pick = naive template | PASS, pick = naive template |
+| `rival` | PASS (GER pick changes) | FAIL (0.26) | FAIL (0.26) |
+
+Neither mode removes the failures without a new one, so the default and the acceptance record are unchanged and Milestone A readiness is unaffected. The `worst-cell` mobile/armor pass means the mode picks the naive artillery + cavalry template, not that it found something better. NOT_RUN: the `+research` and ROM scenarios under the new modes, and a worst-cell default for mobile/armor only (task M012b).
+
 ## Land force design: tanks plus divisions (`land_force_design.py`)
 
 ```
