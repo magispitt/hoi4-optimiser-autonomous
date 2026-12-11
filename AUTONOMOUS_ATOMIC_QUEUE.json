@@ -2123,6 +2123,40 @@
       "outcome_note": "2026-12-10 (session_015GHZVwwq1Gzt5JMicp58Qw): measured widths 10-20 on all four benchmarks (tools/approx/milestone_a_width_range.json); not supported as a default because it fails a duel that passes today. Option added, opt-in only. GER vs FRA widths 21-30 screen NOT_RUN (run time limit); carried to M008h."
     },
     {
+      "id": "M009",
+      "track": "approximation (milestone A)",
+      "title": "Enemy estimate from combat-ranked and start-OOB templates, not soft_attack_per_ic",
+      "objective": "M004's enemy estimate is 'SOV top land_force_design templates (soft_attack_per_ic)' (milestone_a_result.md), i.e. the single-stat objective the directive has removed from the flagship elsewhere, and the benchmark shows every candidate force winning against it (win rate 1.000), so the enemy contributes little to the decision. Using R014's trust result, make enemy_force's default estimate the enemy's start-OOB templates at the start date and its combat-ranked templates (with the enemy's own technologies) at later dates, with the ai-files model still selectable; re-run the Milestone A benchmark and M006's scenarios that exist by then, and report whether the recommendation and the 'each force against the enemy' table change.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+        "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+        "The estimate's source and assumptions are printed with every result; later-date enemy templates remain an APPROXIMATED estimate, never presented as the enemy's actual order of battle."
+      ],
+      "done_when": "enemy_force default changed with the old model selectable; re-run benchmark results; README trust row updated; regressions (start-date estimate equals the OOB templates re-read from history/units; a later-date estimate is labelled APPROXIMATED) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive priority 5 and section 2 finding (enemy estimates not adequately incorporated); follows R014",
+      "planner_note": "Moved ahead of M008h by the 2026-12-11 planner alignment review (session_015GHZW1adBCGvcbdxVpXHb8). Verified at c50cd69: all four Milestone A enemy estimates (milestone_a_result*.md 'Enemy estimate') are the same two templates, division-403ea9bd8c7a5ffb and division-d2893f765f24fac5, picked by soft_attack_per_ic for SOV, HUN, FRA and GER alike, and milestone_a.run builds the enemy with assume=techs (the player's declared start technologies asserted onto the enemy; README M014d note). The estimate therefore cannot distinguish enemies, which is the saturation M008g reported. Objective and done condition unchanged."
+    },
+    {
+      "id": "M012",
+      "track": "approximation (milestone A)",
+      "title": "Combat ranking robust to non-transitive matchups: worst-case or held-out-rival scoring for land roles",
+      "objective": "R006 recorded that GER and ENG mobile and armor recommendations still lose head-to-head (exchange about 0.26) to a cheap artillery + 10 cavalry template that the ranking metric places below them (non-transitive); R007 records the same disagreement for light tanks. Add a ranking mode that scores each candidate by its worst cell (or against a held-out rival drawn from the top candidates) as well as the mean, measure on the acceptance scenarios which choice removes the head-to-head failures without new failures, and make the better one the land default if the evidence supports it; re-record the land and tank acceptance results.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+        "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+        "The choice of scoring is made from the recorded acceptance and held-out results, printed with both modes' verdicts; if neither mode fixes the failures, keep the default, record the measurements and say so."
+      ],
+      "done_when": "Ranking mode, measured comparison table, default decision with evidence, re-recorded acceptance, README, regressions (a constructed rock-paper-scissors set ranks differently under the two modes) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive priority 6 (failing mobile and armored acceptance); R006 remaining deficiencies",
+      "planner_note": "Moved ahead of M008h by the 2026-12-11 planner alignment review (session_015GHZW1adBCGvcbdxVpXHb8): its held-out-rival-from-top-candidates mode is the 'advisor's own best candidates fought against each other' option named in M008h. Verified at c50cd69: acceptance_results.json still records land_force_design mobile and armor FAIL for GER and ENG at 1936.6.1 and 1939.9.1. Objective and done condition unchanged."
+    },
+    {
       "id": "M008h",
       "track": "approximation (milestone A)",
       "title": "Milestone A remedy 6: make the combat ranking's opponents able to tell strong infantry templates apart",
@@ -2137,7 +2171,8 @@
         "If no remedy is supported by the diagnosis, commit the diagnosis and the measured alternatives, leave Milestone A NOT_MET and say so."
       ],
       "done_when": "Opponent change (or a measured statement that none is supported) with regressions, four benchmarks re-run with a changed-verdict table, readiness.json rebuilt from committed results, and approx-tools CI passing; Milestone A stays NOT_MET unless every duel passes; queue cursor advances by exactly one.",
-      "worker_inserted": "follow-up to M008g 2026-12-10 (session_015GHZVwwq1Gzt5JMicp58Qw); AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07'"
+      "worker_inserted": "follow-up to M008g 2026-12-10 (session_015GHZVwwq1Gzt5JMicp58Qw); AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07'",
+      "planner_note": "2026-12-11 planner alignment review (session_015GHZW1adBCGvcbdxVpXHb8): M009 (combat-ranked/start-OOB enemy estimate) and M012 (worst-cell or held-out-rival ranking) now run first; they are the two opponent-set options this task names. Measure and choose among them (or state that neither removes the saturation) rather than re-implementing them. Objective and done condition unchanged."
     },
     {
       "id": "E001",
@@ -2225,22 +2260,6 @@
       "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md (exactness share, section 13); seven v2-blocked root fields (CHAT1_V3_PRESENCE_AWARE_RECONCILIATION.json); follows A023"
     },
     {
-      "id": "M009",
-      "track": "approximation (milestone A)",
-      "title": "Enemy estimate from combat-ranked and start-OOB templates, not soft_attack_per_ic",
-      "objective": "M004's enemy estimate is 'SOV top land_force_design templates (soft_attack_per_ic)' (milestone_a_result.md), i.e. the single-stat objective the directive has removed from the flagship elsewhere, and the benchmark shows every candidate force winning against it (win rate 1.000), so the enemy contributes little to the decision. Using R014's trust result, make enemy_force's default estimate the enemy's start-OOB templates at the start date and its combat-ranked templates (with the enemy's own technologies) at later dates, with the ai-files model still selectable; re-run the Milestone A benchmark and M006's scenarios that exist by then, and report whether the recommendation and the 'each force against the enemy' table change.",
-      "required_semantics": [
-        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-        "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
-        "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
-        "The estimate's source and assumptions are printed with every result; later-date enemy templates remain an APPROXIMATED estimate, never presented as the enemy's actual order of battle."
-      ],
-      "done_when": "enemy_force default changed with the old model selectable; re-run benchmark results; README trust row updated; regressions (start-date estimate equals the OOB templates re-read from history/units; a later-date estimate is labelled APPROXIMATED) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
-      "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive priority 5 and section 2 finding (enemy estimates not adequately incorporated); follows R014"
-    },
-    {
       "id": "M016",
       "track": "approximation (milestone A)",
       "title": "Plan reproducibility and training boundary fixes (owner Dot reviews 7475822533 and 7481837026)",
@@ -2269,22 +2288,6 @@
       ],
       "done_when": "Diagnostic, committed report and regressions (one referencing or non-referencing contributor re-derived by hand from source) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
       "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md (exactness share, section 13); seven v2-blocked root fields"
-    },
-    {
-      "id": "M012",
-      "track": "approximation (milestone A)",
-      "title": "Combat ranking robust to non-transitive matchups: worst-case or held-out-rival scoring for land roles",
-      "objective": "R006 recorded that GER and ENG mobile and armor recommendations still lose head-to-head (exchange about 0.26) to a cheap artillery + 10 cavalry template that the ranking metric places below them (non-transitive); R007 records the same disagreement for light tanks. Add a ranking mode that scores each candidate by its worst cell (or against a held-out rival drawn from the top candidates) as well as the mean, measure on the acceptance scenarios which choice removes the head-to-head failures without new failures, and make the better one the land default if the evidence supports it; re-record the land and tank acceptance results.",
-      "required_semantics": [
-        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-        "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
-        "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
-        "The choice of scoring is made from the recorded acceptance and held-out results, printed with both modes' verdicts; if neither mode fixes the failures, keep the default, record the measurements and say so."
-      ],
-      "done_when": "Ranking mode, measured comparison table, default decision with evidence, re-recorded acceptance, README, regressions (a constructed rock-paper-scissors set ranks differently under the two modes) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
-      "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive priority 6 (failing mobile and armored acceptance); R006 remaining deficiencies"
     },
     {
       "id": "M011",
@@ -2645,6 +2648,13 @@
       "by": "worker session_015GHZVwuHDWW99iTp2rBYZA",
       "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' (Worker: no blind execution; M008c done_when 'if no remedy is supported')",
       "summary": "M008c completed as measured alternatives with Milestone A left NOT_MET; follow-up M008d inserted at index 141 so the current milestone stays at the cursor. Nothing deleted, deferred or weakened. Cursor 140 -> 141 (M008d).",
+      "unnamed_tasks_kept": []
+    },
+    {
+      "date": "2026-12-11",
+      "by": "planner (Opus) session_015GHZW1adBCGvcbdxVpXHb8",
+      "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' (Planner: alignment review; duplicates)",
+      "summary": "Alignment review, reorder only: M009 and M012 moved from indices 153 and 156 to 146 and 147, ahead of M008h (now 148). M008h's opponent-set remedy names exactly the approaches M009 (enemy estimate from combat-ranked/start-OOB templates) and M012 (held-out rival from the top candidates) specify, so running M008h first would implement one of them inside M008h and leave the later task duplicated. All four benchmarks' enemy estimates are currently the same two soft_attack_per_ic templates (verified at c50cd69). planner_note fields added to M009, M012 and M008h; no objective, done condition or semantics changed; nothing deleted, deferred or superseded. Relative order of all other tasks unchanged. Cursor unchanged at 146 (now M009).",
       "unnamed_tasks_kept": []
     }
   ]

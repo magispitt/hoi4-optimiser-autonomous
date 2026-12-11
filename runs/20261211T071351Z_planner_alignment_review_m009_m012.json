@@ -1,0 +1,66 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-11T07:09:30Z",
+ "run_finished_at": "2026-12-11T07:13:51Z",
+ "starting_commit": "c50cd69abd54872533f830631e80f6fc8c80e41f",
+ "precommit_head": "c50cd69abd54872533f830631e80f6fc8c80e41f",
+ "topic": "Planner option (a3) alignment review, reorder only: M009 and M012 moved ahead of M008h (their approaches are M008h's named opponent-set options); cursor unchanged at 146",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261211T071351Z_planner_alignment_review_m009_m012.json"
+ ],
+ "tests": [
+  {
+   "name": "starting-head CI",
+   "status": "PASS",
+   "environment": "GitHub Actions",
+   "details": "Exact SHA c50cd69: HOI4 repository validation run 48725779589 success; HOI4 approximation tools run 48725779600 success."
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "CONTROL_PLANE_OK"
+  },
+  {
+   "name": "queue integrity: tasks[0..145] and tasks[157..172] (incl. A013) equal to c50cd69; tasks[146..156] the same 11 entries permuted to M009, M012, M008h, E001, A027, R013, A028, M010, A029, M016, A030, each equal to its c50cd69 entry except an added planner_note on M009, M012 and M008h; 173 unique ids; cursor 146 unchanged; other top-level keys unchanged; one reorganizations record appended (scripted assertions)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "receipt JSON Schema validation against RUN_RECEIPT_SCHEMA.json",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "c50cd69abd54872533f830631e80f6fc8c80e41f",
+  "status": "PASS",
+  "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/48725779600",
+  "details": "Repository validation 48725779589 success; approximation tools 48725779600 success."
+ },
+ "evidence_used": [
+  "OWNER_DIRECTIVE_2026-12-07.md sections 4-5, 7 and 15; AUTOMATION_PROVIDER.md 'Scheduled task roles' incl. 'Owner directive 2026-12-07' precedence and alignment-review rule",
+  "AUTONOMOUS_ATOMIC_QUEUE.json at c50cd69: cursor 146 (M008h), 173 tasks; no pending_owner_reprioritization or owner_reorder_request",
+  "HUMAN_ACTION_REQUEST.json: only request HAR-2026-11-30-X014-LAND-GOLDENS, CLOSED_UNRECOVERABLE; cursor not blocked",
+  "tools/approx/milestone_a_result.md:67, milestone_a_result_rom_hun.md:67, milestone_a_result_ger_fra.md:62, milestone_a_result_eng_ger.md:57: every enemy estimate (SOV, HUN, FRA, GER) is the same two templates division-403ea9bd8c7a5ffb and division-d2893f765f24fac5 chosen by soft_attack_per_ic",
+  "tools/approx/README.md:1515 (M014d): milestone_a.run builds the enemy with assume=techs, asserting the player's declared start technologies onto the enemy",
+  "tools/approx/acceptance_results.json at c50cd69: land_force_design mobile and armor FAIL for GER and ENG at 1936.6.1 and 1939.9.1 (PASS with +research and for ROM); tank light FAIL for ROM, GER, ENG at both dates",
+  "runs/20261211T045000Z_M008g_width_range.json (ranking against the enemy estimate saturated) and runs/20261211T024000Z_M018_community_baselines.json (community width-15 template beats the recommendation in all four benchmarks; benchmark tech sets lack ordinary pre-war support research)",
+  "issue #1 owner (96706608) comments: none newer than 7493968714 (2026-12-07T19:44:36Z), already dispositioned in earlier planner receipts; disposition: already covered (no new findings)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "notes": "Precedence: no pending_owner_reprioritization or owner_reorder_request; tasks[146]=M008h is not blocked and is not a refill task. (a3) alignment review of tasks[146..155] (M008h, E001, A027, R013, A028, M010, A029, M009, M016, A030) found a duplicate: M008h's first part ('make the ranking's opponent set discriminate ... for example the advisor's own best candidates fought against each other, or an enemy estimate built from combat-ranked rather than single-stat enemy templates') is the specification of M009 (index 153) and of M012's held-out-rival mode (index 156). Run first, M008h would implement one of them ad hoc and leave M009/M012 duplicated. Verified the underlying defect: all four benchmarks fight the same two soft_attack_per_ic enemy templates regardless of enemy, built with the player's technologies asserted onto the enemy, so the enemy cannot change the decision (directive priority 5). Action, reorder only: M009 -> 146, M012 -> 147, M008h -> 148 with a planner_note telling it to measure and choose among them; other tasks keep their relative order. Nothing deleted, deferred, superseded or weakened; no objective or done condition changed. Next ten from cursor: M009, M012, M008h (milestone A integration/selection), E001 (owner evidence backlog), A027, A028, A029 (exactness v0.90), R013, M010, M016 (milestone A pipeline correctness): exactness 3/10, current-milestone 6/10. Flagged for the next planner run (outside the window, not changed): (1) M013 still targets light-tank FAIL at 1939.9.1 only while acceptance shows it at 1936.6.1 too; it may also be resolved by M012. (2) M015 (light cruiser NO_CANDIDATE for ROM and GER at 1939.9.1) looks partly stale: acceptance_results.json now records GER light_cruiser PASS at 1939.9.1 and has no ROM light_cruiser role. (3) No queued task addresses M018's finding that the benchmark technology sets omit ordinary pre-war support research (support_weapons, gw_artillery, tech_recon, tech_field_hospital), which excludes 8 of 10 community templates (directive priority 4); candidate for the next top-up. (a2) top-up not due: 26 non-refill entries from cursor to A013 (count convention of earlier planner receipts, including deferred/superseded entries). FEATURE_TIMELINE.md (last updated 2026-12-07 at bef7756) and PROJECT_HEALTH_REPORT.md (edition 2026-12-07) are out of date but rank below the alignment review; one commit per run. project_commits=1.",
+ "next_action": "Worker checks this commit's exact-SHA CI, then executes M009 (cursor 146), M012, M008h. Next planner run: FEATURE_TIMELINE.md update (out of date since 2026-12-07) unless an alignment review or top-up takes precedence; then PROJECT_HEALTH_REPORT.md (older than three days); then top-up with the M018 technology-set gap.",
+ "automation_execution": {
+  "automation_id": "trig_01WSGzeErnP3qAhNzpWovbt7",
+  "run_id": "session_015GHZW1adBCGvcbdxVpXHb8",
+  "scheduled_for": "2026-12-11T07:00:00Z",
+  "started_at": "2026-12-11T07:09:30Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-11/session_015GHZW1adBCGvcbdxVpXHb8.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-11/session_015GHZW1adBCGvcbdxVpXHb8.end.json"
+ }
+}
