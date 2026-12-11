@@ -1660,6 +1660,21 @@ passes the duels it fought but did not fight every duel of the committed result 
 the "pass every duel" entries above mean every duel *fought* (four of six), and are UNRESOLVED against the community
 baselines until the bounds are re-screened with them (M008k). `passing_template_confirmed` is now all False.
 
+M008k (2026-12-11): `milestone_a_bounds.Context` now fights every duel of the committed result (the M018 community baselines
+are built exactly as `milestone_a` builds them), so `failing` is `community_inf_15w` + `historical_start_template` for GER vs FRA
+and ROM vs SOV, and every confirmation row carries `all_baselines_fought` true. Each segment records `screened_against` (the failing
+set it was screened with); `stale_against_committed_duels` lists segments screened before the community baselines were fought.
+Re-screened this run (single shard 1/1, same bounds, seeds, runs and terrains):
+
+| Segment | ROM vs SOV/HUN | GER vs FRA |
+|---|---|---|
+| widths 10-19, 0-1 support | 0 passers (community_inf_15w fails every template); 3 nearest misses all fail community_inf_15w, 2 also infantry_9_1 | 5 passers; **all 5 confirmed pass all six duels** (5 infantry; 6 infantry; 7 infantry; 1 artillery brigade + 5 or 6 infantry; artillery support) |
+| 3-5 supports, widths 21-30 | NOT_RUN against the community baselines (stale) | NOT_RUN against the community baselines (stale) |
+
+So GER vs FRA has a width 10-19 template that passes every duel of the committed record, but ROM vs SOV/HUN has none in any
+re-screened segment, so Milestone A stays NOT_MET. No advisor default, verdict or gate changed and the four-benchmark re-run
+was NOT_RUN (the width range default was already measured not supported at M008g: it turns two passing duels into failures).
+
 ## Milestone A width range (`milestone_a_width_range.py`, M008g; re-measured by M008h)
 
 PLANNING_APPROXIMATION; `milestone_a_width_range.json`. Each benchmark re-run with infantry widths 10-20 (opt-in `infantry_width_min`; seeds, baselines and thresholds unchanged), 2026-12-11, against the M009b enemy estimate. The M008g table (former estimate) is in git history. **The advisor's default stays at width 20 and no committed verdict changes.**
@@ -1694,6 +1709,6 @@ PLANNING_APPROXIMATION; `m008i_scoring_separation.json` (`python -m tools.approx
 |---|---|---|---|---|---|
 | mean (default) | DISCRIMINATES | DISCRIMINATES | NOT_SEPARATED | NOT_SEPARATED | - |
 | worst-cell | NOT_SEPARATED | NOT_RUN | NOT_SEPARATED | DISCRIMINATES | No (loses ROM vs SOV) |
-| rival | NOT_RUN | NOT_RUN | NOT_SEPARATED | NOT_SEPARATED | No (separates nothing; ROM runs not needed for the decision) |
+| rival | NOT_SEPARATED (M008k) | NOT_SEPARATED (M008k) | NOT_SEPARATED | NOT_SEPARATED | No (separates nothing, and loses both ROM benchmarks that the default separates) |
 
 **No ranking default is changed.** GER vs FRA widths 21-30 (32,841 templates, about 47 minutes single-process) did not fit the run and is NOT_RUN; the follow-up task M008j shards it. Milestone A stays NOT_MET.

@@ -4,7 +4,7 @@
   "branch": "autonomous-dev",
   "milestone": "v0.90",
   "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
-  "cursor": 153,
+  "cursor": 154,
   "queue_rules": {
     "one_task_per_scheduled_invocation": false,
     "max_task_commits_per_invocation": 3,
@@ -2268,6 +2268,19 @@
       ],
       "done_when": "Context fights every duel of the committed result (regression: a row's duel keys equal the result's), re-screened segments merged or recorded NOT_RUN, rival on ROM benchmarks recorded, approx-tools CI passing; Milestone A stays NOT_MET unless every duel passes; cursor advances by exactly one.",
       "worker_inserted": "follow-up to M008j 2026-12-11 (session_015GHZVyLGeu5TCCWbDiQ5xZ); AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07'"
+    },
+    {
+      "id": "M008l",
+      "track": "approximation (milestone A)",
+      "title": "Milestone A: re-screen the bounds segments still stale against the community baselines, and test the GER vs FRA width 10-19 passers against the other benchmarks",
+      "objective": "M008k fixed milestone_a_bounds.Context to fight every duel and re-screened widths 10-19 (GER vs FRA: 5 templates pass all six duels; ROM vs SOV/HUN: 0 passers, 3 nearest misses fail community_inf_15w). Still stale (stale_against_committed_duels): support_3_to_5 and width_21_to_30 for both GER vs FRA and ROM vs SOV (use --shard so each part fits a run, then --merge), and rival scoring on ROM vs SOV / ROM vs HUN if M008k left it NOT_RUN. Then measure whether any confirmed all-duel GER vs FRA template, fought as a recommendation on the other three benchmarks' duel setups, would help or hurt them, so the open question 'is a narrower division a general fix or a GER vs FRA special case' is answered by a measurement.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Same bounds, seeds, runs, terrains and confirmation rule as milestone_a_bounds; unfinished shards stay NOT_RUN.",
+        "No advisor default, verdict file or gate changes unless a confirmed template passes every duel on every benchmark and the full four-benchmark re-run shows no passing duel starting to fail."
+      ],
+      "done_when": "stale_against_committed_duels is empty or the remainder is recorded NOT_RUN with the reason, the cross-benchmark measurement recorded, approx-tools CI passing; Milestone A stays NOT_MET unless every duel of every benchmark passes; cursor advances by exactly one.",
+      "worker_inserted": "follow-up to M008k 2026-12-11; AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07'"
     },
     {
       "id": "E001",

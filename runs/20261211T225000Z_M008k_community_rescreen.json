@@ -1,0 +1,40 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-11T22:05:37Z",
+ "run_finished_at": "2026-12-11T22:52:00Z",
+ "starting_commit": "a30872eea2155c9235d66a8ee09065152678bc12",
+ "precommit_head": "a30872eea2155c9235d66a8ee09065152678bc12",
+ "topic": "M008k: milestone_a_bounds fights every duel (community baselines included); widths 10-19 re-screened; rival scoring on ROM benchmarks",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261211T225000Z_M008k_community_rescreen.json",
+  "tools/approx/README.md",
+  "tools/approx/m008i_scoring_separation.json",
+  "tools/approx/milestone_a_bounds.json",
+  "tools/approx/milestone_a_bounds.py",
+  "tools/approx/tests/test_milestone_a_feasibility.py"
+ ],
+ "tests": [
+  {"name": "pytest test_milestone_a_feasibility.py (13 tests incl. new Context-covers-every-duel and stale-segment tests), run before the final json merge", "status": "PASS", "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"},
+  {"name": "pytest test_milestone_a_feasibility.py non-pinned-file tests (10) and reproduces/fights_every tests (3) re-run against the committed merged json", "status": "PASS", "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"},
+  {"name": "pytest test_m008i_scoring_separation.py: 5 passed", "status": "PASS", "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"},
+  {"name": "milestone_a_bounds --shard 1/1 width_10_to_19 on GER vs FRA (5 passers, 5 confirmed, all pass all six duels) and ROM vs SOV (0 passers, 3 nearest misses all fail); merged", "status": "PASS", "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"},
+  {"name": "m008i_scoring_separation rival on ROM vs SOV and ROM vs HUN: both NOT_SEPARATED", "status": "PASS", "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"},
+  {"name": "milestone_a_bounds support_3_to_5 and width_21_to_30 re-screen against community baselines; full four-benchmark re-run; full approximation-tools suite; exact-SHA CI of this commit", "status": "NOT_RUN", "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"}
+ ],
+ "ci_observation": {"checked_head": "a30872eea2155c9235d66a8ee09065152678bc12", "status": "PASS", "details": "HOI4 repository validation and HOI4 approximation tools completed success on the starting HEAD."},
+ "evidence_used": ["pinned game files (read only)", "committed milestone_a_result*.json", "community_templates.json"],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "summary": {
+  "user_facing_capability": "No change to any recommendation. The Milestone A bounds screen now fights the same duels as the committed results, so its findings about narrower divisions are comparable with the advisor's verdicts.",
+  "limitation_reduced": "M008j's defect is fixed: Context never fought the community baselines. Widths 10-19 are re-screened with them: GER vs FRA has 5 templates (5-7 infantry, optionally 1 artillery brigade, artillery support) that pass all six duels; ROM vs SOV/HUN has none (all fail community_inf_15w). Rival scoring on both ROM benchmarks is no longer NOT_RUN.",
+  "evidence": "milestone_a_bounds.json (merged, each segment records screened_against; stale_against_committed_duels lists the four segments still screened before the fix), m008i_scoring_separation.json; regressions: Context duel keys equal the result's and failing includes community_inf_15w; a segment screened against an older failing set is reported stale.",
+  "flagship_benefits": "No.",
+  "benchmark_results_changed": "None; no advisor default, verdict or gate changed; the four-benchmark re-run was NOT_RUN. Rival scoring is NOT_SEPARATED on ROM vs SOV and HUN and loses both ROM benchmarks the default separates, so it is not adopted.",
+  "remaining_deficiencies": "Milestone A stays NOT_MET: ROM vs SOV/HUN has no passing template in any re-screened segment; support_3_to_5 and width_21_to_30 are stale for both screened benchmarks (follow-up M008l); whether the GER vs FRA width 10-19 passers help or hurt the other benchmarks is unmeasured; the duel engine's treatment of narrow divisions is APPROXIMATED."
+ },
+ "next_action": "Check exact-SHA CI of this commit (approximation tools can take most of an hour), then tasks[154] (M008l)."
+}

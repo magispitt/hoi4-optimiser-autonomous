@@ -55,6 +55,11 @@ def failing_benchmarks():
     return [b for b in ma.SCENARIOS if any(d["verdict"] != "PASS" for d in feas._result(b)["duels"].values())]
 
 
+def current_failing(benchmark_id):
+    """M008k: the duels of the committed result that did not pass (every duel is fought, community baselines included)."""
+    return sorted(n for n, d in feas._result(benchmark_id)["duels"].items() if d["verdict"] != "PASS")
+
+
 def segment_templates(segment, widths, supports):
     """Every count template of a declared segment."""
     if segment == "support_3_to_5":
@@ -103,8 +108,13 @@ def _shard_records(parts):
     shards, plain = {}, {}
     for p in parts:
         for bid, b in p["benchmarks"].items():
-            have = plain.setdefault(bid, {**{k: v for k, v in b.items() if k != "segments_partial"}, "segments": {}})
+            have = plain.setdefault(bid, {"segments": {}})
+            # M008k: a later part's setup (failing set, seeds) replaces an earlier one; every segment records the failing
+            # set it was screened against, so a segment screened before the community baselines were fought is never
+            # presented as screened against them
+            have.update({k: v for k, v in b.items() if k not in ("segments", "segments_partial")})
             for seg, rec in b["segments"].items():
+                rec = {**rec, "screened_against": rec.get("screened_against", b.get("failing_baselines"))}
                 if "shard" in rec:
                     shards.setdefault((bid, seg), {})[rec["shard"]["k"]] = rec
                 else:
@@ -135,6 +145,7 @@ def merge_shards(recs):
     counts = {"enumerated": total, "accepted": sum(r["counts"]["accepted"] for r in recs.values()),
               "screen_pass": sum(r["counts"]["screen_pass"] for r in recs.values()), "to_confirm": len(confirmed)}
     return {"counts": counts, "confirmed": confirmed, "shards_merged": n,
+            "screened_against": recs[min(recs)].get("screened_against"),
             "extra_shard_confirmations": extra,
             "extra_shard_confirmation_passes_all_fought": any(r["passes_all_fought"] for r in extra)}, None
 
@@ -155,6 +166,9 @@ def assemble(parts):
             "benchmarks": ordered,
             "not_run": [f"{b}:{s}" for b in failing_benchmarks() for s in SEGMENTS
                         if s not in covered.get(b, {}).get("segments", {})],
+            "stale_against_committed_duels": [
+                f"{b}:{s}" for b, e in ordered.items() for s, rec in e["segments"].items()
+                if sorted(rec.get("screened_against") or []) != current_failing(b)],
             "unscreened": UNSCREENED, "passing_template_confirmed": summarise(ordered)}
 
 
@@ -196,6 +210,15 @@ class Context:
                 tpl = ma.historical_template(zf, plan)
             else:
                 continue  # the previous recommendation is added below
+            got = self.accept(tpl)
+            if got is not None:
+                self.baselines[name] = (got, result["forces"][name]["divisions_fielded"])
+        # M008k: the M018 community baselines are fought by milestone_a (not in a plan's ``baselines``); build them the
+        # same way so ``failing`` and every confirmation cover every duel of the committed result.
+        _, community = ma.community_baselines()
+        for name, tpl in sorted(community.items()):
+            if name not in result["duels"]:
+                continue
             got = self.accept(tpl)
             if got is not None:
                 self.baselines[name] = (got, result["forces"][name]["divisions_fielded"])

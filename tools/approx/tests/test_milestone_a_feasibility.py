@@ -209,3 +209,29 @@ def test_a_row_that_did_not_fight_every_duel_is_never_counted_as_passing():
     assert not bounds.summarise({"b": {"segments": {s: seg for s in bounds.SEGMENTS}}})["width_21_to_30"]["b"]
     row2 = {"passes_all_fought": True, "all_baselines_fought": True}
     assert bounds.summarise({"b": {"segments": {s: {"confirmed": [row2]} for s in bounds.SEGMENTS}}})["width_21_to_30"]["b"]
+
+
+# M008k: the bounds Context fights every duel of the committed result, including the M018 community baselines, so
+# ``failing`` and every confirmation row cover the same duel keys as the result.
+def test_bounds_context_fights_every_duel_of_the_committed_result():
+    bid = "milestone_a:GER:1939.9.1:FRA"
+    with open_pinned(None) as zf:
+        ctx = bounds.Context(zf, bid)
+    assert set(ctx.baselines) == set(ctx.result["duels"])
+    assert "community_inf_15w" in ctx.baselines
+    # the community baseline the recommendation loses to is in the failing set the screen uses
+    assert "community_inf_15w" in ctx.failing
+    assert set(ctx.failing) == {n for n, d in ctx.result["duels"].items() if d["verdict"] != "PASS"}
+
+
+def test_a_segment_screened_against_an_older_failing_set_is_reported_stale():
+    bid = "milestone_a:GER:1939.9.1:FRA"
+    now = bounds.current_failing(bid)
+    assert "community_inf_15w" in now
+    old = {"benchmarks": {bid: {"failing_baselines": ["historical_start_template"], "segments": {
+        "width_10_to_19": {"counts": {}, "confirmed": []}}}}}
+    new = {"benchmarks": {bid: {"failing_baselines": now, "segments": {
+        "width_21_to_30": {"counts": {}, "confirmed": []}}}}}
+    rep = bounds.assemble([old, new])
+    assert rep["stale_against_committed_duels"] == [f"{bid}:width_10_to_19"]
+    assert rep["benchmarks"][bid]["failing_baselines"] == now
