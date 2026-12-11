@@ -4,7 +4,7 @@
   "branch": "autonomous-dev",
   "milestone": "v0.90",
   "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
-  "cursor": 150,
+  "cursor": 151,
   "queue_rules": {
     "one_task_per_scheduled_invocation": false,
     "max_task_commits_per_invocation": 3,
@@ -2214,7 +2214,32 @@
       ],
       "done_when": "Opponent change (or a measured statement that none is supported) with regressions, four benchmarks re-run with a changed-verdict table, readiness.json rebuilt from committed results, and approx-tools CI passing; Milestone A stays NOT_MET unless every duel passes; queue cursor advances by exactly one.",
       "worker_inserted": "follow-up to M008g 2026-12-10 (session_015GHZVwwq1Gzt5JMicp58Qw); AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07'",
-      "planner_note": "2026-12-11 planner alignment review (session_015GHZW1adBCGvcbdxVpXHb8): M009 (combat-ranked/start-OOB enemy estimate) and M012 (worst-cell or held-out-rival ranking) now run first; they are the two opponent-set options this task names. Measure and choose among them (or state that neither removes the saturation) rather than re-implementing them. Objective and done condition unchanged."
+      "planner_note": "2026-12-11 planner alignment review (session_015GHZW1adBCGvcbdxVpXHb8): M009 (combat-ranked/start-OOB enemy estimate) and M012 (worst-cell or held-out-rival ranking) now run first; they are the two opponent-set options this task names. Measure and choose among them (or state that neither removes the saturation) rather than re-implementing them. Objective and done condition unchanged.",
+      "amended": {
+        "original": {
+          "objective": "M008g found the ranking against the enemy estimate saturated: the recommended force and most baselines win every battle against it (milestone_a_result.json versus_enemy_estimate: mean exchange about 0.97, win rate 1.0), and the top candidates differ only in the third or fourth decimal, so the pick turns on search bounds. Make the ranking's opponent set discriminate, country-general and never using the benchmark baselines (for example the advisor's own best candidates fought against each other, or an enemy estimate built from combat-ranked rather than single-stat enemy templates), re-run the four benchmarks, and report changed verdicts. Then decide again on the 10-20 infantry width range (opt-in infantry_width_min; milestone_a_width_range.json: it removes failing duels on GER vs FRA, ROM vs HUN and others but newly fails infantry_9_1 on ROM vs SOV), measuring its CI runtime before making it a default. Then screen GER vs FRA widths 21-30 (milestone_a_bounds --segment width_21_to_30; NOT_RUN in M008f and M008g)."
+        },
+        "date": "2026-12-11",
+        "by": "worker session_015GHZW2ZeACytteuHLrFMhv",
+        "reason": "The run measured ROM vs SOV and GER vs FRA ranking separation and re-ran all four benchmarks with widths 10-20; no opponent change is made. GER vs FRA is NOT_SEPARATED, ENG/HUN separation, rival scoring against the current estimate and GER widths 21-30 are NOT_RUN and moved to M008i. The committed-configuration benchmarks were not re-run again because no ranking, opponent or default changed. CI runtime of a wider default was not measured because it is not adopted. No threshold, seed, baseline or acceptance test changes."
+      }
+    },
+    {
+      "id": "M008i",
+      "track": "approximation (milestone A)",
+      "title": "Milestone A: finish the ranking-separation measurement (ENG, ROM vs HUN, rival scoring) and screen GER vs FRA widths 21-30",
+      "objective": "M008h (tools/approx/m008h_opponent_measurement.json) found the advisor's pick separated beyond seed noise on ROM vs SOV but NOT_SEPARATED on GER vs FRA (the second seed picks another template). Run the same declared rule on ENG vs GER and ROM vs HUN; measure rival scoring against the current enemy estimate on the NOT_SEPARATED benchmarks (adopt only if it separates them and no passing duel starts to fail); screen GER vs FRA widths 21-30 (milestone_a_bounds --segment width_21_to_30).",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+        "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+        "The duel threshold (every held-out seed exchange >= 0.5 and win rate >= the opponent's) and the baselines are unchanged; a remedy that passes only by changing seeds, runs, terrains or baselines is not a remedy.",
+        "If no remedy is supported by the diagnosis, commit the diagnosis and the measured alternatives, leave Milestone A NOT_MET and say so."
+      ],
+      "done_when": "Measurements committed (anything unfinished recorded NOT_RUN), any adopted change re-run on all four benchmarks with a changed-verdict table, and approx-tools CI passing; Milestone A stays NOT_MET unless every duel passes; queue cursor advances by exactly one.",
+      "worker_inserted": "follow-up to M008h 2026-12-11 (session_015GHZW2ZeACytteuHLrFMhv); AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07'"
     },
     {
       "id": "E001",
@@ -2704,6 +2729,13 @@
       "by": "worker session_015GHZVySt2gfopSV32GvPga",
       "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' (Worker: task amendment with recorded justification)",
       "summary": "M009 amended: flagship/benchmark switch split into new task M009b inserted at index 147. Nothing deleted or weakened. Cursor 146 -> 147 (M009b).",
+      "unnamed_tasks_kept": []
+    },
+    {
+      "date": "2026-12-11",
+      "by": "worker session_015GHZW2ZeACytteuHLrFMhv",
+      "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' (Worker: task amendment with recorded justification)",
+      "summary": "M008h amended: unfinished separation measurements, rival scoring and GER vs FRA widths 21-30 split into new task M008i inserted at index 151. Nothing deleted, deferred or weakened. Cursor 150 -> 151 (M008i).",
       "unnamed_tasks_kept": []
     }
   ]

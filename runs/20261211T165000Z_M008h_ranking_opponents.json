@@ -1,0 +1,71 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-11T16:05:29Z",
+ "run_finished_at": "2026-12-11T16:51:00Z",
+ "starting_commit": "97210cc527cba2127aabb91d943035987a905355",
+ "precommit_head": "97210cc527cba2127aabb91d943035987a905355",
+ "topic": "M008h: no opponent change; width 10-20 not adopted against the current enemy estimate; GER top pick not separated",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261211T165000Z_M008h_ranking_opponents.json",
+  "tools/approx/README.md",
+  "tools/approx/__main__.py",
+  "tools/approx/m008h_opponent_measurement.json",
+  "tools/approx/m008h_opponent_measurement.py",
+  "tools/approx/milestone_a_width_range.json",
+  "tools/approx/tests/test_m008h_opponent_measurement.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_m008h_opponent_measurement.py, test_milestone_a_width_range.py, test_front_door.py: 78 passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "tools/validate_control_plane.py: CONTROL_PLANE_OK",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "milestone_a_width_range on all four benchmarks; m008h_opponent_measurement on ROM vs SOV and GER vs FRA",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "full approximation-tools test suite",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "exact-SHA CI of this commit",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "97210cc527cba2127aabb91d943035987a905355",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools success on the starting HEAD."
+ },
+ "evidence_used": [
+  "pinned game files (read only)",
+  "committed milestone_a_result*.json"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "summary": {
+  "user_facing_capability": "No change to any recommendation. New measurement of whether the advisor's infantry pick is stable against its enemy estimate.",
+  "limitation_reduced": "The width 10-20 question is re-decided against the current enemy estimate: not adopted, because infantry_9_1 changes PASS to FAIL on ROM vs SOV and ROM vs HUN.",
+  "evidence": "milestone_a_width_range.json (four full benchmark runs with widths 10-20, failing duels 7 -> 6); m008h_opponent_measurement.json (ROM vs SOV DISCRIMINATES lead 0.0042 vs seed change 0.0012; GER vs FRA NOT_SEPARATED lead 0.0017, second seed picks another template).",
+  "flagship_benefits": "No.",
+  "benchmark_results_changed": "None of the committed results; readiness.json rebuild gives no diff. The committed-configuration benchmarks were not re-run (no ranking, opponent or default changed).",
+  "remaining_deficiencies": [
+   "Milestone A NOT_MET",
+   "GER vs FRA pick not separated from the runner-up by the ranking",
+   "ENG and ROM vs HUN separation, rival scoring against the estimate and GER widths 21-30 NOT_RUN (M008i)"
+  ]
+ },
+ "next_action": "Check exact-SHA CI first (approximation tools takes about 50 minutes), then tasks[151] (M008i)."
+}
