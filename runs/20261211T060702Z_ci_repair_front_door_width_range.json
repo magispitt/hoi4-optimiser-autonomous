@@ -1,0 +1,38 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-11T06:05:51Z",
+ "run_finished_at": "2026-12-11T06:07:02Z",
+ "starting_commit": "8a75afe86832b9e171c709b7bb1c91003bf61151",
+ "precommit_head": "8a75afe86832b9e171c709b7bb1c91003bf61151",
+ "topic": "CI repair: list milestone_a_width_range in the approximation-tools front door",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "runs/20261211T060702Z_ci_repair_front_door_width_range.json",
+  "tools/approx/__main__.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest tools/approx/tests/test_front_door.py (71 passed, including --help for the new entry through the dispatcher)",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "exact-SHA CI of this commit",
+   "status": "NOT_RUN",
+   "environment": "pending at receipt time"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "8a75afe86832b9e171c709b7bb1c91003bf61151",
+  "status": "FAIL",
+  "details": "HOI4 approximation tools run 48716105815: shard 9 failed one test, test_tool_list_equals_modules_with_a_command_line (1 failed, 142 passed); aggregate approx-tools failed. HOI4 repository validation success."
+ },
+ "evidence_used": [
+  "GitHub Actions job 149750925681 log"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI. If green, execute tasks[146] (M008h); if red, repair first.",
+ "notes": "M008g (8a75afe) added a module with a command line without adding it to door.TOOLS. The tool list is the only change; no test, threshold or recommendation changed. User-facing: `python -m tools.approx milestone_a_width_range` is now reachable and listed (NOT_LISTED in the trust table, like the other Milestone A diagnostics). Flagship advisor and benchmark results unchanged; Milestone A stays NOT_MET."
+}
