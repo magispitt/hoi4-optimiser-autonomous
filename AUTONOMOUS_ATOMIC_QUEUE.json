@@ -4,7 +4,7 @@
   "branch": "autonomous-dev",
   "milestone": "v0.90",
   "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
-  "cursor": 152,
+  "cursor": 153,
   "queue_rules": {
     "one_task_per_scheduled_invocation": false,
     "max_task_commits_per_invocation": 3,
@@ -2256,6 +2256,20 @@
       "worker_inserted": "follow-up to M008i 2026-12-11 (session_015GHZW5UGkChBrA3Uf5WUj5); AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07'"
     },
     {
+      "id": "M008k",
+      "track": "approximation (milestone A)",
+      "title": "Milestone A: re-screen the unscreened bounds against every duel of the committed results, including the community baselines",
+      "objective": "M008j found that milestone_a_bounds.Context builds its baselines only from a plan's `baselines`, so the M018 community baselines (community_inf_10w, community_inf_15w) recorded in the committed results were never fought or used to pick the failing set (GER vs FRA fails community_inf_15w, which the screen therefore ignored). Add the community baselines (milestone_a.community_baselines) to Context exactly as milestone_a builds them, so `failing` and every confirmation cover every duel of the committed result, then re-run the segments with passers (GER vs FRA widths 10-19 and 21-30, ROM vs SOV widths 10-19) with --shard so they fit a run, merge, and record whether any confirmed template passes every duel. Also run rival scoring on ROM vs SOV and ROM vs HUN (outstanding in m008i_scoring_separation.json).",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Same bounds, seeds, runs, terrains and confirmation rule as milestone_a_bounds; only the baseline set is extended to the committed result's duels.",
+        "No acceptance threshold, seed, bound or scenario is weakened or dropped; unfinished shards stay NOT_RUN.",
+        "No advisor default, verdict file or gate changes unless a confirmed template passes every duel and the full four-benchmark re-run shows no passing duel starting to fail."
+      ],
+      "done_when": "Context fights every duel of the committed result (regression: a row's duel keys equal the result's), re-screened segments merged or recorded NOT_RUN, rival on ROM benchmarks recorded, approx-tools CI passing; Milestone A stays NOT_MET unless every duel passes; cursor advances by exactly one.",
+      "worker_inserted": "follow-up to M008j 2026-12-11 (session_015GHZVyLGeu5TCCWbDiQ5xZ); AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07'"
+    },
+    {
       "id": "E001",
       "title": "Evidence backlog v2: migrate CAPTURE_BACKLOG entries to the directive's fields and prioritise them",
       "track": "evidence (non-blocking)",
@@ -2750,6 +2764,13 @@
       "by": "worker session_015GHZW2ZeACytteuHLrFMhv",
       "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' (Worker: task amendment with recorded justification)",
       "summary": "M008h amended: unfinished separation measurements, rival scoring and GER vs FRA widths 21-30 split into new task M008i inserted at index 151. Nothing deleted, deferred or weakened. Cursor 150 -> 151 (M008i).",
+      "unnamed_tasks_kept": []
+    },
+    {
+      "date": "2026-12-11",
+      "by": "worker session_015GHZVyLGeu5TCCWbDiQ5xZ",
+      "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' (Worker: follow-up task with recorded justification)",
+      "summary": "M008j done (sharded GER vs FRA widths 21-30 screen, ROM vs HUN worst-cell); its results exposed that the bounds module never fought the community baselines, so follow-up M008k inserted at index 153. Nothing deleted, deferred or weakened. Cursor 152 -> 153 (M008k).",
       "unnamed_tasks_kept": []
     }
   ]

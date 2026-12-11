@@ -15,7 +15,14 @@ every baseline, held-out seeds, runs and terrains.  The screen is a heuristic: a
 stochastically.  Another width with two or more supports, widths outside 10-30 and line units outside the advisor's
 infantry pool stay unscreened.  No advisor bound, verdict, result file or gate changes.
 
-CLI:  python -m tools.approx.milestone_a_bounds --benchmark ID [--segment NAME ...] --out PART.json
+Sharding (M008j): ``--shard K/N`` (1 <= K <= N) screens exactly the templates whose index in the unsharded
+``segment_templates`` list is congruent to K-1 modulo N, and confirms that shard's own best (the same cap / nearest-miss
+rule applied to the shard).  ``--merge`` reports a sharded segment as screened only when every shard 1..N is present and
+complete; the merged confirmation set is then recomputed over all shards' confirmed rows with the unsharded rule, so it
+equals the set an unsharded run would confirm (shard-only extra confirmations are kept, labelled, and cannot hide a pass).
+A segment with missing shards stays NOT_RUN.
+
+CLI:  python -m tools.approx.milestone_a_bounds --benchmark ID [--segment NAME ...] [--shard K/N] --out PART.json
       python -m tools.approx.milestone_a_bounds --merge PART.json [PART.json ...]
 """
 from __future__ import annotations
@@ -60,6 +67,19 @@ def segment_templates(segment, widths, supports):
             for line in feas.line_compositions(widths, w) for s in sets]
 
 
+def shard_of(templates, k, n):
+    """Shard ``k`` of ``n`` (1-based): the templates whose index is congruent to ``k - 1`` modulo ``n``.  The ``n``
+    shards partition the list exactly."""
+    if not (1 <= k <= n):
+        raise ValueError(f"shard {k}/{n} out of range")
+    return templates[k - 1::n]
+
+
+def parse_shard(text):
+    k, _, n = text.partition("/")
+    return int(k), int(n)
+
+
 def to_confirm(rows, cap=CONFIRM_CAP, near=CONFIRM_NEAR):
     """``rows`` are ``(margin, exchange, ic, key, ...)``.  Screen passers (margin >= 0), best exchange first and at
     most ``cap``; the ``near`` best margins when none passes.  The exchange breaks the tie at margin 0 that every
@@ -70,17 +90,63 @@ def to_confirm(rows, cap=CONFIRM_CAP, near=CONFIRM_NEAR):
 
 
 def summarise(benchmarks):
-    """Per segment: which probed benchmarks have a confirmed template that passes every duel."""
-    return {seg: {bid: any(c["passes_all_fought"] for c in b["segments"][seg]["confirmed"])
+    """Per segment: which probed benchmarks have a confirmed template that passes every duel of the committed result.
+    A row that did not fight every one of those duels (M008j: the community baselines of M018 are not in a plan's
+    ``baselines``) never counts, however many of the duels it fought it passes."""
+    return {seg: {bid: any(c["passes_all_fought"] and c["all_baselines_fought"] for c in b["segments"][seg]["confirmed"])
                   for bid, b in benchmarks.items() if seg in b["segments"]} for seg in SEGMENTS}
 
 
-def assemble(parts):
-    benchmarks = {}
+def _shard_records(parts):
+    """``({(benchmark, segment): {k: record}}, plain)``: every shard record found in ``parts`` (as written by a shard
+    run, or kept as partial by an earlier assemble), and the benchmark entries with the shard records removed."""
+    shards, plain = {}, {}
     for p in parts:
         for bid, b in p["benchmarks"].items():
-            have = benchmarks.setdefault(bid, {**b, "segments": {}})
-            have["segments"].update(b["segments"])
+            have = plain.setdefault(bid, {**{k: v for k, v in b.items() if k != "segments_partial"}, "segments": {}})
+            for seg, rec in b["segments"].items():
+                if "shard" in rec:
+                    shards.setdefault((bid, seg), {})[rec["shard"]["k"]] = rec
+                else:
+                    have["segments"][seg] = rec
+            for seg, part in b.get("segments_partial", {}).items():
+                for k, rec in part["shards"].items():
+                    shards.setdefault((bid, seg), {})[int(k)] = rec
+    return shards, plain
+
+
+def merge_shards(recs):
+    """Combine the shard records of one segment: ``(merged, None)`` when every shard is present and complete, else
+    ``(None, partial)``.  The merged confirmation set is ``to_confirm`` over all shards' confirmed rows."""
+    n = next(iter(recs.values()))["shard"]["n"]
+    if any(r["shard"]["n"] != n for r in recs.values()):
+        raise ValueError("shards of one segment disagree on N")
+    missing = [k for k in range(1, n + 1) if k not in recs or not recs[k].get("shard_complete")]
+    if missing:
+        return None, {"n": n, "missing": missing, "shards": {str(k): recs[k] for k in sorted(recs)}}
+    total = recs[1]["counts"]["enumerated"]
+    if sum(r["counts"]["shard_enumerated"] for r in recs.values()) != total or any(
+            r["counts"]["enumerated"] != total for r in recs.values()):
+        raise ValueError("shard sizes do not partition the segment")
+    rows = [(*r["screen_rank"][:3], r["screen_rank"][3], r) for rec in recs.values() for r in rec["confirmed"]]
+    chosen = {id(r[4]) for r in to_confirm(rows)}
+    confirmed = [r[4] for r in sorted(rows, key=lambda r: (-r[0], -r[1], r[2], str(r[3]))) if id(r[4]) in chosen]
+    extra = [r[4] for r in rows if id(r[4]) not in chosen]
+    counts = {"enumerated": total, "accepted": sum(r["counts"]["accepted"] for r in recs.values()),
+              "screen_pass": sum(r["counts"]["screen_pass"] for r in recs.values()), "to_confirm": len(confirmed)}
+    return {"counts": counts, "confirmed": confirmed, "shards_merged": n,
+            "extra_shard_confirmations": extra,
+            "extra_shard_confirmation_passes_all_fought": any(r["passes_all_fought"] for r in extra)}, None
+
+
+def assemble(parts):
+    shards, benchmarks = _shard_records(parts)
+    for (bid, seg), recs in sorted(shards.items()):
+        merged, partial = merge_shards(recs)
+        if merged:
+            benchmarks[bid]["segments"][seg] = merged
+        else:
+            benchmarks[bid].setdefault("segments_partial", {})[seg] = partial
     ordered = {b: benchmarks[b] for b in ma.SCENARIOS if b in benchmarks}
     covered = dict(ordered)  # a benchmark with an identical duel setup is covered by the one probed
     for b in ordered.values():
@@ -185,10 +251,17 @@ class Context:
                 "passes_all_fought": all(d["verdict"] == "PASS" for d in duels.values())}
 
 
-def probe_segment(ctx, segment, log=print, save=lambda done: None):
+def probe_segment(ctx, segment, log=print, save=lambda done: None, shard=None):
     templates = segment_templates(segment, ctx.widths, ctx.supports)
-    log(f"{segment}: screening {len(templates)} templates against {ctx.failing} ...")
-    counts = {"enumerated": len(templates), "accepted": 0, "screen_pass": 0}
+    total = len(templates)
+    mark = {}
+    if shard:
+        templates = shard_of(templates, *shard)
+        mark = {"shard": {"k": shard[0], "n": shard[1]}, "shard_complete": False}
+    log(f"{segment}: screening {len(templates)} of {total} templates against {ctx.failing} ...")
+    counts = {"enumerated": total, "accepted": 0, "screen_pass": 0}
+    if shard:
+        counts["shard_enumerated"] = len(templates)
     rows = []
     for i, tpl in enumerate(templates):
         got = ctx.accept(tpl)
@@ -208,11 +281,13 @@ def probe_segment(ctx, segment, log=print, save=lambda done: None):
     for margin, exchange, _, _, tpl, n in chosen:
         row = {**ctx.confirm(tpl), "screen_margin": round(margin, 4), "screen_exchange": round(exchange, 4),
                "proxy_divisions": n}
+        if shard:  # the unrounded ranking key, so the merge can apply the unsharded rule over all shards
+            row["screen_rank"] = [margin, exchange, row["equipment_ic"], feas.template_key(tpl)]
         confirmed.append(row)
         log(f"{segment}: confirm {tpl['line']} {tpl['support']}: "
             + str({k: d["verdict"] for k, d in row["duels"].items()}))
-        save({"counts": counts, "confirmed": confirmed})
-    return {"counts": counts, "confirmed": confirmed}
+        save({"counts": counts, "confirmed": confirmed, **mark})
+    return {"counts": counts, "confirmed": confirmed, **({**mark, "shard_complete": True} if shard else {})}
 
 
 def main(argv=None):
@@ -221,7 +296,10 @@ def main(argv=None):
     ap.add_argument("--segment", nargs="+", choices=SEGMENTS, default=list(SEGMENTS))
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--merge", nargs="+")
+    ap.add_argument("--shard", type=parse_shard, help="K/N: screen only shard K (1-based) of N; needs --out")
     a = ap.parse_args(argv)
+    if a.shard and a.out == str(OUT):
+        ap.error("--shard needs an explicit --out part file (the committed result is only written by --merge)")
     if a.merge:
         rep = assemble([json.loads(Path(p).read_text(encoding="utf-8")) for p in a.merge])
         _write(a.out, rep)
@@ -241,7 +319,7 @@ def main(argv=None):
                 entry["segments"][segment] = done
                 _write(a.out, assemble([{"benchmarks": {a.benchmark: entry}}]))
 
-            save(probe_segment(ctx, segment, log=lambda m: print(m, flush=True), save=save))
+            save(probe_segment(ctx, segment, log=lambda m: print(m, flush=True), save=save, shard=a.shard))
     return 0
 
 

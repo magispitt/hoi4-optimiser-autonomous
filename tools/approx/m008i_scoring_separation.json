@@ -15,11 +15,10 @@
     "milestone_a:ENG:1939.9.3:GER"
    ],
    "lost": [
+    "milestone_a:ROM:1939.9.1:HUN",
     "milestone_a:ROM:1939.9.1:SOV"
    ],
-   "not_measured": [
-    "milestone_a:ROM:1939.9.1:HUN"
-   ]
+   "not_measured": []
   }
  },
  "benchmarks": {
@@ -524,6 +523,129 @@
     ]
    }
   },
+  "milestone_a:ROM:1939.9.1:HUN": {
+   "worst-cell": {
+    "candidates_simulated": 12,
+    "candidates_with_zero_win_rate": 0,
+    "opponents": [
+     "division-6ea3da00789fa779",
+     "division-2e4924a2522b1713"
+    ],
+    "pick_matches_committed_record": false,
+    "result": {
+     "largest_seed_change_of_the_two": 0.0008323227789522603,
+     "lead_over_runner_up": 0.0004011442839659263,
+     "pick": "division-a799dba095726ea0",
+     "score_spread_of_listed": 0.03150075392262838,
+     "second_seed_pick": "division-a799dba095726ea0",
+     "verdict": "NOT_SEPARATED"
+    },
+    "runs": 20,
+    "scoring": "worst-cell",
+    "seeds": [
+     1,
+     101
+    ],
+    "terrains": [
+     "plains",
+     "forest"
+    ],
+    "top": [
+     {
+      "composition": {
+       "artillery": 1,
+       "infantry": 9,
+       "mountaineers": 1
+      },
+      "mean_exchange": 0.5437506269488334,
+      "mean_win_rate": 0.5,
+      "score": 0.19862583943921588,
+      "second_seed_score": 0.19945816221816814,
+      "template_id": "division-a799dba095726ea0"
+     },
+     {
+      "composition": {
+       "artillery": 1,
+       "infantry": 10
+      },
+      "mean_exchange": 0.5463592879119608,
+      "mean_win_rate": 0.5,
+      "score": 0.19822469515524996,
+      "second_seed_score": 0.1985958079619398,
+      "template_id": "division-3b01fb24c74c0f10"
+     },
+     {
+      "composition": {
+       "artillery": 1,
+       "artillery_brigade": 2,
+       "infantry": 7
+      },
+      "mean_exchange": 0.5514237641724443,
+      "mean_win_rate": 0.5,
+      "score": 0.18932022803624574,
+      "second_seed_score": 0.1908286856133275,
+      "template_id": "division-393a11db597c83c0"
+     },
+     {
+      "composition": {
+       "artillery": 1,
+       "infantry": 8,
+       "mountaineers": 2
+      },
+      "mean_exchange": 0.5263183654681854,
+      "mean_win_rate": 0.5,
+      "score": 0.17681441374966084,
+      "second_seed_score": 0.17578036150028245,
+      "template_id": "division-81800f35691ff518"
+     },
+     {
+      "composition": {
+       "artillery": 1,
+       "infantry": 7,
+       "mountaineers": 3
+      },
+      "mean_exchange": 0.5261877847452612,
+      "mean_win_rate": 0.5,
+      "score": 0.17222198225461094,
+      "second_seed_score": 0.16863990330290865,
+      "template_id": "division-c181ca494a9ce578"
+     },
+     {
+      "composition": {
+       "artillery": 1,
+       "infantry": 5,
+       "mountaineers": 5
+      },
+      "mean_exchange": 0.5195935216185366,
+      "mean_win_rate": 0.5,
+      "score": 0.17130774837382878,
+      "second_seed_score": 0.16590200225513635,
+      "template_id": "division-602cf4581d955624"
+     },
+     {
+      "composition": {
+       "infantry": 9,
+       "mountaineers": 1
+      },
+      "mean_exchange": 0.5027737938484282,
+      "mean_win_rate": 0.08750000000000001,
+      "score": 0.1672556482286139,
+      "second_seed_score": 0.16673687899552064,
+      "template_id": "division-3fb748c6d90cbf11"
+     },
+     {
+      "composition": {
+       "infantry": 10
+      },
+      "mean_exchange": 0.5057421365859781,
+      "mean_win_rate": 0.08750000000000001,
+      "score": 0.1671250855165875,
+      "second_seed_score": 0.16651667589169214,
+      "template_id": "division-06955840ffcde5bf"
+     }
+    ]
+   }
+  },
   "milestone_a:ROM:1939.9.1:SOV": {
    "worst-cell": {
     "candidates_simulated": 12,
@@ -661,10 +783,8 @@
    "milestone_a:ROM:1939.9.1:SOV",
    "milestone_a:ROM:1939.9.1:HUN"
   ],
-  "width_21_to_30": "GER vs FRA screen of 32841 templates (about 47 minutes at the measured rate) did not fit the run; not started to completion, no result recorded",
-  "worst-cell": [
-   "milestone_a:ROM:1939.9.1:HUN"
-  ]
+  "width_21_to_30": "GER vs FRA width 21-30 screened in two shards by M008j (milestone_a_bounds.json); no longer NOT_RUN here",
+  "worst-cell": []
  },
  "schema": "m008i_scoring_separation/1"
 }

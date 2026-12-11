@@ -128,7 +128,7 @@ def test_bounds_report_covers_the_failing_benchmarks_and_follows_its_confirmatio
         assert b["failing_baselines"] and all(result["duels"][n]["verdict"] != "PASS" for n in b["failing_baselines"])
         for other in b["duel_setup_shared_with"]:
             assert feas.duel_setup(feas._result(other)) == feas.duel_setup(result)
-        for segment in b["segments"].values():
+        for segment_name, segment in b["segments"].items():
             counts = segment["counts"]
             assert counts["screen_pass"] <= counts["accepted"] <= counts["enumerated"]
             passers = [c for c in segment["confirmed"] if c["screen_margin"] >= 0]
@@ -138,7 +138,11 @@ def test_bounds_report_covers_the_failing_benchmarks_and_follows_its_confirmatio
             if counts["screen_pass"]:
                 assert len(passers) == len(segment["confirmed"])
             for c in segment["confirmed"]:
-                assert c["all_baselines_fought"]
+                # M008j: a row records honestly whether it fought every duel of the committed result; rows recorded before
+                # the M018 community baselines were added did, the GER vs FRA widths 21-30 rows did not
+                assert c["all_baselines_fought"] == (set(c["duels"]) == set(result["duels"]))
+                if not c["all_baselines_fought"]:
+                    assert not bounds_report["passing_template_confirmed"][segment_name][bid]
                 assert c["passes_all_fought"] == all(d["verdict"] == "PASS" for d in c["duels"].values())
     # a measurement only: no verdict, result or gate is changed by it
     assert ma.flagship_not_ready()
@@ -154,3 +158,54 @@ def test_a_recorded_bounds_confirmation_reproduces_on_the_pinned_files(bounds_re
     for name, duel in row["duels"].items():
         assert got["duels"][name]["verdict"] == duel["verdict"]
         assert got["duels"][name]["mean_exchange"] == pytest.approx(duel["mean_exchange"])
+
+
+# M008j sharding: the shards partition the unsharded template list exactly, and the merge reports a segment screened
+# only when every shard is complete, with the unsharded confirmation rule applied over all shards.
+def test_shards_partition_the_unsharded_template_list_exactly():
+    rows = bounds.segment_templates("width_21_to_30", BOUND_WIDTHS, BOUND_SUPPORTS)
+    for n in (1, 2, 3, 7):
+        parts = [bounds.shard_of(rows, k, n) for k in range(1, n + 1)]
+        assert sum(len(p) for p in parts) == len(rows)
+        keys = [feas.template_key(t) for p in parts for t in p]
+        assert sorted(keys) == sorted(feas.template_key(t) for t in rows) and len(set(keys)) == len(keys)
+        assert parts[0][:2] == rows[0:2 * n:n][:2]
+    with pytest.raises(ValueError):
+        bounds.shard_of(rows, 3, 2)
+    assert bounds.parse_shard("2/5") == (2, 5)
+
+
+def _shard_rec(k, n, rows, complete=True, total=10):
+    conf = [{"line": {"infantry": 1}, "support": [key], "passes_all_fought": False, "screen_rank": [m, e, ic, key]}
+            for m, e, ic, key in rows]
+    return {"counts": {"enumerated": total, "shard_enumerated": total // n, "accepted": 3, "screen_pass": len(rows)},
+            "confirmed": conf, "shard": {"k": k, "n": n}, "shard_complete": complete}
+
+
+def test_merge_requires_every_shard_and_recomputes_the_unsharded_confirmation_set(monkeypatch):
+    monkeypatch.setattr(bounds, "failing_benchmarks", lambda: [])
+    bid = next(iter(bounds.ma.SCENARIOS))
+    entry = lambda *recs: {"benchmarks": {bid: {"segments": {"width_21_to_30": r}} for r in recs[:1]}}
+    one = _shard_rec(1, 2, [(0.0, 0.55, 900, "c"), (0.0, 0.51, 600, "b")])
+    two = _shard_rec(2, 2, [(0.0, 0.52, 500, "d"), (-0.1, 0.9, 1, "e")], total=10)
+    partial = bounds.assemble([entry(one)])
+    seg = partial["benchmarks"][bid]
+    assert "width_21_to_30" not in seg["segments"] and seg["segments_partial"]["width_21_to_30"]["missing"] == [2]
+    unfinished = bounds.assemble([entry(one), entry(_shard_rec(2, 2, [], complete=False))])
+    assert "width_21_to_30" not in unfinished["benchmarks"][bid]["segments"]
+    merged = bounds.assemble([entry(one), entry(two)])["benchmarks"][bid]["segments"]["width_21_to_30"]
+    # passers (margin >= 0) win over the near miss; best exchange first, the unsharded rule
+    assert [r["support"] for r in merged["confirmed"]] == [["c"], ["d"], ["b"]]
+    assert [r["support"] for r in merged["extra_shard_confirmations"]] == [["e"]]
+    assert merged["counts"]["enumerated"] == 10 and merged["counts"]["screen_pass"] == 4
+    # a partial written by an earlier assemble is completed by a later part
+    again = bounds.assemble([partial, entry(two)])["benchmarks"][bid]["segments"]["width_21_to_30"]
+    assert again == merged
+
+
+def test_a_row_that_did_not_fight_every_duel_is_never_counted_as_passing():
+    row = {"passes_all_fought": True, "all_baselines_fought": False}
+    seg = {"confirmed": [row]}
+    assert not bounds.summarise({"b": {"segments": {s: seg for s in bounds.SEGMENTS}}})["width_21_to_30"]["b"]
+    row2 = {"passes_all_fought": True, "all_baselines_fought": True}
+    assert bounds.summarise({"b": {"segments": {s: {"confirmed": [row2]} for s in bounds.SEGMENTS}}})["width_21_to_30"]["b"]

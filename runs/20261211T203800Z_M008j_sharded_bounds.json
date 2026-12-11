@@ -1,0 +1,76 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-11T20:06:01Z",
+ "run_finished_at": "2026-12-11T20:38:00Z",
+ "starting_commit": "b9136e86689356d4cc89a7fa6b34b2858a2a1c4c",
+ "precommit_head": "b9136e86689356d4cc89a7fa6b34b2858a2a1c4c",
+ "topic": "M008j: --shard for milestone_a_bounds; GER vs FRA widths 21-30 screened; ROM vs HUN worst-cell NOT_SEPARATED; bounds record corrected for unfought community baselines",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261211T203800Z_M008j_sharded_bounds.json",
+  "tools/approx/README.md",
+  "tools/approx/m008i_scoring_separation.json",
+  "tools/approx/milestone_a_bounds.json",
+  "tools/approx/milestone_a_bounds.py",
+  "tools/approx/tests/test_milestone_a_feasibility.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_milestone_a_feasibility.py, test_m008i_scoring_separation.py, test_m008h_opponent_measurement.py, test_front_door.py: 91 passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "milestone_a_bounds GER vs FRA width_21_to_30 shards 1/2 and 2/2, merged (32,841 templates, 20,488 accepted, 7 screen passers, all 7 confirmed)",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "m008i_scoring_separation worst-cell on ROM vs HUN",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "rival scoring on ROM vs SOV and ROM vs HUN; milestone_a_bounds re-screen against the community baselines; full four-benchmark re-run",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "full approximation-tools test suite",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "exact-SHA CI of this commit",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "b9136e86689356d4cc89a7fa6b34b2858a2a1c4c",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools completed success on the starting HEAD."
+ },
+ "evidence_used": [
+  "pinned game files (read only)",
+  "committed milestone_a_result*.json"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "summary": {
+  "user_facing_capability": "No change to any recommendation. milestone_a_bounds gains a deterministic --shard K/N whose merge reports a segment screened only when every shard is complete and applies the unsharded confirmation rule over all shards.",
+  "limitation_reduced": "The GER vs FRA width 21-30 screen (32,841 templates) is no longer NOT_RUN: 7 screen passers, 1 (9 infantry + 1 artillery brigade, width 21, artillery support) passes the four duels it fought, the other 6 fail infantry_9_1. ROM vs HUN worst-cell is recorded NOT_SEPARATED, so worst-cell loses both ROM benchmarks and stays non-adoptable.",
+  "evidence": "milestone_a_bounds.json (merged shards, counts, confirmations); m008i_scoring_separation.json; regressions: shards partition the unsharded template list exactly; merge needs every shard and recomputes the unsharded confirmation set; a row that did not fight every duel is never counted as passing. DEFECT FOUND AND CORRECTED IN THE RECORD: the bounds module never fought the M018 community baselines (not in a plan's baselines), so every recorded all_baselines_fought flag was stale true; flags were recomputed from the recorded duels and passing_template_confirmed is now all False (the earlier 'passes every duel' statements meant the four duels fought). The existing consistency test now checks the flag against the result instead of assuming true; no acceptance threshold changed.",
+  "flagship_benefits": "No.",
+  "benchmark_results_changed": "None; no advisor default, verdict or gate changed and the four benchmarks were not re-run.",
+  "remaining_deficiencies": [
+   "Milestone A NOT_MET",
+   "bounds screens do not cover the community baselines (follow-up M008k re-screens them)",
+   "rival scoring on ROM vs SOV and ROM vs HUN NOT_RUN",
+   "ENG vs GER bounds segments NOT_RUN"
+  ]
+ },
+ "next_action": "Check exact-SHA CI of this commit (approximation tools about 50 minutes), then tasks[153] (M008k)."
+}

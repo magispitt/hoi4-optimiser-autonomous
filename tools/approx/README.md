@@ -1628,9 +1628,14 @@ worked examples were regenerated (their recommended templates changed).
 ## Milestone A unscreened bounds (`milestone_a_bounds.py`, M008f)
 
 ```
-python -m tools.approx.milestone_a_bounds --benchmark ID [--segment NAME ...] --out PART.json
+python -m tools.approx.milestone_a_bounds --benchmark ID [--segment NAME ...] [--shard K/N] --out PART.json
 python -m tools.approx.milestone_a_bounds --merge PART.json ...   # writes milestone_a_bounds.json
 ```
+
+`--shard K/N` (M008j) screens the templates whose index in the unsharded list is congruent to K-1 modulo N and confirms
+that shard's own best. The merge reports the segment screened only when all N shards are complete, then applies the
+unsharded cap / nearest-miss rule over every shard's confirmed rows; shard-only extra confirmations are kept under
+`extra_shard_confirmations`. Missing shards stay `not_run` (`segments_partial` records what exists).
 
 The M008d screen-and-confirm method on the current records, for the bounds not screened before: three to five support
 companies at width 20, and widths 10-19 and 21-30 with at most one support company. Every confirmation fights every
@@ -1646,7 +1651,14 @@ Measured 2026-12-10 (Milestone A stays NOT_MET; ROM vs HUN has the same duel set
 |---|---|---|
 | 3-5 supports, width 20 | 0 screen passers; 3 nearest misses fail | 3 screen passers, all fail the start template (best 0.4995) |
 | widths 10-19, 0-1 support | 29 passers; 3 of the 8 fought pass every duel | 24 passers; 8 of the 8 fought pass every duel |
-| widths 21-30, 0-1 support | 8 passers; all 8 fought fail | NOT_RUN |
+| widths 21-30, 0-1 support | 8 passers; all 8 fought fail | 7 passers (merged from 2 shards, 2026-12-11, M008j); 1 of the 7 fought passes every duel (9 infantry + 1 artillery brigade at width 21 with artillery support); the other 6 fail infantry_9_1 and 4 of them also the start template |
+
+M008j correction (2026-12-11): the committed Milestone A results now include the M018 community baselines (`community_inf_10w`,
+`community_inf_15w`) but a plan's `baselines` do not, so this module's screens and confirmations never fought them. Every
+recorded row's `all_baselines_fought` flag was corrected from its recorded duels (it was stale `true`), and a template that
+passes the duels it fought but did not fight every duel of the committed result is no longer counted as a confirmed pass:
+the "pass every duel" entries above mean every duel *fought* (four of six), and are UNRESOLVED against the community
+baselines until the bounds are re-screened with them (M008k). `passing_template_confirmed` is now all False.
 
 ## Milestone A width range (`milestone_a_width_range.py`, M008g; re-measured by M008h)
 
