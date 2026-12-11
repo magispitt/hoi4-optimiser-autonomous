@@ -46,14 +46,14 @@ Provenance SPECULATIVE (author judgement, no published test data): StratemGames,
 
 | Force | Divisions | Mean win rate | Mean exchange | Exchange standard error |
 |---|---|---|---|---|
-| recommended | 79 | 1.000 | 0.968 | 0.000 |
-| previous_soft_attack | 47 | 1.000 | 0.910 | 0.000 |
-| infantry_9_1 | 63 | 1.000 | 0.965 | 0.000 |
-| infantry_7_2 | 63 | 1.000 | 0.965 | 0.000 |
-| historical_start_template | 65 | 1.000 | 0.966 | 0.000 |
-| community_inf_10w | 118 | 0.975 | 0.946 | 0.000 |
-| community_inf_15w | 80 | 1.000 | 0.972 | 0.000 |
+| recommended | 79 | 0.000 | 0.574 | 0.002 |
+| previous_soft_attack | 47 | 0.000 | 0.398 | 0.003 |
+| infantry_9_1 | 63 | 0.000 | 0.559 | 0.002 |
+| infantry_7_2 | 63 | 0.000 | 0.550 | 0.002 |
+| historical_start_template | 65 | 0.006 | 0.573 | 0.002 |
+| community_inf_10w | 118 | 0.000 | 0.497 | 0.003 |
+| community_inf_15w | 80 | 0.000 | 0.592 | 0.002 |
 
-Enemy estimate: {"source": "enemy_force estimate: GER top land_force_design templates at 1939.9.3 (width 20.0, roles ['infantry'], soft_attack_per_ic)", "templates": ["division-403ea9bd8c7a5ffb", "division-d2893f765f24fac5"], "adapter_rejected_before_them": 5, "enemy_start_declared_dlcs": ["By Blood Alone", "Man the Guns", "No Step Back"], "enemy_start_technologies": 53}
+Enemy estimate: {"source": "enemy_force estimate: GER top land_force_design templates at 1939.9.3 (width 20.0, roles ['infantry'], ranked by simulated combat)", "model": "combat-ranked", "model_note": "APPROXIMATED: the enemy is assumed to research the same target set (and the same asserted technologies) and to field templates ranked by simulated combat against the generic reference set; never the enemy's actual order of battle; AI behaviour UNRESOLVED", "templates": ["division-6ea3da00789fa779", "division-af06e768ef876624"], "adapter_rejected_before_them": 0, "enemy_start_declared_dlcs": ["By Blood Alone", "Man the Guns", "No Step Back"], "enemy_start_technologies": 53}
 
 Not modelled: generals, doctrines, tactics, air support; planning, entrenchment, supply, weather, rivers, forts; multi-battle attrition and movement; mixed forces: each side fields one template; manpower and training time beyond the divisions_manned limit

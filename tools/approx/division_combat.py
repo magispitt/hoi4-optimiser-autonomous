@@ -188,13 +188,12 @@ class PrebuiltEstimate:
 
 
 def enemy_opponents(zf, enemy, date, *, assume=(), start="1936.1.1", stat_context="date", land, combat=None,
-                    top=DEFAULT_OPPONENTS, start_dlcs=None, model="top-ranked"):
+                    top=DEFAULT_OPPONENTS, start_dlcs=None, model="auto"):
     """The enemy tag's opponent templates at the date (the ``enemy_force`` estimate).
 
-    ``model`` (M009, ``enemy_estimate``): ``top-ranked`` (default here until M009b re-runs the benchmarks) is the
-    single-stat soft_attack_per_ic pick; ``auto`` is the start order of battle at the start date and the enemy's
-    combat-ranked templates at later dates (when the order of battle cannot be used, combat-ranked with the printed
-    reason). ``enemy_force`` already defaults to ``auto``.
+    ``model`` (M009/M009b, ``enemy_estimate``): ``auto`` (default) is the start order of battle at the start date and
+    the enemy's combat-ranked templates at later dates (when the order of battle cannot be used, combat-ranked with the
+    printed reason); ``top-ranked``, the former single-stat soft_attack_per_ic pick, stays selectable.
 
     ``start_dlcs`` (M014d): the declared DLC set under which the enemy's start technologies are read (the same set as
     the design stages); ``None`` keeps the undeclared read and the output byte-identical."""

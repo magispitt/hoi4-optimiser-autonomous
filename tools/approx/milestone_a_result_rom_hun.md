@@ -57,13 +57,13 @@ Provenance SPECULATIVE (author judgement, no published test data): StratemGames,
 
 | Force | Divisions | Mean win rate | Mean exchange | Exchange standard error |
 |---|---|---|---|---|
-| recommended | 32 | 1.000 | 0.974 | 0.000 |
-| previous_soft_attack | 15 | 0.500 | 0.517 | 0.000 |
-| infantry_9_1 | 26 | 1.000 | 0.969 | 0.000 |
-| historical_start_template | 28 | 1.000 | 0.970 | 0.000 |
-| community_inf_10w | 51 | 1.000 | 0.953 | 0.000 |
-| community_inf_15w | 35 | 1.000 | 0.974 | 0.000 |
+| recommended | 32 | 0.000 | 0.576 | 0.004 |
+| previous_soft_attack | 15 | 0.000 | 0.055 | 0.002 |
+| infantry_9_1 | 26 | 0.000 | 0.564 | 0.003 |
+| historical_start_template | 28 | 0.037 | 0.585 | 0.003 |
+| community_inf_10w | 51 | 0.004 | 0.499 | 0.004 |
+| community_inf_15w | 35 | 0.029 | 0.601 | 0.005 |
 
-Enemy estimate: {"source": "enemy_force estimate: HUN top land_force_design templates at 1939.9.1 (width 20.0, roles ['infantry'], soft_attack_per_ic)", "templates": ["division-403ea9bd8c7a5ffb", "division-d2893f765f24fac5"], "adapter_rejected_before_them": 5, "enemy_start_declared_dlcs": ["By Blood Alone", "Man the Guns", "No Step Back"], "enemy_start_technologies": 14}
+Enemy estimate: {"source": "enemy_force estimate: HUN top land_force_design templates at 1939.9.1 (width 20.0, roles ['infantry'], ranked by simulated combat)", "model": "combat-ranked", "model_note": "APPROXIMATED: the enemy is assumed to research the same target set (and the same asserted technologies) and to field templates ranked by simulated combat against the generic reference set; never the enemy's actual order of battle; AI behaviour UNRESOLVED", "templates": ["division-6ea3da00789fa779", "division-2e4924a2522b1713"], "adapter_rejected_before_them": 0, "enemy_start_declared_dlcs": ["By Blood Alone", "Man the Guns", "No Step Back"], "enemy_start_technologies": 14}
 
 Not modelled: generals, doctrines, tactics, air support; planning, entrenchment, supply, weather, rivers, forts; multi-battle attrition and movement; mixed forces: each side fields one template; manpower and training time beyond the divisions_manned limit

@@ -341,7 +341,7 @@ def run(zf, plan, runs=None, seeds=None, log=print):
         log(f"force: {name} ({ident}) ...")
         forces[name] = {"template_id": ident, **plan_force(zf, plan, name, got[0]["template"]), "equipment_ic": got[0]["stats"]["value"][dc.IC_STAT]}
         evals[name] = got
-    ops, op_info = dc.enemy_opponents(zf, enemy, war, assume=techs, land=dm_land(), top=cb["enemy_templates"],
+    ops, op_info = dc.enemy_opponents(zf, enemy, war, land=dm_land(), top=cb["enemy_templates"],
                                       start_dlcs=list(dlcs))  # M014d: same declared set as the design stages
     duels, versus = {}, {}
     rec = evals["recommended"]
