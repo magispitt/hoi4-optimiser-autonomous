@@ -55,6 +55,21 @@ def test_injected_failing_stage_is_an_error_and_fails_the_run(zf, monkeypatch, c
     assert "GENERALIZATION_SMOKE_ERROR" in capsys.readouterr().err
 
 
+def test_parallel_workers_give_the_serial_rows_and_report_stage_errors(zf, monkeypatch):
+    from tools.approx import ship_designs
+
+    tags = gs.sample(zf)[1][:2]
+    assert gs.render(gs.run(zf, tags=tags, jobs=2)) == gs.render(gs.run(zf, tags=tags, jobs=1))
+
+    def broken(*args, **kwargs):
+        raise RuntimeError("injected stage failure")
+
+    monkeypatch.setattr(ship_designs, "build_report", broken)  # forked workers inherit the patch
+    rows = gs.run(zf, tags=tags, jobs=2)["countries"]
+    assert [(r["tag"], r["status"], r["error"]) for r in rows] == [
+        (t, "ERROR", "RuntimeError: injected stage failure") for t in tags]
+
+
 @pytest.mark.parametrize("mutation,expected", [
     ({"unresolved": []}, "OK"), ({"unresolved": ["x"]}, "UNRESOLVED_ONLY"), ({"unresolved": None}, "ERROR"),
     ({"production": None}, "ERROR"), ({"exactness_evidence": True}, "ERROR"), ({"tag": "other"}, "ERROR"),

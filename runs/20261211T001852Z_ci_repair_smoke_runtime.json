@@ -1,0 +1,49 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-11T00:05:40Z",
+ "run_finished_at": "2026-12-11T00:18:52Z",
+ "starting_commit": "1f56aa01b10a722bc86fb8f2d77ba59305630d25",
+ "precommit_head": "1f56aa01b10a722bc86fb8f2d77ba59305630d25",
+ "topic": "CI repair: run the generalization smoke's countries in parallel processes",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "runs/20261211T001852Z_ci_repair_smoke_runtime.json",
+  "tools/approx/README.md",
+  "tools/approx/generalization_smoke.py",
+  "tools/approx/tests/test_generalization_smoke.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest tools/approx/tests/test_generalization_smoke.py (12 passed; committed summary byte-equal in 270 s against the unchanged 900 s limit)",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "exact-SHA CI of this commit (full approximation suite, smoke and acceptance jobs)",
+   "status": "NOT_RUN",
+   "environment": "pending at receipt time"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "1f56aa01b10a722bc86fb8f2d77ba59305630d25",
+  "status": "FAIL",
+  "details": "HOI4 approximation tools run 48661382895: shard 12 failed only the generalization-smoke time limit (964 s > 900 s; 76 other tests in the shard passed); aggregate failed. HOI4 repository validation success."
+ },
+ "evidence_used": [
+  "job logs of runs 48661382895, 48644624094, 48619744810, 48549068755, 48525613395, 48501556381 (same test: 964, 1019, 594, 807, 793, 669 s)",
+  "local cProfile of generalization_smoke.classify"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI. If green, continue with M018 (tasks[144]); cursor not advanced.",
+ "notes": "One atomic CI repair; cursor stays 144. Second consecutive failure of this runtime limit, so the runtime was reduced and the limit, bounds, sample and expected output are unchanged. No recommendation or benchmark changed; flagship advisor unaffected. Peak memory of the parallel run was not measured. Main deficiencies remaining: three Milestone A duels fail; approximation CI takes about 50 minutes, longer than the 25-minute chain wait.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZVybaQrSQzhHT9w9BPC",
+  "scheduled_for": "2026-12-11T00:05:00Z",
+  "started_at": "2026-12-11T00:05:40Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-11/session_015GHZVybaQrSQzhHT9w9BPC.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-11/session_015GHZVybaQrSQzhHT9w9BPC.end.json"
+ }
+}

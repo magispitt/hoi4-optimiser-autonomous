@@ -7,7 +7,7 @@ The sample is derived from the pinned game files with no tag named in this modul
 
 Each country is classified OK (completed, nothing unresolved), UNRESOLVED_ONLY (completed with listed
 unresolved items) or ERROR (exception, including a fail-closed refusal, or invalid output). Any ERROR makes
-the run fail. This proves only that the chain runs and fails closed; it is **never evidence of plan quality**.
+the run fail. Countries run in parallel worker processes when more than one CPU is available. This proves only that the chain runs and fails closed; it is **never evidence of plan quality**.
 
     python -m tools.approx.generalization_smoke            # run and print the summary
     python -m tools.approx.generalization_smoke --check    # also require the committed summary byte-equal
@@ -17,8 +17,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import multiprocessing
+import os
 import sys
 import time
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from tools.approx import country_start as cs
@@ -104,10 +107,45 @@ def classify(zf, tag, build=None):
     return {"tag": tag, "status": "UNRESOLVED_ONLY" if count else "OK", "unresolved_items": count}
 
 
-def run(zf, build=None, tags=None):
+_worker_zip = None  # each worker process opens its own handle: a forked handle would share one file offset
+
+
+def _open_worker(path):
+    global _worker_zip
+    _worker_zip = open_pinned(path)
+
+
+def _classify_in_worker(tag):
+    return classify(_worker_zip, tag)
+
+
+def default_jobs():
+    """CPUs this process may use."""
+    try:
+        return len(os.sched_getaffinity(0))
+    except AttributeError:
+        return os.cpu_count() or 1
+
+
+def classify_all(zf, tags, build=None, jobs=None):
+    """``classify`` for every tag, in ``tags`` order. Countries are independent, so with more than one CPU they run in
+    forked worker processes; this changes only the runtime. A custom ``build``, a single tag, an archive that is not a
+    file on disk or a platform without fork stay serial. A worker that dies raises and fails the run."""
+    jobs = min(default_jobs() if jobs is None else jobs, len(tags))
+    path = getattr(zf, "filename", None)
+    if (build is not None or jobs < 2 or not path or not os.path.isfile(path)
+            or "fork" not in multiprocessing.get_all_start_methods()):
+        return [classify(zf, t, build) for t in tags]
+    with ProcessPoolExecutor(jobs, mp_context=multiprocessing.get_context("fork"), initializer=_open_worker,
+                             initargs=(path,)) as pool:
+        return list(pool.map(_classify_in_worker, tags))
+
+
+def run(zf, build=None, tags=None, jobs=None):
     majors, others = sample(zf)
     chosen = list(tags) if tags is not None else majors + others
-    rows = [{**classify(zf, t, build), "group": "top_factories" if t in majors else "spaced"} for t in chosen]
+    rows = [{**row, "group": "top_factories" if t in majors else "spaced"}
+            for t, row in zip(chosen, classify_all(zf, chosen, build, jobs))]
     return {
         "schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
         "meaning": "proves only that the chain runs and fails closed; never evidence of plan quality",
