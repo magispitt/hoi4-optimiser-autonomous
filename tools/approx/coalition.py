@@ -102,7 +102,7 @@ def enemy_force_report(zf, tag, raw, date, dlcs_declared=None, **kwargs):
     kwargs["combat"] = kwargs.get("combat") or dm._combat()
     kwargs["land"] = kwargs.get("land") or _land()
     air_naval = bool(kwargs.get("air_naval") or kwargs.get("enemy_allocation") is not None)
-    uses_dlcs = air_naval or kwargs.get("enemy_model") == "ai-files"
+    uses_dlcs = air_naval or kwargs.get("enemy_model") in (None, "ai-files", *ef.OOB_MODELS)
     reports = {e: ef.build_report(zf, tag, e, date, dlcs_declared=dlcs_declared if uses_dlcs else None, **kwargs)
                for e in enemies}
     first = reports[enemies[0]]

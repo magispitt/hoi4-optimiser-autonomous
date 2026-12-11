@@ -2,9 +2,10 @@
 
 Against the expected enemy (2/2). For a tag, an enemy tag and a date:
 
-  1. ``land_force_design`` (X018) is run for both tags at the date with the same roles, search bounds,
-     research targets and asserted technologies: the enemy is APPROXIMATED to research the same target set
-     and to field its own top-ranked templates (AI behaviour UNRESOLVED); per side the first ``--top``
+  1. ``land_force_design`` (X018) is run for your tag at the date. The enemy's templates come from ``--enemy-model``
+     (M009, ``enemy_estimate``): ``auto`` (default: the start order of battle at the start date, combat-ranked
+     templates at later dates), ``start-oob``, ``combat-ranked``, ``ai-files`` (X066) or ``top-ranked`` (the former
+     default: single-stat soft-attack-per-IC ranking, kept as an explicit option). Per side the first ``--top``
      templates in ranking order (searched within ``--pool``) that the certified Designer Combat Adapter
      accepts are used, and higher-ranked rejected ones (e.g. zero organisation) are listed;
   2. your top-N division templates and the enemy's top-N candidates are each fought in every requested
@@ -36,6 +37,7 @@ CLI:  python -m tools.approx.enemy_force --tag <TAG> --enemy <TAG> --date <YYYY.
           [--division-limit N] [--max-support N] [--tank-roles light] [--tank-limit N]
           [--research-targets ID ...] [--assume-technologies ID ...] [--attacker mine|enemy]
           [--engine expected|stochastic] [--runs N] [--seed N] [--start 1936.1.1] [--format json|text|markdown]
+          [--enemy-model auto|start-oob|combat-ranked|ai-files|top-ranked] [--dlc NAME ...]
           [--border [--divisions-per-border-province N]]
           [--air-naval] [--enemy-allocation JSON] [--air-limit N] [--ship-limit N] [--max-hulls N] [--dlc NAME ...]
 """
@@ -50,6 +52,8 @@ from tools.approx.clausewitz import open_pinned
 from tools.approx.tech_index import CLASSIFICATION, tagged
 
 SCHEMA = "enemy_force/1"
+ENEMY_MODELS = ("auto", "start-oob", "combat-ranked", "ai-files", "top-ranked")
+OOB_MODELS = ("auto", "start-oob")
 ENGINES = ("expected", "stochastic")
 DEFAULTS = {"terrains": ["plains"], "top": 2, "division_roles": ["infantry"], "width": 20.0,
             "division_limit": 60, "pool": 30, "max_support": 1, "tank_roles": ["light"], "tank_limit": 5,
@@ -148,13 +152,20 @@ def build_report(zf, tag, enemy, date, terrains=None, top=None, division_roles=N
                  ("seed", seed), ("pool", pool)):
         if v is not None:
             p[k] = list(v) if isinstance(v, (list, tuple)) else v
-    enemy_model = enemy_model or "top-ranked"
-    if enemy_model not in ai_enemy.MODELS:
-        raise EnemyForceError(f"--enemy-model must be one of {ai_enemy.MODELS}")
+    enemy_model = enemy_model or "auto"
+    if enemy_model not in ENEMY_MODELS:
+        raise EnemyForceError(f"--enemy-model must be one of {ENEMY_MODELS}")
+    from tools.approx import enemy_estimate as ee
+    used = enemy_model
+    if enemy_model in ee.MODELS:  # fail before the (slow) land stages
+        try:
+            used = ee.resolve(enemy_model, date, start)
+        except (ee.EnemyEstimateError, ValueError) as exc:
+            raise EnemyForceError(str(exc)) from exc
     air_naval = bool(air_naval or enemy_allocation is not None)
-    if enemy_model != "ai-files" and not air_naval and dlcs_declared is not None:
-        raise EnemyForceError("--dlc needs --enemy-model ai-files or --air-naval (it selects the enemy start "
-                              "order of battle)")
+    if enemy_model not in ("ai-files", *OOB_MODELS) and not air_naval and dlcs_declared is not None:
+        raise EnemyForceError("--dlc needs --enemy-model auto, start-oob or ai-files, or --air-naval (it selects the "
+                              "enemy start order of battle)")
     if air_naval:  # fail before the (slow) land stages
         if start != ean.PRODUCTION_START:
             raise EnemyForceError(f"--air-naval estimates production from {ean.PRODUCTION_START}; --start {start} "
@@ -212,22 +223,39 @@ def build_report(zf, tag, enemy, date, terrains=None, top=None, division_roles=N
             dm.terrain_name(sim, t)
         except dm.MatchupError as exc:
             raise EnemyForceError(str(exc)) from exc
-    sides, ai = {}, None
+    sides, ai, fallback = {}, None, None
     for side, t in (("mine", tag), ("enemy", enemy)):
         if side == "enemy" and enemy_model == "ai-files":
             ai_techs = _ai_technologies(zf, t, date, targets, assume, start, start_dlcs)
             ai = ai_enemy.section(zf, t, ai_techs, p["division_roles"], p["top"], land, sim, adapter, dlcs_declared)
             sides[side] = _ai_side(ai, t, ai_techs, land)
             continue
+        if side == "enemy" and used == "start-oob":
+            oob_dlcs = start_dlcs if start_dlcs is not None else dlcs_declared
+            oob_techs = _ai_technologies(zf, t, start, (), (), start, oob_dlcs)  # the enemy's own start set
+            try:
+                cands, rejected = ee.start_oob_candidates(zf, t, start, oob_dlcs, oob_techs, p["top"], land, sim,
+                                                          adapter)
+            except ee.EnemyEstimateError as exc:
+                if enemy_model != "auto":
+                    raise EnemyForceError(f"enemy ({t}): {exc}") from exc
+                used, fallback = "combat-ranked", str(exc)
+            else:
+                sides[side] = {"tag": t, "candidates": cands, "rejected": rejected, "technologies": oob_techs,
+                               "dlcs": [] if oob_dlcs is None else list(oob_dlcs)}
+                continue
         try:
-            rep = lfd.build_report(zf, t, date, width=p["width"], tank_roles=p["tank_roles"],
-                                   division_roles=p["division_roles"], division_objective="soft_attack_per_ic",
-                                   top=p["pool"], tank_limit=p["tank_limit"],
-                                   division_limit=p["division_limit"], max_support=p["max_support"],
-                                   targets=targets, assume=assume, start=start, land=land,
-                                   **({} if start_dlcs is None else {"start_dlcs": list(start_dlcs),
-                                                                     "dlcs": tuple(start_dlcs)}))
-        except lfd.LandForceDesignError as exc:
+            if side == "enemy" and used == "combat-ranked":
+                rep = ee.combat_ranked_report(zf, t, date, p, targets, assume, start, land, start_dlcs)
+            else:
+                rep = lfd.build_report(zf, t, date, width=p["width"], tank_roles=p["tank_roles"],
+                                       division_roles=p["division_roles"], division_objective="soft_attack_per_ic",
+                                       top=p["pool"], tank_limit=p["tank_limit"],
+                                       division_limit=p["division_limit"], max_support=p["max_support"],
+                                       targets=targets, assume=assume, start=start, land=land,
+                                       **({} if start_dlcs is None else {"start_dlcs": list(start_dlcs),
+                                                                         "dlcs": tuple(start_dlcs)}))
+        except (lfd.LandForceDesignError, ee.EnemyEstimateError) as exc:
             raise EnemyForceError(f"{side} ({t}): {exc}") from exc
         techs = list(rep["technologies"]["assumed"]["value"])
         dlcs = list(rep["enabled_dlcs"]["value"])
@@ -294,6 +322,15 @@ def build_report(zf, tag, enemy, date, terrains=None, top=None, division_roles=N
     }
     if border_sec is not None:
         report["border"] = border_sec
+    if enemy_model in ee.MODELS:
+        note = ee.START_OOB_NOTE if used == "start-oob" else ee.COMBAT_NOTE
+        report["enemy_model"] = used
+        report["enemy_model_requested"] = enemy_model
+        report["enemy_estimate"] = side_out(sides["enemy"], note)
+        report["enemy_estimate"]["source"] = tagged(used, "APPROXIMATED", note)
+        if fallback:
+            report["enemy_estimate"]["fallback_reason"] = tagged(fallback, "UNRESOLVED",
+                                                                 "auto could not use the start order of battle")
     if ai is not None:
         report["enemy_model"] = "ai-files"
         report["enemy_estimate"] = side_out(sides["enemy"], ai_enemy.NOTE)
@@ -342,6 +379,11 @@ def render_text(rep, markdown=False):
             f"{rep['classification']} enemy force and matchup grid: {rep['tag']} vs {rep['enemy']} at {rep['date']}")
     L = [head, f"{b}{rep['classification']}, not exactness evidence; land values {rep['land_status']}"]
     L.append(f"{b}enemy estimate [APPROXIMATED]: " + ", ".join(t["template_id"] for t in rep["enemy_estimate"]["templates"]["value"]))
+    if "source" in rep["enemy_estimate"]:
+        L.append(f"{b}enemy model {rep['enemy_model']} (requested {rep['enemy_model_requested']}): "
+                 f"{rep['enemy_estimate']['source']['note']}")
+        if "fallback_reason" in rep["enemy_estimate"]:
+            L.append(f"{b}enemy model fallback: {rep['enemy_estimate']['fallback_reason']['value']}")
     if rep.get("enemy_model") == "ai-files":
         est = rep["enemy_estimate"]
         d = est["start_divisions"]["divisions"]
@@ -392,9 +434,12 @@ def main(argv=None):
     ap.add_argument("--runs", type=int, default=None)
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--start", default="1936.1.1")
-    ap.add_argument("--enemy-model", default=None, help="top-ranked (default) or ai-files (X066)")
+    ap.add_argument("--enemy-model", default=None,
+                    help="auto (default: start-oob at the start date, else combat-ranked), start-oob, combat-ranked, "
+                         "ai-files (X066) or top-ranked (single-stat, former default)")
     ap.add_argument("--dlc", nargs="*", default=None,
-                    help="with ai-files or --air-naval: DLC set for the enemy start units (names, 'none' or 'all')")
+                    help="with auto, start-oob, ai-files or --air-naval: DLC set for the enemy start units "
+                         "(names, 'none' or 'all')")
     ap.add_argument("--declared-dlcs", nargs="+", default=None, metavar="NAME",
                     help="M014d: one declared DLC set (names, 'none' or 'all') under which both sides' start "
                          "technologies are read; default: undeclared (DLC-gated start technologies UNRESOLVED)")

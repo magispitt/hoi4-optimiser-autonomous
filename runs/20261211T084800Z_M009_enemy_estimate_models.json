@@ -1,0 +1,93 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-11T08:05:31Z",
+ "run_finished_at": "2026-12-11T08:47:06Z",
+ "starting_commit": "87835fd2cc287ff098977d93b116feb346bfe150",
+ "precommit_head": "87835fd2cc287ff098977d93b116feb346bfe150",
+ "topic": "M009 (first half): enemy estimate from the start order of battle or combat-ranked templates; default of enemy_force",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261211T084800Z_M009_enemy_estimate_models.json",
+  "tools/approx/README.md",
+  "tools/approx/coalition.py",
+  "tools/approx/division_combat.py",
+  "tools/approx/enemy_estimate.py",
+  "tools/approx/enemy_force.py",
+  "tools/approx/enemy_oob_check.py",
+  "tools/approx/m009_enemy_estimate_measurement.json",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_ai_enemy.py",
+  "tools/approx/tests/test_enemy_estimate.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_enemy_estimate.py (5 passed on the final files)",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "pytest test_enemy_force.py, test_division_combat.py, test_coalition.py, test_enemy_oob_check.py, test_enemy_start_technologies_declared_dlcs.py (run before the final edit that returned enemy_opponents' default to top-ranked)",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "pytest test_front_door.py, test_ci_workflow.py (84 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "pytest test_ai_enemy.py: first run stopped at test_top_ranked_is_the_unchanged_default (a pin of the old default); that pin and one bad-argument case were updated afterwards and the rerun did not finish before the run limit",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "test_border_front.py, test_enemy_air_naval.py, test_border_enemy_combat.py and the rest of the approximation suite",
+   "status": "NOT_RUN",
+   "environment": "run limit; exact-SHA CI is the check"
+  },
+  {
+   "name": "Milestone A benchmark ROM vs HUN with the auto estimate wired into enemy_opponents (measurement only)",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "Milestone A benchmarks ROM vs SOV, GER vs FRA, ENG vs GER with the auto estimate",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "exact-SHA CI of this commit",
+   "status": "NOT_RUN",
+   "environment": "pending at receipt time"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "87835fd2cc287ff098977d93b116feb346bfe150",
+  "status": "PASS",
+  "details": "HOI4 repository validation success on the starting HEAD; approximation tools path-filtered there and success on c50cd69, the last commit that changed tools/approx."
+ },
+ "evidence_used": [
+  "history/units (pinned game files, read only)",
+  "tools/approx/enemy_oob_check_result.json (R014)",
+  "committed milestone_a_result_rom_hun.json"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "summary": {
+  "user_facing_capability": "enemy_force now estimates the enemy from its start order of battle (at the start date) or from combat-ranked templates (later), with --enemy-model top-ranked, ai-files, start-oob and combat-ranked selectable.",
+  "limitation_reduced": "The single-stat enemy estimate that R014 found CONTRADICTED is no longer enemy_force's default.",
+  "evidence": "test_enemy_estimate.py: HUN start estimate equals history/units; ROM vs HUN measurement: recommended force's win rate against the estimate 1.0 -> 0.0, exchange 0.974 -> 0.576.",
+  "flagship_benefits": "No: enemy_opponents still defaults to top-ranked until M009b.",
+  "benchmark_results_changed": "No committed result changed; Milestone A stays NOT_MET.",
+  "updated_regressions": "test_ai_enemy.py: 'top-ranked is the unchanged default' replaced by 'auto is the default, top-ranked stays selectable'; the --dlc rejection case now names top-ranked. enemy_oob_check calls top-ranked explicitly.",
+  "remaining_deficiencies": [
+   "flagship and benchmarks still use the single-stat enemy estimate (M009b)",
+   "enemy_force's own side is still ranked by soft attack per IC (observed losing every cell against the new estimate in a ROM/HUN, ENG/GER, GER/FRA probe)",
+   "combat-ranked later-date templates have no source reference",
+   "the combat-ranked estimate is slow"
+  ]
+ },
+ "next_action": "Check this commit's exact-SHA CI; repair if it failed, else execute tasks[147] (M009b)."
+}

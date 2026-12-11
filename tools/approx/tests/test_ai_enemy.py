@@ -100,17 +100,20 @@ def test_tag_specific_equipment_replaces_generic(zf):
     assert any("generic_tank" in g["source"] and g["role"] == "land_light_tank" for g in rom)
 
 
-def test_top_ranked_is_the_unchanged_default():
+def test_auto_is_the_default_and_top_ranked_stays_selectable():
+    """M009: the former pin ("top-ranked is the unchanged default") kept the single-stat estimate R014 contradicted."""
     argv = [*COMMON, "--enemy", "HUN"]
     default = _run(ef.main, argv)
-    explicit = _run(ef.main, [*argv, "--enemy-model", "top-ranked"])
+    explicit = _run(ef.main, [*argv, "--enemy-model", "auto"])
     assert default[0] == 0 and default == explicit
-    assert "enemy_model" not in json.loads(default[1])
+    assert json.loads(default[1])["enemy_model_requested"] == "auto"
+    code, out = _run(ef.main, [*argv, "--enemy-model", "top-ranked"])
+    assert code == 0 and "enemy_model" not in json.loads(out)
 
 
 @pytest.mark.parametrize("main,argv", [
     (ef.main, ["--tag", "ENG", "--enemy", "HUN", "--date", "1937.1.1", "--enemy-model", "nonsense"]),
-    (ef.main, ["--tag", "ENG", "--enemy", "HUN", "--date", "1937.1.1", "--dlc", "none"]),
+    (ef.main, ["--tag", "ENG", "--enemy", "HUN", "--date", "1937.1.1", "--enemy-model", "top-ranked", "--dlc", "none"]),
     (ffd.main, ["--tag", "ENG", "--war-date", "1937.1.1", "--enemy", "HUN", "--enemy-model", "nonsense"]),
     (ffd.main, ["--tag", "ENG", "--war-date", "1937.1.1", "--enemy-model", "ai-files"]),
 ])

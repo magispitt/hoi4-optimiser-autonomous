@@ -4,7 +4,7 @@
   "branch": "autonomous-dev",
   "milestone": "v0.90",
   "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
-  "cursor": 146,
+  "cursor": 147,
   "queue_rules": {
     "one_task_per_scheduled_invocation": false,
     "max_task_commits_per_invocation": 3,
@@ -2135,9 +2135,35 @@
         "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
         "The estimate's source and assumptions are printed with every result; later-date enemy templates remain an APPROXIMATED estimate, never presented as the enemy's actual order of battle."
       ],
-      "done_when": "enemy_force default changed with the old model selectable; re-run benchmark results; README trust row updated; regressions (start-date estimate equals the OOB templates re-read from history/units; a later-date estimate is labelled APPROXIMATED) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+      "done_when": "Estimate models and enemy_force default with the old model selectable, README trust row, regressions, approx-tools CI; flagship/benchmark switch and the four re-runs are M009b; queue cursor advances by exactly one.",
       "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive priority 5 and section 2 finding (enemy estimates not adequately incorporated); follows R014",
-      "planner_note": "Moved ahead of M008h by the 2026-12-11 planner alignment review (session_015GHZW1adBCGvcbdxVpXHb8). Verified at c50cd69: all four Milestone A enemy estimates (milestone_a_result*.md 'Enemy estimate') are the same two templates, division-403ea9bd8c7a5ffb and division-d2893f765f24fac5, picked by soft_attack_per_ic for SOV, HUN, FRA and GER alike, and milestone_a.run builds the enemy with assume=techs (the player's declared start technologies asserted onto the enemy; README M014d note). The estimate therefore cannot distinguish enemies, which is the saturation M008g reported. Objective and done condition unchanged."
+      "planner_note": "Moved ahead of M008h by the 2026-12-11 planner alignment review (session_015GHZW1adBCGvcbdxVpXHb8). Verified at c50cd69: all four Milestone A enemy estimates (milestone_a_result*.md 'Enemy estimate') are the same two templates, division-403ea9bd8c7a5ffb and division-d2893f765f24fac5, picked by soft_attack_per_ic for SOV, HUN, FRA and GER alike, and milestone_a.run builds the enemy with assume=techs (the player's declared start technologies asserted onto the enemy; README M014d note). The estimate therefore cannot distinguish enemies, which is the saturation M008g reported. Objective and done condition unchanged.",
+      "amended": {
+        "date": "2026-12-11",
+        "by": "worker session_015GHZVySt2gfopSV32GvPga",
+        "reason": "Split by the worker: the estimate models and the enemy_force default are committed now. Switching the default of division_combat.enemy_opponents (the flagship and benchmark opponent set) needs all four Milestone A benchmarks re-run; one run took about 18 minutes with the combat-ranked estimate on this 2-CPU machine and three did not finish. Same total scope and done conditions; nothing weakened.",
+        "original": {
+          "title": "Enemy estimate from combat-ranked and start-OOB templates, not soft_attack_per_ic",
+          "objective": "M004's enemy estimate is 'SOV top land_force_design templates (soft_attack_per_ic)' (milestone_a_result.md), i.e. the single-stat objective the directive has removed from the flagship elsewhere, and the benchmark shows every candidate force winning against it (win rate 1.000), so the enemy contributes little to the decision. Using R014's trust result, make enemy_force's default estimate the enemy's start-OOB templates at the start date and its combat-ranked templates (with the enemy's own technologies) at later dates, with the ai-files model still selectable; re-run the Milestone A benchmark and M006's scenarios that exist by then, and report whether the recommendation and the 'each force against the enemy' table change.",
+          "done_when": "enemy_force default changed with the old model selectable; re-run benchmark results; README trust row updated; regressions (start-date estimate equals the OOB templates re-read from history/units; a later-date estimate is labelled APPROXIMATED) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one."
+        }
+      }
+    },
+    {
+      "id": "M009b",
+      "track": "approximation (milestone A)",
+      "title": "Switch the flagship and Milestone A opponent set to the M009 'auto' enemy estimate and re-run the benchmarks",
+      "objective": "Second half of M009. Make model='auto' the default of division_combat.enemy_opponents, stop milestone_a asserting the player's technology set onto the enemy, re-run the four Milestone A benchmarks (run them as separate background processes with no timeout below 40 minutes each) and report changed verdicts, recommendations and the 'each force against the enemy' table. ROM vs HUN measured in m009_enemy_estimate_measurement.json: same recommendation and duel verdicts, recommended force's win rate against the estimate 1.0 -> 0.0 and exchange 0.974 -> 0.576.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+        "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+        "The estimate's source and assumptions are printed with every result; later-date enemy templates remain an APPROXIMATED estimate, never presented as the enemy's actual order of battle."
+      ],
+      "done_when": "Default switched with top-ranked still selectable, four benchmarks and readiness.json re-recorded, README, test_border_enemy_combat / test_force_for_date_combat / test_division_combat passing (pins of the single-stat estimate updated and named in the receipt), approx-tools CI passing; queue cursor advances by exactly one.",
+      "worker_inserted": "split from M009 2026-12-11 (session_015GHZVySt2gfopSV32GvPga); AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07'"
     },
     {
       "id": "M012",
@@ -2655,6 +2681,13 @@
       "by": "planner (Opus) session_015GHZW1adBCGvcbdxVpXHb8",
       "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' (Planner: alignment review; duplicates)",
       "summary": "Alignment review, reorder only: M009 and M012 moved from indices 153 and 156 to 146 and 147, ahead of M008h (now 148). M008h's opponent-set remedy names exactly the approaches M009 (enemy estimate from combat-ranked/start-OOB templates) and M012 (held-out rival from the top candidates) specify, so running M008h first would implement one of them inside M008h and leave the later task duplicated. All four benchmarks' enemy estimates are currently the same two soft_attack_per_ic templates (verified at c50cd69). planner_note fields added to M009, M012 and M008h; no objective, done condition or semantics changed; nothing deleted, deferred or superseded. Relative order of all other tasks unchanged. Cursor unchanged at 146 (now M009).",
+      "unnamed_tasks_kept": []
+    },
+    {
+      "date": "2026-12-11",
+      "by": "worker session_015GHZVySt2gfopSV32GvPga",
+      "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' (Worker: task amendment with recorded justification)",
+      "summary": "M009 amended: flagship/benchmark switch split into new task M009b inserted at index 147. Nothing deleted or weakened. Cursor 146 -> 147 (M009b).",
       "unnamed_tasks_kept": []
     }
   ]

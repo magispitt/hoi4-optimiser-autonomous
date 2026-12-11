@@ -188,41 +188,80 @@ class PrebuiltEstimate:
 
 
 def enemy_opponents(zf, enemy, date, *, assume=(), start="1936.1.1", stat_context="date", land, combat=None,
-                    top=DEFAULT_OPPONENTS, start_dlcs=None):
-    """The enemy tag's top adapter-accepted single-stat templates at the date (the ``enemy_force`` estimate).
+                    top=DEFAULT_OPPONENTS, start_dlcs=None, model="top-ranked"):
+    """The enemy tag's opponent templates at the date (the ``enemy_force`` estimate).
+
+    ``model`` (M009, ``enemy_estimate``): ``top-ranked`` (default here until M009b re-runs the benchmarks) is the
+    single-stat soft_attack_per_ic pick; ``auto`` is the start order of battle at the start date and the enemy's
+    combat-ranked templates at later dates (when the order of battle cannot be used, combat-ranked with the printed
+    reason). ``enemy_force`` already defaults to ``auto``.
 
     ``start_dlcs`` (M014d): the declared DLC set under which the enemy's start technologies are read (the same set as
     the design stages); ``None`` keeps the undeclared read and the output byte-identical."""
     from tools.approx import division_matchup as dm
+    from tools.approx import enemy_estimate as ee
     from tools.approx import land_force_design as lfd
-    from tools.approx.enemy_force import DEFAULTS, accepted_candidates, candidates
+    from tools.approx.enemy_force import DEFAULTS, EnemyForceError, _ai_technologies, accepted_candidates, candidates
     if isinstance(enemy, PrebuiltEstimate):
         return enemy.opponents, enemy.info
     sim, adapter = _engine(combat)
     enemy = str(enemy).strip().upper()
     p = DEFAULTS
     declared = {} if start_dlcs is None else {"start_dlcs": list(start_dlcs), "dlcs": tuple(start_dlcs)}
+    used, fallback = model, None
+    if model != "top-ranked":
+        try:
+            used = ee.resolve(model, date, start)
+        except ValueError as exc:
+            raise CombatRankError(f"enemy estimate for {enemy}: {exc}") from exc
+    if used == "start-oob":
+        try:
+            own = _ai_technologies(zf, enemy, start, (), (), start, start_dlcs)
+            kept, rejected = ee.start_oob_candidates(zf, enemy, start, start_dlcs, own, top, land, sim, adapter)
+        except (ee.EnemyEstimateError, EnemyForceError) as exc:
+            if model != "auto":
+                raise CombatRankError(f"enemy estimate for {enemy}: {exc}") from exc
+            used, fallback = "combat-ranked", str(exc)
+        else:
+            return _opponents(sim, adapter, kept, enemy, {
+                "source": f"enemy_force estimate: {enemy} start order of battle templates at {date} (start-oob)",
+                "model": used, "model_note": ee.START_OOB_NOTE}, rejected, start_dlcs, len(own))
     try:
-        rep = lfd.build_report(zf, enemy, date, width=p["width"], tank_roles=p["tank_roles"],
+        if used == "combat-ranked":
+            rep = ee.combat_ranked_report(zf, enemy, date, p, (), assume, start, land, start_dlcs)
+        else:
+            rep = lfd.build_report(zf, enemy, date, width=p["width"], tank_roles=p["tank_roles"],
                                division_roles=p["division_roles"], division_objective="soft_attack_per_ic",
                                top=p["pool"], tank_limit=p["tank_limit"], division_limit=p["division_limit"],
                                max_support=p["max_support"], assume=assume, start=start, land=land, **declared)
-    except lfd.LandForceDesignError as exc:
+    except (lfd.LandForceDesignError, ee.EnemyEstimateError) as exc:
         raise CombatRankError(f"enemy estimate for {enemy}: {exc}") from exc
     kept, rejected = accepted_candidates(candidates(rep, p["pool"]), top, list(rep["technologies"]["assumed"]["value"]),
                                          list(rep["enabled_dlcs"]["value"]), land, sim, adapter, enemy)
     if not kept:
         raise CombatRankError(f"no {enemy} template at {date} accepted by the certified combat adapter")
+    ranked_by = "ranked by simulated combat" if used == "combat-ranked" else "soft_attack_per_ic"
+    info = {"source": f"enemy_force estimate: {enemy} top land_force_design templates at {date} "
+                      f"(width {p['width']}, roles {p['division_roles']}, {ranked_by})"}
+    if used == "combat-ranked":
+        info.update(model=used, model_note=ee.COMBAT_NOTE)
+    if fallback:
+        info["fallback_reason"] = fallback
+    declared_set = rep["technologies"].get("start_declared_dlcs")  # M014d: what the enemy start read was done under
+    return _opponents(sim, adapter, kept, enemy, info, rejected, declared_set,
+                      None if declared_set is None else len(rep["technologies"]["from_schedule"]["value"]))
+
+
+def _opponents(sim, adapter, kept, enemy, info, rejected, declared_set, n_techs):
+    from tools.approx import division_matchup as dm
     out = []
     for c in kept:
         _, stats = dm.adapt_side(adapter, sim, c["evaluation"], enemy)
         out.append({"id": c["template_id"], "evaluation": c["evaluation"], "stats": stats})
-    info = {"source": f"enemy_force estimate: {enemy} top land_force_design templates at {date} "
-                      f"(width {p['width']}, roles {p['division_roles']}, soft_attack_per_ic)",
-            "templates": [o["id"] for o in out], "adapter_rejected_before_them": len(rejected)}
-    if rep["technologies"].get("start_declared_dlcs") is not None:  # M014d: what the enemy start read was done under
-        info["enemy_start_declared_dlcs"] = list(rep["technologies"]["start_declared_dlcs"])
-        info["enemy_start_technologies"] = len(rep["technologies"]["from_schedule"]["value"])
+    info.update(templates=[o["id"] for o in out], adapter_rejected_before_them=len(rejected))
+    if declared_set is not None:
+        info["enemy_start_declared_dlcs"] = list(declared_set)
+        info["enemy_start_technologies"] = n_techs
     return out, info
 
 

@@ -155,7 +155,9 @@ def check_pair(zf, tag, enemy, date=START_DATE, dlcs=None, top=None, pool=None, 
     if estimate is None:
         bounds = {k: v for k, v in (("top", top), ("pool", pool), ("division_limit", division_limit)) if v is not None}
         try:
-            estimate = ef.build_report(zf, tag, enemy, date, **bounds)
+            # This check is about the single-stat estimate: the M009 default at the start date is the order of battle
+            # itself, so comparing it here would prove nothing.
+            estimate = ef.build_report(zf, tag, enemy, date, enemy_model="top-ranked", **bounds)
         except ef.EnemyForceError as exc:
             raise EnemyOobCheckError(f"{tag} vs {enemy}: {exc}") from exc
     ests = [(t["template_id"], estimate_composition(t["template"]))

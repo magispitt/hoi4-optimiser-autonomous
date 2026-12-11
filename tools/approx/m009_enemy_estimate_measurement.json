@@ -1,0 +1,96 @@
+{
+ "classification": "PLANNING_APPROXIMATION",
+ "exactness_evidence": false,
+ "task": "M009",
+ "note": "Measured on an uncommitted working tree in which division_combat.enemy_opponents defaulted to model=auto and milestone_a did not assert the player's technologies onto the enemy. Not the committed benchmark state: milestone_a_result*.json are unchanged. One of four benchmarks measured.",
+ "milestone_a:ROM:1939.9.1:HUN": {
+  "top_ranked_committed": {
+   "recommended_template": "division-393a11db597c83c0",
+   "enemy_templates": [
+    "division-403ea9bd8c7a5ffb",
+    "division-d2893f765f24fac5"
+   ],
+   "duel_verdicts": {
+    "previous_soft_attack": "PASS",
+    "infantry_9_1": "PASS",
+    "historical_start_template": "FAIL",
+    "community_inf_10w": "PASS",
+    "community_inf_15w": "FAIL"
+   },
+   "milestone_a": "NOT_MET",
+   "versus_enemy_estimate": {
+    "recommended": {
+     "mean_win_rate": 1.0,
+     "mean_exchange": 0.9741
+    },
+    "previous_soft_attack": {
+     "mean_win_rate": 0.5,
+     "mean_exchange": 0.5172
+    },
+    "infantry_9_1": {
+     "mean_win_rate": 1.0,
+     "mean_exchange": 0.9693
+    },
+    "historical_start_template": {
+     "mean_win_rate": 1.0,
+     "mean_exchange": 0.9696
+    },
+    "community_inf_10w": {
+     "mean_win_rate": 1.0,
+     "mean_exchange": 0.9534
+    },
+    "community_inf_15w": {
+     "mean_win_rate": 1.0,
+     "mean_exchange": 0.974
+    }
+   }
+  },
+  "auto_combat_ranked": {
+   "recommended_template": "division-393a11db597c83c0",
+   "enemy_templates": [
+    "division-6ea3da00789fa779",
+    "division-2e4924a2522b1713"
+   ],
+   "duel_verdicts": {
+    "previous_soft_attack": "PASS",
+    "infantry_9_1": "PASS",
+    "historical_start_template": "FAIL",
+    "community_inf_10w": "PASS",
+    "community_inf_15w": "FAIL"
+   },
+   "milestone_a": "NOT_MET",
+   "versus_enemy_estimate": {
+    "recommended": {
+     "mean_win_rate": 0.0,
+     "mean_exchange": 0.5762
+    },
+    "previous_soft_attack": {
+     "mean_win_rate": 0.0,
+     "mean_exchange": 0.0548
+    },
+    "infantry_9_1": {
+     "mean_win_rate": 0.0,
+     "mean_exchange": 0.5639
+    },
+    "historical_start_template": {
+     "mean_win_rate": 0.0375,
+     "mean_exchange": 0.585
+    },
+    "community_inf_10w": {
+     "mean_win_rate": 0.0042,
+     "mean_exchange": 0.4992
+    },
+    "community_inf_15w": {
+     "mean_win_rate": 0.0292,
+     "mean_exchange": 0.6007
+    }
+   }
+  },
+  "runtime_seconds_auto_under_load": 996.4
+ },
+ "not_measured": {
+  "milestone_a:ROM:1939.9.1:SOV": "timed out at 1200 s under load",
+  "milestone_a:GER:1939.9.1:FRA": "stopped at the run limit",
+  "milestone_a:ENG:1939.9.3:GER": "stopped at the run limit"
+ }
+}
