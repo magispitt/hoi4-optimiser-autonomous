@@ -4,7 +4,7 @@
   "branch": "autonomous-dev",
   "milestone": "v0.90",
   "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
-  "cursor": 151,
+  "cursor": 152,
   "queue_rules": {
     "one_task_per_scheduled_invocation": false,
     "max_task_commits_per_invocation": 3,
@@ -2240,6 +2240,20 @@
       ],
       "done_when": "Measurements committed (anything unfinished recorded NOT_RUN), any adopted change re-run on all four benchmarks with a changed-verdict table, and approx-tools CI passing; Milestone A stays NOT_MET unless every duel passes; queue cursor advances by exactly one.",
       "worker_inserted": "follow-up to M008h 2026-12-11 (session_015GHZW2ZeACytteuHLrFMhv); AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07'"
+    },
+    {
+      "id": "M008j",
+      "track": "approximation (milestone A)",
+      "title": "Milestone A: screen GER vs FRA widths 21-30 in shards, and finish the worst-cell check on ROM vs HUN",
+      "objective": "M008i could not finish the GER vs FRA width_21_to_30 screen (32,841 templates, about 47 minutes single-process at about 700 templates/min). Add a deterministic --shard K/N option to milestone_a_bounds (template index modulo N, merged by the existing --merge) so the screen and its confirmations fit a run, run all shards, and merge. Also run the M008i worst-cell measurement on ROM vs HUN (not needed for the M008i decision, which already failed on ROM vs SOV, but outstanding in the record).",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Same screen-and-confirm method, bounds, seeds, runs and terrains as milestone_a_bounds; sharding must not change which templates are screened or the confirmation rule (regression: the union of shards equals the unsharded template list).",
+        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; unfinished shards are recorded NOT_RUN and the segment is not reported as screened until every shard is merged.",
+        "No advisor default, verdict file or gate changes unless a confirmed template passes every duel and the full four-benchmark re-run shows no passing duel starting to fail."
+      ],
+      "done_when": "Sharded screen merged into milestone_a_bounds.json (or unfinished shards recorded NOT_RUN), ROM vs HUN worst-cell result recorded, regressions and approx-tools CI passing; Milestone A stays NOT_MET unless every duel passes; queue cursor advances by exactly one.",
+      "worker_inserted": "follow-up to M008i 2026-12-11 (session_015GHZW5UGkChBrA3Uf5WUj5); AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07'"
     },
     {
       "id": "E001",

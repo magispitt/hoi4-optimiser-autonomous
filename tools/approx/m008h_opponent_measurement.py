@@ -39,7 +39,7 @@ def classify(first, second):
             "score_spread_of_listed": first[a[0]] - first[a[-1]]}
 
 
-def measure(zf, benchmark_id, log=print):
+def measure(zf, benchmark_id, log=print, scoring=None):
     from tools.approx import division_combat as dc
     from tools.approx import land_force_design as lfd
     plan = ma.load_plan(HERE / ma.SCENARIOS[benchmark_id]["plan"])
@@ -62,6 +62,9 @@ def measure(zf, benchmark_id, log=print):
     finally:
         dc.rank = rank
     args, kwargs, (ranked, info) = calls[-1]  # earlier calls rank the enemy estimate's own templates
+    if scoring:  # M008i: the same candidates and opponents under an alternative declared scoring
+        kwargs = {**kwargs, "scoring": scoring}
+        ranked, info = rank(*args, **kwargs)
     top = ranked[:TOP]
     log(f"{benchmark_id}: second seed {SECOND_SEED} ...")
     again, _ = rank([{k: v for k, v in r.items() if k != "combat"} for r in args[0]
@@ -73,7 +76,7 @@ def measure(zf, benchmark_id, log=print):
              "mean_win_rate": r["combat"]["mean_win_rate"], "mean_exchange": r["combat"]["mean_exchange"],
              "score": r["combat"]["score"], "second_seed_score": second.get(r["template_id"])} for r in top]
     c = info["value"]
-    return {"opponents": [o["id"] for o in args[2]], "candidates_simulated": c["candidates_simulated"],
+    return {"scoring": scoring or "mean", "opponents": [o["id"] for o in args[2]], "candidates_simulated": c["candidates_simulated"],
             "seeds": [c["seed"], SECOND_SEED], "runs": c["runs"], "terrains": c["terrains"],
             "pick_matches_committed_record": top[0]["template_id"] ==
             committed["forces"]["recommended"]["template_id"],

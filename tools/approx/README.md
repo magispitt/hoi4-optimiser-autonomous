@@ -1669,6 +1669,19 @@ PLANNING_APPROXIMATION; `m008h_opponent_measurement.json` (`python -m tools.appr
 |---|---|---|---|---|
 | ROM:1939.9.1:SOV | DISCRIMINATES (narrowly) | 0.0042 | 0.0012 | 0.035 |
 | GER:1939.9.1:FRA | NOT_SEPARATED (seed 101 picks another template) | 0.0017 | 0.0010 | 0.035 |
-| ROM:1939.9.1:HUN, ENG:1939.9.3:GER | NOT_RUN | - | - | - |
+| ROM:1939.9.1:HUN | DISCRIMINATES | 0.0051 | 0.0009 | 0.025 |
+| ENG:1939.9.3:GER | NOT_SEPARATED (seed 101 picks another template) | 0.0017 | 0.0010 | 0.078 |
 
-The M008g saturation (every battle won) belonged to the former estimate. **No opponent change is made**: none is supported by a measurement in hand. M012 modes were measured against reference opponents only; rival scoring against the current estimate is NOT_RUN. That, the two unmeasured benchmarks and GER vs FRA widths 21-30 are task M008i. Milestone A stays NOT_MET.
+The M008g saturation (every battle won) belonged to the former estimate. **No opponent change is made**: none is supported by a measurement in hand. M012 modes were measured against reference opponents only; rival scoring against the current estimate is NOT_RUN. Milestone A stays NOT_MET. M008i below completes the benchmark and scoring measurements.
+
+## M008i: do other ranking scores separate the picks M008h could not?
+
+PLANNING_APPROXIMATION; `m008i_scoring_separation.json` (`python -m tools.approx.m008i_scoring_separation`). The same candidates, opponents, bounds and seeds as M008h are re-ranked under `worst-cell` and `rival` scoring with M008h's unchanged rule. Fixed in advance: a score is an adoption candidate only if it separates a NOT_SEPARATED benchmark and loses no separated one; adoption would additionally need the four-benchmark duel re-run (not done).
+
+| Score | ROM vs SOV | ROM vs HUN | GER vs FRA | ENG vs GER | Adoption candidate |
+|---|---|---|---|---|---|
+| mean (default) | DISCRIMINATES | DISCRIMINATES | NOT_SEPARATED | NOT_SEPARATED | - |
+| worst-cell | NOT_SEPARATED | NOT_RUN | NOT_SEPARATED | DISCRIMINATES | No (loses ROM vs SOV) |
+| rival | NOT_RUN | NOT_RUN | NOT_SEPARATED | NOT_SEPARATED | No (separates nothing; ROM runs not needed for the decision) |
+
+**No ranking default is changed.** GER vs FRA widths 21-30 (32,841 templates, about 47 minutes single-process) did not fit the run and is NOT_RUN; the follow-up task M008j shards it. Milestone A stays NOT_MET.

@@ -1,0 +1,78 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-11T18:05:46Z",
+ "run_finished_at": "2026-12-11T18:32:00Z",
+ "starting_commit": "5d6ac02bcedaa6b67717facb1347a7cea3c4785b",
+ "precommit_head": "5d6ac02bcedaa6b67717facb1347a7cea3c4785b",
+ "topic": "M008i: no ranking change; worst-cell separates ENG vs GER but loses ROM vs SOV; rival separates nothing; GER widths 21-30 NOT_RUN",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261211T183200Z_M008i_scoring_separation.json",
+  "tools/approx/README.md",
+  "tools/approx/__main__.py",
+  "tools/approx/m008h_opponent_measurement.json",
+  "tools/approx/m008h_opponent_measurement.py",
+  "tools/approx/m008i_scoring_separation.json",
+  "tools/approx/m008i_scoring_separation.py",
+  "tools/approx/tests/test_m008i_scoring_separation.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_m008h_opponent_measurement.py, test_m008i_scoring_separation.py, test_front_door.py: 80 passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "tools/validate_control_plane.py: CONTROL_PLANE_OK",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "m008h_opponent_measurement on ROM vs HUN and ENG vs GER; m008i_scoring_separation worst-cell on GER vs FRA, ENG vs GER, ROM vs SOV and rival on GER vs FRA, ENG vs GER",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "m008i worst-cell on ROM vs HUN; rival on ROM vs SOV and ROM vs HUN; milestone_a_bounds GER vs FRA width_21_to_30 (stopped at about 2000 of 32841 templates, no result)",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "full approximation-tools test suite",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "exact-SHA CI of this commit",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "5d6ac02bcedaa6b67717facb1347a7cea3c4785b",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools completed success on the starting HEAD."
+ },
+ "evidence_used": [
+  "pinned game files (read only)",
+  "committed milestone_a_result*.json"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "summary": {
+  "user_facing_capability": "No change to any recommendation. The ranking-separation record now covers all four Milestone A benchmarks and two alternative ranking scores.",
+  "limitation_reduced": "Open question 'would worst-cell or rival scoring separate the picks the default cannot' is answered: neither is adoptable (worst-cell separates ENG vs GER but un-separates ROM vs SOV; rival separates nothing on the two benchmarks run).",
+  "evidence": "m008h_opponent_measurement.json (ROM vs HUN DISCRIMINATES lead 0.0051 vs seed change 0.0009; ENG vs GER NOT_SEPARATED lead 0.0017 vs 0.0010, second seed picks another template); m008i_scoring_separation.json (adoption_rule_result per score). Observation, cause not investigated: the ENG vs GER and GER vs FRA records have identical top-two scores and lead/noise values though their other listed rows differ.",
+  "flagship_benefits": "No.",
+  "benchmark_results_changed": "None. No ranking, opponent or default changed, so the four benchmarks were not re-run.",
+  "remaining_deficiencies": [
+   "Milestone A NOT_MET",
+   "GER vs FRA and ENG vs GER picks not separated from the runner-up under the default score",
+   "GER vs FRA widths 21-30 screen NOT_RUN (M008j shards it)",
+   "worst-cell on ROM vs HUN and rival on the ROM benchmarks NOT_RUN"
+  ]
+ },
+ "next_action": "Check exact-SHA CI of this commit (approximation tools takes about 50 minutes), then tasks[152] (M008j)."
+}
