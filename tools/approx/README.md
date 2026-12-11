@@ -1625,3 +1625,16 @@ Measured 2026-12-10 (Milestone A stays NOT_MET; ROM vs HUN has the same duel set
 | 3-5 supports, width 20 | 0 screen passers; 3 nearest misses fail | 3 screen passers, all fail the start template (best 0.4995) |
 | widths 10-19, 0-1 support | 29 passers; 3 of the 8 fought pass every duel | 24 passers; 8 of the 8 fought pass every duel |
 | widths 21-30, 0-1 support | 8 passers; all 8 fought fail | NOT_RUN |
+
+## Milestone A width range (`milestone_a_width_range.py`, M008g)
+
+PLANNING_APPROXIMATION; `milestone_a_width_range.json`. Each benchmark re-run with infantry widths 10-20 (opt-in `infantry_width_min` of `force_for_date.build_report` / `land_force_design.build_report`; ranking, seeds, baselines and thresholds unchanged). **The advisor's default stays at width 20 and no committed verdict changes.** Not run: none.
+
+| Benchmark | Pick with width range (plus its support company) | Verdicts changed against the committed record | Still failing | Verdicts that change under `workbook` targeting |
+|---|---|---|---|---|
+| ROM:1939.9.1:SOV | 6 infantry, width 12 | historical_start_template FAIL→PASS, infantry_9_1 PASS→FAIL | community_inf_15w, infantry_9_1 | historical_start_template PASS→FAIL |
+| ROM:1939.9.1:HUN | 1 artillery_brigade + 6 infantry, width 15 | historical_start_template FAIL→PASS | community_inf_15w | none |
+| GER:1939.9.1:FRA | 6 infantry, width 12 | community_inf_15w FAIL→PASS, historical_start_template FAIL→PASS | none | none |
+| ENG:1939.9.3:GER | 6 infantry, width 12 | community_inf_15w FAIL→PASS | none | none |
+
+Failing duels over the benchmarks run: 7 committed, 3 with the width range. Declared rule (no passing duel may start to fail, fewer failures in total): **not supported**. The net count is a reason to revisit (task M008h); it is not adopted now also because the CI runtime of a wider default is unmeasured and the ranking against the enemy estimate is saturated (win rate 1.0 for the pick and most baselines), so the pick among strong templates turns on search bounds. How the duel treats many narrow divisions: the simulator admits divisions up to the terrain width plus 33% over-width, reinforces from reserve per division, applies a stacking penalty above 5 divisions, and (`width` targeting, used by every verdict) lets a division engage targets up to twice its own width. The alternative `workbook` targeting removes that limit; open question CAP-003 in `CAPTURE_BACKLOG.json`. Runtime of one full benchmark was 451-799 s on 2 CPUs with two in parallel; the width-20 runtime was not timed in the same conditions. A width range of 10-30 was only probed on the ROM candidate ranking: the 6000-template cap cut most support-company variants there, so it was not used. GER vs FRA widths 21-30 were not screened (NOT_RUN; carried to M008h).

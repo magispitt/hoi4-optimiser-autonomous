@@ -282,6 +282,8 @@ def run(zf, plan, runs=None, seeds=None, log=print):
     kw = dict(assume=plan["assume"], tank_roles=adv["tank_roles"], top=adv["top"], tank_limit=adv["tank_limit"],
               division_limit=adv["division_limit"], air_limit=adv["air_limit"], ship_limit=adv["ship_limit"],
               max_hulls=adv["max_hulls"], max_support=adv["max_support"])
+    if "infantry_width_min" in adv:  # M008g measurement option; no committed benchmark plan sets it
+        kw["infantry_width_min"] = adv["infantry_width_min"]
     log("advisor: force_for_date ...")
     rep = ffd.build_report(zf, tag, war, dlcs=dlcs, enemy_tag=enemy, **kw)
     techs = list(rep["land"]["technologies"]["assumed"]["value"])

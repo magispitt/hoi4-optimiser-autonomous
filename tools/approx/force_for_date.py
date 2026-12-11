@@ -183,7 +183,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                  design_availability=False, user_objective=None, checklist=False, apply_rewards=True,
                  target_laws=None, resources=None, slot_cap=True, fill_idle=None, decisions=None,
                  training_template=None, division_objective=None, enemy_tag=None, combat_options=None, dlcs=None,
-                 border_weights=None, design_objective=None):
+                 border_weights=None, design_objective=None, infantry_width_min=None):
     from tools.approx import air_designs as ad
     from tools.approx import construction_plan as cp
     from tools.approx import land_force_design as lfd
@@ -378,7 +378,9 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                                        combat_options=combat_options, start_dlcs=start_dlcs_of(dlcs), **stage_dlcs(dlcs, "land"),
                                        top=p["top"],
                                        tank_limit=p["tank_limit"], division_limit=p["division_limit"],
-                                       max_support=p["max_support"], targets=list(targets), assume=list(design_assume))
+                                       max_support=p["max_support"], targets=list(targets), assume=list(design_assume),
+                                       **({} if infantry_width_min is None else
+                                          {"infantry_width_min": infantry_width_min}))
         # 4. air / 5. navy (M007: simulated combat by default; a stat ranking only where no kernel can rank)
         opp = str(enemy_tags[0]) if enemy_tags else None  # an X066 PrebuiltEstimate prints as its tag
         sec["air"], sec["navy"] = {}, {}

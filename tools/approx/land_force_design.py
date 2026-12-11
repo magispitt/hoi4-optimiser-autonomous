@@ -110,7 +110,10 @@ def build_report(zf, tag, date, width=DEFAULT_WIDTH, tank_roles=DEFAULT_TANK_ROL
                  top=DEFAULT_TOP, tank_limit=DEFAULT_TANK_LIMIT, division_limit=DEFAULT_DIVISION_LIMIT,
                  max_support=DEFAULT_MAX_SUPPORT, width_slack=0.0, upgrades=False, targets=(), assume=(),
                  dlcs=td.DEFAULT_DLCS, start="1936.1.1", land=None, enemy=None, combat_options=None,
-                 start_dlcs=None):
+                 start_dlcs=None, infantry_width_min=None):
+    """``infantry_width_min`` (M008g, opt-in): the infantry role searches widths ``[infantry_width_min, width]``."""
+    if infantry_width_min is not None and not 0 < float(infantry_width_min) <= float(width):
+        raise LandForceDesignError("infantry_width_min must be > 0 and not above --width")
     from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
     tank_roles = _unique(tank_roles, "--tank-roles")
     division_roles = _unique(division_roles, "--division-roles")
@@ -148,11 +151,13 @@ def build_report(zf, tag, date, width=DEFAULT_WIDTH, tank_roles=DEFAULT_TANK_ROL
                 opponents, oinfo = dc.enemy_opponents(zf, enemy, date, start=start, land=land, **({} if start_dlcs is None else {"start_dlcs": start_dlcs}))
             refs = {}  # R006: mobile/armor roles also fight generic mobile references (one set per role family)
         for r in division_roles:
+            slack = (float(width) - float(infantry_width_min)
+                     if r == "infantry" and infantry_width_min is not None else width_slack)
             if not by_combat:
                 divisions[r] = dd.designs_for(all_techs, width, r, None, None, dlcs, division_objective, top,
-                                              division_limit, width_slack, max_support, "date", land)
+                                              division_limit, slack, max_support, "date", land)
                 continue
-            sec = dd.combat_pool(all_techs, width, r, None, None, dlcs, division_limit, width_slack, max_support,
+            sec = dd.combat_pool(all_techs, width, r, None, None, dlcs, division_limit, slack, max_support,
                                  "date", land)
             if not enemy:
                 fam = r in dc.MOBILE_ROLES

@@ -22,6 +22,23 @@
         "tech_schedule / tech_at_date trust (X042)"
       ],
       "source": "tools/approx/tech_check.py UNRESOLVED list (X042)"
+    },
+    {
+      "id": "CAP-003",
+      "added": "2026-12-10",
+      "mechanic": "How a force of many narrow infantry divisions fights an equal-industry force of wider ones: target selection, reinforcement from reserves and stacking.",
+      "competing_hypotheses": [
+        "width-limited target selection (the simulator's 'width' option, used by every verdict)",
+        "targets not limited by width (the simulator's 'workbook' option)"
+      ],
+      "existing_evidence": "tools/approx/milestone_a_width_range.json: the ROM 1939 verdict of a 12-width template against the historical start template flips between the two options.",
+      "proposed_procedure": "Fight 12-width against 20-width infantry of equal equipment IC on one flat province border with no air, planning or generals' traits, attacking and defending.",
+      "required_observations": "Combat screens (engaged divisions, reserves, reinforcements) every few hours and manpower and equipment losses of both sides at the end; the four saves before and after.",
+      "expected_information_gain": "Decides whether the advisor's narrow-versus-wide infantry verdicts are artefacts of target selection.",
+      "estimated_owner_effort": "UNKNOWN: not estimated; a controlled two-sided battle needs console setup.",
+      "effect_on_usefulness": "Milestone A verdicts and any future width-range search of force_for_date.",
+      "dependencies_and_affected_tools": "division_combat, division_matchup, force_for_date, milestone_a",
+      "priority": "UNKNOWN: ranked by task E001"
     }
   ],
   "owner_directive_2026_12_07": "OWNER_DIRECTIVE_2026-12-07.md sections 10-12; HUMAN_ESCALATION_POLICY.md 'Non-blocking empirical evidence'.",

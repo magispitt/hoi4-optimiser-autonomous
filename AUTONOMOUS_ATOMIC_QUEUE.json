@@ -4,7 +4,7 @@
   "branch": "autonomous-dev",
   "milestone": "v0.90",
   "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
-  "cursor": 145,
+  "cursor": 146,
   "queue_rules": {
     "one_task_per_scheduled_invocation": false,
     "max_task_commits_per_invocation": 3,
@@ -2119,7 +2119,25 @@
         "If no remedy is supported by the diagnosis, commit the diagnosis and the measured alternatives, leave Milestone A NOT_MET and say so."
       ],
       "done_when": "Width-range search (or a measured statement that no country-general change is supported) with regressions, re-run results and a changed-verdict table, readiness.json rebuilt from committed results, and approx-tools CI passing; Milestone A stays NOT_MET unless every duel passes; queue cursor advances by exactly one.",
-      "worker_inserted": "follow-up to M008f 2026-12-10 (session_015GHZW2YSUwUdJpg2JHg5ku), placed after the owner-inserted M018 so the owner's ordering is kept; AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07'"
+      "worker_inserted": "follow-up to M008f 2026-12-10 (session_015GHZW2YSUwUdJpg2JHg5ku), placed after the owner-inserted M018 so the owner's ordering is kept; AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07'",
+      "outcome_note": "2026-12-10 (session_015GHZVwwq1Gzt5JMicp58Qw): measured widths 10-20 on all four benchmarks (tools/approx/milestone_a_width_range.json); not supported as a default because it fails a duel that passes today. Option added, opt-in only. GER vs FRA widths 21-30 screen NOT_RUN (run time limit); carried to M008h."
+    },
+    {
+      "id": "M008h",
+      "track": "approximation (milestone A)",
+      "title": "Milestone A remedy 6: make the combat ranking's opponents able to tell strong infantry templates apart",
+      "objective": "M008g found the ranking against the enemy estimate saturated: the recommended force and most baselines win every battle against it (milestone_a_result.json versus_enemy_estimate: mean exchange about 0.97, win rate 1.0), and the top candidates differ only in the third or fourth decimal, so the pick turns on search bounds. Make the ranking's opponent set discriminate, country-general and never using the benchmark baselines (for example the advisor's own best candidates fought against each other, or an enemy estimate built from combat-ranked rather than single-stat enemy templates), re-run the four benchmarks, and report changed verdicts. Then decide again on the 10-20 infantry width range (opt-in infantry_width_min; milestone_a_width_range.json: it removes failing duels on GER vs FRA, ROM vs HUN and others but newly fails infantry_9_1 on ROM vs SOV), measuring its CI runtime before making it a default. Then screen GER vs FRA widths 21-30 (milestone_a_bounds --segment width_21_to_30; NOT_RUN in M008f and M008g).",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+        "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+        "The duel threshold (every held-out seed exchange >= 0.5 and win rate >= the opponent's) and the baselines are unchanged; a remedy that passes only by changing seeds, runs, terrains or baselines is not a remedy.",
+        "If no remedy is supported by the diagnosis, commit the diagnosis and the measured alternatives, leave Milestone A NOT_MET and say so."
+      ],
+      "done_when": "Opponent change (or a measured statement that none is supported) with regressions, four benchmarks re-run with a changed-verdict table, readiness.json rebuilt from committed results, and approx-tools CI passing; Milestone A stays NOT_MET unless every duel passes; queue cursor advances by exactly one.",
+      "worker_inserted": "follow-up to M008g 2026-12-10 (session_015GHZVwwq1Gzt5JMicp58Qw); AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07'"
     },
     {
       "id": "E001",

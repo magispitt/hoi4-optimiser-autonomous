@@ -1,0 +1,82 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-11T04:05:43Z",
+  "run_finished_at": "2026-12-11T04:49:27Z",
+  "starting_commit": "09e6f5c4ba59a6565a79b0fd51dacdd8dcc335c1",
+  "precommit_head": "09e6f5c4ba59a6565a79b0fd51dacdd8dcc335c1",
+  "topic": "M008g: infantry combat-width range measured on all four Milestone A benchmarks",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "CAPTURE_BACKLOG.json",
+    "runs/20261211T045000Z_M008g_width_range.json",
+    "tools/approx/README.md",
+    "tools/approx/force_for_date.py",
+    "tools/approx/land_force_design.py",
+    "tools/approx/milestone_a.py",
+    "tools/approx/milestone_a_width_range.py",
+    "tools/approx/milestone_a_width_range.json",
+    "tools/approx/tests/test_milestone_a_width_range.py"
+  ],
+  "tests": [
+    {
+      "name": "all four benchmarks run in full with infantry_width_min 10 (python -m tools.approx.milestone_a_width_range), including duels under workbook targeting",
+      "status": "PASS",
+      "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+    },
+    {
+      "name": "pytest test_milestone_a_width_range.py (4 passed on the final file); an earlier run with test_milestone_a.py and test_ci_workflow.py had 36 passed and 2 failures in the new file only, both test errors fixed",
+      "status": "PASS",
+      "environment": "local Claude Code cloud checkout (Python 3.13)"
+    },
+    {
+      "name": "milestone_a --rebuild-readiness: readiness.json unchanged",
+      "status": "PASS",
+      "environment": "local Claude Code cloud checkout (Python 3.13)"
+    },
+    {
+      "name": "test_force_for_date*.py, test_land_force_design.py and the rest of the approximation suite",
+      "status": "NOT_RUN",
+      "environment": "run limit; exact-SHA CI is the check"
+    },
+    {
+      "name": "milestone_a_bounds GER vs FRA widths 21-30",
+      "status": "NOT_RUN",
+      "environment": "stopped to free CPU for the four benchmarks; carried to M008h"
+    },
+    {
+      "name": "exact-SHA CI of this commit",
+      "status": "NOT_RUN",
+      "environment": "pending at receipt time"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "09e6f5c4ba59a6565a79b0fd51dacdd8dcc335c1",
+    "status": "PASS",
+    "details": "HOI4 repository validation and HOI4 approximation tools both success on the starting HEAD."
+  },
+  "evidence_used": [
+    "tools/approx/milestone_a_bounds.json (M008f)",
+    "committed milestone_a_result*.json",
+    "baseline/v089/project/01_Land_Combat_Simulator_v2.9_SOURCE.txt (read only)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [
+    "CAP-003 (CAPTURE_BACKLOG.json)"
+  ],
+  "blockers": [],
+  "summary": {
+    "user_facing_capability": "force_for_date's builder accepts an opt-in infantry_width_min (library parameter; no CLI flag). Default recommendations are unchanged.",
+    "limitation_reduced": "Measured what a 10-20 width range does on every benchmark instead of only probing templates.",
+    "evidence": "milestone_a_width_range.json: failing duels 7 committed, 3 with the range; GER vs FRA has none; ROM vs SOV newly fails infantry_9_1, and under workbook targeting its historical_start_template duel flips back to FAIL.",
+    "flagship_benefits": "No: default unchanged.",
+    "benchmark_results_changed": "No committed verdict changed; Milestone A stays NOT_MET.",
+    "remaining_deficiencies": [
+      "ranking against the enemy estimate is saturated",
+      "community width-15 template still beats the default pick on all four",
+      "CI runtime of a wider default unmeasured",
+      "GER vs FRA widths 21-30 unscreened"
+    ]
+  },
+  "next_action": "Check this commit's exact-SHA CI. If green, execute tasks[146] (M008h)."
+}
