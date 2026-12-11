@@ -1,0 +1,43 @@
+{
+ "schema": "community_templates/1",
+ "classification": "PLANNING_APPROXIMATION",
+ "provenance": "SPECULATIVE",
+ "provenance_note": "Author judgement published by a community guide, with no published test data and no stated game version. Used only as benchmark baselines (infantry) or stored for later Milestone B use (tank). Never validation evidence of any mechanic.",
+ "retrieved": "2026-12-10",
+ "sources": {
+  "infantry": {"title": "StratemGames, Best Infantry Template 2026", "page_updated": "2026-10-22", "game_version": "not stated",
+   "url": "https://stratemgames.space/en/hearts-of-iron-iv/clusters/everything-about-divisions/complete-division-guide/best-division-templates/best-infantry-template-2026"},
+  "tank": {"title": "StratemGames, Best Tank Division Template 2026", "page_updated": "2026-10-15", "game_version": "not stated",
+   "url": "https://stratemgames.space/en/hearts-of-iron-iv/clusters/everything-about-divisions/complete-division-guide/best-division-templates/best-tank-division-template-2026"}
+ },
+ "name_mapping": {
+  "status": "APPROXIMATED",
+  "note": "The pinned files carry no display names for these sub-units; community names are mapped to sub-unit ids here. fire_support is the only non-artillery, non-anti-tank, non-anti-air regimental company with a motorised variant (Heavy Weapons Company); field_guns needs 4 artillery equipment, the pre-1.19.3 Infantry Guns figure reported by https://guides-factory.com/guides/hoi4-regimental-support-companies-hqs-and-special-forces-doctrine. The pages are undated by game version and may describe a later patch than the pinned 1.19.2 files.",
+  "names": {"Infantry": "infantry", "Artillery": "artillery_brigade", "Medium SP Anti-Air": "medium_sp_anti_air_brigade", "Medium SP Artillery": "medium_sp_artillery_brigade", "Medium Tank": "medium_armor", "Motorized Infantry": "motorized", "Engineer Company": "engineer", "Support Artillery": "artillery", "Field Hospital": "field_hospital", "Cavalry Recon Detachment": "recon", "Heavy Weapons Company": "fire_support", "Infantry Guns": "field_guns", "Assault Engineer Company": "assault_engineer", "Medium Flame Tank Company": "medium_flame_tank", "Armored Recon Company": "light_tank_recon", "Logistics Company": "logistics_company"}
+ },
+ "layout_note": "Assignment of battalions to regiment columns is chosen here (APPROXIMATED); the pages give battalion and regimental company counts only. Each regimental company is placed on a column of at least 3 battalions.",
+ "infantry": [
+  {"id": "community_inf_10w", "page_width": 10, "name": "community 5 infantry + engineers (width 10)", "line": {"infantry": 5}, "support": ["engineer"]},
+  {"id": "community_inf_spaa_10w", "page_width": 10, "name": "community 4 infantry + 1 SP anti-air (width 10)", "line": {"infantry": 4, "medium_sp_anti_air_brigade": 1}, "support": ["engineer"]},
+  {"id": "community_inf_14w", "page_width": 14, "name": "community 7 infantry, heavy weapons and infantry guns (width 14)", "line": {"infantry": 7}, "support": ["engineer", "artillery"],
+   "columns": [{"line": {"infantry": 4}, "regimental_support": "fire_support"}, {"line": {"infantry": 3}, "regimental_support": "field_guns"}]},
+  {"id": "community_inf_15w", "page_width": 15, "name": "community 6 infantry + 1 artillery (width 15)", "line": {"infantry": 6, "artillery_brigade": 1}, "support": ["engineer", "artillery"]},
+  {"id": "community_inf_18w", "page_width": 18, "name": "community 9 infantry, 3 heavy weapons (width 18)", "line": {"infantry": 9}, "support": ["engineer", "artillery"],
+   "columns": [{"line": {"infantry": 3}, "regimental_support": "fire_support"}, {"line": {"infantry": 3}, "regimental_support": "fire_support"}, {"line": {"infantry": 3}, "regimental_support": "fire_support"}]},
+  {"id": "community_inf_20w", "page_width": 20, "name": "community 10 infantry, 3 heavy weapons (width 20)", "line": {"infantry": 10}, "support": ["engineer", "artillery"],
+   "columns": [{"line": {"infantry": 4}, "regimental_support": "fire_support"}, {"line": {"infantry": 3}, "regimental_support": "fire_support"}, {"line": {"infantry": 3}, "regimental_support": "fire_support"}]},
+  {"id": "community_inf_spaa_20w", "page_width": 20, "name": "community 9 infantry + 1 SP anti-air, 2 heavy weapons (width 20)", "line": {"infantry": 9, "medium_sp_anti_air_brigade": 1}, "support": ["engineer", "artillery"],
+   "columns": [{"line": {"infantry": 5}, "regimental_support": "fire_support"}, {"line": {"infantry": 4}, "regimental_support": "fire_support"}, {"line": {"medium_sp_anti_air_brigade": 1}}]},
+  {"id": "community_inf_25w", "page_width": 25, "name": "community 11 infantry + 1 artillery, 3 heavy weapons (width 25)", "line": {"infantry": 11, "artillery_brigade": 1}, "support": ["engineer", "artillery", "field_hospital"],
+   "columns": [{"line": {"infantry": 4}, "regimental_support": "fire_support"}, {"line": {"infantry": 4}, "regimental_support": "fire_support"}, {"line": {"infantry": 3}, "regimental_support": "fire_support"}, {"line": {"artillery_brigade": 1}}]},
+  {"id": "community_inf_36w", "page_width": 36, "name": "community 15 infantry + 2 artillery (width 36)", "line": {"infantry": 15, "artillery_brigade": 2}, "support": ["engineer", "artillery", "recon", "field_hospital"]},
+  {"id": "community_inf_spart_36w", "page_width": 36, "name": "community 15 infantry + 3 SP artillery (width 36)", "line": {"infantry": 15, "medium_sp_artillery_brigade": 3}, "support": ["engineer", "artillery", "recon", "field_hospital"]}
+ ],
+ "tank": [
+  {"id": "community_tank_10w", "page_width": 10, "line": {"medium_armor": 2, "motorized": 3}, "support": ["engineer", "artillery"]},
+  {"id": "community_tank_20w", "page_width": 20, "line": {"medium_armor": 4, "motorized": 6}, "support": ["engineer", "artillery"]},
+  {"id": "community_tank_36w", "page_width": 36, "line": {"medium_armor": 9, "motorized": 10}, "support": ["artillery", "assault_engineer", "medium_flame_tank", "light_tank_recon", "logistics_company"]},
+  {"id": "community_tank_mix_36w", "page_width": 36, "line": {"medium_armor": 4, "medium_sp_artillery_brigade": 4, "motorized": 10}, "support": ["artillery", "assault_engineer", "medium_flame_tank", "light_tank_recon", "logistics_company"]},
+  {"id": "community_tank_spart_36w", "page_width": 36, "line": {"medium_sp_artillery_brigade": 9, "motorized": 10}, "support": ["artillery", "assault_engineer", "medium_flame_tank", "light_tank_recon", "logistics_company"]}
+ ]
+}

@@ -4,7 +4,8 @@ Scenario (committed in ``milestone_a_plan.json``): ``force_for_date`` for one ta
 declared DLC set. The recommended force (the advisor's top simulated-combat template, its planned production and the
 divisions that production fields) is compared with baseline forces under the same industry and manpower:
 bundled ``infantry_9_1`` and ``infantry_7_2``, the tag's most-used start order-of-battle template (a plausible historical
-template read from the game files), and the previous ``soft_attack_per_ic`` recommendation. Each baseline gets its own
+template read from the game files), the community-meta infantry templates of ``community_templates.json`` (M018,
+SPECULATIVE), and the previous ``soft_attack_per_ic`` recommendation. Each baseline gets its own
 production split searched for its own equipment on the same factories, so the comparison gives every baseline its best
 plan, never a handicapped one.
 
@@ -44,7 +45,19 @@ SCENARIOS = {
     "milestone_a:GER:1939.9.1:FRA": {"plan": "milestone_a_plan_ger_fra.json", "result": "milestone_a_result_ger_fra"},
     "milestone_a:ENG:1939.9.3:GER": {"plan": "milestone_a_plan_eng_ger.json", "result": "milestone_a_result_eng_ger"},
 }
+COMMUNITY = HERE / "community_templates.json"
 EPS = 1e-9
+
+
+def community_baselines(path=COMMUNITY):
+    """M018: ``(sources section, {baseline name: count template})`` of the community-meta infantry baselines, used by
+    every Milestone A benchmark.  SPECULATIVE author judgement: baselines only, never validation evidence."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    meta = {"data_file": Path(path).name, "provenance": data["provenance"], "retrieved": data["retrieved"],
+            "source": data["sources"]["infantry"], "name_mapping": data["name_mapping"]["status"],
+            "layout": "APPROXIMATED", "templates": [t["id"] for t in data["infantry"]]}
+    return meta, {t["id"]: {k: t[k] for k in ("name", "line", "support", "columns") if k in t}
+                  for t in data["infantry"]}
 
 
 def load_plan(path=PLAN):
@@ -305,12 +318,18 @@ def run(zf, plan, runs=None, seeds=None, log=print):
                 other_failures.append({"id": f"milestone_a:baseline:{name}", "cause": "no readable start template (UNRESOLVED)"})
             else:
                 sources[name] = (h, h["name"])
+    community_meta, community = community_baselines()
+    for name, tpl in community.items():
+        sources[name] = (tpl, name)
     sim, adapter, _ = dm._combat()
     forces, evals = {}, {}
     for name, (tpl, ident) in sources.items():
         got = dc.accept(tpl, techs, enabled, "date", dm_land(), sim, adapter)
         if got is None:
             why = reject_reason(tpl, techs, enabled, dm_land(), sim, adapter)
+            if name in community:
+                locked = locked_units(tpl, techs, enabled, dm_land())
+                why = f"{why}; locked: {', '.join(locked)}" if locked else why
             row = {"id": f"milestone_a:baseline:{name}", "template": ident, "cause": f"not fieldable here: {why}"}
             if name == "recommended":
                 other_failures.append(row)  # the recommendation itself cannot be simulated: blocks the flagship
@@ -355,6 +374,7 @@ def run(zf, plan, runs=None, seeds=None, log=print):
             "enemy_estimate": op_info, "milestone_a": milestone_status(duels) if "recommended" in forces and not other_failures else "NOT_MET",
             "other_known_failures": other_failures, "excluded_baselines": excluded,
             "previous_soft_attack_skipped": prev_skipped,
+            "community_baselines": community_meta,
             "not_modelled": ["generals, doctrines, tactics, air support", "planning, entrenchment, supply, weather, rivers, forts",
                              "multi-battle attrition and movement", "mixed forces: each side fields one template",
                              "manpower and training time beyond the divisions_manned limit"]}
@@ -370,6 +390,23 @@ def reject_reason(template, techs, dlcs, land, sim, adapter):
     except (DivisionEvalError, dm.MatchupError) as exc:
         return str(exc)
     return None if ev["stats"]["value"].get("equipment_ic") else "no equipment IC"
+
+
+def locked_units(template, techs, dlcs, land):
+    """``"sub_unit (needs tech)"`` for every sub-unit the technology set does not unlock (names the exclusion cause)."""
+    from tools.approx.division_eval import DivisionEvalError, designer_objects, evaluate
+    try:
+        ev = evaluate(template, sorted(set(techs)), dlcs, "date", land)
+    except DivisionEvalError:
+        return []
+    if not ev.get("evaluated"):
+        return []
+    rules = designer_objects(land[0], land[2])[1]
+    names = [*template.get("line", {}), *template.get("support", []),
+             *[g["regimental_support"] for g in template.get("columns", []) if g.get("regimental_support")]]
+    locked = {i["message"].split(" ", 1)[0] for i in ev["legality"]["issues"] if i["code"] == "subunit_not_unlocked"}
+    return [f"{u} (needs {', '.join(x.technology_id for x in rules.unlocks_by_unit.get(u, ())) or 'UNRESOLVED'})"
+            for u in dict.fromkeys(names) if u in locked]
 
 
 def dm_land():
@@ -396,6 +433,13 @@ def render_markdown(res):
             L.append(f"| {n} | {x['verdict']} | {x['mean_exchange']:.3f} ({x['exchange_range_over_seeds'][0]:.3f}-{x['exchange_range_over_seeds'][1]:.3f}) | {x['mean_win_rate']:.3f} | {'; '.join(x['failures']) or '-'} |")
         else:
             L.append(f"| {n} | {x['verdict']} | - | - | {x.get('reason')} |")
+    c = res.get("community_baselines")
+    if c:
+        L += ["", "## Community-meta baselines", "",
+              f"Provenance {c['provenance']} (author judgement, no published test data): {c['source']['title']}, "
+              f"page updated {c['source']['page_updated']}, game version {c['source']['game_version']}, retrieved "
+              f"{c['retrieved']}, <{c['source']['url']}>. Templates: `{c['data_file']}`; name mapping and column "
+              "layout APPROXIMATED. Baselines only, never validation evidence."]
     if res["excluded_baselines"] or res["previous_soft_attack_skipped"]:
         L += ["", "## Baselines excluded or skipped (certified legality / adapter)", ""]
         L += [f"- excluded {e['id']} ({e['template']}): {e['cause']}" for e in res["excluded_baselines"]]

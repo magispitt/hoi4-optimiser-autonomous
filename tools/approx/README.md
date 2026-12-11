@@ -1275,6 +1275,27 @@ The routine CI tests (`test_milestone_a.py`) re-derive the committed verdicts fr
 command above (about five minutes). **Limits:** one template per side, no tactics, planning, supply, air or movement; three
 held-out seeds are a small sample; the SOV opponents are the enemy-force estimate, not its real order of battle.
 
+### Community-meta baselines (M018, 2026-12-11)
+
+`community_templates.json` holds the StratemGames 2026 infantry templates (10) and tank templates (5, stored for Milestone B, not
+fought), with source URL, retrieval date 2026-12-10 and provenance **SPECULATIVE** (author judgement, no published test data, no
+game version stated). Every Milestone A benchmark fights each infantry template that is legal for its technology set and lists the
+others under `excluded_baselines` with the cause. Community unit names are mapped to sub-unit ids (APPROXIMATED, reasons in the file),
+and a count template may now carry `columns` to place regimental support companies. Only the width-10 and width-15 templates can be
+fought: the others need `support_weapons`, `gw_artillery`, `tech_recon` or `tech_field_hospital`, which the benchmark technology sets
+do not hold, or a tank design for SP anti-air / SP artillery (a count template cannot carry one).
+
+| Scenario | Milestone A | Recommended vs community width 15 (6 infantry + 1 artillery) | Divisions (recommended / community) | Also failing |
+|---|---|---|---|---|
+| ROM vs SOV | NOT_MET | FAIL, exchange 0.473 | 32 / 35 | historical_start_template |
+| ROM vs HUN | NOT_MET | FAIL, exchange 0.473 | 32 / 35 | historical_start_template |
+| GER vs FRA | NOT_MET | FAIL, exchange 0.486 | 150 / 152 | historical_start_template |
+| ENG vs GER | **NOT_MET (was MET)** | FAIL, exchange 0.488 | 79 / 80 | none |
+
+No duel in the failing rows was decided within the time limit (win rate 0.000 on both sides); the failure is on casualty exchange.
+The width-10 template loses every duel. This table supersedes the M006 verdict column below. The M008d-M008f feasibility and bounds
+reports predate these baselines: a template they record as passing every duel was not fought against them, and ENG was not probed.
+
 ### Benchmark table by scenario (M006)
 
 M006 extends the benchmark to R011's enemy pairs. Each scenario has its own committed plan file (`milestone_a_plan*.json`, identical to

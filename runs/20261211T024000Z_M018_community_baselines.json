@@ -1,0 +1,62 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-11T02:05:33Z",
+ "run_finished_at": "2026-12-11T02:45:30Z",
+ "starting_commit": "074c73694733648a75b1c875e28958704bada216",
+ "precommit_head": "074c73694733648a75b1c875e28958704bada216",
+ "topic": "M018: community-meta baselines in the Milestone A benchmarks",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261211T024000Z_M018_community_baselines.json",
+  "tools/approx/README.md",
+  "tools/approx/community_templates.json",
+  "tools/approx/division_eval.py",
+  "tools/approx/milestone_a.py",
+  "tools/approx/milestone_a_bounds.json",
+  "tools/approx/milestone_a_result.json",
+  "tools/approx/milestone_a_result.md",
+  "tools/approx/milestone_a_result_eng_ger.json",
+  "tools/approx/milestone_a_result_eng_ger.md",
+  "tools/approx/milestone_a_result_ger_fra.json",
+  "tools/approx/milestone_a_result_ger_fra.md",
+  "tools/approx/milestone_a_result_rom_hun.json",
+  "tools/approx/milestone_a_result_rom_hun.md",
+  "tools/approx/readiness.json",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_community_baselines.py"
+ ],
+ "tests": [
+  {
+   "name": "all four Milestone A benchmarks re-run in full (python -m tools.approx.milestone_a per plan), then --rebuild-readiness; all four record NOT_MET",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "pytest test_milestone_a.py test_community_baselines.py test_milestone_a_feasibility.py test_milestone_a_diagnosis.py test_milestone_a_remedy_probe.py test_front_door.py (122 passed); test_division_eval.py test_division_designs.py test_division_combat.py test_field_force.py (40 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "exact-SHA CI of this commit",
+   "status": "NOT_RUN",
+   "environment": "pending at receipt time"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "074c73694733648a75b1c875e28958704bada216",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools both success on the starting HEAD."
+ },
+ "evidence_used": [
+  "StratemGames Best Infantry Template 2026 (page updated 2026-10-22, no game version), SPECULATIVE: https://stratemgames.space/en/hearts-of-iron-iv/clusters/everything-about-divisions/complete-division-guide/best-division-templates/best-infantry-template-2026",
+  "StratemGames Best Tank Division Template 2026 (page updated 2026-10-15), SPECULATIVE: https://stratemgames.space/en/hearts-of-iron-iv/clusters/everything-about-divisions/complete-division-guide/best-division-templates/best-tank-division-template-2026",
+  "name mapping check (Infantry Guns equipment before 1.19.3): https://guides-factory.com/guides/hoi4-regimental-support-companies-hqs-and-special-forces-doctrine",
+  "pinned 1.19.2 common/units/fire_support.txt and designer unlock rules"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI. If green, execute tasks[145] (M008g). M008g should include the width-15 6 infantry + 1 artillery comparison.",
+ "notes": "Capability improved: the Milestone A verdict now says whether the recommendation beats community templates. Finding: the community width-15 template (6 infantry + 1 artillery, engineer, support artillery) beats the recommendation on casualty exchange in all four benchmarks (0.473, 0.473, 0.486, 0.488; no battle decided within the time limit); the width-10 template loses all four. Benchmark change: ENG vs GER MET -> NOT_MET; the other three stay NOT_MET with one more failing duel. Flagship advisor: recommendation unchanged, it does not benefit yet. Limitation reduced: baselines are no longer only bundled, start and previous-advisor templates. Only 2 of 10 community infantry templates can be fought: the rest need support_weapons, gw_artillery, tech_recon or tech_field_hospital (absent from the benchmark technology sets) or a tank design. The locked-technology exclusions also show the benchmarks assume a technology set without ordinary pre-war support research, which is a deficiency of the technology propagation, not evidence against those templates. Community name to sub-unit mapping and column layout are APPROXIMATED; the pages state no game version and may follow a later patch than 1.19.2. Count templates gained optional 'columns' for regimental support (unchanged output without it). The M008f bounds report was re-assembled with no new probing: only not_run changed, now listing the unprobed ENG segments; its recorded passing templates and the M008d report were not fought against the community baselines. Threshold, seeds, runs and existing baselines unchanged. Main deficiencies remaining: all four Milestone A benchmarks NOT_MET; advisor width fixed at 20 (M008g)."
+}

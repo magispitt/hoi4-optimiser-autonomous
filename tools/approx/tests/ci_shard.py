@@ -22,6 +22,7 @@ WEIGHTS = {
     "test_air_stat_check.py": 1,
     "test_border_enemy_combat.py": 335,
     "test_milestone_a.py": 10,
+    "test_community_baselines.py": 10,
     "test_milestone_a_remedy_probe.py": 30,
     "test_milestone_a_feasibility.py": 40,
     "test_campaign_plan.py": 1240,

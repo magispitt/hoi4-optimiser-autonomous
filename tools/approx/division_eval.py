@@ -5,7 +5,9 @@ Pipeline:
      ``--assume-technologies`` the user names (APPROXIMATED: user assertion, listed);
   2. the template: either a generic *count* template (``{"name", "line": {sub_unit: count},
      "support": [sub_unit, ...]}``, sub-unit counts only) or a full Land Designer ``DivisionTemplate``
-     JSON (``schema_version`` + ``regiments``) whose explicit equipment is kept as given;
+     JSON (``schema_version`` + ``regiments``) whose explicit equipment is kept as given. A count template may add
+     ``columns`` ([{"line": {sub_unit: n}, "regimental_support": sub_unit}]) partitioning ``line`` into regiments
+     (needed for regimental support companies);
   3. for a count template, each battalion's equipment requirement is resolved to the newest
      conventional equipment variant (by source ``year``, then id) of that archetype unlocked by a
      technology in the set (``enable_equipments`` in the pinned game files, as compiled by the
@@ -190,21 +192,40 @@ def build_count_template(mod, compiled_catalogs, data, technologies, profiles=No
 
     rows = rules.limits.max_line_rows
     columns, col = [], 0
-    for sub, n in line.items():
-        inst = unit(sub)
-        left = n
-        while left > 0:
-            take = min(rows, left)
-            if inst is not None:
-                columns.append(mod.RegimentColumn(col, tuple(mod.LineBattalionPlacement(r, inst)
-                                                             for r in range(take))))
-            col += 1
-            left -= take
+    regimental = []  # (line column, sub-unit) of an explicit ``columns`` layout (M018)
+    groups = data.get("columns")
+    if groups is None:
+        groups = []
+        for sub, n in line.items():
+            left = n
+            while left > 0:
+                groups.append({"line": {sub: min(rows, left)}})
+                left -= min(rows, left)
+    else:
+        total = {}
+        for g in groups:
+            for sub, n in g["line"].items():
+                total[sub] = total.get(sub, 0) + n
+        if total != line or any(sum(g["line"].values()) > rows for g in groups):
+            raise DivisionEvalError("count template 'columns' must partition 'line' into columns of at most "
+                                    f"{rows} battalions")
+    for g in groups:
+        units = [unit(sub) for sub, n in g["line"].items() for _ in range(n)]
+        placed = tuple(mod.LineBattalionPlacement(r, inst) for r, inst in enumerate(units) if inst is not None)
+        if placed:
+            columns.append(mod.RegimentColumn(col, placed))
+        if g.get("regimental_support"):
+            regimental.append((col, g["regimental_support"]))
+        col += 1
     sup = []
     for i, s in enumerate(support):
         inst = unit(s)
         if inst is not None:
             sup.append(mod.SupportCompanyPlacement(mod.SupportSlot("division", i), inst))
+    for column, s in regimental:
+        inst = unit(s)
+        if inst is not None:
+            sup.append(mod.SupportCompanyPlacement(mod.SupportSlot("regiment", 0, column), inst))
     layout = tagged({"line_columns": col, "max_line_rows": rows,
                      "rule": "each sub-unit type in input order fills its own columns, rows 0.. top to bottom; "
                              "support companies in division slots 0.."}, "APPROXIMATED",
