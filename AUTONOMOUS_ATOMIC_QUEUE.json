@@ -2461,22 +2461,61 @@
       "project": "exact"
     },
     {
-      "id": "M011",
+      "id": "M011a",
       "track": "approximation (milestone A/B: directive priority 6)",
-      "planner_note": "L01e (2026-12-12): land_lab now inserts tank designs into count templates (land_lab.designed_profiles / designed_template; reuse them). division_eval's by-date rule fills a tank sub-unit with the bare chassis (no armament) when the technology set unlocks a modular chassis (verified for medium_armor with basic_medium_tank_chassis); land_lab now rejects that, but division_eval and its other callers are unchanged. Check armour candidates for this.",
-      "title": "Tank designs inside armored division candidates",
-      "objective": "R006 records that mobile and armor template pools are identical until tank designs are inserted into armor templates, and the directive requires tank designs to be incorporated into candidate armored divisions rather than evaluated as disconnected equipment. In land_force_design, build armor-role candidates whose tank battalions use the combat-ranked tank designs (top few per class, bounded and printed) so the tank's stats enter the division's combat evaluation, cost and production; force_for_date's production then plans the chosen tank design. Re-record land acceptance and report the effect on the GER/ENG armor verdicts.",
+      "project": "O02",
+      "title": "Armor candidates with tank designs (opt-in path; default output and acceptance record unchanged)",
+      "objective": "First part of M011 (superseded). In land_force_design add an explicit opt-in option that builds armor-role division candidates whose tank battalions use the combat-ranked tank designs (top K per tank class, K and templates-per-design bounds printed), reusing land_lab.designed_profiles / designed_template from L01e so the tank design's stats enter the division's combat evaluation and cost; when the option is on, force_for_date's production plans the chosen tank design id. Templates whose tank equipment is not available by the war date are excluded and listed. On this path a tank sub-unit filled with a bare modular chassis (no armament; the division_eval by-date defect recorded by L01e) is rejected and listed, never used. Default output of land_force_design and force_for_date stays byte-identical, so tools/approx/acceptance_results.json remains valid and no acceptance re-record is needed in this task. User-facing result: a user can now ask for armored division recommendations in which the tank is a specific design, on a single bounded scenario.",
       "required_semantics": [
         "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
         "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
         "Country-general: no country-specific hard-coding; no gameplay captures.",
         "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
         "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
-        "Search bounds (tank designs per class, templates per design) are printed; a template whose tank equipment is not available by the war date is excluded and listed, never repaired."
+        "Search bounds (tank designs per class, templates per design) are printed; a template whose tank equipment is not available by the war date is excluded and listed, never repaired.",
+        "The default path's output is unchanged (regression on a small bounded scenario compares default output before and after); acceptance_results.json is not edited by this task.",
+        "Bare-chassis tank sub-units are rejected on the new path with the reason printed; division_eval's other callers are not silently changed (if fixed there, every affected regression and acceptance record is handled in the same commit, otherwise the defect stays listed for M011c)."
+      ],
+      "done_when": "With the opt-in option, armor candidates carry a tank design id and force_for_date production plans that design; regressions (an armor template's soft attack changes when its tank design changes; the equipment list includes the tank design id; a bare-chassis fill is rejected; default output unchanged) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+      "planner_note": "L01e (2026-12-12): land_lab now inserts tank designs into count templates (land_lab.designed_profiles / designed_template; reuse them). division_eval's by-date rule fills a tank sub-unit with the bare chassis (no armament) when the technology set unlocks a modular chassis (verified for medium_armor with basic_medium_tank_chassis); land_lab now rejects that, but division_eval and its other callers are unchanged. Check armour candidates for this.",
+      "planner_inserted": "planner alignment review 2026-12-12 (session_015GHZW1jyyw3cuSp6VvYCRz): split of M011 after worker session_015GHZVz1MticCxJMewMxLJx reported it exceeds one worker invocation (6 1939.9.1 land_force_design acceptance scenarios took about 108 CI-minutes at 9449c4b before adding tank candidates; GER 1939.9.1+research 33 min against the 38-minute in-step limit; worker machine has 2 cores); OWNER_DIRECTIVE_2026-12-11.md; AUTOMATION_PROVIDER.md 'alignment review'"
+    },
+    {
+      "id": "M011b",
+      "track": "approximation (milestone A/B: directive priority 6)",
+      "project": "O02",
+      "title": "Armor tank-design candidates: runtime budget so the land acceptance re-record fits CI and one worker invocation",
+      "objective": "Second part of M011 (superseded). Measure the cost of M011a's tank-design armor candidates on the land_force_design acceptance scenarios (at least ROM 1939.9.1 and the slowest, GER 1939.9.1+research, timed locally with the option on; others projected from a bounded profile), identify the dominant cost, and reduce it through caching or shared evaluator results (e.g. reuse the tank combat ranking and per-template evaluations between the tank and division stages and across scenarios), never by narrowing existing seeds, opponents, terrains or bounds. Target: the slowest land_force_design acceptance scenario with the option on projects to at most about 30 minutes in the 38-minute CI step, and the affected 1939.9.1 scenarios can be re-recorded locally (2 cores, in parallel where possible) within about 35 minutes. Commit a timing report with commands, machine and per-scenario timings before and after. If the target cannot be met, record why and the measured numbers so the planner can restructure M011c (for example a further CI shard of the acceptance matrix); nothing is hidden.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+        "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+        "Search bounds (tank designs per class, templates per design) are printed; a template whose tank equipment is not available by the war date is excluded and listed, never repaired.",
+        "Cached and uncached evaluation give identical results (regression on a small scenario); cache keys include every input that changes the result, following the X048 parse-cache convention.",
+        "Default outputs and tools/approx/acceptance_results.json are unchanged by this task; timing claims cite the command and environment that produced them."
+      ],
+      "done_when": "Timing report (before/after per scenario, commands, environment) and cache-correctness regression committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+      "planner_inserted": "planner alignment review 2026-12-12 (session_015GHZW1jyyw3cuSp6VvYCRz): split of M011 after worker session_015GHZVz1MticCxJMewMxLJx reported it exceeds one worker invocation (6 1939.9.1 land_force_design acceptance scenarios took about 108 CI-minutes at 9449c4b before adding tank candidates; GER 1939.9.1+research 33 min against the 38-minute in-step limit; worker machine has 2 cores); OWNER_DIRECTIVE_2026-12-11.md; AUTOMATION_PROVIDER.md 'alignment review'"
+    },
+    {
+      "id": "M011c",
+      "track": "approximation (milestone A/B: directive priority 6)",
+      "project": "O02",
+      "title": "Armor candidates with tank designs by default; land acceptance re-recorded with GER/ENG armor verdicts",
+      "objective": "Final part of M011 (superseded): make M011a's tank-design armor candidates the default (an explicit option keeps the previous chassis-less pool for comparison), so force_for_date plans the chosen tank design by default; re-record land acceptance for every scenario whose result changes, and report the effect on the GER and ENG armor verdicts (before/after, seeds, opponents and bounds printed). Uses M011b's runtime work; if M011b recorded that the re-record cannot fit, follow its recorded restructure instead of attempting an over-long run.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+        "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+        "Search bounds (tank designs per class, templates per design) are printed; a template whose tank equipment is not available by the war date is excluded and listed, never repaired.",
+        "All acceptance scenarios whose recorded results change are re-recorded in the same commit (CI checks each scenario against the record); regressions that pinned the previous armor recommendations are updated and the receipt names them."
       ],
       "done_when": "Armor candidates carry a tank design id; production plans that design; re-recorded land acceptance; regressions (an armor template's soft attack changes when its tank design changes; equipment list includes the tank design) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
-      "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive priority 6 and Milestone B requirement; prerequisite for armored recommendations to be meaningful",
-      "project": "O02"
+      "planner_inserted": "planner alignment review 2026-12-12 (session_015GHZW1jyyw3cuSp6VvYCRz): split of M011 after worker session_015GHZVz1MticCxJMewMxLJx reported it exceeds one worker invocation (6 1939.9.1 land_force_design acceptance scenarios took about 108 CI-minutes at 9449c4b before adding tank candidates; GER 1939.9.1+research 33 min against the 38-minute in-step limit; worker machine has 2 cores); OWNER_DIRECTIVE_2026-12-11.md; AUTOMATION_PROVIDER.md 'alignment review'"
     },
     {
       "id": "E002",
@@ -3079,6 +3118,31 @@
       "project": "O01"
     },
     {
+      "id": "M011",
+      "track": "approximation (milestone A/B: directive priority 6)",
+      "planner_note": "L01e (2026-12-12): land_lab now inserts tank designs into count templates (land_lab.designed_profiles / designed_template; reuse them). division_eval's by-date rule fills a tank sub-unit with the bare chassis (no armament) when the technology set unlocks a modular chassis (verified for medium_armor with basic_medium_tank_chassis); land_lab now rejects that, but division_eval and its other callers are unchanged. Check armour candidates for this.",
+      "title": "Tank designs inside armored division candidates",
+      "objective": "R006 records that mobile and armor template pools are identical until tank designs are inserted into armor templates, and the directive requires tank designs to be incorporated into candidate armored divisions rather than evaluated as disconnected equipment. In land_force_design, build armor-role candidates whose tank battalions use the combat-ranked tank designs (top few per class, bounded and printed) so the tank's stats enter the division's combat evaluation, cost and production; force_for_date's production then plans the chosen tank design. Re-record land acceptance and report the effect on the GER/ENG armor verdicts.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+        "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+        "Search bounds (tank designs per class, templates per design) are printed; a template whose tank equipment is not available by the war date is excluded and listed, never repaired."
+      ],
+      "done_when": "Armor candidates carry a tank design id; production plans that design; re-recorded land acceptance; regressions (an armor template's soft attack changes when its tank design changes; equipment list includes the tank design) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive priority 6 and Milestone B requirement; prerequisite for armored recommendations to be meaningful",
+      "project": "O02",
+      "disposition": {
+        "status": "SUPERSEDED",
+        "reason": "The worker that reached M011 (session_015GHZVz1MticCxJMewMxLJx, END notes at bb9563d) did not start it because its done condition re-records land acceptance: the 6 land_force_design 1939.9.1 scenarios already took about 108 CI-minutes at 9449c4b (GER 1939.9.1+research 33 minutes against the 38-minute in-step limit) before tank candidates multiply the armor pool, on a 2-core worker with a 50-minute stop. As one task it cannot fit one invocation and would block the cursor. M011a-M011c keep M011's objective, every required semantic and its full done condition (M011c carries it verbatim); the split only separates the opt-in implementation with its regressions (default unchanged, so the acceptance record stays valid), the runtime work needed for the re-record to fit, and the default switch with the re-record. M011a also folds in L01e's planner note: the division_eval bare-chassis fill is rejected on the new path rather than preserved. Nothing is weakened.",
+        "date": "2026-12-12",
+        "by": "planner (Opus) session_015GHZW1jyyw3cuSp6VvYCRz",
+        "superseded_by": "M011a, M011b, M011c"
+      }
+    },
+    {
       "id": "A013",
       "title": "Refill the atomic queue from current evidence",
       "objective": "Read PROJECT_STATE.json, OPEN_ISSUES.json and the A012 coverage matrix. Append 6-12 evidence-honest atomic tasks (each a substantial but independently testable increment) that most directly reduce the remaining v0.90 blocker. Do not change product goal or exactness standards.",
@@ -3196,6 +3260,13 @@
       "by": "planner session_015GHZVyziSkizUrsYp9SFKi",
       "authority": "AUTOMATION_PROVIDER.md planner top-up (owner decision 2026-11-29) and 'Owner directive 2026-12-11'; OWNER_DIRECTIVE_2026-12-11.md §4, §11",
       "summary": "Top-up: 14 tasks (L02a-c, L03a-c, L06a-b, L05a, O01a, O03a; exactness A033-A035) inserted after the last active task M015 and before the DEFERRED/SUPERSEDED block, so deferred entries stay just before the final refill task A013. Due because only 14 active non-refill tasks remained from the cursor (24 entries including 8 DEFERRED and 2 SUPERSEDED that are not scheduled). Nothing deleted, reordered or amended; no done condition changed; cursor unchanged.",
+      "unnamed_tasks_kept": []
+    },
+    {
+      "date": "2026-12-12",
+      "by": "planner session_015GHZW1jyyw3cuSp6VvYCRz",
+      "authority": "AUTOMATION_PROVIDER.md planner alignment review (owner directive 2026-12-07) and 'Owner directive 2026-12-11'",
+      "summary": "Alignment review: M011 (tasks[167]) superseded by M011a, M011b, M011c inserted at the cursor because it exceeds one worker invocation (worker END notes, session_015GHZVz1MticCxJMewMxLJx). M011 keeps its entry with a SUPERSEDED disposition, moved to just before the final refill task A013. Nothing deleted; no other task reordered or amended; M011's done condition carried verbatim by M011c; cursor unchanged at 167 (now M011a).",
       "unnamed_tasks_kept": []
     }
   ]

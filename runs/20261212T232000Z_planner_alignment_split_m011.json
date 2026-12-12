@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-12T23:11:17Z",
+  "run_finished_at": "2026-12-12T23:22:00Z",
+  "starting_commit": "bb9563da42142c8b77e438710041c259364df94a",
+  "precommit_head": "bb9563da42142c8b77e438710041c259364df94a",
+  "topic": "Planner alignment review (a3): split M011 (tank designs inside armored division candidates) into M011a-M011c so each fits one worker invocation",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "runs/20261212T232000Z_planner_alignment_split_m011.json"
+  ],
+  "tests": [
+    {"name": "python3 tools/validate_control_plane.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)", "details": "CONTROL_PLANE_OK"},
+    {"name": "queue integrity check (unique task ids; cursor 167 -> M011a; final task A013 refill; M011 retained with SUPERSEDED disposition)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {
+    "checked_head": "bb9563da42142c8b77e438710041c259364df94a",
+    "status": "PASS",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/49032537956",
+    "details": "Starting HEAD: HOI4 repository validation 49032537956 success; approximation tools and source-contract not triggered for this commit (path filters). This queue-only commit's own CI not observed by this run."
+  },
+  "evidence_used": [
+    "Worker END telemetry session_015GHZVz1MticCxJMewMxLJx (automation-telemetry, 2026-12-12): M011 not started; 6 land_force_design 1939.9.1 acceptance scenarios about 108 CI-minutes at 9449c4b; GER 1939.9.1+research 33 min vs 38-minute in-step limit; 2-core machine; FOR PLANNER: consider splitting",
+    ".github/workflows/approx-tools.yml acceptance matrix (one job per tool/tag/date, 45-minute job limit, 38-minute in-step timeout, --check against tools/approx/acceptance_results.json)",
+    "runs/20261212T063200Z_CI_repair_acceptance_job_timeout.json (ENG 1939.9.1+research about 23.4 minutes locally)",
+    "AUTONOMOUS_ATOMIC_QUEUE.json M011 planner_note from L01e (division_eval bare-chassis fill)",
+    "tools/approx/land_force_design.py (armor pool currently excludes modular tank sub-units)",
+    "OWNER_DIRECTIVE_2026-12-11.md; OWNER_DIRECTIVE_2026-12-07.md; AUTOMATION_PROVIDER.md 'Scheduled task roles'",
+    "GitHub issue #1 comments from owner account 96706608 (read-only inbox)"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker: confirm exact-SHA CI for this commit, then tasks[167] M011a.",
+  "notes": "Precedence: no pending_owner_reprioritization or owner_reorder_request; HUMAN_ACTION_REQUEST HAR-2026-11-30-X014-LAND-GOLDENS is CLOSED_UNRECOVERABLE, so the cursor is not blocked; tasks[167] M011 is not a refill task. Alignment review of tasks[167..176] (M011, E002, A030, L01f, M013, A031, R013, M017, A032, M015): M011 cannot be completed in one worker invocation as written (its done condition re-records land acceptance, already about 108 CI-minutes for the 1939.9.1 land_force_design scenarios before tank candidates enlarge the armor pool, on a 2-core worker with a 50-minute stop), so it would stall the cursor; it also needed the L01e-recorded bare-chassis defect handled rather than preserved. M011 is SUPERSEDED (entry kept, moved just before A013) by M011a (opt-in tank-design armor candidates, production plans the design, bare-chassis fill rejected, default output byte-unchanged so the acceptance record stays valid), M011b (runtime budget via caching/shared evaluator results, no narrowing of seeds/opponents/bounds, timing report; if the target is missed the numbers go to the planner) and M011c (default switch and land acceptance re-record; carries M011's done condition verbatim). Every M011 required semantic is carried into all three; nothing weakened. The other nine reviewed tasks: no change (each maps to a roadmap project and immediate priority or the exactness track; no duplicates; no repeated near-identical screening). Top-up not due: 26 active non-refill tasks from the cursor (24 before the split, excluding 8 DEFERRED and 3 SUPERSEDED). PRODUCT_ROADMAP.json untouched (queue-only commit); its O02 references to M011 now resolve to M011a-c through the disposition. Issue #1: latest owner comment 7493968714 (2026-12-07), no newer owner comment; nothing new to consider. The planner implemented no code and answered no human action request.",
+  "automation_execution": {
+    "automation_id": "trig_01WSGzeErnP3qAhNzpWovbt7",
+    "run_id": "session_015GHZW1jyyw3cuSp6VvYCRz",
+    "scheduled_for": "2026-12-12T23:10:00Z",
+    "started_at": "2026-12-12T23:11:17Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-12/session_015GHZW1jyyw3cuSp6VvYCRz.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-12/session_015GHZW1jyyw3cuSp6VvYCRz.end.json"
+  }
+}
