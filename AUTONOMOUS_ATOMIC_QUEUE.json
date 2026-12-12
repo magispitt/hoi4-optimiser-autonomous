@@ -2283,17 +2283,18 @@
       "worker_inserted": "follow-up to M008k 2026-12-11; AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07'"
     },
     {
-      "id": "M008m",
-      "track": "approximation (milestone A)",
-      "title": "Milestone A: re-screen GER vs FRA support_3_to_5 and width_21_to_30 against the community baselines (the two segments M008l left NOT_RUN)",
-      "objective": "M008l re-screened ROM vs SOV/HUN (0 passers in every segment) but left GER vs FRA support_3_to_5 (34944 templates) and width_21_to_30 (32841) stale against the community baselines: about 45 CPU-minutes, too long for one run after the ROM screens. Run both with --shard (about 8 shards each, about 8-10 minutes per shard on one CPU, two in parallel), merge, and update tools/approx/README.md. Only the GER vs FRA segments are involved: they decide whether a wider or support-heavier GER vs FRA template passes every duel, not whether Milestone A is met (ROM vs SOV/HUN still has no passer, ENG vs GER already passes with the width 10-19 passers).",
-      "required_semantics": [
-        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-        "Same bounds, seeds, runs, terrains and confirmation rule as milestone_a_bounds; unfinished shards stay NOT_RUN.",
-        "No advisor default, verdict file or gate changes."
+      "id": "L01a",
+      "title": "Land Combat Laboratory 1: scenario file and the simulator inputs division_matchup does not expose",
+      "project": "L01",
+      "track": "approximation (L01)",
+      "objective": "Add tools/approx/land_lab.py (front door `land_lab`) driven by a documented JSON scenario file (schema in tools/approx/land_lab_schema.json, units and provenance documented). Each side: tag, date, DLC, assumed technologies, one or more division groups (template file or example name + quantity, i.e. mixed groups), and side modifiers mapped onto the certified simulator's SideModifiers: starting organization and strength, planning, planning decay, entrenchment, experience attack/defence, commander/field-marshal skills, country attack/defence, out_of_supply, night penalty. Battle: terrain (all simulator terrains), attacker side, river, fort level, attack directions, defender encircled, daylight, max hours, tactics (disabled, or enabled with the simulator's doctrine/tactic catalogue where its loader supports it), engine (expected/stochastic), runs, seed. Sizing modes: explicit counts, equal equipment IC, equal manpower (counts derived per side and reported). Reuse division_matchup/division_eval for template legality and stats.",
+      "constraints": [
+        "Reuse the certified Land Combat Simulator, Designer Combat Adapter and division_eval through designer_bridge unmodified; expose, do not reimplement.",
+        "Output stays PLANNING_APPROXIMATION; every exposed input and default is tagged with its provenance; unsupported inputs are rejected with a clear error naming the limitation.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects and known failures."
       ],
-      "done_when": "stale_against_committed_duels is empty or the remainder is recorded NOT_RUN with the reason; approx-tools CI passing; Milestone A stays NOT_MET unless every duel of every benchmark passes; cursor advances by exactly one.",
-      "worker_inserted": "follow-up to M008l 2026-12-12; AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07'"
+      "done_when": "Code, schema, README section and regressions committed with approx-tools CI passing. Regressions show: a two-group mixed army runs; planning, entrenchment and starting org each change the expected-engine result in the documented direction on a fixed case; equal-IC and equal-manpower modes produce counts whose IC/manpower match within one division; an unknown modifier key and an illegal template are rejected with exit 2 and a clear message; a committed example scenario reproduces division_matchup's result when only its inputs are used. Queue cursor advances by one.",
+      "owner_inserted": "owner directive 2026-12-11 (OWNER_DIRECTIVE_2026-12-11.md; PRODUCT_ROADMAP.json); inserted by the owner session"
     },
     {
       "id": "E001",
@@ -2304,7 +2305,22 @@
         "Docs/data only; no project mechanics change. Never request a capture; never create a human action request."
       ],
       "done_when": "Backlog and package committed with control-plane CI passing; every entry has every entry_fields key (UNKNOWN allowed with a reason). Queue cursor advances by one.",
-      "owner_inserted": "owner directive 2026-12-07 (OWNER_DIRECTIVE_2026-12-07.md; ROADMAP.md 'Milestone-based development'); inserted by the owner session"
+      "owner_inserted": "owner directive 2026-12-07 (OWNER_DIRECTIVE_2026-12-07.md; ROADMAP.md 'Milestone-based development'); inserted by the owner session",
+      "project": "evidence"
+    },
+    {
+      "id": "L01b",
+      "title": "Land Combat Laboratory 2: outcomes, losses, replacement IC and trajectories",
+      "project": "L01",
+      "track": "approximation (L01)",
+      "objective": "Extend land_lab reports: outcome classification per run (attacker victory, defender victory, time limit) with probabilities and confidence intervals for stochastic runs; battle duration; organization and strength trajectories per side from the simulator's hourly records (JSON and CSV time series); manpower losses; equipment losses by equipment type (from strength loss and the template equipment bill, tagged APPROXIMATED where derived) and their replacement IC from production costs; human-readable markdown summary.",
+      "constraints": [
+        "Reuse the certified Land Combat Simulator, Designer Combat Adapter and division_eval through designer_bridge unmodified; expose, do not reimplement.",
+        "Output stays PLANNING_APPROXIMATION; every exposed input and default is tagged with its provenance; unsupported inputs are rejected with a clear error naming the limitation.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects and known failures."
+      ],
+      "done_when": "Committed with approx-tools CI passing. Regressions show: outcome probabilities sum to 1; trajectories have one record per simulated hour; replacement IC equals sum(losses x unit cost) on a hand-checked case; markdown and JSON agree. Queue cursor advances by one.",
+      "owner_inserted": "owner directive 2026-12-11 (OWNER_DIRECTIVE_2026-12-11.md; PRODUCT_ROADMAP.json); inserted by the owner session"
     },
     {
       "id": "A027",
@@ -2318,22 +2334,37 @@
         "The report is a summary of existing diagnostics; it resolves nothing itself and authorizes no execution."
       ],
       "done_when": "Aggregator, committed report, the two wording updates and regression (report counts equal the inputs' counts) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
-      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'",
+      "project": "exact"
     },
     {
-      "id": "R013",
-      "track": "approximation (robustness)",
-      "title": "Generalization acceptance: per-stage outcomes over the sampled countries",
-      "objective": "generalization_smoke records all 32 sampled countries as UNRESOLVED_ONLY, which does not say whether the chain produced recommendations. Record per country and stage whether it produced a recommendation (with UNRESOLVED caveats) or no output, and why; fail the smoke when any stage errors or when the land design stage produces no combat-ranked recommendation for a country that has any land technologies; regenerate the committed results.",
-      "required_semantics": [
-        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
-        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
-        "Country-general: no country-specific hard-coding; no gameplay captures.",
-        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
-        "The sample remains source-derived; no tag is named, excluded or special-cased."
+      "id": "P001",
+      "title": "Per-project readiness records: laboratory, model validation, optimizer and integrated-planner readiness",
+      "project": "S04",
+      "track": "approximation (S04)",
+      "objective": "Extend tools/approx/readiness.json (keeping the existing flagship record and its history) with a per-project section keyed by PRODUCT_ROADMAP.json ids holding the four readiness classes, each with status, evidence and failures. Move the Milestone A gate under S04 integrated-planner and O01 optimizer readiness without changing its verdicts. Front door `list` shows each tool's project and readiness class.",
+      "constraints": [
+        "Reuse the certified Land Combat Simulator, Designer Combat Adapter and division_eval through designer_bridge unmodified; expose, do not reimplement.",
+        "Output stays PLANNING_APPROXIMATION; every exposed input and default is tagged with its provenance; unsupported inputs are rejected with a clear error naming the limitation.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects and known failures."
       ],
-      "done_when": "Per-stage outcome fields, new failure rule, regenerated generalization_smoke_results.json, README update and regressions committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
-      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'"
+      "done_when": "Committed with approx-tools and control-plane CI passing; a regression shows an optimizer NOT_READY does not mark its laboratory not ready; existing Milestone A verdicts unchanged. Queue cursor advances by one.",
+      "owner_inserted": "owner directive 2026-12-11 (OWNER_DIRECTIVE_2026-12-11.md; PRODUCT_ROADMAP.json); inserted by the owner session"
+    },
+    {
+      "id": "L01c",
+      "title": "Land Combat Laboratory 3: batch experiments and sensitivity",
+      "project": "L01",
+      "track": "approximation (L01)",
+      "objective": "Add batch mode to land_lab: a batch file listing scenarios, or one base scenario with a parameter grid (e.g. terrain x attacker x entrenchment x template list), run with caching of evaluated templates and shared simulator setup, optional process parallelism, and a comparison table (outcome probabilities, duration, losses, replacement IC per scenario). Add a sensitivity report over one uncertain input (range in, outcome changes out).",
+      "constraints": [
+        "Reuse the certified Land Combat Simulator, Designer Combat Adapter and division_eval through designer_bridge unmodified; expose, do not reimplement.",
+        "Output stays PLANNING_APPROXIMATION; every exposed input and default is tagged with its provenance; unsupported inputs are rejected with a clear error naming the limitation.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects and known failures.",
+        "Routine CI runs a small grid only; larger runs are documented commands."
+      ],
+      "done_when": "Committed with approx-tools CI passing. Regressions show: a 2x2 grid produces 4 rows matching 4 individual runs; cache hits are reported; the sensitivity report flags when the leading option changes across the range. Queue cursor advances by one.",
+      "owner_inserted": "owner directive 2026-12-11 (OWNER_DIRECTIVE_2026-12-11.md; PRODUCT_ROADMAP.json); inserted by the owner session"
     },
     {
       "id": "A028",
@@ -2348,7 +2379,22 @@
         "Selected traits and policies are never inferred from unlocked lists, order or after-state values; only the bound over all candidates is reported."
       ],
       "done_when": "Extraction with hash record, diagnostic, committed report, the `next` text of V090-SOURCE-CONTRACT-V2-SEMANTICS updated to cite it, and regressions (one MIO trait's modifiers re-read from source with file/line) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
-      "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md (exactness share, section 13); PROJECT_STATE next_priority 'MIO selector resolution'; remaining unintegrated Chat 3 catalogue"
+      "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md (exactness share, section 13); PROJECT_STATE next_priority 'MIO selector resolution'; remaining unintegrated Chat 3 catalogue",
+      "project": "exact"
+    },
+    {
+      "id": "L01d",
+      "title": "Land Combat Laboratory 4: directive acceptance scenarios 1-5 and the laboratory readiness record",
+      "project": "L01",
+      "track": "approximation (L01)",
+      "objective": "Commit scenario files and generated reports (docs/land_lab_examples/) for the directive's example questions: (1) 5/0, 6/1, 7/2, 9/1, 10/0 infantry under equal IC (use the legal equivalents per tag/date; illegal ones listed with causes); (2) the same attacking and defending in plains, forest and mountain; (3) effect of extra artillery on effectiveness and replacement cost; (4) effect of more entrenchment; (5) how many extra attacking divisions are needed to beat a specified defender (bisection over counts). Use realistic configurations (e.g. GER vs FRA 1939.9.1 and ROM vs SOV 1939.9.1), disclose assumptions, report computed results. Record laboratory readiness for L01 in the per-project readiness record (laboratory readiness = the tool evaluates these consistently per its documented model; it does not require any design to win).",
+      "constraints": [
+        "Reuse the certified Land Combat Simulator, Designer Combat Adapter and division_eval through designer_bridge unmodified; expose, do not reimplement.",
+        "Output stays PLANNING_APPROXIMATION; every exposed input and default is tagged with its provenance; unsupported inputs are rejected with a clear error naming the limitation.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects and known failures."
+      ],
+      "done_when": "Scenarios, reports and an acceptance test committed with approx-tools CI passing; each scenario runs from its file and the report states assumptions and limitations; L01 laboratory readiness recorded with the evidence. Queue cursor advances by one.",
+      "owner_inserted": "owner directive 2026-12-11 (OWNER_DIRECTIVE_2026-12-11.md; PRODUCT_ROADMAP.json); inserted by the owner session"
     },
     {
       "id": "M010",
@@ -2364,21 +2410,8 @@
         "Availability dates are taken from the same research schedule the design stages use; an equipment with no availability date is UNRESOLVED, never assumed available at start."
       ],
       "done_when": "Line start dates and the idle/reassigned factory-days shown in the report; pipeline_propagation availability check passes on real runs; regressions (a design whose technology completes mid-plan produces nothing before that date; ROM 1939.9.1 fielded count recomputed by hand for one line); changed Milestone A numbers stated committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
-      "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive section 8 acceptance requirement; M003 receipt next_action"
-    },
-    {
-      "id": "A029",
-      "track": "EXACTNESS",
-      "title": "Subject factory-transfer bound: does any autonomy transfer rule reach factory-efficiency cap, gain or start (diagnostics)",
-      "objective": "active_subjects is v2-blocked because per-subject factory counts are absent from the accepted snapshot. Using A023's source-defined transfer rules, determine whether any rule that applies to the snapshot's 11 observed subject relations can change the overlord's factory-efficiency cap, gain or start (as distinct from factory counts or output). If none can, record active_subjects as bounded to no effect on the v0.90 blocker with the rules cited; otherwise list the affected component and the missing observation.",
-      "required_semantics": [
-        "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
-        "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
-        "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
-        "Depends on A023's extraction; a transfer rule's existence is not observed runtime capacity; the field itself stays UNRESOLVED in v3."
-      ],
-      "done_when": "Diagnostic, committed report and regressions (one transfer rule re-read from source with file/line and its effect keys listed) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
-      "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md (exactness share, section 13); seven v2-blocked root fields (CHAT1_V3_PRESENCE_AWARE_RECONCILIATION.json); follows A023"
+      "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive section 8 acceptance requirement; M003 receipt next_action",
+      "project": "O06"
     },
     {
       "id": "M016",
@@ -2394,21 +2427,38 @@
         "Old configs without the field replay with the default (stockpile included) and say so."
       ],
       "done_when": "Both fixes with regressions: a config saved with --no-start-stockpile replays with the stockpile excluded and the same plan output; a division fully equipped and manned at setup with 60 training days gives 0 ready at start+59 and 1 at start+60 (or the documented convention, reported consistently) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
-      "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; issue #1 owner comments 7475822533 and 7481837026 (advisory), verified against force_for_date.py/start_stockpile.py/training.py at 3d44ca9"
+      "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; issue #1 owner comments 7475822533 and 7481837026 (advisory), verified against force_for_date.py/start_stockpile.py/training.py at 3d44ca9",
+      "project": "S04"
     },
     {
-      "id": "A030",
+      "id": "L01e",
+      "title": "Land Combat Laboratory 5: tank designs inside identical armoured divisions (directive scenario 6)",
+      "project": "L01",
+      "track": "approximation (L01)",
+      "objective": "Let land_lab scenario groups reference tank designs (from tank_designs or a user design file) inside armoured templates, using the M011 insertion where available, and commit scenario 6: alternative tank designs inside otherwise identical armoured divisions, attacking a fixed infantry defender, with replacement IC. Treat the published armoured-template width/equipment discrepancies explicitly (record which modelled sub-units differ from the community templates).",
+      "constraints": [
+        "Reuse the certified Land Combat Simulator, Designer Combat Adapter and division_eval through designer_bridge unmodified; expose, do not reimplement.",
+        "Output stays PLANNING_APPROXIMATION; every exposed input and default is tagged with its provenance; unsupported inputs are rejected with a clear error naming the limitation.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects and known failures.",
+        "Depends on M011 if M011 is not yet done: implement the minimal insertion needed here and leave M011's optimizer work to M011."
+      ],
+      "done_when": "Committed with approx-tools CI passing; scenario 6 report committed; a design that cannot be fielded is rejected with its cause. Queue cursor advances by one.",
+      "owner_inserted": "owner directive 2026-12-11 (OWNER_DIRECTIVE_2026-12-11.md; PRODUCT_ROADMAP.json); inserted by the owner session"
+    },
+    {
+      "id": "A029",
       "track": "EXACTNESS",
-      "title": "original_tag and country variables: bound their reach into factory-efficiency conditions (diagnostics)",
-      "objective": "country_state (original_tag not serialized) and variable_values (random array not representable) are v2-blocked. Over the v2 coverage matrix (A022), list every factory-efficiency contributor whose gating conditions or effects reference original_tag, tag tests that need it, or country variables (check_variable, var:, set_variable chains), with file/line. If none do, record both fields as bounded to no effect on the blocker; otherwise list the contributors and the observation each would need.",
+      "title": "Subject factory-transfer bound: does any autonomy transfer rule reach factory-efficiency cap, gain or start (diagnostics)",
+      "objective": "active_subjects is v2-blocked because per-subject factory counts are absent from the accepted snapshot. Using A023's source-defined transfer rules, determine whether any rule that applies to the snapshot's 11 observed subject relations can change the overlord's factory-efficiency cap, gain or start (as distinct from factory counts or output). If none can, record active_subjects as bounded to no effect on the v0.90 blocker with the rules cited; otherwise list the affected component and the missing observation.",
       "required_semantics": [
         "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
         "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
         "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
-        "The ENG target context is never promoted to an observed original_tag; variable values are never inferred."
+        "Depends on A023's extraction; a transfer rule's existence is not observed runtime capacity; the field itself stays UNRESOLVED in v3."
       ],
-      "done_when": "Diagnostic, committed report and regressions (one referencing or non-referencing contributor re-derived by hand from source) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
-      "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md (exactness share, section 13); seven v2-blocked root fields"
+      "done_when": "Diagnostic, committed report and regressions (one transfer rule re-read from source with file/line and its effect keys listed) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md (exactness share, section 13); seven v2-blocked root fields (CHAT1_V3_PRESENCE_AWARE_RECONCILIATION.json); follows A023",
+      "project": "exact"
     },
     {
       "id": "M011",
@@ -2424,22 +2474,52 @@
         "Search bounds (tank designs per class, templates per design) are printed; a template whose tank equipment is not available by the war date is excluded and listed, never repaired."
       ],
       "done_when": "Armor candidates carry a tank design id; production plans that design; re-recorded land acceptance; regressions (an armor template's soft attack changes when its tank design changes; equipment list includes the tank design) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
-      "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive priority 6 and Milestone B requirement; prerequisite for armored recommendations to be meaningful"
+      "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive priority 6 and Milestone B requirement; prerequisite for armored recommendations to be meaningful",
+      "project": "O02"
     },
     {
-      "id": "A031",
+      "id": "E002",
+      "title": "External claims register: StratemGames articles as testable hypotheses",
+      "project": "L01",
+      "track": "approximation (L01)",
+      "objective": "Create evidence/external_claims/stratemgames.json listing the concrete, testable claims in the relevant StratemGames HOI4 articles (division templates, stats tier list, combat, CAS, air combat, industry, supply, doctrines): URL, retrieval date, stated game version (or none), exact claim (paraphrased, no long quotes), assumptions, and classification (agrees with game files / external model / observed gameplay / community advice / unresolved discrepancy) where already checkable from the game files or certified tools; otherwise PENDING with the tool that could test it. Link each claim to its roadmap project. Do not copy article text beyond short phrases.",
+      "constraints": [
+        "Reuse the certified Land Combat Simulator, Designer Combat Adapter and division_eval through designer_bridge unmodified; expose, do not reimplement.",
+        "Output stays PLANNING_APPROXIMATION; every exposed input and default is tagged with its provenance; unsupported inputs are rejected with a clear error naming the limitation.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects and known failures.",
+        "Docs/data only; no mechanics change."
+      ],
+      "done_when": "Register committed with control-plane CI passing; every entry has URL, retrieval date and classification; at least the division-template, CAS and industry claims are included. Queue cursor advances by one.",
+      "owner_inserted": "owner directive 2026-12-11 (OWNER_DIRECTIVE_2026-12-11.md; PRODUCT_ROADMAP.json); inserted by the owner session"
+    },
+    {
+      "id": "A030",
       "track": "EXACTNESS",
-      "title": "Tri-state evaluation of UNRESOLVED coverage-matrix instances against observed flags, decisions, focuses and timed ideas (diagnostics)",
-      "objective": "A024 evaluates only RESOLVED_ACTIVE instances. For the 117 UNRESOLVED instances of the v2 coverage matrix, run the source_condition_tristate machinery against the pre-turn snapshot's observed country flags, decisions, completed focuses and timed ideas (the active_persistent_effects evidence) and report how many become TRUE or FALSE and, for each remaining UNKNOWN, the missing state. Commit the report and the count change; no instance's category in the matrix is rewritten.",
+      "title": "original_tag and country variables: bound their reach into factory-efficiency conditions (diagnostics)",
+      "objective": "country_state (original_tag not serialized) and variable_values (random array not representable) are v2-blocked. Over the v2 coverage matrix (A022), list every factory-efficiency contributor whose gating conditions or effects reference original_tag, tag tests that need it, or country variables (check_variable, var:, set_variable chains), with file/line. If none do, record both fields as bounded to no effect on the blocker; otherwise list the contributors and the observation each would need.",
       "required_semantics": [
         "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
         "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
         "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
-        "Only pre-turn observations are inputs; after-state endpoints are never used.",
-        "TRUE is applicability of the condition only; magnitude and stacking are not resolved and no ledger is emitted."
+        "The ENG target context is never promoted to an observed original_tag; variable values are never inferred."
       ],
-      "done_when": "Evaluation run, committed report with counts, regressions (one TRUE, one FALSE and one UNKNOWN UNRESOLVED instance re-derived by hand from source and snapshot) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
-      "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md (exactness share, section 13); active_persistent_effects v2-blocked field; extends A024"
+      "done_when": "Diagnostic, committed report and regressions (one referencing or non-referencing contributor re-derived by hand from source) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md (exactness share, section 13); seven v2-blocked root fields",
+      "project": "exact"
+    },
+    {
+      "id": "L01f",
+      "title": "Combined arms provisional: CAS and divisional anti-air in the land lab (directive scenario 7) and the CAS x2.5 check",
+      "project": "L04",
+      "track": "approximation (L04)",
+      "objective": "Expose the simulator's CAS/air-support inputs (cas_hp_damage_per_hour, cas_org_damage_per_hour, air_support, enemy_air_defense_penalty, enemy_cas_damage_reduction) through a provisional CAS block in land_lab that derives them from a wing of a given design and size and the target's divisional AA, reusing workspace/campaign cas_land.py where it applies. Independently check the relayed finding that the archived CAS model gives 2.5x less direct ground damage than StratemGames' worked example (https://stratemgames.space/en/hearts-of-iron-iv/clusters/everything-about-air/complete-air-guide/air-basics/how-does-close-air-support-work, retrieved date recorded) because of an extra 40% hit-probability factor: reproduce both calculations, locate the factor in source/defines, and record the verdict and alternatives as provisional/speculative per the evidence policy. Do not change certified mechanics to match the article. Commit scenario 7 with sensitivity over the alternatives.",
+      "constraints": [
+        "Reuse the certified Land Combat Simulator, Designer Combat Adapter and division_eval through designer_bridge unmodified; expose, do not reimplement.",
+        "Output stays PLANNING_APPROXIMATION; every exposed input and default is tagged with its provenance; unsupported inputs are rejected with a clear error naming the limitation.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects and known failures."
+      ],
+      "done_when": "Committed with approx-tools CI passing; the CAS check report names the factor and its source (or records it as unresolved in CAPTURE_BACKLOG.json); scenario 7 report shows losses with and without divisional AA under each CAS alternative. Queue cursor advances by one.",
+      "owner_inserted": "owner directive 2026-12-11 (OWNER_DIRECTIVE_2026-12-11.md; PRODUCT_ROADMAP.json); inserted by the owner session"
     },
     {
       "id": "M013",
@@ -2455,7 +2535,40 @@
         "If the cause is a mechanic the certified kernel does not model, record it as a limitation with the measured effect and leave the verdict FAIL."
       ],
       "done_when": "Diagnosis, fix or recorded limitation, re-recorded tank acceptance, regressions (the diagnosed effect reproduced on a constructed pair) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
-      "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive priority 7 (tank usefulness acceptance failures); R007 findings"
+      "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive priority 7 (tank usefulness acceptance failures); R007 findings",
+      "project": "O02"
+    },
+    {
+      "id": "A031",
+      "track": "EXACTNESS",
+      "title": "Tri-state evaluation of UNRESOLVED coverage-matrix instances against observed flags, decisions, focuses and timed ideas (diagnostics)",
+      "objective": "A024 evaluates only RESOLVED_ACTIVE instances. For the 117 UNRESOLVED instances of the v2 coverage matrix, run the source_condition_tristate machinery against the pre-turn snapshot's observed country flags, decisions, completed focuses and timed ideas (the active_persistent_effects evidence) and report how many become TRUE or FALSE and, for each remaining UNKNOWN, the missing state. Commit the report and the count change; no instance's category in the matrix is rewritten.",
+      "required_semantics": [
+        "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
+        "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
+        "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
+        "Only pre-turn observations are inputs; after-state endpoints are never used.",
+        "TRUE is applicability of the condition only; magnitude and stacking are not resolved and no ledger is emitted."
+      ],
+      "done_when": "Evaluation run, committed report with counts, regressions (one TRUE, one FALSE and one UNKNOWN UNRESOLVED instance re-derived by hand from source and snapshot) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md (exactness share, section 13); active_persistent_effects v2-blocked field; extends A024",
+      "project": "exact"
+    },
+    {
+      "id": "R013",
+      "track": "approximation (robustness)",
+      "title": "Generalization acceptance: per-stage outcomes over the sampled countries",
+      "objective": "generalization_smoke records all 32 sampled countries as UNRESOLVED_ONLY, which does not say whether the chain produced recommendations. Record per country and stage whether it produced a recommendation (with UNRESOLVED caveats) or no output, and why; fail the smoke when any stage errors or when the land design stage produces no combat-ranked recommendation for a country that has any land technologies; regenerate the committed results.",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+        "The sample remains source-derived; no tag is named, excluded or special-cased."
+      ],
+      "done_when": "Per-stage outcome fields, new failure rule, regenerated generalization_smoke_results.json, README update and regressions committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-05 (session_015GHZVzSDNYPa2urNur47a8), ROADMAP.md 'Robustness first'",
+      "project": "S04"
     },
     {
       "id": "M017",
@@ -2471,7 +2584,8 @@
         "Calibration evidence is labelled as calibration, never as validation; ranges come with their sources; no capture is requested."
       ],
       "done_when": "Sensitivity table (JSON and markdown), PROVISIONAL labels in the report, backlog entry where a change is found, regressions (range endpoints read from the committed calibration record) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
-      "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive sections 10-11 (non-blocking provisional mechanics and uncertainty propagation)"
+      "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive sections 10-11 (non-blocking provisional mechanics and uncertainty propagation)",
+      "project": "L05"
     },
     {
       "id": "A032",
@@ -2485,7 +2599,8 @@
         "The report is a summary of existing diagnostics; it resolves nothing itself and authorizes no execution."
       ],
       "done_when": "Aggregator update, regenerated report, the two wording updates and regression (report counts equal the inputs' counts) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
-      "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md (exactness share, section 13); PROJECT_STATE next_priority; consolidates A027-A031"
+      "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md (exactness share, section 13); PROJECT_STATE next_priority; consolidates A027-A031",
+      "project": "exact"
     },
     {
       "id": "M015",
@@ -2501,7 +2616,28 @@
         "A correct NO_CANDIDATE stays NO_CANDIDATE; nothing is repaired into legality."
       ],
       "done_when": "Cause recorded, fix or evidence, re-recorded ship acceptance, regression (the missing requirement re-derived from source) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
-      "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive priority 7 (naval usefulness acceptance); R009 findings"
+      "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive priority 7 (naval usefulness acceptance); R009 findings",
+      "project": "O04"
+    },
+    {
+      "id": "M008m",
+      "track": "approximation (milestone A)",
+      "title": "Milestone A: re-screen GER vs FRA support_3_to_5 and width_21_to_30 against the community baselines (the two segments M008l left NOT_RUN)",
+      "objective": "M008l re-screened ROM vs SOV/HUN (0 passers in every segment) but left GER vs FRA support_3_to_5 (34944 templates) and width_21_to_30 (32841) stale against the community baselines: about 45 CPU-minutes, too long for one run after the ROM screens. Run both with --shard (about 8 shards each, about 8-10 minutes per shard on one CPU, two in parallel), merge, and update tools/approx/README.md. Only the GER vs FRA segments are involved: they decide whether a wider or support-heavier GER vs FRA template passes every duel, not whether Milestone A is met (ROM vs SOV/HUN still has no passer, ENG vs GER already passes with the width 10-19 passers).",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Same bounds, seeds, runs, terrains and confirmation rule as milestone_a_bounds; unfinished shards stay NOT_RUN.",
+        "No advisor default, verdict file or gate changes."
+      ],
+      "done_when": "stale_against_committed_duels is empty or the remainder is recorded NOT_RUN with the reason; approx-tools CI passing; Milestone A stays NOT_MET unless every duel of every benchmark passes; cursor advances by exactly one.",
+      "worker_inserted": "follow-up to M008l 2026-12-12; AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07'",
+      "disposition": {
+        "status": "DEFERRED",
+        "reason": "Diminishing returns (directive 2026-12-11 §2, §11-12): seven M008 remedy measurements (M008g-M008l) did not change a Milestone A verdict; the limit is the combat model/objective/scenario definition, which L01 and O01 address. Evidence retained in tools/approx/milestone_a_*.",
+        "date": "2026-12-11",
+        "by": "owner directive 2026-12-11 (owner session)"
+      },
+      "project": "O01"
     },
     {
       "id": "X088",
@@ -2521,7 +2657,8 @@
         "reason": "Milestone B constraint (fuel); deferred until Milestone A is met",
         "date": "2026-12-07",
         "by": "owner directive 2026-12-07 (owner session)"
-      }
+      },
+      "project": "L07"
     },
     {
       "id": "X094",
@@ -2541,7 +2678,8 @@
         "reason": "Milestone B constraint (supply); deferred until Milestone A is met",
         "date": "2026-12-07",
         "by": "owner directive 2026-12-07 (owner session)"
-      }
+      },
+      "project": "L07"
     },
     {
       "id": "X089",
@@ -2562,7 +2700,8 @@
         "reason": "Milestone D (design upgrade timing); deferred",
         "date": "2026-12-07",
         "by": "owner directive 2026-12-07 (owner session)"
-      }
+      },
+      "project": "O06"
     },
     {
       "id": "X091",
@@ -2582,7 +2721,8 @@
         "reason": "Milestone D (research-order search); deferred",
         "date": "2026-12-07",
         "by": "owner directive 2026-12-07 (owner session)"
-      }
+      },
+      "project": "O07"
     },
     {
       "id": "X095",
@@ -2601,7 +2741,8 @@
         "reason": "Milestone C (convoys); deferred",
         "date": "2026-12-07",
         "by": "owner directive 2026-12-07 (owner session)"
-      }
+      },
+      "project": "L07"
     },
     {
       "id": "X096",
@@ -2620,7 +2761,8 @@
         "reason": "Milestone C (air regions); deferred",
         "date": "2026-12-07",
         "by": "owner directive 2026-12-07 (owner session)"
-      }
+      },
+      "project": "L02"
     },
     {
       "id": "X097",
@@ -2645,7 +2787,8 @@
         "reason": "Directive priority 9 regenerates the worked examples to show genuinely useful recommendations, and the owner placed X097 after the flagship integration fixes. Integration is incomplete: force_for_date.build_report still calls air_designs.build_report with the single-stat objective MISSIONS[m][2] (fighter: air_attack) and ship_designs.build_report with HULLS[h][2] (destroyer: torpedo_attack) (tools/approx/force_for_date.py lines 341-344 at 00c59a7), although both designers default to combat ranking (R004). Regenerating and drift-pinning the examples now would publish and pin the single-stat air and naval defaults (directive priorities 1-2), and they would have to be regenerated again. No queued task wires combat-ranked air and naval designs into force_for_date; the next top-up should queue it and re-activate X097 after it.",
         "date": "2026-12-08",
         "by": "planner (Opus) session_015GHZVzzt9LwabMo1DTj72H, alignment review"
-      }
+      },
+      "project": "S04"
     },
     {
       "id": "R011",
@@ -2667,7 +2810,8 @@
         "date": "2026-12-08",
         "by": "planner (Opus) session_015GHZVxAjdrqBJVoQo6qN1W",
         "superseded_by": "M006"
-      }
+      },
+      "project": "S04"
     },
     {
       "id": "M008",
@@ -2691,7 +2835,8 @@
         "date": "2026-12-09",
         "by": "planner (Opus) session_015GHZVyLouUWLax3RhvUEAD",
         "superseded_by": "M008b"
-      }
+      },
+      "project": "O01"
     },
     {
       "id": "A013",
@@ -2797,6 +2942,13 @@
       "by": "worker session_015GHZVyLGeu5TCCWbDiQ5xZ",
       "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' (Worker: follow-up task with recorded justification)",
       "summary": "M008j done (sharded GER vs FRA widths 21-30 screen, ROM vs HUN worst-cell); its results exposed that the bounds module never fought the community baselines, so follow-up M008k inserted at index 153. Nothing deleted, deferred or weakened. Cursor 152 -> 153 (M008k).",
+      "unnamed_tasks_kept": []
+    },
+    {
+      "date": "2026-12-11",
+      "by": "owner session",
+      "authority": "OWNER_DIRECTIVE_2026-12-11.md §12, §16",
+      "summary": "Inserted L01a-L01e (Land Combat Laboratory), L01f (L04 CAS/AA provisional + CAS x2.5 check), P001 (per-project readiness) and E002 (StratemGames claims register) near the cursor, interleaved with kept tasks; deferred M008m (diminishing returns); added a project field to every remaining task. Nothing deleted; cursor unchanged.",
       "unnamed_tasks_kept": []
     }
   ]

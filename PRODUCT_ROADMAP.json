@@ -1,0 +1,753 @@
+{
+  "schema": "product_roadmap.v1",
+  "authority": "OWNER_DIRECTIVE_2026-12-11.md",
+  "maintained_by": "planner (AUTOMATION_PROVIDER.md 'Owner directive 2026-12-11')",
+  "edition": "2026-12-11 owner session, audit against autonomous-dev f8ac9c53",
+  "status_labels": [
+    "NOT_STARTED",
+    "INFRASTRUCTURE_AVAILABLE",
+    "EXPERIMENTAL_STANDALONE",
+    "USABLE_STANDALONE",
+    "INDEPENDENTLY_VALIDATED",
+    "INTEGRATED_OPTIMIZATION"
+  ],
+  "status_note": "Status labels sit beside the existing trust labels (TRUSTED/EXPERIMENTAL) and PLANNING_APPROXIMATION; they track implementation and usefulness, not exactness. INDEPENDENTLY_VALIDATED requires model validation per directive §8.",
+  "immediate_priorities": [
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L06",
+    "O01",
+    "O02/O03/O04",
+    "F01",
+    "S04"
+  ],
+  "parallel": [
+    "S01 and game-data infrastructure where they support the deliverables",
+    "exact engine (A-tasks) when productive"
+  ],
+  "readiness_classes": [
+    "laboratory",
+    "model_validation",
+    "optimizer",
+    "integrated_planner"
+  ],
+  "fields_note": "Empty strings or lists mean not yet assessed; the planner fills them as work reaches the project. Later work stays at this level until dependencies are clear; the atomic queue holds only near-term tasks.",
+  "projects": [
+    {
+      "id": "L01",
+      "name": "Land Combat Laboratory",
+      "tier": "I",
+      "question": "Given two land forces and combat conditions I specify, who wins, how fast, and at what manpower, equipment and IC cost?",
+      "dependencies": [],
+      "reuse": [
+        "certified Land Combat Simulator v2.9 (designer_bridge 'combat_simulator'): SideModifiers (planning, entrenchment, starting org/strength, experience, commanders, country/other attack-defence, out_of_supply, air_support, CAS damage, night), Battle (attack directions, encirclement, daylight, tactics with doctrine unlocks, amphibious, forts, rivers, max_hours), mixed DivisionGroups per Army, HourRecord trajectories, expected and stochastic engines",
+        "certified Designer Combat Adapter ('combat_adapter')",
+        "division_eval (X016, Land Designer v0.14 legality and stats)",
+        "division_matchup (X026)",
+        "division_combat (R001)",
+        "manpower_check",
+        "tank_designs",
+        "stat_modifiers (X062/X063)",
+        "workspace/campaign cas_land.py, synchronized_cas_land.py"
+      ],
+      "status": "EXPERIMENTAL_STANDALONE",
+      "coverage": "division_matchup exposes only: one template per side (single homogeneous group), counts, terrain, river, fort level, attacker side, max hours, engine/runs/seed, assumed techs, DLC. Everything else is fixed at simulator defaults: tactics disabled, neutral SideModifiers, no trajectories in the report.",
+      "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
+      "gaps": [
+        "Most supported simulator inputs are not exposed (planning, entrenchment, starting org/strength, experience, commanders, CAS/air support, night, attack directions, encirclement, tactics).",
+        "No mixed division groups, no equal-IC or equal-manpower sizing modes, no scenario files, no batch or sensitivity runs.",
+        "Outputs lack an explicit victory/defeat/time-limit classification, org/strength trajectories, equipment losses and replacement IC.",
+        "Weather, supply-state effects and terrain-specific movement remain unsupported by the kernel: must be stated as limitations."
+      ],
+      "initial_deliverable": "land_lab: scenario-file-driven CLI exposing the certified simulator's supported inputs for both sides, mixed groups, equal-IC/manpower sizing, outcome classification, trajectories, losses and replacement IC, batch runs; directive §5 acceptance scenarios 1-5 committed as scenario files.",
+      "readiness_criteria": "Laboratory readiness: every directive §5 example scenario (1-7, CAS/AA provisional) runs from a committed scenario file and reports per its documented model; unsupported inputs are rejected with clear errors; limitations listed. Model validation is separate.",
+      "next_work": [
+        "L01a scenario format + exposed modifiers",
+        "L01b outcome/loss/trajectory reporting",
+        "L01c batch and sensitivity",
+        "L01d acceptance scenarios + lab readiness record"
+      ]
+    },
+    {
+      "id": "L02",
+      "name": "Air Combat Laboratory",
+      "tier": "I",
+      "question": "How do these aircraft designs and wings fare against each other in a mission, per aircraft and per IC, over a campaign?",
+      "dependencies": [],
+      "reuse": [
+        "certified Air Combat Simulator (designer_bridge)",
+        "air_matchup (X036)",
+        "air_designs",
+        "air_stat_check"
+      ],
+      "status": "EXPERIMENTAL_STANDALONE",
+      "coverage": "air_matchup: ranked designs vs enemy designs, plane counts, efficiency, detection, days, combats per day, assumed techs, DLC.",
+      "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
+      "gaps": [
+        "Arbitrary user-specified designs/wings via scenario files; equal-IC sizing; mission efficiency, range, airbases, fuel, weather, reinforcement as exposed inputs where the kernel supports them; IC-exchange and attrition reporting; batch."
+      ],
+      "initial_deliverable": "air_lab with scenario files and equal-IC comparisons over a multi-day campaign.",
+      "readiness_criteria": "As L01, for air.",
+      "next_work": [
+        "Audit kernel inputs vs air_matchup exposure (after L01 core)"
+      ]
+    },
+    {
+      "id": "L03",
+      "name": "Naval Combat Laboratory",
+      "tier": "I",
+      "question": "How does this fleet fare against that fleet under these conditions, and at what replacement cost?",
+      "dependencies": [],
+      "reuse": [
+        "certified Naval Combat Simulator (designer_bridge)",
+        "naval_matchup (X037)",
+        "ship_designs",
+        "ship_stat_check"
+      ],
+      "status": "EXPERIMENTAL_STANDALONE",
+      "coverage": "naval_matchup: fleets as {hull: count} with ranked designs; mirrors enemy by default.",
+      "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
+      "gaps": [
+        "Arbitrary ship designs and mixed fleets from scenario files; screening/positioning, weather, night, carrier aviation where supported; losses and replacement cost; batch."
+      ],
+      "initial_deliverable": "naval_lab with scenario files.",
+      "readiness_criteria": "As L01, for naval.",
+      "next_work": [
+        "Audit kernel inputs vs naval_matchup exposure"
+      ]
+    },
+    {
+      "id": "L04",
+      "name": "Combined Arms Laboratory",
+      "tier": "I",
+      "question": "What is CAS, divisional AA or air superiority worth in this land battle?",
+      "dependencies": [
+        "L01",
+        "L02"
+      ],
+      "reuse": [
+        "SideModifiers cas_hp/org_damage_per_hour, air_support, enemy_air_defense_penalty",
+        "workspace/campaign cas_land.py, synchronized_cas_land.py, cross_domain.py"
+      ],
+      "status": "INFRASTRUCTURE_AVAILABLE",
+      "coverage": "Kernel hooks for CAS damage and air support exist; no user-facing tool.",
+      "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
+      "gaps": [
+        "Provisional CAS model with alternatives; verify the external finding that the archived CAS model differs from a StratemGames worked example by x2.5 (extra 40% hit factor) before any change; certified mechanics are not changed to match an article."
+      ],
+      "initial_deliverable": "Land-lab option: CAS wing vs divisional AA, with sensitivity over the provisional CAS assumptions.",
+      "readiness_criteria": "Directive §5 scenario 7 runs with disclosed assumptions.",
+      "next_work": [
+        "L01f CAS/AA scenario (provisional)"
+      ]
+    },
+    {
+      "id": "L05",
+      "name": "Industrial Laboratory",
+      "tier": "I",
+      "question": "If I follow this construction and production policy, what factories, equipment and shortages do I get by date X?",
+      "dependencies": [],
+      "reuse": [
+        "construction_plan",
+        "construction_table",
+        "construction_check",
+        "production_plan",
+        "production_table",
+        "production_check",
+        "resources",
+        "resources_check",
+        "start_stockpile",
+        "exact engine date_turn_v089/v090, dated_production"
+      ],
+      "status": "EXPERIMENTAL_STANDALONE",
+      "coverage": "Construction and production simulations with checks against frozen evidence.",
+      "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
+      "gaps": [
+        "Construction-speed and production forecasts are contradicted by frozen evidence (README); policy comparison interface; uncertainty ranges; civ-to-mil switch evaluated against country-specific war horizons (external finding to verify)."
+      ],
+      "initial_deliverable": "Policy-comparison CLI over the existing simulations with uncertainty ranges.",
+      "readiness_criteria": "Forecasts within stated error against frozen evidence, or contradictions disclosed with ranges.",
+      "next_work": [
+        "M017 economic sensitivity",
+        "M010 production start at availability"
+      ]
+    },
+    {
+      "id": "L06",
+      "name": "Research Laboratory",
+      "tier": "I",
+      "question": "If I research in this order, when does each technology complete?",
+      "dependencies": [],
+      "reuse": [
+        "tech_index",
+        "tech_at_date",
+        "tech_path",
+        "design_techs",
+        "tech_check",
+        "opening_plan"
+      ],
+      "status": "EXPERIMENTAL_STANDALONE",
+      "coverage": "Research timing model and paths; speed contradicted by snapshot evidence.",
+      "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
+      "gaps": [
+        "Research-speed contradiction; ahead-of-time penalties and bonuses exposure; schedule-in, dates-out interface with uncertainty."
+      ],
+      "initial_deliverable": "Schedule-file CLI returning completion dates with ranges.",
+      "readiness_criteria": "As L05.",
+      "next_work": [
+        "(after L01 core)"
+      ]
+    },
+    {
+      "id": "L07",
+      "name": "Logistics Laboratory",
+      "tier": "I",
+      "question": "Can these forces be sustained here?",
+      "dependencies": [],
+      "reuse": [
+        "province_map",
+        "X088 fuel (deferred)",
+        "X094 supply (deferred)",
+        "X095 convoys (deferred)"
+      ],
+      "status": "INFRASTRUCTURE_AVAILABLE",
+      "coverage": "Province adjacency/terrain index only.",
+      "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
+      "gaps": [
+        "Supply, fuel, infrastructure, hubs, railways, trucks, convoys."
+      ],
+      "initial_deliverable": "Supply capacity vs fielded force along a border.",
+      "readiness_criteria": "Documented provisional model with sensitivity.",
+      "next_work": [
+        "Deferred tasks X088, X094, X095 map here"
+      ]
+    },
+    {
+      "id": "L08",
+      "name": "Political Laboratory",
+      "tier": "I",
+      "question": "What does this sequence of focuses, laws and decisions cost and give me, and when?",
+      "dependencies": [],
+      "reuse": [
+        "focus_index",
+        "focus_path",
+        "focus_branch",
+        "focus_rewards",
+        "focus_check",
+        "law_path",
+        "law_pp_check",
+        "decision_rewards",
+        "branch_compare"
+      ],
+      "status": "EXPERIMENTAL_STANDALONE",
+      "coverage": "Focus routes with day counts, rewards, law/PP route (PP gain contradicted by evidence).",
+      "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
+      "gaps": [
+        "PP gain contradiction; sequence-in, consequences-out interface."
+      ],
+      "initial_deliverable": "Sequence-file CLI.",
+      "readiness_criteria": "As L05.",
+      "next_work": []
+    },
+    {
+      "id": "O01",
+      "name": "Division Optimizer",
+      "tier": "II",
+      "question": "Which template best serves this explicit role (cheap frontage, holding, assault, breakthrough, mountain, ...)?",
+      "dependencies": [
+        "L01"
+      ],
+      "reuse": [
+        "division_designs",
+        "division_combat",
+        "land_force_design",
+        "milestone_a* measurement tools (M008b-M008l)"
+      ],
+      "status": "EXPERIMENTAL_STANDALONE",
+      "coverage": "Combat-ranked search; Milestone A benchmarks NOT_MET (narrow margins; community 15-width template is a strong baseline; 99-100% of equal-budget duels reach the time limit).",
+      "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
+      "gaps": [
+        "Must use the L01 evaluator (same scoring as the lab); role-specific objectives and Pareto output; no universal winner."
+      ],
+      "initial_deliverable": "Role-objective search on land_lab with Pareto output.",
+      "readiness_criteria": "Competitive with meaningful baselines per role, reproducible in the lab.",
+      "next_work": [
+        "(after L01 core)"
+      ]
+    },
+    {
+      "id": "O02",
+      "name": "Tank Optimizer",
+      "tier": "II",
+      "question": "Which tank design is best inside the armoured division I would field?",
+      "dependencies": [
+        "L01",
+        "O01"
+      ],
+      "reuse": [
+        "tank_designs",
+        "R005 combat ranking",
+        "M011 (queued)"
+      ],
+      "status": "EXPERIMENTAL_STANDALONE",
+      "coverage": "Tanks ranked by combat but not inserted into division candidates; tank acceptance FAIL.",
+      "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
+      "gaps": [
+        "Tank designs inside armoured templates (M011); published armoured template width/equipment discrepancies to treat explicitly."
+      ],
+      "initial_deliverable": "Tank designs evaluated inside fixed armoured templates in land_lab.",
+      "readiness_criteria": "As O01.",
+      "next_work": [
+        "M011",
+        "M013"
+      ]
+    },
+    {
+      "id": "O03",
+      "name": "Aircraft Optimizer",
+      "tier": "II",
+      "question": "Best aircraft design for this mission and conditions?",
+      "dependencies": [
+        "L02"
+      ],
+      "reuse": [
+        "air_designs --objective combat (M007)"
+      ],
+      "status": "EXPERIMENTAL_STANDALONE",
+      "coverage": "Combat-ranked; acceptance UNRESOLVED.",
+      "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
+      "gaps": [
+        "Use L02 evaluator; mission context."
+      ],
+      "initial_deliverable": "",
+      "readiness_criteria": "As O01.",
+      "next_work": []
+    },
+    {
+      "id": "O04",
+      "name": "Ship Optimizer",
+      "tier": "II",
+      "question": "Best ship design in its fleet context?",
+      "dependencies": [
+        "L03"
+      ],
+      "reuse": [
+        "ship_designs --objective combat (M007)"
+      ],
+      "status": "EXPERIMENTAL_STANDALONE",
+      "coverage": "Combat-ranked; light cruiser NO_CANDIDATE for ROM/GER 1939 (M015).",
+      "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
+      "gaps": [
+        "Fleet context; M015."
+      ],
+      "initial_deliverable": "",
+      "readiness_criteria": "As O01.",
+      "next_work": [
+        "M015"
+      ]
+    },
+    {
+      "id": "O05",
+      "name": "Construction Optimizer",
+      "tier": "II",
+      "question": "Best construction schedule for this objective and horizon?",
+      "dependencies": [
+        "L05"
+      ],
+      "reuse": [
+        "construction_plan",
+        "opening_plan",
+        "strategy_search"
+      ],
+      "status": "EXPERIMENTAL_STANDALONE",
+      "coverage": "",
+      "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
+      "gaps": [
+        "Built on contradicted forecasts."
+      ],
+      "initial_deliverable": "",
+      "readiness_criteria": "",
+      "next_work": []
+    },
+    {
+      "id": "O06",
+      "name": "Production Optimizer",
+      "tier": "II",
+      "question": "How should I allocate factories, upgrades and switches?",
+      "dependencies": [
+        "L05"
+      ],
+      "reuse": [
+        "production_plan (fieldable objective, M002)",
+        "force_for_date"
+      ],
+      "status": "EXPERIMENTAL_STANDALONE",
+      "coverage": "",
+      "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
+      "gaps": [
+        "M010 availability start; X089 upgrade timeline (deferred)."
+      ],
+      "initial_deliverable": "",
+      "readiness_criteria": "",
+      "next_work": [
+        "M010"
+      ]
+    },
+    {
+      "id": "O07",
+      "name": "Research Optimizer",
+      "tier": "II",
+      "question": "Best research order for this objective?",
+      "dependencies": [
+        "L06"
+      ],
+      "reuse": [
+        "tech_path",
+        "design_techs",
+        "X091 (deferred)"
+      ],
+      "status": "INFRASTRUCTURE_AVAILABLE",
+      "coverage": "",
+      "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
+      "gaps": [],
+      "initial_deliverable": "",
+      "readiness_criteria": "",
+      "next_work": []
+    },
+    {
+      "id": "O08",
+      "name": "Political Optimizer",
+      "tier": "II",
+      "question": "Best focus/law sequence for this objective?",
+      "dependencies": [
+        "L08"
+      ],
+      "reuse": [
+        "focus_path",
+        "branch_compare",
+        "strategy_search"
+      ],
+      "status": "INFRASTRUCTURE_AVAILABLE",
+      "coverage": "",
+      "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
+      "gaps": [],
+      "initial_deliverable": "",
+      "readiness_criteria": "",
+      "next_work": []
+    },
+    {
+      "id": "O09",
+      "name": "Logistics Optimizer",
+      "tier": "II",
+      "question": "Best logistics investment for force sustainability?",
+      "dependencies": [
+        "L07"
+      ],
+      "reuse": [],
+      "status": "NOT_STARTED",
+      "coverage": "",
+      "validation": "none",
+      "gaps": [],
+      "initial_deliverable": "",
+      "readiness_criteria": "",
+      "next_work": []
+    },
+    {
+      "id": "F01",
+      "name": "Army Composition Optimizer",
+      "tier": "III",
+      "question": "What mix of infantry, mobile and armoured formations should I field under common constraints?",
+      "dependencies": [
+        "O01",
+        "O02",
+        "O06"
+      ],
+      "reuse": [
+        "land_force_design",
+        "force_for_date land stage"
+      ],
+      "status": "EXPERIMENTAL_STANDALONE",
+      "coverage": "",
+      "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
+      "gaps": [
+        "Mobile/armour acceptance passes only with the naive template (M012b)."
+      ],
+      "initial_deliverable": "",
+      "readiness_criteria": "",
+      "next_work": []
+    },
+    {
+      "id": "F02",
+      "name": "Air Force Composition Optimizer",
+      "tier": "III",
+      "question": "",
+      "dependencies": [
+        "O03",
+        "O06"
+      ],
+      "reuse": [
+        "force_for_date air stage"
+      ],
+      "status": "INFRASTRUCTURE_AVAILABLE",
+      "coverage": "",
+      "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
+      "gaps": [],
+      "initial_deliverable": "",
+      "readiness_criteria": "",
+      "next_work": []
+    },
+    {
+      "id": "F03",
+      "name": "Fleet Composition Optimizer",
+      "tier": "III",
+      "question": "",
+      "dependencies": [
+        "O04",
+        "O06"
+      ],
+      "reuse": [
+        "force_for_date naval stage"
+      ],
+      "status": "INFRASTRUCTURE_AVAILABLE",
+      "coverage": "",
+      "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
+      "gaps": [],
+      "initial_deliverable": "",
+      "readiness_criteria": "",
+      "next_work": []
+    },
+    {
+      "id": "F04",
+      "name": "Combined Military Force Optimizer",
+      "tier": "III",
+      "question": "",
+      "dependencies": [
+        "F01",
+        "F02",
+        "F03",
+        "L04",
+        "L07"
+      ],
+      "reuse": [
+        "force_for_date"
+      ],
+      "status": "INFRASTRUCTURE_AVAILABLE",
+      "coverage": "",
+      "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
+      "gaps": [],
+      "initial_deliverable": "",
+      "readiness_criteria": "",
+      "next_work": []
+    },
+    {
+      "id": "S01",
+      "name": "Country and Save Inspector",
+      "tier": "IV",
+      "question": "What is this country's actual state at this save or start date?",
+      "dependencies": [],
+      "reuse": [
+        "country_start",
+        "country_start_check",
+        "save_summary",
+        "start_oob",
+        "start_stockpile",
+        "plan_progress",
+        "workspace binary_save_import"
+      ],
+      "status": "EXPERIMENTAL_STANDALONE",
+      "coverage": "",
+      "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
+      "gaps": [],
+      "initial_deliverable": "",
+      "readiness_criteria": "",
+      "next_work": []
+    },
+    {
+      "id": "S02",
+      "name": "Enemy Intelligence Model",
+      "tier": "IV",
+      "question": "What will the enemy field, distinguishing observed, historical, AI-predicted and hypothetical-optimized?",
+      "dependencies": [],
+      "reuse": [
+        "enemy_force (M009/M009b)",
+        "enemy_oob_check (R014)",
+        "AI-file templates (X066/X067)"
+      ],
+      "status": "EXPERIMENTAL_STANDALONE",
+      "coverage": "",
+      "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
+      "gaps": [],
+      "initial_deliverable": "",
+      "readiness_criteria": "",
+      "next_work": []
+    },
+    {
+      "id": "S03",
+      "name": "Theater Analysis Laboratory",
+      "tier": "IV",
+      "question": "",
+      "dependencies": [],
+      "reuse": [
+        "province_map",
+        "border terrain (X075)",
+        "war_triggers",
+        "conflict_dates"
+      ],
+      "status": "INFRASTRUCTURE_AVAILABLE",
+      "coverage": "",
+      "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
+      "gaps": [],
+      "initial_deliverable": "",
+      "readiness_criteria": "",
+      "next_work": []
+    },
+    {
+      "id": "S04",
+      "name": "War Preparation Optimizer",
+      "tier": "IV",
+      "question": "Given country, enemies, objective and war date, what should I research, build, design, produce and field?",
+      "dependencies": [
+        "F04",
+        "O05",
+        "O06",
+        "O07",
+        "O08",
+        "O09",
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "reuse": [
+        "force_for_date (flagship advisor)",
+        "milestone_a benchmarks",
+        "readiness.json"
+      ],
+      "status": "EXPERIMENTAL_STANDALONE",
+      "coverage": "Integrated advisor; Milestone A benchmarks NOT_MET; 8-country benchmark suite retained as its long-term test.",
+      "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
+      "gaps": [],
+      "initial_deliverable": "",
+      "readiness_criteria": "Integrated planner readiness (directive §8).",
+      "next_work": []
+    },
+    {
+      "id": "S05",
+      "name": "Operational Campaign Simulator",
+      "tier": "IV",
+      "question": "",
+      "dependencies": [
+        "L01",
+        "S03"
+      ],
+      "reuse": [
+        "workspace/campaign orchestrator"
+      ],
+      "status": "INFRASTRUCTURE_AVAILABLE",
+      "coverage": "",
+      "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
+      "gaps": [],
+      "initial_deliverable": "",
+      "readiness_criteria": "",
+      "next_work": []
+    },
+    {
+      "id": "S06",
+      "name": "Operational Campaign Optimizer",
+      "tier": "IV",
+      "question": "",
+      "dependencies": [
+        "S05"
+      ],
+      "reuse": [],
+      "status": "NOT_STARTED",
+      "coverage": "",
+      "validation": "none",
+      "gaps": [],
+      "initial_deliverable": "",
+      "readiness_criteria": "",
+      "next_work": []
+    },
+    {
+      "id": "C01",
+      "name": "Strategic Branch Comparator",
+      "tier": "V",
+      "question": "",
+      "dependencies": [
+        "S04"
+      ],
+      "reuse": [
+        "branch_compare",
+        "strategy_search"
+      ],
+      "status": "EXPERIMENTAL_STANDALONE",
+      "coverage": "",
+      "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
+      "gaps": [],
+      "initial_deliverable": "",
+      "readiness_criteria": "",
+      "next_work": []
+    },
+    {
+      "id": "C02",
+      "name": "Multi-War Campaign Optimizer",
+      "tier": "V",
+      "question": "",
+      "dependencies": [
+        "S04",
+        "S06"
+      ],
+      "reuse": [
+        "campaign_plan",
+        "coalition (X071)"
+      ],
+      "status": "EXPERIMENTAL_STANDALONE",
+      "coverage": "",
+      "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
+      "gaps": [],
+      "initial_deliverable": "",
+      "readiness_criteria": "",
+      "next_work": []
+    },
+    {
+      "id": "C03",
+      "name": "Grand Strategy Optimizer",
+      "tier": "V",
+      "question": "",
+      "dependencies": [
+        "C01",
+        "C02"
+      ],
+      "reuse": [],
+      "status": "NOT_STARTED",
+      "coverage": "",
+      "validation": "none",
+      "gaps": [],
+      "initial_deliverable": "",
+      "readiness_criteria": "",
+      "next_work": []
+    },
+    {
+      "id": "C04",
+      "name": "Adaptive Playalong Advisor",
+      "tier": "V",
+      "question": "",
+      "dependencies": [
+        "S01",
+        "S04"
+      ],
+      "reuse": [
+        "plan_progress (X072)"
+      ],
+      "status": "INFRASTRUCTURE_AVAILABLE",
+      "coverage": "",
+      "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
+      "gaps": [],
+      "initial_deliverable": "",
+      "readiness_criteria": "",
+      "next_work": []
+    }
+  ]
+}

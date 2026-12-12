@@ -13,6 +13,10 @@ Examples of valid end-user questions include:
 
 The system is not complete merely because it works on the current ENG evidence root. Current ENG evidence is a development/validation root, not the product boundary.
 
+## Independently useful tools along the way (owner directive 2026-12-11)
+
+The north star is reached through a hierarchy of independently useful tools (`PRODUCT_ROADMAP.json`): combat, industrial, research, logistics and political laboratories that answer "what happens if I do this?", then optimizers built on those same evaluators, then integrated force, war-preparation and campaign optimizers. Each completed project must give the player practical value on its own; a useful evaluator is a product even before its optimizer works.
+
 ## Required product properties
 
 The mature system should be able to:
