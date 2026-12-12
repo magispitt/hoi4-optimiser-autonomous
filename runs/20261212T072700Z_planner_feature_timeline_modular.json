@@ -1,0 +1,67 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-12T07:10:30Z",
+ "run_finished_at": "2026-12-12T07:27:00Z",
+ "starting_commit": "3a78779d2cc40d94c5cd98f6eff75637570c7f2c",
+ "precommit_head": "3a78779d2cc40d94c5cd98f6eff75637570c7f2c",
+ "topic": "Planner option (b): FEATURE_TIMELINE.md updated (stale since 2026-12-07, cursor 112 -> 156) and reorganised by modular project per the owner directive 2026-12-11",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "FEATURE_TIMELINE.md",
+  "runs/20261212T072700Z_planner_feature_timeline_modular.json"
+ ],
+ "tests": [
+  {
+   "name": "starting-head CI",
+   "status": "PASS",
+   "environment": "GitHub Actions",
+   "details": "Exact SHA 3a78779: HOI4 repository validation run 48941976391 success; HOI4 approximation tools run 48941976393 success (completed 07:21:07Z after this run started; waited for it before any project commit, as the 2026-12-07 planner did)."
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "CONTROL_PLANE_OK"
+  },
+  {
+   "name": "timeline integrity (scripted)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "First-estimate cells of every pre-existing row copied unchanged from 3a78779; rows added now carry first estimates labelled as set now; actuals for the 44 tasks A018..L01a generated from exact-SHA workflow-run lookups (gh api actions/runs?head_sha=...), naming the first SHA with every triggered workflow successful where a task SHA failed or was cancelled; current estimates only for the 21 active queued tasks."
+  },
+  {
+   "name": "receipt JSON Schema validation against RUN_RECEIPT_SCHEMA.json",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "3a78779d2cc40d94c5cd98f6eff75637570c7f2c",
+  "status": "PASS",
+  "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/48941976393",
+  "details": "Repository validation 48941976391 success; approximation tools 48941976393 success."
+ },
+ "evidence_used": [
+  "OWNER_DIRECTIVE_2026-12-11.md §11, §15; AUTOMATION_PROVIDER.md 'Owner directive 2026-12-11' (planner reporting: FEATURE_TIMELINE.md counts as out of date until organised by modular project) and the 2026-12-07 order of precedence",
+  "AUTONOMOUS_ATOMIC_QUEUE.json at 3a78779: cursor 156 (E001), 188 tasks, A013 last; no pending_owner_reprioritization or owner_reorder_request; 31 non-refill entries from the cursor to A013 (21 active, 8 DEFERRED, 2 SUPERSEDED)",
+  "HUMAN_ACTION_REQUEST.json: only HAR-2026-11-30-X014-LAND-GOLDENS, CLOSED_UNRECOVERABLE; cursor not blocked",
+  "PRODUCT_ROADMAP.json (edition 2026-12-11) status labels and initial deliverables; tools/approx/readiness.json (Milestone A NOT_MET); PROJECT_STATE.json primary blocker unchanged",
+  "automation-telemetry START/END records 2026-12-07T15:11Z..2026-12-12T07:10Z (56 worker starts, 55 PROGRESS_COMMITTED, 1 NO_SAFE_PROGRESS)",
+  "git log autonomous-dev bef7756..3a78779 and exact-SHA workflow runs for each commit",
+  "runs/20261212T041136Z_L01a_land_lab_scenarios.json (L01a capability and limitations)",
+  "Issue #1 comments from owner account 96706608: newest is 7493968714 (2026-12-07); no comment newer than those already dispositioned by earlier planner runs"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Worker executes E001 (cursor 156) at 2026-12-12 08:05Z. Top-up due when fewer than 24 entries remain before A013 (31 now; about 8 more tasks, ESTIMATE 2026-12-13). That top-up should add the immediate-priority projects that have no queued work: L02 Air Combat Laboratory and L03 Naval Combat Laboratory (scenario files over air_matchup/naval_matchup, exposing existing certified-simulator inputs first), L06 Research Laboratory, the L05 policy-comparison CLI, and the O01 role-objective search once L01b-L01d land. PROJECT_HEALTH_REPORT.md (edition 2026-12-07, not organised by project) is due at the next planner run with no queue action.",
+ "notes": "Precedence: no pending_owner_reprioritization (a0) or owner_reorder_request (a0b); tasks[156]=E001 not blocked (a1) and not a refill task (a). Alignment review (a3) of the next ten (E001, L01b, A027, P001, L01c, A028, L01d, M010, M016, L01e): no change. The owner session placed them under the 2026-12-11 directive yesterday (3691dab): L01b-L01e are the directive's first deliverable, E001 and M016 are tasks the directive asks to preserve, P001 implements its separate readiness records, M010 removes a known production-timing defect, and A027/A028 are productive exactness diagnostics; none duplicates another or continues a stalled optimization (M008m already DEFERRED). A027 (remainder report) and A032 (remainder report v2) are a deliberate before/after pair, not duplicates. Top-up (a2) not due: 31 entries from the cursor to A013, counting DEFERRED/SUPERSEDED entries as earlier planner receipts did. (b) applies: FEATURE_TIMELINE.md was last updated at bef7756 (2026-12-07, cursor 112) and was not organised by modular project. Changes: header; new 'Modular projects' section (status labels copied from PRODUCT_ROADMAP.json, not upgraded by the planner; first estimates set now only where queued work exists; L02, L03, L06, O01 and the L05 initial deliverable have no queued work and so no estimate); a throughput bullet (44 tasks + 16 CI repairs in 56 slots, 0.79 tasks/slot; central assumption kept at about 7/day because approximation-tools CI of about 45-55 min outlasts a worker run); queue rows A018..L01a with actuals, queued rows with project and current estimates, DEFERRED/SUPERSEDED rows without estimates; a note in the Milestones A-E section; change-log entry. No milestone, v0.90 row or project status label changed. PRODUCT_ROADMAP.json not edited (option (b) is docs-only for the timeline). capacity_stop_reason=planner_single_commit; substantive_stages=1; project_commits=1; ci_cycles=0.",
+ "automation_execution": {
+  "automation_id": "trig_01WSGzeErnP3qAhNzpWovbt7",
+  "run_id": "session_015GHZW19SbM7NKXwy4AWLuJ",
+  "scheduled_for": "2026-12-12T07:00:00Z",
+  "started_at": "2026-12-12T07:10:30Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-12/session_015GHZW19SbM7NKXwy4AWLuJ.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-12/session_015GHZW19SbM7NKXwy4AWLuJ.end.json"
+ }
+}
