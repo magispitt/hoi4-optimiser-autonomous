@@ -1,0 +1,91 @@
+{
+ "schema": "land_lab_batch/1",
+ "name": "Q6: tank designs inside identical armoured divisions",
+ "description": "Same template, four medium tank designs; equal division count (4) and equal equipment IC with the defender.",
+ "base": "ger_armour_attacks_fra_1941",
+ "grid": {
+  "sides.mine.groups.0.tank_designs": [
+   [
+    {
+     "name": "medium howitzer",
+     "chassis": "medium_tank_chassis_1",
+     "role": "armor",
+     "modules": {
+      "turret_type_slot": "tank_medium_three_man_tank_turret",
+      "suspension_type_slot": "tank_bogie_suspension",
+      "armor_type_slot": "tank_cast_armor",
+      "engine_type_slot": "tank_diesel_engine",
+      "special_type_slot_1": "empty",
+      "special_type_slot_2": "empty",
+      "special_type_slot_3": "empty",
+      "special_type_slot_4": "empty",
+      "main_armament_slot": "tank_medium_howitzer"
+     }
+    }
+   ],
+   [
+    {
+     "name": "medium cannon",
+     "chassis": "medium_tank_chassis_1",
+     "role": "armor",
+     "modules": {
+      "turret_type_slot": "tank_medium_three_man_tank_turret",
+      "suspension_type_slot": "tank_bogie_suspension",
+      "armor_type_slot": "tank_cast_armor",
+      "engine_type_slot": "tank_diesel_engine",
+      "special_type_slot_1": "empty",
+      "special_type_slot_2": "empty",
+      "special_type_slot_3": "empty",
+      "special_type_slot_4": "empty",
+      "main_armament_slot": "tank_medium_cannon"
+     }
+    }
+   ],
+   [
+    {
+     "name": "medium cannon II",
+     "chassis": "medium_tank_chassis_1",
+     "role": "armor",
+     "modules": {
+      "turret_type_slot": "tank_medium_three_man_tank_turret",
+      "suspension_type_slot": "tank_bogie_suspension",
+      "armor_type_slot": "tank_cast_armor",
+      "engine_type_slot": "tank_diesel_engine",
+      "special_type_slot_1": "empty",
+      "special_type_slot_2": "empty",
+      "special_type_slot_3": "empty",
+      "special_type_slot_4": "empty",
+      "main_armament_slot": "tank_medium_cannon_2"
+     }
+    }
+   ],
+   [
+    {
+     "name": "howitzer, welded armour",
+     "chassis": "medium_tank_chassis_1",
+     "role": "armor",
+     "modules": {
+      "turret_type_slot": "tank_medium_three_man_tank_turret",
+      "suspension_type_slot": "tank_bogie_suspension",
+      "armor_type_slot": "tank_welded_armor",
+      "engine_type_slot": "tank_diesel_engine",
+      "special_type_slot_1": "empty",
+      "special_type_slot_2": "empty",
+      "special_type_slot_3": "empty",
+      "special_type_slot_4": "empty",
+      "main_armament_slot": "tank_medium_howitzer"
+     }
+    }
+   ]
+  ],
+  "sizing": [
+   {
+    "mode": "explicit"
+   },
+   {
+    "mode": "equal_ic",
+    "reference_side": "enemy"
+   }
+  ]
+ }
+}

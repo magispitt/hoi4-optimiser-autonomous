@@ -1,0 +1,89 @@
+{
+ "schema": "land_lab_scenario/1",
+ "name": "GER armour attacks FRA infantry, one tank design",
+ "description": "4 GER armoured divisions (4 medium armour + 6 motorized, engineer, support artillery) against 6 French 9/1 (engineer, artillery) with entrenchment 5, 1941.6.1, plains. The tank design is the only thing meant to change between runs. Chassis and gun technologies are user assumptions.",
+ "date": "1941.6.1",
+ "dlc": [
+  "No Step Back"
+ ],
+ "sides": {
+  "mine": {
+   "tag": "GER",
+   "assume_technologies": [
+    "gwtank_chassis",
+    "basic_medium_tank_chassis",
+    "antitank1",
+    "antitank3",
+    "artillery1",
+    "armor_tech_1"
+   ],
+   "groups": [
+    {
+     "template": {
+      "name": "community 20w armour",
+      "line": {
+       "medium_armor": 4,
+       "motorized": 6
+      },
+      "support": [
+       "engineer",
+       "artillery"
+      ]
+     },
+     "tank_designs": [
+      {
+       "name": "medium howitzer",
+       "chassis": "medium_tank_chassis_1",
+       "role": "armor",
+       "modules": {
+        "turret_type_slot": "tank_medium_three_man_tank_turret",
+        "suspension_type_slot": "tank_bogie_suspension",
+        "armor_type_slot": "tank_cast_armor",
+        "engine_type_slot": "tank_diesel_engine",
+        "special_type_slot_1": "empty",
+        "special_type_slot_2": "empty",
+        "special_type_slot_3": "empty",
+        "special_type_slot_4": "empty",
+        "main_armament_slot": "tank_medium_howitzer"
+       }
+      }
+     ],
+     "quantity": 4
+    }
+   ]
+  },
+  "enemy": {
+   "tag": "FRA",
+   "modifiers": {
+    "entrenchment": 5
+   },
+   "groups": [
+    {
+     "template": {
+      "name": "9/1 engineer+artillery",
+      "line": {
+       "infantry": 9,
+       "artillery_brigade": 1
+      },
+      "support": [
+       "engineer",
+       "artillery"
+      ]
+     },
+     "quantity": 6
+    }
+   ]
+  }
+ },
+ "battle": {
+  "terrain": "plains",
+  "attacker": "mine",
+  "attack_directions": 3,
+  "max_hours": 720
+ },
+ "engine": {
+  "engine": "stochastic",
+  "runs": 60,
+  "seed": 1
+ }
+}

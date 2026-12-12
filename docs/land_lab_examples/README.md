@@ -1,4 +1,4 @@
-# Land Combat Laboratory: directive example scenarios 1-5 (L01d)
+# Land Combat Laboratory: directive example scenarios 1-6 (L01d, L01e)
 
 PLANNING_APPROXIMATION, not exactness evidence. Each report is the unedited output of one batch file in
 `tools/approx/land_batches/`; run it again with
@@ -13,7 +13,33 @@ PLANNING_APPROXIMATION, not exactness evidence. Each report is the unedited outp
 | 4. More defender entrenchment | `directive_4_entrenchment` | ROM attacks SOV, entrenchment 0, 5, 10, 20 | The attack fails sooner and trades worse: 10/0 IC exchange 0.297, 0.258, 0.232, 0.184. |
 | 5. Attacking divisions needed against 6 defenders | `directive_5_divisions_needed` | GER attacks FRA (entrenchment 5, plains), 1, 3 or 5 attack directions, at least half the battles won | From 1 direction: not reached with up to 48. From 3: 7/2 needs 21, 9/1 needs 20, 10/0 not reached. From 5: 13, 13 and 16. |
 
-Question 6 (tank designs) is task L01e and question 7 (anti-air against CAS) is task L01f; neither is answered here.
+Question 7 (anti-air against CAS) is task L01f and is not answered here.
+
+## Question 6: tank designs inside identical armoured divisions (`directive_6_tank_designs`)
+
+GER attacks 6 French 9/1 (engineer, artillery; entrenchment 5) on plains from 3 directions, 1941.6.1. The armoured
+template is the community 20-width one (4 medium armour, 6 motorized, engineer and support artillery companies). All
+four designs share chassis (`medium_tank_chassis_1`), turret, suspension and engine; only the gun or the armour
+changes. Chassis and gun technologies are typed into the scenario as assumptions, not derived from a schedule.
+
+| Design | Soft / hard attack | Piercing | Armour | IC per tank | P(win), 4 divisions | IC lost, 4 divisions | IC exchange |
+|---|---|---|---|---|---|---|---|
+| medium howitzer | 35 / 1 | 20 | 39 | 13.2 | 1.000 | 782.5 | 0.378 |
+| medium cannon | 20 / 15 | 60 | 39 | 12.0 | 0.750 | 1228.1 | 0.236 |
+| medium cannon II | 32 / 20 | 90 | 39 | 13.2 | 1.000 | 815.5 | 0.363 |
+| howitzer, welded armour | 35 / 1 | 20 | 39 | 11.0 | 1.000 | 691.8 | 0.427 |
+
+Against this infantry defender the low-velocity howitzer and the second medium cannon both win every run, and the
+welded-armour howitzer (the same combat stats here with slightly more breakthrough and defence, and cheaper per tank)
+loses the least IC. The first medium cannon trades soft attack for piercing that an infantry
+defender does not need. A defender with tanks or anti-tank guns could reverse that order; it was not tested. Sized
+to the defender's equipment IC (about 4,200) only one armoured division can be fielded (3,200-3,640 IC each), and it
+loses every run with every design: at equal IC this template does not beat six entrenched infantry divisions here.
+
+Modelled templates against the community ones: the 20-width template is modelled with the same battalion and company
+counts, and its width is 20 as published. Under the pinned 1.19.2 files the community `community_tank_36w` and
+`community_tank_spart_36w` templates are 38 wide, not the published 36 (19 battalions of width 2);
+`community_tank_mix_36w` is 36. The pages state no tank design, so the designs here are this project's, not theirs.
 
 ## Assumptions
 

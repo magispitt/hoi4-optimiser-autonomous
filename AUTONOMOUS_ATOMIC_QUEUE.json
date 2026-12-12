@@ -4,7 +4,7 @@
   "branch": "autonomous-dev",
   "milestone": "v0.90",
   "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
-  "cursor": 165,
+  "cursor": 166,
   "queue_rules": {
     "one_task_per_scheduled_invocation": false,
     "max_task_commits_per_invocation": 3,
@@ -2463,6 +2463,7 @@
     {
       "id": "M011",
       "track": "approximation (milestone A/B: directive priority 6)",
+      "planner_note": "L01e (2026-12-12): land_lab now inserts tank designs into count templates (land_lab.designed_profiles / designed_template; reuse them). division_eval's by-date rule fills a tank sub-unit with the bare chassis (no armament) when the technology set unlocks a modular chassis (verified for medium_armor with basic_medium_tank_chassis); land_lab now rejects that, but division_eval and its other callers are unchanged. Check armour candidates for this.",
       "title": "Tank designs inside armored division candidates",
       "objective": "R006 records that mobile and armor template pools are identical until tank designs are inserted into armor templates, and the directive requires tank designs to be incorporated into candidate armored divisions rather than evaluated as disconnected equipment. In land_force_design, build armor-role candidates whose tank battalions use the combat-ranked tank designs (top few per class, bounded and printed) so the tank's stats enter the division's combat evaluation, cost and production; force_for_date's production then plans the chosen tank design. Re-record land acceptance and report the effect on the GER/ENG armor verdicts.",
       "required_semantics": [

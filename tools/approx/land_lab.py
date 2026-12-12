@@ -15,6 +15,11 @@ Never exactness evidence.
 L01b: reports also classify outcomes (with 95% intervals for stochastic runs), split losses by side, group and
 equipment type with their replacement IC, and give hourly organisation/strength trajectories.
 
+L01e: a group may name ``tank_designs`` (user designs or ``tank_designs`` output). The certified tank designer
+checks each one for legality with the side's technologies and DLCs and calculates its stats; they replace the
+by-date equipment of the sub-units that need that tank archetype (count templates only). A design that cannot be
+fielded, or that no sub-unit of the template uses, fails closed with its cause.
+
 L01c: ``--batch`` runs a scenario list or a parameter grid and a one-input sensitivity report
 (``land_lab_batch.py``).
 
@@ -160,6 +165,121 @@ def validate_scenario(sc):
         if "reference_side" in sizing and sizing["reference_side"] not in SIDES:
             raise LandLabError(f"sizing.reference_side must be one of {SIDES}")
     return sc
+
+
+DESIGN_KEYS = ("schema_version", "name", "chassis", "role", "modules", "upgrades")
+TANK_NOTE = ("certified tank designer v0.14: legality with the side's technologies and DLCs, equipment stats and "
+             "resources; reliability and fuel are reported as stats only and have no effect on the battle")
+
+
+def _design_ref(ref, base_dir, where):
+    """(design object, source text) from an inline design, a design file or ``tank_designs`` JSON output
+    (``path`` = its first listed design, ``path#2`` = its second)."""
+    source = "inline design"
+    if isinstance(ref, str):
+        path, _, rank = ref.partition("#")
+        local = base_dir / path
+        p = local if local.is_file() else Path(path)
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise LandLabError(f"{where}: cannot read design file {path!r}: {exc}") from exc
+        source = ref
+        if isinstance(data, dict) and "designs" in data:
+            listed = data["designs"]
+            n = 1 if not rank else int(rank) if rank.isdigit() else 0
+            if not isinstance(listed, list) or not 1 <= n <= len(listed):
+                raise LandLabError(f"{where}: {ref!r} has no listed design number {rank or 1}")
+            data = listed[n - 1].get("design")
+        elif rank:
+            raise LandLabError(f"{where}: {ref!r}: '#{rank}' applies only to tank_designs output")
+        ref = data
+    if not isinstance(ref, dict):
+        raise LandLabError(f"{where}: a tank design is a JSON object or a path to one")
+    unknown = sorted(set(ref) - set(DESIGN_KEYS))
+    if unknown or "chassis" not in ref:
+        raise LandLabError(f"{where}: a tank design needs 'chassis' and uses only {list(DESIGN_KEYS)}"
+                           + (f"; unknown {unknown}" if unknown else ""))
+    return ref, source
+
+
+def _tank_design(mod, data, where):
+    modules, upgrades = data.get("modules", {}), data.get("upgrades", {})
+    try:
+        if isinstance(modules, list):
+            modules = {m["slot"]: m["module"] for m in modules}
+        if isinstance(upgrades, list):
+            upgrades = {u["upgrade"]: u["level"] for u in upgrades}
+        return mod.TankDesign.from_mapping(data["chassis"], modules, upgrades, role=data.get("role", "armor"),
+                                           name=data.get("name"))
+    except (KeyError, TypeError, ValueError, AttributeError) as exc:
+        raise LandLabError(f"{where}: not a tank design: {type(exc).__name__}: {exc}") from exc
+
+
+def designed_profiles(refs, technologies, dlcs, land, cache, base_dir, where):
+    """({equipment archetype: EquipmentProfile}, [design report rows]) from the certified tank designer."""
+    mod, _, full = land
+    if not isinstance(refs, list):
+        raise LandLabError(f"{where} must be a list of tank designs")
+    calc = cache.get("tank_calculator", ["land"], lambda: mod.TankStatCalculator.from_compiled(full))
+    ctx = mod.TankDesignContext.from_dict({"game_version": "1.19.2", "country_tag": None,
+                                           "enabled_dlcs": list(dlcs), "technologies": sorted(technologies)})
+    profiles, rows = {}, []
+    for i, ref in enumerate(refs):
+        at = f"{where}[{i}]"
+        data, source = _design_ref(ref, base_dir, at)
+        design = _tank_design(mod, data, at)
+        label = design.name or design.design_id
+        try:
+            result = calc.calculate(design, ctx)
+        except mod.TankStatCalculationError as exc:
+            legality = exc.args[1] if len(exc.args) > 1 else getattr(exc, "legality", None)
+            issues = legality.to_dict().get("issues", []) if legality is not None else []
+            causes = "; ".join(f"{x['code']}: {x['message']}" for x in issues if x.get("severity") == "error")
+            raise LandLabError(f"{at}: design {label!r} cannot be fielded with this side's technologies and DLCs "
+                               f"{list(dlcs)}: {causes or exc}") from exc
+        except (KeyError, ValueError) as exc:
+            raise LandLabError(f"{at}: design {label!r} is not known to the tank designer: {exc}") from exc
+        profile = mod.EquipmentProfile.from_tank_result(result)
+        if profile.archetype_id in profiles:
+            raise LandLabError(f"{at}: two designs for {profile.archetype_id}; give one per tank archetype")
+        profiles[profile.archetype_id] = profile
+        rows.append({"name": label, "source": source, "design_id": result.design_id,
+                     "archetype": profile.archetype_id, "design": design.to_dict(),
+                     "stats": dict(profile.stats), "resources": dict(profile.resources)})
+    return profiles, rows
+
+
+def designed_template(tpl, profiles, techs, land, cache, where):
+    """A count template with the designed equipment, as the designer's full DivisionTemplate JSON."""
+    mod, _, full = land
+    if not isinstance(tpl, dict) or "regiments" in tpl:
+        raise LandLabError(f"{where}: tank_designs applies to count templates; a full DivisionTemplate already "
+                           "carries its equipment")
+    bcat, rules, _, _ = de.designer_objects(mod, full)
+    built, resolutions, unresolved, _, _ = de.build_count_template(mod, (bcat, rules, full), tpl,
+                                                                   sorted(set(techs)), profiles)
+    unused = sorted(set(profiles) - {r["requirement"] for r in resolutions})
+    if unused:
+        raise LandLabError(f"{where}: no sub-unit of template {dm.tpl_name(tpl)!r} uses a design of {unused}")
+    bare = bare_chassis({"equipment_resolution": [r for r in resolutions if r["requirement"] not in profiles]},
+                        land, cache)
+    if bare:
+        raise LandLabError(f"{where}: template {dm.tpl_name(tpl)!r} also needs a tank design for {bare}")
+    if built is None:
+        raise LandLabError(f"{where}: template {dm.tpl_name(tpl)!r} still lacks equipment: "
+                           + "; ".join(str(u["value"]) for u in unresolved))
+    return built.to_dict()
+
+
+def bare_chassis(ev, land, cache):
+    """Modular tank chassis the by-date equipment rule put into a count template (empty when none)."""
+    resolutions = ev["equipment_resolution"]
+    if not isinstance(resolutions, list):
+        return []  # full DivisionTemplate: the user's own equipment
+    mod, _, full = land
+    chassis = cache.get("tank_chassis", ["land"], lambda: frozenset(mod.TankCatalog.from_compiled(full).chassis))
+    return sorted({r["equipment"]["value"] for r in resolutions if r["equipment"]["value"] in chassis})
 
 
 def example_names():
@@ -387,11 +507,25 @@ def build_report(zf, scenario, base_dir=HERE, combat=None, land=None, zip_path=N
             if isinstance(tpl, str):
                 local = base_dir / tpl
                 tpl = de.load_template_arg(str(local) if local.is_file() else tpl)
+            designs = []
+            name = dm.tpl_name(tpl)
+            if "tank_designs" in g:
+                where = f"sides.{side}.groups[{i}]"
+                profiles, designs = designed_profiles(g["tank_designs"], techs + assumed, dlcs, land, cache,
+                                                      base_dir, f"{where}.tank_designs")
+                if profiles:
+                    tpl = designed_template(tpl, profiles, techs + assumed, land, cache, where)
+                    tpl["name"] = name
             ev = cache.get("templates", [tpl, sorted(set(techs + assumed)), list(dlcs), context],
                            lambda: de.evaluate(tpl, techs + assumed, dlcs, context, land, raw=True))
+            bare = bare_chassis(ev, land, cache)
+            if bare:
+                raise LandLabError(f"sides.{side}.groups[{i}]: template {name!r} needs a tank design for {bare}: "
+                                   "without one the by-date rule would field a bare chassis with no armament; give "
+                                   "tank_designs")
             label = f"{side} {tr['tag']} group {i} ({dm.tpl_name(tpl)})"
             spec, stats = dm.adapt_side(adapter, sim, ev, label)
-            groups.append({"label": label, "template_name": dm.tpl_name(tpl), "stats": stats, "spec": spec,
+            groups.append({"label": label, "template_name": name, "stats": stats, "spec": spec, "designs": designs,
                            "quantity": g["quantity"], "unresolved": ev["unresolved"],
                            "equipment": ev["designer_raw"]["stat_result"]["equipment_requirements"]})
         groups_by_side[side] = groups
@@ -475,7 +609,9 @@ def build_report(zf, scenario, base_dir=HERE, combat=None, land=None, zip_path=N
             groups=[{"template": g["template_name"], "quantity": g["quantity"],
                      "division_stats": tagged(g["spec"].to_dict()["division_stats"], "SOURCE_DERIVED",
                                               "certified designer through the certified adapter"),
-                     "unresolved": g["unresolved"]} for g in groups_by_side[side]])
+                     "unresolved": g["unresolved"],
+                     **({"tank_designs": tagged(g["designs"], "SOURCE_DERIVED", TANK_NOTE)} if g["designs"] else {})}
+                    for g in groups_by_side[side]])
     setup = {k: getattr(battle, k) for k in
              ("terrain", "river", "fort_level", "attack_directions", "defender_encircled", "daylight_fraction",
               "daylight_start_hour", "max_hours", "targeting")}
@@ -512,6 +648,10 @@ def render_text(rep):
         s, t = rep["sides"][side], rep["sizing"]["value"]["totals"][side]
         mix = " + ".join(f"{g['quantity']} x {g['template']}" for g in s["groups"])
         changed = {k: v["value"] for k, v in s["modifiers"]["value"].items() if v["source"] == "user"}
+        for g in s["groups"]:
+            for d in g.get("tank_designs", {}).get("value", []):
+                L.append(f"  {side} {g['template']} tank design {d['name']}: "
+                         + ", ".join(f"{k} {d['stats'].get(k, 0.0):.6g}" for k in DESIGN_STATS))
         L.append(f"  {side} {s['tag']} ({s['role']}): {mix}; IC {round(t['equipment_ic'], 1)}, manpower "
                  f"{round(t['manpower'])}, width {round(t['combat_width'], 1)}; modifiers {changed or 'defaults'}")
     r = rep["results"]["value"]
@@ -531,6 +671,10 @@ def render_text(rep):
     return "\n".join(L)
 
 
+DESIGN_STATS = ("build_cost_ic", "soft_attack", "hard_attack", "ap_attack", "armor_value", "breakthrough",
+                "defense", "maximum_speed", "reliability")
+
+
 def render_markdown(rep):
     """Human-readable summary; every number is read from the JSON report."""
     b = rep["battle"]["value"]
@@ -542,6 +686,13 @@ def render_markdown(rep):
         s = rep["sides"][side]
         L.append(f"| {side} | {s['tag']} | {s['role']} | "
                  + " + ".join(f"{g['quantity']} x {g['template']}" for g in s["groups"]) + " |")
+    fielded = [(side, g) for side in SIDES for g in rep["sides"][side]["groups"] if "tank_designs" in g]
+    if fielded:
+        L += ["", "## Tank designs", "", "| Side | Template | Design | " + " | ".join(DESIGN_STATS) + " |",
+              "|---|---|---|" + "---|" * len(DESIGN_STATS)]
+        L += [f"| {side} | {g['template']} | {d['name']} | "
+              + " | ".join(f"{d['stats'].get(k, 0.0):.6g}" for k in DESIGN_STATS) + " |"
+              for side, g in fielded for d in g["tank_designs"]["value"]]
     L += ["", "## Outcomes", ""]
     oc = rep["outcomes"]["value"]
     if "expected" in oc:

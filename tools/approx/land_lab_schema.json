@@ -23,6 +23,7 @@
  },
  "group": {
   "template": {"required": true, "unit": "bundled example name, JSON file path (relative to the scenario file) or inline template object"},
+  "tank_designs": {"unit": "list of tank designs", "default": [], "description": "one per tank archetype; each an inline design {name, chassis, role (default armor), modules {slot: module}, upgrades}, or a JSON file path (a design, or tank_designs output: path = its first design, path#2 = its second). Count templates only; needs dlc No Step Back and the technologies that unlock chassis and modules; an illegal or unused design is rejected"},
   "quantity": {"required": true, "unit": "divisions (integer >= 1); with equal_ic/equal_manpower sizing of this side it is only the mix ratio"}
  },
  "modifiers": {

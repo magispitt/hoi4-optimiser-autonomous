@@ -1,4 +1,4 @@
-"""Acceptance of the Land Combat Laboratory on directive scenarios 1-5 (L01d, PLANNING_APPROXIMATION).
+"""Acceptance of the Land Combat Laboratory on directive scenarios 1-5 (L01d; scenario 6 in test_land_lab_tank_designs.py, PLANNING_APPROXIMATION).
 
 The laboratory passes when each scenario runs from its file and is evaluated and reported as documented; no design
 is required to win.
@@ -14,7 +14,7 @@ from tools.approx.clausewitz import open_pinned
 
 REPORTS = ll.HERE.parents[1] / "docs" / "land_lab_examples"
 ROWS = {"directive_1_equal_ic": 5, "directive_2_terrain_and_role": 30, "directive_3_extra_artillery": 5,
-        "directive_4_entrenchment": 8, "directive_5_divisions_needed": 9}
+        "directive_4_entrenchment": 8, "directive_5_divisions_needed": 9, "directive_6_tank_designs": 8}
 
 
 @pytest.fixture(scope="module")

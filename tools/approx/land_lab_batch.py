@@ -116,7 +116,9 @@ def short_names(keys):
 
 def _label(name, value):
     if isinstance(value, dict):
-        value = value.get("name") or json.dumps(value, sort_keys=True)
+        value = value.get("name") or value.get("mode") or json.dumps(value, sort_keys=True)
+    elif isinstance(value, list) and value and all(isinstance(v, dict) and v.get("name") for v in value):
+        value = "+".join(v["name"] for v in value)
     elif isinstance(value, str) and value.endswith(".json"):
         value = Path(value).name
     return f"{name}={value}"

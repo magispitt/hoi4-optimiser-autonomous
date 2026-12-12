@@ -1,0 +1,57 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-12T20:05:30Z",
+ "run_finished_at": "2026-12-12T20:14:00Z",
+ "starting_commit": "7bbb62eeb94ab356b355ea2776f73e92aa881487",
+ "precommit_head": "7bbb62eeb94ab356b355ea2776f73e92aa881487",
+ "topic": "L01e Land Combat Laboratory 5: tank designs inside identical armoured divisions (directive scenario 6)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "docs/land_lab_examples/README.md",
+  "tools/approx/README.md",
+  "tools/approx/land_lab.py",
+  "tools/approx/land_lab_batch.py",
+  "tools/approx/land_lab_schema.json",
+  "tools/approx/readiness.json",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_land_lab_directive_examples.py",
+  "docs/land_lab_examples/directive_6_tank_designs.md",
+  "tools/approx/land_batches/directive_6_tank_designs.json",
+  "tools/approx/land_scenarios/ger_armour_attacks_fra_1941.json",
+  "tools/approx/tests/test_land_lab_tank_designs.py",
+  "runs/20261212T201400Z_L01e_land_lab_tank_designs.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_land_lab_tank_designs, test_land_lab, test_land_lab_batch, test_land_lab_directive_examples, test_project_readiness, test_front_door, test_ci_workflow: 178 passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "remaining approximation-tools test files (run by CI)",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "7bbb62eeb94ab356b355ea2776f73e92aa881487",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools both success at 7bbb62e (closes M016's pending CI)."
+ },
+ "evidence_used": [
+  "certified Land Designer v0.14 tank legality and stat calculator through designer_bridge (unmodified)",
+  "certified Land Combat Simulator v2.9 and Designer Combat Adapter v1.0 through land_lab (unmodified)",
+  "community_templates.json tank templates and pinned sub-unit combat widths"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Confirm exact-SHA CI, then tasks[166] A029.",
+ "notes": "project: L01 (feeds O02). user can now: put their own tank designs (inline, file, or tank_designs output) into armoured templates in the lab and compare combat results, losses and replacement IC. example command: python -m tools.approx.land_lab --batch directive_6_tank_designs --jobs 2 . evidence: docs/land_lab_examples/directive_6_tank_designs.md (60 runs, seed 1): 4 divisions against 6 entrenched French 9/1, P(win) 1.000 howitzer, 0.750 medium cannon, 1.000 medium cannon II, 1.000 welded howitzer; replacement IC lost 782.5, 1228.1, 815.5, 691.8; at equal IC one armoured division loses with every design. M011 is not done: only the minimal insertion needed here (reusing build_count_template profiles) was added. defect removed in the lab: a tank sub-unit without a design was silently given a bare chassis with no gun; it is now rejected. known failure: division_eval itself still does this for its other callers (recorded on M011). published widths: community_tank_36w and community_tank_spart_36w are 38 wide under the pinned files, not 36. limitations: reliability and fuel do not affect battles; no air, anti-air, weather or movement; one enemy type (infantry) tested; designer goldens unverified; 0/1 probabilities from 60 runs. effects on dependents: O02 and M011 can reuse the insertion; O01 unaffected. flagship advisor and benchmark results unchanged; Milestone A stays NOT_MET."
+}
