@@ -8,10 +8,11 @@
 * ``dlc_sets``      the DLC set each design stage declares; ``single_declared_set`` is False when stages disagree
   (each design tool keeps its own default, which is a recorded divergence, not a hidden one);
 * ``equipment_availability``  each production line's equipment against the date its unlocking technology is held
-  (``design_techs.unlock_index`` + the schedule's ``per_technology``). ``production_plan`` starts every line on the
-  start date (its recorded simplification), so a line whose unlock date is later than the start is reported as
-  ``PRODUCED_BEFORE_AVAILABILITY`` with the first date the schedule gives (an upper bound where a lower/upper pair
-  exists); equipment with no unlocking technology in the pinned files is ``NO_UNLOCKING_TECHNOLOGY``;
+  (``design_techs.unlock_index`` + the schedule's ``per_technology``; upper bound where a lower/upper pair exists).
+  Since M010 ``force_for_date`` starts a line no earlier than that date (``line_start`` on the row):
+  ``STARTS_WHEN_AVAILABLE`` or ``NOT_PRODUCED_BEFORE_WAR_DATE``. A line that starts before the date (or a report
+  without ``line_start`` whose unlock date is later than the plan start) is ``PRODUCED_BEFORE_AVAILABILITY``;
+  equipment with no unlocking technology in the pinned files is ``NO_UNLOCKING_TECHNOLOGY``;
 * ``stockpile_and_oob``  how often start stockpiles / start order of battle enter the production result: the plain
   report counts them zero times (``production.unresolved`` says so); a ``field`` section must satisfy
   ``units_available == produced_units + stockpile_units`` per archetype (``check_field``).
@@ -37,8 +38,8 @@ def tech_sets(report) -> dict:
     their own ``assumed_technologies``. Each stage's schedule part must equal the war-date schedule and every stage must
     carry the same user assertions."""
     schedule = set(_val(report["technologies"]["technologies"]))
-    asserted = {"land": set(_val(report["land"]["technologies"]["user_asserted"]))}
-    used = {"land": set(_val(report["land"]["technologies"]["assumed"])) - asserted["land"]}
+    asserted = {"land": set(_val(report["land"]["technologies"]["user_asserted"]) or [])}
+    used = {"land": set(_val(report["land"]["technologies"]["assumed"]) or []) - asserted["land"]}
     for kind in ("air", "navy"):
         for m, a in report.get(kind, {}).items():
             asserted[f"{kind}:{m}"] = set(_val(a.get("assumed_technologies")) or [])
@@ -146,17 +147,26 @@ def equipment_availability(zf, report) -> dict:
     for ln in report["production"]["lines"]:
         eq = ln["equipment"]
         techs = [u["technology"] for u in unlock.get(eq, [])]
-        dates = sorted(d for d in (_available_on(per, t, start) for t in techs) if d is not None)
-        if not techs:
-            status, first = "NO_UNLOCKING_TECHNOLOGY", None
-        elif not dates:
-            status, first = "UNLOCK_TECHNOLOGY_NOT_HELD_ON_WAR_DATE", None
+        asserted = set(_val(report.get("land", {}).get("technologies", {}).get("user_asserted")) or [])
+        dates = sorted((d for d in (start if t in asserted else _available_on(per, t, start) for t in techs)
+                        if d is not None), key=date_to_day)
+        # M010: rows with a ``line_start`` start when available; older reports start every line on the plan start
+        begins = ln["line_start"]["value"] if "line_start" in ln else start
+        owned = ln.get("available_from", {}).get("note") == "already in the start stockpile"
+        if owned:
+            dates = [start]
+        first = dates[0] if dates else None
+        units = _val(ln["units"])
+        if "line_start" in ln and begins is None:  # never started: nothing may have been produced
+            status = "PRODUCED_BEFORE_AVAILABILITY" if units else "NOT_PRODUCED_BEFORE_WAR_DATE"
+        elif first is None:
+            status = "UNLOCK_TECHNOLOGY_NOT_HELD_ON_WAR_DATE" if techs else "NO_UNLOCKING_TECHNOLOGY"
+        elif date_to_day(begins) < date_to_day(first):
+            status = "PRODUCED_BEFORE_AVAILABILITY"
         else:
-            first = min(dates, key=date_to_day)
-            status = "AVAILABLE_AT_START" if date_to_day(first) <= date_to_day(start) else "PRODUCED_BEFORE_AVAILABILITY"
+            status = "AVAILABLE_AT_START" if date_to_day(first) <= date_to_day(start) else "STARTS_WHEN_AVAILABLE"
         rows.append({"equipment": eq, "kind": ln["kind"], "unlocking_technologies": techs,
-                     "first_available": first, "line_start": start, "status": status,
-                     "units": _val(ln["units"])})
+                     "first_available": first, "line_start": begins, "status": status, "units": units})
     bad = [r["equipment"] for r in rows if r["status"] in ("PRODUCED_BEFORE_AVAILABILITY",
                                                            "UNLOCK_TECHNOLOGY_NOT_HELD_ON_WAR_DATE")]
     return {"lines": rows, "violations": bad, "all_available_at_line_start": not bad}

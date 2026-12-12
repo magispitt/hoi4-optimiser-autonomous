@@ -1,0 +1,61 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-12T16:05:44Z",
+ "run_finished_at": "2026-12-12T16:45:00Z",
+ "starting_commit": "2dd0d55ff39922ccbb1448a7cc133390fc8495f7",
+ "precommit_head": "2dd0d55ff39922ccbb1448a7cc133390fc8495f7",
+ "topic": "M010 production lines start at the equipment's availability date",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "tools/approx/README.md",
+  "tools/approx/force_for_date.py",
+  "tools/approx/pipeline_propagation.py",
+  "tools/approx/production_plan.py",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_equipment_availability.py",
+  "runs/20261212T164500Z_M010_equipment_availability_start.json"
+ ],
+ "tests": [
+  {
+   "name": "test_equipment_availability.py + test_pipeline_propagation.py: 14 passed (before the save-start fix below, which they do not exercise)",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "test_field_force, test_law_path, test_production_land, test_production_modifiers, test_production_plan, test_production_plan_search, test_resource_trade, test_training: all passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "test_save_lines.py: 7 passed, 1 failed (KeyError on the save stockpile in the new code); after the fix that one test passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "test_fieldable_objective.py and test_force_for_date.py: stopped by the 900 s local timeout (4 and 3 tests passed, no failures seen); remaining tests and all other approximation-tool test files left to CI",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "2dd0d55ff39922ccbb1448a7cc133390fc8495f7",
+  "status": "PASS",
+  "details": "HOI4 repository validation success at the starting HEAD; approximation tools not triggered by that queue-only commit (success at 5dd9e5d)."
+ },
+ "evidence_used": [
+  "unlock technologies from common/technologies in the pinned game files (design_techs.unlock_index)",
+  "tech_at_date research schedule, upper-bound completion dates (APPROXIMATED)",
+  "start_stockpile / save stockpile for equipment already owned"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Confirm exact-SHA CI (approximation tools takes about 55 minutes), then tasks[164] M016. Highest-value follow-up for the planner: offer the earlier variant of a late design (e.g. artillery_equipment_1 until artillery_equipment_2 is researched) as a production candidate.",
+ "notes": "project: O06 (also S04). user-facing capability: force_for_date no longer counts equipment produced before it is researched; each line shows available_from / line_start and the report shows waiting, moved and idle factory-days. example command: python -m tools.approx.force_for_date --tag ROM --war-date 1939.9.1 --research-targets artillery1 improved_infantry_weapons --division-objective soft_attack_per_ic --tank-roles light --top 1 --tank-limit 5 --division-limit 20 --air-limit 10 --ship-limit 5 --max-hulls 1. evidence: ROM 1939.9.1 with those targets and the bounds in tests/test_equipment_availability.py: artillery_equipment_2 line starts 1938.6.9; fielded divisions 10, against 15 when every line starts in 1936 (measured by substituting an always-available schedule); the late line's units (1391) are recomputed by hand in the regression. choice: waiting factories move pro rata to lines that have started, and stay idle if none has, at the line cap, or under a user share cap. Milestone A numbers unchanged: every equipment in the four recorded benchmark results (ROM, ENG, GER, ROM) is unlocked by a start technology (checked with line_availability); benchmark runs were not re-executed. also fixed: pipeline_propagation.audit raised TypeError on a report with no user-asserted technology. regression expectations changed: none. limitations: the standalone production_plan CLI has no research schedule and still starts every line on the start date; earlier variants of a late design are not produced, so such plans understate the fieldable force; equipment no technology unlocks and not in the stockpile (e.g. convoy_1) is UNRESOLVED and produces nothing; --resources shortfalls are computed from shares without availability. effects on dependents: O06, S04 and campaign_plan/branch_compare inherit the change through force_for_date. known failures: Milestone A stays NOT_MET."
+}

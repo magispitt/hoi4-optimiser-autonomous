@@ -398,6 +398,20 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                     targets=list(targets), assume=list(design_assume), enemy=enemy,
                     start_dlcs=start_dlcs_of(dlcs), **stage_dlcs(dlcs, "navy")))
         # 6. production
+        # M010: a line produces nothing before its equipment's date on the design stages' research schedule
+        owned = []
+        if save_start is not None:
+            from tools.approx import save_lines
+            from tools.approx.designer_bridge import load_compiled
+            from tools.approx.production_table import equipment_rows
+            owned = list(save_lines.map_stockpile(save_start["equipment_stockpile"]["value"],
+                                                  {r["id"]: r for r in equipment_rows(load_compiled()[0])})[0])
+        else:
+            from tools.approx import start_stockpile as ss
+            if ss.enabled():
+                owned = list(ss.cached_report(zf, tag, start_dlcs_of(dlcs))["by_type"])
+        avail = pp.line_availability(zf, sec["technologies"]["per_technology"],
+                                     start if save_start is None else save_start["date"], design_assume, owned)
         extra = []
         if allocation is not None:
             search, alloc = None, allocation
@@ -424,7 +438,8 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
         if objective_scored:  # X082: score each switch candidate by the X043 objective of its production plan
             def _score(pl):
                 r = pp.build_report(zf, tag, war_date, None, pl, None, None, search, rewards=effects,
-                                    law_changes=law_changes, save_start=save_start, slot_cap=slot_cap)
+                                    law_changes=law_changes, save_start=save_start, slot_cap=slot_cap,
+                                    availability=avail)
                 try:
                     return r["search"]["value"]["pools"]["military"]["best"]["objective"]
                 except KeyError as exc:
@@ -443,7 +458,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
             sec["construction"]["switch_optimisation"] = switch
         sec["production"] = pp.build_report(zf, tag, war_date, alloc, p["construction_policy"], None, None, search,
                                               rewards=effects, law_changes=law_changes, save_start=save_start,
-                                              slot_cap=slot_cap)
+                                              slot_cap=slot_cap, availability=avail)
         if resources is not None:  # X055: apply to the chosen allocation, then to the construction stage
             if save_start is not None:
                 raise ForceForDateError("--resources cannot be combined with --save")
@@ -451,7 +466,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
             searched = sec["production"].get("search")
             sec["production"] = pp.build_report(zf, tag, war_date, chosen if alloc is None else alloc,
                                                 p["construction_policy"], rewards=effects, law_changes=law_changes,
-                                                resources=resources, slot_cap=slot_cap)
+                                                resources=resources, slot_cap=slot_cap, availability=avail)
             if searched is not None:
                 sec["production"]["search"] = searched
                 sec["production"]["resources"]["unresolved"].append(
@@ -476,7 +491,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
             def _prod_at(date):
                 return pp.build_report(zf, tag, date, chosen_t, p["construction_policy"], None, None, None,
                                        rewards=effects, law_changes=law_changes, resources=res_arg,
-                                       save_start=save_start, slot_cap=slot_cap)
+                                       save_start=save_start, slot_cap=slot_cap, availability=avail)
             try:
                 field_now = pp.field_force(zf, tag, sec["production"], training_template)
                 sec["training"] = trn.build(zf, training_template, war_date, start, field_now,
@@ -684,6 +699,9 @@ def summarise(sec):
                             for h, r in sec["navy"].items()},
            "production_lines": [{"equipment": ln["equipment"], "share": ln["share"]["value"],
                                  "units": ln["units"]["value"],
+                                 **({"line_start": ln["line_start"]["value"]}
+                                    if "line_start" in ln and ln["line_start"]["value"] != sec["production"]["start"]
+                                    else {}),
                                  **({"line": ln["line"]} if "line" in ln else {})}
                                 for ln in sec["production"]["lines"]]}
     return out
@@ -754,7 +772,17 @@ def _lines(rep):
     L.append(("Production by the war date", f"candidates: {_short(rep['production']['candidates']['value'])}"))
     for ln in s["production_lines"]:
         how = f"carried {ln['line']}" if "line" in ln else f"share {ln['share']}"
-        L.append(("Production by the war date", f"{ln['equipment']}: {how}, units {ln['units']} [APPROXIMATED]"))
+        late = ("" if "line_start" not in ln else
+                f", line starts {ln['line_start']}" if ln["line_start"] else
+                ", not available before the war date: nothing produced")
+        L.append(("Production by the war date",
+                  f"{ln['equipment']}: {how}, units {ln['units']} [APPROXIMATED]{late}"))
+    waits = rep["production"].get("equipment_availability")
+    if waits and waits["waiting_factory_days"]["value"]:
+        L.append(("Production by the war date",
+                  f"waiting for equipment: {waits['waiting_factory_days']['value']} factory-days, "
+                  f"{waits['reassigned_factory_days']['value']} moved to started lines, "
+                  f"{waits['idle_factory_days']['value']} idle [APPROXIMATED]"))
     for d in rep.get("design_availability", {}).get("designs", []):
         a = d["available_from"]
         L.append(("Design availability", f"{d['kind']} {d['group']} {d['id']}: from {a['value']} [{a['status']}]; "

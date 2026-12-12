@@ -82,7 +82,8 @@ SIMPLIFICATIONS = [
     "Production modifiers (X033): " + MODIFIER_RULE,
     "Factories are divided continuously (fractional factories) per allocation share; each line takes at most "
     "NProduction.MAX_MIL_FACTORIES_PER_LINE; the excess is reported as unassigned.",
-    "Every line starts on the start date at the start efficiency; existing start-of-game lines, stockpiles and "
+    "Every line starts on the start date (with an equipment availability schedule, force_for_date M010, not before "
+    "that date) at the start efficiency; existing start-of-game lines, stockpiles and "
     "history production are ignored.",
     "A factory added to a line enters at the start efficiency and the line efficiency becomes the "
     "factory-weighted average (single efficiency value per line).",
@@ -151,7 +152,7 @@ def efficiency_rate(gain, balance):
 
 
 def simulate_lines(factories_by_day, allocation, costs, *, speed, start_eff, cap_eff, rate, line_cap,
-                   changes=None, initial=None):
+                   changes=None, initial=None, first_day=None, reassign=True):
     """Pure daily line simulation.
 
     ``factories_by_day``: list of military-factory counts, one per produced day.
@@ -160,6 +161,10 @@ def simulate_lines(factories_by_day, allocation, costs, *, speed, start_eff, cap
     day on (law changes, X053); a lowered cap also lowers line efficiencies above it.
     ``initial``: optional {equipment id: (factories, efficiency)} already on a line before the first day (X056);
     an efficiency above the cap is kept and does not grow.
+    ``first_day``: optional {equipment id: first day index the line may hold factories, None = never} (M010,
+    equipment availability). A line holds none before that day; its share goes pro rata to the lines that have
+    started (``reassign``, up to the line cap), else stays idle. Each line then also reports
+    ``waiting_factory_days`` (its own share not yet usable) and ``reassigned_in_factory_days``.
     Returns per-line results and the daily unassigned factories maximum.
     """
     if not 0 < start_eff <= cap_eff:
@@ -168,16 +173,31 @@ def simulate_lines(factories_by_day, allocation, costs, *, speed, start_eff, cap
     for eid, (n, eff) in (initial or {}).items():
         lines[eid].update(factories=n, eff=eff)
     max_unassigned = 0.0
+    waiting, moved = {eid: 0.0 for eid in allocation}, {eid: 0.0 for eid in allocation}
+    started = dict.fromkeys(allocation, True)
     for index, f in enumerate(factories_by_day):
         if changes and index in changes:
             ch = changes[index]
             speed, start_eff, cap_eff, rate = ch["speed"], ch["start_eff"], ch["cap_eff"], ch["rate"]
             for ln in lines.values():
                 ln["eff"] = min(ln["eff"], cap_eff) if ln["factories"] > 0 else start_eff
-        assigned_total = 0.0
+        assigned_total, spare, open_share = 0.0, 0.0, 0.0
+        if first_day is not None:
+            for eid, share in allocation.items():
+                first = first_day.get(eid, 0)
+                started[eid] = first is not None and index >= first
+                if started[eid]:
+                    open_share += share
+                else:
+                    waiting[eid] += min(share * f, line_cap)
+                    spare += share
         for eid, share in allocation.items():
             ln = lines[eid]
-            target = min(share * f, line_cap)
+            target = min(share * f, line_cap) if started[eid] else 0.0
+            if reassign and spare and started[eid] and open_share > 0:
+                extra = min((share + spare * share / open_share) * f, line_cap) - target
+                moved[eid] += extra
+                target += extra
             if target > ln["factories"] + 1e-12:
                 added = target - ln["factories"]
                 ln["eff"] = (ln["factories"] * ln["eff"] + added * start_eff) / target
@@ -195,6 +215,8 @@ def simulate_lines(factories_by_day, allocation, costs, *, speed, start_eff, cap
         c = costs.get(eid)
         out[eid] = {"ic_produced": ln["ic"], "final_factories": ln["factories"], "final_efficiency": ln["eff"],
                     "units": (ln["ic"] / c) if c else None}
+        if first_day is not None:
+            out[eid].update(waiting_factory_days=waiting[eid], reassigned_in_factory_days=moved[eid])
     return out, max_unassigned
 
 
@@ -704,11 +726,15 @@ def _combined(pools, weights):
 
 def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_override=None,
                  naval_allocation=None, search=None, apply_modifiers=True, tank_allocation=None, tank_limit=100,
-                 assume=(), rewards=None, law_changes=None, resources=None, save_start=None, slot_cap=True):
+                 assume=(), rewards=None, law_changes=None, resources=None, save_start=None, slot_cap=True,
+                 availability=None):
     """``save_start`` (X056): start at the save date; observed lines continue and ``allocation`` (optional) applies
     to the military factories not on them.
     ``resources`` (X055): None, "import" (civilian factories pay for shortfalls) or "none" (short lines are
     reported unsupplied).
+    ``availability`` (M010): None (every line starts on the start date, as before) or a function equipment id ->
+    {"date": str | None, "status", "note"}; a line produces nothing before ``date`` (None: never), see
+    ``line_availability``.
     ``search``: None or {"objective": "weighted_units"|"ic", "candidates": [...], "naval_candidates": [...],
     "weights": {id: value per unit}, "grid_step": float, "top": int} (allocations are then searched)."""
     if resources not in (None, "import", "none"):
@@ -857,6 +883,16 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
         nav_series = [dock] * len(series)
         dsrc = tagged({"start_dockyards": dock}, "APPROXIMATED",
                       "constant start dockyards (dockyard construction not modelled)")
+    avail = {}
+    if availability is not None:
+        start_day = date_to_day(start)
+        avail = {eid: availability(eid) for eid in [*alloc, *nav_alloc]}
+        first_day = {eid: None if a["date"] is None else max(0, date_to_day(a["date"]) - start_day)
+                     for eid, a in avail.items()}
+        for name, sim in (("military", mil_sim), ("naval", nav_sim)):
+            # a user share cap (X043) also bounds the temporary shares, so nothing is moved onto capped lines
+            sim.update(first_day=first_day,
+                       reassign=((search or {}).get("share_caps") or {}).get(name) is None)
     search_out = None
     if search is not None:
         objective, weights = search["objective"], dict(search.get("weights") or {})
@@ -970,6 +1006,7 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
     lines = []
     for kind, al, rs, ctags in (("military", alloc, res, cost_tags), ("naval", nav_alloc, nav_res, nav_cost_tags)):
         lines += _line_rows(kind, al, rs, ctags)
+    waits = _availability_rows(lines, avail, {"military": res, "naval": nav_res}, start, war_date) if avail else None
     if mapped is not None:
         lines = _carried_rows(mapped["carried"], len(total_series), mil_sim) + lines
     rep = _report(tag, war_date, series, fsrc, dsrc, v, start_eff, cap_eff, rate, lines, max_unassigned,
@@ -985,6 +1022,8 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
         rep["save_continuation"] = sec
         rep["unresolved"] = [u for u in rep["unresolved"] if u["value"] != "start-of-game production lines and "
                              "stockpiles"] + [sec[k] for k in ("unmapped_lines", "unmapped_stockpile") if k in sec]
+    if waits is not None:
+        rep["equipment_availability"] = waits
     if search_out is not None:
         rep["search"] = search_out
     if tank_section is not None:
@@ -1198,6 +1237,60 @@ def _line_rows(kind, alloc, res, cost_tags):
     return lines
 
 
+def _availability_rows(lines, avail, results, start, war_date):
+    """M010: put each line's availability and start date on its row (in place) and return the factory-day totals."""
+    end, totals = date_to_day(war_date), {"waiting": 0.0, "reassigned": 0.0}
+    for ln in lines:
+        a, r = avail[ln["equipment"]], results[ln["kind"]][ln["equipment"]]
+        day = None if a["date"] is None else max(date_to_day(a["date"]), date_to_day(start))
+        ln["available_from"] = tagged(a["date"], a["status"], a["note"])
+        ln["line_start"] = tagged(None if day is None or day >= end else day_to_date(day), a["status"],
+                                  "later of the plan start and availability; None = no production before the war date")
+        ln["waiting_factory_days"] = tagged(round(r["waiting_factory_days"], 6), "APPROXIMATED")
+        ln["reassigned_in_factory_days"] = tagged(round(r["reassigned_in_factory_days"], 6), "APPROXIMATED")
+        totals["waiting"] += r["waiting_factory_days"]
+        totals["reassigned"] += r["reassigned_in_factory_days"]
+        if a["date"] is None and a["status"] == "UNRESOLVED":
+            ln["units"] = tagged(None, "UNRESOLVED", a["note"])
+    return {"waiting_factory_days": tagged(round(totals["waiting"], 6), "APPROXIMATED",
+                                           "share of factories whose equipment was not yet available"),
+            "reassigned_factory_days": tagged(round(totals["reassigned"], 6), "APPROXIMATED",
+                                              "of those, moved pro rata to lines already started"),
+            "idle_factory_days": tagged(round(max(0.0, totals["waiting"] - totals["reassigned"]), 6),
+                                        "APPROXIMATED", "of those, left idle (no line started, line cap, or a user "
+                                        "share cap)")}
+
+
+def line_availability(zf, per_technology, start, assume=(), owned=()):
+    """M010: a ``build_report`` availability function from a ``tech_at_date`` schedule (``per_technology``), the
+    user-asserted technologies and the equipment ids already owned at the start (stockpile)."""
+    from tools.approx import design_techs as dt
+    unlock = dt.unlock_index(zf)["equipment"]
+    assume, owned = set(assume), set(owned)
+
+    def fn(eid):
+        techs = sorted({u["technology"] for u in unlock.get(eid, [])})
+        if any(per_technology.get(t, {}).get("status") == "start" for t in techs):
+            return {"date": start, "status": "SOURCE_DERIVED", "note": "unlocked by a start technology"}
+        held = [t for t in techs if t in assume]
+        if held:
+            return {"date": start, "status": "APPROXIMATED", "note": f"user-assumed technology {held[0]}"}
+        if eid in owned:
+            return {"date": start, "status": "APPROXIMATED", "note": "already in the start stockpile"}
+        dated = [(date_to_day(per_technology[t]["complete_upper"]), per_technology[t]["complete_upper"], t)
+                 for t in techs if per_technology.get(t, {}).get("complete_upper")]
+        if dated:
+            _, date, tech = min(dated)
+            return {"date": date, "status": "APPROXIMATED",
+                    "note": f"{tech} scheduled by tech_at_date (upper-bound completion)"}
+        if techs:
+            return {"date": None, "status": "APPROXIMATED",
+                    "note": f"not researched under this plan: {', '.join(techs)}"}
+        return {"date": None, "status": "UNRESOLVED",
+                "note": f"no technology in the pinned files unlocks {eid}; availability date unknown"}
+    return fn
+
+
 def _report(tag, war_date, series, fsrc, dsrc, v, start_eff, cap_eff, rate, lines, max_unassigned, nav_unassigned,
             mods, applied, eff):
     ms = mods["sums"]
@@ -1261,6 +1354,16 @@ def _report(tag, war_date, series, fsrc, dsrc, v, start_eff, cap_eff, rate, line
     }
 
 
+def _start_text(ln, start):
+    if "line_start" not in ln:
+        return ""
+    at = ln["line_start"]["value"]
+    if at == start:
+        return ""
+    return (f" (line starts {at} [{ln['line_start']['status']}])" if at is not None else
+            f" (not produced before the war date: {ln['available_from']['note']})")
+
+
 def render_text(rep):
     i = rep["inputs"]
     L = [f"{rep['classification']} production plan: {rep['tag']} {rep['start']} -> {rep['war_date']} "
@@ -1280,7 +1383,12 @@ def render_text(rep):
     for ln in rep["lines"]:
         L.append(f"  {ln['kind']:<8} {ln.get('line', '') and ln['line'] + ' '}{ln['equipment']:<32} share {ln['share']['value']:<5} IC/unit {ln['build_cost_ic']['value']!s:<6} "
                  f"[{ln['build_cost_ic']['status']}] units {ln['units']['value']} [{ln['units']['status']}] "
-                 f"eff {ln['final_efficiency']['value']}")
+                 f"eff {ln['final_efficiency']['value']}" + _start_text(ln, rep["start"]))
+    if "equipment_availability" in rep:
+        a = rep["equipment_availability"]
+        L.append(f"  waiting for equipment: {a['waiting_factory_days']['value']} factory-days "
+                 f"({a['reassigned_factory_days']['value']} moved to started lines, "
+                 f"{a['idle_factory_days']['value']} idle) [APPROXIMATED]")
     if "save_continuation" in rep:
         from tools.approx import save_lines
         L += save_lines.text_lines(rep["save_continuation"])
