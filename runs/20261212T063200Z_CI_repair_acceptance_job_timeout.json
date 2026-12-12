@@ -1,0 +1,59 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-12T06:05:38Z",
+ "run_finished_at": "2026-12-12T06:32:00Z",
+ "starting_commit": "005d5aaabc8869965cb34ed55a808ba0cf51d838",
+ "precommit_head": "005d5aaabc8869965cb34ed55a808ba0cf51d838",
+ "topic": "CI repair: approximation-tools run on 005d5aa cancelled (land acceptance job exceeded its 45-minute limit)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  ".github/workflows/approx-tools.yml",
+  "tools/approx/tests/test_ci_workflow.py",
+  "runs/20261212T063200Z_CI_repair_acceptance_job_timeout.json"
+ ],
+ "tests": [
+  {
+   "name": "python -m tools.approx.acceptance --tool land_force_design --tag ENG --date 1939.9.1+research --check (the cancelled scenario, on 005d5aa): PASS, exit 0, about 23.4 minutes",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "pytest tools/approx/tests/test_ci_workflow.py tools/approx/tests/test_acceptance.py -k 'workflow or parse_cache or traceback': 15 passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "`timeout --kill-after` kills a process that ignores SIGABRT (exit 137)",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout"
+  },
+  {
+   "name": "full approximation-tools suite; exact-SHA CI of this commit",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "005d5aaabc8869965cb34ed55a808ba0cf51d838",
+  "status": "FAIL",
+  "details": "HOI4 repository validation success. HOI4 approximation tools run 48929341327 cancelled: job 150487479857 'acceptance (land_force_design ENG 1939.9.1+research)' exceeded the 45-minute job limit (cancelled after 55 minutes), so the final approx-tools job failed; all other jobs passed. Its 38-minute in-step abort did not end the step and its log blob was not found, which is consistent with a stalled hosted runner (inference, not proven)."
+ },
+ "evidence_used": [
+  "GitHub Actions job 150487479857 steps and annotation",
+  "the same job's earlier durations: success on 27af05e, f8ac9c5 and dc50add",
+  "git diff of 005d5aa (adds land_lab only; no acceptance code changed)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "summary": {
+  "user_facing_capability": "No new user capability and no recommendation or verdict changed: this restores a CI gate so the queue (next: E001, then Land Combat Laboratory L01b) can continue.",
+  "example_command": "python -m tools.approx.acceptance --tool land_force_design --tag ENG --date 1939.9.1+research --check",
+  "limitation_reduced": "The four acceptance jobs now SIGKILL a check that survives the 38-minute SIGABRT, and the land acceptance job restores the keyed parse cache the test shards already use. Scenarios, bounds, verdict records and time limits are unchanged.",
+  "evidence": "The cancelled scenario passes locally on the same code. No evidence that the code hangs.",
+  "remaining_limitations": "A runner that stops responding cannot be fixed from the workflow; neither change is proven to prevent a repeat. The parse cache saving was not measured. Land acceptance checks take up to about 33 of their 38 minutes, so headroom is small.",
+  "effects_on_dependent_projects": "L01 and S04 work resumes once this commit's exact-SHA CI is green.",
+  "known_failures": "Existing NOT READY acceptance records are unchanged.",
+  "for_planner": "approx-tools wall time (about 60 minutes) exceeds the worker's 25-minute CI wait, so tools/approx chains stop at one commit and failures surface a run later."
+ }
+}

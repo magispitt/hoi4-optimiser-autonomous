@@ -249,10 +249,15 @@ jobs:
         run: |
           sudo mkdir -p /mnt/data
           sudo ln -sf "$GITHUB_WORKSPACE/baseline/v089/project/HOI4 basic information.zip" "/mnt/data/HOI4 basic information.zip"
+      - name: Restore the X048 parse cache (keyed by the pinned archive and parser sources; no partial-key restore)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/hoi4_approx
+          key: hoi4-approx-parse-${{ hashFiles('baseline/v089/project/HOI4 basic information.zip', 'tools/approx/**/*.py') }}
       - name: Land recommendation acceptance scenario (PLANNING_APPROXIMATION; R002)
         env:
           PYTHONFAULTHANDLER: "1"  # a hang aborted by `timeout` prints its Python traceback
-        run: timeout --signal=ABRT 38m python -m tools.approx.acceptance --tool ${{ matrix.tool }} --tag ${{ matrix.tag }} --date ${{ matrix.date }} --check
+        run: timeout --kill-after=60s --signal=ABRT 38m python -m tools.approx.acceptance --tool ${{ matrix.tool }} --tag ${{ matrix.tag }} --date ${{ matrix.date }} --check
 
   # R007: tank recommendation acceptance, one job per tag and date (same record file, tank bounds recorded beside the land ones)
   acceptance-tank:
@@ -276,7 +281,7 @@ jobs:
       - name: Tank recommendation acceptance scenario (PLANNING_APPROXIMATION; R007)
         env:
           PYTHONFAULTHANDLER: "1"  # a hang aborted by `timeout` prints its Python traceback
-        run: timeout --signal=ABRT 38m python -m tools.approx.acceptance --tool tank_designs --tag ${{ matrix.tag }} --date ${{ matrix.date }} --declared-start --check
+        run: timeout --kill-after=60s --signal=ABRT 38m python -m tools.approx.acceptance --tool tank_designs --tag ${{ matrix.tag }} --date ${{ matrix.date }} --declared-start --check
 
   # R008: air recommendation acceptance, one job per tag and date (same record file, air bounds recorded beside the others)
   acceptance-air:
@@ -300,7 +305,7 @@ jobs:
       - name: Air recommendation acceptance scenario (PLANNING_APPROXIMATION; R008)
         env:
           PYTHONFAULTHANDLER: "1"  # a hang aborted by `timeout` prints its Python traceback
-        run: timeout --signal=ABRT 38m python -m tools.approx.acceptance --tool air_designs --tag ${{ matrix.tag }} --date ${{ matrix.date }} --declared-start --check
+        run: timeout --kill-after=60s --signal=ABRT 38m python -m tools.approx.acceptance --tool air_designs --tag ${{ matrix.tag }} --date ${{ matrix.date }} --declared-start --check
 
   # R009: naval recommendation acceptance, one job per tag and date (same record file, ship bounds recorded beside the others)
   acceptance-ship:
@@ -324,7 +329,7 @@ jobs:
       - name: Naval recommendation acceptance scenario (PLANNING_APPROXIMATION; R009)
         env:
           PYTHONFAULTHANDLER: "1"  # a hang aborted by `timeout` prints its Python traceback
-        run: timeout --signal=ABRT 38m python -m tools.approx.acceptance --tool ship_designs --tag ${{ matrix.tag }} --date ${{ matrix.date }} --declared-start --check
+        run: timeout --kill-after=60s --signal=ABRT 38m python -m tools.approx.acceptance --tool ship_designs --tag ${{ matrix.tag }} --date ${{ matrix.date }} --declared-start --check
 
   approx-tools:
     needs: [tests, smoke, smoke-b, smoke-c, acceptance, acceptance-tank, acceptance-air, acceptance-ship]

@@ -164,4 +164,12 @@ def test_acceptance_checks_dump_a_traceback_before_the_job_limit():
         body = job(name)
         assert "timeout-minutes: 45\n" in body, name
         assert 'PYTHONFAULTHANDLER: "1"' in body, name
-        assert "run: timeout --signal=ABRT 38m python -m tools.approx.acceptance --tool " in body, name
+        # SIGKILL follows if the aborted process has not exited, so the step cannot run on into the job limit
+        assert "run: timeout --kill-after=60s --signal=ABRT 38m python -m tools.approx.acceptance --tool " in body, name
+
+
+def test_land_acceptance_restores_the_same_parse_cache_as_the_test_shards():
+    """The land acceptance job is the slowest acceptance job; it reuses the keyed parse cache instead of parsing cold."""
+    key = "key: hoi4-approx-parse-${{ hashFiles('baseline/v089/project/HOI4 basic information.zip', 'tools/approx/**/*.py') }}"
+    assert key in job("tests") and key in job("acceptance")
+    assert "restore-keys" not in job("acceptance")
