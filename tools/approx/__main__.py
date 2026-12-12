@@ -20,7 +20,7 @@ TOOLS = (
     "construction_table", "country_start", "country_start_check", "decision_rewards", "design_techs", "designer_bridge", "division_designs", "division_eval",
     "division_matchup", "enemy_force", "enemy_oob_check", "examples", "focus_branch", "focus_check", "focus_index", "focus_path", "focus_rewards", "force_for_date",
     "generalization_smoke",
-    "land_force_design", "land_stat_check", "law_path", "law_pp_check", "m008h_opponent_measurement", "m008i_scoring_separation", "manpower_check", "milestone_a", "milestone_a_bounds", "milestone_a_diagnosis", "milestone_a_remedy_probe", "milestone_a_feasibility", "milestone_a_width_range", "naval_matchup", "opening_plan", "plan_progress", "production_check",
+    "land_force_design", "land_stat_check", "law_path", "law_pp_check", "m008h_opponent_measurement", "m008i_scoring_separation", "m008l_cross_benchmark", "manpower_check", "milestone_a", "milestone_a_bounds", "milestone_a_diagnosis", "milestone_a_remedy_probe", "milestone_a_feasibility", "milestone_a_width_range", "naval_matchup", "opening_plan", "plan_progress", "production_check",
     "production_plan", "production_table", "province_map", "resources", "resources_check", "save_summary", "ship_designs", "ship_stat_check", "start_oob", "start_stockpile", "stat_modifiers", "strategy_search", "tank_designs",
     "tech_at_date", "tech_check", "tech_index", "tech_path", "war_triggers",
 )

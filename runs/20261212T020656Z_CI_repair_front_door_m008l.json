@@ -1,0 +1,46 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-12T02:05:36Z",
+ "run_finished_at": "2026-12-12T02:06:56Z",
+ "starting_commit": "3691dab667dcab63002e861e2594fd870396b517",
+ "precommit_head": "3691dab667dcab63002e861e2594fd870396b517",
+ "topic": "CI repair: register m008l_cross_benchmark in the approximation-tools front door (f8ac9c5 approx-tools FAIL, shard 9)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/approx/__main__.py",
+  "runs/20261212T020656Z_CI_repair_front_door_m008l.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest tools/approx/tests/test_front_door.py tools/approx/tests/test_m008l_cross_benchmark.py: 77 passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "full approximation-tools suite; exact-SHA CI of this commit",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "3691dab667dcab63002e861e2594fd870396b517",
+  "status": "PASS",
+  "details": "HOI4 repository validation success on starting HEAD 3691dab (approximation tools NOT_APPLICABLE by path filter). The previous project commit f8ac9c5 has HOI4 approximation tools FAILURE (run 48908297893): shard 9 test_tool_list_equals_modules_with_a_command_line, 1 failed / 128 passed; all other shards and smoke jobs passed. This commit repairs it."
+ },
+ "evidence_used": [
+  "GitHub Actions job log 150416826887"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "summary": {
+  "user_facing_capability": "`python -m tools.approx m008l_cross_benchmark` is now listed and reachable through the front door. No recommendation, verdict or result changed.",
+  "example_command": "python -m tools.approx m008l_cross_benchmark --help",
+  "limitation_reduced": "The approximation-tools CI failure introduced by f8ac9c5 is repaired (not yet confirmed by exact-SHA CI).",
+  "evidence": "test_front_door.py pins the tool list to the modules defining main; it failed on f8ac9c5 and passes locally with this change.",
+  "remaining_deficiencies": "L01a (land_lab, tasks[155]) not started.",
+  "effects_on_dependents": "L01 tasks need a green approximation-tools baseline.",
+  "known_failures": "Milestone A stays NOT_MET."
+ },
+ "next_action": "Confirm HOI4 approximation tools passes for this commit (whole run takes about 50 minutes), then tasks[155] L01a."
+}
