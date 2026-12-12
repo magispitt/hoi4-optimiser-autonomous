@@ -66,6 +66,12 @@ jobs:
           PYTHONPATH=working/v090/source_universe python -B -m pytest -q -p no:cacheprovider \
             working/v090/source_universe/test_autonomy_catalogue_crosscheck.py
 
+      - name: Autonomy rules factory-efficiency bound over the observed subject relations (diagnostic only)
+        run: |
+          python -B working/v090/source_universe/autonomy_factory_efficiency_bound.py --check
+          PYTHONPATH=working/v090/source_universe python -B -m pytest -q -p no:cacheprovider \
+            working/v090/source_universe/test_autonomy_factory_efficiency_bound.py
+
       - name: Transitive effect-reference diagnostic against the A012 coverage matrix (diagnostic only)
         run: |
           python -B working/v090/source_universe/transitive_effect_reference_diagnostic.py "$RUNNER_TEMP/transitive-effect-reference.json"

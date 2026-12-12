@@ -78,3 +78,10 @@ No start-efficiency key exists in the pinned MIO organisation or policy files. `
 carries its cap keys under `equipment_bonus` (not `production_bonus`), so A011 lists it only as an unresolved site;
 this bound counts it. The policy candidates are the serialized `allowed_policies`, whose completeness is not attested.
 Selection, equipment scope, conditions and magnitudes are not evaluated; the v0.90 primary blocker is unchanged.
+
+## A029 autonomy rules and factory-efficiency cap/gain/start
+
+`python working/v090/source_universe/autonomy_factory_efficiency_bound.py --check` reads the pinned
+definitions of the autonomy states observed in the accepted pre-turn snapshot and reports every rule and
+modifier key with file and line. Result: none reaches factory-efficiency cap, gain or start
+(`AUTONOMY_FACTORY_EFFICIENCY_BOUND_REPORT.md`, with its limits). Diagnostics only.

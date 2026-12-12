@@ -1,0 +1,355 @@
+{
+ "active_subjects_effect_on_factory_efficiency_via_autonomy_rules": "BOUNDED_NONE",
+ "active_subjects_field": "UNRESOLVED",
+ "authoritative_modifier_ledger": null,
+ "autonomy_states_scanned": 21,
+ "autonomy_states_with_any_efficiency_key": [],
+ "cap_gain_start_keys": [
+  "production_factory_max_efficiency_factor",
+  "production_factory_efficiency_gain_factor",
+  "production_factory_start_efficiency_factor"
+ ],
+ "classification": "NON_AUTHORITATIVE_AUTONOMY_FACTORY_EFFICIENCY_BOUND",
+ "conditions_evaluated": false,
+ "content_merely_conditional_on_subjects_examined": false,
+ "factory_efficiency_execution_authorized": false,
+ "issue": "HOI4-ISSUE-0051",
+ "match_rule": "any assignment key containing 'efficiency' anywhere in the autonomy_state definition",
+ "observed_relation_count": 11,
+ "observed_relations": [
+  {
+   "autonomy_state": "autonomy_dominion",
+   "bound": "BOUNDED_NO_CAP_GAIN_START_EFFECT",
+   "subject_tag": "AST"
+  },
+  {
+   "autonomy_state": "autonomy_colony",
+   "bound": "BOUNDED_NO_CAP_GAIN_START_EFFECT",
+   "subject_tag": "BRM"
+  },
+  {
+   "autonomy_state": "autonomy_dominion",
+   "bound": "BOUNDED_NO_CAP_GAIN_START_EFFECT",
+   "subject_tag": "CAN"
+  },
+  {
+   "autonomy_state": "autonomy_colony",
+   "bound": "BOUNDED_NO_CAP_GAIN_START_EFFECT",
+   "subject_tag": "JOR"
+  },
+  {
+   "autonomy_state": "autonomy_integrated_puppet",
+   "bound": "BOUNDED_NO_CAP_GAIN_START_EFFECT",
+   "subject_tag": "KUW"
+  },
+  {
+   "autonomy_state": "autonomy_integrated_puppet",
+   "bound": "BOUNDED_NO_CAP_GAIN_START_EFFECT",
+   "subject_tag": "MAL"
+  },
+  {
+   "autonomy_state": "autonomy_dominion",
+   "bound": "BOUNDED_NO_CAP_GAIN_START_EFFECT",
+   "subject_tag": "NZL"
+  },
+  {
+   "autonomy_state": "autonomy_colony",
+   "bound": "BOUNDED_NO_CAP_GAIN_START_EFFECT",
+   "subject_tag": "OMA"
+  },
+  {
+   "autonomy_state": "autonomy_integrated_puppet",
+   "bound": "BOUNDED_NO_CAP_GAIN_START_EFFECT",
+   "subject_tag": "PAL"
+  },
+  {
+   "autonomy_state": "autonomy_colony",
+   "bound": "BOUNDED_NO_CAP_GAIN_START_EFFECT",
+   "subject_tag": "RAJ"
+  },
+  {
+   "autonomy_state": "autonomy_dominion",
+   "bound": "BOUNDED_NO_CAP_GAIN_START_EFFECT",
+   "subject_tag": "SAF"
+  }
+ ],
+ "observed_states": {
+  "autonomy_colony": {
+   "effect_keys": [
+    {
+     "block": "rule",
+     "key": "can_not_declare_war",
+     "line": 13,
+     "value_raw": "yes"
+    },
+    {
+     "block": "rule",
+     "key": "can_decline_call_to_war",
+     "line": 14,
+     "value_raw": "no"
+    },
+    {
+     "block": "rule",
+     "key": "can_be_spymaster",
+     "line": 15,
+     "value_raw": "no"
+    },
+    {
+     "block": "rule",
+     "key": "contributes_operatives",
+     "line": 16,
+     "value_raw": "no"
+    },
+    {
+     "block": "rule",
+     "key": "can_create_collaboration_government",
+     "line": 17,
+     "value_raw": "no"
+    },
+    {
+     "block": "modifier",
+     "key": "autonomy_manpower_share",
+     "line": 21,
+     "value_raw": "0.7"
+    },
+    {
+     "block": "modifier",
+     "key": "extra_trade_to_overlord_factor",
+     "line": 23,
+     "value_raw": "0.5"
+    },
+    {
+     "block": "modifier",
+     "key": "overlord_trade_cost_factor",
+     "line": 24,
+     "value_raw": "-0.5"
+    },
+    {
+     "block": "modifier",
+     "key": "can_master_build_for_us",
+     "line": 25,
+     "value_raw": "1"
+    },
+    {
+     "block": "modifier",
+     "key": "peace_score_ratio_transferred_to_overlord",
+     "line": 26,
+     "value_raw": "0.1"
+    },
+    {
+     "block": "modifier",
+     "key": "lend_lease_tension_with_overlord",
+     "line": 27,
+     "value_raw": "-0.30"
+    },
+    {
+     "block": "modifier",
+     "key": "research_sharing_per_country_bonus_factor",
+     "line": 29,
+     "value_raw": "-0.5"
+    },
+    {
+     "block": "modifier",
+     "key": "faction_subject_contribution_gain",
+     "line": 31,
+     "value_raw": "-0.75"
+    },
+    {
+     "block": "modifier",
+     "key": "faction_influence_contribution_factor",
+     "line": 32,
+     "value_raw": "-0.75"
+    }
+   ],
+   "efficiency_keys": [],
+   "line": 1,
+   "path": "common/autonomous_states/colony.txt",
+   "relation_count": 4,
+   "transfer_keys": []
+  },
+  "autonomy_dominion": {
+   "effect_keys": [
+    {
+     "block": "rule",
+     "key": "can_not_declare_war",
+     "line": 11,
+     "value_raw": "yes"
+    },
+    {
+     "block": "rule",
+     "key": "can_decline_call_to_war",
+     "line": 12,
+     "value_raw": "yes"
+    },
+    {
+     "block": "rule",
+     "key": "can_be_spymaster",
+     "line": 13,
+     "value_raw": "yes"
+    },
+    {
+     "block": "modifier",
+     "key": "autonomy_manpower_share",
+     "line": 17,
+     "value_raw": "0.0"
+    },
+    {
+     "block": "modifier",
+     "key": "extra_trade_to_overlord_factor",
+     "line": 18,
+     "value_raw": "0.25"
+    },
+    {
+     "block": "modifier",
+     "key": "overlord_trade_cost_factor",
+     "line": 19,
+     "value_raw": "-0.25"
+    },
+    {
+     "block": "modifier",
+     "key": "peace_score_ratio_transferred_to_overlord",
+     "line": 20,
+     "value_raw": "0.05"
+    },
+    {
+     "block": "modifier",
+     "key": "lend_lease_tension_with_overlord",
+     "line": 21,
+     "value_raw": "-0.1"
+    },
+    {
+     "block": "modifier",
+     "key": "faction_influence_contribution_factor",
+     "line": 22,
+     "value_raw": "-0.1"
+    }
+   ],
+   "efficiency_keys": [],
+   "line": 1,
+   "path": "common/autonomous_states/dominion.txt",
+   "relation_count": 4,
+   "transfer_keys": []
+  },
+  "autonomy_integrated_puppet": {
+   "effect_keys": [
+    {
+     "block": "rule",
+     "key": "can_not_declare_war",
+     "line": 13,
+     "value_raw": "yes"
+    },
+    {
+     "block": "rule",
+     "key": "can_decline_call_to_war",
+     "line": 14,
+     "value_raw": "no"
+    },
+    {
+     "block": "rule",
+     "key": "units_deployed_to_overlord",
+     "line": 15,
+     "value_raw": "yes"
+    },
+    {
+     "block": "rule",
+     "key": "can_be_spymaster",
+     "line": 16,
+     "value_raw": "no"
+    },
+    {
+     "block": "rule",
+     "key": "contributes_operatives",
+     "line": 17,
+     "value_raw": "no"
+    },
+    {
+     "block": "rule",
+     "key": "can_create_collaboration_government",
+     "line": 18,
+     "value_raw": "no"
+    },
+    {
+     "block": "modifier",
+     "key": "autonomy_manpower_share",
+     "line": 22,
+     "value_raw": "1.0"
+    },
+    {
+     "block": "modifier",
+     "key": "can_master_build_for_us",
+     "line": 23,
+     "value_raw": "1"
+    },
+    {
+     "block": "modifier",
+     "key": "extra_trade_to_overlord_factor",
+     "line": 24,
+     "value_raw": "1.0"
+    },
+    {
+     "block": "modifier",
+     "key": "overlord_trade_cost_factor",
+     "line": 25,
+     "value_raw": "-0.9"
+    },
+    {
+     "block": "modifier",
+     "key": "cic_to_overlord_factor",
+     "line": 26,
+     "value_raw": "0.25"
+    },
+    {
+     "block": "modifier",
+     "key": "mic_to_overlord_factor",
+     "line": 27,
+     "value_raw": "0.75"
+    },
+    {
+     "block": "modifier",
+     "key": "peace_score_ratio_transferred_to_overlord",
+     "line": 28,
+     "value_raw": "0.2"
+    },
+    {
+     "block": "modifier",
+     "key": "lend_lease_tension_with_overlord",
+     "line": 29,
+     "value_raw": "-0.40"
+    },
+    {
+     "block": "modifier",
+     "key": "research_sharing_per_country_bonus_factor",
+     "line": 31,
+     "value_raw": "-0.5"
+    },
+    {
+     "block": "modifier",
+     "key": "faction_influence_contribution_factor",
+     "line": 32,
+     "value_raw": "-0.75"
+    }
+   ],
+   "efficiency_keys": [],
+   "line": 1,
+   "path": "common/autonomous_states/integrated_puppet.txt",
+   "relation_count": 3,
+   "transfer_keys": [
+    {
+     "block": "modifier",
+     "key": "cic_to_overlord_factor",
+     "line": 26,
+     "value_raw": "0.25"
+    },
+    {
+     "block": "modifier",
+     "key": "mic_to_overlord_factor",
+     "line": 27,
+     "value_raw": "0.75"
+    }
+   ]
+  }
+ },
+ "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
+ "runtime_usable_factory_capacity": "UNRESOLVED_FAIL_CLOSED",
+ "snapshot_sha256": "00ce51b534d96e5213b064a9454c79a46449d83e97f4b50fcd58f1a445379da4"
+}

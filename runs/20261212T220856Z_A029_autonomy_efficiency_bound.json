@@ -1,0 +1,54 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-12T22:05:27Z",
+ "run_finished_at": "2026-12-12T22:08:56Z",
+ "starting_commit": "9449c4b729f93e1ccadd2373d09d2d0661bc7958",
+ "precommit_head": "9449c4b729f93e1ccadd2373d09d2d0661bc7958",
+ "topic": "A029 subject factory-transfer bound: autonomy rules versus factory-efficiency cap/gain/start",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  ".github/workflows/control-plane.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "OPEN_ISSUES.json",
+  "working/v090/source_universe/README.md",
+  "working/v090/source_universe/AUTONOMY_FACTORY_EFFICIENCY_BOUND_REPORT.json",
+  "working/v090/source_universe/AUTONOMY_FACTORY_EFFICIENCY_BOUND_REPORT.md",
+  "working/v090/source_universe/autonomy_factory_efficiency_bound.py",
+  "working/v090/source_universe/test_autonomy_factory_efficiency_bound.py",
+  "runs/20261212T220856Z_A029_autonomy_efficiency_bound.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest working/v090/source_universe: 65 passed (6 new)",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "autonomy_factory_efficiency_bound.py --write then --check (inside tests); source_blocker_remainder_cli.py --check; tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "approximation-tools and source-contract suites (path filters NOT_APPLICABLE)",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "9449c4b729f93e1ccadd2373d09d2d0661bc7958",
+  "status": "PASS",
+  "details": "HOI4 repository validation (49020987534) and HOI4 approximation tools (49020987540) success at 9449c4b."
+ },
+ "evidence_used": [
+  "accepted pre-turn snapshot V090_ENG_1940_03_08_24 (11 subject relations)",
+  "pinned game files common/autonomous_states (21 states)",
+  "A023 autonomy catalogue (A014-verified; per-file hashes re-checked)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [
+  "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED: unchanged."
+ ],
+ "next_action": "Confirm exact-SHA repository validation CI, then tasks[167].",
+ "notes": "project: exact. user facing capability: for each observed ENG subject relation, show every autonomy rule and modifier key with file and line and that none reaches factory-efficiency cap, gain or start. example command: python working/v090/source_universe/autonomy_factory_efficiency_bound.py --check (report AUTONOMY_FACTORY_EFFICIENCY_BOUND_REPORT.md). evidence: integrated_puppet CIC/MIC lines re-read from source; independent line scan of each observed modifier block equals the listed keys; fails closed on an unknown state; a planted efficiency key is not bounded away. limitation reduced: active_subjects bounded to no effect on the v0.90 blocker through autonomy state definitions. remaining deficiencies: ideas, focuses, decisions and dynamic modifiers merely conditional on having subjects are not examined; subject factory counts absent; active_subjects stays UNRESOLVED; conditions not evaluated; ENG snapshot only. flagship advisor and benchmark results: unchanged. effects on dependents: A032 can fold this bound into the blocker remainder report. known failures: none observed in the tests run."
+}
