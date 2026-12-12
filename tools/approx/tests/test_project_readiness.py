@@ -60,6 +60,6 @@ def test_every_tool_maps_to_a_roadmap_project():
 
 def test_front_door_shows_project_and_class_status():
     lines = {line.split()[0]: line for line in door.list_text().splitlines()[1:-1]}
-    assert "[L01 laboratory=NOT_ASSESSED]" in lines["land_lab"] and "NOT READY" not in lines["land_lab"]
+    assert "[L01 laboratory=READY]" in lines["land_lab"] and "NOT READY" not in lines["land_lab"]
     assert "[O01 optimizer=NOT_READY]" in lines["division_designs"]
     assert "[S04 integrated_planner=NOT_READY]" in lines["force_for_date"]

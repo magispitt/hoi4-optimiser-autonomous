@@ -1,0 +1,56 @@
+{
+ "schema": "land_lab_scenario/1",
+ "name": "GER attacks FRA",
+ "description": "GER against 6 French 9/1 (engineer, artillery) divisions at 1939.9.1; defaults for organisation, strength, entrenchment, experience and commanders.",
+ "date": "1939.9.1",
+ "sides": {
+  "mine": {
+   "tag": "GER",
+   "groups": [
+    {
+     "template": {
+      "name": "10/0",
+      "line": {
+       "infantry": 10
+      },
+      "support": []
+     },
+     "quantity": 6
+    }
+   ]
+  },
+  "enemy": {
+   "tag": "FRA",
+   "groups": [
+    {
+     "template": {
+      "name": "9/1 engineer+artillery",
+      "line": {
+       "infantry": 9,
+       "artillery_brigade": 1
+      },
+      "support": [
+       "engineer",
+       "artillery"
+      ]
+     },
+     "quantity": 6
+    }
+   ]
+  }
+ },
+ "battle": {
+  "terrain": "plains",
+  "attacker": "mine",
+  "max_hours": 720
+ },
+ "sizing": {
+  "mode": "equal_ic",
+  "reference_side": "enemy"
+ },
+ "engine": {
+  "engine": "stochastic",
+  "runs": 60,
+  "seed": 1
+ }
+}

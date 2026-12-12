@@ -1,0 +1,31 @@
+{
+ "schema": "land_lab_batch/1",
+ "name": "Q4: more defender entrenchment",
+ "description": "ROM versus SOV at equal equipment IC on plains; entrenchment is levels of 2% each in the simulator.",
+ "base": "rom_attacks_sov_1939",
+ "grid": {
+  "sides.mine.groups.0.template": [
+   {
+    "name": "9/1",
+    "line": {
+     "infantry": 9,
+     "artillery_brigade": 1
+    },
+    "support": []
+   },
+   {
+    "name": "10/0",
+    "line": {
+     "infantry": 10
+    },
+    "support": []
+   }
+  ],
+  "sides.enemy.modifiers.entrenchment": [
+   0,
+   5,
+   10,
+   20
+  ]
+ }
+}

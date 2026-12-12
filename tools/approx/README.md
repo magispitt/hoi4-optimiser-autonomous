@@ -1081,6 +1081,15 @@ A batch file (`schema` `land_lab_batch/1`, examples in `tools/approx/land_batche
 
 `sensitivity` varies one uncertain input (`input`, with `values` or `from`/`to`/`steps`) and reports the best option for side `mine` at each value by `metric` (`ic_exchange` default, `mine_victory_probability`, `mine_replacement_ic`, `mine_manpower_lost`, `enemy_replacement_ic`), whether no option stays best across the range, and the margin to the next option. `choice` names the grid key(s) you can actually choose between (for example the template); the other grid keys (terrain) are then compared separately. Sampling noise is flagged only for win probability; for losses and IC exchange check small margins with more runs or another seed. Technology sets and evaluated templates are cached between rows and the hit counts are printed; `--jobs N` uses N processes with the same results. At most 500 rows. A row that cannot run (for example an illegal template) is listed as failed with its cause; exit 2 if the batch is invalid or no row ran.
 
+### Directive example scenarios and "how many divisions" (L01d)
+
+```
+python -m tools.approx.land_lab --batch directive_1_equal_ic --format markdown
+python -m tools.approx.land_lab --batch directive_5_divisions_needed --jobs 2
+```
+
+`directive_1` to `directive_5` answer the owner directive's example questions 1-5; computed reports, assumptions and limitations are in `docs/land_lab_examples/`. A batch may carry `search` (not together with `sensitivity`): `{"input": "sides.mine.groups.0.quantity", "low": 1, "high": 48, "at_least": 0.5}` finds per row the smallest number of divisions at which side `mine` wins with that probability (bisection; explicit sizing and the stochastic engine required). The `required` column says `not reached up to N` when it does not happen. Bisection assumes more divisions never lower the win probability; an evaluated counter-example is flagged `non-monotone`.
+
 ## Air matchup (`air_matchup.py`, X036)
 
 ```

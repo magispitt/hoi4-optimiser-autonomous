@@ -1,0 +1,101 @@
+{
+ "schema": "land_lab_batch/1",
+ "name": "Q5: how many attacking divisions beat 6 defending divisions",
+ "description": "Smallest number of attacking divisions that wins at least half of the battles against 6 French 9/1 divisions (entrenchment 5, plains), attacking from 1, 3 or 5 directions. More directions add combat width, so more divisions fight at once.",
+ "base": {
+  "schema": "land_lab_scenario/1",
+  "name": "GER attacks FRA",
+  "description": "GER against 6 French 9/1 (engineer, artillery) divisions at 1939.9.1; defaults for organisation, strength, entrenchment, experience and commanders.",
+  "date": "1939.9.1",
+  "sides": {
+   "mine": {
+    "tag": "GER",
+    "groups": [
+     {
+      "template": {
+       "name": "10/0",
+       "line": {
+        "infantry": 10
+       },
+       "support": []
+      },
+      "quantity": 6
+     }
+    ]
+   },
+   "enemy": {
+    "tag": "FRA",
+    "groups": [
+     {
+      "template": {
+       "name": "9/1 engineer+artillery",
+       "line": {
+        "infantry": 9,
+        "artillery_brigade": 1
+       },
+       "support": [
+        "engineer",
+        "artillery"
+       ]
+      },
+      "quantity": 6
+     }
+    ],
+    "modifiers": {
+     "entrenchment": 5
+    }
+   }
+  },
+  "battle": {
+   "terrain": "plains",
+   "attacker": "mine",
+   "max_hours": 720
+  },
+  "sizing": {
+   "mode": "explicit"
+  },
+  "engine": {
+   "engine": "stochastic",
+   "runs": 60,
+   "seed": 1
+  }
+ },
+ "grid": {
+  "sides.mine.groups.0.template": [
+   {
+    "name": "7/2",
+    "line": {
+     "infantry": 7,
+     "artillery_brigade": 2
+    },
+    "support": []
+   },
+   {
+    "name": "9/1",
+    "line": {
+     "infantry": 9,
+     "artillery_brigade": 1
+    },
+    "support": []
+   },
+   {
+    "name": "10/0",
+    "line": {
+     "infantry": 10
+    },
+    "support": []
+   }
+  ],
+  "battle.attack_directions": [
+   1,
+   3,
+   5
+  ]
+ },
+ "search": {
+  "input": "sides.mine.groups.0.quantity",
+  "low": 1,
+  "high": 48,
+  "at_least": 0.5
+ }
+}

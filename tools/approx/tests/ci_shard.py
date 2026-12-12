@@ -12,6 +12,7 @@ TESTS = Path(__file__).resolve().parent
 REPO_ROOT = TESTS.parents[2]
 DEFAULT_WEIGHT = 10
 WEIGHTS = {
+    "test_land_lab_directive_examples.py": 90,
     "test_coalition.py": 145,
     "test_report_render.py": 820,
     "test_fill_idle.py": 220,

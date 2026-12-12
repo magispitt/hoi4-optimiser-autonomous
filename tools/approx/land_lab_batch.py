@@ -10,7 +10,9 @@ Batch file keys (schema ``land_lab_batch/1``): ``schema``, ``name``, ``descripti
 scenario files, example names or inline objects) OR ``base`` (one of those) with optional ``grid``
 (``{"battle.terrain": ["plains", "forest"], "sides.mine.groups.0.template": [...]}``); ``sensitivity``
 (``input`` = dotted key, ``values`` = list, or ``from``/``to``/``steps``; ``metric``, default ``ic_exchange``;
-``choice`` = the grid key(s) you can choose between: the other grid keys are then compared separately).
+``choice`` = the grid key(s) you can choose between: the other grid keys are then compared separately);
+``search`` (L01d; not with ``sensitivity``): the smallest integer value of ``input`` (a group ``quantity``) in
+``low``..``high`` at which side ``mine`` wins with probability ``at_least`` (default 0.5), found by bisection per row.
 """
 from __future__ import annotations
 
@@ -33,7 +35,8 @@ from tools.approx.tech_index import CLASSIFICATION, tagged
 SCHEMA = "land_lab_batch_report/1"
 BATCH_SCHEMA = "land_lab_batch/1"
 EXAMPLES_DIR = ll.HERE / "land_batches"
-BATCH_KEYS = ("schema", "name", "description", "scenarios", "base", "grid", "sensitivity")
+BATCH_KEYS = ("schema", "name", "description", "scenarios", "base", "grid", "sensitivity", "search")
+SEARCH_KEYS = ("input", "low", "high", "at_least")
 SENSITIVITY_KEYS = ("input", "values", "from", "to", "steps", "metric", "choice")
 MAX_ROWS = 500
 MAX_JOBS = 32
@@ -159,6 +162,28 @@ def sensitivity_values(spec):
     return values
 
 
+def check_search(batch):
+    """The batch's ``search`` section with defaults filled in, or None."""
+    spec = batch.get("search")
+    if spec is None:
+        return None
+    if "sensitivity" in batch:
+        raise ll.LandLabError("batch takes either search or sensitivity, not both")
+    if not isinstance(spec, dict) or set(spec) - set(SEARCH_KEYS):
+        raise ll.LandLabError(f"search must be an object with keys from {sorted(SEARCH_KEYS)}")
+    parts = str(spec.get("input", "")).split(".")
+    if len(parts) != 5 or parts[0] != "sides" or parts[2] != "groups" or parts[4] != "quantity":
+        raise ll.LandLabError("search.input must be sides.<mine|enemy>.groups.<i>.quantity")
+    low = ll._int(spec.get("low", 1), "search.low")
+    high = ll._int(spec.get("high"), "search.high", low=low)
+    if high > ll.MAX_DIVISIONS:
+        raise ll.LandLabError(f"search.high must be at most {ll.MAX_DIVISIONS}")
+    at_least = ll._number(spec.get("at_least", 0.5), "search.at_least")
+    if not 0 < at_least <= 1:
+        raise ll.LandLabError("search.at_least must be above 0 and at most 1")
+    return {"input": spec["input"], "low": low, "high": high, "at_least": at_least}
+
+
 def expand(batch, batch_dir):
     """The batch's rows: ``{"option", "label", "inputs", "scenario", "base_dir"}``, structurally validated."""
     if not isinstance(batch, dict):
@@ -174,6 +199,7 @@ def expand(batch, batch_dir):
     if not isinstance(grid, dict) or not all(isinstance(v, list) and v for v in grid.values()):
         raise ll.LandLabError("batch.grid must map dotted scenario keys to non-empty lists")
     options = []
+    search = check_search(batch)
     sens = batch.get("sensitivity")
     values = [None] if sens is None else sensitivity_values(sens)
     choice = None if sens is None else _choice_keys(sens, grid)
@@ -217,9 +243,19 @@ def expand(batch, batch_dir):
                 ll.validate_scenario(row_sc)
             except ll.LandLabError as exc:
                 raise ll.LandLabError(f"batch row {row_label!r}: {exc}") from exc
+            if search:
+                if row_sc.get("sizing", {}).get("mode", "explicit") != "explicit":
+                    raise ll.LandLabError(f"batch row {row_label!r}: search needs sizing mode explicit")
+                if row_sc.get("engine", {}).get("engine") == "expected":
+                    raise ll.LandLabError(f"batch row {row_label!r}: search needs the stochastic engine")
+                try:
+                    set_path(copy.deepcopy(row_sc), search["input"], search["low"])
+                except ll.LandLabError as exc:
+                    raise ll.LandLabError(f"batch row {row_label!r}: {exc}") from exc
             rows.append({"option": index, "option_label": label, "context": context, "label": row_label,
                          "inputs": row_inputs,
-                         "sensitivity_value": value, "scenario": row_sc, "base_dir": base})
+                         "sensitivity_value": value, "scenario": row_sc, "base_dir": base,
+                         **({"search": search} if search else {})})
     return rows
 
 
@@ -251,14 +287,60 @@ def summarise(rep):
     return out
 
 
+def bisect_quantity(search, run):
+    """Smallest n in low..high with ``run(n)`` (report, summary) winning at least ``at_least``. Bisection assumes
+    the win probability does not fall when divisions are added; every evaluated point is returned so that this can
+    be checked. Returns (n or None, report and summary at n or at high, evaluated points)."""
+    seen = {}
+
+    def wins(n):
+        if n not in seen:
+            rep = run(n)
+            seen[n] = (rep, summarise(rep))
+        p = seen[n][1]["mine_victory_probability"]
+        if p is None:
+            raise ll.LandLabError("search needs the stochastic engine")
+        return p >= search["at_least"]
+
+    low, high = search["low"], search["high"]
+    found = None
+    if wins(high):
+        if wins(low):
+            found = low
+        else:
+            while high - low > 1:
+                mid = (low + high) // 2
+                low, high = (low, mid) if wins(mid) else (mid, high)
+            found = high
+    points = [{"quantity": n, "mine_victory_probability": seen[n][1]["mine_victory_probability"],
+               "probability_intervals": seen[n][1]["probability_intervals"]} for n in sorted(seen)]
+    return found, seen[search["high"] if found is None else found], points
+
+
 def run_row(row, zf, combat, land, cache, zip_path=None):
     base = {k: row[k] for k in ("option", "option_label", "context", "label", "inputs", "sensitivity_value")}
+    search, extra = row.get("search"), {}
+
+    def run(quantity=None):
+        scenario = row["scenario"]
+        if quantity is not None:
+            scenario = copy.deepcopy(scenario)
+            set_path(scenario, search["input"], quantity)
+        return ll.build_report(zf, scenario, row["base_dir"], combat=combat, land=land, zip_path=zip_path,
+                               cache=cache)
+
     try:
-        rep = ll.build_report(zf, row["scenario"], row["base_dir"], combat=combat, land=land, zip_path=zip_path,
-                              cache=cache)
+        if search:
+            found, (rep, summary), points = bisect_quantity(search, run)
+            extra = {"required_quantity": found, "search_evaluations": points,
+                     "search_non_monotone": found is not None and any(
+                         p["quantity"] > found and p["mine_victory_probability"] < search["at_least"] for p in points)}
+        else:
+            rep = run()
+            summary = summarise(rep)
     except ROW_ERRORS as exc:
         return {**base, "status": "FAILED_CLOSED", "error": str(exc)}
-    return {**base, "status": "OK", **summarise(rep), "warnings": rep["warnings"], "unresolved": rep["unresolved"],
+    return {**base, "status": "OK", **summary, **extra, "warnings": rep["warnings"], "unresolved": rep["unresolved"],
             "settings": {"battle": rep["battle"], "engine": rep["engine"],
                          "sizing_mode": rep["sizing"]["value"]["mode"],
                          "modifiers": {side: rep["sides"][side]["modifiers"] for side in ll.SIDES}}}
@@ -393,13 +475,15 @@ def build_batch_report(batch, batch_dir=EXAMPLES_DIR, jobs=1, zip_path=None, env
     sens = batch.get("sensitivity")
     return {
         "schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False, "name": batch.get("name"),
-        "inputs": tagged({k: batch[k] for k in ("base", "scenarios", "grid", "sensitivity") if k in batch},
+        "inputs": tagged({k: batch[k] for k in ("base", "scenarios", "grid", "sensitivity", "search") if k in batch},
                          "APPROXIMATED", "user batch file"),
         "row_count": len(out), "failed_rows": len(out) - len(ok), "jobs": jobs,
         "cache": counts, "rows": out,
         "row_note": tagged("probabilities, hours and losses of each row; stochastic engine where it ran, else the "
                            "expected engine; ic_exchange = enemy replacement IC / mine", "APPROXIMATED", dm.SIM_NOTE),
         "sensitivity": None if sens is None else tagged(sensitivity_report(sens, out), "APPROXIMATED", dm.SIM_NOTE),
+        "search": None if "search" not in batch else tagged(check_search(batch), "APPROXIMATED",
+                                                              "bisection over whole divisions; " + dm.SIM_NOTE),
         "warnings": warnings, "unresolved": unresolved,
     }
 
@@ -420,14 +504,29 @@ TABLE = (("mine_divisions", "div"), ("enemy_divisions", "vs div"), ("mine_victor
 
 
 def _table(rep):
-    header = ["scenario"] + [title for _, title in TABLE]
+    search = rep.get("search") and rep["search"]["value"]
+    header = ["scenario"] + (["required"] if search else []) + [title for _, title in TABLE]
     body = []
     for r in rep["rows"]:
         if r["status"] == "OK":
-            body.append([r["label"]] + [_cell(r[k]) for k, _ in TABLE])
+            required = []
+            if search:
+                n = r["required_quantity"]
+                required = [f"not reached up to {search['high']}" if n is None else
+                            f"{'<= ' if n == search['low'] else ''}{n}{' (non-monotone)' if r['search_non_monotone'] else ''}"]
+            body.append([r["label"]] + required + [_cell(r[k]) for k, _ in TABLE])
         else:
-            body.append([r["label"], f"FAILED: {r['error']}"] + [""] * (len(TABLE) - 1))
+            body.append([r["label"], f"FAILED: {r['error']}"] + [""] * (len(header) - 2))
     return header, body
+
+
+def _search_lines(rep):
+    if not rep.get("search"):
+        return []
+    s = rep["search"]["value"]
+    return [f"required = smallest {s['input']} in {s['low']}..{s['high']} at which mine wins with probability >= "
+            f"{s['at_least']}; the other columns are the battle at that size (at {s['high']} if not reached). "
+            "Bisection assumes more divisions never lower the win probability."]
 
 
 def _sensitivity_lines(rep):
@@ -462,7 +561,7 @@ def render_text(rep):
     lines = [f"{rep['classification']} land_lab batch: {rep['name'] or 'batch'} (not exactness evidence)",
              "  " + _cache_line(rep), " | ".join(header)]
     lines += [" | ".join(x for x in row if x) for row in body]
-    lines += _sensitivity_lines(rep)
+    lines += _search_lines(rep) + _sensitivity_lines(rep)
     lines += [f"WARNING: {w}" for w in rep["warnings"]]
     lines += [f"[UNRESOLVED] {u['value']}" for u in rep["unresolved"]]
     return "\n".join(lines)
@@ -473,13 +572,13 @@ def render_markdown(rep):
     lines = [f"# {rep['name'] or 'Land combat batch'}", "", f"{rep['classification']}: not exactness evidence.", "",
              _cache_line(rep), "", "| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
     lines += ["| " + " | ".join(c.replace("|", "/") for c in row) + " |" for row in body]
-    lines += [""] + _sensitivity_lines(rep) + ["", "## Not modelled", ""]
+    lines += [""] + _search_lines(rep) + _sensitivity_lines(rep) + ["", "## Not modelled", ""]
     lines += [f"- {u['value']}" for u in rep["unresolved"]] + [f"- WARNING: {w}" for w in rep["warnings"]]
     return "\n".join(lines)
 
 
 def write_csv(rep, path):
-    columns = ["label", "status", "error", *COLUMNS]
+    columns = ["label", "status", "error", *(["required_quantity"] if rep.get("search") else []), *COLUMNS]
     with open(path, "w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, columns, extrasaction="ignore")
         writer.writeheader()

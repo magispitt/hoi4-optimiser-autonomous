@@ -1,0 +1,69 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-12T14:05:25Z",
+ "run_finished_at": "2026-12-12T14:28:42Z",
+ "starting_commit": "260ab401fc5ab980899ff11617cf8dd40e15d26b",
+ "precommit_head": "911c66f3aa7ccf3b00f2fd6661d82dc68991af25",
+ "topic": "L01d Land Combat Laboratory 4: directive acceptance scenarios 1-5 and laboratory readiness",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "tools/approx/README.md",
+  "tools/approx/land_lab_batch.py",
+  "tools/approx/readiness.json",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_project_readiness.py",
+  "docs/land_lab_examples/README.md",
+  "docs/land_lab_examples/directive_1_equal_ic.md",
+  "docs/land_lab_examples/directive_2_terrain_and_role.md",
+  "docs/land_lab_examples/directive_3_extra_artillery.md",
+  "docs/land_lab_examples/directive_4_entrenchment.md",
+  "docs/land_lab_examples/directive_5_divisions_needed.md",
+  "tools/approx/land_batches/directive_1_equal_ic.json",
+  "tools/approx/land_batches/directive_2_terrain_and_role.json",
+  "tools/approx/land_batches/directive_3_extra_artillery.json",
+  "tools/approx/land_batches/directive_4_entrenchment.json",
+  "tools/approx/land_batches/directive_5_divisions_needed.json",
+  "tools/approx/land_scenarios/ger_attacks_fra_1939.json",
+  "tools/approx/land_scenarios/rom_attacks_sov_1939.json",
+  "tools/approx/tests/test_land_lab_directive_examples.py",
+  "runs/20261212T142842Z_L01d_land_lab_directive_examples.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_land_lab_directive_examples.py: 22 passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_project_readiness, test_front_door, test_land_lab, test_land_lab_batch, test_ci_workflow: 135 passed, 1 failed (old NOT_ASSESSED pin); after updating it test_project_readiness and test_front_door pass",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "remaining approximation-tools test files (run by CI)",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "911c66f3aa7ccf3b00f2fd6661d82dc68991af25",
+  "status": "PASS",
+  "details": "HOI4 repository validation success at 911c66f; approximation tools NOT_APPLICABLE (path filter)."
+ },
+ "evidence_used": [
+  "certified Land Combat Simulator v2.9 and Designer Combat Adapter v1.0 through land_lab (unmodified)",
+  "division_eval (certified Land Designer v0.14)",
+  "tech_at_date research-schedule technologies (APPROXIMATED)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Confirm exact-SHA CI (approximation tools takes about 50-60 minutes), then tasks[163] M010.",
+ "notes": "project: L01. user facing capability: run the owner directive's example questions 1-5 from committed files and read computed tables; ask how many divisions are needed to beat a given defender (new batch 'search'). example command: python -m tools.approx.land_lab --batch directive_5_divisions_needed --jobs 2 . evidence: reports in docs/land_lab_examples (60 runs, seed 1); e.g. from 3 attack directions 9/1 needs 20 and 7/2 needs 21 divisions against 6 French 9/1 with entrenchment 5, from 1 direction none of 7/2, 9/1, 10/0 wins with up to 48; at equal IC no tested pure infantry template wins the attack on plains and most win defending. test expectation changed: test_front_door_shows_project_and_class_status now expects L01 laboratory=READY instead of NOT_ASSESSED, because this task records that readiness; no acceptance threshold changed. laboratory readiness READY means consistent evaluation by the documented model, not model validation or optimizer readiness. remaining limitations: no air, anti-air, weather, movement; goldens unverified; 0/1 probabilities from 60 runs; losses have no intervals; search assumes monotonicity (violations among evaluated points are flagged); questions 6 and 7 are L01e and L01f. effects on dependents: O01 can use the same batch evaluator and search to state frontage requirements. flagship advisor and benchmark results unchanged. known failures: Milestone A stays NOT_MET."
+}
