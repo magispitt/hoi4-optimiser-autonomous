@@ -2620,6 +2620,245 @@
       "project": "O04"
     },
     {
+      "id": "L02a",
+      "title": "Air Combat Laboratory 1: air_lab scenario files for user-specified wings and the kernel's supported inputs",
+      "project": "L02",
+      "track": "approximation (L02)",
+      "objective": "air_matchup (X036) exposes only the rank-N design per tag, plane counts, efficiency, detection, days and combats/day. Add tools/approx/air_lab.py with air_lab_schema.json: a JSON scenario gives a date and two sides, each with one or more wings (design given as an air_designs design id/rank for a tag and mission, or as an airframe + modules evaluated by the certified Air Designer v0.8 if it exposes single-design evaluation, else that form is rejected naming the limitation), planes, mission_efficiency, enemy_detection, AircraftCombatModifiers (air_attack, air_defence, agility, speed) and combat_damage_modifier; sizing explicit, equal planes (compare_equal_planes) or equal IC (compare_equal_ic); engine one combat (simulate_combat) or a campaign (simulate_campaign with horizon_days, combats_per_day, reinforcements_per_day, combat_availability). Missions other than air_superiority/interception, range, airbases, fuel, weather and radar are rejected or listed as UNRESOLVED. Commit two example scenarios.",
+      "constraints": [
+        "Reuse the certified simulator named in the objective through tools.approx.designer_bridge, imported unmodified; expose, do not reimplement; nothing here recomputes a combat formula.",
+        "Follow the land_lab conventions (scenario JSON with a versioned schema file, fail-closed unknown keys and unsupported inputs with exit 2 and a message naming the limitation, json/text/markdown output, --list-examples) so the laboratories share one interoperable scenario style; factor shared helpers only where it removes duplication without changing land_lab behaviour or its committed reports.",
+        "Output stays PLANNING_APPROXIMATION; every exposed input and default is tagged with its provenance (SOURCE_DERIVED / APPROXIMATED / UNRESOLVED); mechanics the kernel lacks are listed as UNRESOLVED limitations, never approximated silently.",
+        "Read the pinned game files read-only; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never exactness evidence; country-general; no gameplay captures.",
+        "Focused tests in tools/approx/tests; no repeated screening of near-identical scenarios; CI cost bounded (mark slow example runs so they run in an existing shard, not a new job).",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects and known failures."
+      ],
+      "done_when": "Committed with approx-tools CI passing on the exact SHA; `python -m tools.approx.air_lab <example>` runs both committed examples; regressions show a scenario's equal-IC result equals compare_equal_ic called directly with the same inputs, and that an unsupported mission and an unknown key fail closed with exit 2. Queue cursor advances by one.",
+      "planner_inserted": "planner top-up 2026-12-12 (session_015GHZVyziSkizUrsYp9SFKi); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §6 common interface, §7 evaluate before optimizing; PRODUCT_ROADMAP.json"
+    },
+    {
+      "id": "A033",
+      "track": "EXACTNESS",
+      "title": "Ideas: brace-path anchoring of the 3 DIAGNOSTIC_STATUS_UNRESOLVED idea modifier sites (diagnostics)",
+      "objective": "BLOCKER_REMAINDER.md lists 3 common/ideas sites with DIAGNOSTIC_STATUS_UNRESOLVED whose next evidence is brace-path anchoring of the modifier line to one idea id in the pinned file, followed by the same active-idea membership test the other idea rows use. Anchor each site with the existing source_container_index / container-ancestry tools, apply the membership test against the pre-turn snapshot's observed ideas, and record each site as RESOLVED_ACTIVE, RESOLVED_INACTIVE or still UNRESOLVED with the reason; regenerate the A027 remainder report.",
+      "required_semantics": [
+        "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
+        "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
+        "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
+        "Only pre-turn observations and pinned source files are inputs; magnitude and stacking are not resolved and no ledger is emitted."
+      ],
+      "done_when": "Diagnostic committed; regressions re-derive each anchor's idea id from the pinned file's brace path by hand and fail closed on an ambiguous anchor; BLOCKER_REMAINDER regenerated with counts equal to its inputs; exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-12 (session_015GHZVyziSkizUrsYp9SFKi); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §6 common interface, §7 evaluate before optimizing; PRODUCT_ROADMAP.json; exactness share (OWNER_DIRECTIVE_2026-12-07.md §13); next evidence named in working/v090/source_provenance/BLOCKER_REMAINDER.md (A027)",
+      "project": "exact"
+    },
+    {
+      "id": "L03a",
+      "title": "Naval Combat Laboratory 1: naval_lab scenario files for user-specified mixed fleets and battle settings",
+      "project": "L03",
+      "track": "approximation (L03)",
+      "objective": "naval_matchup (X037) exposes {hull: count} fleets of the rank-N design per hull, hours, weather and night. Add tools/approx/naval_lab.py with naval_lab_schema.json: a JSON scenario gives a date and two fleets, each a list of entries (ship design given as a ship_designs design id/rank for a tag and hull, or modules evaluated by the certified Ship Designer v0.5 if it exposes single-design evaluation, else that form is rejected naming the limitation; quantity), so mixed designs of one hull are allowed; the certified Naval Combat Simulator v2.2's BattleSettings (duration_hours, weather_naval_hit_factor, night_combat_fraction, use_screening_hit_bonus) and per-side BattleSideSettings/FleetModifiers fields are exposed with their defaults printed; sizing explicit or equal IC. Commit two example scenarios (a screened battle line vs an unscreened one; destroyers vs light cruisers at equal IC).",
+      "constraints": [
+        "Reuse the certified simulator named in the objective through tools.approx.designer_bridge, imported unmodified; expose, do not reimplement; nothing here recomputes a combat formula.",
+        "Follow the land_lab conventions (scenario JSON with a versioned schema file, fail-closed unknown keys and unsupported inputs with exit 2 and a message naming the limitation, json/text/markdown output, --list-examples) so the laboratories share one interoperable scenario style; factor shared helpers only where it removes duplication without changing land_lab behaviour or its committed reports.",
+        "Output stays PLANNING_APPROXIMATION; every exposed input and default is tagged with its provenance (SOURCE_DERIVED / APPROXIMATED / UNRESOLVED); mechanics the kernel lacks are listed as UNRESOLVED limitations, never approximated silently.",
+        "Read the pinned game files read-only; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never exactness evidence; country-general; no gameplay captures.",
+        "Focused tests in tools/approx/tests; no repeated screening of near-identical scenarios; CI cost bounded (mark slow example runs so they run in an existing shard, not a new job).",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects and known failures."
+      ],
+      "done_when": "Committed with approx-tools CI passing on the exact SHA; `python -m tools.approx.naval_lab <example>` runs both committed examples; regressions show a scenario equals simulate_battle called directly with the same FleetEntry tuples and settings, and that an unknown key or unknown BattleSideSettings field fails closed with exit 2. Queue cursor advances by one.",
+      "planner_inserted": "planner top-up 2026-12-12 (session_015GHZVyziSkizUrsYp9SFKi); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §6 common interface, §7 evaluate before optimizing; PRODUCT_ROADMAP.json"
+    },
+    {
+      "id": "L02b",
+      "title": "Air Combat Laboratory 2: air_lab reports, daily trajectories and batch/sensitivity",
+      "project": "L02",
+      "track": "approximation (L02)",
+      "objective": "Extend air_lab with readable and machine-readable reports: outcome per side (aircraft remaining, combat losses, reinforcements received, IC lost, kill/loss and IC-exchange ratios), a per-day trajectory table from AirCampaignDay (CSV via --csv), and --batch over a scenario list or a one-input parameter grid with a sensitivity table (e.g. detection, mission efficiency, wing size), reusing land_lab_batch's grid/sensitivity approach where it applies.",
+      "constraints": [
+        "Reuse the certified simulator named in the objective through tools.approx.designer_bridge, imported unmodified; expose, do not reimplement; nothing here recomputes a combat formula.",
+        "Follow the land_lab conventions (scenario JSON with a versioned schema file, fail-closed unknown keys and unsupported inputs with exit 2 and a message naming the limitation, json/text/markdown output, --list-examples) so the laboratories share one interoperable scenario style; factor shared helpers only where it removes duplication without changing land_lab behaviour or its committed reports.",
+        "Output stays PLANNING_APPROXIMATION; every exposed input and default is tagged with its provenance (SOURCE_DERIVED / APPROXIMATED / UNRESOLVED); mechanics the kernel lacks are listed as UNRESOLVED limitations, never approximated silently.",
+        "Read the pinned game files read-only; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never exactness evidence; country-general; no gameplay captures.",
+        "Focused tests in tools/approx/tests; no repeated screening of near-identical scenarios; CI cost bounded (mark slow example runs so they run in an existing shard, not a new job).",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects and known failures."
+      ],
+      "done_when": "Committed with approx-tools CI passing on the exact SHA; a committed batch example runs from its file; regression: a one-point batch equals the single-scenario report; trajectory rows sum to the campaign totals. Queue cursor advances by one.",
+      "planner_inserted": "planner top-up 2026-12-12 (session_015GHZVyziSkizUrsYp9SFKi); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §6 common interface, §7 evaluate before optimizing; PRODUCT_ROADMAP.json"
+    },
+    {
+      "id": "A034",
+      "track": "EXACTNESS",
+      "title": "Static difficulty modifiers: locate the source-defined application rule for the 4 common/modifiers sites (diagnostics)",
+      "objective": "BLOCKER_REMAINDER.md lists 4 common/modifiers sites with NO_SOURCE_DEFINED_APPLICATION_RULE (static difficulty modifiers). Search the pinned source (e.g. common/difficulty_settings, game rules, defines, scripted effects that add static modifiers) for every reference to these modifier ids, and record for each whether the source defines when it applies and to whom, with file/line; then state whether the pre-turn snapshot contains the state that rule needs (difficulty/game-rule settings) or which observation is missing. Regenerate the A027 remainder report.",
+      "required_semantics": [
+        "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
+        "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
+        "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
+        "Only pre-turn observations and pinned source files are inputs; magnitude and stacking are not resolved and no ledger is emitted."
+      ],
+      "done_when": "Diagnostic committed with every reference listed (file/line) and a regression that the reference list equals a lexical count of the pinned files; no site is marked resolved without a source-defined rule and observed state; BLOCKER_REMAINDER regenerated; exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-12 (session_015GHZVyziSkizUrsYp9SFKi); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §6 common interface, §7 evaluate before optimizing; PRODUCT_ROADMAP.json; exactness share (OWNER_DIRECTIVE_2026-12-07.md §13); next evidence named in working/v090/source_provenance/BLOCKER_REMAINDER.md (A027)",
+      "project": "exact"
+    },
+    {
+      "id": "L03b",
+      "title": "Naval Combat Laboratory 2: naval_lab outcome reports, timelines, losses with replacement IC, and batch",
+      "project": "L03",
+      "track": "approximation (L03)",
+      "objective": "Extend naval_lab with: hourly timeline output from NavalTimelinePoint (HP by line, screening efficiency, positioning; CSV via --csv); per-side outcome (full-HP ship equivalents lost, IC-equivalent strength damage, which side holds more HP at the end) with an explicit statement that retreat and sinking thresholds are modelled only as far as the kernel models them; and --batch over a scenario list or a one-input grid (e.g. screen count, night fraction, weather) with a sensitivity table.",
+      "constraints": [
+        "Reuse the certified simulator named in the objective through tools.approx.designer_bridge, imported unmodified; expose, do not reimplement; nothing here recomputes a combat formula.",
+        "Follow the land_lab conventions (scenario JSON with a versioned schema file, fail-closed unknown keys and unsupported inputs with exit 2 and a message naming the limitation, json/text/markdown output, --list-examples) so the laboratories share one interoperable scenario style; factor shared helpers only where it removes duplication without changing land_lab behaviour or its committed reports.",
+        "Output stays PLANNING_APPROXIMATION; every exposed input and default is tagged with its provenance (SOURCE_DERIVED / APPROXIMATED / UNRESOLVED); mechanics the kernel lacks are listed as UNRESOLVED limitations, never approximated silently.",
+        "Read the pinned game files read-only; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never exactness evidence; country-general; no gameplay captures.",
+        "Focused tests in tools/approx/tests; no repeated screening of near-identical scenarios; CI cost bounded (mark slow example runs so they run in an existing shard, not a new job).",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects and known failures."
+      ],
+      "done_when": "Committed with approx-tools CI passing on the exact SHA; a committed batch example runs from its file; regression: a one-point batch equals the single-scenario report and the timeline's final row equals the reported end state. Queue cursor advances by one.",
+      "planner_inserted": "planner top-up 2026-12-12 (session_015GHZVyziSkizUrsYp9SFKi); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §6 common interface, §7 evaluate before optimizing; PRODUCT_ROADMAP.json"
+    },
+    {
+      "id": "L06a",
+      "title": "Research Laboratory 1: research_lab schedule files in, completion dates with ranges out",
+      "project": "L06",
+      "track": "approximation (L06)",
+      "objective": "tech_schedule and tech_path compute a route and slot schedule from CLI flags, and the README records research speed as contradicted by snapshot evidence. Add tools/approx/research_lab.py: a JSON schedule file gives tag, start date, slots (optionally changing at dates), an ordered list of target technologies or an explicit per-slot order, and research-speed bonuses; output gives each technology's start and completion date, the ahead-of-time penalty applied and the prerequisite chain, with a low/central/high date range from a documented research-speed range taken from existing evidence and calibration records (never invented; if no range is documented, report the central value and label the range UNRESOLVED). Reuse tech_schedule; do not reimplement it.",
+      "constraints": [
+        "Reuse the certified simulator named in the objective through tools.approx.designer_bridge, imported unmodified; expose, do not reimplement; nothing here recomputes a combat formula.",
+        "Follow the land_lab conventions (scenario JSON with a versioned schema file, fail-closed unknown keys and unsupported inputs with exit 2 and a message naming the limitation, json/text/markdown output, --list-examples) so the laboratories share one interoperable scenario style; factor shared helpers only where it removes duplication without changing land_lab behaviour or its committed reports.",
+        "Output stays PLANNING_APPROXIMATION; every exposed input and default is tagged with its provenance (SOURCE_DERIVED / APPROXIMATED / UNRESOLVED); mechanics the kernel lacks are listed as UNRESOLVED limitations, never approximated silently.",
+        "Read the pinned game files read-only; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never exactness evidence; country-general; no gameplay captures.",
+        "Focused tests in tools/approx/tests; no repeated screening of near-identical scenarios; CI cost bounded (mark slow example runs so they run in an existing shard, not a new job).",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects and known failures.",
+        "Uses tech_schedule/tech_path/tech_at_date (not a combat simulator); the first constraint's reuse rule applies to those tools."
+      ],
+      "done_when": "Committed with approx-tools CI passing on the exact SHA; a committed example schedule runs from its file; regression: a schedule equivalent to an existing tech_schedule CLI call gives the same central dates; an unknown technology or a prerequisite cycle fails closed with exit 2. Queue cursor advances by one.",
+      "planner_inserted": "planner top-up 2026-12-12 (session_015GHZVyziSkizUrsYp9SFKi); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §6 common interface, §7 evaluate before optimizing; PRODUCT_ROADMAP.json"
+    },
+    {
+      "id": "A035",
+      "track": "EXACTNESS",
+      "title": "MIO include/override structure: resolve the 9 SOURCE_SITE_MIO_STRUCTURE_UNRESOLVED sites to one trait each (diagnostics)",
+      "objective": "BLOCKER_REMAINDER.md lists 9 MIO sites with DIAGNOSTIC_STATUS_SOURCE_SITE_MIO_STRUCTURE_UNRESOLVED; next evidence is source resolution of the include/override structure so each modifier line maps to one MIO trait. Using the pinned common/military_industrial_organization files and A017's hash-verified extraction (reuse A028's catalogue), resolve include and override semantics only as far as the source files define them, map each site to its trait or record why it stays ambiguous, and regenerate the A027 remainder report.",
+      "required_semantics": [
+        "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
+        "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
+        "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved.",
+        "Only pre-turn observations and pinned source files are inputs; magnitude and stacking are not resolved and no ledger is emitted."
+      ],
+      "done_when": "Diagnostic committed; regressions re-derive two mapped sites by hand from the pinned files and show an ambiguous site stays UNRESOLVED; BLOCKER_REMAINDER regenerated; exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-12 (session_015GHZVyziSkizUrsYp9SFKi); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §6 common interface, §7 evaluate before optimizing; PRODUCT_ROADMAP.json; exactness share (OWNER_DIRECTIVE_2026-12-07.md §13); next evidence named in working/v090/source_provenance/BLOCKER_REMAINDER.md (A027)",
+      "project": "exact"
+    },
+    {
+      "id": "L02c",
+      "title": "Air Combat Laboratory 3: example questions, committed reports and the L02 laboratory readiness record",
+      "project": "L02",
+      "track": "approximation (L02)",
+      "objective": "Commit air_lab scenarios and generated reports (docs/air_lab_examples/) that answer realistic questions with disclosed assumptions, e.g. for GER vs ENG and ROM vs SOV at 1939.9.1: the best available fighter versus the enemy's at equal planes and at equal IC; a 30-day campaign with reinforcements; sensitivity of the IC exchange to detection and mission efficiency; heavy fighter versus fighter at equal IC. Record L02 laboratory readiness in the per-project readiness record (P001): consistent evaluation by the documented model, not model validation or optimizer readiness.",
+      "constraints": [
+        "Reuse the certified simulator named in the objective through tools.approx.designer_bridge, imported unmodified; expose, do not reimplement; nothing here recomputes a combat formula.",
+        "Follow the land_lab conventions (scenario JSON with a versioned schema file, fail-closed unknown keys and unsupported inputs with exit 2 and a message naming the limitation, json/text/markdown output, --list-examples) so the laboratories share one interoperable scenario style; factor shared helpers only where it removes duplication without changing land_lab behaviour or its committed reports.",
+        "Output stays PLANNING_APPROXIMATION; every exposed input and default is tagged with its provenance (SOURCE_DERIVED / APPROXIMATED / UNRESOLVED); mechanics the kernel lacks are listed as UNRESOLVED limitations, never approximated silently.",
+        "Read the pinned game files read-only; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never exactness evidence; country-general; no gameplay captures.",
+        "Focused tests in tools/approx/tests; no repeated screening of near-identical scenarios; CI cost bounded (mark slow example runs so they run in an existing shard, not a new job).",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects and known failures."
+      ],
+      "done_when": "Committed with approx-tools CI passing on the exact SHA; each scenario runs from its file and its report states assumptions and limitations; an acceptance test reruns them; L02 laboratory readiness recorded with the evidence. Queue cursor advances by one.",
+      "planner_inserted": "planner top-up 2026-12-12 (session_015GHZVyziSkizUrsYp9SFKi); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §6 common interface, §7 evaluate before optimizing; PRODUCT_ROADMAP.json"
+    },
+    {
+      "id": "L03c",
+      "title": "Naval Combat Laboratory 3: example questions, committed reports and the L03 laboratory readiness record",
+      "project": "L03",
+      "track": "approximation (L03)",
+      "objective": "Commit naval_lab scenarios and generated reports (docs/naval_lab_examples/) with disclosed assumptions, e.g.: how many screens a battle line needs before screening efficiency stops improving the outcome; equal-IC destroyers vs light cruisers; night vs day; weather sensitivity; carrier with and without screens where the kernel supports carrier aviation (else listed UNRESOLVED). Record L03 laboratory readiness in the per-project readiness record.",
+      "constraints": [
+        "Reuse the certified simulator named in the objective through tools.approx.designer_bridge, imported unmodified; expose, do not reimplement; nothing here recomputes a combat formula.",
+        "Follow the land_lab conventions (scenario JSON with a versioned schema file, fail-closed unknown keys and unsupported inputs with exit 2 and a message naming the limitation, json/text/markdown output, --list-examples) so the laboratories share one interoperable scenario style; factor shared helpers only where it removes duplication without changing land_lab behaviour or its committed reports.",
+        "Output stays PLANNING_APPROXIMATION; every exposed input and default is tagged with its provenance (SOURCE_DERIVED / APPROXIMATED / UNRESOLVED); mechanics the kernel lacks are listed as UNRESOLVED limitations, never approximated silently.",
+        "Read the pinned game files read-only; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never exactness evidence; country-general; no gameplay captures.",
+        "Focused tests in tools/approx/tests; no repeated screening of near-identical scenarios; CI cost bounded (mark slow example runs so they run in an existing shard, not a new job).",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects and known failures."
+      ],
+      "done_when": "Committed with approx-tools CI passing on the exact SHA; each scenario runs from its file and its report states assumptions and limitations; an acceptance test reruns them; L03 laboratory readiness recorded with the evidence. Queue cursor advances by one.",
+      "planner_inserted": "planner top-up 2026-12-12 (session_015GHZVyziSkizUrsYp9SFKi); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §6 common interface, §7 evaluate before optimizing; PRODUCT_ROADMAP.json"
+    },
+    {
+      "id": "L05a",
+      "title": "Industrial Laboratory 1: industry_lab policy files and side-by-side policy comparison with ranges",
+      "project": "L05",
+      "track": "approximation (L05)",
+      "objective": "construction_plan and production_plan run one policy per CLI call. Add tools/approx/industry_lab.py: a JSON file gives a tag, start date, horizon/war date and two or more named policies (construction policy or civ-to-mil switch date, consumer goods, production allocation); the lab runs each through construction_plan and production_plan unmodified and reports factories by month, equipment produced by type at the horizon and resource shortfalls side by side, with low/central/high ranges from the PROVISIONAL production/construction parameter ranges that M017 documents (if M017 recorded none, say so and give the central value only). Commit an example comparing switch dates against a country-specific war date (the external finding that the civ-to-mil switch should be judged against the war horizon is a hypothesis to test, not adopted).",
+      "constraints": [
+        "Reuse the certified simulator named in the objective through tools.approx.designer_bridge, imported unmodified; expose, do not reimplement; nothing here recomputes a combat formula.",
+        "Follow the land_lab conventions (scenario JSON with a versioned schema file, fail-closed unknown keys and unsupported inputs with exit 2 and a message naming the limitation, json/text/markdown output, --list-examples) so the laboratories share one interoperable scenario style; factor shared helpers only where it removes duplication without changing land_lab behaviour or its committed reports.",
+        "Output stays PLANNING_APPROXIMATION; every exposed input and default is tagged with its provenance (SOURCE_DERIVED / APPROXIMATED / UNRESOLVED); mechanics the kernel lacks are listed as UNRESOLVED limitations, never approximated silently.",
+        "Read the pinned game files read-only; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never exactness evidence; country-general; no gameplay captures.",
+        "Focused tests in tools/approx/tests; no repeated screening of near-identical scenarios; CI cost bounded (mark slow example runs so they run in an existing shard, not a new job).",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects and known failures.",
+        "Uses construction_plan/production_plan/resources (not a combat simulator); the first constraint's reuse rule applies to those tools.",
+        "Runs after M010 and M017 in queue order and uses their results where present."
+      ],
+      "done_when": "Committed with approx-tools CI passing on the exact SHA; the committed example runs from its file; regression: a single-policy file equals the direct construction_plan/production_plan outputs; an unknown policy key fails closed with exit 2. Queue cursor advances by one.",
+      "planner_inserted": "planner top-up 2026-12-12 (session_015GHZVyziSkizUrsYp9SFKi); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §6 common interface, §7 evaluate before optimizing; PRODUCT_ROADMAP.json"
+    },
+    {
+      "id": "O01a",
+      "title": "Division Optimizer 1: role-objective template search on the land_lab evaluator with Pareto output",
+      "project": "O01",
+      "track": "approximation (O01)",
+      "objective": "Directive §7: the optimizer must use the same evaluator the user tests with. Add a role-objective search (tools/approx/division_roles.py or a land_lab_batch mode) that takes a role file (e.g. defensive holding power per IC, manpower-efficient defence, infantry assault, cheap frontage) naming the land_lab scenario conditions and the objective metrics, enumerates a bounded, printed candidate set (division_designs/community_templates, legal per division_eval), evaluates every candidate with land_lab, and outputs the Pareto set over the role's metrics plus a land_lab scenario file that reproduces each recommended candidate's comparison. No universal winner; the Milestone A benchmarks are reported as diagnostics only.",
+      "constraints": [
+        "Reuse the certified simulator named in the objective through tools.approx.designer_bridge, imported unmodified; expose, do not reimplement; nothing here recomputes a combat formula.",
+        "Follow the land_lab conventions (scenario JSON with a versioned schema file, fail-closed unknown keys and unsupported inputs with exit 2 and a message naming the limitation, json/text/markdown output, --list-examples) so the laboratories share one interoperable scenario style; factor shared helpers only where it removes duplication without changing land_lab behaviour or its committed reports.",
+        "Output stays PLANNING_APPROXIMATION; every exposed input and default is tagged with its provenance (SOURCE_DERIVED / APPROXIMATED / UNRESOLVED); mechanics the kernel lacks are listed as UNRESOLVED limitations, never approximated silently.",
+        "Read the pinned game files read-only; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never exactness evidence; country-general; no gameplay captures.",
+        "Focused tests in tools/approx/tests; no repeated screening of near-identical scenarios; CI cost bounded (mark slow example runs so they run in an existing shard, not a new job).",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects and known failures.",
+        "Reuses land_lab and land_lab_batch (the certified Land Combat Simulator through them); no separate scoring model.",
+        "Bounded search with cached evaluations; no re-screening of the M008 series' near-identical scenarios."
+      ],
+      "done_when": "Committed with approx-tools CI passing on the exact SHA; two committed role files run from their files; regression: re-running the emitted reproduction scenario through land_lab gives the same metrics as the search; candidate bound and seeds printed. Queue cursor advances by one.",
+      "planner_inserted": "planner top-up 2026-12-12 (session_015GHZVyziSkizUrsYp9SFKi); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §6 common interface, §7 evaluate before optimizing; PRODUCT_ROADMAP.json"
+    },
+    {
+      "id": "L06b",
+      "title": "Research Laboratory 2: example schedules, committed reports and the L06 laboratory readiness record",
+      "project": "L06",
+      "track": "approximation (L06)",
+      "objective": "Commit research_lab example schedules and generated reports (docs/research_lab_examples/) answering, with disclosed assumptions: when does a country reach a given tank/fighter/infantry-equipment technology under two alternative orders; what does researching one item ahead of time cost in days; how do one extra slot or a research-speed bonus change the dates. Compare the central dates with the frozen snapshot evidence the README cites and state the disagreement as a range, not a fit. Record L06 laboratory readiness in the per-project readiness record.",
+      "constraints": [
+        "Reuse the certified simulator named in the objective through tools.approx.designer_bridge, imported unmodified; expose, do not reimplement; nothing here recomputes a combat formula.",
+        "Follow the land_lab conventions (scenario JSON with a versioned schema file, fail-closed unknown keys and unsupported inputs with exit 2 and a message naming the limitation, json/text/markdown output, --list-examples) so the laboratories share one interoperable scenario style; factor shared helpers only where it removes duplication without changing land_lab behaviour or its committed reports.",
+        "Output stays PLANNING_APPROXIMATION; every exposed input and default is tagged with its provenance (SOURCE_DERIVED / APPROXIMATED / UNRESOLVED); mechanics the kernel lacks are listed as UNRESOLVED limitations, never approximated silently.",
+        "Read the pinned game files read-only; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never exactness evidence; country-general; no gameplay captures.",
+        "Focused tests in tools/approx/tests; no repeated screening of near-identical scenarios; CI cost bounded (mark slow example runs so they run in an existing shard, not a new job).",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects and known failures.",
+        "Uses research_lab (L06a); no new mechanics."
+      ],
+      "done_when": "Committed with approx-tools CI passing on the exact SHA; each schedule runs from its file and its report states assumptions, the speed contradiction and limitations; an acceptance test reruns them; L06 laboratory readiness recorded with the evidence. Queue cursor advances by one.",
+      "planner_inserted": "planner top-up 2026-12-12 (session_015GHZVyziSkizUrsYp9SFKi); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §6 common interface, §7 evaluate before optimizing; PRODUCT_ROADMAP.json"
+    },
+    {
+      "id": "O03a",
+      "title": "Aircraft Optimizer 1: rank aircraft designs for a mission by air_lab equal-IC campaign results",
+      "project": "O03",
+      "track": "approximation (O03)",
+      "objective": "air_designs ranks by a stat objective (M007 --objective combat). Add a mode that ranks a bounded, printed set of the tag's Pareto designs for a mission by their air_lab equal-IC campaign result against a stated enemy design set (geometric-mean IC exchange and worst matchup, as build_equal_ic_matrix reports), and emits the air_lab scenario that reproduces each top recommendation's comparison, so the user can verify it in the lab.",
+      "constraints": [
+        "Reuse the certified simulator named in the objective through tools.approx.designer_bridge, imported unmodified; expose, do not reimplement; nothing here recomputes a combat formula.",
+        "Follow the land_lab conventions (scenario JSON with a versioned schema file, fail-closed unknown keys and unsupported inputs with exit 2 and a message naming the limitation, json/text/markdown output, --list-examples) so the laboratories share one interoperable scenario style; factor shared helpers only where it removes duplication without changing land_lab behaviour or its committed reports.",
+        "Output stays PLANNING_APPROXIMATION; every exposed input and default is tagged with its provenance (SOURCE_DERIVED / APPROXIMATED / UNRESOLVED); mechanics the kernel lacks are listed as UNRESOLVED limitations, never approximated silently.",
+        "Read the pinned game files read-only; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never exactness evidence; country-general; no gameplay captures.",
+        "Focused tests in tools/approx/tests; no repeated screening of near-identical scenarios; CI cost bounded (mark slow example runs so they run in an existing shard, not a new job).",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects and known failures.",
+        "Reuses air_lab and the certified Air Combat Simulator's build_equal_ic_matrix; no separate scoring model."
+      ],
+      "done_when": "Committed with approx-tools CI passing on the exact SHA; a committed example runs from its file; regression: re-running an emitted reproduction scenario in air_lab gives the reported metrics; candidate bound printed. Queue cursor advances by one.",
+      "planner_inserted": "planner top-up 2026-12-12 (session_015GHZVyziSkizUrsYp9SFKi); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §6 common interface, §7 evaluate before optimizing; PRODUCT_ROADMAP.json"
+    },
+    {
       "id": "M008m",
       "track": "approximation (milestone A)",
       "title": "Milestone A: re-screen GER vs FRA support_3_to_5 and width_21_to_30 against the community baselines (the two segments M008l left NOT_RUN)",
@@ -2949,6 +3188,13 @@
       "by": "owner session",
       "authority": "OWNER_DIRECTIVE_2026-12-11.md §12, §16",
       "summary": "Inserted L01a-L01e (Land Combat Laboratory), L01f (L04 CAS/AA provisional + CAS x2.5 check), P001 (per-project readiness) and E002 (StratemGames claims register) near the cursor, interleaved with kept tasks; deferred M008m (diminishing returns); added a project field to every remaining task. Nothing deleted; cursor unchanged.",
+      "unnamed_tasks_kept": []
+    },
+    {
+      "date": "2026-12-12",
+      "by": "planner session_015GHZVyziSkizUrsYp9SFKi",
+      "authority": "AUTOMATION_PROVIDER.md planner top-up (owner decision 2026-11-29) and 'Owner directive 2026-12-11'; OWNER_DIRECTIVE_2026-12-11.md §4, §11",
+      "summary": "Top-up: 14 tasks (L02a-c, L03a-c, L06a-b, L05a, O01a, O03a; exactness A033-A035) inserted after the last active task M015 and before the DEFERRED/SUPERSEDED block, so deferred entries stay just before the final refill task A013. Due because only 14 active non-refill tasks remained from the cursor (24 entries including 8 DEFERRED and 2 SUPERSEDED that are not scheduled). Nothing deleted, reordered or amended; no done condition changed; cursor unchanged.",
       "unnamed_tasks_kept": []
     }
   ]
