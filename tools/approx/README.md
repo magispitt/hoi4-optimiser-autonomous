@@ -1055,7 +1055,19 @@ Copy a file from `tools/approx/land_scenarios/`, edit it and run it; no Python e
 - `sizing`: `explicit` (default), `equal_ic` or `equal_manpower`, with `reference_side` (that side keeps its counts) or `budget` (both sides sized to it). For a sized side the group quantities are the mix ratio;
 - `engine`: `expected`, `stochastic` or `both`; `runs`, `seed`.
 
-As in the simulator, planning and country breakthrough act only for the attacker, entrenchment and country defence only for the defender; setting one on the other side is reported under `warnings`. The expected-value engine needs one division group per side and no catalogue tactics. Not modelled yet: air support, CAS and anti-air (queued L01f), weather, movement; loss reports, trajectories and batch runs are queued (L01b, L01c). Planning approximation only, never exactness evidence.
+**Reports (L01b).** Besides the simulator metrics the JSON report has:
+
+- `outcomes`: `attacker_victory` / `defender_victory` / `time_limit` / `mutual_break`, with counts, probabilities and 95% (Wilson) intervals for stochastic runs, plus duration percentiles;
+- `losses`: per engine, side and group: manpower, equipment units by type and their replacement IC (designer unit IC). Units are derived from the strength each group lost in the simulator x the template's equipment bill x the simulator's combat loss factor (APPROXIMATED; no capture or attrition);
+- `trajectories`: one record per fought hour of engaged/reserve divisions, organisation, strength and damage taken. The stochastic trajectory is the first seed only, not a mean.
+
+`--format markdown` prints a summary of the same numbers; `--csv FILE` writes the trajectories:
+
+```
+python -m tools.approx.land_lab infantry_9_1_vs_10_0 --format markdown --csv battle.csv
+```
+
+As in the simulator, planning and country breakthrough act only for the attacker, entrenchment and country defence only for the defender; setting one on the other side is reported under `warnings`. The expected-value engine needs one division group per side and no catalogue tactics. Not modelled yet: air support, CAS and anti-air (queued L01f), weather, movement; batch runs and sensitivity are queued (L01c). Planning approximation only, never exactness evidence.
 
 ## Air matchup (`air_matchup.py`, X036)
 

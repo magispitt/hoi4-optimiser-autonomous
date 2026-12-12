@@ -12,12 +12,17 @@ battle condition, modifier and technology set is APPROXIMATED; air support, weat
 the out_of_supply fraction, movement and country/idea/MIO stat modifiers not typed in by the user are UNRESOLVED.
 Never exactness evidence.
 
-CLI:  python -m tools.approx.land_lab <scenario.json | example name> [--format json|text]
+L01b: reports also classify outcomes (with 95% intervals for stochastic runs), split losses by side, group and
+equipment type with their replacement IC, and give hourly organisation/strength trajectories.
+
+CLI:  python -m tools.approx.land_lab <scenario.json | example name> [--format json|text|markdown] [--csv PATH]
       python -m tools.approx.land_lab --list-examples | --list-doctrine-sources
 """
 from __future__ import annotations
 
 import argparse
+import contextlib
+import csv
 import json
 import math
 import sys
@@ -47,6 +52,13 @@ NOT_SUPPORTED = {
     "weather": "the certified simulator has no weather model",
     "doctrine": "doctrine stat bonuses are not modelled; give tactic unlocks as side doctrine_sources",
 }
+
+
+OUTCOMES = {"Attacker wins": "attacker_victory", "Defender wins": "defender_victory", "Time limit": "time_limit",
+            "Mutual break": "mutual_break"}
+TRAJECTORY_FIELDS = ("engaged", "reserves", "org", "hp", "org_damage_taken", "hp_damage_taken")
+LOSS_NOTE = ("division strength lost in the certified simulator x the template's equipment bill and unit IC (certified "
+             "designer) x the simulator's combat loss factor, less post-combat recovery; means over runs")
 
 
 class LandLabError(dm.MatchupError):
@@ -221,6 +233,113 @@ def tactic_catalogue(sim, zip_path=None):
     return catalogue, unlocks
 
 
+@contextlib.contextmanager
+def loss_recorder(sim):
+    """Observe, without changing, the strength each group loses: the simulator's own two loss functions are
+    wrapped, their results returned unchanged, and restored on exit. Yields
+    {"expected"|"stochastic": {group label: summed lost strength in division equivalents}}."""
+    individual, cohort = sim._individual_losses, sim._cohort_losses
+    seen = {"expected": {}, "stochastic": {}}
+
+    def add(engine, name, value):
+        seen[engine][name] = seen[engine].get(name, 0.0) + value
+
+    def individual_losses(states, multiplier):
+        for s in states:
+            add("stochastic", s.stats.name, s.hp_damage_taken / s.stats.hp)
+        return individual(states, multiplier)
+
+    def cohort_losses(side, multiplier):
+        add("expected", side.stats.name, side.cumulative_hp_damage / side.stats.hp)
+        return cohort(side, multiplier)
+
+    sim._individual_losses, sim._cohort_losses = individual_losses, cohort_losses
+    try:
+        yield seen
+    finally:
+        sim._individual_losses, sim._cohort_losses = individual, cohort
+
+
+def side_losses(sim, groups, equivalents, runs, casualty_multiplier):
+    """Mean losses of one side: manpower, equipment by type and replacement IC, per group and in total."""
+    total, rows, manpower = {}, [], 0.0
+    for g in groups:
+        lost = equivalents.get(g["label"], 0.0) / runs
+        stats = g["stats"]
+        kept = sim.CONSTANTS.equipment_combat_loss_factor * (1.0 - stats.post_combat_equipment_recovery)
+        men = lost * stats.manpower * (1.0 - stats.casualty_trickleback) * casualty_multiplier
+        equipment = {}
+        for req in g["equipment"]:
+            units = lost * req["quantity"] * kept
+            for book in (equipment, total):
+                row = book.setdefault(req["equipment_id"], {"units": 0.0, "unit_ic": req["unit_ic"],
+                                                            "replacement_ic": 0.0})
+                row["units"] += units
+                row["replacement_ic"] += units * req["unit_ic"]
+        manpower += men
+        rows.append({"template": g["template_name"], "quantity": g["quantity"], "division_equivalents_lost": lost,
+                     "manpower": men, "equipment": equipment,
+                     "replacement_ic": sum(v["replacement_ic"] for v in equipment.values())})
+    return {"manpower": manpower, "equipment": total,
+            "replacement_ic": sum(v["replacement_ic"] for v in total.values()), "groups": rows}
+
+
+def classify_outcomes(sim, results, attacker):
+    defender = "enemy" if attacker == "mine" else "mine"
+    winner = {"attacker_victory": attacker, "defender_victory": defender}
+    out = {}
+    if "expected" in results:
+        e = results["expected"]
+        kind = OUTCOMES.get(e["outcome"], e["outcome"])
+        out["expected"] = {"classification": kind, "winner": winner.get(kind), "hours": e["hours"]}
+    if "stochastic" in results:
+        x = results["stochastic"]
+        counts = {k: 0 for k in OUTCOMES.values()}
+        for name, v in x["outcomes"].items():
+            kind = OUTCOMES.get(name, name)
+            counts[kind] = counts.get(kind, 0) + v["count"]
+        probabilities = {}
+        for kind, count in counts.items():
+            low, high = sim._wilson_interval(count, x["runs"])
+            probabilities[kind] = {"count": count, "probability": count / x["runs"],
+                                   "ci95_lower": low, "ci95_upper": high}
+        out["stochastic"] = {"runs": x["runs"], "probabilities": probabilities,
+                             "mine_victory_probability": probabilities[f"{'attacker' if attacker == 'mine' else 'defender'}_victory"]["probability"],
+                             "enemy_victory_probability": probabilities[f"{'attacker' if attacker == 'enemy' else 'defender'}_victory"]["probability"],
+                             "hours": x["hours"]}
+    return out
+
+
+def trajectory(result, attacker):
+    """One row per fought hour (0 .. hours-1) from the simulator's hourly records, expressed as mine / enemy.
+    org and hp are the totals of the divisions engaged in that hour, as the simulator records them."""
+    prefix = {"mine": "attacker", "enemy": "defender"} if attacker == "mine" else {"mine": "defender",
+                                                                                 "enemy": "attacker"}
+    rows = []
+    for r in result.history:
+        if r.hour >= result.hours:
+            continue  # the expected engine also records the terminal state; it is not a fought hour
+        row = {"hour": r.hour}
+        for side, role in prefix.items():
+            row.update({f"{side}_engaged": getattr(r, f"{role}_engaged"),
+                        f"{side}_reserves": getattr(r, f"{role}_reserves"),
+                        f"{side}_org": getattr(r, f"{role}_org"), f"{side}_hp": getattr(r, f"{role}_hp"),
+                        f"{side}_org_damage_taken": getattr(r, f"org_damage_to_{role}"),
+                        f"{side}_hp_damage_taken": getattr(r, f"hp_damage_to_{role}")})
+        rows.append(row)
+    return rows
+
+
+def write_csv(report, path):
+    columns = ["engine", "seed", "hour"] + [f"{s}_{f}" for s in SIDES for f in TRAJECTORY_FIELDS]
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, columns)
+        writer.writeheader()
+        for engine, t in report["trajectories"]["value"].items():
+            for row in t["records"]:
+                writer.writerow({"engine": engine, "seed": t["seed"], **row})
+
+
 def build_report(zf, scenario, base_dir=HERE, combat=None, land=None, zip_path=None):
     from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
     sc = validate_scenario(scenario)
@@ -248,7 +367,8 @@ def build_report(zf, scenario, base_dir=HERE, combat=None, land=None, zip_path=N
             label = f"{side} {tr['tag']} group {i} ({dm.tpl_name(tpl)})"
             spec, stats = dm.adapt_side(adapter, sim, ev, label)
             groups.append({"label": label, "template_name": dm.tpl_name(tpl), "stats": stats, "spec": spec,
-                           "quantity": g["quantity"], "unresolved": ev["unresolved"]})
+                           "quantity": g["quantity"], "unresolved": ev["unresolved"],
+                           "equipment": ev["designer_raw"]["stat_result"]["equipment_requirements"]})
         groups_by_side[side] = groups
         side_out[side] = {"tag": tr["tag"], "technologies": tagged(len(techs), "APPROXIMATED",
                                                                   "count of the tech_at_date set at the date"),
@@ -293,12 +413,25 @@ def build_report(zf, scenario, base_dir=HERE, combat=None, land=None, zip_path=N
         return battle
 
     battle = factory()
+    runs, seed = engine_in.get("runs", 100), engine_in.get("seed", 1)
+    histories = {}
     try:
-        results = dm.run_engines(sim, factory, engine, engine_in.get("runs", 100), engine_in.get("seed", 1))
+        with loss_recorder(sim) as recorded:
+            results = dm.run_engines(sim, factory, engine, runs, seed)
+        if "expected" in results:
+            histories["expected"] = (None, sim.simulate_legacy_workbook_expected(factory(), include_history=True))
+        if "stochastic" in results:
+            histories["stochastic"] = (seed, sim.simulate_stochastic(factory(), seed, include_history=True))
     except ValueError as exc:
         if isinstance(exc, dm.MatchupError):
             raise
         raise LandLabError(f"simulator refused the run: {exc}") from exc
+
+    losses = {}
+    for name in results:
+        n = runs if name == "stochastic" else 1
+        losses[name] = {side: side_losses(sim, groups_by_side[side], recorded[name], n,
+                                          battle.manpower_casualty_multiplier) for side in SIDES}
 
     warnings = []
     for side in SIDES:
@@ -328,13 +461,19 @@ def build_report(zf, scenario, base_dir=HERE, combat=None, land=None, zip_path=N
         "sides": side_out,
         "sizing": tagged(sizing, "APPROXIMATED", "full-strength equipment IC and manpower of the fielded divisions"),
         "battle": tagged(setup, "APPROXIMATED", "user conditions or simulator defaults"),
-        "engine": {"engine": engine, "runs": engine_in.get("runs", 100), "seed": engine_in.get("seed", 1)},
+        "engine": {"engine": engine, "runs": runs, "seed": seed},
         "results": tagged(results, "APPROXIMATED", dm.SIM_NOTE),
+        "outcomes": tagged(classify_outcomes(sim, results, attacker), "APPROXIMATED", dm.SIM_NOTE),
+        "losses": tagged(losses, "APPROXIMATED", LOSS_NOTE),
+        "trajectories": tagged({name: {"seed": s, "records": trajectory(r, attacker)}
+                                for name, (s, r) in histories.items()}, "APPROXIMATED",
+                               "hourly records of one simulator run (stochastic: the first seed only, not a mean)"),
         "warnings": warnings,
         "unresolved": [tagged(u, "UNRESOLVED") for u in (
             "air support, CAS and divisional anti-air interaction are not applied (queued L01f)",
             "weather and season, movement and map-dependent reinforcement are not modelled",
             "doctrine, idea, law, MIO and design-company stat bonuses are applied only if typed in as modifiers",
+            "equipment capture, attrition and reliability losses are not modelled; losses are combat losses only",
             "Land division golden corpus unrecoverable: designer stats are not golden-verified")],
     }
 
@@ -359,8 +498,46 @@ def render_text(rep):
         x = r["stochastic"]
         odds = ", ".join(f"{k} {round(v['probability'], 3)}" for k, v in x["outcomes"].items())
         L.append(f"  stochastic engine, {x['runs']} runs: {odds}; mean {round(x['hours']['mean'], 1)} h")
+    for engine, sides in rep["losses"]["value"].items():
+        L.append(f"  {engine} losses, replacement IC: mine {sides['mine']['replacement_ic']:.1f} / enemy "
+                 f"{sides['enemy']['replacement_ic']:.1f}")
     L += [f"  WARNING: {w}" for w in rep["warnings"]]
     L += [f"  [UNRESOLVED] {u['value']}" for u in rep["unresolved"]]
+    return "\n".join(L)
+
+
+def render_markdown(rep):
+    """Human-readable summary; every number is read from the JSON report."""
+    b = rep["battle"]["value"]
+    L = [f"# {rep['name'] or 'Land battle scenario'} ({rep['date']})", "",
+         f"{rep['classification']}: not exactness evidence.", "",
+         f"Battle: {b['terrain']}, river {b['river']}, fort {b['fort_level']}, attacker {b['attacker']}, "
+         f"max hours {b['max_hours']}.", "", "## Forces", "", "| Side | Tag | Role | Divisions |", "|---|---|---|---|"]
+    for side in SIDES:
+        s = rep["sides"][side]
+        L.append(f"| {side} | {s['tag']} | {s['role']} | "
+                 + " + ".join(f"{g['quantity']} x {g['template']}" for g in s["groups"]) + " |")
+    L += ["", "## Outcomes", ""]
+    oc = rep["outcomes"]["value"]
+    if "expected" in oc:
+        L.append(f"Expected engine: {oc['expected']['classification']} after {oc['expected']['hours']} h.")
+    if "stochastic" in oc:
+        x = oc["stochastic"]
+        L += ["", f"Stochastic engine, {x['runs']} runs; mean duration {x['hours']['mean']:.1f} h "
+              f"(5th-95th percentile {x['hours']['p05']:.0f}-{x['hours']['p95']:.0f}).", "",
+              "| Outcome | Probability | 95% interval |", "|---|---|---|"]
+        L += [f"| {k} | {v['probability']:.3f} | {v['ci95_lower']:.3f}-{v['ci95_upper']:.3f} |"
+              for k, v in x["probabilities"].items()]
+    L += ["", "## Losses (means)", "", "| Engine | Side | Manpower | Replacement IC |", "|---|---|---|---|"]
+    detail = ["", "| Engine | Side | Equipment | Units | Replacement IC |", "|---|---|---|---|---|"]
+    for engine, sides in rep["losses"]["value"].items():
+        for side in SIDES:
+            x = sides[side]
+            L.append(f"| {engine} | {side} | {x['manpower']:.1f} | {x['replacement_ic']:.1f} |")
+            detail += [f"| {engine} | {side} | {k} | {v['units']:.1f} | {v['replacement_ic']:.1f} |"
+                       for k, v in x["equipment"].items()]
+    L += detail + ["", "## Not modelled", ""] + [f"- {u['value']}" for u in rep["unresolved"]]
+    L += [f"- WARNING: {w}" for w in rep["warnings"]]
     return "\n".join(L)
 
 
@@ -370,7 +547,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Land Combat Laboratory: run a scenario file in the certified Land "
                                              "Combat Simulator (PLANNING_APPROXIMATION)")
     ap.add_argument("scenario", nargs="?", help="scenario JSON file or bundled example name")
-    ap.add_argument("--format", choices=("json", "text"), default="text")
+    ap.add_argument("--format", choices=("json", "text", "markdown"), default="text")
+    ap.add_argument("--csv", default=None, help="also write the hourly trajectories to this CSV file")
     ap.add_argument("--list-examples", action="store_true")
     ap.add_argument("--list-doctrine-sources", action="store_true")
     ap.add_argument("--zip", default=None)
@@ -392,7 +570,16 @@ def main(argv=None):
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "result": "UNRESOLVED",
                           "error": str(exc)}))
         return 2
-    print(json.dumps(rep, indent=1, default=str) if a.format == "json" else render_text(rep))
+    if a.csv:
+        try:
+            write_csv(rep, a.csv)
+        except OSError as exc:
+            print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "result": "UNRESOLVED",
+                              "error": f"cannot write --csv {a.csv}: {exc}"}))
+            return 2
+    render = {"json": lambda r: json.dumps(r, indent=1, default=str), "text": render_text,
+              "markdown": render_markdown}
+    print(render[a.format](rep))
     return 0
 
 

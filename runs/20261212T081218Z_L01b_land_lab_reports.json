@@ -1,0 +1,55 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-12T08:05:35Z",
+ "run_finished_at": "2026-12-12T08:12:18Z",
+ "starting_commit": "0b0fbaa9ff3295b123c4bb7b09057fdcf353de18",
+ "precommit_head": "9a92a4e96f8acedffeb92ba8a19d16dfb7cd23b9",
+ "topic": "L01b Land Combat Laboratory 2: outcomes, losses, replacement IC and trajectories",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/approx/land_lab.py",
+  "tools/approx/tests/test_land_lab.py",
+  "tools/approx/README.md",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261212T081218Z_L01b_land_lab_reports.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest tools/approx/tests/test_land_lab.py tools/approx/tests/test_front_door.py: 99 passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py: CONTROL_PLANE_OK",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "full approximation-tools suite and exact-SHA CI of this commit",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "9a92a4e96f8acedffeb92ba8a19d16dfb7cd23b9",
+  "status": "PASS",
+  "details": "HOI4 repository validation success; approximation tools NOT_APPLICABLE (no tools/approx change)."
+ },
+ "evidence_used": [
+  "certified Land Combat Simulator v2.9 and Designer Combat Adapter v1.0 (unmodified; its two loss functions observed through a restoring wrapper)",
+  "certified Land Designer equipment_requirements (quantity, unit IC)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "summary": {
+  "project": "L01",
+  "user_facing_capability": "For a battle scenario, see who wins with probabilities and intervals, how long it takes, manpower and equipment lost by type with replacement IC, and hourly organisation/strength curves (JSON, CSV, markdown).",
+  "example_command": "python -m tools.approx.land_lab infantry_9_1_vs_10_0 --format markdown --csv battle.csv",
+  "evidence": "Regressions: probabilities sum to 1; one trajectory record per fought hour; 9/1 rifle losses match a hand computation (equivalents x 910 x 0.7); per-type replacement IC and manpower equal the simulator's own totals on both engines; mixed groups add up; markdown agrees with JSON.",
+  "remaining_deficiencies": "Combat losses only (no capture, attrition or reliability); stochastic trajectory is one seed; no batch or sensitivity (L01c); no air support. On the bundled 9/1 vs 10/0 case the two engines' attacker losses differ (about 3218 vs 4796 manpower) and neither has an in-game reference (CAP-012).",
+  "effects_on_dependents": "L01c, O01 and L04 can compare replacement IC. Simulator results, flagship advisor and Milestone A verdicts unchanged.",
+  "known_failures": "Milestone A stays NOT_MET."
+ },
+ "next_action": "Confirm exact-SHA CI (approximation tools takes about 50-60 minutes), then tasks[158] A027."
+}

@@ -1,5 +1,6 @@
 """Land Combat Laboratory (L01a, PLANNING_APPROXIMATION): scenario files, exposed inputs, sizing, fail-closed."""
 import copy
+import csv
 import io
 import json
 from contextlib import redirect_stdout
@@ -148,3 +149,88 @@ def test_cli_text_and_example_listing():
     assert code == 0 and "infantry_9_1_vs_10_0" in out.split()
     code, out = _cli(["infantry_9_1_vs_10_0"])
     assert code == 0 and "expected engine" in out and "PLANNING_APPROXIMATION" in out
+
+
+# L01b: outcomes, losses, replacement IC, trajectories
+
+
+@pytest.fixture(scope="module")
+def full(env, base):
+    sc = copy.deepcopy(base)
+    sc["engine"] = {"engine": "both", "runs": 40, "seed": 3}
+    return _report(env, sc)
+
+
+def test_outcome_probabilities_sum_to_one_with_intervals(full):
+    x = full["outcomes"]["value"]["stochastic"]
+    rows = x["probabilities"]
+    assert set(rows) >= {"attacker_victory", "defender_victory", "time_limit"}
+    assert sum(v["probability"] for v in rows.values()) == pytest.approx(1.0)
+    assert sum(v["count"] for v in rows.values()) == x["runs"] == 40
+    assert all(v["ci95_lower"] - 1e-9 <= v["probability"] <= v["ci95_upper"] + 1e-9 for v in rows.values())
+
+
+def test_trajectories_have_one_record_per_simulated_hour(full):
+    e = full["trajectories"]["value"]["expected"]["records"]
+    assert [r["hour"] for r in e] == list(range(full["results"]["value"]["expected"]["hours"]))
+    s = full["trajectories"]["value"]["stochastic"]
+    assert s["seed"] == 3 and [r["hour"] for r in s["records"]] == list(range(len(s["records"]))) and s["records"]
+
+
+def test_replacement_ic_is_losses_times_unit_cost_on_a_hand_checked_case(env, full):
+    # 9/1 side: equivalents lost = manpower lost / manpower per division; units = equivalents x bill x 0.7
+    zf, combat, land = env
+    mine = full["losses"]["value"]["expected"]["mine"]
+    stats = full["sides"]["mine"]["groups"][0]["division_stats"]["value"]
+    assert stats["casualty_trickleback"] == 0
+    lost = full["results"]["value"]["expected"]["attacker_manpower_lost"] / stats["manpower"]
+    assert mine["groups"][0]["division_equivalents_lost"] == pytest.approx(lost)
+    rifles = mine["equipment"]["infantry_equipment_1"]
+    assert rifles["units"] == pytest.approx(lost * 910 * 0.7) and rifles["unit_ic"] == 0.5
+    assert mine["replacement_ic"] == pytest.approx(sum(v["units"] * v["unit_ic"] for v in mine["equipment"].values()))
+
+
+@pytest.mark.parametrize("engine", ["expected", "stochastic"])
+def test_losses_agree_with_the_simulators_own_totals(full, engine):
+    r = full["results"]["value"][engine]
+    for side, role in (("mine", "attacker"), ("enemy", "defender")):
+        x = full["losses"]["value"][engine][side]
+        ic, men = r[f"{role}_equipment_ic_lost"], r[f"{role}_manpower_lost"]
+        if engine == "stochastic":
+            ic, men = ic["mean"], men["mean"]
+        assert x["replacement_ic"] == pytest.approx(ic) and x["manpower"] == pytest.approx(men) and ic > 0
+
+
+def test_mixed_groups_report_losses_per_group(env):
+    sc = ll.load_scenario("mixed_assault_on_entrenched_line")[0]
+    sc["engine"]["runs"] = 5
+    rep = _report(env, sc)
+    mine = rep["losses"]["value"]["stochastic"]["mine"]
+    assert len(mine["groups"]) == 2
+    assert sum(g["replacement_ic"] for g in mine["groups"]) == pytest.approx(mine["replacement_ic"])
+    assert mine["replacement_ic"] == pytest.approx(
+        rep["results"]["value"]["stochastic"]["attacker_equipment_ic_lost"]["mean"])
+
+
+def test_loss_recorder_restores_the_certified_functions(env):
+    sim = env[1][0]
+    before = sim._individual_losses, sim._cohort_losses
+    with pytest.raises(RuntimeError):
+        with ll.loss_recorder(sim):
+            raise RuntimeError("x")
+    assert (sim._individual_losses, sim._cohort_losses) == before
+
+
+def test_markdown_agrees_with_json_and_csv_matches_trajectories(tmp_path):
+    path = tmp_path / "t.csv"
+    code, md = _cli(["infantry_9_1_vs_10_0", "--format", "markdown", "--csv", str(path)])
+    assert code == 0
+    rep = json.loads(_cli(["infantry_9_1_vs_10_0", "--format", "json"])[1])
+    for engine, sides in rep["losses"]["value"].items():
+        for side, x in sides.items():
+            assert f"| {engine} | {side} | {x['manpower']:.1f} | {x['replacement_ic']:.1f} |" in md
+    for kind, v in rep["outcomes"]["value"]["stochastic"]["probabilities"].items():
+        assert f"| {kind} | {v['probability']:.3f} |" in md
+    with open(path, newline="", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    assert len(rows) == sum(len(t["records"]) for t in rep["trajectories"]["value"].values())
