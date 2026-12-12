@@ -64,3 +64,17 @@ focus site, owners such as `NOR_focus_on_training` and `PRC_bolshevik_urbanizati
 reference search never searched, so they have no reference rows; the report lists them with their unchanged matrix
 category. Matrix categories are copied unchanged and are presence resolution only. A reference path's existence is
 never evidence that it fired: every row stays `applicability: UNRESOLVED` and the v0.90 primary blocker is unchanged.
+
+## MIO factory-efficiency bound (A028)
+
+`mio_factory_efficiency_bound.py` answers, for every organisation serialized in the accepted pre-turn snapshot, which
+pinned-source traits and policies could give it a factory-efficiency key whatever is selected:
+
+    python working/v090/source_universe/mio_factory_efficiency_bound.py --org ENG_vickers_armstrong_eng_organization
+
+Result (`MIO_FACTORY_EFFICIENCY_BOUND_REPORT.md`/`.json`): 4 of 16 organisations (the four shipbuilders) have none;
+12 have alternatives with file and line, and they include the manufacturer of every one of the 15 bound military lines.
+No start-efficiency key exists in the pinned MIO organisation or policy files. `mio_policy_land_heavy_gantry_cranes`
+carries its cap keys under `equipment_bonus` (not `production_bonus`), so A011 lists it only as an unresolved site;
+this bound counts it. The policy candidates are the serialized `allowed_policies`, whose completeness is not attested.
+Selection, equipment scope, conditions and magnitudes are not evaluated; the v0.90 primary blocker is unchanged.

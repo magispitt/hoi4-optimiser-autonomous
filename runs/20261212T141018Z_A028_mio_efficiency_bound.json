@@ -1,0 +1,54 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-12T14:05:25Z",
+ "run_finished_at": "2026-12-12T14:10:18Z",
+ "starting_commit": "260ab401fc5ab980899ff11617cf8dd40e15d26b",
+ "precommit_head": "260ab401fc5ab980899ff11617cf8dd40e15d26b",
+ "topic": "A028 MIO selector catalogue cross-check: factory-efficiency bound over every serialized MIO",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  ".github/workflows/control-plane.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "OPEN_ISSUES.json",
+  "working/v090/source_universe/README.md",
+  "working/v090/source_universe/MIO_FACTORY_EFFICIENCY_BOUND_REPORT.json",
+  "working/v090/source_universe/MIO_FACTORY_EFFICIENCY_BOUND_REPORT.md",
+  "working/v090/source_universe/mio_factory_efficiency_bound.py",
+  "working/v090/source_universe/test_mio_factory_efficiency_bound.py",
+  "runs/20261212T141018Z_A028_mio_efficiency_bound.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest working/v090/source_universe/test_*.py: 59 passed (8 new)",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "mio_factory_efficiency_bound.py --check; source_blocker_remainder_cli.py --check; tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "approximation-tools and source-contract suites (path filters NOT_APPLICABLE)",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "260ab401fc5ab980899ff11617cf8dd40e15d26b",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools success at 260ab40."
+ },
+ "evidence_used": [
+  "accepted pre-turn snapshot V090_ENG_1940_03_08_24 (serialized organisations, allowed_policies, line bindings)",
+  "pinned game files common/military_industrial_organization (organizations and policies)",
+  "working/v090/source_universe/catalogs/MIO_SOURCE_SELECTOR_CATALOGUE.json (A014-verified, sha256 in MIO_EXTRACTION_HASHES.json; include chains and source hashes cross-checked)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [
+  "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED: selected MIO traits and policies are not serialized."
+ ],
+ "next_action": "Confirm exact-SHA repository validation CI, then tasks[162] L01d.",
+ "notes": "Catalogue was already extracted byte-identically with a hash record by A017 (MIO_EXTRACTION_HASHES.json), so it was reused and re-verified rather than re-extracted. Exactness track: the flagship advisor and benchmark results are unchanged. project: exact user facing capability: For any serialized ENG military-industrial organisation, list every trait and policy that could give it factory-efficiency cap or gain whatever is selected, with value, file and line; 4 of 16 organisations are bounded to none. example command: python working/v090/source_universe/mio_factory_efficiency_bound.py --org ENG_vickers_armstrong_eng_organization evidence: Regressions re-read listed sites on their source lines; parsed efficiency sites equal a lexical count of the pinned files; bound unchanged when unlock and queue lists are emptied; fails closed on unknown organisation or policy. limitation reduced: mio_instances: 4 organisations (no military lines) need no selection state; for the other 12 the selection that must be observed is narrowed to the listed alternatives. A cap source under equipment_bonus (land heavy gantry cranes) that A011 only lists as an unresolved site is now counted. remaining deficiencies: All manufacturers of the 15 bound military lines keep alternatives. Selected traits and policies unobserved. Completeness of serialized allowed_policies not attested. Equipment scope, size/unlock conditions and magnitudes not evaluated; no numeric upper bound claimed. ENG snapshot only. effects on dependents: Any exact factory-efficiency ledger (and integrating research/production exactness) still needs MIO selection state for the line manufacturers. known failures: Milestone A stays NOT_MET (not addressed by this task)."
+}

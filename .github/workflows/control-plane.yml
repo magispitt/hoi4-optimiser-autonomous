@@ -45,6 +45,12 @@ jobs:
           PYTHONPATH=working/v090/source_universe python -B -m pytest -q -p no:cacheprovider \
             working/v090/source_universe/test_mio_catalogue_crosscheck.py
 
+      - name: MIO factory-efficiency bound over every serialized organisation (diagnostic only)
+        run: |
+          python -B working/v090/source_universe/mio_factory_efficiency_bound.py --check
+          PYTHONPATH=working/v090/source_universe python -B -m pytest -q -p no:cacheprovider \
+            working/v090/source_universe/test_mio_factory_efficiency_bound.py
+
       - name: Target-effect catalogue cross-check against the A012 coverage matrix (diagnostic only)
         run: |
           python -B working/v090/source_universe/target_effect_catalogue_crosscheck.py "$RUNNER_TEMP/target-effect-crosscheck.json"
