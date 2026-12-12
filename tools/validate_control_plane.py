@@ -34,5 +34,14 @@ for key in (
     if policy.get(key) is not False:
         raise SystemExit(f"unsafe policy enabled: {key}")
 
+backlog = json.loads((ROOT / "CAPTURE_BACKLOG.json").read_text(encoding="utf-8"))
+ids = [entry.get("id") for entry in backlog["entries"]]
+if len(ids) != len(set(ids)):
+    raise SystemExit("CAPTURE_BACKLOG.json has duplicate entry ids")
+for entry in backlog["entries"]:
+    missing = [key for key in backlog["entry_fields"] if not entry.get(key)]
+    if missing:
+        raise SystemExit(f"CAPTURE_BACKLOG.json {entry.get('id')} missing entry_fields: {missing}")
+
 print("CONTROL_PLANE_OK")
 print("full_seed_payload_in_github=", state["bootstrap"]["full_seed_payload_in_github"])

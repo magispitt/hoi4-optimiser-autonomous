@@ -4,6 +4,42 @@
   "policy": "HUMAN_ESCALATION_POLICY.md 'Capture needs never block the queue'",
   "entries": [
     {
+      "id": "CAP-005",
+      "added": "2026-12-12",
+      "mechanic": "Military and naval production output, efficiency cap and efficiency growth.",
+      "competing_hypotheses": [
+        "advisor, MIO, leader trait, dynamic, state or conditional modifiers explain the residuals",
+        "modifiers stack differently from the model",
+        "per-equipment MIO effects raise some lines only"
+      ],
+      "existing_evidence": "production_check after the source-resolved modifiers: speed about x1.51-1.56 military and x1.43-1.47 naval, some lines up to 1.25x the modified cap and about 1.19x the growth: CONTRADICTION.",
+      "proposed_procedure": "Load the accepted ENG save 'UK midnight tick.hoi4' (1940.3.8, game 1.19.2; identity in working/v090/preturn_modifier_state/) and hover several production lines (military and naval), including one at 100% efficiency.",
+      "required_observations": "Per line: output, efficiency, efficiency cap and growth tooltips with full breakdowns; assigned MIO with its unlocked traits and selected policy; factories assigned.",
+      "expected_information_gain": "HIGH: bears on both the approximation forecasts and the open v0.90 factory-efficiency cap/gain provenance (V090-MODIFIER-PROVENANCE, V090-SOURCE-CONTRACT-V2-SEMANTICS). A screenshot does not by itself make any value exact.",
+      "estimated_owner_effort": "LOW (ESTIMATE 10 minutes, same loaded save as CAP-004).",
+      "effect_on_usefulness": "Equipment totals by date, the core of force planning, inherit these residuals.",
+      "dependencies_and_affected_tools": "production_plan, production_check, force_for_date; v0.90 exactness track (L05, O06, S04)",
+      "priority": "1 of 13: high gain on both tracks, minutes of screenshots"
+    },
+    {
+      "id": "CAP-004",
+      "added": "2026-12-12",
+      "mechanic": "Construction speed per building line: which modifiers apply and how they stack.",
+      "competing_hypotheses": [
+        "unresolved modifier sources (advisors, leader traits, state or dynamic modifiers) account for the residual",
+        "modifiers stack differently from the multiplicative and additive candidates",
+        "the infrastructure effect curve differs"
+      ],
+      "existing_evidence": "construction_check on the frozen UK saves: tick, line cap, fill order and cost PASS; speed CONTRADICTED, residual x1.328 (arms factory) and x1.25 (coastal bunkers).",
+      "proposed_procedure": "Load the accepted ENG save 'UK midnight tick.hoi4' (1940.3.8, game 1.19.2; identity in working/v090/preturn_modifier_state/) and hover each construction queue line and the state's infrastructure.",
+      "required_observations": "Construction speed tooltip with the complete modifier breakdown for an arms factory line and a coastal bunker line; factories on each line; state infrastructure level.",
+      "expected_information_gain": "HIGH: a tooltip breakdown would name the missing sources directly.",
+      "estimated_owner_effort": "LOW (ESTIMATE 5 minutes, screenshots from one loaded save).",
+      "effect_on_usefulness": "Construction forecasts and every plan built on them are currently contradicted.",
+      "dependencies_and_affected_tools": "construction_plan, construction_check, switch_optimiser, campaign_plan (L05, O05)",
+      "priority": "2 of 13: high gain, same loaded save as CAP-005"
+    },
+    {
       "id": "CAP-001",
       "added": "2026-11-30",
       "what": "Land Designer golden reference: in-game stats for a small set (3-5) of tank designs and division templates in 1.19.2 (the original 19 tank / 27 division goldens are unrecoverable).",
@@ -11,7 +47,20 @@
       "upgrades": [
         "X014-X018 Land tools"
       ],
-      "source": "HUMAN_ACTION_REQUEST.json HAR-2026-11-30-X014-LAND-GOLDENS (closed unrecoverable)"
+      "source": "HUMAN_ACTION_REQUEST.json HAR-2026-11-30-X014-LAND-GOLDENS (closed unrecoverable)",
+      "mechanic": "Division template and tank design statistics as computed by the game (aggregation across battalions, support companies and modules).",
+      "competing_hypotheses": [
+        "the reconstructed Land Designer's aggregation matches the game",
+        "one or more aggregation rules (org, HP, armor, piercing, width, supply, reliability) differ"
+      ],
+      "existing_evidence": "Original 19 tank / 27 division goldens unrecoverable; land_stat_check checks only direct-read battalion fields and an armor/piercing range rule, every other aggregation rule is UNRESOLVED (tools/approx/README.md).",
+      "proposed_procedure": "In a 1.19.2 game, open 3-5 division templates (including one armoured and one with support companies) and the tank designs they use.",
+      "required_observations": "Screenshot of every division stat panel and tank designer panel, with tag, date, technologies, doctrine, spirits and equipment variants visible.",
+      "expected_information_gain": "HIGH: the only direct reference for the statistics every land result is computed from.",
+      "estimated_owner_effort": "LOW (ESTIMATE 15-20 minutes, screenshots only).",
+      "effect_on_usefulness": "Lets the Land-designer-derived tools be judged against the game; underlies land_lab and the division and tank optimizers.",
+      "dependencies_and_affected_tools": "division_eval, division_designs, land_force_design, land_lab, division_matchup (L01, O01, O02)",
+      "priority": "3 of 13: underlies every land result, screenshots only"
     },
     {
       "id": "CAP-002",
@@ -21,7 +70,91 @@
       "upgrades": [
         "tech_schedule / tech_at_date trust (X042)"
       ],
-      "source": "tools/approx/tech_check.py UNRESOLVED list (X042)"
+      "source": "tools/approx/tech_check.py UNRESOLVED list (X042)",
+      "mechanic": "Research speed and elapsed research time.",
+      "competing_hypotheses": [
+        "observed points_factor includes modifiers or bonuses the model does not resolve",
+        "research dates or slot counts differ from what the model assumes",
+        "the speed formula itself differs"
+      ],
+      "existing_evidence": "tech_check against the accepted pre-turn ENG snapshot: cost model PASS (62/62); observed points_factor 1.34-2.52 against model 1.12, speed CONTRADICTED / UNRESOLVED.",
+      "proposed_procedure": "In a running game, open the research screen: hover every occupied slot, and note the slot count and known research bonuses. Repeat on a later date.",
+      "required_observations": "Per project: start date or elapsed days, days remaining, the research speed tooltip with its full breakdown; slot count; which completed technologies were researched rather than granted.",
+      "expected_information_gain": "HIGH: explains a large, persistent gap in every research date forecast.",
+      "estimated_owner_effort": "LOW (ESTIMATE 10-15 minutes, screenshots only).",
+      "effect_on_usefulness": "Research dates drive equipment availability and therefore dated force and production plans.",
+      "dependencies_and_affected_tools": "tech_schedule, tech_at_date, tech_check, force_for_date (L06, O07, S04)",
+      "priority": "4 of 13: large research gap, screenshots only"
+    },
+    {
+      "id": "CAP-009",
+      "added": "2026-12-12",
+      "mechanic": "Country start state at 1936.1.1 (factories, dockyards, states, technologies, laws, domestic resources).",
+      "competing_hypotheses": [
+        "the source-file readers reproduce the start state",
+        "history effects, scripted or DLC blocks change it in ways the readers do not apply"
+      ],
+      "existing_evidence": "country_start_check has 0 comparable fields (the fixture is dated 1936.5.1 without a states block); resources has no comparable domestic total.",
+      "proposed_procedure": "Start a new 1936.1.1 game for one or two tags (for example ENG and ROM), save immediately as a readable save, and note the DLC list.",
+      "required_observations": "The save file(s) and a screenshot of the domestic resource totals on the trade or resources view.",
+      "expected_information_gain": "HIGH: first real reference for the inputs of every dated plan.",
+      "estimated_owner_effort": "LOW (ESTIMATE 5 minutes).",
+      "effect_on_usefulness": "Every country-general forecast starts from these values.",
+      "dependencies_and_affected_tools": "country_start, country_start_check, resources, force_for_date (S01, L05)",
+      "priority": "5 of 13: first reference for start inputs, one short save"
+    },
+    {
+      "id": "CAP-010",
+      "added": "2026-12-12",
+      "mechanic": "Air and ship designer arithmetic: excess-thrust agility, hull IC composition, submarine reliability.",
+      "competing_hypotheses": [
+        "agility gains THRUST_WEIGHT_AGILITY_FACTOR per excess thrust before or after multipliers, or not as modelled",
+        "ship IC applies percentage factors to hull plus modules, or to the hull only",
+        "submarine hull reliability is 0.70 as in the game file, or the designer's 0.0"
+      ],
+      "existing_evidence": "air_stat_check 65/66 (excess-thrust agility contradiction); ship_stat_check 62/63 (submarine reliability) and four template IC values 4-7% apart.",
+      "proposed_procedure": "Open the plane designer for one small fighter with two engine choices and the ship designer for the 1936 destroyer and submarine.",
+      "required_observations": "Full designer stat panels for each design with the modules visible.",
+      "expected_information_gain": "MEDIUM-HIGH: resolves three named contradictions.",
+      "estimated_owner_effort": "LOW (ESTIMATE 10 minutes, screenshots only).",
+      "effect_on_usefulness": "Air and naval design comparisons and their IC costs.",
+      "dependencies_and_affected_tools": "air_designs, ship_designs, air_matchup, naval_matchup (L02, L03, O03, O04)",
+      "priority": "6 of 13: three named contradictions, screenshots only"
+    },
+    {
+      "id": "CAP-006",
+      "added": "2026-12-12",
+      "mechanic": "Daily political power gain and the tick on which it is applied.",
+      "competing_hypotheses": [
+        "gain is applied daily at the modelled rate and spending in the observed interval hid part of it",
+        "the gain has a modifier or divisor the model omits",
+        "the tick period differs from daily"
+      ],
+      "existing_evidence": "law_pp_check: net change across one date change 1.16 against modelled daily gain 2.0: CONTRADICTED; cause not identified (tools/approx/README.md, law_path).",
+      "proposed_procedure": "In any 1.19.2 game, note political power, hover it, advance one day without spending; repeat for seven days.",
+      "required_observations": "Political power value on each day and the gain tooltip with its breakdown.",
+      "expected_information_gain": "MEDIUM-HIGH: settles both rate and tick period for one contradicted tool.",
+      "estimated_owner_effort": "LOW (ESTIMATE 5 minutes).",
+      "effect_on_usefulness": "Dates of law and advisor changes, which feed industry plans.",
+      "dependencies_and_affected_tools": "law_path, law_pp_check, force_for_date --target-law (L08, O08)",
+      "priority": "7 of 13: one contradicted tool, very cheap, narrower reach"
+    },
+    {
+      "id": "CAP-012",
+      "added": "2026-12-12",
+      "mechanic": "Whole land-battle outcome: duration and losses of a simple duel.",
+      "competing_hypotheses": [
+        "the simulator's expected duration and losses match the game within stochastic spread",
+        "damage, targeting or recovery handling differs materially"
+      ],
+      "existing_evidence": "No project is independently validated (PRODUCT_ROADMAP.json); every land result is PLANNING_APPROXIMATION with no in-game outcome reference.",
+      "proposed_procedure": "Fight one fixed duel (two identical-technology infantry templates, plains, no air, no commanders), repeated 3 times from the same save.",
+      "required_observations": "Start and end screens with timestamps, manpower and equipment losses, organization and strength periodically, the save before the battle.",
+      "expected_information_gain": "HIGH: the only end-to-end check of the combat laboratory.",
+      "estimated_owner_effort": "MEDIUM-HIGH (ESTIMATE 45 minutes; share the setup with CAP-003 and CAP-011).",
+      "effect_on_usefulness": "Turns the Land Combat Laboratory's numbers from unchecked into checked for the simplest case.",
+      "dependencies_and_affected_tools": "land_lab, division_matchup, milestone_a (L01, O01)",
+      "priority": "8 of 13: only end-to-end combat check, needs battle setup"
     },
     {
       "id": "CAP-003",
@@ -34,11 +167,80 @@
       "existing_evidence": "tools/approx/milestone_a_width_range.json: the ROM 1939 verdict of a 12-width template against the historical start template flips between the two options.",
       "proposed_procedure": "Fight 12-width against 20-width infantry of equal equipment IC on one flat province border with no air, planning or generals' traits, attacking and defending.",
       "required_observations": "Combat screens (engaged divisions, reserves, reinforcements) every few hours and manpower and equipment losses of both sides at the end; the four saves before and after.",
-      "expected_information_gain": "Decides whether the advisor's narrow-versus-wide infantry verdicts are artefacts of target selection.",
-      "estimated_owner_effort": "UNKNOWN: not estimated; a controlled two-sided battle needs console setup.",
+      "expected_information_gain": "HIGH for infantry verdicts: Decides whether the advisor's narrow-versus-wide infantry verdicts are artefacts of target selection.",
+      "estimated_owner_effort": "HIGH (ESTIMATE 1-2 hours: controlled two-sided battle with console setup, attacking and defending).",
       "effect_on_usefulness": "Milestone A verdicts and any future width-range search of force_for_date.",
       "dependencies_and_affected_tools": "division_combat, division_matchup, force_for_date, milestone_a",
-      "priority": "UNKNOWN: ranked by task E001"
+      "priority": "9 of 13: decides infantry width verdicts, costlier battle setup"
+    },
+    {
+      "id": "CAP-011",
+      "added": "2026-12-12",
+      "mechanic": "Close air support damage to divisions.",
+      "competing_hypotheses": [
+        "the archived CAS model is correct",
+        "a StratemGames worked example, which differs by x2.5 (an extra 40% hit factor), is correct"
+      ],
+      "existing_evidence": "PRODUCT_ROADMAP.json L04: external finding, not yet verified against sources (task L01f checks it); certified mechanics are not changed to match an article.",
+      "proposed_procedure": "One static land battle with a known number of CAS of a known design and no enemy air or AA; fight the same battle without CAS.",
+      "required_observations": "Battle and air-region screens showing CAS sorties and damage, organization and strength of the defender every few hours, both saves.",
+      "expected_information_gain": "HIGH for combined-arms questions; L01f may settle part of it from sources first.",
+      "estimated_owner_effort": "HIGH (ESTIMATE 1 hour, console setup).",
+      "effect_on_usefulness": "Value of CAS against land investment.",
+      "dependencies_and_affected_tools": "land_lab air support, cas_land (L04)",
+      "priority": "10 of 13: combined-arms value, source check (L01f) comes first"
+    },
+    {
+      "id": "CAP-007",
+      "added": "2026-12-12",
+      "mechanic": "Usable factory capacity (subject transfers, trade, consumer goods) and what happens to existing lines when capacity changes.",
+      "competing_hypotheses": [
+        "subject autonomy factors apply as catalogued with simple rounding",
+        "conditions or aggregation and rounding differ",
+        "UNKNOWN: how existing lines are reassigned when capacity drops"
+      ],
+      "existing_evidence": "HOI4-ISSUE-0051; AUTONOMY_FACTORY_TRANSFER_CROSSCHECK_REPORT.md: 3 of 11 ENG subjects have explicit factors, 8 have none; absent keys are not zero.",
+      "proposed_procedure": "Load the accepted ENG save 'UK midnight tick.hoi4' (1940.3.8, game 1.19.2; identity in working/v090/preturn_modifier_state/), screenshot the factory breakdown, then advance until a capacity change (or cancel a trade) and screenshot the production and construction queues before and after.",
+      "required_observations": "Factory count tooltips per source, subject list with autonomy levels, line assignments before and after the change, saves at both points.",
+      "expected_information_gain": "MEDIUM: needed for exact capacity; affects approximations mainly for countries with subjects.",
+      "estimated_owner_effort": "MEDIUM (ESTIMATE 20 minutes).",
+      "effect_on_usefulness": "Industry available to construction and production plans.",
+      "dependencies_and_affected_tools": "workspace exact owners, production_plan, construction_plan (L05, O05, O06)",
+      "priority": "11 of 13: exactness capacity, moderate effort"
+    },
+    {
+      "id": "CAP-013",
+      "added": "2026-12-12",
+      "mechanic": "Which division templates and counts the AI actually fields by a war date.",
+      "competing_hypotheses": [
+        "AI keeps its start order-of-battle templates",
+        "AI converts to other templates that the enemy estimate should use"
+      ],
+      "existing_evidence": "enemy_oob_check (R014): 0 of 16 fielded Hungarian divisions use an estimated composition at 1936.1.1; nothing observed for later dates.",
+      "proposed_procedure": "In an observer or normal game, save near 1939.9 and open (or tag to) SOV, HUN, GER and FRA to view their armies.",
+      "required_observations": "The save, plus screenshots of each inspected army's templates and division counts.",
+      "expected_information_gain": "MEDIUM: one game is one sample of AI behaviour, not a rule.",
+      "estimated_owner_effort": "MEDIUM (ESTIMATE 20 minutes plus the time to play or observe to 1939).",
+      "effect_on_usefulness": "Realism of the enemy the advisor is tested against.",
+      "dependencies_and_affected_tools": "enemy_estimate, enemy_force, milestone_a (S02)",
+      "priority": "12 of 13: single sample of AI behaviour"
+    },
+    {
+      "id": "CAP-008",
+      "added": "2026-12-12",
+      "mechanic": "Meaning of the save's DLC bitset (bit order).",
+      "competing_hypotheses": [
+        "a fixed bit order that differing DLC sets would reveal",
+        "UNKNOWN: the value encodes something other than one bit per DLC"
+      ],
+      "existing_evidence": "DLC_GATED_CONTRIBUTORS.md: no source-defined bit order found; bitset 257535 undecoded, active_dlc_ids UNRESOLVED.",
+      "proposed_procedure": "List the DLCs enabled for the accepted save; then start a new game, save, disable exactly one DLC, start and save again (repeat for a few DLCs).",
+      "required_observations": "The list of enabled DLCs for each save and the saves themselves.",
+      "expected_information_gain": "LOW-MEDIUM: the DLC list alone confirms which DLC gates apply to the accepted snapshot; full decoding needs one save per DLC.",
+      "estimated_owner_effort": "LOW for the list (ESTIMATE 2 minutes); MEDIUM for decoding (ESTIMATE 5 minutes per DLC).",
+      "effect_on_usefulness": "Exactness of DLC-gated contributors; approximation tools already accept a declared DLC list.",
+      "dependencies_and_affected_tools": "v0.90 exactness track, save_summary (S01)",
+      "priority": "13 of 13: approximations already take a declared DLC list"
     }
   ],
   "owner_directive_2026_12_07": "OWNER_DIRECTIVE_2026-12-07.md sections 10-12; HUMAN_ESCALATION_POLICY.md 'Non-blocking empirical evidence'.",
@@ -56,5 +258,5 @@
     "dependencies_and_affected_tools",
     "priority"
   ],
-  "entry_fields_note": "Entries added before 2026-12-07 use the older what/why/upgrades fields; the queued task E001 migrates them. New entries use entry_fields."
+  "entry_fields_note": "Every entry carries all entry_fields (E001, 2026-12-12); entries added before 2026-12-07 also keep their older what/why/upgrades fields. Gain and effort are worker ESTIMATES, not measurements. Entries are listed in priority order. Consolidated owner package: docs/EVIDENCE_PACKAGE.md."
 }
