@@ -925,9 +925,32 @@
     "support_3_to_5": {
      "confirmed": [
       {
-       "all_baselines_fought": false,
+       "all_baselines_fought": true,
        "divisions_fielded": 25,
        "duels": {
+        "community_inf_10w": {
+         "failures": [
+          "seed 101: win rate 0.000 < opponent 0.038",
+          "seed 102: win rate 0.000 < opponent 0.038",
+          "seed 103: win rate 0.000 < opponent 0.038"
+         ],
+         "mean_exchange": 0.5564966773818962,
+         "mean_win_rate": 0.0,
+         "verdict": "FAIL"
+        },
+        "community_inf_15w": {
+         "failures": [
+          "seed 101: mean exchange 0.470 < 0.5",
+          "seed 101: win rate 0.000 < opponent 0.062",
+          "seed 102: mean exchange 0.470 < 0.5",
+          "seed 102: win rate 0.000 < opponent 0.050",
+          "seed 103: mean exchange 0.470 < 0.5",
+          "seed 103: win rate 0.000 < opponent 0.050"
+         ],
+         "mean_exchange": 0.47036441725970674,
+         "mean_win_rate": 0.0,
+         "verdict": "FAIL"
+        },
         "historical_start_template": {
          "failures": [
           "seed 101: mean exchange 0.500 < 0.5",
@@ -960,8 +983,14 @@
        },
        "passes_all_fought": false,
        "proxy_divisions": 23,
-       "screen_exchange": 0.499,
-       "screen_margin": -0.001,
+       "screen_exchange": 0.4637,
+       "screen_margin": -0.0363,
+       "screen_rank": [
+        -0.03625215185463121,
+        0.4637478481453688,
+        765.0,
+        "{\"anti_air\": 1, \"artillery\": 1, \"artillery_brigade\": 2, \"engineer\": 1, \"infantry\": 7}"
+       ],
        "support": [
         "anti_air",
         "artillery",
@@ -969,9 +998,32 @@
        ]
       },
       {
-       "all_baselines_fought": false,
+       "all_baselines_fought": true,
        "divisions_fielded": 25,
        "duels": {
+        "community_inf_10w": {
+         "failures": [
+          "seed 101: win rate 0.000 < opponent 0.037",
+          "seed 102: win rate 0.000 < opponent 0.037",
+          "seed 103: win rate 0.000 < opponent 0.037"
+         ],
+         "mean_exchange": 0.551796947143813,
+         "mean_win_rate": 0.0,
+         "verdict": "FAIL"
+        },
+        "community_inf_15w": {
+         "failures": [
+          "seed 101: mean exchange 0.466 < 0.5",
+          "seed 101: win rate 0.000 < opponent 0.050",
+          "seed 102: mean exchange 0.466 < 0.5",
+          "seed 102: win rate 0.000 < opponent 0.050",
+          "seed 103: mean exchange 0.466 < 0.5",
+          "seed 103: win rate 0.000 < opponent 0.050"
+         ],
+         "mean_exchange": 0.4661651887649285,
+         "mean_win_rate": 0.0,
+         "verdict": "FAIL"
+        },
         "historical_start_template": {
          "failures": [
           "seed 101: mean exchange 0.494 < 0.5",
@@ -1006,8 +1058,14 @@
        },
        "passes_all_fought": false,
        "proxy_divisions": 22,
-       "screen_exchange": 0.4871,
-       "screen_margin": -0.0129,
+       "screen_exchange": 0.4518,
+       "screen_margin": -0.0482,
+       "screen_rank": [
+        -0.04823606482471565,
+        0.45176393517528435,
+        785.0,
+        "{\"anti_air\": 1, \"artillery\": 1, \"artillery_brigade\": 2, \"engineer\": 1, \"infantry\": 6, \"mountaineers\": 1}"
+       ],
        "support": [
         "anti_air",
         "artillery",
@@ -1015,9 +1073,28 @@
        ]
       },
       {
-       "all_baselines_fought": false,
+       "all_baselines_fought": true,
        "divisions_fielded": 24,
        "duels": {
+        "community_inf_10w": {
+         "failures": [],
+         "mean_exchange": 0.541018001939038,
+         "mean_win_rate": 0.0,
+         "verdict": "PASS"
+        },
+        "community_inf_15w": {
+         "failures": [
+          "seed 101: mean exchange 0.455 < 0.5",
+          "seed 101: win rate 0.000 < opponent 0.050",
+          "seed 102: mean exchange 0.455 < 0.5",
+          "seed 102: win rate 0.000 < opponent 0.050",
+          "seed 103: mean exchange 0.455 < 0.5",
+          "seed 103: win rate 0.000 < opponent 0.075"
+         ],
+         "mean_exchange": 0.4548182495384803,
+         "mean_win_rate": 0.0,
+         "verdict": "FAIL"
+        },
         "historical_start_template": {
          "failures": [
           "seed 101: mean exchange 0.481 < 0.5",
@@ -1056,8 +1133,14 @@
        },
        "passes_all_fought": false,
        "proxy_divisions": 22,
-       "screen_exchange": 0.483,
-       "screen_margin": -0.017,
+       "screen_exchange": 0.4471,
+       "screen_margin": -0.0529,
+       "screen_rank": [
+        -0.052898618671462394,
+        0.4471013813285376,
+        805.0,
+        "{\"anti_air\": 1, \"artillery\": 1, \"artillery_brigade\": 2, \"engineer\": 1, \"infantry\": 5, \"mountaineers\": 2}"
+       ],
        "support": [
         "anti_air",
         "artillery",
@@ -1071,9 +1154,13 @@
       "screen_pass": 0,
       "to_confirm": 3
      },
+     "extra_shard_confirmation_passes_all_fought": false,
+     "extra_shard_confirmations": [],
      "screened_against": [
+      "community_inf_15w",
       "historical_start_template"
-     ]
+     ],
+     "shards_merged": 1
     },
     "width_10_to_19": {
      "confirmed": [
@@ -1275,9 +1362,28 @@
     "width_21_to_30": {
      "confirmed": [
       {
-       "all_baselines_fought": false,
+       "all_baselines_fought": true,
        "divisions_fielded": 27,
        "duels": {
+        "community_inf_10w": {
+         "failures": [],
+         "mean_exchange": 0.5376536953081424,
+         "mean_win_rate": 0.0,
+         "verdict": "PASS"
+        },
+        "community_inf_15w": {
+         "failures": [
+          "seed 101: mean exchange 0.454 < 0.5",
+          "seed 101: win rate 0.000 < opponent 0.050",
+          "seed 102: mean exchange 0.455 < 0.5",
+          "seed 102: win rate 0.000 < opponent 0.037",
+          "seed 103: mean exchange 0.454 < 0.5",
+          "seed 103: win rate 0.000 < opponent 0.037"
+         ],
+         "mean_exchange": 0.45442631069040723,
+         "mean_win_rate": 0.0,
+         "verdict": "FAIL"
+        },
         "historical_start_template": {
          "failures": [
           "seed 101: mean exchange 0.485 < 0.5",
@@ -1315,16 +1421,45 @@
        },
        "passes_all_fought": false,
        "proxy_divisions": 31,
-       "screen_exchange": 0.517,
-       "screen_margin": 0.0,
+       "screen_exchange": 0.4804,
+       "screen_margin": -0.0196,
+       "screen_rank": [
+        -0.019636640951593065,
+        0.48036335904840693,
+        576.0,
+        "{\"artillery\": 1, \"artillery_brigade\": 1, \"infantry\": 9}"
+       ],
        "support": [
         "artillery"
        ]
       },
       {
-       "all_baselines_fought": false,
+       "all_baselines_fought": true,
        "divisions_fielded": 26,
        "duels": {
+        "community_inf_10w": {
+         "failures": [
+          "seed 101: win rate 0.000 < opponent 0.038",
+          "seed 102: win rate 0.000 < opponent 0.050",
+          "seed 103: win rate 0.000 < opponent 0.050"
+         ],
+         "mean_exchange": 0.5540509594326806,
+         "mean_win_rate": 0.0,
+         "verdict": "FAIL"
+        },
+        "community_inf_15w": {
+         "failures": [
+          "seed 101: mean exchange 0.468 < 0.5",
+          "seed 101: win rate 0.000 < opponent 0.038",
+          "seed 102: mean exchange 0.468 < 0.5",
+          "seed 102: win rate 0.000 < opponent 0.038",
+          "seed 103: mean exchange 0.468 < 0.5",
+          "seed 103: win rate 0.000 < opponent 0.038"
+         ],
+         "mean_exchange": 0.46806637065437906,
+         "mean_win_rate": 0.0,
+         "verdict": "FAIL"
+        },
         "historical_start_template": {
          "failures": [
           "seed 101: win rate 0.000 < opponent 0.050",
@@ -1359,61 +1494,41 @@
        },
        "passes_all_fought": false,
        "proxy_divisions": 27,
-       "screen_exchange": 0.5149,
-       "screen_margin": 0.0,
+       "screen_exchange": 0.4794,
+       "screen_margin": -0.0206,
+       "screen_rank": [
+        -0.02061982049713168,
+        0.4793801795028683,
+        660.0,
+        "{\"artillery\": 1, \"artillery_brigade\": 2, \"infantry\": 9}"
+       ],
        "support": [
         "artillery"
        ]
       },
       {
-       "all_baselines_fought": false,
-       "divisions_fielded": 27,
-       "duels": {
-        "historical_start_template": {
-         "failures": [
-          "seed 101: mean exchange 0.481 < 0.5",
-          "seed 102: mean exchange 0.481 < 0.5",
-          "seed 103: mean exchange 0.481 < 0.5"
-         ],
-         "mean_exchange": 0.48120184418667805,
-         "mean_win_rate": 0.0,
-         "verdict": "FAIL"
-        },
-        "infantry_9_1": {
-         "failures": [
-          "seed 101: mean exchange 0.475 < 0.5",
-          "seed 102: mean exchange 0.475 < 0.5",
-          "seed 103: mean exchange 0.475 < 0.5"
-         ],
-         "mean_exchange": 0.47478385503681914,
-         "mean_win_rate": 0.0,
-         "verdict": "FAIL"
-        },
-        "previous_soft_attack": {
-         "failures": [],
-         "mean_exchange": 0.9530146911975684,
-         "mean_win_rate": 0.9916666666666667,
-         "verdict": "PASS"
-        }
-       },
-       "equipment_ic": 596.0,
-       "line": {
-        "artillery_brigade": 1,
-        "infantry": 8,
-        "mountaineers": 1
-       },
-       "passes_all_fought": false,
-       "proxy_divisions": 30,
-       "screen_exchange": 0.5078,
-       "screen_margin": 0.0,
-       "support": [
-        "artillery"
-       ]
-      },
-      {
-       "all_baselines_fought": false,
+       "all_baselines_fought": true,
        "divisions_fielded": 29,
        "duels": {
+        "community_inf_10w": {
+         "failures": [],
+         "mean_exchange": 0.5506627350375046,
+         "mean_win_rate": 0.0,
+         "verdict": "PASS"
+        },
+        "community_inf_15w": {
+         "failures": [
+          "seed 101: mean exchange 0.464 < 0.5",
+          "seed 101: win rate 0.000 < opponent 0.062",
+          "seed 102: mean exchange 0.464 < 0.5",
+          "seed 102: win rate 0.000 < opponent 0.050",
+          "seed 103: mean exchange 0.464 < 0.5",
+          "seed 103: win rate 0.000 < opponent 0.050"
+         ],
+         "mean_exchange": 0.46362653414965155,
+         "mean_win_rate": 0.0,
+         "verdict": "FAIL"
+        },
         "historical_start_template": {
          "failures": [
           "seed 101: mean exchange 0.496 < 0.5",
@@ -1454,203 +1569,14 @@
        },
        "passes_all_fought": false,
        "proxy_divisions": 29,
-       "screen_exchange": 0.5071,
-       "screen_margin": 0.0,
-       "support": [
-        "artillery"
-       ]
-      },
-      {
-       "all_baselines_fought": false,
-       "divisions_fielded": 22,
-       "duels": {
-        "historical_start_template": {
-         "failures": [
-          "seed 101: mean exchange 0.476 < 0.5",
-          "seed 101: win rate 0.000 < opponent 0.013",
-          "seed 102: mean exchange 0.476 < 0.5",
-          "seed 102: win rate 0.000 < opponent 0.013",
-          "seed 103: mean exchange 0.476 < 0.5",
-          "seed 103: win rate 0.000 < opponent 0.013"
-         ],
-         "mean_exchange": 0.47604240142856774,
-         "mean_win_rate": 0.0,
-         "verdict": "FAIL"
-        },
-        "infantry_9_1": {
-         "failures": [
-          "seed 101: mean exchange 0.460 < 0.5",
-          "seed 101: win rate 0.000 < opponent 0.025",
-          "seed 102: mean exchange 0.460 < 0.5",
-          "seed 102: win rate 0.000 < opponent 0.025",
-          "seed 103: mean exchange 0.459 < 0.5",
-          "seed 103: win rate 0.000 < opponent 0.025"
-         ],
-         "mean_exchange": 0.4597663114560806,
-         "mean_win_rate": 0.0,
-         "verdict": "FAIL"
-        },
-        "previous_soft_attack": {
-         "failures": [],
-         "mean_exchange": 0.9525050153106506,
-         "mean_win_rate": 0.9875000000000002,
-         "verdict": "PASS"
-        }
-       },
-       "equipment_ic": 676.0,
-       "line": {
-        "artillery_brigade": 1,
-        "infantry": 11
-       },
-       "passes_all_fought": false,
-       "proxy_divisions": 26,
-       "screen_exchange": 0.507,
-       "screen_margin": 0.0,
-       "support": [
-        "artillery"
-       ]
-      },
-      {
-       "all_baselines_fought": false,
-       "divisions_fielded": 23,
-       "duels": {
-        "historical_start_template": {
-         "failures": [
-          "seed 101: mean exchange 0.487 < 0.5",
-          "seed 101: win rate 0.000 < opponent 0.050",
-          "seed 102: mean exchange 0.487 < 0.5",
-          "seed 102: win rate 0.000 < opponent 0.050",
-          "seed 103: mean exchange 0.488 < 0.5",
-          "seed 103: win rate 0.000 < opponent 0.050"
-         ],
-         "mean_exchange": 0.4874300796662656,
-         "mean_win_rate": 0.0,
-         "verdict": "FAIL"
-        },
-        "infantry_9_1": {
-         "failures": [
-          "seed 101: mean exchange 0.469 < 0.5",
-          "seed 101: win rate 0.000 < opponent 0.062",
-          "seed 102: mean exchange 0.469 < 0.5",
-          "seed 102: win rate 0.000 < opponent 0.050",
-          "seed 103: mean exchange 0.469 < 0.5",
-          "seed 103: win rate 0.000 < opponent 0.037"
-         ],
-         "mean_exchange": 0.4691383350464455,
-         "mean_win_rate": 0.0,
-         "verdict": "FAIL"
-        },
-        "previous_soft_attack": {
-         "failures": [],
-         "mean_exchange": 0.9534131676959919,
-         "mean_win_rate": 1.0,
-         "verdict": "PASS"
-        }
-       },
-       "equipment_ic": 710.0,
-       "line": {
-        "artillery_brigade": 2,
-        "infantry": 10
-       },
-       "passes_all_fought": false,
-       "proxy_divisions": 25,
-       "screen_exchange": 0.5057,
-       "screen_margin": 0.0,
-       "support": [
-        "artillery"
-       ]
-      },
-      {
-       "all_baselines_fought": false,
-       "divisions_fielded": 26,
-       "duels": {
-        "historical_start_template": {
-         "failures": [
-          "seed 101: win rate 0.000 < opponent 0.013",
-          "seed 102: win rate 0.000 < opponent 0.025",
-          "seed 103: win rate 0.000 < opponent 0.025"
-         ],
-         "mean_exchange": 0.5012615566756912,
-         "mean_win_rate": 0.0,
-         "verdict": "FAIL"
-        },
-        "infantry_9_1": {
-         "failures": [
-          "seed 101: mean exchange 0.482 < 0.5",
-          "seed 102: mean exchange 0.482 < 0.5",
-          "seed 103: mean exchange 0.481 < 0.5"
-         ],
-         "mean_exchange": 0.48147648660167564,
-         "mean_win_rate": 0.0,
-         "verdict": "FAIL"
-        },
-        "previous_soft_attack": {
-         "failures": [],
-         "mean_exchange": 0.9571152439028688,
-         "mean_win_rate": 1.0,
-         "verdict": "PASS"
-        }
-       },
-       "equipment_ic": 680.0,
-       "line": {
-        "artillery_brigade": 2,
-        "infantry": 8,
-        "mountaineers": 1
-       },
-       "passes_all_fought": false,
-       "proxy_divisions": 26,
-       "screen_exchange": 0.5048,
-       "screen_margin": 0.0,
-       "support": [
-        "artillery"
-       ]
-      },
-      {
-       "all_baselines_fought": false,
-       "divisions_fielded": 20,
-       "duels": {
-        "historical_start_template": {
-         "failures": [
-          "seed 101: mean exchange 0.483 < 0.5",
-          "seed 101: win rate 0.000 < opponent 0.125",
-          "seed 102: mean exchange 0.483 < 0.5",
-          "seed 102: win rate 0.000 < opponent 0.125",
-          "seed 103: mean exchange 0.483 < 0.5",
-          "seed 103: win rate 0.000 < opponent 0.125"
-         ],
-         "mean_exchange": 0.4832540921463493,
-         "mean_win_rate": 0.0,
-         "verdict": "FAIL"
-        },
-        "infantry_9_1": {
-         "failures": [
-          "seed 101: mean exchange 0.470 < 0.5",
-          "seed 101: win rate 0.000 < opponent 0.163",
-          "seed 102: mean exchange 0.470 < 0.5",
-          "seed 102: win rate 0.000 < opponent 0.150",
-          "seed 103: mean exchange 0.470 < 0.5",
-          "seed 103: win rate 0.000 < opponent 0.163"
-         ],
-         "mean_exchange": 0.46966239025884954,
-         "mean_win_rate": 0.0,
-         "verdict": "FAIL"
-        },
-        "previous_soft_attack": {
-         "failures": [],
-         "mean_exchange": 0.9544036716522474,
-         "mean_win_rate": 0.9625,
-         "verdict": "PASS"
-        }
-       },
-       "equipment_ic": 810.0,
-       "line": {
-        "artillery_brigade": 2,
-        "infantry": 12
-       },
-       "passes_all_fought": false,
-       "proxy_divisions": 22,
-       "screen_exchange": 0.5023,
-       "screen_margin": 0.0,
+       "screen_exchange": 0.4731,
+       "screen_margin": -0.0269,
+       "screen_rank": [
+        -0.026935116528029712,
+        0.4730648834719703,
+        610.0,
+        "{\"artillery\": 1, \"artillery_brigade\": 2, \"infantry\": 8}"
+       ],
        "support": [
         "artillery"
        ]
@@ -1659,12 +1585,228 @@
      "counts": {
       "accepted": 11611,
       "enumerated": 21894,
-      "screen_pass": 8,
-      "to_confirm": 8
+      "screen_pass": 0,
+      "to_confirm": 3
      },
+     "extra_shard_confirmation_passes_all_fought": false,
+     "extra_shard_confirmations": [
+      {
+       "all_baselines_fought": true,
+       "divisions_fielded": 26,
+       "duels": {
+        "community_inf_10w": {
+         "failures": [],
+         "mean_exchange": 0.553202648028155,
+         "mean_win_rate": 0.0,
+         "verdict": "PASS"
+        },
+        "community_inf_15w": {
+         "failures": [
+          "seed 101: mean exchange 0.471 < 0.5",
+          "seed 101: win rate 0.000 < opponent 0.062",
+          "seed 102: mean exchange 0.471 < 0.5",
+          "seed 102: win rate 0.000 < opponent 0.062",
+          "seed 103: mean exchange 0.471 < 0.5",
+          "seed 103: win rate 0.000 < opponent 0.062"
+         ],
+         "mean_exchange": 0.47097579080495966,
+         "mean_win_rate": 0.0,
+         "verdict": "FAIL"
+        },
+        "historical_start_template": {
+         "failures": [],
+         "mean_exchange": 0.5030715275567398,
+         "mean_win_rate": 0.0,
+         "verdict": "PASS"
+        },
+        "infantry_9_1": {
+         "failures": [
+          "seed 101: mean exchange 0.486 < 0.5",
+          "seed 102: mean exchange 0.486 < 0.5",
+          "seed 103: mean exchange 0.486 < 0.5",
+          "seed 103: win rate 0.000 < opponent 0.013"
+         ],
+         "mean_exchange": 0.48628476233387596,
+         "mean_win_rate": 0.0,
+         "verdict": "FAIL"
+        },
+        "previous_soft_attack": {
+         "failures": [],
+         "mean_exchange": 0.9560115810941973,
+         "mean_win_rate": 1.0,
+         "verdict": "PASS"
+        }
+       },
+       "equipment_ic": 743.0,
+       "line": {
+        "artillery_brigade": 2,
+        "infantry": 9
+       },
+       "passes_all_fought": false,
+       "proxy_divisions": 24,
+       "screen_exchange": 0.4559,
+       "screen_margin": -0.0441,
+       "screen_rank": [
+        -0.04413833475432727,
+        0.45586166524567273,
+        743.0,
+        "{\"artillery_brigade\": 2, \"engineer\": 1, \"infantry\": 9}"
+       ],
+       "support": [
+        "engineer"
+       ]
+      },
+      {
+       "all_baselines_fought": true,
+       "divisions_fielded": 25,
+       "duels": {
+        "community_inf_10w": {
+         "failures": [],
+         "mean_exchange": 0.5508469507678785,
+         "mean_win_rate": 0.0,
+         "verdict": "PASS"
+        },
+        "community_inf_15w": {
+         "failures": [
+          "seed 101: mean exchange 0.464 < 0.5",
+          "seed 101: win rate 0.000 < opponent 0.075",
+          "seed 102: mean exchange 0.465 < 0.5",
+          "seed 102: win rate 0.000 < opponent 0.087",
+          "seed 103: mean exchange 0.465 < 0.5",
+          "seed 103: win rate 0.000 < opponent 0.087"
+         ],
+         "mean_exchange": 0.4645670539169136,
+         "mean_win_rate": 0.0,
+         "verdict": "FAIL"
+        },
+        "historical_start_template": {
+         "failures": [
+          "seed 101: mean exchange 0.499 < 0.5",
+          "seed 101: win rate 0.000 < opponent 0.038",
+          "seed 102: mean exchange 0.499 < 0.5",
+          "seed 102: win rate 0.000 < opponent 0.038",
+          "seed 103: mean exchange 0.499 < 0.5",
+          "seed 103: win rate 0.000 < opponent 0.038"
+         ],
+         "mean_exchange": 0.4989787869875286,
+         "mean_win_rate": 0.0,
+         "verdict": "FAIL"
+        },
+        "infantry_9_1": {
+         "failures": [
+          "seed 101: mean exchange 0.483 < 0.5",
+          "seed 101: win rate 0.000 < opponent 0.038",
+          "seed 102: mean exchange 0.483 < 0.5",
+          "seed 102: win rate 0.000 < opponent 0.038",
+          "seed 103: mean exchange 0.482 < 0.5",
+          "seed 103: win rate 0.000 < opponent 0.038"
+         ],
+         "mean_exchange": 0.4824944324054756,
+         "mean_win_rate": 0.0,
+         "verdict": "FAIL"
+        },
+        "previous_soft_attack": {
+         "failures": [],
+         "mean_exchange": 0.9573785420070994,
+         "mean_win_rate": 1.0,
+         "verdict": "PASS"
+        }
+       },
+       "equipment_ic": 777.0,
+       "line": {
+        "artillery_brigade": 3,
+        "infantry": 8
+       },
+       "passes_all_fought": false,
+       "proxy_divisions": 23,
+       "screen_exchange": 0.4544,
+       "screen_margin": -0.0456,
+       "screen_rank": [
+        -0.04557849867676533,
+        0.45442150132323467,
+        777.0,
+        "{\"artillery_brigade\": 3, \"engineer\": 1, \"infantry\": 8}"
+       ],
+       "support": [
+        "engineer"
+       ]
+      },
+      {
+       "all_baselines_fought": true,
+       "divisions_fielded": 27,
+       "duels": {
+        "community_inf_10w": {
+         "failures": [],
+         "mean_exchange": 0.528428770048485,
+         "mean_win_rate": 0.0,
+         "verdict": "PASS"
+        },
+        "community_inf_15w": {
+         "failures": [
+          "seed 101: mean exchange 0.439 < 0.5",
+          "seed 101: win rate 0.000 < opponent 0.025",
+          "seed 102: mean exchange 0.439 < 0.5",
+          "seed 102: win rate 0.000 < opponent 0.038",
+          "seed 103: mean exchange 0.439 < 0.5",
+          "seed 103: win rate 0.000 < opponent 0.050"
+         ],
+         "mean_exchange": 0.43871532641385375,
+         "mean_win_rate": 0.0,
+         "verdict": "FAIL"
+        },
+        "historical_start_template": {
+         "failures": [
+          "seed 101: mean exchange 0.481 < 0.5",
+          "seed 102: mean exchange 0.481 < 0.5",
+          "seed 103: mean exchange 0.480 < 0.5"
+         ],
+         "mean_exchange": 0.4807248720958701,
+         "mean_win_rate": 0.0,
+         "verdict": "FAIL"
+        },
+        "infantry_9_1": {
+         "failures": [
+          "seed 101: mean exchange 0.458 < 0.5",
+          "seed 101: win rate 0.000 < opponent 0.038",
+          "seed 102: mean exchange 0.457 < 0.5",
+          "seed 102: win rate 0.000 < opponent 0.038",
+          "seed 103: mean exchange 0.457 < 0.5",
+          "seed 103: win rate 0.000 < opponent 0.050"
+         ],
+         "mean_exchange": 0.4573221322092153,
+         "mean_win_rate": 0.0,
+         "verdict": "FAIL"
+        },
+        "previous_soft_attack": {
+         "failures": [],
+         "mean_exchange": 0.9489180149893781,
+         "mean_win_rate": 0.9875000000000002,
+         "verdict": "PASS"
+        }
+       },
+       "equipment_ic": 618.0,
+       "line": {
+        "artillery_brigade": 2,
+        "infantry": 9
+       },
+       "passes_all_fought": false,
+       "proxy_divisions": 28,
+       "screen_exchange": 0.449,
+       "screen_margin": -0.051,
+       "screen_rank": [
+        -0.050962411916204264,
+        0.44903758808379574,
+        618.0,
+        "{\"artillery_brigade\": 2, \"infantry\": 9}"
+       ],
+       "support": []
+      }
+     ],
      "screened_against": [
+      "community_inf_15w",
       "historical_start_template"
-     ]
+     ],
+     "shards_merged": 2
     }
    },
    "support_units": [
@@ -1703,8 +1845,6 @@
  },
  "schema": "milestone_a_bounds/1",
  "stale_against_committed_duels": [
-  "milestone_a:ROM:1939.9.1:SOV:support_3_to_5",
-  "milestone_a:ROM:1939.9.1:SOV:width_21_to_30",
   "milestone_a:GER:1939.9.1:FRA:support_3_to_5",
   "milestone_a:GER:1939.9.1:FRA:width_21_to_30"
  ],

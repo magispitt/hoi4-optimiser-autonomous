@@ -4,7 +4,7 @@
   "branch": "autonomous-dev",
   "milestone": "v0.90",
   "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
-  "cursor": 154,
+  "cursor": 155,
   "queue_rules": {
     "one_task_per_scheduled_invocation": false,
     "max_task_commits_per_invocation": 3,
@@ -2281,6 +2281,19 @@
       ],
       "done_when": "stale_against_committed_duels is empty or the remainder is recorded NOT_RUN with the reason, the cross-benchmark measurement recorded, approx-tools CI passing; Milestone A stays NOT_MET unless every duel of every benchmark passes; cursor advances by exactly one.",
       "worker_inserted": "follow-up to M008k 2026-12-11; AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07'"
+    },
+    {
+      "id": "M008m",
+      "track": "approximation (milestone A)",
+      "title": "Milestone A: re-screen GER vs FRA support_3_to_5 and width_21_to_30 against the community baselines (the two segments M008l left NOT_RUN)",
+      "objective": "M008l re-screened ROM vs SOV/HUN (0 passers in every segment) but left GER vs FRA support_3_to_5 (34944 templates) and width_21_to_30 (32841) stale against the community baselines: about 45 CPU-minutes, too long for one run after the ROM screens. Run both with --shard (about 8 shards each, about 8-10 minutes per shard on one CPU, two in parallel), merge, and update tools/approx/README.md. Only the GER vs FRA segments are involved: they decide whether a wider or support-heavier GER vs FRA template passes every duel, not whether Milestone A is met (ROM vs SOV/HUN still has no passer, ENG vs GER already passes with the width 10-19 passers).",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Same bounds, seeds, runs, terrains and confirmation rule as milestone_a_bounds; unfinished shards stay NOT_RUN.",
+        "No advisor default, verdict file or gate changes."
+      ],
+      "done_when": "stale_against_committed_duels is empty or the remainder is recorded NOT_RUN with the reason; approx-tools CI passing; Milestone A stays NOT_MET unless every duel of every benchmark passes; cursor advances by exactly one.",
+      "worker_inserted": "follow-up to M008l 2026-12-12; AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07'"
     },
     {
       "id": "E001",

@@ -1675,6 +1675,17 @@ So GER vs FRA has a width 10-19 template that passes every duel of the committed
 re-screened segment, so Milestone A stays NOT_MET. No advisor default, verdict or gate changed and the four-benchmark re-run
 was NOT_RUN (the width range default was already measured not supported at M008g: it turns two passing duels into failures).
 
+M008l (2026-12-12): re-screened against the community baselines, single/sharded runs with the same bounds, seeds, runs and terrains: ROM vs SOV (ROM vs HUN has the same duel setup) support 3-5 at width 20 (3072 templates, 0 passers; 3 nearest misses all fail `community_inf_15w`) and widths 21-30 (21894 templates in 2 shards, 0 passers; 3 nearest misses per shard all fail `community_inf_15w`, none passes every duel). With M008k, ROM vs SOV/HUN therefore has **no passing template in any of the three screened segments**. GER vs FRA support 3-5 (34944 templates) and widths 21-30 (32841) stay **NOT_RUN** (stale, listed in `stale_against_committed_duels`): at about 13 templates per second per CPU they need roughly 45 CPU-minutes, more than the run's 50-minute limit after the ROM screens.
+
+Cross-benchmark measurement (`m008l_cross_benchmark.py`, `m008l_cross_benchmark.json`): the 5 GER vs FRA width 10-19 templates that pass every duel are fought (recorded production search, every baseline, held-out seeds, runs, terrains) as the recommendation on the other three benchmarks and compared with each benchmark's committed verdicts.
+
+| Benchmark | Result for the 5 templates |
+|---|---|
+| ENG vs GER | all 5 pass every one of the six duels (committed: `community_inf_15w` fails) |
+| ROM vs SOV / HUN | all 5 still fail `community_inf_15w`; 5 and 6 plain infantry also fail `infantry_9_1` (a committed PASS turns FAIL); the two with one artillery brigade (1 artillery_brigade + 5 or 6 infantry) hurt no committed pass and turn `historical_start_template` PASS; 7 infantry also fails `historical_start_template` |
+
+So the narrower division is **not a general fix**: it removes the failing duel on GER vs FRA and ENG vs GER but not on the ROM benchmarks, where `community_inf_15w` still fails. Milestone A stays NOT_MET. No advisor default, verdict or gate changed; the width default was already measured not supported (M008g). The duel engine's treatment of narrow divisions is APPROXIMATED. PLANNING_APPROXIMATION; never exactness evidence.
+
 ## Milestone A width range (`milestone_a_width_range.py`, M008g; re-measured by M008h)
 
 PLANNING_APPROXIMATION; `milestone_a_width_range.json`. Each benchmark re-run with infantry widths 10-20 (opt-in `infantry_width_min`; seeds, baselines and thresholds unchanged), 2026-12-11, against the M009b enemy estimate. The M008g table (former estimate) is in git history. **The advisor's default stays at width 20 and no committed verdict changes.**

@@ -1,0 +1,67 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-12T00:05:48Z",
+ "run_finished_at": "2026-12-12T00:48:00Z",
+ "starting_commit": "27af05e9f8377be82c00b4e111f592099a9c75b1",
+ "precommit_head": "27af05e9f8377be82c00b4e111f592099a9c75b1",
+ "topic": "M008l: ROM vs SOV/HUN support 3-5 and widths 21-30 re-screened against the community baselines; GER vs FRA width 10-19 passers fought on the other three benchmarks",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261212T005000Z_M008l_cross_benchmark.json",
+  "tools/approx/README.md",
+  "tools/approx/m008l_cross_benchmark.py",
+  "tools/approx/m008l_cross_benchmark.json",
+  "tools/approx/milestone_a_bounds.json",
+  "tools/approx/tests/test_m008l_cross_benchmark.py"
+ ],
+ "tests": [
+  {
+   "name": "milestone_a_bounds --shard 1/1 support_3_to_5 and --shard 1/2, 2/2 width_21_to_30 on ROM vs SOV; merged with --merge (ROM vs SOV: 0 passers in all three segments; 3 nearest misses fail community_inf_15w)",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "m008l_cross_benchmark (15 template fights on ENG vs GER, ROM vs HUN, ROM vs SOV): ENG vs GER all 5 pass every duel; both ROM benchmarks all 5 still fail community_inf_15w",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "pytest test_m008l_cross_benchmark.py, test_milestone_a_feasibility.py, test_m008i_scoring_separation.py: 21 passed in 427 s",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "milestone_a_bounds support_3_to_5 and width_21_to_30 on GER vs FRA (34944 and 32841 templates, about 45 CPU-minutes)",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  },
+  {
+   "name": "full approximation-tools suite; full four-benchmark re-run; exact-SHA CI of this commit",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 CPUs)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "27af05e9f8377be82c00b4e111f592099a9c75b1",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools completed success on the starting HEAD."
+ },
+ "evidence_used": [
+  "pinned game files (read only)",
+  "committed milestone_a_result*.json",
+  "community_templates.json"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "summary": {
+  "user_facing_capability": "No change to any recommendation. A measurement now answers whether the narrower GER vs FRA division is a general fix: it is not.",
+  "limitation_reduced": "ROM vs SOV/HUN support 3-5 and widths 21-30 are re-screened against the community baselines (0 passers each, nearest misses fail community_inf_15w), so ROM has no passing template in any screened segment. The 5 GER vs FRA width 10-19 passers were fought on the other three benchmarks: all pass every duel on ENG vs GER, none on ROM vs SOV/HUN (community_inf_15w still fails; the plain 5- and 6-infantry templates also turn infantry_9_1 PASS to FAIL; the 1-artillery-brigade templates hurt nothing and fix historical_start_template).",
+  "evidence": "milestone_a_bounds.json (merged, screened_against recorded; stale list now only the two GER vs FRA segments), m008l_cross_benchmark.json; regression test_m008l_cross_benchmark.py recomputes helped/hurt flags and the general_fix/any_hurts summaries from the record.",
+  "flagship_benefits": "No.",
+  "benchmark_results_changed": "None; no advisor default, verdict or gate changed. Width range default stays unadopted.",
+  "remaining_deficiencies": "Milestone A stays NOT_MET: ROM vs SOV/HUN fails community_inf_15w in every screened template. GER vs FRA support_3_to_5 and width_21_to_30 are still stale (follow-up M008m inserted). The engine's treatment of narrow divisions is APPROXIMATED. Exact-SHA CI of this commit was not awaited (approx-tools CI takes about 50 minutes, over the run limit)."
+ },
+ "next_action": "Check exact-SHA CI of this commit (approximation tools can take most of an hour), then tasks[155] (M008m)."
+}
