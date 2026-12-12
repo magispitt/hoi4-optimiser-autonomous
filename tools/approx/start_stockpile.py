@@ -76,6 +76,18 @@ def consume_flag(argv):
     return [x for x in args if x != FLAG]
 
 
+def add_cli(ap):
+    """M016: ``--no-start-stockpile`` as a real option, so ``--config`` / ``--write-config`` record it."""
+    ap.add_argument(FLAG, action="store_true",
+                    help="leave the start equipment stockpile (X084) out; recorded in a saved plan configuration "
+                         "(no effect with --save, whose observed stockpile is used)")
+
+
+def apply_args(args):
+    """Set the stockpile choice of this run from the parsed options (every run starts from its own options)."""
+    set_enabled(not args.no_start_stockpile)
+
+
 def _num(s):
     try:
         v = float(s)

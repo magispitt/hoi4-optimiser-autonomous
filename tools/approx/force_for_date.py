@@ -890,6 +890,14 @@ def sweep_dates(a):
     return None
 
 
+def terrain_given(a, argv):
+    """True when the user chose ``--terrain``, on the command line or in the ``--config`` file (M016)."""
+    pc = getattr(a, "_plan_config", None)
+    if pc is not None:
+        return "terrain" in pc["resolved"]
+    return any(x == "--terrain" or x.startswith("--terrain=") for x in (sys.argv[1:] if argv is None else argv))
+
+
 def main(argv=None):
     from tools.approx.construction_plan import add_slot_cap_arg as cp_add_slot_cap_arg
     from tools.approx import plan_config
@@ -967,10 +975,12 @@ def main(argv=None):
                     help="add the land border with --enemy: provinces, terrain mix and divisions to cover it (X075)")
     ap.add_argument("--divisions-per-border-province", type=float, default=None,
                     help="with --border: divisions per land province on your side of the border (default 1)")
+    from tools.approx import start_stockpile
+    start_stockpile.add_cli(ap)
     plan_config.add_cli(ap)
     try:
-        from tools.approx import start_stockpile
-        a = plan_config.parse_args(ap, start_stockpile.consume_flag(argv))
+        a = plan_config.parse_args(ap, argv)
+        start_stockpile.apply_args(a)
     except plan_config.ConfigError as exc:
         print(plan_config.failure(exc))
         return 2
@@ -1039,8 +1049,7 @@ def main(argv=None):
                     border_sec = border_section(zf, a.tag.strip().upper(), enemies[0], war_date, save,
                                                 a.divisions_per_border_province)
                     w = border_sec["terrain_weights"]["value"]
-                    explicit = any(x == "--terrain" or x.startswith("--terrain=")
-                                   for x in (argv if argv is not None else sys.argv[1:]))
+                    explicit = terrain_given(a, argv)
                     if explicit:
                         border_sec["terrain_weights_applied"] = tagged(
                             False, "APPROXIMATED", "--terrain given: the combat keeps your terrains")

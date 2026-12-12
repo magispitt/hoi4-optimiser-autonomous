@@ -4,6 +4,7 @@ The configuration file is user input, never evidence; nothing here is a golden."
 import argparse
 import io
 import json
+import sys
 from contextlib import redirect_stdout
 
 import pytest
@@ -12,6 +13,7 @@ from tools.approx import branch_compare as bc
 from tools.approx import campaign_plan as cpl
 from tools.approx import force_for_date as ffd
 from tools.approx import plan_config as pc
+from tools.approx import start_stockpile as ss
 
 COMMON = ["--tag", "ROM", "--tank-roles", "light", "--top", "1", "--tank-limit", "10", "--division-limit", "30",
           "--air-limit", "50", "--ship-limit", "20", "--max-hulls", "1",
@@ -155,3 +157,58 @@ def test_typed_override_wins_over_invalid_file_value(tmp_path):
     # an option typed on the command line replaces the file's entry, so that entry is never interpreted
     a = pc.parse_args(parser(), ["--tag", "ROM", "--config", cfg(tmp_path, {"tag": 5})])
     assert a.tag == "ROM"
+
+
+def test_saved_plan_replays_the_stockpile_choice(tmp_path):
+    """M016: a config written with --no-start-stockpile replays without the stockpile, byte for byte."""
+    out = tmp_path / "w.json"
+    args = COMMON[2:] + ["--tag", "SWE", "--war-date", "1937.1.1", "--field", "infantry_10", "--training",
+                         "--division-objective", "soft_attack_per_ic", "--format", "json"]
+    code, first = run(ffd.main, args + ["--no-start-stockpile", "--write-config", str(out)])
+    assert code == 0, first
+    assert json.loads(out.read_text(encoding="utf-8"))["no-start-stockpile"] is True
+    code2, second = run(ffd.main, ["--config", str(out)])
+    assert code2 == 0 and second == first
+    rep = json.loads(second)
+    assert rep["configuration"]["start_stockpile"]["value"] == "excluded"
+    # the default stays on, is recorded, and is a different plan from the excluded one
+    code3, with_stock = run(ffd.main, args + ["--write-config", str(tmp_path / "d.json")])
+    default = json.loads(with_stock)
+    assert code3 == 0 and default["configuration"]["start_stockpile"]["value"] == "included"
+    assert json.loads((tmp_path / "d.json").read_text(encoding="utf-8"))["no-start-stockpile"] is False
+    assert default["training"]["divisions_equipped"]["value"] > rep["training"]["divisions_equipped"]["value"]
+    assert default["configuration"]["sha256"] != rep["configuration"]["sha256"]
+
+
+def test_old_config_without_the_stockpile_key_says_the_default_applies(tmp_path):
+    ap = parser()
+    ss.add_cli(ap)
+    a = pc.parse_args(ap, ["--config", cfg(tmp_path, {"tag": "ROM"})])
+    sec = pc.section(a)
+    assert a.no_start_stockpile is False and sec["resolved"]["no-start-stockpile"] is False
+    assert sec["start_stockpile"]["value"] == "included" and "does not set" in sec["start_stockpile"]["note"]
+    assert "does not set" in pc.footer(a, "markdown") and "does not set" in pc.footer(a, "text")
+
+
+def test_direct_run_with_config_keeps_typed_options(tmp_path, monkeypatch):
+    """M016: main() called with argv=None (python -m tools.approx.campaign_plan) must not drop typed options."""
+    monkeypatch.setattr(sys, "argv", ["prog", "--config", cfg(tmp_path, {"top": 3}), "--tag", "GER"])
+    a = pc.parse_args(parser())
+    assert (a.tag, a.top) == ("GER", 3)
+
+
+def test_campaign_plan_and_branch_compare_accept_no_start_stockpile(tmp_path):
+    for main, extra in ((cpl.main, ["--wars", "bad"]), (bc.main, ["--branch-a", "x", "--branch-b", "y"])):
+        code, out = run(main, ["--tag", "ROM", "--no-start-stockpile", *extra])
+        assert code == 2 and "unrecognized" not in out
+        assert ss.enabled() is False
+    ss.set_enabled(True)
+
+
+def test_terrain_from_the_config_file_counts_as_chosen(tmp_path):
+    ap = parser()
+    ap.add_argument("--terrain", nargs="+", default=["plains"])
+    a = pc.parse_args(ap, ["--tag", "ROM", "--config", cfg(tmp_path, {"terrain": ["mountain"]})])
+    assert ffd.terrain_given(a, [])
+    b = pc.parse_args(ap, ["--tag", "ROM"])
+    assert not ffd.terrain_given(b, ["--tag", "ROM"]) and ffd.terrain_given(b, ["--terrain", "hills"])

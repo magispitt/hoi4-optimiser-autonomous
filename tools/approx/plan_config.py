@@ -8,6 +8,8 @@
   strings, flag options take a boolean. Unknown keys, wrong types and bad choices exit 2; nothing is ignored.
 * Options given on the command line override the file's values (a list option is replaced, never merged).
 * The file is user input, never evidence. Nothing here reads game files.
+* The start-stockpile choice (``no-start-stockpile``, where the tool has it) is always recorded, default included;
+  a file without the key replays with the default (stockpile included) and the report says so (M016).
 * When ``--config`` or ``--write-config`` is used the report echoes the resolved configuration and its sha256
   (the sha256 of the canonical, key-sorted JSON), so a plan can be re-run exactly. A run without either option is
   byte-unchanged from before X083.
@@ -17,9 +19,12 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sys
 
 CLASSIFICATION = "PLANNING_APPROXIMATION"
 CONTROL = ("config", "write-config")
+STOCKPILE_KEY = "no-start-stockpile"
+ALWAYS_RECORDED = (STOCKPILE_KEY,)  # M016: written even at its default, so a saved plan states the choice
 
 
 class ConfigError(Exception):
@@ -135,6 +140,7 @@ def _given_on_cli(ap, argv):
 
 def parse_args(ap, argv=None):
     """Parse with the optional configuration file; the namespace gets ``_plan_config`` (None when not used)."""
+    argv = list(sys.argv[1:] if argv is None else argv)  # M016: a direct run must keep its typed options
     cli = _given_on_cli(ap, argv)
     cfg_path = getattr(cli, "config", None)
     write_path = getattr(cli, "write_config", None)
@@ -155,17 +161,19 @@ def parse_args(ap, argv=None):
         if opts[k].dest not in typed:
             synth += _tokens(k, opts[k], v)
     with _Raiser(ap):
-        a = ap.parse_args(synth + list(argv if argv is not None else []))
+        a = ap.parse_args(synth + argv)
     resolved = {}
     for k, act in opts.items():
-        if act.dest in typed or k in file_vals:
+        if act.dest in typed or k in file_vals or k in ALWAYS_RECORDED:
             val = getattr(a, act.dest)
             if _is_flag(act):
-                if val != act.default:
+                if val != act.default or k in ALWAYS_RECORDED:
                     resolved[k] = val
             else:
                 resolved[k] = val
-    a._plan_config = {"resolved": resolved, "sha256": sha256(resolved)}
+    a._plan_config = {"resolved": resolved, "sha256": sha256(resolved),
+                      "stockpile_unset_in_file": (cfg_path is not None and STOCKPILE_KEY in opts
+                                                  and STOCKPILE_KEY not in file_vals)}
     if write_path is not None:
         try:
             with open(write_path, "w", encoding="utf-8") as fh:
@@ -180,9 +188,20 @@ def section(a):
     pc = getattr(a, "_plan_config", None)
     if pc is None:
         return None
-    return {"resolved": pc["resolved"], "sha256": pc["sha256"], "status": "APPROXIMATED",
-            "note": "user-supplied option values (never evidence); the sha256 is of the canonical key-sorted JSON "
-                    "of the resolved options"}
+    out = {"resolved": pc["resolved"], "sha256": pc["sha256"], "status": "APPROXIMATED",
+           "note": "user-supplied option values (never evidence); the sha256 is of the canonical key-sorted JSON "
+                   "of the resolved options"}
+    if STOCKPILE_KEY in pc["resolved"]:
+        excluded = pc["resolved"][STOCKPILE_KEY]
+        if excluded:
+            why = "--no-start-stockpile: the start equipment stockpile is left out"
+        elif pc["stockpile_unset_in_file"]:
+            why = (f"the configuration file does not set {STOCKPILE_KEY}: the default (start stockpile included) "
+                   "applies")
+        else:
+            why = "default: the start equipment stockpile is included"
+        out["start_stockpile"] = {"value": "excluded" if excluded else "included", "note": why}
+    return out
 
 
 def attach(a, rep):
@@ -199,12 +218,14 @@ def footer(a, fmt):
     if sec is None:
         return ""
     body = json.dumps(sec["resolved"], indent=1, sort_keys=True)
+    stock = sec.get("start_stockpile")
+    stock = "" if stock is None else f"start stockpile {stock['value']}: {stock['note']}"
     if fmt in ("html", "print"):
-        return f"\n<!-- resolved configuration sha256={sec['sha256']}\n{body}\n-->\n"
+        return f"\n<!-- resolved configuration sha256={sec['sha256']}\n{body}\n{stock}\n-->\n"
     if fmt == "markdown":
         return (f"\n## Resolved configuration\n\nsha256 `{sec['sha256']}` ({sec['status']}: {sec['note']})\n\n"
-                f"```json\n{body}\n```\n")
-    return f"\nresolved configuration sha256 {sec['sha256']}\n{body}\n"
+                f"```json\n{body}\n```\n" + (f"\n{stock}\n" if stock else ""))
+    return f"\nresolved configuration sha256 {sec['sha256']}\n{body}\n" + (f"{stock}\n" if stock else "")
 
 
 def failure(exc):

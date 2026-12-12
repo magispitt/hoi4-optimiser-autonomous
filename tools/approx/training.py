@@ -12,9 +12,11 @@ Named rule (APPROXIMATED, ``READINESS_RULE``): training starts only once the div
 allocated; the division's training time is the longest ``training_time`` of its sub-units (the game's combining rule
 is not stated in the files read); training runs at full speed from the start. Divisions ready by the war date are
 therefore the divisions fielded (equipment and manpower) ``training_time`` days earlier; the latest date training
-may start is the war date minus the training time. Partial-equipment training, training experience effects and
-manpower reserved for training are UNRESOLVED. A war date within the training time of the start gives no ready
-new divisions.
+may start is the war date minus the training time. Day zero (M016): when that date is the start date itself, the
+divisions equipped from the start (or save) stockpile alone, and manned, are ready; no production exists yet.
+Partial-equipment training, training experience effects and
+manpower reserved for training are UNRESOLVED. A war date before the start date plus the training time gives no
+ready new divisions.
 
 Never writes to or feeds back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits;
 never exactness evidence. Land-derived values stay EXPERIMENTAL (Land Designer goldens unrecoverable,
@@ -120,6 +122,18 @@ def _day(date):
         raise TrainingError(str(exc)) from exc
 
 
+def fielded_at_start(field):
+    """Divisions of a ``field_force`` section that are equipped and manned on day zero: stockpile units only (no
+    production exists yet), never above the manpower limit."""
+    limits = [int(r.get("stockpile_units", 0) / r["need_per_division"] + 1e-9)
+              for r in field["equipment_limit"]["value"] if r["need_per_division"] > 0]
+    manned = field["divisions_manned"]["value"]
+    if not limits or manned is None:
+        return tagged(None, "UNRESOLVED", "equipment or manpower limit on the start date is UNRESOLVED")
+    return tagged(min(min(limits), manned), "APPROXIMATED",
+                  "day zero: equipped from the stockpile alone (no production yet) and manned")
+
+
 def build(zf, template_data, war_date, start, field_now, field_at, times=None, defines=None):
     """X086 section. ``field_now`` is the ``field_force`` section at ``war_date``; ``field_at(date)`` returns the
     ``field_force`` section for the same plan evaluated at ``date`` (called once, at the training-start deadline)."""
@@ -131,15 +145,15 @@ def build(zf, template_data, war_date, start, field_now, field_at, times=None, d
     equipped = field_now["divisions_equipped"]
     fielded = field_now["divisions_fielded"]
     unresolved = [tagged(f"{what}", "UNRESOLVED", note) for what, note in UNRESOLVED_NOTES]
-    if deadline_day <= start_day:
-        ready_val, ready_note = 0, (f"war date {war_date} is not after the start {start} plus the training time "
+    if deadline_day < start_day:
+        ready_val, ready_note = 0, (f"war date {war_date} is before the start {start} plus the training time "
                                     f"({days} days); no new division can finish training")
         deadline = day_to_date(deadline_day)
         at_deadline = None
     else:
         deadline = day_to_date(deadline_day)
-        earlier = field_at(deadline)
-        at_deadline = earlier["divisions_fielded"]
+        at_deadline = (fielded_at_start(field_now) if deadline_day == start_day
+                       else field_at(deadline)["divisions_fielded"])
         if at_deadline["value"] is None or fielded["value"] is None:
             ready_val, ready_note = None, "divisions fielded is UNRESOLVED at the deadline or at the war date"
         else:

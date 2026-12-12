@@ -235,9 +235,12 @@ def main(argv=None):
     ap.add_argument("--zip", default=None)
     from tools.approx.construction_plan import add_slot_cap_arg
     add_slot_cap_arg(ap)
+    from tools.approx import start_stockpile
+    start_stockpile.add_cli(ap)
     plan_config.add_cli(ap)
     try:
         a = plan_config.parse_args(ap, argv)
+        start_stockpile.apply_args(a)
     except plan_config.ConfigError as exc:
         print(plan_config.failure(exc))
         return 2

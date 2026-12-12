@@ -130,3 +130,54 @@ def test_force_for_date_field_without_training_still_rejected():
     with redirect_stdout(buf):
         rc = ffd.main(["--tag", TAG, "--war-date", "1939.1.1", "--field", "infantry_7_2"])
     assert rc == 2
+
+
+def _day_zero_field(stock_units, manned=5, fielded=1):
+    """Synthetic X035 section: one archetype, need 100 per division, no dependence on game files."""
+    return {"equipment_limit": {"value": [{"archetype": "infantry_equipment", "need_per_division": 100,
+                                           "produced_units": 100, "stockpile_units": stock_units}]},
+            "divisions_equipped": {"value": fielded}, "divisions_manned": {"value": manned},
+            "divisions_fielded": {"value": fielded}}
+
+
+def test_division_ready_at_setup_counts_exactly_at_start_plus_training_days(zf):
+    """M016: equipped and manned on day zero with 60 training days: 0 ready at start+59, 1 at start+60."""
+    times = {"m016_unit": {"training_time": 60.0, "file_line": "synthetic:1"}}
+    tpl = {"name": "m016", "line": {"m016_unit": 1}, "support": []}
+    start = trn.date_to_day("1936.1.1")
+
+    def no_call(date):
+        raise AssertionError("there is no production plan to evaluate on or before the start date")
+    for offset, ready in ((59, 0), (60, 1)):
+        war = trn.day_to_date(start + offset)
+        sec = trn.build(zf, tpl, war, "1936.1.1", _day_zero_field(100), no_call, times=times, defines={})
+        assert sec["divisions_ready"]["value"] == ready, offset
+        assert sec["earliest_ready_date"]["value"] == trn.day_to_date(start + 60)
+    # nothing in the stockpile: nothing is ready on the day-zero boundary, though one is fielded by the war date
+    war = trn.day_to_date(start + 60)
+    sec = trn.build(zf, tpl, war, "1936.1.1", _day_zero_field(0), no_call, times=times, defines={})
+    assert sec["divisions_ready"]["value"] == 0
+    # one day later the earlier plan is evaluated as before
+    seen = []
+    sec = trn.build(zf, tpl, trn.day_to_date(start + 61), "1936.1.1", _day_zero_field(100),
+                    lambda d: seen.append(d) or _day_zero_field(100), times=times, defines={})
+    assert seen == [trn.day_to_date(start + 1)] and sec["divisions_ready"]["value"] == 1
+
+
+def test_day_zero_readiness_from_the_real_start_stockpile(zf):
+    """M016 on real data: Sweden's start rifle stockpile supplies divisions that are ready on start + training days."""
+    tpl = load_template_arg("infantry_10")
+    days = int(trn.template_training(zf, tpl)["division_training_days"]["value"])
+    war = trn.day_to_date(trn.date_to_day("1936.1.1") + days)
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        rc = pp.main(["--tag", "SWE", "--war-date", war, "--allocation", json.dumps({"infantry_equipment_1": 1.0}),
+                      "--field", "infantry_10", "--training", "--format", "json"])
+    assert rc == 0, buf.getvalue()
+    field = json.loads(buf.getvalue())["field"]
+    sec = field["training"]
+    expected = min(min(r.get("stockpile_units", 0) // r["need_per_division"]
+                       for r in field["equipment_limit"]["value"]), field["divisions_manned"]["value"])
+    assert sec["training_start_deadline"]["value"] == "1936.1.1"
+    assert sec["divisions_ready"]["value"] == min(expected, field["divisions_fielded"]["value"])
+    assert sec["divisions_ready"]["value"] > 0

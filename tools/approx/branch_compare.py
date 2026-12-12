@@ -199,10 +199,12 @@ def main(argv=None):
         ap.add_argument(f"--{k}", type=int, default=None)
     ap.add_argument("--format", choices=("markdown", "json", "text", "html", "print"), default="markdown")
     ap.add_argument("--zip", default=None)
+    from tools.approx import start_stockpile
+    start_stockpile.add_cli(ap)
     plan_config.add_cli(ap)
     try:
-        from tools.approx import start_stockpile
-        a = plan_config.parse_args(ap, start_stockpile.consume_flag(argv))
+        a = plan_config.parse_args(ap, argv)
+        start_stockpile.apply_args(a)
     except plan_config.ConfigError as exc:
         print(plan_config.failure(exc))
         return 2
