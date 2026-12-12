@@ -1,0 +1,57 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-12T12:05:44Z",
+ "run_finished_at": "2026-12-12T12:12:15Z",
+ "starting_commit": "39e073e0e0c33c7d6a6abf89b41e6859351f6d71",
+ "precommit_head": "39e073e0e0c33c7d6a6abf89b41e6859351f6d71",
+ "topic": "L01c Land Combat Laboratory 3: batch experiments and sensitivity",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/approx/land_lab.py",
+  "tools/approx/land_lab_batch.py",
+  "tools/approx/land_batches/terrain_by_template.json",
+  "tools/approx/tests/test_land_lab_batch.py",
+  "tools/approx/README.md",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261212T121215Z_L01c_land_lab_batch.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_land_lab_batch, test_land_lab, test_front_door, test_project_readiness, test_ci_workflow: 136 passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py: CONTROL_PLANE_OK",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "remaining approximation-tools test files (run by CI)",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "39e073e0e0c33c7d6a6abf89b41e6859351f6d71",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools success."
+ },
+ "evidence_used": [
+  "certified Land Combat Simulator v2.9 and Designer Combat Adapter v1.0 through land_lab (unmodified)",
+  "division_eval (certified Land Designer v0.14)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "summary": {
+  "project": "L01",
+  "user_facing_capability": "Compare many land battle scenarios in one command (a list, or every combination of a parameter grid) in one table, and see whether the best option changes across the range of one uncertain input.",
+  "example_command": "python -m tools.approx.land_lab --batch terrain_by_template --jobs 2 --format markdown --csv table.csv",
+  "evidence": "Regressions: a 2x2 grid gives 4 rows equal to 4 individual land_lab runs; cache hits reported; two processes give the same rows; the sensitivity report flags a leader change. Example run (12 rows, 38 s with 2 jobs here): ROM attacking HUN 10/0 on plains, 9/1 vs 10/0 IC exchange leader changes between entrenchment 0 and 10 by small margins (0.400 vs 0.402, 0.290 vs 0.283); on mountain 10/0 leads throughout.",
+  "remaining_deficiencies": "Sampling noise is flagged only for win probability; losses and IC exchange margins need reruns with another seed (the plains leader change above is within a few percent). Options are compared from side mine only. At most 500 rows. No air support, weather or movement.",
+  "effects_on_dependents": "L01d can write its acceptance scenarios as batch files; O01 can reuse build_batch_report as the user-visible evaluator. Single-scenario land_lab output and simulator results unchanged.",
+  "known_failures": "Milestone A stays NOT_MET."
+ },
+ "next_action": "Confirm exact-SHA CI (approximation tools takes about 50-60 minutes), then tasks[161] A028."
+}

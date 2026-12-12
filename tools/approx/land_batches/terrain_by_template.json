@@ -1,0 +1,12 @@
+{
+ "schema": "land_lab_batch/1",
+ "name": "ROM 9/1 or 10/0 attacking HUN 10/0, plains or mountain, unknown entrenchment",
+ "description": "Two attacker templates x two terrains, repeated over the defender's entrenchment (the uncertain input).",
+ "base": "infantry_9_1_vs_10_0",
+ "grid": {
+  "sides.mine.groups.0.template": ["infantry_9_1", "infantry_10"],
+  "battle.terrain": ["plains", "mountain"]
+ },
+ "sensitivity": {"input": "sides.enemy.modifiers.entrenchment", "from": 0, "to": 10, "steps": 3, "metric": "ic_exchange",
+                 "choice": "sides.mine.groups.0.template"}
+}

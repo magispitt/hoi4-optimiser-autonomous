@@ -1067,7 +1067,19 @@ Copy a file from `tools/approx/land_scenarios/`, edit it and run it; no Python e
 python -m tools.approx.land_lab infantry_9_1_vs_10_0 --format markdown --csv battle.csv
 ```
 
-As in the simulator, planning and country breakthrough act only for the attacker, entrenchment and country defence only for the defender; setting one on the other side is reported under `warnings`. The expected-value engine needs one division group per side and no catalogue tactics. Not modelled yet: air support, CAS and anti-air (queued L01f), weather, movement; batch runs and sensitivity are queued (L01c). Planning approximation only, never exactness evidence.
+As in the simulator, planning and country breakthrough act only for the attacker, entrenchment and country defence only for the defender; setting one on the other side is reported under `warnings`. The expected-value engine needs one division group per side and no catalogue tactics. Not modelled yet: air support, CAS and anti-air (queued L01f), weather, movement; batch runs and sensitivity are described below. Planning approximation only, never exactness evidence.
+
+### Batch comparisons and sensitivity (`land_lab_batch.py`, L01c)
+
+```
+python -m tools.approx.land_lab --batch terrain_by_template                      # bundled: 2 templates x 2 terrains x 3 entrenchment levels
+python -m tools.approx.land_lab --batch my_batch.json --jobs 2 --format markdown --csv table.csv
+python -m tools.approx.land_lab --list-batches
+```
+
+A batch file (`schema` `land_lab_batch/1`, examples in `tools/approx/land_batches/`) has either `scenarios` (a list of scenario files, example names or inline scenarios) or `base` (one of those) with a `grid` mapping dotted scenario keys (`battle.terrain`, `sides.mine.groups.0.template`, `sides.enemy.modifiers.entrenchment`, `date`, ...) to lists of values; every combination is one row. The table gives per row the outcome probabilities, duration, manpower lost, replacement IC and the IC exchange (enemy replacement IC / mine), from the stochastic engine where it ran. Each row is an ordinary `land_lab` run, so any row can be reproduced by itself.
+
+`sensitivity` varies one uncertain input (`input`, with `values` or `from`/`to`/`steps`) and reports the best option for side `mine` at each value by `metric` (`ic_exchange` default, `mine_victory_probability`, `mine_replacement_ic`, `mine_manpower_lost`, `enemy_replacement_ic`), whether no option stays best across the range, and the margin to the next option. `choice` names the grid key(s) you can actually choose between (for example the template); the other grid keys (terrain) are then compared separately. Sampling noise is flagged only for win probability; for losses and IC exchange check small margins with more runs or another seed. Technology sets and evaluated templates are cached between rows and the hit counts are printed; `--jobs N` uses N processes with the same results. At most 500 rows. A row that cannot run (for example an illegal template) is listed as failed with its cause; exit 2 if the batch is invalid or no row ran.
 
 ## Air matchup (`air_matchup.py`, X036)
 

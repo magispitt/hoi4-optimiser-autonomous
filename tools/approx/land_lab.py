@@ -15,8 +15,12 @@ Never exactness evidence.
 L01b: reports also classify outcomes (with 95% intervals for stochastic runs), split losses by side, group and
 equipment type with their replacement IC, and give hourly organisation/strength trajectories.
 
+L01c: ``--batch`` runs a scenario list or a parameter grid and a one-input sensitivity report
+(``land_lab_batch.py``).
+
 CLI:  python -m tools.approx.land_lab <scenario.json | example name> [--format json|text|markdown] [--csv PATH]
-      python -m tools.approx.land_lab --list-examples | --list-doctrine-sources
+      python -m tools.approx.land_lab --batch <batch.json | example name> [--jobs N] [--format ...] [--csv PATH]
+      python -m tools.approx.land_lab --list-examples | --list-batches | --list-doctrine-sources
 """
 from __future__ import annotations
 
@@ -340,11 +344,30 @@ def write_csv(report, path):
                 writer.writerow({"engine": engine, "seed": t["seed"], **row})
 
 
-def build_report(zf, scenario, base_dir=HERE, combat=None, land=None, zip_path=None):
+class Cache:
+    """Results shared between the scenarios of one batch (technology sets, evaluated templates, tactic
+    catalogue), with hit and miss counts. Cached values are read, never modified."""
+
+    def __init__(self):
+        self.store, self.counts = {}, {}
+
+    def get(self, kind, key, build):
+        count = self.counts.setdefault(kind, {"hits": 0, "misses": 0})
+        full = (kind, json.dumps(key, sort_keys=True, default=str))
+        if full in self.store:
+            count["hits"] += 1
+        else:
+            count["misses"] += 1
+            self.store[full] = build()
+        return self.store[full]
+
+
+def build_report(zf, scenario, base_dir=HERE, combat=None, land=None, zip_path=None, cache=None):
     from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
     sc = validate_scenario(scenario)
     sim, adapter, creport = combat or dm._combat()
     land = land or de._land()
+    cache = cache or Cache()
     date, start = sc["date"], sc.get("start", "1936.1.1")
     dlcs, context = tuple(sc.get("dlc", ())), sc.get("stat_context", "date")
     battle_in, engine_in = sc.get("battle", {}), sc.get("engine", {})
@@ -352,7 +375,8 @@ def build_report(zf, scenario, base_dir=HERE, combat=None, land=None, zip_path=N
     for side in SIDES:
         s = sc["sides"][side]
         try:
-            tr = tech_report(zf, s["tag"], date, (), start)
+            tr = cache.get("technologies", [s["tag"], date, start],
+                           lambda: tech_report(zf, s["tag"], date, (), start))
         except TechAtDateError as exc:
             raise LandLabError(f"sides.{side} ({s['tag']}): {exc}") from exc
         techs = list(tr["technologies"]["value"])
@@ -363,7 +387,8 @@ def build_report(zf, scenario, base_dir=HERE, combat=None, land=None, zip_path=N
             if isinstance(tpl, str):
                 local = base_dir / tpl
                 tpl = de.load_template_arg(str(local) if local.is_file() else tpl)
-            ev = de.evaluate(tpl, techs + assumed, dlcs, context, land, raw=True)
+            ev = cache.get("templates", [tpl, sorted(set(techs + assumed)), list(dlcs), context],
+                           lambda: de.evaluate(tpl, techs + assumed, dlcs, context, land, raw=True))
             label = f"{side} {tr['tag']} group {i} ({dm.tpl_name(tpl)})"
             spec, stats = dm.adapt_side(adapter, sim, ev, label)
             groups.append({"label": label, "template_name": dm.tpl_name(tpl), "stats": stats, "spec": spec,
@@ -390,7 +415,7 @@ def build_report(zf, scenario, base_dir=HERE, combat=None, land=None, zip_path=N
         if engine != "stochastic":
             raise LandLabError("catalogue tactics are only supported by the stochastic engine (the simulator's "
                                "expected-value engine cannot average a tactic catalogue)")
-        catalogue, unlocks = tactic_catalogue(sim, zip_path)
+        catalogue, unlocks = cache.get("tactic_catalogue", [str(zip_path)], lambda: tactic_catalogue(sim, zip_path))
         kwargs.update(tactics="automatic", tactic_catalog=catalogue, doctrine_tactic_unlocks=unlocks,
                       tactic_trigger_mode="evaluate",
                       attacker_country_tag=side_out[attacker]["tag"], defender_country_tag=side_out[defender]["tag"],
@@ -550,10 +575,24 @@ def main(argv=None):
     ap.add_argument("--format", choices=("json", "text", "markdown"), default="text")
     ap.add_argument("--csv", default=None, help="also write the hourly trajectories to this CSV file")
     ap.add_argument("--list-examples", action="store_true")
+    ap.add_argument("--batch", default=None, help="batch JSON file or bundled batch name (see --list-batches)")
+    ap.add_argument("--jobs", type=int, default=None, help="with --batch: worker processes (default 1)")
+    ap.add_argument("--list-batches", action="store_true")
     ap.add_argument("--list-doctrine-sources", action="store_true")
     ap.add_argument("--zip", default=None)
     a = ap.parse_args(argv)
     try:
+        if a.list_batches:
+            from tools.approx import land_lab_batch as lb
+            print("\n".join(lb.batch_names()))
+            return 0
+        if a.batch:
+            from tools.approx import land_lab_batch as lb
+            if a.scenario:
+                raise LandLabError("give either a scenario or --batch, not both")
+            return lb.run_cli(a.batch, 1 if a.jobs is None else a.jobs, a.format, a.csv, a.zip)
+        if a.jobs is not None:
+            raise LandLabError("--jobs needs --batch")
         if a.list_examples:
             print("\n".join(example_names()))
             return 0
