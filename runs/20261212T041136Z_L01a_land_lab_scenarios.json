@@ -1,0 +1,59 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-12T04:05:31Z",
+ "run_finished_at": "2026-12-12T04:11:36Z",
+ "starting_commit": "dc50add3cb99c5aee57b4edd3b3fe768a08e9456",
+ "precommit_head": "dc50add3cb99c5aee57b4edd3b3fe768a08e9456",
+ "topic": "L01a Land Combat Laboratory 1: scenario file and the simulator inputs division_matchup does not expose",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/approx/land_lab.py",
+  "tools/approx/land_lab_schema.json",
+  "tools/approx/land_scenarios/infantry_9_1_vs_10_0.json",
+  "tools/approx/land_scenarios/mixed_assault_on_entrenched_line.json",
+  "tools/approx/tests/test_land_lab.py",
+  "tools/approx/__main__.py",
+  "tools/approx/README.md",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261212T041136Z_L01a_land_lab_scenarios.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest tools/approx/tests/test_land_lab.py test_front_door.py test_division_matchup.py: 100 passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py: CONTROL_PLANE_OK",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "full approximation-tools suite and exact-SHA CI of this commit",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "dc50add3cb99c5aee57b4edd3b3fe768a08e9456",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools both success on the starting HEAD."
+ },
+ "evidence_used": [
+  "certified Land Combat Simulator v2.9 and Designer Combat Adapter v1.0 (unmodified, byte-verified)",
+  "pinned zip common/combat_tactics.txt and common/doctrines/"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "summary": {
+  "project": "L01",
+  "user_facing_capability": "Write a JSON battle scenario and run it without editing Python: mixed division groups, starting organisation/strength, planning, entrenchment, experience, commander skills, country modifiers, supply, night penalty, attack directions, encirclement, rivers, forts, catalogue tactics, and equal-IC or equal-manpower sizing.",
+  "example_command": "python -m tools.approx.land_lab mixed_assault_on_entrenched_line",
+  "evidence": "Regressions: the bundled 9/1 vs 10/0 scenario equals division_matchup; on that case planning 0.3, entrenchment 10 and starting organisation 0.3 move the expected result in the documented direction; equal-IC/manpower totals are within one division of the target; unknown keys and illegal templates exit 2.",
+  "remaining_deficiencies": "Air support/CAS/AA, weather and movement not applied; several groups or catalogue tactics need the stochastic engine; no loss-by-equipment report, trajectories, batch or sensitivity yet (L01b, L01c); doctrine stat bonuses only as typed-in modifiers; only mixed-group execution (not its combat behaviour) is tested; catalogue tactics rely on the simulator's own 'evaluate' trigger mode and have no independent reference.",
+  "effects_on_dependents": "L01b-L01d and L01f build on this scenario format. Flagship advisor and Milestone A results unchanged.",
+  "known_failures": "Milestone A stays NOT_MET."
+ },
+ "next_action": "Confirm exact-SHA CI (approximation tools takes about 50-60 minutes), then tasks[156] E001."
+}

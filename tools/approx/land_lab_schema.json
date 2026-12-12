@@ -1,0 +1,68 @@
+{
+ "schema": "land_lab_scenario/1",
+ "note": "PLANNING_APPROXIMATION. Allowed keys of a land_lab scenario file, with units and provenance. land_lab rejects any key not listed here.",
+ "top": {
+  "schema": {"required": true, "unit": "text", "description": "must be land_lab_scenario/1"},
+  "name": {"unit": "text", "description": "label shown in the report"},
+  "description": {"unit": "text", "description": "free text"},
+  "date": {"required": true, "unit": "YYYY.M.D", "description": "date of the technology sets (both sides)"},
+  "start": {"unit": "YYYY.M.D", "default": "1936.1.1", "description": "research start date for tech_at_date"},
+  "dlc": {"unit": "list of DLC names", "default": [], "description": "enabled DLCs for template legality"},
+  "stat_context": {"unit": "date|none", "default": "date", "description": "see division_eval"},
+  "sides": {"required": true, "unit": "object with keys mine and enemy"},
+  "battle": {"unit": "object"},
+  "sizing": {"unit": "object"},
+  "engine": {"unit": "object"}
+ },
+ "side": {
+  "tag": {"required": true, "unit": "country tag"},
+  "assume_technologies": {"unit": "list of technology ids", "default": [], "description": "user assertion, added to the set at the date"},
+  "groups": {"required": true, "unit": "list of division groups"},
+  "modifiers": {"unit": "object", "default": {}},
+  "doctrine_sources": {"unit": "list of doctrine unlock source ids", "default": [], "description": "only with tactics catalogue; list with --list-doctrine-sources"}
+ },
+ "group": {
+  "template": {"required": true, "unit": "bundled example name, JSON file path (relative to the scenario file) or inline template object"},
+  "quantity": {"required": true, "unit": "divisions (integer >= 1); with equal_ic/equal_manpower sizing of this side it is only the mix ratio"}
+ },
+ "modifiers": {
+  "starting_organization": {"type": "number", "min": 0, "max": 1, "default": 1.0, "unit": "fraction of maximum organisation", "applies": "both"},
+  "starting_strength": {"type": "number", "min": 0, "max": 1, "default": 1.0, "unit": "fraction of maximum strength (HP)", "applies": "both"},
+  "planning": {"type": "number", "min": 0, "max": 5, "default": 0.0, "unit": "fraction bonus (0.3 = +30%)", "applies": "attacker"},
+  "planning_decay_per_day": {"type": "number", "min": 0, "max": 5, "default": 0.01, "unit": "fraction lost per day of combat", "applies": "attacker"},
+  "entrenchment": {"type": "number", "min": 0, "max": 100, "default": 0.0, "unit": "entrenchment levels (2% per level in the simulator)", "applies": "defender"},
+  "experience_attack": {"type": "number", "min": -1, "max": 5, "default": 0.0, "unit": "fraction bonus", "applies": "both"},
+  "experience_defense": {"type": "number", "min": -1, "max": 5, "default": 0.0, "unit": "fraction bonus to defence/breakthrough", "applies": "both"},
+  "leader_skill": {"type": "integer", "min": 0, "max": 10, "default": 0, "unit": "general skill level (tactic selection only)", "applies": "both"},
+  "field_marshal_skill": {"type": "integer", "min": 0, "max": 10, "default": 0, "unit": "field marshal skill level (tactic selection only)", "applies": "both"},
+  "commander_attack_skill": {"type": "integer", "min": 0, "max": 10, "default": 0, "unit": "commander attack skill level", "applies": "both"},
+  "commander_defense_skill": {"type": "integer", "min": 0, "max": 10, "default": 0, "unit": "commander defence skill level", "applies": "both"},
+  "country_attack": {"type": "number", "min": -1, "max": 10, "default": 0.0, "unit": "fraction bonus", "applies": "both"},
+  "country_defense": {"type": "number", "min": -1, "max": 10, "default": 0.0, "unit": "fraction bonus", "applies": "defender"},
+  "country_breakthrough": {"type": "number", "min": -1, "max": 10, "default": 0.0, "unit": "fraction bonus", "applies": "attacker"},
+  "out_of_supply": {"type": "number", "min": 0, "max": 1, "default": 0.0, "unit": "0 supplied .. 1 fully out of supply", "applies": "both"},
+  "night_attack_penalty": {"type": "number", "min": 0, "max": 1, "default": 0.5, "unit": "fraction of attack lost at night", "applies": "both"}
+ },
+ "battle": {
+  "terrain": {"unit": "simulator terrain name", "default": "plains"},
+  "attacker": {"unit": "mine|enemy", "default": "mine"},
+  "river": {"unit": "None|Small|Large", "default": "None"},
+  "fort_level": {"unit": "0..10", "default": 0},
+  "attack_directions": {"unit": "1..32 directions", "default": 1},
+  "defender_encircled": {"unit": "true|false", "default": false},
+  "daylight_fraction": {"unit": "fraction of the day in daylight", "default": 0.6},
+  "daylight_start_hour": {"unit": "hour 0..23", "default": 6},
+  "max_hours": {"unit": "hours", "default": "simulator default (336)"},
+  "tactics": {"unit": "disabled|catalogue", "default": "disabled", "description": "catalogue: combat_tactics.txt and doctrine unlocks of the pinned zip; stochastic engine only"}
+ },
+ "sizing": {
+  "mode": {"unit": "explicit|equal_ic|equal_manpower", "default": "explicit"},
+  "reference_side": {"unit": "mine|enemy", "description": "this side keeps its quantities; the other is sized to its total"},
+  "budget": {"unit": "equipment IC (equal_ic) or manpower (equal_manpower)", "description": "size BOTH sides to this total; exclusive with reference_side"}
+ },
+ "engine": {
+  "engine": {"unit": "both|expected|stochastic", "default": "both (stochastic with catalogue tactics or several groups on a side)"},
+  "runs": {"unit": "1..5000 stochastic runs", "default": 100},
+  "seed": {"unit": "integer", "default": 1}
+ }
+}

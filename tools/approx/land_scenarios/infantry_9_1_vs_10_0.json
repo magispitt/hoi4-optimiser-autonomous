@@ -1,0 +1,12 @@
+{
+ "schema": "land_lab_scenario/1",
+ "name": "ROM 9/1 attacks HUN 10/0 on plains",
+ "description": "Same inputs as `division_matchup --tag ROM --enemy HUN --date 1936.6.1 --template infantry_9_1 --enemy-template infantry_10 --divisions 4 --enemy-divisions 4`; no modifiers.",
+ "date": "1936.6.1",
+ "sides": {
+  "mine": {"tag": "ROM", "groups": [{"template": "infantry_9_1", "quantity": 4}]},
+  "enemy": {"tag": "HUN", "groups": [{"template": "infantry_10", "quantity": 4}]}
+ },
+ "battle": {"terrain": "plains", "attacker": "mine"},
+ "engine": {"engine": "both", "runs": 100, "seed": 1}
+}

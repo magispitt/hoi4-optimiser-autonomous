@@ -1,0 +1,15 @@
+{
+ "schema": "land_lab_scenario/1",
+ "name": "Planned two-group assault on an entrenched river line, equal equipment IC",
+ "date": "1936.6.1",
+ "sides": {
+  "mine": {"tag": "ROM",
+           "groups": [{"template": "infantry_9_1", "quantity": 2}, {"template": "infantry_10", "quantity": 1}],
+           "modifiers": {"planning": 0.3}},
+  "enemy": {"tag": "HUN", "groups": [{"template": "infantry_10", "quantity": 6}],
+            "modifiers": {"entrenchment": 10}}
+ },
+ "battle": {"terrain": "hills", "attacker": "mine", "river": "Small", "attack_directions": 2},
+ "sizing": {"mode": "equal_ic", "reference_side": "enemy"},
+ "engine": {"engine": "stochastic", "runs": 100, "seed": 1}
+}
