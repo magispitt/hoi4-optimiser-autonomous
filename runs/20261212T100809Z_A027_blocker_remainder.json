@@ -1,0 +1,63 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-12T10:05:30Z",
+ "run_finished_at": "2026-12-12T10:08:09Z",
+ "starting_commit": "eff32ea6ee896e71793423467e28f573134c61b7",
+ "precommit_head": "eff32ea6ee896e71793423467e28f573134c61b7",
+ "topic": "A027 v0.90 blocker remainder report",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "working/v090/source_provenance/source_blocker_remainder.py",
+  "working/v090/source_provenance/source_blocker_remainder_cli.py",
+  "working/v090/source_provenance/test_source_blocker_remainder.py",
+  "working/v090/source_provenance/BLOCKER_REMAINDER.json",
+  "working/v090/source_provenance/BLOCKER_REMAINDER.md",
+  ".github/workflows/source-contract-v2.yml",
+  "OPEN_ISSUES.json",
+  "PROJECT_STATE.json",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261212T100809Z_A027_blocker_remainder.json"
+ ],
+ "tests": [
+  {
+   "name": "full source-contract-v2 pytest list including test_source_blocker_remainder.py: 493 passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py: CONTROL_PLANE_OK; the three source-contract --check scripts and source_blocker_remainder_cli.py --check",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "approximation-tools suite (no tools/approx change; path filter NOT_APPLICABLE)",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "eff32ea6ee896e71793423467e28f573134c61b7",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools success at eff32ea; source-contract NOT_APPLICABLE (path filter)."
+ },
+ "evidence_used": [
+  "working/v090/source_provenance/COVERAGE_MATRIX_V2.json",
+  "ACTIVE_CONTRIBUTOR_CONDITION_EVAL.json",
+  "DLC_GATED_CONTRIBUTORS.json",
+  "COUNTRY_LEADER_CONTRIBUTOR_BOUND.json",
+  "CHAT1_V3_PRESENCE_AWARE_RECONCILIATION.json"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "summary": {
+  "project": "exact",
+  "user_facing_capability": "One file now says everything that still keeps factory efficiency fail-closed for the accepted ENG root, by contributor domain and v3 field, with the evidence each item would need: 117 of 332 source sites unresolved (53 MIO, 49 country_leader, 7 decisions, 4 static modifiers, 3 ideas, 1 focus) and 7 v3 fields.",
+  "example_command": "python working/v090/source_provenance/source_blocker_remainder_cli.py --check; less working/v090/source_provenance/BLOCKER_REMAINDER.md",
+  "evidence": "Counts in the report equal the inputs' counts (regression); an unmapped reason or inputs from different sources fail closed (regressions).",
+  "remaining_deficiencies": "Resolves nothing. Next-evidence wording is worker judgement, not evidence. Domain completeness is unproven. The blocker stays OPEN; flagship advisor and benchmarks are unchanged.",
+  "effects_on_dependents": "Tells A028 (MIO bound) that 53 of the 117 unresolved sites are MIO.",
+  "known_failures": "Milestone A stays NOT_MET."
+ },
+ "next_action": "Confirm exact-SHA repository validation and source-contract CI, then tasks[159] P001."
+}

@@ -1,0 +1,370 @@
+{
+  "active_contributors": [
+    {
+      "applicability": "UNRESOLVED",
+      "brace_path": [
+        "technologies",
+        "basic_machine_tools"
+      ],
+      "components": [
+        "cap"
+      ],
+      "condition_truth": "TRUE",
+      "magnitude_and_stacking": "NOT_RESOLVED",
+      "path": "common/technologies/industry.txt"
+    },
+    {
+      "applicability": "UNRESOLVED",
+      "brace_path": [
+        "technologies",
+        "improved_machine_tools"
+      ],
+      "components": [
+        "cap"
+      ],
+      "condition_truth": "TRUE",
+      "magnitude_and_stacking": "NOT_RESOLVED",
+      "path": "common/technologies/industry.txt"
+    },
+    {
+      "applicability": "UNRESOLVED",
+      "brace_path": [
+        "technologies",
+        "advanced_machine_tools"
+      ],
+      "components": [
+        "cap"
+      ],
+      "condition_truth": "TRUE",
+      "magnitude_and_stacking": "NOT_RESOLVED",
+      "path": "common/technologies/industry.txt"
+    },
+    {
+      "applicability": "UNRESOLVED",
+      "brace_path": [
+        "technologies",
+        "dispersed_industry"
+      ],
+      "components": [
+        "start"
+      ],
+      "condition_truth": "TRUE",
+      "magnitude_and_stacking": "NOT_RESOLVED",
+      "path": "common/technologies/industry.txt"
+    },
+    {
+      "applicability": "UNRESOLVED",
+      "brace_path": [
+        "technologies",
+        "dispersed_industry2"
+      ],
+      "components": [
+        "start"
+      ],
+      "condition_truth": "TRUE",
+      "magnitude_and_stacking": "NOT_RESOLVED",
+      "path": "common/technologies/industry.txt"
+    },
+    {
+      "applicability": "UNRESOLVED",
+      "brace_path": [
+        "technologies",
+        "dispersed_industry3"
+      ],
+      "components": [
+        "start"
+      ],
+      "condition_truth": "TRUE",
+      "magnitude_and_stacking": "NOT_RESOLVED",
+      "path": "common/technologies/industry.txt"
+    }
+  ],
+  "all_required_contributors_resolved": false,
+  "authoritative_modifier_ledger": null,
+  "bounds": {
+    "country_leader": {
+      "active_country_leader_pointer": "UNRESOLVED",
+      "bound_status": "BOUNDED_NO_CAP_GAIN_START_KEY_FOR_ANY_SERIALIZED_LEADER",
+      "matrix_instances_on_a_serialized_leader_trait": 0,
+      "premise": "The active country leader is one of the serialized ruling-party references. The snapshot lists them but carries no pointer, so this premise is stated, not proven.",
+      "scope": "Active country-leader traits and country_leader blocks only. Appointed advisors, ideas, ideology and every other contributor domain are outside this bound."
+    },
+    "dlc": {
+      "active_dlc_ids_status": "UNRESOLVED",
+      "gated_by_matrix_category": {
+        "RESOLVED_ACTIVE": 0,
+        "RESOLVED_INACTIVE": 17,
+        "UNRESOLVED": 0
+      },
+      "gated_instance_count": 17,
+      "limit": "A lexical has_dlc is not proof that the DLC condition gates the factory-efficiency modifier. The unresolved DLC bitset can change the applicability of exactly the listed instances and no others reached by this scan; RESOLVED_INACTIVE instances stay inactive for their other, independently resolved reasons.",
+      "unanchored_instance_count": 29
+    }
+  },
+  "classification": "NON_AUTHORITATIVE_V090_BLOCKER_REMAINDER",
+  "cross_cutting_reasons": [
+    {
+      "id": "APPLICABILITY_NOT_PROVEN",
+      "next_evidence": "Source-defined scope and applicability rules for each contributor family.",
+      "statement": "Every matrix instance still carries applicability UNRESOLVED; RESOLVED_ACTIVE and RESOLVED_INACTIVE are presence results only."
+    },
+    {
+      "id": "MAGNITUDE_AND_STACKING_NOT_RESOLVED",
+      "next_evidence": "Source-defined magnitude, stacking and rounding for cap, gain and start.",
+      "statement": "6 active contributors have a TRUE gating condition, 0 FALSE and 0 UNKNOWN; none has a resolved magnitude or stacking order."
+    },
+    {
+      "id": "DOMAIN_COMPLETENESS_UNATTESTED",
+      "next_evidence": "An attested contributor-domain inventory, including runtime and script-added modifiers.",
+      "statement": "No diagnostic proves that the 332 located source sites are every contributor that could be in force."
+    }
+  ],
+  "domains": {
+    "common/bop": {
+      "category_counts": {
+        "RESOLVED_ACTIVE": 0,
+        "RESOLVED_INACTIVE": 10,
+        "UNRESOLVED": 0
+      },
+      "instance_count": 10,
+      "unresolved_reasons": []
+    },
+    "common/country_leader": {
+      "category_counts": {
+        "RESOLVED_ACTIVE": 0,
+        "RESOLVED_INACTIVE": 0,
+        "UNRESOLVED": 49
+      },
+      "instance_count": 49,
+      "unresolved_reasons": [
+        {
+          "category_reason": "DIAGNOSTIC_STATUS_UNRESOLVED",
+          "component_counts": {
+            "cap": 34,
+            "gain": 23,
+            "start": 8
+          },
+          "diagnostic": "leader_adviser_identity",
+          "diagnostic_reason": "EXACT_ID_NOT_FOUND_TRAIT_SERIALIZATION_COMPLETENESS_UNATTESTED",
+          "instance_count": 49,
+          "next_evidence": "Source-backed proof of which serialized fields list every adviser/leader trait in force, so that an absent trait id can be read as inactive."
+        }
+      ]
+    },
+    "common/decisions": {
+      "category_counts": {
+        "RESOLVED_ACTIVE": 0,
+        "RESOLVED_INACTIVE": 0,
+        "UNRESOLVED": 7
+      },
+      "instance_count": 7,
+      "unresolved_reasons": [
+        {
+          "category_reason": "DIAGNOSTIC_STATUS_UNRESOLVED",
+          "component_counts": {
+            "cap": 6,
+            "gain": 3,
+            "start": 1
+          },
+          "diagnostic": "decision_identity",
+          "diagnostic_reason": "EXACT_ID_NOT_FOUND_SERIALIZATION_COMPLETENESS_UNATTESTED",
+          "instance_count": 7,
+          "next_evidence": "Source-backed proof that active decision modifiers are completely serialized, so that an absent decision id can be read as inactive."
+        }
+      ]
+    },
+    "common/dynamic_modifiers": {
+      "category_counts": {
+        "RESOLVED_ACTIVE": 0,
+        "RESOLVED_INACTIVE": 71,
+        "UNRESOLVED": 0
+      },
+      "instance_count": 71,
+      "unresolved_reasons": []
+    },
+    "common/ideas": {
+      "category_counts": {
+        "RESOLVED_ACTIVE": 0,
+        "RESOLVED_INACTIVE": 122,
+        "UNRESOLVED": 3
+      },
+      "instance_count": 125,
+      "unresolved_reasons": [
+        {
+          "category_reason": "DIAGNOSTIC_STATUS_UNRESOLVED",
+          "component_counts": {
+            "cap": 3,
+            "gain": 3,
+            "start": 1
+          },
+          "diagnostic": "idea_save_activation",
+          "diagnostic_reason": null,
+          "instance_count": 3,
+          "next_evidence": "Brace-path anchoring of the modifier line to one idea id in the pinned file, then the same active-idea membership test the other idea rows use."
+        }
+      ]
+    },
+    "common/military_industrial_organization": {
+      "category_counts": {
+        "RESOLVED_ACTIVE": 0,
+        "RESOLVED_INACTIVE": 0,
+        "UNRESOLVED": 53
+      },
+      "instance_count": 53,
+      "unresolved_reasons": [
+        {
+          "category_reason": "DIAGNOSTIC_STATUS_INITIAL_TRAIT_SERIALIZATION_ABSENT",
+          "component_counts": {
+            "cap": 3
+          },
+          "diagnostic": "mio_identity",
+          "diagnostic_reason": null,
+          "instance_count": 3,
+          "next_evidence": "Source-defined rule for when an MIO initial_trait applies (the save does not serialize it)."
+        },
+        {
+          "category_reason": "DIAGNOSTIC_STATUS_SELECTED_POLICY_SERIALIZATION_ABSENT",
+          "component_counts": {
+            "cap": 12,
+            "gain": 10
+          },
+          "diagnostic": "mio_identity",
+          "diagnostic_reason": null,
+          "instance_count": 12,
+          "next_evidence": "A serialized or source-derivable selected-policy value per MIO; unlocked lists are not selection."
+        },
+        {
+          "category_reason": "DIAGNOSTIC_STATUS_SOURCE_SITE_MIO_STRUCTURE_UNRESOLVED",
+          "component_counts": {},
+          "diagnostic": "mio_identity",
+          "diagnostic_reason": null,
+          "instance_count": 9,
+          "next_evidence": "Source resolution of include/override MIO structure so the modifier line maps to one MIO trait."
+        },
+        {
+          "category_reason": "DIAGNOSTIC_STATUS_TOKEN_NOT_IN_UNLOCKED_TRAITS_COMPLETENESS_UNATTESTED",
+          "component_counts": {
+            "cap": 8,
+            "gain": 17
+          },
+          "diagnostic": "mio_identity",
+          "diagnostic_reason": null,
+          "instance_count": 21,
+          "next_evidence": "Source-backed proof that the serialized unlocked-trait list is complete for each MIO."
+        },
+        {
+          "category_reason": "IDENTITY_MATCH_ACTIVATION_UNRESOLVED",
+          "component_counts": {
+            "cap": 3,
+            "gain": 7
+          },
+          "diagnostic": "mio_identity",
+          "diagnostic_reason": null,
+          "instance_count": 8,
+          "next_evidence": "Activation semantics for an unlocked trait (assigned design team/line), since unlocking is not use."
+        }
+      ]
+    },
+    "common/modifiers": {
+      "category_counts": {
+        "RESOLVED_ACTIVE": 0,
+        "RESOLVED_INACTIVE": 1,
+        "UNRESOLVED": 4
+      },
+      "instance_count": 5,
+      "unresolved_reasons": [
+        {
+          "category_reason": "DIAGNOSTIC_STATUS_UNRESOLVED",
+          "component_counts": {
+            "cap": 4
+          },
+          "diagnostic": "static_modifier_state",
+          "diagnostic_reason": "NO_SOURCE_DEFINED_APPLICATION_RULE",
+          "instance_count": 4,
+          "next_evidence": "A source-defined rule saying when the static difficulty modifier is applied."
+        }
+      ]
+    },
+    "common/national_focus": {
+      "category_counts": {
+        "RESOLVED_ACTIVE": 0,
+        "RESOLVED_INACTIVE": 0,
+        "UNRESOLVED": 1
+      },
+      "instance_count": 1,
+      "unresolved_reasons": [
+        {
+          "category_reason": "DIAGNOSTIC_STATUS_UNRESOLVED",
+          "component_counts": {
+            "start": 1
+          },
+          "diagnostic": "national_focus_state",
+          "diagnostic_reason": "ABSENT_FROM_SINGLE_VALUE_COMPLETED_FIELD_COMPLETENESS_NOT_ATTESTED",
+          "instance_count": 1,
+          "next_evidence": "A complete completed-focus history for the granting country; the single-value field cannot show absence."
+        }
+      ]
+    },
+    "common/technologies": {
+      "category_counts": {
+        "RESOLVED_ACTIVE": 6,
+        "RESOLVED_INACTIVE": 5,
+        "UNRESOLVED": 0
+      },
+      "instance_count": 11,
+      "unresolved_reasons": []
+    }
+  },
+  "factory_efficiency_execution_authorized": false,
+  "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
+  "primary_blocker_status": "OPEN",
+  "report_version": 1,
+  "snapshot_sha256": "6f043919c81deb8446463751d1ff63f07511e6db0379634336622b0110c004e9",
+  "source_applicability_proven": false,
+  "source_sha256": "f5cda349e661ab608534f15723ecc591d890873d3221a35092412c8c52cdb845",
+  "totals": {
+    "applicability_unresolved": 332,
+    "matrix_instances": 332,
+    "resolved_active": 6,
+    "resolved_inactive": 209,
+    "unresolved": 117,
+    "v3_unresolved_fields": 7
+  },
+  "v3_fields": {
+    "active_dlc_ids": {
+      "next_evidence": "A source-defined bit order for the serialized DLC bitset.",
+      "reason": "Chat 1 preserves DLC state as integer bitset 257535. v2 requires textual DLC IDs and offers no unresolved/bitset representation; converting it requires source/decoder semantics not present in the accepted observation.",
+      "v3_presence_state": "UNRESOLVED"
+    },
+    "active_identifiers": {
+      "next_evidence": "A source-backed active-leader pointer rule and complete decision/conditional identities.",
+      "reason": "The v2 field is bare arrays with no completeness/presence wrapper. Chat 1 has an unresolved active-country-leader pointer and unresolved decision/conditional semantics, so emitting arrays could falsely imply a complete active set.",
+      "v3_presence_state": "UNRESOLVED"
+    },
+    "active_persistent_effects": {
+      "next_evidence": "Source binding of each observed flag, decision, focus and timed idea to its effect.",
+      "reason": "Flags, decisions, focus/history and timed-idea state are observed, but v2 requires source-bound active persistent-effect containers. Source applicability/provenance is unresolved and the bare array cannot encode that unresolved state.",
+      "v3_presence_state": "UNRESOLVED"
+    },
+    "active_subjects": {
+      "next_evidence": "Per-subject military and civilian factory counts from an accepted pre-turn source.",
+      "reason": "The 11 subject/autonomy relations are exact, but v2 additionally requires per-subject military_factory_counts and civilian_factory_counts. Those inventories are not present in the accepted Chat 1 snapshot.",
+      "v3_presence_state": "UNRESOLVED"
+    },
+    "country_state": {
+      "next_evidence": "An attested original_tag value for the observed country.",
+      "reason": "v2 requires original_tag as a string. The accepted Chat 1 snapshot does not serialize or attest original_tag; ENG target context cannot be promoted to an observed original_tag.",
+      "v3_presence_state": "UNRESOLVED"
+    },
+    "mio_instances": {
+      "next_evidence": "Serialized or source-derivable selected policies and selected traits per MIO.",
+      "reason": "Every serialized MIO explicitly lacks a distinct selected-policy field. v2 requires selected_policies and selected_traits arrays with no ABSENT/UNRESOLVED state. Empty arrays would incorrectly turn absence into none; unlocked_traits are not silently relabelled selected_traits.",
+      "v3_presence_state": "UNRESOLVED"
+    },
+    "variable_values": {
+      "next_evidence": "A representation or source rule for the serialized array-valued country variables.",
+      "reason": "Chat 1 country variables include the serialized random array as well as numeric values. v2 permits only number/numeric-string values and has no presence/completeness wrapper, so silently dropping incompatible serialized state would overclaim completeness.",
+      "v3_presence_state": "UNRESOLVED"
+    }
+  }
+}
