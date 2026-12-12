@@ -30,6 +30,8 @@ import statistics
 import sys
 from pathlib import Path
 
+from tools.approx import project_readiness
+
 HERE = Path(__file__).resolve().parent
 PLAN = HERE / "milestone_a_plan.json"
 READINESS = HERE / "readiness.json"
@@ -115,7 +117,7 @@ def benchmark_entry(result):
             "excluded_baselines": result.get("excluded_baselines", [])}
 
 
-def build_gate(entries):
+def build_gate(entries, previous_projects=None):
     """Gate content from ``{benchmark_id: entry}``.  Ready only when every required scenario has an entry that is MET;
     a required scenario with no entry is recorded as a NOT_RUN failure."""
     failures = []
@@ -134,7 +136,11 @@ def build_gate(entries):
     legacy = ({"status": primary["status"], "benchmark": primary["benchmark"], "failures": primary["failures"],
                "excluded_baselines": primary["excluded_baselines"]} if primary else
               {"status": "NOT_MET", "benchmark": None, "failures": [], "excluded_baselines": []})
+    projects = project_readiness.project_section(
+        entries, failures, ready,
+        project_readiness.committed_projects(READINESS) if previous_projects is None else previous_projects)
     return {"schema": READINESS_SCHEMA, "classification": "PLANNING_APPROXIMATION", "exactness_evidence": False,
+            "projects": projects,
             "flagship": {"tool": "force_for_date", "ready": ready,
                          "milestones": {"A": legacy},
                          "benchmarks": {bid: entries[bid] for bid in entries}},
@@ -151,7 +157,7 @@ def readiness_record(result, previous=None):
     if previous:
         entries.update((previous.get("flagship") or {}).get("benchmarks") or {})
     entries[result["benchmark_id"]] = benchmark_entry(result)
-    return build_gate(entries)
+    return build_gate(entries, previous.get("projects") if previous else None)
 
 
 def flagship_not_ready(path=READINESS):

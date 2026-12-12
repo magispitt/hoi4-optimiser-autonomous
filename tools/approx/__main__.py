@@ -3,7 +3,8 @@
 Forwards the arguments and the exit code to the named tool's own `main` and adds no mechanics: a forwarded call
 prints exactly what `python -m tools.approx.<tool> [args]` prints. `list` prints each tool's one-line purpose
 (its module docstring's first line) and its status read from the trust table in `tools/approx/README.md`, the
-single source of status. Nothing is duplicated here. An unknown tool name fails closed with exit 2.
+single source of status. Each line also shows the tool's roadmap project, readiness class and that class's
+status from `readiness.json` (P001, `project_readiness.py`). Nothing is duplicated here. An unknown tool name fails closed with exit 2.
 Never exactness evidence."""
 import ast
 import importlib
@@ -82,13 +83,16 @@ def not_ready():
 
 
 def list_text():
+    from tools.approx import project_readiness
     statuses = trust_statuses()
     blocked = not_ready()
+    projects = project_readiness.committed_projects()
     width = max(len(t) for t in TOOLS)
     lines = ["PLANNING_APPROXIMATION tools (python -m tools.approx <tool> [args]); status from tools/approx/README.md:"]
     for tool in TOOLS:
         flag = f"  NOT READY (acceptance: {'; '.join(blocked[tool])})" if tool in blocked else ""
-        lines.append(f"{tool:<{width}}  {statuses.get(tool, NOT_LISTED):<12}  {purpose(tool)}{flag}")
+        lines.append(f"{tool:<{width}}  {statuses.get(tool, NOT_LISTED):<12}  {purpose(tool)}  "
+                     f"[{project_readiness.status_text(tool, projects)}]{flag}")
     lines.append("Never exactness evidence. A tool name not in this list exits 2.")
     return "\n".join(lines)
 

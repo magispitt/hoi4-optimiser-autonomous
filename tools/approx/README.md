@@ -1303,6 +1303,15 @@ an index with each exact command line. `python -m tools.approx.examples --write`
 the examples demonstrate usage, are never exactness evidence, and are not recommendations. `examples` is a
 documentation generator, not a model, so it has no trust-table row of its own: it inherits `force_for_date`.
 
+## Per-project readiness (`project_readiness.py`, P001)
+
+`readiness.json` also has a `projects` section keyed by `PRODUCT_ROADMAP.json` ids. Each project has four separate classes
+(`laboratory`, `model_validation`, `optimizer`, `integrated_planner`) with `status` (`READY`, `NOT_READY`, `NOT_ASSESSED`),
+`evidence` and `failures`. Milestone A is recorded as `O01` optimizer and `S04` integrated-planner `NOT_READY`; the flagship
+record and its verdicts are unchanged, and no other class or project is affected by them. `python -m tools.approx list`
+shows each tool's project, class and that class's status. `NOT_ASSESSED` means nobody has recorded a check, not that the tool
+fails; `READY` would be a usability record, never exactness evidence.
+
 ## Milestone A benchmark and product-readiness gate (`milestone_a.py`, `readiness.json`, M004)
 
 ```

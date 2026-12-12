@@ -1,0 +1,63 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-12T10:05:30Z",
+ "run_finished_at": "2026-12-12T10:18:54Z",
+ "starting_commit": "eff32ea6ee896e71793423467e28f573134c61b7",
+ "precommit_head": "31e7e765c05423987c56e1c5a3653c894fa5d2b7",
+ "topic": "P001 per-project readiness records",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/approx/project_readiness.py",
+  "tools/approx/milestone_a.py",
+  "tools/approx/__main__.py",
+  "tools/approx/readiness.json",
+  "tools/approx/README.md",
+  "tools/approx/tests/test_project_readiness.py",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261212T101854Z_P001_project_readiness.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_project_readiness, test_front_door, test_milestone_a, test_acceptance, test_milestone_a_diagnosis, test_milestone_a_feasibility, test_milestone_a_remedy_probe: 164 passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "comparison: readiness.json without the new projects key equals the previous file",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "remaining approximation-tools test files (run by CI)",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "31e7e765c05423987c56e1c5a3653c894fa5d2b7",
+  "status": "PASS",
+  "details": "HOI4 repository validation and source-contract v2 success at 31e7e76; approximation tools NOT_APPLICABLE (path filter)."
+ },
+ "evidence_used": [
+  "PRODUCT_ROADMAP.json",
+  "tools/approx/readiness.json"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "summary": {
+  "project": "S04",
+  "user_facing_capability": "`python -m tools.approx list` now shows which roadmap project each tool serves, what kind of tool it is and whether that readiness class is recorded READY, NOT_READY or NOT_ASSESSED; an optimizer failing no longer reads as its laboratory failing.",
+  "example_command": "python -m tools.approx list",
+  "evidence": "Regression: a failing Milestone A gate leaves L01 laboratory NOT_ASSESSED or a previously recorded READY; flagship record and verdicts byte-equivalent apart from the new projects key.",
+  "remaining_deficiencies": "Only O01 optimizer and S04 integrated planner are assessed (both NOT_READY); every other class is NOT_ASSESSED. The tool-to-project mapping is worker judgement. PRODUCT_ROADMAP.json is unchanged.",
+  "effects_on_dependents": "L01d can record L01 laboratory readiness under projects.L01.laboratory; gate rewrites keep it.",
+  "known_failures": "Milestone A stays NOT_MET."
+ },
+ "next_action": "Confirm exact-SHA approximation-tools and repository validation CI, then tasks[160] L01c."
+}
