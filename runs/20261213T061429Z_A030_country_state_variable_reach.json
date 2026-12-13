@@ -1,0 +1,54 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-13T06:05:38Z",
+ "run_finished_at": "2026-12-13T06:14:29Z",
+ "starting_commit": "89196559a2c8d4c1fc2c6f26422dab91b1a0a0f3",
+ "precommit_head": "5cbc04674390ca12dfb21361afe613cc40b64ef7",
+ "topic": "A030: original_tag and country-variable reach into factory-efficiency contributors",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  ".github/workflows/control-plane.yml",
+  "working/v090/source_universe/country_state_variable_reach.py",
+  "working/v090/source_universe/test_country_state_variable_reach.py",
+  "working/v090/source_universe/COUNTRY_STATE_VARIABLE_REACH_REPORT.json",
+  "working/v090/source_universe/COUNTRY_STATE_VARIABLE_REACH_REPORT.md",
+  "runs/20261213T061429Z_A030_country_state_variable_reach.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_country_state_variable_reach: 7 passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "country_state_variable_reach.py --write, then --check inside the tests",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "python3 tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout"
+  },
+  {
+   "name": "rest of the repository-validation workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "5cbc04674390ca12dfb21361afe613cc40b64ef7",
+  "status": "PASS",
+  "details": "HOI4 repository validation success; approximation-tools path-filtered (not applicable)."
+ },
+ "evidence_used": [
+  "pinned game-files archive, read-only",
+  "COVERAGE_MATRIX_V2.json (A022)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[172] (L01f).",
+ "notes": "project: exact. user can now: see, per factory-efficiency contributor, whether its definition tests original_tag or a country variable, with file and line. example command: python3 -B working/v090/source_universe/country_state_variable_reach.py --check (report: COUNTRY_STATE_VARIABLE_REACH_REPORT.md). result: neither original_tag nor country variables can be bounded to no effect. Gating references: original_tag 82 instances (14 UNRESOLVED in the matrix), tag 11 (2), country variables 76 (5); all 332 instances located. hand re-derivation: SWI_focus_on_military_production (common/decisions/SWI.txt lines 4459-4497: original_tag at 4462, check_variable at 4465) and basic_machine_tools (common/technologies/industry.txt lines 3-38: no reference). assumptions: SOV, persia and switzerland idea files have one unclosed brace each, parsed with it appended at the end; their single matrix row covers every definition in the file holding an efficiency key, so those rows are file-level unions. limitations: conditions not evaluated; effects elsewhere that add a contributor not traced; scripted calls followed by name. country_state and variable_values stay UNRESOLVED; primary blocker stays open; no exact owner, schema or evidence changed; flagship advisor and benchmarks unchanged. known failures: none new."
+}

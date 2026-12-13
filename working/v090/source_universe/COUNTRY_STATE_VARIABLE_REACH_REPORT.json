@@ -1,0 +1,5030 @@
+{
+ "authoritative_modifier_ledger": null,
+ "classification": "NON_AUTHORITATIVE_ORIGINAL_TAG_AND_VARIABLE_REACH",
+ "conditions_evaluated": false,
+ "country_state_field": "UNRESOLVED",
+ "country_state_original_tag": "CONTRIBUTORS_LISTED",
+ "external_activation_paths_traced": false,
+ "factory_efficiency_execution_authorized": false,
+ "files_parsed_with_appended_closing_braces": {
+  "common/ideas/SOV.txt": 1,
+  "common/ideas/persia.txt": 1,
+  "common/ideas/switzerland.txt": 1
+ },
+ "instance_count": 332,
+ "instances": [
+  {
+   "category": "UNRESOLVED",
+   "components": [
+    "cap"
+   ],
+   "definition": "NOR_focus_on_training",
+   "instance": 59,
+   "path": "common/decisions/NOR.txt",
+   "references": [
+    {
+     "block": "NOR_AAT",
+     "detail": "original_tag = NOR",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 17,
+     "path": "common/scripted_triggers/NOR_scripted_triggers.txt",
+     "via": [
+      "decision category NOR_democratic_preparation_decisions_category",
+      "NOR_AAT (common/decisions/categories/NOR_decision_categories.txt:35)"
+     ]
+    }
+   ],
+   "source_domain": "common/decisions"
+  },
+  {
+   "category": "UNRESOLVED",
+   "components": [
+    "cap"
+   ],
+   "definition": "NOR_public_investment_drive",
+   "instance": 60,
+   "path": "common/decisions/NOR.txt",
+   "references": [
+    {
+     "block": "NOR_AAT",
+     "detail": "original_tag = NOR",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 17,
+     "path": "common/scripted_triggers/NOR_scripted_triggers.txt",
+     "via": [
+      "decision category NOR_democratic_preparation_decisions_category",
+      "NOR_AAT (common/decisions/categories/NOR_decision_categories.txt:35)"
+     ]
+    }
+   ],
+   "source_domain": "common/decisions"
+  },
+  {
+   "category": "UNRESOLVED",
+   "components": [
+    "cap"
+   ],
+   "definition": "NOR_alt_dem_focus_on_training",
+   "instance": 61,
+   "path": "common/decisions/NOR.txt",
+   "references": [
+    {
+     "block": "visible/OR/AND",
+     "detail": "check_variable",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 49,
+     "path": "common/decisions/categories/NOR_decision_categories.txt",
+     "via": [
+      "decision category NOR_allied_democratic_preparation_decisions_category"
+     ]
+    },
+    {
+     "block": "NOR_AAT",
+     "detail": "original_tag = NOR",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 17,
+     "path": "common/scripted_triggers/NOR_scripted_triggers.txt",
+     "via": [
+      "decision category NOR_allied_democratic_preparation_decisions_category",
+      "NOR_AAT (common/decisions/categories/NOR_decision_categories.txt:54)"
+     ]
+    }
+   ],
+   "source_domain": "common/decisions"
+  },
+  {
+   "category": "UNRESOLVED",
+   "components": [
+    "cap"
+   ],
+   "definition": "NOR_alt_dem_public_investment_drive",
+   "instance": 62,
+   "path": "common/decisions/NOR.txt",
+   "references": [
+    {
+     "block": "visible/OR/AND",
+     "detail": "check_variable",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 49,
+     "path": "common/decisions/categories/NOR_decision_categories.txt",
+     "via": [
+      "decision category NOR_allied_democratic_preparation_decisions_category"
+     ]
+    },
+    {
+     "block": "NOR_AAT",
+     "detail": "original_tag = NOR",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 17,
+     "path": "common/scripted_triggers/NOR_scripted_triggers.txt",
+     "via": [
+      "decision category NOR_allied_democratic_preparation_decisions_category",
+      "NOR_AAT (common/decisions/categories/NOR_decision_categories.txt:54)"
+     ]
+    }
+   ],
+   "source_domain": "common/decisions"
+  },
+  {
+   "category": "UNRESOLVED",
+   "components": [
+    "cap",
+    "gain"
+   ],
+   "definition": "NOR_alt_dem_prioritize_production",
+   "instance": 63,
+   "path": "common/decisions/NOR.txt",
+   "references": [
+    {
+     "block": "custom_cost_trigger",
+     "detail": "check_variable",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1993,
+     "path": "common/decisions/NOR.txt",
+     "via": []
+    },
+    {
+     "block": "complete_effect/hidden_effect",
+     "detail": "subtract_from_variable",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 2002,
+     "path": "common/decisions/NOR.txt",
+     "via": []
+    },
+    {
+     "block": "NOR_AAT",
+     "detail": "original_tag = NOR",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 17,
+     "path": "common/scripted_triggers/NOR_scripted_triggers.txt",
+     "via": [
+      "decision category NOR_allied_democratic_deploy_prep_decisions_category",
+      "NOR_AAT (common/decisions/categories/NOR_decision_categories.txt:84)"
+     ]
+    }
+   ],
+   "source_domain": "common/decisions"
+  },
+  {
+   "category": "UNRESOLVED",
+   "components": [
+    "gain"
+   ],
+   "definition": "SWE_socialists_reforms_decision_efficiency_gain",
+   "instance": 64,
+   "path": "common/decisions/SWE.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = SWE",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 1458,
+     "path": "common/decisions/SWE.txt",
+     "via": []
+    },
+    {
+     "block": "allowed",
+     "detail": "original_tag = SWE",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 48,
+     "path": "common/decisions/categories/SWE_decision_categories.txt",
+     "via": [
+      "decision category SWE_politics"
+     ]
+    }
+   ],
+   "source_domain": "common/decisions"
+  },
+  {
+   "category": "UNRESOLVED",
+   "components": [
+    "cap",
+    "gain",
+    "start"
+   ],
+   "definition": "SWI_focus_on_military_production",
+   "instance": 65,
+   "path": "common/decisions/SWI.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = SWI",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 4462,
+     "path": "common/decisions/SWI.txt",
+     "via": []
+    },
+    {
+     "block": "visible",
+     "detail": "check_variable",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 4465,
+     "path": "common/decisions/SWI.txt",
+     "via": []
+    },
+    {
+     "block": "custom_cost_trigger",
+     "detail": "check_variable",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 4479,
+     "path": "common/decisions/SWI.txt",
+     "via": []
+    },
+    {
+     "block": "SWI_mr_high_medium_reduction",
+     "detail": "subtract_from_variable",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 293,
+     "path": "common/scripted_effects/SWI_scripted_effects.txt",
+     "via": [
+      "SWI_mr_high_medium_reduction (common/decisions/SWI.txt:4489)"
+     ]
+    },
+    {
+     "block": "SWI_clamp_mr",
+     "detail": "clamp_variable",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 193,
+     "path": "common/scripted_effects/SWI_scripted_effects.txt",
+     "via": [
+      "SWI_mr_high_medium_reduction (common/decisions/SWI.txt:4489)",
+      "SWI_clamp_mr (common/scripted_effects/SWI_scripted_effects.txt:297)"
+     ]
+    },
+    {
+     "block": "SWI_MR_full",
+     "detail": "check_variable",
+     "gating": false,
+     "kind": "country_variable",
+     "line": 423,
+     "path": "common/scripted_triggers/SWI_scripted_triggers.txt",
+     "via": [
+      "SWI_MR_full (common/decisions/SWI.txt:4506)"
+     ]
+    },
+    {
+     "block": "ai_will_do/modifier",
+     "detail": "check_variable",
+     "gating": false,
+     "kind": "country_variable",
+     "line": 4507,
+     "path": "common/decisions/SWI.txt",
+     "via": []
+    },
+    {
+     "block": "allowed",
+     "detail": "original_tag = SWI",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 55,
+     "path": "common/decisions/categories/SWI_decision_categories.txt",
+     "via": [
+      "decision category SWI_military_readiness_decisions_category"
+     ]
+    },
+    {
+     "block": "SWI_bba/AND",
+     "detail": "tag = SWI",
+     "gating": true,
+     "kind": "tag",
+     "line": 460,
+     "path": "common/scripted_triggers/SWI_scripted_triggers.txt",
+     "via": [
+      "decision category SWI_military_readiness_decisions_category",
+      "SWI_bba (common/decisions/categories/SWI_decision_categories.txt:56)"
+     ]
+    },
+    {
+     "block": "SWI_bba/AND",
+     "detail": "original_tag = SWI",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 461,
+     "path": "common/scripted_triggers/SWI_scripted_triggers.txt",
+     "via": [
+      "decision category SWI_military_readiness_decisions_category",
+      "SWI_bba (common/decisions/categories/SWI_decision_categories.txt:56)"
+     ]
+    }
+   ],
+   "source_domain": "common/decisions"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain"
+   ],
+   "definition": "BUL_foreign_industry_dynamic_modifier",
+   "instance": 66,
+   "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = BUL_foreign_industry_production_efficiency_modifier (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 256,
+     "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = BUL_foreign_industry_production_efficiency_modifier (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 257,
+     "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain"
+   ],
+   "definition": "SOV_second_five_year_plan_dynamic_modifier",
+   "instance": 67,
+   "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 567,
+     "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 568,
+     "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain"
+   ],
+   "definition": "SOV_third_five_year_plan_dynamic_modifier",
+   "instance": 68,
+   "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 579,
+     "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 580,
+     "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain"
+   ],
+   "definition": "SOV_third_five_year_plan_civilian_dynamic_modifier",
+   "instance": 69,
+   "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 597,
+     "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 598,
+     "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain",
+    "start"
+   ],
+   "definition": "SOV_third_five_year_plan_military_dynamic_modifier",
+   "instance": 70,
+   "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 618,
+     "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 619,
+     "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_start_efficiency_factor = SOV_fyp_production_factory_start_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 629,
+     "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain",
+    "start"
+   ],
+   "definition": "SOV_fourth_five_year_plan_dynamic_modifier",
+   "instance": 71,
+   "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 642,
+     "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 643,
+     "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_start_efficiency_factor = SOV_fyp_production_factory_start_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 651,
+     "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain"
+   ],
+   "definition": "SOV_third_five_year_plan_dynamic_modifier_alt",
+   "instance": 72,
+   "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 669,
+     "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 670,
+     "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain"
+   ],
+   "definition": "SOV_third_five_year_plan_civilian_dynamic_modifier_alt",
+   "instance": 73,
+   "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 687,
+     "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 688,
+     "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain",
+    "start"
+   ],
+   "definition": "SOV_third_five_year_plan_military_dynamic_modifier_alt",
+   "instance": 74,
+   "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 708,
+     "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 709,
+     "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_start_efficiency_factor = SOV_fyp_production_factory_start_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 719,
+     "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain",
+    "start"
+   ],
+   "definition": "SOV_fourth_five_year_plan_dynamic_modifier_alt",
+   "instance": 75,
+   "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 732,
+     "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 733,
+     "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_start_efficiency_factor = SOV_fyp_production_factory_start_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 741,
+     "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain"
+   ],
+   "definition": "SOV_defense_industry_dynamic_modifier",
+   "instance": 76,
+   "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = SOV_defense_industry_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1087,
+     "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = SOV_defense_industry_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1088,
+     "path": "common/dynamic_modifiers/0_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain"
+   ],
+   "definition": "AFG_subsistence_economy_modifier",
+   "instance": 77,
+   "path": "common/dynamic_modifiers/GoE_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = AFG_economy_production_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 35,
+     "path": "common/dynamic_modifiers/GoE_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = AFG_economy_production_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 36,
+     "path": "common/dynamic_modifiers/GoE_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain"
+   ],
+   "definition": "AFG_1923_constitution_modifier",
+   "instance": 78,
+   "path": "common/dynamic_modifiers/GoE_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = AFG_1923_const_modifier_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 170,
+     "path": "common/dynamic_modifiers/GoE_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = AFG_1923_const_modifier_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 172,
+     "path": "common/dynamic_modifiers/GoE_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain",
+    "start"
+   ],
+   "definition": "idea_RAJ_five_year_plan",
+   "instance": 79,
+   "path": "common/dynamic_modifiers/GoE_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = RAJ_fyp_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 345,
+     "path": "common/dynamic_modifiers/GoE_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = RAJ_fyp_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 346,
+     "path": "common/dynamic_modifiers/GoE_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_start_efficiency_factor = RAJ_fyp_production_factory_start_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 351,
+     "path": "common/dynamic_modifiers/GoE_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "PER_legacy_of_greatness_modifier",
+   "instance": 80,
+   "path": "common/dynamic_modifiers/GoE_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = PER_legacy_factory_efficiency (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 493,
+     "path": "common/dynamic_modifiers/GoE_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "idea_RAJ_eic_dividends_investment",
+   "instance": 81,
+   "path": "common/dynamic_modifiers/GoE_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = RAJ_eic_dividends_investment_efficiency_max (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 628,
+     "path": "common/dynamic_modifiers/GoE_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "PER_stand_with_giants_modifier",
+   "instance": 82,
+   "path": "common/dynamic_modifiers/GoE_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = PER_giants_factory_efficiency (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 644,
+     "path": "common/dynamic_modifiers/GoE_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain"
+   ],
+   "definition": "SSB_saadabad_pact",
+   "instance": 83,
+   "path": "common/dynamic_modifiers/GoE_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = SSB_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1003,
+     "path": "common/dynamic_modifiers/GoE_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = SSB_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1004,
+     "path": "common/dynamic_modifiers/GoE_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "HABSBURG_joint_industry_modifier",
+   "instance": 84,
+   "path": "common/dynamic_modifiers/HABSBURG_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = global.HABSBURG_industry_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 110,
+     "path": "common/dynamic_modifiers/HABSBURG_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain"
+   ],
+   "definition": "JAP_early_industrialization_efforts_dm",
+   "instance": 85,
+   "path": "common/dynamic_modifiers/SEA_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = JAP_industry_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 407,
+     "path": "common/dynamic_modifiers/SEA_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = JAP_industry_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 408,
+     "path": "common/dynamic_modifiers/SEA_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain"
+   ],
+   "definition": "JAP_the_economic_mirale_dm",
+   "instance": 86,
+   "path": "common/dynamic_modifiers/SEA_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = JAP_industry_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 434,
+     "path": "common/dynamic_modifiers/SEA_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = JAP_industry_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 435,
+     "path": "common/dynamic_modifiers/SEA_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain"
+   ],
+   "definition": "CHI_inefficient_economy",
+   "instance": 87,
+   "path": "common/dynamic_modifiers/SEA_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = CHI_inefficient_economy_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 741,
+     "path": "common/dynamic_modifiers/SEA_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = CHI_inefficient_economy_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 742,
+     "path": "common/dynamic_modifiers/SEA_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain",
+    "start"
+   ],
+   "definition": "CHI_gung_ho_idea",
+   "instance": 88,
+   "path": "common/dynamic_modifiers/SEA_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = CHI_gung_ho_idea_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 922,
+     "path": "common/dynamic_modifiers/SEA_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = CHI_gung_ho_idea_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 923,
+     "path": "common/dynamic_modifiers/SEA_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_start_efficiency_factor = CHI_gung_ho_idea_production_factory_start_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 926,
+     "path": "common/dynamic_modifiers/SEA_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "start"
+   ],
+   "definition": "PRC_agrarian_society",
+   "instance": 89,
+   "path": "common/dynamic_modifiers/SEA_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_start_efficiency_factor = PRC_industry_production_factory_start_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1206,
+     "path": "common/dynamic_modifiers/SEA_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = PRC_industry_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1208,
+     "path": "common/dynamic_modifiers/SEA_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "start"
+   ],
+   "definition": "PRC_agrarian_reform",
+   "instance": 90,
+   "path": "common/dynamic_modifiers/SEA_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_start_efficiency_factor = PRC_industry_production_factory_start_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1220,
+     "path": "common/dynamic_modifiers/SEA_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = PRC_industry_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1222,
+     "path": "common/dynamic_modifiers/SEA_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "start"
+   ],
+   "definition": "PRC_urban_society",
+   "instance": 91,
+   "path": "common/dynamic_modifiers/SEA_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_start_efficiency_factor = PRC_industry_production_factory_start_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1237,
+     "path": "common/dynamic_modifiers/SEA_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = PRC_industry_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1239,
+     "path": "common/dynamic_modifiers/SEA_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "start"
+   ],
+   "definition": "PHI_preemptive_strikes_dynamic_modifier",
+   "instance": 92,
+   "path": "common/dynamic_modifiers/SEA_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = PHI_preemptive_strikes_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1870,
+     "path": "common/dynamic_modifiers/SEA_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_start_efficiency_factor = PHI_preemptive_strikes_production_factory_start_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1874,
+     "path": "common/dynamic_modifiers/SEA_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "INS_royal_netherlands_east_indies_army",
+   "instance": 93,
+   "path": "common/dynamic_modifiers/TAOG_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "enable",
+     "detail": "original_tag = INS",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 88,
+     "path": "common/dynamic_modifiers/TAOG_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = INS_royal_netherlands_east_indies_army_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 126,
+     "path": "common/dynamic_modifiers/TAOG_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "idea_SIA_thai_cultural_mandates",
+   "instance": 94,
+   "path": "common/dynamic_modifiers/TAOG_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = SIA_cultural_mandates_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 490,
+     "path": "common/dynamic_modifiers/TAOG_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "start"
+   ],
+   "definition": "idea_SIA_foreign_diplomatic_relationships",
+   "instance": 95,
+   "path": "common/dynamic_modifiers/TAOG_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_start_efficiency_factor = foreign_diplomatic_relationships_production_factory_start_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 516,
+     "path": "common/dynamic_modifiers/TAOG_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "start"
+   ],
+   "definition": "idea_SIA_agrarian_economical_policy",
+   "instance": 96,
+   "path": "common/dynamic_modifiers/TAOG_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = SIA_aep_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 541,
+     "path": "common/dynamic_modifiers/TAOG_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_start_efficiency_factor = SIA_aep_production_factory_start_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 560,
+     "path": "common/dynamic_modifiers/TAOG_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "idea_SIA_asian_democratic_compact",
+   "instance": 97,
+   "path": "common/dynamic_modifiers/TAOG_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = SIA_adc_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 633,
+     "path": "common/dynamic_modifiers/TAOG_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "idea_SIA_the_army_of_siam",
+   "instance": 98,
+   "path": "common/dynamic_modifiers/TAOG_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = SIA_army_of_siam_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 659,
+     "path": "common/dynamic_modifiers/TAOG_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain",
+    "start"
+   ],
+   "definition": "AST_forging_australias_future_spirit",
+   "instance": 99,
+   "path": "common/dynamic_modifiers/TAOG_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_start_efficiency_factor = AST_forging_australias_future_spirit_production_factory_start_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 825,
+     "path": "common/dynamic_modifiers/TAOG_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = AST_forging_australias_future_spirit_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 837,
+     "path": "common/dynamic_modifiers/TAOG_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = AST_forging_australias_future_spirit_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 838,
+     "path": "common/dynamic_modifiers/TAOG_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain"
+   ],
+   "definition": "AST_national_defense",
+   "instance": 100,
+   "path": "common/dynamic_modifiers/TAOG_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = AST_national_defense_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 957,
+     "path": "common/dynamic_modifiers/TAOG_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = AST_national_defense_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 958,
+     "path": "common/dynamic_modifiers/TAOG_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "ICE_the_icelandic_economy_modifier",
+   "instance": 101,
+   "path": "common/dynamic_modifiers/aat_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = ICE_economy_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 53,
+     "path": "common/dynamic_modifiers/aat_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "SWE_folkhemmet_communism",
+   "instance": 102,
+   "path": "common/dynamic_modifiers/aat_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = folkhemmet_max_cap (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 445,
+     "path": "common/dynamic_modifiers/aat_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain",
+    "start"
+   ],
+   "definition": "NORDIC_mil_industry_originator_dmod",
+   "instance": 103,
+   "path": "common/dynamic_modifiers/aat_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "NORDIC_basic_joint_trigger/custom_trigger_tooltip/OR/AND",
+     "detail": "has_variable",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 207,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1329)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = SWE",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 22,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1329)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = NOR",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 23,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1329)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = FIN",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 24,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1329)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = DEN",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 25,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1329)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = ICE",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 26,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1329)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_basic_joint_trigger/custom_trigger_tooltip/OR/AND",
+     "detail": "is_in_faction_with = var:global.NORDIC_alliance_leader",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 210,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1329)"
+     ]
+    },
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = NORDIC_mil_industry_originator_dmod_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1333,
+     "path": "common/dynamic_modifiers/aat_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_start_efficiency_factor = NORDIC_mil_industry_originator_dmod_start_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1335,
+     "path": "common/dynamic_modifiers/aat_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain",
+    "start"
+   ],
+   "definition": "NORDIC_mil_industry_member_dmod",
+   "instance": 104,
+   "path": "common/dynamic_modifiers/aat_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "NORDIC_basic_joint_trigger/custom_trigger_tooltip/OR/AND",
+     "detail": "has_variable",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 207,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1342)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = SWE",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 22,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1342)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = NOR",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 23,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1342)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = FIN",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 24,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1342)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = DEN",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 25,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1342)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = ICE",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 26,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1342)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_basic_joint_trigger/custom_trigger_tooltip/OR/AND",
+     "detail": "is_in_faction_with = var:global.NORDIC_alliance_leader",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 210,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1342)"
+     ]
+    },
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = NORDIC_mil_industry_member_dmod_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1346,
+     "path": "common/dynamic_modifiers/aat_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_start_efficiency_factor = NORDIC_mil_industry_member_dmod_start_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1348,
+     "path": "common/dynamic_modifiers/aat_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "start"
+   ],
+   "definition": "NORDIC_democratic_alliance_leader_dmod",
+   "instance": 105,
+   "path": "common/dynamic_modifiers/aat_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "NORDIC_basic_joint_trigger/custom_trigger_tooltip/OR/AND",
+     "detail": "has_variable",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 207,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1356)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = SWE",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 22,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1356)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = NOR",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 23,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1356)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = FIN",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 24,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1356)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = DEN",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 25,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1356)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = ICE",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 26,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1356)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_basic_joint_trigger/custom_trigger_tooltip/OR/AND",
+     "detail": "is_in_faction_with = var:global.NORDIC_alliance_leader",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 210,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1356)"
+     ]
+    },
+    {
+     "block": "",
+     "detail": "production_factory_start_efficiency_factor = NORDIC_democratic_alliance_leader_dmod_prod_eff_start (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1363,
+     "path": "common/dynamic_modifiers/aat_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "start"
+   ],
+   "definition": "NORDIC_democratic_alliance_member_dmod",
+   "instance": 106,
+   "path": "common/dynamic_modifiers/aat_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "NORDIC_basic_joint_trigger/custom_trigger_tooltip/OR/AND",
+     "detail": "has_variable",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 207,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1371)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = SWE",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 22,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1371)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = NOR",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 23,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1371)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = FIN",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 24,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1371)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = DEN",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 25,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1371)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = ICE",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 26,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1371)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_basic_joint_trigger/custom_trigger_tooltip/OR/AND",
+     "detail": "is_in_faction_with = var:global.NORDIC_alliance_leader",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 210,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1371)"
+     ]
+    },
+    {
+     "block": "",
+     "detail": "production_factory_start_efficiency_factor = NORDIC_democratic_alliance_member_dmod_prod_eff_start (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1378,
+     "path": "common/dynamic_modifiers/aat_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "NORDIC_communist_alliance_leader_dmod",
+   "instance": 107,
+   "path": "common/dynamic_modifiers/aat_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "NORDIC_basic_joint_trigger/custom_trigger_tooltip/OR/AND",
+     "detail": "has_variable",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 207,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1386)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = SWE",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 22,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1386)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = NOR",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 23,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1386)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = FIN",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 24,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1386)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = DEN",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 25,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1386)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = ICE",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 26,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1386)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_basic_joint_trigger/custom_trigger_tooltip/OR/AND",
+     "detail": "is_in_faction_with = var:global.NORDIC_alliance_leader",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 210,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1386)"
+     ]
+    },
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = NORDIC_communist_alliance_leader_dmod_max_eff (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1391,
+     "path": "common/dynamic_modifiers/aat_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "NORDIC_communist_alliance_member_dmod",
+   "instance": 108,
+   "path": "common/dynamic_modifiers/aat_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "NORDIC_basic_joint_trigger/custom_trigger_tooltip/OR/AND",
+     "detail": "has_variable",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 207,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1401)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = SWE",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 22,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1401)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = NOR",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 23,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1401)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = FIN",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 24,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1401)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = DEN",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 25,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1401)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = ICE",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 26,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1401)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_basic_joint_trigger/custom_trigger_tooltip/OR/AND",
+     "detail": "is_in_faction_with = var:global.NORDIC_alliance_leader",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 210,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1401)"
+     ]
+    },
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = NORDIC_democratic_alliance_member_dmod_max_eff (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1406,
+     "path": "common/dynamic_modifiers/aat_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "NORDIC_monarchist_alliance_leader_dmod",
+   "instance": 109,
+   "path": "common/dynamic_modifiers/aat_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "NORDIC_basic_joint_trigger/custom_trigger_tooltip/OR/AND",
+     "detail": "has_variable",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 207,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1415)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = SWE",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 22,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1415)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = NOR",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 23,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1415)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = FIN",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 24,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1415)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = DEN",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 25,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1415)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = ICE",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 26,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1415)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_basic_joint_trigger/custom_trigger_tooltip/OR/AND",
+     "detail": "is_in_faction_with = var:global.NORDIC_alliance_leader",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 210,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1415)"
+     ]
+    },
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = NORDIC_monarchist_alliance_leader_dmod_prod_eff_gain (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1420,
+     "path": "common/dynamic_modifiers/aat_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "NORDIC_monarchist_alliance_member_dmod",
+   "instance": 110,
+   "path": "common/dynamic_modifiers/aat_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "NORDIC_basic_joint_trigger/custom_trigger_tooltip/OR/AND",
+     "detail": "has_variable",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 207,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1430)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = SWE",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 22,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1430)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = NOR",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 23,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1430)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = FIN",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 24,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1430)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = DEN",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 25,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1430)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_is_nordic/OR",
+     "detail": "original_tag = ICE",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 26,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1430)",
+      "NORDIC_is_nordic (common/scripted_triggers/NORDIC_scripted_triggers.txt:208)"
+     ]
+    },
+    {
+     "block": "NORDIC_basic_joint_trigger/custom_trigger_tooltip/OR/AND",
+     "detail": "is_in_faction_with = var:global.NORDIC_alliance_leader",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 210,
+     "path": "common/scripted_triggers/NORDIC_scripted_triggers.txt",
+     "via": [
+      "NORDIC_basic_joint_trigger (common/dynamic_modifiers/aat_dynamic_modifiers.txt:1430)"
+     ]
+    },
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = NORDIC_monarchist_alliance_member_dmod_prod_eff_gain (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1435,
+     "path": "common/dynamic_modifiers/aat_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "ETH_corrupt_bureaucracy_dynamic_modifier",
+   "instance": 111,
+   "path": "common/dynamic_modifiers/bba_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = ETH_bureaucracy_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 215,
+     "path": "common/dynamic_modifiers/bba_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "ETH_industrialization_dynamic_modifier",
+   "instance": 112,
+   "path": "common/dynamic_modifiers/bba_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = ETH_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 232,
+     "path": "common/dynamic_modifiers/bba_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain",
+    "start"
+   ],
+   "definition": "ITA_military_industry_dynamic_modifier",
+   "instance": 113,
+   "path": "common/dynamic_modifiers/bba_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_start_efficiency_factor = ITA_military_industry_dm_production_factory_start_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 405,
+     "path": "common/dynamic_modifiers/bba_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = ITA_military_industry_dm_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 406,
+     "path": "common/dynamic_modifiers/bba_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = ITA_military_industry_dm_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 407,
+     "path": "common/dynamic_modifiers/bba_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "SWI_gold_trade_with_switzerland",
+   "instance": 114,
+   "path": "common/dynamic_modifiers/bba_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = SWI_gold_trade_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1514,
+     "path": "common/dynamic_modifiers/bba_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "SWI_swiss_gold_market",
+   "instance": 115,
+   "path": "common/dynamic_modifiers/bba_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = SWI_gold_trade_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1527,
+     "path": "common/dynamic_modifiers/bba_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "SWI_seized_gold",
+   "instance": 116,
+   "path": "common/dynamic_modifiers/bba_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = SWI_gold_seized_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1538,
+     "path": "common/dynamic_modifiers/bba_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "SWI_stole_our_gold_reserves",
+   "instance": 117,
+   "path": "common/dynamic_modifiers/bba_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = SWI_gold_seized_bad_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1549,
+     "path": "common/dynamic_modifiers/bba_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain",
+    "start"
+   ],
+   "definition": "CZE_skoda_works_dynamic_modifier",
+   "instance": 118,
+   "path": "common/dynamic_modifiers/mun_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = CZE_skoda_works_dynamic_modifier_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 29,
+     "path": "common/dynamic_modifiers/mun_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = CZE_skoda_works_dynamic_modifier_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 30,
+     "path": "common/dynamic_modifiers/mun_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_start_efficiency_factor = CZE_skoda_works_dynamic_modifier_production_factory_start_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 44,
+     "path": "common/dynamic_modifiers/mun_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain"
+   ],
+   "definition": "BRA_undiversified_economy_modifier",
+   "instance": 119,
+   "path": "common/dynamic_modifiers/toa_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = BRA_economy_production_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 634,
+     "path": "common/dynamic_modifiers/toa_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = BRA_economy_production_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 635,
+     "path": "common/dynamic_modifiers/toa_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "BRA_estado_novo_modifier",
+   "instance": 120,
+   "path": "common/dynamic_modifiers/toa_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = BRA_estado_novo_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 671,
+     "path": "common/dynamic_modifiers/toa_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "BRA_estado_moderno_modifier",
+   "instance": 121,
+   "path": "common/dynamic_modifiers/toa_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = BRA_estado_moderno_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 692,
+     "path": "common/dynamic_modifiers/toa_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "ARG_political_corruption_modifier",
+   "instance": 122,
+   "path": "common/dynamic_modifiers/toa_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = ARG_corruption_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 704,
+     "path": "common/dynamic_modifiers/toa_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "ARG_corruption_crackdown_modifier",
+   "instance": 123,
+   "path": "common/dynamic_modifiers/toa_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = ARG_corruption_crackdown_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 713,
+     "path": "common/dynamic_modifiers/toa_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "ARG_anti_corruption_modifier",
+   "instance": 124,
+   "path": "common/dynamic_modifiers/toa_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = ARG_anti_corruption_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 723,
+     "path": "common/dynamic_modifiers/toa_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "AUS_aggression",
+   "instance": 125,
+   "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = AUS_agrression_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 236,
+     "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "AUS_austromarxism",
+   "instance": 126,
+   "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = AUS_austromarxism_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 254,
+     "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "AUS_austrostalinism",
+   "instance": 127,
+   "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = AUS_austromarxism_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 283,
+     "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "AUS_austrotrotskyism",
+   "instance": 128,
+   "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = AUS_austromarxism_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 312,
+     "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain",
+    "start"
+   ],
+   "definition": "GER_mefo_bills_modifier",
+   "instance": 129,
+   "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = GER_industrial_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 486,
+     "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = GER_industrial_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 487,
+     "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_start_efficiency_factor = GER_industrial_production_factory_start_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 488,
+     "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain",
+    "start"
+   ],
+   "definition": "GER_economy_of_conquest_modifier",
+   "instance": 130,
+   "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = GER_industrial_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 523,
+     "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = GER_industrial_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 524,
+     "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_start_efficiency_factor = GER_industrial_production_factory_start_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 525,
+     "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain",
+    "start"
+   ],
+   "definition": "GER_recovering_economy_modifier",
+   "instance": 131,
+   "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = GER_industrial_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 554,
+     "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = GER_industrial_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 555,
+     "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_start_efficiency_factor = GER_industrial_production_factory_start_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 556,
+     "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain",
+    "start"
+   ],
+   "definition": "GER_wirtschaftswunder_modifier",
+   "instance": 132,
+   "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = GER_industrial_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 584,
+     "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = GER_industrial_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 585,
+     "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_start_efficiency_factor = GER_industrial_production_factory_start_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 586,
+     "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain",
+    "start"
+   ],
+   "definition": "BEL_social_partners_dynamic_modifier",
+   "instance": 133,
+   "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_start_efficiency_factor = BEL_social_partners_production_factory_start_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1268,
+     "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = BEL_social_partners_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1273,
+     "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = BEL_social_partners_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1275,
+     "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain",
+    "start"
+   ],
+   "definition": "BEL_engine_of_the_economy_dynamic_modifier",
+   "instance": 134,
+   "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_start_efficiency_factor = BEL_social_partners_production_factory_start_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1284,
+     "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = BEL_social_partners_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1289,
+     "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = BEL_social_partners_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1291,
+     "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain",
+    "start"
+   ],
+   "definition": "BEL_belgian_miracle_dynamic_modifier",
+   "instance": 135,
+   "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_start_efficiency_factor = BEL_social_partners_production_factory_start_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1300,
+     "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = BEL_social_partners_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1305,
+     "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+     "via": []
+    },
+    {
+     "block": "",
+     "detail": "production_factory_efficiency_gain_factor = BEL_social_partners_production_factory_efficiency_gain_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1307,
+     "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "BEL_european_crusade_dynamic_modifier",
+   "instance": 136,
+   "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+   "references": [
+    {
+     "block": "",
+     "detail": "production_factory_max_efficiency_factor = BEL_european_crusade_production_factory_max_efficiency_factor (variable magnitude)",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 1411,
+     "path": "common/dynamic_modifiers/wuw_dynamic_modifiers.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/dynamic_modifiers"
+  },
+  {
+   "category": "UNRESOLVED",
+   "components": [
+    "cap",
+    "gain",
+    "start"
+   ],
+   "definition": "SOV_second_five_year_plan_fake_1936_ns, SOV_second_five_year_plan_fake_1939_ns, SOV_socialist_emulation_1_ns, SOV_socialist_emulation_2_ns, SOV_strong_trade_unions_idea, SOV_grabin_design_bureau_2, SOV_grabin_design_bureau_1_2, SOV_grabin_design_bureau_2_3, SOV_grabin_design_bureau_final, SOV_tula_arms_plant_2, SOV_tula_arms_plant_1_2, SOV_tula_arms_plant_2_3, SOV_tula_arms_plant_final, SOV_gaz_2, SOV_gaz_1_2, SOV_gaz_2_3, SOV_gaz_final, SOV_gosproyektstroy_2_usa, SOV_gosproyektstroy_3_usa_civ, SOV_gosproyektstroy_3_usa_mil, SOV_gosproyektstroy_3_usa_dock, SOV_gosproyektstroy_2_ger, SOV_gosproyektstroy_3_ger_civ, SOV_gosproyektstroy_3_ger_mil, SOV_gosproyektstroy_3_ger_dock, SOV_gosproyektstroy_2_jap, SOV_gosproyektstroy_3_jap_civ, SOV_gosproyektstroy_3_jap_mil, SOV_gosproyektstroy_3_jap_dock",
+   "instance": 138,
+   "path": "common/ideas/SOV.txt",
+   "references": [
+    {
+     "block": "allowed_civil_war",
+     "detail": "original_tag = SOV",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 1251,
+     "path": "common/ideas/SOV.txt",
+     "via": []
+    },
+    {
+     "block": "allowed_civil_war",
+     "detail": "original_tag = SOV",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 1272,
+     "path": "common/ideas/SOV.txt",
+     "via": []
+    },
+    {
+     "block": "allowed",
+     "detail": "original_tag = SOV",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 8836,
+     "path": "common/ideas/SOV.txt",
+     "via": []
+    },
+    {
+     "block": "allowed",
+     "detail": "original_tag = SOV",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 8892,
+     "path": "common/ideas/SOV.txt",
+     "via": []
+    },
+    {
+     "block": "allowed",
+     "detail": "original_tag = SOV",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 8960,
+     "path": "common/ideas/SOV.txt",
+     "via": []
+    },
+    {
+     "block": "allowed",
+     "detail": "original_tag = SOV",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 8989,
+     "path": "common/ideas/SOV.txt",
+     "via": []
+    },
+    {
+     "block": "allowed",
+     "detail": "original_tag = SOV",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 9094,
+     "path": "common/ideas/SOV.txt",
+     "via": []
+    },
+    {
+     "block": "allowed",
+     "detail": "original_tag = SOV",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 9150,
+     "path": "common/ideas/SOV.txt",
+     "via": []
+    },
+    {
+     "block": "allowed",
+     "detail": "original_tag = SOV",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 9218,
+     "path": "common/ideas/SOV.txt",
+     "via": []
+    },
+    {
+     "block": "allowed",
+     "detail": "original_tag = SOV",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 9247,
+     "path": "common/ideas/SOV.txt",
+     "via": []
+    },
+    {
+     "block": "allowed",
+     "detail": "original_tag = SOV",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 9353,
+     "path": "common/ideas/SOV.txt",
+     "via": []
+    },
+    {
+     "block": "allowed",
+     "detail": "original_tag = SOV",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 9411,
+     "path": "common/ideas/SOV.txt",
+     "via": []
+    },
+    {
+     "block": "allowed",
+     "detail": "original_tag = SOV",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 9482,
+     "path": "common/ideas/SOV.txt",
+     "via": []
+    },
+    {
+     "block": "allowed",
+     "detail": "original_tag = SOV",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 9512,
+     "path": "common/ideas/SOV.txt",
+     "via": []
+    },
+    {
+     "block": "allowed",
+     "detail": "original_tag = SOV",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 9817,
+     "path": "common/ideas/SOV.txt",
+     "via": []
+    },
+    {
+     "block": "allowed",
+     "detail": "original_tag = SOV",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 10059,
+     "path": "common/ideas/SOV.txt",
+     "via": []
+    },
+    {
+     "block": "allowed",
+     "detail": "original_tag = SOV",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 10178,
+     "path": "common/ideas/SOV.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "AFG_emerging_economy",
+   "instance": 141,
+   "path": "common/ideas/afghanistan.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = AFG",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 816,
+     "path": "common/ideas/afghanistan.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "ARG_towards_a_greater_argentina_idea",
+   "instance": 142,
+   "path": "common/ideas/argentina.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "tag = ARG",
+     "gating": true,
+     "kind": "tag",
+     "line": 138,
+     "path": "common/ideas/argentina.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "ARG_maintain_neutrality_idea",
+   "instance": 143,
+   "path": "common/ideas/argentina.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "tag = ARG",
+     "gating": true,
+     "kind": "tag",
+     "line": 480,
+     "path": "common/ideas/argentina.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "ARG_rapid_militarization_idea",
+   "instance": 144,
+   "path": "common/ideas/argentina.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "tag = ARG",
+     "gating": true,
+     "kind": "tag",
+     "line": 766,
+     "path": "common/ideas/argentina.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "ARG_state_unions_idea",
+   "instance": 145,
+   "path": "common/ideas/argentina.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "tag = ARG",
+     "gating": true,
+     "kind": "tag",
+     "line": 876,
+     "path": "common/ideas/argentina.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "ARG_women_in_industry_idea",
+   "instance": 146,
+   "path": "common/ideas/argentina.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "tag = ARG",
+     "gating": true,
+     "kind": "tag",
+     "line": 1036,
+     "path": "common/ideas/argentina.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "ARG_regulated_salaries",
+   "instance": 147,
+   "path": "common/ideas/argentina.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = ARG",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 1116,
+     "path": "common/ideas/argentina.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "start"
+   ],
+   "definition": "AUS_creditanstalt_bankverein",
+   "instance": 148,
+   "path": "common/ideas/austria.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = AUS",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 1248,
+     "path": "common/ideas/austria.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "start"
+   ],
+   "definition": "AUS_bankverein",
+   "instance": 149,
+   "path": "common/ideas/austria.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = AUS",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 1319,
+     "path": "common/ideas/austria.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "BRA_psad_idea",
+   "instance": 151,
+   "path": "common/ideas/brazil.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = BRA",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 720,
+     "path": "common/ideas/brazil.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain",
+    "start"
+   ],
+   "definition": "idea_RAJ_bhoodan_movement",
+   "instance": 152,
+   "path": "common/ideas/british_raj_goe.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = RAJ",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 184,
+     "path": "common/ideas/british_raj_goe.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain",
+    "start"
+   ],
+   "definition": "idea_RAJ_increased_worker_safety",
+   "instance": 153,
+   "path": "common/ideas/british_raj_goe.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = RAJ",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 356,
+     "path": "common/ideas/british_raj_goe.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain",
+    "start"
+   ],
+   "definition": "idea_RAJ_productivity_mandate",
+   "instance": 154,
+   "path": "common/ideas/british_raj_goe.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = RAJ",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 481,
+     "path": "common/ideas/british_raj_goe.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "idea_RAJ_tenancy_reforms",
+   "instance": 156,
+   "path": "common/ideas/british_raj_goe.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = RAJ",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 1054,
+     "path": "common/ideas/british_raj_goe.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "idea_RAJ_an_economy_unbound",
+   "instance": 157,
+   "path": "common/ideas/british_raj_goe.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = RAJ",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 1148,
+     "path": "common/ideas/british_raj_goe.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain"
+   ],
+   "definition": "BUL_national_industry_02",
+   "instance": 161,
+   "path": "common/ideas/bulgaria.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = BUL",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 665,
+     "path": "common/ideas/bulgaria.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain"
+   ],
+   "definition": "BUL_national_industry_03",
+   "instance": 162,
+   "path": "common/ideas/bulgaria.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = BUL",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 686,
+     "path": "common/ideas/bulgaria.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain"
+   ],
+   "definition": "BUL_national_industry_04",
+   "instance": 163,
+   "path": "common/ideas/bulgaria.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = BUL",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 707,
+     "path": "common/ideas/bulgaria.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "start"
+   ],
+   "definition": "BUL_government_reforms_democratic_02",
+   "instance": 164,
+   "path": "common/ideas/bulgaria.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = BUL",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 1891,
+     "path": "common/ideas/bulgaria.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "BUL_ira_improved",
+   "instance": 165,
+   "path": "common/ideas/bulgaria.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = BUL",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 3407,
+     "path": "common/ideas/bulgaria.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "CHI_the_three_year_plan",
+   "instance": 173,
+   "path": "common/ideas/china.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = CHI",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 1675,
+     "path": "common/ideas/china.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "PRC_five_year_plan",
+   "instance": 181,
+   "path": "common/ideas/comchina.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = PRC",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 274,
+     "path": "common/ideas/comchina.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "PRC_five_year_plan_completed",
+   "instance": 182,
+   "path": "common/ideas/comchina.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = PRC",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 291,
+     "path": "common/ideas/comchina.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "PRC_five_year_plan_failed",
+   "instance": 183,
+   "path": "common/ideas/comchina.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = PRC",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 307,
+     "path": "common/ideas/comchina.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "PRC_shorter_market_plan",
+   "instance": 184,
+   "path": "common/ideas/comchina.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = PRC",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 324,
+     "path": "common/ideas/comchina.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "PRC_shorter_market_plan_completed",
+   "instance": 185,
+   "path": "common/ideas/comchina.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = PRC",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 340,
+     "path": "common/ideas/comchina.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "PRC_shorter_market_plan_failed",
+   "instance": 186,
+   "path": "common/ideas/comchina.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = PRC",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 356,
+     "path": "common/ideas/comchina.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain",
+    "start"
+   ],
+   "definition": "PRC_finalize_industrial_plan_idea",
+   "instance": 187,
+   "path": "common/ideas/comchina.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = PRC",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 374,
+     "path": "common/ideas/comchina.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "CZE_export_focus1",
+   "instance": 191,
+   "path": "common/ideas/czechoslovakia.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = CZE",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 4147,
+     "path": "common/ideas/czechoslovakia.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "CZE_export_focus2",
+   "instance": 192,
+   "path": "common/ideas/czechoslovakia.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = CZE",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 4169,
+     "path": "common/ideas/czechoslovakia.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "CZE_export_focus3",
+   "instance": 193,
+   "path": "common/ideas/czechoslovakia.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = CZE",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 4197,
+     "path": "common/ideas/czechoslovakia.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain"
+   ],
+   "definition": "FRA_market_dynamism",
+   "instance": 217,
+   "path": "common/ideas/france.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = FRA",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 334,
+     "path": "common/ideas/france.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "FRA_travail",
+   "instance": 218,
+   "path": "common/ideas/france.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = FRA",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 370,
+     "path": "common/ideas/france.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "FRA_venerate_the_craftsman",
+   "instance": 219,
+   "path": "common/ideas/france.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = FRA",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 561,
+     "path": "common/ideas/france.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "VIC_guest_workers",
+   "instance": 220,
+   "path": "common/ideas/france.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = GER",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 787,
+     "path": "common/ideas/france.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "FRA_hidden_materials",
+   "instance": 221,
+   "path": "common/ideas/france.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = FRA",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 1026,
+     "path": "common/ideas/france.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "GRE_cooperative_trade_unions",
+   "instance": 222,
+   "path": "common/ideas/greece.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = GRE",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 1673,
+     "path": "common/ideas/greece.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain",
+    "start"
+   ],
+   "definition": "IRQ_effectivizing_our_production_line",
+   "instance": 224,
+   "path": "common/ideas/iraq.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = IRQ",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 717,
+     "path": "common/ideas/iraq.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain"
+   ],
+   "definition": "JAP_sufu_materials",
+   "instance": 225,
+   "path": "common/ideas/japan.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = JAP",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 2032,
+     "path": "common/ideas/japan.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "JAP_strong_unions_idea",
+   "instance": 226,
+   "path": "common/ideas/japan.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = JAP",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 3393,
+     "path": "common/ideas/japan.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "JAP_women_in_industry_idea",
+   "instance": 227,
+   "path": "common/ideas/japan.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = JAP",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 3858,
+     "path": "common/ideas/japan.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "NOR_broken_gun_ns",
+   "instance": 231,
+   "path": "common/ideas/norway.txt",
+   "references": [
+    {
+     "block": "NOR_AAT",
+     "detail": "original_tag = NOR",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 17,
+     "path": "common/scripted_triggers/NOR_scripted_triggers.txt",
+     "via": [
+      "NOR_AAT (common/ideas/norway.txt:193)"
+     ]
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "NOR_broken_gun_ns_2",
+   "instance": 232,
+   "path": "common/ideas/norway.txt",
+   "references": [
+    {
+     "block": "NOR_AAT",
+     "detail": "original_tag = NOR",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 17,
+     "path": "common/scripted_triggers/NOR_scripted_triggers.txt",
+     "via": [
+      "NOR_AAT (common/ideas/norway.txt:230)"
+     ]
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "NOR_broken_gun_ns_3",
+   "instance": 233,
+   "path": "common/ideas/norway.txt",
+   "references": [
+    {
+     "block": "NOR_AAT",
+     "detail": "original_tag = NOR",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 17,
+     "path": "common/scripted_triggers/NOR_scripted_triggers.txt",
+     "via": [
+      "NOR_AAT (common/ideas/norway.txt:248)"
+     ]
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain"
+   ],
+   "definition": "NOR_efficient_production_ns",
+   "instance": 234,
+   "path": "common/ideas/norway.txt",
+   "references": [
+    {
+     "block": "NOR_AAT",
+     "detail": "original_tag = NOR",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 17,
+     "path": "common/scripted_triggers/NOR_scripted_triggers.txt",
+     "via": [
+      "NOR_AAT (common/ideas/norway.txt:382)"
+     ]
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain"
+   ],
+   "definition": "idea_GUAY_heavy_industry",
+   "instance": 236,
+   "path": "common/ideas/paraguay_uruguay_shared_ideas.txt",
+   "references": [
+    {
+     "block": "allowed/OR",
+     "detail": "original_tag = URG",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 215,
+     "path": "common/ideas/paraguay_uruguay_shared_ideas.txt",
+     "via": []
+    },
+    {
+     "block": "allowed/OR",
+     "detail": "original_tag = PAR",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 216,
+     "path": "common/ideas/paraguay_uruguay_shared_ideas.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "UNRESOLVED",
+   "components": [
+    "cap",
+    "gain"
+   ],
+   "definition": "PER_modernizing_iran_idea, PER_a_modern_iran_idea, PER_celebration_idea, PER_the_new_economy_idea, PER_fascism_sway_the_rich_idea",
+   "instance": 237,
+   "path": "common/ideas/persia.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = PER",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 51,
+     "path": "common/ideas/persia.txt",
+     "via": []
+    },
+    {
+     "block": "allowed",
+     "detail": "original_tag = PER",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 72,
+     "path": "common/ideas/persia.txt",
+     "via": []
+    },
+    {
+     "block": "allowed",
+     "detail": "original_tag = PER",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 1066,
+     "path": "common/ideas/persia.txt",
+     "via": []
+    },
+    {
+     "block": "allowed",
+     "detail": "tag = PER",
+     "gating": true,
+     "kind": "tag",
+     "line": 1422,
+     "path": "common/ideas/persia.txt",
+     "via": []
+    },
+    {
+     "block": "allowed",
+     "detail": "tag = PER",
+     "gating": true,
+     "kind": "tag",
+     "line": 1481,
+     "path": "common/ideas/persia.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "POR_national_gold_reserves",
+   "instance": 238,
+   "path": "common/ideas/portugal.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = POR",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 440,
+     "path": "common/ideas/portugal.txt",
+     "via": []
+    },
+    {
+     "block": "allowed_civil_war",
+     "detail": "tag = POR",
+     "gating": true,
+     "kind": "tag",
+     "line": 444,
+     "path": "common/ideas/portugal.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "POR_estado_novo_5",
+   "instance": 239,
+   "path": "common/ideas/portugal.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = POR",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 537,
+     "path": "common/ideas/portugal.txt",
+     "via": []
+    },
+    {
+     "block": "allowed_civil_war",
+     "detail": "tag = POR",
+     "gating": true,
+     "kind": "tag",
+     "line": 541,
+     "path": "common/ideas/portugal.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "ROM_king_carol_ii_factory_paid_with_pp",
+   "instance": 240,
+   "path": "common/ideas/romania.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = ROM",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 229,
+     "path": "common/ideas/romania.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "start"
+   ],
+   "definition": "idea_SIA_cemented_control_2",
+   "instance": 241,
+   "path": "common/ideas/siam.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = SIA",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 484,
+     "path": "common/ideas/siam.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "idea_SIA_japan_repaying_debts",
+   "instance": 242,
+   "path": "common/ideas/siam.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = SIA",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 1387,
+     "path": "common/ideas/siam.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "idea_SIA_short_war",
+   "instance": 243,
+   "path": "common/ideas/siam.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = SIA",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 1514,
+     "path": "common/ideas/siam.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "start"
+   ],
+   "definition": "idea_SIA_the_yellow_dossier",
+   "instance": 244,
+   "path": "common/ideas/siam.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = SIA",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 1748,
+     "path": "common/ideas/siam.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "start"
+   ],
+   "definition": "idea_SIA_the_yellow_dossier_2",
+   "instance": 245,
+   "path": "common/ideas/siam.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = SIA",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 1771,
+     "path": "common/ideas/siam.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "idea_SIA_a_modern_economy",
+   "instance": 246,
+   "path": "common/ideas/siam.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = SIA",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 1916,
+     "path": "common/ideas/siam.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "SWE_minor_hungershield_strike",
+   "instance": 248,
+   "path": "common/ideas/sweden.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = SWE",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 231,
+     "path": "common/ideas/sweden.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "SWE_major_hungershield_strike",
+   "instance": 249,
+   "path": "common/ideas/sweden.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = SWE",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 253,
+     "path": "common/ideas/sweden.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "SWE_paid_holidays_idea",
+   "instance": 250,
+   "path": "common/ideas/sweden.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = SWE",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 362,
+     "path": "common/ideas/sweden.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "SWE_standardized_equipment",
+   "instance": 251,
+   "path": "common/ideas/sweden.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "tag = SWE",
+     "gating": true,
+     "kind": "tag",
+     "line": 672,
+     "path": "common/ideas/sweden.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "SWE_mobilization_of_society",
+   "instance": 252,
+   "path": "common/ideas/sweden.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "tag = SWE",
+     "gating": true,
+     "kind": "tag",
+     "line": 874,
+     "path": "common/ideas/sweden.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "UNRESOLVED",
+   "components": [
+    "cap",
+    "gain"
+   ],
+   "definition": "SWI_rearmed_idea_industrial, SWI_trading_with_switzerland_military",
+   "instance": 253,
+   "path": "common/ideas/switzerland.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = SWI",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 65,
+     "path": "common/ideas/switzerland.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "TUR_turkish_workers_militia",
+   "instance": 254,
+   "path": "common/ideas/turkey.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = TUR",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 1467,
+     "path": "common/ideas/turkey.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap"
+   ],
+   "definition": "TUR_economic_collapse",
+   "instance": 255,
+   "path": "common/ideas/turkey.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = TUR",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 2421,
+     "path": "common/ideas/turkey.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "TUR_debt_repayments",
+   "instance": 256,
+   "path": "common/ideas/turkey.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = TUR",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 2583,
+     "path": "common/ideas/turkey.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "cap",
+    "gain"
+   ],
+   "definition": "YUG_idea_axis_capital",
+   "instance": 259,
+   "path": "common/ideas/yugoslavia.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = YUG",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 483,
+     "path": "common/ideas/yugoslavia.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "YUG_idea_slovene_nationalism",
+   "instance": 260,
+   "path": "common/ideas/yugoslavia.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = YUG",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 611,
+     "path": "common/ideas/yugoslavia.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "RESOLVED_INACTIVE",
+   "components": [
+    "gain"
+   ],
+   "definition": "YUG_idea_slovene_nationalism_2",
+   "instance": 261,
+   "path": "common/ideas/yugoslavia.txt",
+   "references": [
+    {
+     "block": "allowed",
+     "detail": "original_tag = YUG",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 631,
+     "path": "common/ideas/yugoslavia.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/ideas"
+  },
+  {
+   "category": "UNRESOLVED",
+   "components": [
+    "start"
+   ],
+   "definition": "PRC_bolshevik_urbanization_2",
+   "instance": 267,
+   "path": "common/national_focus/china_communist_sea.txt",
+   "references": [
+    {
+     "block": "completion_reward",
+     "detail": "add_to_variable",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 3283,
+     "path": "common/national_focus/china_communist_sea.txt",
+     "via": []
+    },
+    {
+     "block": "completion_reward",
+     "detail": "add_to_variable",
+     "gating": true,
+     "kind": "country_variable",
+     "line": 3287,
+     "path": "common/national_focus/china_communist_sea.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/national_focus"
+  },
+  {
+   "category": "RESOLVED_ACTIVE",
+   "components": [
+    "start"
+   ],
+   "definition": "dispersed_industry",
+   "instance": 274,
+   "path": "common/technologies/industry.txt",
+   "references": [
+    {
+     "block": "ai_will_do/modifier",
+     "detail": "tag = GER",
+     "gating": false,
+     "kind": "tag",
+     "line": 567,
+     "path": "common/technologies/industry.txt",
+     "via": []
+    },
+    {
+     "block": "ai_will_do/modifier",
+     "detail": "tag = USA",
+     "gating": false,
+     "kind": "tag",
+     "line": 572,
+     "path": "common/technologies/industry.txt",
+     "via": []
+    },
+    {
+     "block": "ai_will_do/modifier",
+     "detail": "tag = ENG",
+     "gating": false,
+     "kind": "tag",
+     "line": 577,
+     "path": "common/technologies/industry.txt",
+     "via": []
+    },
+    {
+     "block": "ai_will_do/modifier",
+     "detail": "tag = JAP",
+     "gating": false,
+     "kind": "tag",
+     "line": 582,
+     "path": "common/technologies/industry.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/technologies"
+  },
+  {
+   "category": "UNRESOLVED",
+   "components": [
+    "gain"
+   ],
+   "definition": "add_trait/generic_mio_trait_compulsory_tank_designer",
+   "instance": 307,
+   "path": "common/military_industrial_organization/organizations/ENG_organization.txt",
+   "references": [
+    {
+     "block": "visible/FROM",
+     "detail": "original_tag = ENG",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 1108,
+     "path": "common/military_industrial_organization/organizations/ENG_organization.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/military_industrial_organization"
+  },
+  {
+   "category": "UNRESOLVED",
+   "components": [
+    "gain"
+   ],
+   "definition": "add_trait/generic_mio_trait_off_the_board_designs",
+   "instance": 308,
+   "path": "common/military_industrial_organization/organizations/ENG_organization.txt",
+   "references": [
+    {
+     "block": "visible/FROM",
+     "detail": "original_tag = ENG",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 1142,
+     "path": "common/military_industrial_organization/organizations/ENG_organization.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/military_industrial_organization"
+  },
+  {
+   "category": "UNRESOLVED",
+   "components": [
+    "gain"
+   ],
+   "definition": "add_trait/ENG_mio_trait_lms_logistical_expertise",
+   "instance": 309,
+   "path": "common/military_industrial_organization/organizations/ENG_organization.txt",
+   "references": [
+    {
+     "block": "visible/FROM",
+     "detail": "original_tag = ENG",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 1284,
+     "path": "common/military_industrial_organization/organizations/ENG_organization.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/military_industrial_organization"
+  },
+  {
+   "category": "UNRESOLVED",
+   "components": [
+    "cap"
+   ],
+   "definition": "add_trait/ENG_mio_trait_lms_class_stanier_class_5_black_five",
+   "instance": 310,
+   "path": "common/military_industrial_organization/organizations/ENG_organization.txt",
+   "references": [
+    {
+     "block": "visible/FROM",
+     "detail": "original_tag = ENG",
+     "gating": true,
+     "kind": "original_tag",
+     "line": 1324,
+     "path": "common/military_industrial_organization/organizations/ENG_organization.txt",
+     "via": []
+    }
+   ],
+   "source_domain": "common/military_industrial_organization"
+  }
+ ],
+ "instances_with_any_reference": 153,
+ "observation_needed": {
+  "country_variable": "the serialized value and presence of each listed variable at the snapshot date",
+  "original_tag": "the serialized original_tag of the observed country (the ENG target context is not it)"
+ },
+ "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
+ "runtime_usable_factory_capacity": "UNRESOLVED_FAIL_CLOSED",
+ "snapshot_sha256": "6f043919c81deb8446463751d1ff63f07511e6db0379634336622b0110c004e9",
+ "source_applicability_proven": false,
+ "summary": {
+  "country_variable": {
+   "by_category": {
+    "RESOLVED_INACTIVE": 71,
+    "UNRESOLVED": 5
+   },
+   "instances": 76,
+   "unresolved_instances": [
+    61,
+    62,
+    63,
+    65,
+    267
+   ]
+  },
+  "original_tag": {
+   "by_category": {
+    "RESOLVED_INACTIVE": 68,
+    "UNRESOLVED": 14
+   },
+   "instances": 82,
+   "unresolved_instances": [
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    138,
+    237,
+    253,
+    307,
+    308,
+    309,
+    310
+   ]
+  },
+  "tag": {
+   "by_category": {
+    "RESOLVED_INACTIVE": 9,
+    "UNRESOLVED": 2
+   },
+   "instances": 11,
+   "unresolved_instances": [
+    65,
+    237
+   ]
+  }
+ },
+ "unlocated_definitions": [],
+ "unparsed_support_files": [],
+ "variable_reference_forms": [
+  "add_to_variable",
+  "check_variable",
+  "clamp_variable",
+  "has_variable",
+  "is_in_faction_with = var:global.NORDIC_alliance_leader",
+  "production_factory_efficiency_gain_factor = AFG_1923_const_modifier_production_factory_efficiency_gain_factor (variable magnitude)",
+  "production_factory_efficiency_gain_factor = AFG_economy_production_efficiency_gain_factor (variable magnitude)",
+  "production_factory_efficiency_gain_factor = AST_forging_australias_future_spirit_production_factory_efficiency_gain_factor (variable magnitude)",
+  "production_factory_efficiency_gain_factor = AST_national_defense_production_factory_efficiency_gain_factor (variable magnitude)",
+  "production_factory_efficiency_gain_factor = AUS_agrression_production_factory_efficiency_gain_factor (variable magnitude)",
+  "production_factory_efficiency_gain_factor = AUS_austromarxism_production_factory_efficiency_gain_factor (variable magnitude)",
+  "production_factory_efficiency_gain_factor = BEL_social_partners_production_factory_efficiency_gain_factor (variable magnitude)",
+  "production_factory_efficiency_gain_factor = BRA_economy_production_efficiency_gain_factor (variable magnitude)",
+  "production_factory_efficiency_gain_factor = BUL_foreign_industry_production_efficiency_modifier (variable magnitude)",
+  "production_factory_efficiency_gain_factor = CHI_gung_ho_idea_production_factory_efficiency_gain_factor (variable magnitude)",
+  "production_factory_efficiency_gain_factor = CHI_inefficient_economy_factory_efficiency_gain_factor (variable magnitude)",
+  "production_factory_efficiency_gain_factor = CZE_skoda_works_dynamic_modifier_production_factory_efficiency_gain_factor (variable magnitude)",
+  "production_factory_efficiency_gain_factor = GER_industrial_production_factory_efficiency_gain_factor (variable magnitude)",
+  "production_factory_efficiency_gain_factor = ITA_military_industry_dm_production_factory_efficiency_gain_factor (variable magnitude)",
+  "production_factory_efficiency_gain_factor = JAP_industry_production_factory_efficiency_gain_factor (variable magnitude)",
+  "production_factory_efficiency_gain_factor = NORDIC_mil_industry_member_dmod_efficiency_gain_factor (variable magnitude)",
+  "production_factory_efficiency_gain_factor = NORDIC_mil_industry_originator_dmod_efficiency_gain_factor (variable magnitude)",
+  "production_factory_efficiency_gain_factor = NORDIC_monarchist_alliance_leader_dmod_prod_eff_gain (variable magnitude)",
+  "production_factory_efficiency_gain_factor = NORDIC_monarchist_alliance_member_dmod_prod_eff_gain (variable magnitude)",
+  "production_factory_efficiency_gain_factor = PER_giants_factory_efficiency (variable magnitude)",
+  "production_factory_efficiency_gain_factor = PER_legacy_factory_efficiency (variable magnitude)",
+  "production_factory_efficiency_gain_factor = RAJ_fyp_production_factory_efficiency_gain_factor (variable magnitude)",
+  "production_factory_efficiency_gain_factor = SIA_cultural_mandates_production_factory_efficiency_gain_factor (variable magnitude)",
+  "production_factory_efficiency_gain_factor = SOV_defense_industry_production_factory_efficiency_gain_factor (variable magnitude)",
+  "production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor (variable magnitude)",
+  "production_factory_efficiency_gain_factor = SSB_production_factory_efficiency_gain_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = AFG_1923_const_modifier_production_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = AFG_economy_production_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = ARG_anti_corruption_production_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = ARG_corruption_crackdown_production_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = ARG_corruption_production_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = AST_forging_australias_future_spirit_production_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = AST_national_defense_production_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = BEL_european_crusade_production_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = BEL_social_partners_production_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = BRA_economy_production_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = BRA_estado_moderno_production_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = BRA_estado_novo_production_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = BUL_foreign_industry_production_efficiency_modifier (variable magnitude)",
+  "production_factory_max_efficiency_factor = CHI_gung_ho_idea_production_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = CHI_inefficient_economy_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = CZE_skoda_works_dynamic_modifier_production_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = ETH_bureaucracy_production_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = ETH_production_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = GER_industrial_production_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = ICE_economy_production_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = INS_royal_netherlands_east_indies_army_production_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = ITA_military_industry_dm_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = JAP_industry_production_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = NORDIC_communist_alliance_leader_dmod_max_eff (variable magnitude)",
+  "production_factory_max_efficiency_factor = NORDIC_democratic_alliance_member_dmod_max_eff (variable magnitude)",
+  "production_factory_max_efficiency_factor = PHI_preemptive_strikes_production_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = PRC_industry_production_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = RAJ_eic_dividends_investment_efficiency_max (variable magnitude)",
+  "production_factory_max_efficiency_factor = RAJ_fyp_production_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = SIA_adc_production_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = SIA_aep_production_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = SIA_army_of_siam_production_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = SOV_defense_industry_production_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = SSB_production_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = SWI_gold_seized_bad_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = SWI_gold_seized_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = SWI_gold_trade_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_max_efficiency_factor = folkhemmet_max_cap (variable magnitude)",
+  "production_factory_max_efficiency_factor = global.HABSBURG_industry_production_factory_max_efficiency_factor (variable magnitude)",
+  "production_factory_start_efficiency_factor = AST_forging_australias_future_spirit_production_factory_start_efficiency_factor (variable magnitude)",
+  "production_factory_start_efficiency_factor = BEL_social_partners_production_factory_start_efficiency_factor (variable magnitude)",
+  "production_factory_start_efficiency_factor = CHI_gung_ho_idea_production_factory_start_efficiency_factor (variable magnitude)",
+  "production_factory_start_efficiency_factor = CZE_skoda_works_dynamic_modifier_production_factory_start_efficiency_factor (variable magnitude)",
+  "production_factory_start_efficiency_factor = GER_industrial_production_factory_start_efficiency_factor (variable magnitude)",
+  "production_factory_start_efficiency_factor = ITA_military_industry_dm_production_factory_start_efficiency_factor (variable magnitude)",
+  "production_factory_start_efficiency_factor = NORDIC_democratic_alliance_leader_dmod_prod_eff_start (variable magnitude)",
+  "production_factory_start_efficiency_factor = NORDIC_democratic_alliance_member_dmod_prod_eff_start (variable magnitude)",
+  "production_factory_start_efficiency_factor = NORDIC_mil_industry_member_dmod_start_efficiency_factor (variable magnitude)",
+  "production_factory_start_efficiency_factor = NORDIC_mil_industry_originator_dmod_start_efficiency_factor (variable magnitude)",
+  "production_factory_start_efficiency_factor = PHI_preemptive_strikes_production_factory_start_efficiency_factor (variable magnitude)",
+  "production_factory_start_efficiency_factor = PRC_industry_production_factory_start_efficiency_factor (variable magnitude)",
+  "production_factory_start_efficiency_factor = RAJ_fyp_production_factory_start_efficiency_factor (variable magnitude)",
+  "production_factory_start_efficiency_factor = SIA_aep_production_factory_start_efficiency_factor (variable magnitude)",
+  "production_factory_start_efficiency_factor = SOV_fyp_production_factory_start_efficiency_factor (variable magnitude)",
+  "production_factory_start_efficiency_factor = foreign_diplomatic_relationships_production_factory_start_efficiency_factor (variable magnitude)",
+  "subtract_from_variable"
+ ],
+ "variable_values": "CONTRIBUTORS_LISTED",
+ "variable_values_field": "UNRESOLVED"
+}
