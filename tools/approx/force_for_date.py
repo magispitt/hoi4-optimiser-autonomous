@@ -197,7 +197,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
         raise ForceForDateError("--decisions cannot be combined with --save (the save's completed decisions and "
                                 "state are not wired into the reward model)")
     p = dict(DEFAULTS)
-    if armor_tank_designs is not None:  # M011a: the armoured division with its tank design is what gets produced
+    if armor_tank_designs:  # M011a: the armoured division with its tank design is what gets produced
         if division_roles is None:
             division_roles = ["armor"] + [r for r in DEFAULTS["division_roles"] if r != "armor"]
         elif "armor" not in division_roles:
@@ -421,8 +421,11 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                 owned = list(ss.cached_report(zf, tag, start_dlcs_of(dlcs))["by_type"])
         # M011a: the tank design of the armoured template to be produced is a production line of its own
         design_rows, designs, production_role = None, None, p["division_roles"][0]
-        if armor_tank_designs is not None:
+        # M011c: tank designs are the armor default, so producing the armor role produces the chosen design
+        if armor_tank_designs:
             production_role = "armor"
+        designed = production_role == "armor" and "armor_tank_designs" in sec["land"]
+        if designed:
             top = sec["land"]["division_templates"]["armor"]["templates"]
             if top:
                 used = sec["land"]["division_templates"]["armor"]["tank_designs_used"]["value"]
@@ -434,8 +437,13 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                     "resources": tagged(info["resources"], "SOURCE_DERIVED", "certified designer resources")}}
                 designs = {info["design_id"]: info["design"]}
         dkw = {} if design_rows is None else {"design_rows": design_rows}
+        held_at_start = []
+        if designed:  # the armour technologies the armor stage read under the enabled DLC date its design line
+            added = sec["land"]["technologies"].get("armor_start_technologies")
+            held_at_start = [] if added is None else added["value"]
         avail = pp.line_availability(zf, sec["technologies"]["per_technology"],
-                                     start if save_start is None else save_start["date"], design_assume, owned,
+                                     start if save_start is None else save_start["date"],
+                                     design_assume + held_at_start, owned,
                                      designs=designs)
         extra = []
         if allocation is not None:
@@ -459,8 +467,8 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
             alloc = None
             cand_note = tagged({"role": role, "template_id": tpls[0]["template_id"], "candidates": cands},
                                "APPROXIMATED", "candidates are the equipment of the top-ranked template of the "
-                                               + ("first division role" if armor_tank_designs is None else
-                                                  "armor role (--armor-tank-designs)")
+                                               + ("first division role" if not designed else
+                                                  "armor role with its tank design")
                                                + "; weights 1 per unit unless the objective is ic")
         if objective_scored:  # X082: score each switch candidate by the X043 objective of its production plan
             def _score(pl):

@@ -1,8 +1,10 @@
-"""M011a: armor-role division candidates built with specific tank designs (opt-in; PLANNING_APPROXIMATION).
+"""M011a/M011c: armor-role division candidates built with specific tank designs (default since M011c;
+PLANNING_APPROXIMATION).
 
 Structural regressions on small bounded scenarios against the pinned game files: the design's stats enter the
 division, the design id is in the equipment list and is what production plans, a bare modular chassis is rejected,
-and the default path is unchanged."""
+and ``armor_tank_designs=0`` still
+gives the previous chassis-less pool."""
 import json
 
 import pytest
@@ -34,15 +36,20 @@ def land():
 def reports(land):
     with open_pinned(None) as zf:
         return {k: lfd.build_report(zf, "GER", "1939.9.1", land=land, **KW,
-                                    **({} if k is None else {"armor_tank_designs": k})) for k in (None, 1)}
+                                    **({} if k is None else {"armor_tank_designs": k})) for k in (None, 0, 1)}
 
 
 def _top(rep):
     return rep["division_templates"]["armor"]["templates"][0]
 
 
-def test_default_path_is_unchanged(reports, land):
-    rep = reports[None]
+def test_default_is_one_tank_design(reports):
+    # M011c: previously the default was the chassis-less pool; it now needs armor_tank_designs=0
+    assert reports[None] == reports[1]
+
+
+def test_zero_keeps_the_chassis_less_pool(reports, land):
+    rep = reports[0]
     techs = rep["technologies"]["assumed"]["value"]
     assert rep["division_templates"]["armor"] == dd.designs_for(techs, 20.0, "armor", None, None, td.DEFAULT_DLCS,
                                                                 STAT, 2, 20, 0.0, 1, "date", land)
@@ -124,9 +131,9 @@ def test_no_design_means_no_armor_recommendation(land):
 
 def test_fail_closed_arguments(land):
     with open_pinned(None) as zf:
-        for bad, match in ((dict(armor_tank_designs=0), "positive integer"),
+        for bad, match in ((dict(armor_tank_designs=-1), "positive integer"),
                            (dict(armor_tank_designs=1, division_roles=["infantry"]), "armor division role"),
-                           (dict(armor_design_templates=5), "only with --armor-tank-designs")):
+                           (dict(armor_tank_designs=0, armor_design_templates=5), "only with --armor-tank-designs")):
             with pytest.raises(lfd.LandForceDesignError, match=match):
                 lfd.build_report(zf, "GER", "1939.9.1", land=land, **{**KW, **bad})
 
@@ -147,6 +154,36 @@ def test_a_design_line_waits_for_its_last_part():
         assert pp.line_availability(zf, later, "1936.1.1", designs={"d": design})("d")["date"] == "1938.5.1"
         missing = {t: v for t, v in held.items() if t not in late}
         assert pp.line_availability(zf, missing, "1936.1.1", designs={"d": design})("d")["date"] is None
+
+
+def test_start_tank_technology_under_the_enabled_dlc_gives_the_default_a_design(land):
+    """No user-asserted technology: the start's NSB chassis (DLC-gated history block) reach the tank and armor stages
+    only, so the default armor recommendation holds a tank design and the infantry role is unchanged."""
+    kw = dict(tank_roles=["light"], top=1, tank_limit=5, division_limit=20, max_support=1,
+              division_objective=STAT, tank_objective=STAT)
+    with open_pinned(None) as zf:
+        both = lfd.build_report(zf, "GER", "1939.9.1", land=land, division_roles=["infantry", "armor"], **kw)
+        alone = lfd.build_report(zf, "GER", "1939.9.1", land=land, division_roles=["infantry"], **kw)
+    techs = both["technologies"]
+    added = techs["armor_start_technologies"]["value"]
+    assert "gwtank_chassis" in added and not set(added) & set(techs["assumed"]["value"])
+    assert techs["assumed"] == alone["technologies"]["assumed"]
+    assert both["division_templates"]["infantry"] == alone["division_templates"]["infantry"]
+    assert "armor_start_technologies" not in alone["technologies"] and "armor_tank_designs" not in alone
+    top = _top(both)
+    assert top["tank_design"] in ffd.template_equipment(top["template"])
+
+
+def test_force_for_date_plans_the_tank_design_by_default(capsys):
+    argv = ["--tag", "GER", "--war-date", "1939.9.1", "--tank-roles", "light", "--division-roles", "armor",
+            "--division-objective", STAT, "--tank-limit", "5", "--division-limit", "20", "--air-missions", "fighter",
+            "--objective", "fieldable", "--grid-step", "0.5", "--format", "json"]
+    assert ffd.main(argv) == 0
+    rep = json.loads(capsys.readouterr().out)
+    design = rep["land"]["division_templates"]["armor"]["templates"][0]["tank_design"]
+    assert design in rep["production"]["candidates"]["value"]["candidates"]
+    lines = {ln["equipment"]: ln for ln in rep["production"]["lines"]}
+    assert lines[design]["units"]["value"] > 0  # the design line is dated by the start's chassis technology
 
 
 def test_force_for_date_produces_and_fields_the_chosen_design(capsys):

@@ -644,9 +644,17 @@ For each role the recommended template must, on the held-out seed, (a) not lose 
 
 **R006 diagnosis (GER and ENG, both dates; recorded FAIL for mobile and armor).** Findings, each reproducible with `python -m tools.approx.acceptance --tool land_force_design --tag GER --date 1939.9.1`:
 
-1. *Same template for two roles (cause: role pool).* The `mobile` pool is the mobile line and support groups; the `armor` pool adds the `armor` groups, but every armor line unit is a modular tank sub-unit that needs a tank design, and `land_force_design` does not insert tank designs into the division pools (listed UNRESOLVED). Without them the two pools are identical, so both roles get the same ranked list and the same recommendation. This is not fixed here: the verdicts stay one result reported twice, and "armor" is a mobile-only role until designs are inserted (Milestone B).
+1. *Same template for two roles (cause: role pool).* The `mobile` pool is the mobile line and support groups; the `armor` pool adds the `armor` groups, but every armor line unit is a modular tank sub-unit that needs a tank design, and `land_force_design` did not then (before M011c) insert tank designs into the division pools (listed UNRESOLVED). Without them the two pools are identical, so both roles get the same ranked list and the same recommendation. This is not fixed here: the verdicts stay one result reported twice, and "armor" is a mobile-only role until designs are inserted (Milestone B).
 2. *Opponent blind spot (cause: opponent set; fixed).* Every role was ranked only against infantry references (`infantry_10`, `infantry_7_2`, `infantry_9_1`). A mobile force is likely to meet mobile enemies, and the 1352 IC motorized recommendation (previously `division-41f2a94c64490b0c`) had never fought one. From R006 the `mobile` and `armor` roles are also fought against `cavalry_10` and `motorized_10` (new bundled generic templates; printed per role as `opponents_by_role`, `APPROXIMATED`). The acceptance non-domination check uses the same per-role set, so the ranking and the check agree; the head-to-head criterion is unchanged. The recommendation moves to `division-1863df6410e522e6` (artillery + 4 motorized artillery brigades + 4 motorized).
 3. *Remaining failure (not fixed).* The naive top `soft_attack_per_ic` template (artillery + 10 cavalry, 642 IC, defence 226) still beats every recommended motorized template at equal equipment IC (mean exchange 0.26, win rate 0.03 on the held-out seed). At equal IC the cavalry template fields about twice as many divisions as the 1288-1352 IC motorized ones, the metric's `win_rate + exchange` over all cells still ranks the motorized template above it, and so the ranking and the head-to-head disagree (non-transitive matchups). Candidate fixes for a later task: add the pool's own stat-top templates to the ranking opponents (in-sample for this acceptance check, so it would need a different held-out rival), or rank on worst-case cells rather than the mean. The verdict stays FAIL and the product-readiness gate stays NOT READY.
+
+**M011c (2026-12-13): the armor role is now a tank division.** The land scenarios build the armor candidates with the
+top light tank design (K = 1, the scenarios' existing tank bound of one light class), using the start's NSB armour
+technologies under No Step Back for the tank and armor stages only. Infantry and mobile inputs are unchanged, so only
+the armor entries were re-run and re-recorded; `--check` in CI re-runs each whole scenario. The R006 finding 1 above
+(mobile and armor identical) no longer holds for the armor role. These verdicts cover light tanks only, against the
+bundled infantry, cavalry and motorized references (no enemy tanks or anti-tank specialists), so they do not show that
+the tank division is a good use of industry against infantry divisions of another design.
 
 **R012: ranking stability (`rank_stability.py`, 2026-12-09).** Every judged role in the acceptance record now carries a `stability` object beside its verdict (it never changes the verdict). The recommendation of the first ranking (ranking seed 1) is re-ranked among the same candidates with a second rank seed (the held-out seed 101) and the terrain order reversed (land and tank: the held-out fights already run for the verdict are the second ranking; cell means do not depend on cell order). Air and naval kernels are expected-value models with no seed, so their second ranking re-ranks the candidates on the held-out score parts only (held-out budgets or fleet sizes and the held-out opponent set; a part unknown for any candidate is left out for all). Metric: the score margin (mean per-battle `win_rate + exchange`; for air and naval, mean of the parts) of the second ranking's top over the runner-up (same top) or over the first ranking's top (top changed), with a paired bootstrap over battles (land/tank battles = opponent x terrain x attack/defence cells; air/naval battles = the held-out parts): 1000 resamples, bootstrap seed 7, central 95% interval, all printed. Status: `STABLE` (same top; `margin_separated` false and a printed note when the interval includes zero); **`UNSTABLE`** (top changed and the interval of the new top's margin over the old one includes zero); `TOP_CHANGED` (top changed, interval excludes zero; shown, not hidden); `NOT_ASSESSED` (fewer than two candidates or no common battles; never counted as stable). Simplifications (APPROXIMATED, named in each record): the same candidate set is re-scored, screening is not repeated; air and naval have only 3-4 battles, so their intervals are coarse and, because the expected-value kernel is scale-free, the budget parts add little independent information. Local check (Python 3.13): `division_designs:ROM:1936.6.1` infantry STABLE, margin 0.0219 [0.0083, 0.0338] over 8 battles; `air_designs:GER:1939.9.1` fighter STABLE but margin 0.0015 [-0.0189, 0.0117] over 3 parts, i.e. top not separated. The committed `acceptance_results.json` is **not regenerated in this commit** (a full regeneration exceeds the run time); the `stability` fields appear in the record at its next regeneration, and `--check` compares verdict, recommended and naive ids only, so it is unaffected. Reports of `division_designs`/`tank_designs` outside the acceptance suite do not yet print stability (not done; see the receipt).
 
@@ -691,27 +699,31 @@ This is the single country-general Land entry point. It combines `tech_at_date` 
 3. **Best division templates per division role:** for each role at the target width, ranked by default by the `combat` objective described above (R001); a single-stat `--objective`/`--division-objective` uses `division_designs.designs_for` unchanged. The tank designs are still not inserted into the armor division templates (UNRESOLVED). `force_for_date`, `enemy_force`, `vs_enemy` and `branch_compare` still use the soft-attack-per-IC ranking unless given an objective.
 4. **Unresolved / approximated (aggregated):** every `UNRESOLVED` and `APPROXIMATED` item from every section. Each item lists the sections it came from, and duplicates are merged.
 
-The value tags are the source tools' own tags. Design and template stats are the certified Land Designer v0.14's exact outputs (`SOURCE_DERIVED`). They are **EXPERIMENTAL**, because the Land golden corpus is unrecoverable. Availability at the date, search bounds, candidate pools and objectives are `APPROXIMATED`. The tank designs are **not** inserted into the armor division templates, and the report lists this as `UNRESOLVED`. Doctrines, ideas, MIO and design-company bonuses are also not applied. The same DLC set (default No Step Back) is used for both tanks and divisions. There are no per-tag defaults. An unknown tank or division role, or an unknown research target, fails closed with exit 2. CI runs only a bounded smoke search.
+The value tags are the source tools' own tags. Design and template stats are the certified Land Designer v0.14's exact outputs (`SOURCE_DERIVED`). They are **EXPERIMENTAL**, because the Land golden corpus is unrecoverable. Availability at the date, search bounds, candidate pools and objectives are `APPROXIMATED`. Armor division templates hold a tank design (see below). Doctrines, ideas, MIO and design-company bonuses are also not applied. The same DLC set (default No Step Back) is used for both tanks and divisions. There are no per-tag defaults. An unknown tank or division role, or an unknown research target, fails closed with exit 2. CI runs only a bounded smoke search.
 
-### Armor divisions with a specific tank design (M011a, opt-in)
+### Armor divisions with a specific tank design (M011a; default since M011c)
 
 ```
-python -m tools.approx.land_force_design --tag GER --date 1939.9.1 --division-roles armor --tank-roles medium \
-    --assume-technologies gwtank_chassis basic_medium_tank_chassis engine_tech_1 armor_tech_1 radio motorised_infantry \
-    --armor-tank-designs 1 --format text
-python -m tools.approx.force_for_date --tag GER --war-date 1939.9.1 <same technologies> \
-    --armor-tank-designs 1 --tank-roles medium --division-roles armor --objective fieldable
+python -m tools.approx.land_force_design --tag GER --date 1939.9.1 --division-roles armor --tank-roles light \
+    --tank-limit 5 --tank-objective soft_attack_per_ic --division-limit 100 --top 1 --format text
+python -m tools.approx.force_for_date --tag GER --war-date 1939.9.1 --division-roles armor --tank-roles light \
+    --tank-limit 5 --division-limit 20 --division-objective soft_attack_per_ic --objective fieldable --grid-step 0.5
 ```
 
-`--armor-tank-designs K` builds the armor role's candidates with the top K ranked tank designs of each `--tank-roles`
-class: the design's stats and IC enter the division's combat evaluation, and `force_for_date` plans that design as a
-production line (the armor template becomes the production template; `armor` is added first when `--division-roles`
-is not given). `--armor-design-templates N` bounds the templates per generator pool (default `--division-limit`).
-Both bounds are printed. Sub-units that would be filled with a bare modular chassis (no gun) are rejected and listed;
-with no tank design there is no armor recommendation. APPROXIMATED: one tank design per template (no mixed classes);
-templates without a tank are left to the mobile role. **Default output is unchanged and still has the defect** that
-armor templates can be filled with a bare chassis when the technology set unlocks one (to be replaced by default in
-M011c, after the runtime work of M011b). The land acceptance record does not cover this option.
+Whenever the armor role is requested, its candidates are built with the top K ranked tank designs of each
+`--tank-roles` class (default K = 1; `--armor-tank-designs K` sets it): the design's stats and IC enter the division's
+combat evaluation, and `force_for_date` plans that design as a production line when armor is the production role (the
+first `--division-roles` entry, or armor whenever `--armor-tank-designs K` is given explicitly).
+`--armor-tank-designs 0` keeps the previous chassis-less pool for comparison; that pool can fill a tank sub-unit with a
+bare chassis and has no tank design. `--armor-design-templates N` bounds the templates per generator pool (default
+`--division-limit`). Both bounds are printed. Sub-units that would be filled with a bare modular chassis are rejected
+and listed; with no tank design there is no armor recommendation.
+
+**Tank technologies (APPROXIMATED scope, SOURCE_DERIVED content):** the tank and armor stages also hold the NSB armour
+technologies the country starts with under the enabled DLC set (default No Step Back), listed in
+`technologies.armor_start_technologies`. Infantry and mobile roles do not read them. APPROXIMATED: one tank design per
+template (no mixed classes); templates without a tank are left to the mobile role; reliability and fuel are not
+modelled. The land acceptance record judges the light class only (its tank bound).
 
 ## Production inputs table (`production_table.py`)
 

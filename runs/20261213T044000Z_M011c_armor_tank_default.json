@@ -1,0 +1,55 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-13T04:05:26Z",
+ "run_finished_at": "2026-12-13T04:39:30Z",
+ "starting_commit": "548345716488e7cf09088c2e844282bee45fc985",
+ "precommit_head": "548345716488e7cf09088c2e844282bee45fc985",
+ "topic": "M011c armor candidates carry a tank design by default; land acceptance armor entries re-recorded",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "PRODUCT_ROADMAP.json",
+  "tools/approx/armor_designs.py",
+  "tools/approx/land_force_design.py",
+  "tools/approx/force_for_date.py",
+  "tools/approx/acceptance_results.json",
+  "tools/approx/README.md",
+  "tools/approx/tests/test_armor_tank_designs.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_armor_tank_designs: 11 passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 cores)"
+  },
+  {
+   "name": "pytest test_acceptance, test_land_force_design: 45 passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 cores)"
+  },
+  {
+   "name": "armor role only of the 9 land_force_design acceptance scenarios (acceptance.run_scenario with LAND_ROLES=('armor',)), spliced into the record: 9 PASS",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 cores)"
+  },
+  {
+   "name": "full 3-role --check of the 9 land_force_design scenarios, and all other approximation-tool tests (CI)",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 cores)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "548345716488e7cf09088c2e844282bee45fc985",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools success."
+ },
+ "evidence_used": [
+  "certified Land Designer generator and Land Combat Simulator through the existing bridge (unmodified)",
+  "pinned 1.19.2 game files (history set_technology under the No Step Back condition; nsb_armour_folder)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Confirm this commit's exact-SHA CI, including the nine land_force_design --check jobs (armor adds roughly 1-6 local minutes per job; watch GER/ENG 1939.9.1+research against the 38-minute step limit). Then tasks[170] (E002).",
+ "notes": "project: O02 (with O01, L01). user can now: ask land_force_design or force_for_date for the armor role and get a division that holds a specific tank design, chosen and produced, without naming any technology or option. example command: python3 -m tools.approx.land_force_design --tag GER --date 1939.9.1 --division-roles armor --tank-roles light --tank-limit 5 --tank-objective soft_attack_per_ic --division-limit 100 --top 1 --format text (executed, 79 s with HOI4_APPROX_JOBS=2; gives 1 artillery + 7 cavalry + 3 light_armor with light tank design tank-3f9d4bd75fbc4f3d). tank-chassis source decision: the start's NSB armour technologies under the enabled DLC set, tank and armor stages only; infantry and mobile inputs unchanged. evidence: regressions (default equals K=1; 0 keeps the old pool; no asserted technology needed; force_for_date plans the design; soft attack changes with the design). armor verdicts: PASS before and after in all nine scenarios; before, the armor recommendation was identical to the mobile (motorized) one; after, it is a different, tank-holding template (held-out mean win 0.50-0.525, exchange 0.72-0.76 against infantry/cavalry/motorized references). Mobile and infantry verdicts and recommendations unchanged. limitations: acceptance covers light tanks only (its existing tank bound), K=1, soft_attack_per_ic tank choice in acceptance; no enemy tank or anti-tank references; the worst-cell result in the example is 0 wins (exchange 0.28), so this is not evidence that the tank division is a good use of IC; non-domination is judged among the simulated candidates only; reliability and fuel not modelled; Land goldens unrecoverable. behaviour changes: --armor-tank-designs default 1 (was off), 0 = previous chassis-less pool; a country with no tank design now has no armor recommendation instead of a chassis-less one, and force_for_date with armor as production role then fails closed. regression updated: test_default_path_is_unchanged pinned the chassis-less default; replaced by test_default_is_one_tank_design and test_zero_keeps_the_chassis_less_pool. deviation from M011b suggestion: no CI matrix split; only armor entries were re-recorded locally, so the full-scenario check is CI's. flagship advisor: benefits only when armor is requested (default division role is infantry); Milestone A unchanged. known failures: none new."
+}
