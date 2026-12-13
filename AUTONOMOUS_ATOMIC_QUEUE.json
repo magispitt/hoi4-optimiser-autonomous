@@ -4,7 +4,7 @@
   "branch": "autonomous-dev",
   "milestone": "v0.90",
   "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
-  "cursor": 176,
+  "cursor": 177,
   "queue_rules": {
     "one_task_per_scheduled_invocation": false,
     "max_task_commits_per_invocation": 3,
@@ -2651,9 +2651,17 @@
         "Only pre-turn observations are inputs; after-state endpoints are never used.",
         "TRUE is applicability of the condition only; magnitude and stacking are not resolved and no ledger is emitted."
       ],
-      "done_when": "Evaluation run, committed report with counts, regressions (one TRUE, one FALSE and one UNKNOWN UNRESOLVED instance re-derived by hand from source and snapshot) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+      "done_when": "Evaluation run, committed report with counts, regressions (one FALSE and one UNKNOWN UNRESOLVED instance re-derived by hand from source and snapshot; the TRUE count pinned and the TRUE path exercised on a labelled synthetic perturbation) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
       "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md (exactness share, section 13); active_persistent_effects v2-blocked field; extends A024",
-      "project": "exact"
+      "project": "exact",
+      "amended": {
+        "original": {
+          "done_when": "Evaluation run, committed report with counts, regressions (one TRUE, one FALSE and one UNKNOWN UNRESOLVED instance re-derived by hand from source and snapshot) committed with exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one."
+        },
+        "date": "2026-12-13",
+        "by": "worker session_015GHZVwsEBh8D4roqSyZhfF",
+        "reason": "No UNRESOLVED instance evaluates TRUE from the observed flags, decisions, completed focus and ideas, so a real TRUE instance cannot be re-derived without inventing evidence. The TRUE count (0) is pinned and the TRUE path is tested on a labelled synthetic perturbation instead; the real FALSE and UNKNOWN hand derivations stay required."
+      }
     },
     {
       "id": "R013",

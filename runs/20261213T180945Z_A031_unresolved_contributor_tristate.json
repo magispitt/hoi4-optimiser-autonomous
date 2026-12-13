@@ -1,0 +1,55 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-13T18:05:28Z",
+ "run_finished_at": "2026-12-13T18:09:45Z",
+ "starting_commit": "7f5028b416c85f5303cd997a3cf534114baab1de",
+ "status": "PROGRESS_COMMITTED",
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "precommit_head": "7f5028b416c85f5303cd997a3cf534114baab1de",
+ "topic": "A031: tri-state evaluation of UNRESOLVED coverage-matrix instances",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  ".github/workflows/source-contract-v2.yml",
+  "working/v090/source_provenance/source_unresolved_contributor_tristate.py",
+  "working/v090/source_provenance/test_source_unresolved_contributor_tristate.py",
+  "working/v090/source_provenance/UNRESOLVED_CONTRIBUTOR_TRISTATE.json",
+  "working/v090/source_provenance/UNRESOLVED_CONTRIBUTOR_TRISTATE.md",
+  "runs/20261213T180945Z_A031_unresolved_contributor_tristate.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_source_unresolved_contributor_tristate: 8 passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "source-contract-v2 workflow pytest list: 501 passed; its four --check steps",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of the repository-validation workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "7f5028b416c85f5303cd997a3cf534114baab1de",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools success."
+ },
+ "evidence_used": [
+  "pinned game-files archive, read-only",
+  "accepted pre-turn snapshot, read-only",
+  "COVERAGE_MATRIX_V2.json (A022)"
+ ],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[177] (R013).",
+ "notes": "project: exact. Capability: diagnostics over the 117 unresolved factory-efficiency contributors. user can now: list which unresolved entries the observed pre-turn state rules out and what state each other entry is missing. example command: python3 -B working/v090/source_provenance/source_unresolved_contributor_tristate.py --check (report: UNRESOLVED_CONTRIBUTOR_TRISTATE.md). result: TRUE 0, FALSE 3 (the SOV, persia and switzerland idea files), UNKNOWN 114. Task done_when amended (original kept under amended.original): no real TRUE instance exists. limitations: matrix categories unchanged; FALSE uses the matrix's existing reading that the idea lists are complete and assumes only the outer brace of those three files is unclosed; magnitude, stacking and applicability unresolved; country flags affect no result. dependents: A032 can cite these counts. flagship advisor and benchmarks: unchanged. primary blocker stays open. known failures: none new."
+}
