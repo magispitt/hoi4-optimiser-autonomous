@@ -1,0 +1,22 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-13T22:05:41Z",
+ "run_finished_at": "2026-12-13T22:08:55Z",
+ "starting_commit": "dc9365c2068859efe35b3a08e73835ae7b44900c",
+ "precommit_head": "dc9365c2068859efe35b3a08e73835ae7b44900c",
+ "topic": "CI repair: register milestone_a_economy in the project readiness map (L05 laboratory); queue cursor unchanged at 178 (M017)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": ["tools/approx/project_readiness.py", "runs/20261213T220800Z_ci_repair_readiness_m017.json"],
+ "tests": [
+  {"name": "pytest tools/approx/tests/test_project_readiness.py test_front_door.py test_ci_workflow.py (99 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "tools/validate_control_plane.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "full approximation-tools workflow", "status": "NOT_RUN", "environment": "local Claude Code checkout (Python 3.13)"}
+ ],
+ "ci_observation": {"checked_head": "dc9365c2068859efe35b3a08e73835ae7b44900c", "status": "FAIL", "details": "HOI4 approximation tools 49162486490 failure (shard 12 of 20: test_project_readiness::test_every_tool_maps_to_a_roadmap_project; 76 others in the shard passed, all other shards passed); repository validation 49162486482 success."},
+ "evidence_used": ["shard 12 job log of run 49162486490"],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then finish M017 (run --only ger and --only eng, merge, restore the rom/ger/eng list in the test, backlog note, advance cursor).",
+ "notes": "Project L05 (infrastructure repair needed for M017). M017 part 1 added a command-line tool without mapping it to a roadmap project, so approx-tools CI failed on the exact starting HEAD. The user can now see milestone_a_economy under L05 laboratory in 'python3 -m tools.approx list'; example: python3 -m tools.approx.milestone_a_economy --only rom --out part.json. No mechanics, verdicts, readiness statuses or acceptance records changed and no test changed. Limitation: GER and ENG sensitivity results are still not recorded. Dependent projects and flagship advisor unaffected."
+}

@@ -30,7 +30,7 @@ _GROUPS = {
     ("L03", "laboratory"): "naval_matchup ship_designs",
     ("L03", "model_validation"): "ship_stat_check",
     ("L04", "model_validation"): "cas_check",
-    ("L05", "laboratory"): "construction_plan construction_table production_plan production_table resources",
+    ("L05", "laboratory"): "construction_plan construction_table milestone_a_economy production_plan production_table resources",
     ("L05", "model_validation"): "construction_check production_check resources_check",
     ("L06", "laboratory"): "design_techs tech_at_date tech_index tech_path",
     ("L06", "model_validation"): "tech_check",
