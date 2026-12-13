@@ -1,0 +1,1205 @@
+{
+ "schema": "milestone_a_economy/1",
+ "classification": "PLANNING_APPROXIMATION",
+ "exactness_evidence": false,
+ "parameter_status": "PROVISIONAL",
+ "calibration_note": "calibration, never validation: one country-date (UK 1940.3) frozen evidence; transfer to other tags and dates unverified",
+ "recommended_template_depends_on_parameters": false,
+ "force_sets": [
+  {
+   "force_set": "rom",
+   "benchmarks": [
+    "milestone_a:ROM:1939.9.1:SOV",
+    "milestone_a:ROM:1939.9.1:HUN"
+   ],
+   "parameters": {
+    "military_output_multiplier": {
+     "low": 1.1,
+     "central": 1.64285,
+     "high": 2.1857
+    },
+    "efficiency_cap": {
+     "low": 0.5,
+     "central": 0.75,
+     "high": 1.0
+    },
+    "efficiency_growth_multiplier": {
+     "low": 1.0,
+     "central": 2.024,
+     "high": 3.048
+    },
+    "construction_speed_multiplier": {
+     "low": 0.8,
+     "central": 2.525,
+     "high": 4.25
+    }
+   },
+   "seeds": [
+    101,
+    102,
+    103
+   ],
+   "runs": 20,
+   "opponents": {
+    "previous_soft_attack": "division-94459df71cf713ef",
+    "infantry_9_1": "infantry_9_1",
+    "historical_start_template": "Divizia de Infanterie",
+    "community_inf_10w": "community_inf_10w",
+    "community_inf_15w": "community_inf_15w"
+   },
+   "recommended_template": "division-393a11db597c83c0",
+   "levels": {
+    "low": {
+     "forces": {
+      "recommended": {
+       "production_lines": [
+        {
+         "equipment": "artillery_equipment_1",
+         "share": 0.34375,
+         "units": 1936
+        },
+        {
+         "equipment": "infantry_equipment_1",
+         "share": 0.65625,
+         "units": 25883
+        }
+       ],
+       "divisions_fielded": 32,
+       "divisions_equipped": 32,
+       "divisions_manned": 32
+      },
+      "previous_soft_attack": {
+       "production_lines": [
+        {
+         "equipment": "anti_air_equipment_1",
+         "share": 0.56916996,
+         "units": 2806
+        },
+        {
+         "equipment": "artillery_equipment_1",
+         "share": 0.33201581,
+         "units": 1870
+        },
+        {
+         "equipment": "infantry_equipment_1",
+         "share": 0.003952569,
+         "units": 155
+        },
+        {
+         "equipment": "support_equipment_1",
+         "share": 0.09486166,
+         "units": 467
+        }
+       ],
+       "divisions_fielded": 15,
+       "divisions_equipped": 15,
+       "divisions_manned": 51
+      },
+      "infantry_9_1": {
+       "production_lines": [
+        {
+         "equipment": "artillery_equipment_1",
+         "share": 0.171875,
+         "units": 968
+        },
+        {
+         "equipment": "infantry_equipment_1",
+         "share": 0.65625,
+         "units": 25883
+        },
+        {
+         "equipment": "support_equipment_1",
+         "share": 0.171875,
+         "units": 847
+        }
+       ],
+       "divisions_fielded": 26,
+       "divisions_equipped": 26,
+       "divisions_manned": 26
+      },
+      "historical_start_template": {
+       "production_lines": [
+        {
+         "equipment": "artillery_equipment_1",
+         "share": 0.0625,
+         "units": 352
+        },
+        {
+         "equipment": "infantry_equipment_1",
+         "share": 0.765625,
+         "units": 30197
+        },
+        {
+         "equipment": "support_equipment_1",
+         "share": 0.171875,
+         "units": 847
+        }
+       ],
+       "divisions_fielded": 28,
+       "divisions_equipped": 28,
+       "divisions_manned": 28
+      },
+      "community_inf_10w": {
+       "production_lines": [
+        {
+         "equipment": "infantry_equipment_1",
+         "share": 0.6875,
+         "units": 27116
+        },
+        {
+         "equipment": "support_equipment_1",
+         "share": 0.3125,
+         "units": 1540
+        }
+       ],
+       "divisions_fielded": 51,
+       "divisions_equipped": 51,
+       "divisions_manned": 51
+      },
+      "community_inf_15w": {
+       "production_lines": [
+        {
+         "equipment": "artillery_equipment_1",
+         "share": 0.228675136,
+         "units": 1288
+        },
+        {
+         "equipment": "infantry_equipment_1",
+         "share": 0.55353902,
+         "units": 21832
+        },
+        {
+         "equipment": "support_equipment_1",
+         "share": 0.217785844,
+         "units": 1073
+        }
+       ],
+       "divisions_fielded": 35,
+       "divisions_equipped": 35,
+       "divisions_manned": 38
+      }
+     },
+     "duels": {
+      "previous_soft_attack": {
+       "verdict": "PASS",
+       "failures": [],
+       "mean_exchange": 0.9623405657205434,
+       "mean_win_rate": 1.0,
+       "exchange_range_over_seeds": [
+        0.9623189724121726,
+        0.9623591979569643
+       ],
+       "win_rate_range_over_seeds": [
+        1.0,
+        1.0
+       ],
+       "exchange_stdev_over_seeds": 1.6554950392909995e-05,
+       "stable": true,
+       "seeds": 3,
+       "per_seed": {
+        "101": {
+         "mean_win_rate": 1.0,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.9623189724121726,
+         "mean_loss_fraction": 0.0030159970238095237,
+         "mean_enemy_loss_fraction": 0.068625625
+        },
+        "102": {
+         "mean_win_rate": 1.0,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.9623435267924931,
+         "mean_loss_fraction": 0.0029174505739795915,
+         "mean_enemy_loss_fraction": 0.068745625
+        },
+        "103": {
+         "mean_win_rate": 1.0,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.9623591979569643,
+         "mean_loss_fraction": 0.002940476190476191,
+         "mean_enemy_loss_fraction": 0.06912499999999999
+        }
+       },
+       "divisions": [
+        32,
+        15
+       ]
+      },
+      "infantry_9_1": {
+       "verdict": "PASS",
+       "failures": [],
+       "mean_exchange": 0.5107773364378936,
+       "mean_win_rate": 0.025000000000000005,
+       "exchange_range_over_seeds": [
+        0.5107055445549475,
+        0.5108859804406087
+       ],
+       "win_rate_range_over_seeds": [
+        0.025,
+        0.025
+       ],
+       "exchange_stdev_over_seeds": 7.813593393224611e-05,
+       "stable": true,
+       "seeds": 3,
+       "per_seed": {
+        "101": {
+         "mean_win_rate": 0.025,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.5107055445549475,
+         "mean_loss_fraction": 0.02320525085034014,
+         "mean_enemy_loss_fraction": 0.024485509387451882
+        },
+        "102": {
+         "mean_win_rate": 0.025,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.5107404843181244,
+         "mean_loss_fraction": 0.023202062074829936,
+         "mean_enemy_loss_fraction": 0.02447401144728845
+        },
+        "103": {
+         "mean_win_rate": 0.025,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.5108859804406087,
+         "mean_loss_fraction": 0.02319013073979592,
+         "mean_enemy_loss_fraction": 0.02448691497264807
+        }
+       },
+       "divisions": [
+        32,
+        26
+       ]
+      },
+      "historical_start_template": {
+       "verdict": "FAIL",
+       "failures": [
+        "seed 102: win rate 0.000 < opponent 0.013",
+        "seed 103: win rate 0.000 < opponent 0.013"
+       ],
+       "mean_exchange": 0.505760981134563,
+       "mean_win_rate": 0.0,
+       "exchange_range_over_seeds": [
+        0.5055217118908281,
+        0.5060289049442961
+       ],
+       "win_rate_range_over_seeds": [
+        0.0,
+        0.0
+       ],
+       "exchange_stdev_over_seeds": 0.00020804969195836523,
+       "stable": false,
+       "seeds": 3,
+       "per_seed": {
+        "101": {
+         "mean_win_rate": 0.0,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.5060289049442961,
+         "mean_loss_fraction": 0.020729512117346943,
+         "mean_enemy_loss_fraction": 0.02161921922157948
+        },
+        "102": {
+         "mean_win_rate": 0.0,
+         "opponent_win_rate": 0.0125,
+         "mean_exchange": 0.505732326568565,
+         "mean_loss_fraction": 0.020705011692176874,
+         "mean_enemy_loss_fraction": 0.021596854564889342
+        },
+        "103": {
+         "mean_win_rate": 0.0,
+         "opponent_win_rate": 0.0125,
+         "mean_exchange": 0.5055217118908281,
+         "mean_loss_fraction": 0.020723174426020414,
+         "mean_enemy_loss_fraction": 0.021603126571931596
+        }
+       },
+       "divisions": [
+        32,
+        28
+       ]
+      },
+      "community_inf_10w": {
+       "verdict": "PASS",
+       "failures": [],
+       "mean_exchange": 0.5592449505279352,
+       "mean_win_rate": 0.0,
+       "exchange_range_over_seeds": [
+        0.5591223709666268,
+        0.5593850192477389
+       ],
+       "win_rate_range_over_seeds": [
+        0.0,
+        0.0
+       ],
+       "exchange_stdev_over_seeds": 0.00010793650260357455,
+       "stable": true,
+       "seeds": 3,
+       "per_seed": {
+        "101": {
+         "mean_win_rate": 0.0,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.5592274613694401,
+         "mean_loss_fraction": 0.014801830888605443,
+         "mean_enemy_loss_fraction": 0.02113124131542381
+        },
+        "102": {
+         "mean_win_rate": 0.0,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.5593850192477389,
+         "mean_loss_fraction": 0.014806149022108845,
+         "mean_enemy_loss_fraction": 0.021157607688744796
+        },
+        "103": {
+         "mean_win_rate": 0.0,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.5591223709666268,
+         "mean_loss_fraction": 0.014822504783163265,
+         "mean_enemy_loss_fraction": 0.021136232051875873
+        }
+       },
+       "divisions": [
+        32,
+        51
+       ]
+      },
+      "community_inf_15w": {
+       "verdict": "FAIL",
+       "failures": [
+        "seed 101: mean exchange 0.473 < 0.5",
+        "seed 101: win rate 0.000 < opponent 0.013",
+        "seed 102: mean exchange 0.473 < 0.5",
+        "seed 102: win rate 0.000 < opponent 0.025",
+        "seed 103: mean exchange 0.473 < 0.5",
+        "seed 103: win rate 0.000 < opponent 0.025"
+       ],
+       "mean_exchange": 0.4728015763877946,
+       "mean_win_rate": 0.0,
+       "exchange_range_over_seeds": [
+        0.4725889079227695,
+        0.47307434348739236
+       ],
+       "win_rate_range_over_seeds": [
+        0.0,
+        0.0
+       ],
+       "exchange_stdev_over_seeds": 0.00020268334294050298,
+       "stable": false,
+       "seeds": 3,
+       "per_seed": {
+        "101": {
+         "mean_win_rate": 0.0,
+         "opponent_win_rate": 0.0125,
+         "mean_exchange": 0.47307434348739236,
+         "mean_loss_fraction": 0.029179793792517006,
+         "mean_enemy_loss_fraction": 0.024910700261780105
+        },
+        "102": {
+         "mean_win_rate": 0.0,
+         "opponent_win_rate": 0.025,
+         "mean_exchange": 0.4725889079227695,
+         "mean_loss_fraction": 0.028735132334183674,
+         "mean_enemy_loss_fraction": 0.024782395287958118
+        },
+        "103": {
+         "mean_win_rate": 0.0,
+         "opponent_win_rate": 0.025,
+         "mean_exchange": 0.47274147775322195,
+         "mean_loss_fraction": 0.028713873830782312,
+         "mean_enemy_loss_fraction": 0.024770727374719522
+        }
+       },
+       "divisions": [
+        32,
+        35
+       ]
+      }
+     }
+    },
+    "central": {
+     "forces": {
+      "recommended": {
+       "production_lines": [
+        {
+         "equipment": "artillery_equipment_1",
+         "share": 0.09375,
+         "units": 1923
+        },
+        {
+         "equipment": "infantry_equipment_1",
+         "share": 0.90625,
+         "units": 130170
+        }
+       ],
+       "divisions_fielded": 32,
+       "divisions_equipped": 32,
+       "divisions_manned": 32
+      },
+      "previous_soft_attack": {
+       "production_lines": [
+        {
+         "equipment": "anti_air_equipment_1",
+         "share": 0.52229496,
+         "units": 9377
+        },
+        {
+         "equipment": "artillery_equipment_1",
+         "share": 0.30076581,
+         "units": 6171
+        },
+        {
+         "equipment": "infantry_equipment_1",
+         "share": 0.082077569,
+         "units": 11789
+        },
+        {
+         "equipment": "support_equipment_1",
+         "share": 0.09486166,
+         "units": 1703
+        }
+       ],
+       "divisions_fielded": 51,
+       "divisions_equipped": 51,
+       "divisions_manned": 51
+      },
+      "infantry_9_1": {
+       "production_lines": [
+        {
+         "equipment": "artillery_equipment_1",
+         "share": 0.046875,
+         "units": 961
+        },
+        {
+         "equipment": "infantry_equipment_1",
+         "share": 0.90625,
+         "units": 130170
+        },
+        {
+         "equipment": "support_equipment_1",
+         "share": 0.046875,
+         "units": 841
+        }
+       ],
+       "divisions_fielded": 26,
+       "divisions_equipped": 26,
+       "divisions_manned": 26
+      },
+      "historical_start_template": {
+       "production_lines": [
+        {
+         "equipment": "artillery_equipment_1",
+         "share": 0.021196313,
+         "units": 434
+        },
+        {
+         "equipment": "infantry_equipment_1",
+         "share": 0.924939222,
+         "units": 132854
+        },
+        {
+         "equipment": "support_equipment_1",
+         "share": 0.053864465,
+         "units": 967
+        }
+       ],
+       "divisions_fielded": 28,
+       "divisions_equipped": 32,
+       "divisions_manned": 28
+      },
+      "community_inf_10w": {
+       "production_lines": [
+        {
+         "equipment": "infantry_equipment_1",
+         "share": 0.914375,
+         "units": 131337
+        },
+        {
+         "equipment": "support_equipment_1",
+         "share": 0.085625,
+         "units": 1537
+        }
+       ],
+       "divisions_fielded": 51,
+       "divisions_equipped": 51,
+       "divisions_manned": 51
+      },
+      "community_inf_15w": {
+       "production_lines": [
+        {
+         "equipment": "artillery_equipment_1",
+         "share": 0.072425136,
+         "units": 1486
+        },
+        {
+         "equipment": "infantry_equipment_1",
+         "share": 0.85041402,
+         "units": 122150
+        },
+        {
+         "equipment": "support_equipment_1",
+         "share": 0.077160844,
+         "units": 1385
+        }
+       ],
+       "divisions_fielded": 38,
+       "divisions_equipped": 41,
+       "divisions_manned": 38
+      }
+     },
+     "duels": {
+      "previous_soft_attack": {
+       "verdict": "PASS",
+       "failures": [],
+       "mean_exchange": 0.8740950825094255,
+       "mean_win_rate": 0.975,
+       "exchange_range_over_seeds": [
+        0.8736450034441829,
+        0.8743743993199834
+       ],
+       "win_rate_range_over_seeds": [
+        0.975,
+        0.975
+       ],
+       "exchange_stdev_over_seeds": 0.0003213247543398686,
+       "stable": true,
+       "seeds": 3,
+       "per_seed": {
+        "101": {
+         "mean_win_rate": 0.975,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.8742658447641098,
+         "mean_loss_fraction": 0.016040842899659864,
+         "mean_enemy_loss_fraction": 0.07263308823529412
+        },
+        "102": {
+         "mean_win_rate": 0.975,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.8743743993199834,
+         "mean_loss_fraction": 0.015739928784013604,
+         "mean_enemy_loss_fraction": 0.07084669117647059
+        },
+        "103": {
+         "mean_win_rate": 0.975,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.8736450034441829,
+         "mean_loss_fraction": 0.01541783588435374,
+         "mean_enemy_loss_fraction": 0.06995790441176471
+        }
+       },
+       "divisions": [
+        32,
+        51
+       ]
+      },
+      "infantry_9_1": {
+       "verdict": "PASS",
+       "failures": [],
+       "mean_exchange": 0.5107773364378936,
+       "mean_win_rate": 0.025000000000000005,
+       "exchange_range_over_seeds": [
+        0.5107055445549475,
+        0.5108859804406087
+       ],
+       "win_rate_range_over_seeds": [
+        0.025,
+        0.025
+       ],
+       "exchange_stdev_over_seeds": 7.813593393224611e-05,
+       "stable": true,
+       "seeds": 3,
+       "per_seed": {
+        "101": {
+         "mean_win_rate": 0.025,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.5107055445549475,
+         "mean_loss_fraction": 0.02320525085034014,
+         "mean_enemy_loss_fraction": 0.024485509387451882
+        },
+        "102": {
+         "mean_win_rate": 0.025,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.5107404843181244,
+         "mean_loss_fraction": 0.023202062074829936,
+         "mean_enemy_loss_fraction": 0.02447401144728845
+        },
+        "103": {
+         "mean_win_rate": 0.025,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.5108859804406087,
+         "mean_loss_fraction": 0.02319013073979592,
+         "mean_enemy_loss_fraction": 0.02448691497264807
+        }
+       },
+       "divisions": [
+        32,
+        26
+       ]
+      },
+      "historical_start_template": {
+       "verdict": "FAIL",
+       "failures": [
+        "seed 102: win rate 0.000 < opponent 0.013",
+        "seed 103: win rate 0.000 < opponent 0.013"
+       ],
+       "mean_exchange": 0.505760981134563,
+       "mean_win_rate": 0.0,
+       "exchange_range_over_seeds": [
+        0.5055217118908281,
+        0.5060289049442961
+       ],
+       "win_rate_range_over_seeds": [
+        0.0,
+        0.0
+       ],
+       "exchange_stdev_over_seeds": 0.00020804969195836523,
+       "stable": false,
+       "seeds": 3,
+       "per_seed": {
+        "101": {
+         "mean_win_rate": 0.0,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.5060289049442961,
+         "mean_loss_fraction": 0.020729512117346943,
+         "mean_enemy_loss_fraction": 0.02161921922157948
+        },
+        "102": {
+         "mean_win_rate": 0.0,
+         "opponent_win_rate": 0.0125,
+         "mean_exchange": 0.505732326568565,
+         "mean_loss_fraction": 0.020705011692176874,
+         "mean_enemy_loss_fraction": 0.021596854564889342
+        },
+        "103": {
+         "mean_win_rate": 0.0,
+         "opponent_win_rate": 0.0125,
+         "mean_exchange": 0.5055217118908281,
+         "mean_loss_fraction": 0.020723174426020414,
+         "mean_enemy_loss_fraction": 0.021603126571931596
+        }
+       },
+       "divisions": [
+        32,
+        28
+       ]
+      },
+      "community_inf_10w": {
+       "verdict": "PASS",
+       "failures": [],
+       "mean_exchange": 0.5592449505279352,
+       "mean_win_rate": 0.0,
+       "exchange_range_over_seeds": [
+        0.5591223709666268,
+        0.5593850192477389
+       ],
+       "win_rate_range_over_seeds": [
+        0.0,
+        0.0
+       ],
+       "exchange_stdev_over_seeds": 0.00010793650260357455,
+       "stable": true,
+       "seeds": 3,
+       "per_seed": {
+        "101": {
+         "mean_win_rate": 0.0,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.5592274613694401,
+         "mean_loss_fraction": 0.014801830888605443,
+         "mean_enemy_loss_fraction": 0.02113124131542381
+        },
+        "102": {
+         "mean_win_rate": 0.0,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.5593850192477389,
+         "mean_loss_fraction": 0.014806149022108845,
+         "mean_enemy_loss_fraction": 0.021157607688744796
+        },
+        "103": {
+         "mean_win_rate": 0.0,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.5591223709666268,
+         "mean_loss_fraction": 0.014822504783163265,
+         "mean_enemy_loss_fraction": 0.021136232051875873
+        }
+       },
+       "divisions": [
+        32,
+        51
+       ]
+      },
+      "community_inf_15w": {
+       "verdict": "FAIL",
+       "failures": [
+        "seed 101: mean exchange 0.459 < 0.5",
+        "seed 101: win rate 0.000 < opponent 0.013",
+        "seed 102: mean exchange 0.459 < 0.5",
+        "seed 102: win rate 0.000 < opponent 0.013",
+        "seed 103: mean exchange 0.459 < 0.5",
+        "seed 103: win rate 0.000 < opponent 0.013"
+       ],
+       "mean_exchange": 0.4587604327920647,
+       "mean_win_rate": 0.0,
+       "exchange_range_over_seeds": [
+        0.458697936837345,
+        0.4588414810130183
+       ],
+       "win_rate_range_over_seeds": [
+        0.0,
+        0.0
+       ],
+       "exchange_stdev_over_seeds": 6.005204703280386e-05,
+       "stable": false,
+       "seeds": 3,
+       "per_seed": {
+        "101": {
+         "mean_win_rate": 0.0,
+         "opponent_win_rate": 0.0125,
+         "mean_exchange": 0.4588414810130183,
+         "mean_loss_fraction": 0.029146603954081633,
+         "mean_enemy_loss_fraction": 0.022883253823367318
+        },
+        "102": {
+         "mean_win_rate": 0.0,
+         "opponent_win_rate": 0.0125,
+         "mean_exchange": 0.458697936837345,
+         "mean_loss_fraction": 0.029164022640306122,
+         "mean_enemy_loss_fraction": 0.022881600475337563
+        },
+        "103": {
+         "mean_win_rate": 0.0,
+         "opponent_win_rate": 0.0125,
+         "mean_exchange": 0.45874188052583065,
+         "mean_loss_fraction": 0.029179594494047622,
+         "mean_enemy_loss_fraction": 0.02290649111325434
+        }
+       },
+       "divisions": [
+        32,
+        38
+       ]
+      }
+     }
+    },
+    "high": {
+     "forces": {
+      "recommended": {
+       "production_lines": [
+        {
+         "equipment": "artillery_equipment_1",
+         "share": 0.046875,
+         "units": 2324
+        },
+        {
+         "equipment": "infantry_equipment_1",
+         "share": 0.953125,
+         "units": 330887
+        }
+       ],
+       "divisions_fielded": 32,
+       "divisions_equipped": 38,
+       "divisions_manned": 32
+      },
+      "previous_soft_attack": {
+       "production_lines": [
+        {
+         "equipment": "anti_air_equipment_1",
+         "share": 0.21875,
+         "units": 9492
+        },
+        {
+         "equipment": "artillery_equipment_1",
+         "share": 0.125,
+         "units": 6199
+        },
+        {
+         "equipment": "infantry_equipment_1",
+         "share": 0.609375,
+         "units": 211550
+        },
+        {
+         "equipment": "support_equipment_1",
+         "share": 0.046875,
+         "units": 2034
+        }
+       ],
+       "divisions_fielded": 51,
+       "divisions_equipped": 51,
+       "divisions_manned": 51
+      },
+      "infantry_9_1": {
+       "production_lines": [
+        {
+         "equipment": "artillery_equipment_1",
+         "share": 0.023493224,
+         "units": 1165
+        },
+        {
+         "equipment": "infantry_equipment_1",
+         "share": 0.945947753,
+         "units": 328395
+        },
+        {
+         "equipment": "support_equipment_1",
+         "share": 0.030559023,
+         "units": 1326
+        }
+       ],
+       "divisions_fielded": 26,
+       "divisions_equipped": 32,
+       "divisions_manned": 26
+      },
+      "historical_start_template": {
+       "production_lines": [
+        {
+         "equipment": "artillery_equipment_1",
+         "share": 0.021196313,
+         "units": 1051
+        },
+        {
+         "equipment": "infantry_equipment_1",
+         "share": 0.956189222,
+         "units": 331950
+        },
+        {
+         "equipment": "support_equipment_1",
+         "share": 0.022614465,
+         "units": 981
+        }
+       ],
+       "divisions_fielded": 28,
+       "divisions_equipped": 32,
+       "divisions_manned": 28
+      },
+      "community_inf_10w": {
+       "production_lines": [
+        {
+         "equipment": "infantry_equipment_1",
+         "share": 0.96125,
+         "units": 333707
+        },
+        {
+         "equipment": "support_equipment_1",
+         "share": 0.03875,
+         "units": 1681
+        }
+       ],
+       "divisions_fielded": 51,
+       "divisions_equipped": 56,
+       "divisions_manned": 51
+      },
+      "community_inf_15w": {
+       "production_lines": [
+        {
+         "equipment": "artillery_equipment_1",
+         "share": 0.03125,
+         "units": 1549
+        },
+        {
+         "equipment": "infantry_equipment_1",
+         "share": 0.9375,
+         "units": 325462
+        },
+        {
+         "equipment": "support_equipment_1",
+         "share": 0.03125,
+         "units": 1356
+        }
+       ],
+       "divisions_fielded": 38,
+       "divisions_equipped": 43,
+       "divisions_manned": 38
+      }
+     },
+     "duels": {
+      "previous_soft_attack": {
+       "verdict": "PASS",
+       "failures": [],
+       "mean_exchange": 0.8740950825094255,
+       "mean_win_rate": 0.975,
+       "exchange_range_over_seeds": [
+        0.8736450034441829,
+        0.8743743993199834
+       ],
+       "win_rate_range_over_seeds": [
+        0.975,
+        0.975
+       ],
+       "exchange_stdev_over_seeds": 0.0003213247543398686,
+       "stable": true,
+       "seeds": 3,
+       "per_seed": {
+        "101": {
+         "mean_win_rate": 0.975,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.8742658447641098,
+         "mean_loss_fraction": 0.016040842899659864,
+         "mean_enemy_loss_fraction": 0.07263308823529412
+        },
+        "102": {
+         "mean_win_rate": 0.975,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.8743743993199834,
+         "mean_loss_fraction": 0.015739928784013604,
+         "mean_enemy_loss_fraction": 0.07084669117647059
+        },
+        "103": {
+         "mean_win_rate": 0.975,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.8736450034441829,
+         "mean_loss_fraction": 0.01541783588435374,
+         "mean_enemy_loss_fraction": 0.06995790441176471
+        }
+       },
+       "divisions": [
+        32,
+        51
+       ]
+      },
+      "infantry_9_1": {
+       "verdict": "PASS",
+       "failures": [],
+       "mean_exchange": 0.5107773364378936,
+       "mean_win_rate": 0.025000000000000005,
+       "exchange_range_over_seeds": [
+        0.5107055445549475,
+        0.5108859804406087
+       ],
+       "win_rate_range_over_seeds": [
+        0.025,
+        0.025
+       ],
+       "exchange_stdev_over_seeds": 7.813593393224611e-05,
+       "stable": true,
+       "seeds": 3,
+       "per_seed": {
+        "101": {
+         "mean_win_rate": 0.025,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.5107055445549475,
+         "mean_loss_fraction": 0.02320525085034014,
+         "mean_enemy_loss_fraction": 0.024485509387451882
+        },
+        "102": {
+         "mean_win_rate": 0.025,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.5107404843181244,
+         "mean_loss_fraction": 0.023202062074829936,
+         "mean_enemy_loss_fraction": 0.02447401144728845
+        },
+        "103": {
+         "mean_win_rate": 0.025,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.5108859804406087,
+         "mean_loss_fraction": 0.02319013073979592,
+         "mean_enemy_loss_fraction": 0.02448691497264807
+        }
+       },
+       "divisions": [
+        32,
+        26
+       ]
+      },
+      "historical_start_template": {
+       "verdict": "FAIL",
+       "failures": [
+        "seed 102: win rate 0.000 < opponent 0.013",
+        "seed 103: win rate 0.000 < opponent 0.013"
+       ],
+       "mean_exchange": 0.505760981134563,
+       "mean_win_rate": 0.0,
+       "exchange_range_over_seeds": [
+        0.5055217118908281,
+        0.5060289049442961
+       ],
+       "win_rate_range_over_seeds": [
+        0.0,
+        0.0
+       ],
+       "exchange_stdev_over_seeds": 0.00020804969195836523,
+       "stable": false,
+       "seeds": 3,
+       "per_seed": {
+        "101": {
+         "mean_win_rate": 0.0,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.5060289049442961,
+         "mean_loss_fraction": 0.020729512117346943,
+         "mean_enemy_loss_fraction": 0.02161921922157948
+        },
+        "102": {
+         "mean_win_rate": 0.0,
+         "opponent_win_rate": 0.0125,
+         "mean_exchange": 0.505732326568565,
+         "mean_loss_fraction": 0.020705011692176874,
+         "mean_enemy_loss_fraction": 0.021596854564889342
+        },
+        "103": {
+         "mean_win_rate": 0.0,
+         "opponent_win_rate": 0.0125,
+         "mean_exchange": 0.5055217118908281,
+         "mean_loss_fraction": 0.020723174426020414,
+         "mean_enemy_loss_fraction": 0.021603126571931596
+        }
+       },
+       "divisions": [
+        32,
+        28
+       ]
+      },
+      "community_inf_10w": {
+       "verdict": "PASS",
+       "failures": [],
+       "mean_exchange": 0.5592449505279352,
+       "mean_win_rate": 0.0,
+       "exchange_range_over_seeds": [
+        0.5591223709666268,
+        0.5593850192477389
+       ],
+       "win_rate_range_over_seeds": [
+        0.0,
+        0.0
+       ],
+       "exchange_stdev_over_seeds": 0.00010793650260357455,
+       "stable": true,
+       "seeds": 3,
+       "per_seed": {
+        "101": {
+         "mean_win_rate": 0.0,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.5592274613694401,
+         "mean_loss_fraction": 0.014801830888605443,
+         "mean_enemy_loss_fraction": 0.02113124131542381
+        },
+        "102": {
+         "mean_win_rate": 0.0,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.5593850192477389,
+         "mean_loss_fraction": 0.014806149022108845,
+         "mean_enemy_loss_fraction": 0.021157607688744796
+        },
+        "103": {
+         "mean_win_rate": 0.0,
+         "opponent_win_rate": 0.0,
+         "mean_exchange": 0.5591223709666268,
+         "mean_loss_fraction": 0.014822504783163265,
+         "mean_enemy_loss_fraction": 0.021136232051875873
+        }
+       },
+       "divisions": [
+        32,
+        51
+       ]
+      },
+      "community_inf_15w": {
+       "verdict": "FAIL",
+       "failures": [
+        "seed 101: mean exchange 0.459 < 0.5",
+        "seed 101: win rate 0.000 < opponent 0.013",
+        "seed 102: mean exchange 0.459 < 0.5",
+        "seed 102: win rate 0.000 < opponent 0.013",
+        "seed 103: mean exchange 0.459 < 0.5",
+        "seed 103: win rate 0.000 < opponent 0.013"
+       ],
+       "mean_exchange": 0.4587604327920647,
+       "mean_win_rate": 0.0,
+       "exchange_range_over_seeds": [
+        0.458697936837345,
+        0.4588414810130183
+       ],
+       "win_rate_range_over_seeds": [
+        0.0,
+        0.0
+       ],
+       "exchange_stdev_over_seeds": 6.005204703280386e-05,
+       "stable": false,
+       "seeds": 3,
+       "per_seed": {
+        "101": {
+         "mean_win_rate": 0.0,
+         "opponent_win_rate": 0.0125,
+         "mean_exchange": 0.4588414810130183,
+         "mean_loss_fraction": 0.029146603954081633,
+         "mean_enemy_loss_fraction": 0.022883253823367318
+        },
+        "102": {
+         "mean_win_rate": 0.0,
+         "opponent_win_rate": 0.0125,
+         "mean_exchange": 0.458697936837345,
+         "mean_loss_fraction": 0.029164022640306122,
+         "mean_enemy_loss_fraction": 0.022881600475337563
+        },
+        "103": {
+         "mean_win_rate": 0.0,
+         "opponent_win_rate": 0.0125,
+         "mean_exchange": 0.45874188052583065,
+         "mean_loss_fraction": 0.029179594494047622,
+         "mean_enemy_loss_fraction": 0.02290649111325434
+        }
+       },
+       "divisions": [
+        32,
+        38
+       ]
+      }
+     }
+    }
+   },
+   "single_parameter_high": {
+    "military_output_multiplier": {
+     "divisions_fielded": {
+      "recommended": 32,
+      "previous_soft_attack": 30,
+      "infantry_9_1": 26,
+      "historical_start_template": 28,
+      "community_inf_10w": 51,
+      "community_inf_15w": 38
+     },
+     "duels": {}
+    },
+    "efficiency_cap": {
+     "divisions_fielded": {
+      "recommended": 32,
+      "previous_soft_attack": 30,
+      "infantry_9_1": 26,
+      "historical_start_template": 28,
+      "community_inf_10w": 51,
+      "community_inf_15w": 38
+     },
+     "duels": {}
+    },
+    "efficiency_growth_multiplier": {
+     "divisions_fielded": {
+      "recommended": 32,
+      "previous_soft_attack": 16,
+      "infantry_9_1": 26,
+      "historical_start_template": 28,
+      "community_inf_10w": 51,
+      "community_inf_15w": 38
+     },
+     "duels": {}
+    },
+    "construction_speed_multiplier": {
+     "divisions_fielded": {
+      "recommended": 32,
+      "previous_soft_attack": 31,
+      "infantry_9_1": 26,
+      "historical_start_template": 28,
+      "community_inf_10w": 51,
+      "community_inf_15w": 38
+     },
+     "duels": {}
+    }
+   },
+   "changed_verdicts": [],
+   "low_reproduces_committed": true
+  }
+ ],
+ "changed_verdicts": [],
+ "recommended_split_changes_in": [
+  "rom"
+ ],
+ "recommended_manpower_limited": [
+  {
+   "force_set": "rom",
+   "level": "high",
+   "force": "recommended",
+   "divisions_equipped": 38,
+   "divisions_manned": 32
+  }
+ ]
+}

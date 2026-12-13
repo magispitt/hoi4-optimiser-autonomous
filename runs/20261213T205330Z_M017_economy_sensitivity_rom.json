@@ -1,0 +1,20 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-13T20:05:36Z",
+ "run_finished_at": "2026-12-13T20:53:30Z",
+ "starting_commit": "f342e6b5676d4495473997c7a2ea2630ff081bb9",
+ "precommit_head": "f342e6b5676d4495473997c7a2ea2630ff081bb9",
+ "status": "PROGRESS_COMMITTED",
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "topic": "M017 part 1 of 2: Milestone A economy sensitivity tool and ROM results (cursor NOT advanced)",
+ "tests": [
+  {"name": "pytest test_milestone_a_economy -k 'not committed': 4 passed", "status": "PASS", "environment": "local Claude Code cloud checkout (Python 3.13)"},
+  {"name": "pytest test_front_door, test_ci_workflow, test_milestone_a, test_production_plan, test_production_modifiers: 134 passed", "status": "PASS", "environment": "local Claude Code cloud checkout (Python 3.13)"},
+  {"name": "tools/validate_control_plane.py", "status": "PASS", "environment": "local Claude Code cloud checkout (Python 3.13)"}
+ ],
+ "evidence_used": ["pinned game-files archive, read-only", "frozen save evidence through production_check and construction_check, read-only calibration"],
+ "next_action": "Check exact-SHA CI. Then finish M017 (cursor stays 178): run --only ger and --only eng (about 12-17 minutes each, can run in parallel), merge the three parts, set the test's force-set list back to rom, ger, eng, add the backlog note to CAP-004/CAP-005, advance the cursor.",
+ "notes": "project: L05. user can now: re-run the ROM Milestone A duels at low, central and high production/construction parameters, and override the four parameters in production_plan.build_report(economy=...). example: python3 -m tools.approx.milestone_a_economy --only rom --out part.json. ROM result (tools/approx/milestone_a_economy.md): no duel verdict changes; low reproduces the committed benchmark; surplus-equipment split changes and manpower binds at high. NOT RECORDED: GER and ENG runs were stopped by the run time limit; their logs showed recommended vs infantry_7_2 going PASS (low) to FAIL (central) in both, so do not generalise the ROM result. limitations: ranges are from one country-date (UK 1940.3), transfer unverified; versus-enemy table, air and naval stages not re-run. flagship advisor output and benchmarks: unchanged."
+}

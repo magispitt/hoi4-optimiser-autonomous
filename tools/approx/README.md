@@ -1852,3 +1852,21 @@ them onto the battle, and the other side's mean divisional `air_attack` reduces 
 
 `hit_model: no_hit_factor` removes the kernel's unverified 0.40 hit chance (2.5x more damage); see
 `cas_check_result.md`. Not modelled: air superiority, interception, aircraft depletion, weather.
+
+## Milestone A economy sensitivity (`milestone_a_economy.py`, M017)
+
+PLANNING_APPROXIMATION; `milestone_a_economy.json` / `.md` (committed results cover the ROM force set only; GER and ENG are not yet recorded). The production and construction forecasts are contradicted by
+the frozen save evidence, so four parameters are **PROVISIONAL**: military output multiplier, efficiency cap, efficiency
+growth multiplier and military-factory construction-speed multiplier. Each Milestone A force set is re-run at `low` (the
+model as it is), `high` (the largest value `production_check` / `construction_check` observe: one country-date, UK 1940.3,
+so a wide bracket and not a confidence interval) and `central` (midpoint), then each parameter alone at `high`.
+Calibration only; no default changes.
+
+```
+python -m tools.approx.milestone_a_economy --only rom --out part_rom.json
+python -m tools.approx.milestone_a_economy --merge part_rom.json part_ger.json part_eng.json --out R.json --markdown R.md
+```
+
+`production_plan.build_report(..., economy={...})` accepts the same four keys (unknown keys fail closed). The template
+ranking takes no production input, so only the production split, divisions fielded and duel verdicts can change. The
+versus-enemy-estimate table and the air and naval stages are not re-run.

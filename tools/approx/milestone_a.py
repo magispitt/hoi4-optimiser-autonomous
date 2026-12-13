@@ -205,7 +205,7 @@ def _counts(template, name):
     return template if "regiments" not in template else ffd.template_counts(template, name)
 
 
-def plan_force(zf, plan, label, template, count_form=None):
+def plan_force(zf, plan, label, template, count_form=None, economy=None):
     """Production searched for this template's equipment on the plan's factories -> fielded divisions."""
     from tools.approx import force_for_date as ffd
     from tools.approx import production_plan as pp
@@ -215,7 +215,7 @@ def plan_force(zf, plan, label, template, count_form=None):
               "weights": {}, "grid_step": plan["grid_step"], "top": 1,
               "fieldable": {"template": counts if "name" in counts else {**counts, "name": label}}}
     prod = pp.build_report(zf, tag, war, None, plan["construction_policy"], None, None, search, rewards=None,
-                           law_changes=None, save_start=None, slot_cap=True)
+                           law_changes=None, save_start=None, slot_cap=True, economy=economy)
     field = pp.field_force(zf, tag, prod, search["fieldable"]["template"], start_dlcs=tuple(plan["declared_dlcs"]))
     return {"production_lines": [{"equipment": ln["equipment"], "share": ln["share"]["value"],
                                   "units": ln["units"]["value"]} for ln in prod["lines"]],

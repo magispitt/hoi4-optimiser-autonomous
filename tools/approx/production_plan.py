@@ -53,6 +53,10 @@ EFFICIENCY_FORMULA = (
     "scaling are not stated by the source (APPROXIMATED); override the rate with --efficiency-rate."
 )
 
+ECONOMY_KEYS = ("military_output_multiplier", "efficiency_cap", "efficiency_growth_multiplier",
+                "construction_speed_multiplier")
+
+
 PRODUCTION_KEYS = {
     "industrial_capacity_factory": "military output",
     "industrial_capacity_dockyard": "naval output",
@@ -229,8 +233,10 @@ def _months_between(start, end):
 
 
 def factories_series(zf, tag, war_date, policy_args, rewards=None, law_changes=None, trade=None,
-                     save_start=None, slot_cap=True):
-    """Military factories per day from START (or the save date) up to (not including) war_date."""
+                     save_start=None, slot_cap=True, speed_multiplier=None):
+    """Military factories per day from START (or the save date) up to (not including) war_date.
+    ``speed_multiplier`` (M017): PROVISIONAL total military-factory construction-speed multiplier replacing the
+    plan's source-derived one."""
     start = START if save_start is None else save_start["date"]
     try:
         start_day, war_day = date_to_day(start), date_to_day(war_date)
@@ -257,8 +263,13 @@ def factories_series(zf, tag, war_date, policy_args, rewards=None, law_changes=N
             raise PlanError(f"too many policy arguments: {policy_args}")
         policy = parse_policy(policy_args[0], policy_args[1] if len(policy_args) > 1 else None)
         months = _months_between(start, war_date)
-        plan = build_plan(zf, tag, months, policy, start, rewards=rewards, law_changes=law_changes,
-                          trade=trade, save_start=save_start, slot_cap=slot_cap)
+        build = dict(rewards=rewards, law_changes=law_changes, trade=trade, save_start=save_start,
+                     slot_cap=slot_cap)
+        plan = build_plan(zf, tag, months, policy, start, **build)
+        if speed_multiplier is not None:
+            own = plan["inputs"]["construction_speed_multiplier"]["value"]["arms_factory"]
+            plan = build_plan(zf, tag, months, policy, start,
+                              construction_speed_bonus=speed_multiplier - own, **build)
     except PlanError as exc:
         raise ProductionPlanError(f"construction_plan: {exc}") from exc
     mil0 = plan["inputs"]["start_military_factories"]["value"]
@@ -727,8 +738,10 @@ def _combined(pools, weights):
 def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_override=None,
                  naval_allocation=None, search=None, apply_modifiers=True, tank_allocation=None, tank_limit=100,
                  assume=(), rewards=None, law_changes=None, resources=None, save_start=None, slot_cap=True,
-                 availability=None, design_rows=None):
-    """``design_rows`` (M011a): {design id: equipment row (``archetype``, ``build_cost_ic``, ``resources``)} of designed
+                 availability=None, design_rows=None, economy=None):
+    """``economy`` (M017): None, or PROVISIONAL absolute values replacing the model's own for some of
+    ``ECONOMY_KEYS`` (sensitivity analysis only; not with ``law_changes``).
+    ``design_rows`` (M011a): {design id: equipment row (``archetype``, ``build_cost_ic``, ``resources``)} of designed
     equipment, added to the compiled rows so a design can be a line and counts toward its archetype.
     ``save_start`` (X056): start at the save date; observed lines continue and ``allocation`` (optional) applies
     to the military factories not on them.
@@ -739,6 +752,15 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
     ``line_availability``.
     ``search``: None or {"objective": "weighted_units"|"ic", "candidates": [...], "naval_candidates": [...],
     "weights": {id: value per unit}, "grid_step": float, "top": int} (allocations are then searched)."""
+    economy = dict(economy or {})
+    if set(economy) - set(ECONOMY_KEYS):
+        raise ProductionPlanError(f"unknown economy keys {sorted(set(economy) - set(ECONOMY_KEYS))} "
+                                  f"(one of {', '.join(ECONOMY_KEYS)})")
+    for k, x in economy.items():
+        if isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(x) or x <= 0:
+            raise ProductionPlanError(f"economy {k} must be a positive finite number")
+    if economy and law_changes:
+        raise ProductionPlanError("economy overrides cannot be combined with law changes")
     if resources not in (None, "import", "none"):
         raise ProductionPlanError(f"--resources must be import or none, got {resources!r}")
     if resources is not None and search is not None:
@@ -837,7 +859,8 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
         except res_mod.ResourcesError as exc:
             raise ProductionPlanError(str(exc)) from exc
     series, fsrc = factories_series(zf, tag, war_date, list(policy_args), rewards, law_changes, slot_cap=slot_cap,
-                                    trade=tplan.factories if resources == "import" else None, save_start=save_start)
+                                    trade=tplan.factories if resources == "import" else None, save_start=save_start,
+                                    speed_multiplier=economy.get("construction_speed_multiplier"))
     mapped, total_series = None, series
     if save_start is not None:
         from tools.approx import save_lines
@@ -858,6 +881,10 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
     eff_rate = rate["value"] * (1.0 + ms["production_factory_efficiency_gain_factor"])
     mil_out = 1.0 + ms["industrial_capacity_factory"]
     nav_out = 1.0 + ms["industrial_capacity_dockyard"]
+    mil_out = economy.get("military_output_multiplier", mil_out)
+    cap_eff = economy.get("efficiency_cap", cap_eff)
+    if "efficiency_growth_multiplier" in economy:
+        eff_rate = rate["value"] * economy["efficiency_growth_multiplier"]
     for name, val in (("military output multiplier", mil_out), ("naval output multiplier", nav_out),
                       ("efficiency growth multiplier", 1.0 + ms["production_factory_efficiency_gain_factor"])):
         if val < 0:
@@ -1014,6 +1041,9 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
         lines = _carried_rows(mapped["carried"], len(total_series), mil_sim) + lines
     rep = _report(tag, war_date, series, fsrc, dsrc, v, start_eff, cap_eff, rate, lines, max_unassigned,
                   nav_unassigned, mods, apply_modifiers, dict(military=mil_out, naval=nav_out, rate=eff_rate))
+    if economy:
+        rep["economy_override"] = {"value": economy, "status": "PROVISIONAL",
+                                   "note": "sensitivity value replacing the model's own; not source-derived"}
     if mapped is not None:
         rep["start"] = start
         sec = save_lines.section(save_start, mapped)
