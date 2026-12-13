@@ -1,0 +1,57 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-13T02:05:45Z",
+ "run_finished_at": "2026-12-13T02:41:03Z",
+ "starting_commit": "363e1b5fdec71c1363f0dd6ab2421648a18615f2",
+ "precommit_head": "363e1b5fdec71c1363f0dd6ab2421648a18615f2",
+ "topic": "M011b runtime of armor tank-design candidates: parallel combat evaluation, timing report; 30-minute target not established",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  ".github/workflows/approx-tools.yml",
+  "tools/approx/combat_parallel.py",
+  "tools/approx/division_combat.py",
+  "tools/approx/acceptance.py",
+  "tools/approx/README.md",
+  "tools/approx/m011b_timing.md",
+  "tools/approx/tests/test_combat_parallel.py",
+  "tools/approx/tests/ci_shard.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_combat_parallel, test_ci_workflow (final code): 17 passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 cores)"
+  },
+  {
+   "name": "pytest test_division_combat, test_division_designs, test_armor_tank_designs: 26 passed; test_acceptance, test_land_force_design: 45 passed (run while division_designs.py also held a parallel sub-pool loop, inert at the default one job, since removed)",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 cores)"
+  },
+  {
+   "name": "acceptance --tool division_designs --tag ROM --date 1936.6.1 --check with HOI4_APPROX_JOBS=1 (180 s) and =2 (106 s): both agree with the record, identical output",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 cores)"
+  },
+  {
+   "name": "remaining approximation-tool tests and the other 17 land acceptance scenarios (CI)",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 cores)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "363e1b5fdec71c1363f0dd6ab2421648a18615f2",
+  "status": "PASS",
+  "details": "HOI4 repository validation run 49046605286 and approximation tools run 49046605249 success."
+ },
+ "evidence_used": [
+  "certified Land Designer generator and Land Combat Simulator through the existing bridge (unmodified)",
+  "pinned 1.19.2 game files",
+  "CI job durations of run 49046605249"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Confirm this commit's exact-SHA CI, then check the land acceptance job durations against the report. Planner: before M011c, decide the tank-chassis source (see tools/approx/m011b_timing.md).",
+ "notes": "project: O02 (also speeds L01/O01 combat ranking). user can now: run combat-ranked land tools on several CPUs with identical results. example command: HOI4_APPROX_JOBS=auto python3 -m tools.approx.acceptance --tool division_designs --tag ROM --date 1936.6.1 --check . evidence: parallel equals single-process regression; 180 s to 106 s on that command. limitation reduced: combat evaluation time only; template generation is unchanged and dominates the tank-design path (405-422 s for the GER 1939.9.1+research infantry pool under declared-start technologies). NOT achieved: the 30-minute target is not established (option-on run did not finish the mobile and armor roles; no total projected). key finding: none of the nine land acceptance scenarios holds a tank design as the acceptance builds technologies, so M011a's option alone leaves the armor role with no recommendation; M011c needs a tank-chassis source first. amendment: queue done_when changed (parallel evaluation instead of result caching); original kept under amended.original. flagship advisor: faster only when HOI4_APPROX_JOBS is set; default output, acceptance record and Milestone A result unchanged; benchmark results unchanged. main deficiencies remaining: armor recommendations contain no tank by default; no per-scenario local after-timings beyond one. known failures: none new."
+}

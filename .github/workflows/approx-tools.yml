@@ -257,6 +257,7 @@ jobs:
       - name: Land recommendation acceptance scenario (PLANNING_APPROXIMATION; R002)
         env:
           PYTHONFAULTHANDLER: "1"  # a hang aborted by `timeout` prints its Python traceback
+          HOI4_APPROX_JOBS: auto  # M011b: independent combat evaluations on every CPU; results do not depend on it
         run: timeout --kill-after=60s --signal=ABRT 38m python -m tools.approx.acceptance --tool ${{ matrix.tool }} --tag ${{ matrix.tag }} --date ${{ matrix.date }} --check
 
   # R007: tank recommendation acceptance, one job per tag and date (same record file, tank bounds recorded beside the land ones)

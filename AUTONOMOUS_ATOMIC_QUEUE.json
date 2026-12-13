@@ -4,7 +4,7 @@
   "branch": "autonomous-dev",
   "milestone": "v0.90",
   "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
-  "cursor": 168,
+  "cursor": 169,
   "queue_rules": {
     "one_task_per_scheduled_invocation": false,
     "max_task_commits_per_invocation": 3,
@@ -2496,8 +2496,16 @@
         "Cached and uncached evaluation give identical results (regression on a small scenario); cache keys include every input that changes the result, following the X048 parse-cache convention.",
         "Default outputs and tools/approx/acceptance_results.json are unchanged by this task; timing claims cite the command and environment that produced them."
       ],
-      "done_when": "Timing report (before/after per scenario, commands, environment) and cache-correctness regression committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
-      "planner_inserted": "planner alignment review 2026-12-12 (session_015GHZW1jyyw3cuSp6VvYCRz): split of M011 after worker session_015GHZVz1MticCxJMewMxLJx reported it exceeds one worker invocation (6 1939.9.1 land_force_design acceptance scenarios took about 108 CI-minutes at 9449c4b before adding tank candidates; GER 1939.9.1+research 33 min against the 38-minute in-step limit; worker machine has 2 cores); OWNER_DIRECTIVE_2026-12-11.md; AUTOMATION_PROVIDER.md 'alignment review'"
+      "done_when": "Timing report with measured numbers, commands and environment (target met or recorded as not established) and a parallel-equals-single-process regression committed with approx-tools CI passing; queue cursor advances by exactly one.",
+      "planner_inserted": "planner alignment review 2026-12-12 (session_015GHZW1jyyw3cuSp6VvYCRz): split of M011 after worker session_015GHZVz1MticCxJMewMxLJx reported it exceeds one worker invocation (6 1939.9.1 land_force_design acceptance scenarios took about 108 CI-minutes at 9449c4b before adding tank candidates; GER 1939.9.1+research 33 min against the 38-minute in-step limit; worker machine has 2 cores); OWNER_DIRECTIVE_2026-12-11.md; AUTOMATION_PROVIDER.md 'alignment review'",
+      "amended": {
+        "date": "2026-12-13",
+        "by": "worker session_015GHZW298WvvcQj6paqkoXS",
+        "original": {
+          "done_when": "Timing report (before/after per scenario, commands, environment) and cache-correctness regression committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one."
+        },
+        "reason": "The saving is process-parallel combat evaluation, not result caching (no reusable results between the tank and division stages in these scenarios), so the correctness regression is parallel-equals-single-process. The 30-minute target was not established; recorded in tools/approx/m011b_timing.md as the objective allows."
+      }
     },
     {
       "id": "M011c",

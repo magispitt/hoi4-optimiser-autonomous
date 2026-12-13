@@ -256,7 +256,7 @@ def evaluate_section(sec, techs, dlcs, opponents, land):
     # R012: the held-out fights double as the second ranking (second seed, terrain order reversed); the cell means do
     # not depend on cell order, so the verdict inputs are the means of the same cells
     second = rs.permuted_terrains(terrains)
-    cells = {i: dc.fight_cells(sim, adapter, mine[i], opponents, second, RUNS, HOLDOUT_SEED) for i in mine}
+    cells = dict(zip(mine, dc.fight_each(sim, adapter, list(mine.values()), opponents, second, RUNS, HOLDOUT_SEED)))
     stability = rs.assess_cells(top_id, cells, {r["template_id"]: r["equipment_ic"] for r in rows},
                                 second_seed=HOLDOUT_SEED, terrain_order=second)
     return judge_role(top_id, naive_id, head, {i: dc.summarise(c) for i, c in cells.items()}, stability)

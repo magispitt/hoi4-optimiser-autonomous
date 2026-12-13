@@ -1477,6 +1477,15 @@ bridge's compiled data keeps its own in-process check and is not cached here.
 
 A performance aid only: never exactness evidence, never read by certified v0.89, designers, simulators or audits.
 
+## Parallel combat evaluation (`combat_parallel.py`, M011b)
+
+`HOI4_APPROX_JOBS=auto python -m tools.approx.land_force_design ...` (or a positive worker count; unset or `1` is the
+single-process default). Combat screens, stochastic candidate fights and the land acceptance held-out fights are
+independent, so they run in forked worker processes. Template generation (the certified generator) stays single-process. Seeds, runs,
+opponents, terrains and search bounds are unchanged and results are identical (`tests/test_combat_parallel.py`; the land
+acceptance CI jobs run with `auto` and `--check` against the record). Without `fork` the tasks run in one process. An
+unusable value is an error. Timing: `m011b_timing.md`.
+
 ## Start order of battle (`start_oob.py`, X065)
 
 `python -m tools.approx.start_oob --tag <TAG> [--dlc NAME ... | --dlc none|all] [--date 1936.1.1] [--no-evaluate] [--format text|json]`

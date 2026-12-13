@@ -22,6 +22,7 @@ from __future__ import annotations
 import json
 import math
 
+from tools.approx.combat_parallel import ordered_map
 from tools.approx.tech_index import tagged
 
 OBJECTIVE = "combat"
@@ -321,6 +322,12 @@ def fight_cells(sim, adapter, mine, opponents, terrains, runs, seed, engine="sto
     return cells
 
 
+def fight_each(sim, adapter, mines, opponents, terrains, runs, seed, engine="stochastic"):
+    """``fight_cells`` of every accepted candidate in ``mines`` -> [cells] in the same order; independent candidates
+    are evaluated in parallel when ``HOI4_APPROX_JOBS`` asks for it (M011b; identical results either way)."""
+    return ordered_map(lambda mine: fight_cells(sim, adapter, mine, opponents, terrains, runs, seed, engine), mines)
+
+
 def check_weights(weights):
     """Normalised ``{terrain: weight}`` (sum 1, keys lower-case) or None; fail closed on an unusable mix (M005)."""
     if weights is None:
@@ -395,8 +402,9 @@ def rank(rows, technologies, opponents, opponent_info, *, dlcs=(), stat_context=
     techs = sorted(set(technologies))
     pool, rejected, tops = screen_pool(rows, lambda t: accept(t, techs, dlcs, stat_context, land, sim, adapter),
                                        screen_cap)
-    expected = {row["template_id"]: fight_cells(sim, adapter, mine, opponents, terrains, 1, seed, "expected")
-                for row, mine in pool}
+    expected = dict(zip((row["template_id"] for row, _ in pool),
+                        fight_each(sim, adapter, [mine for _, mine in pool], opponents, terrains, 1, seed,
+                                   "expected")))
     rivals = []
     if scoring == "rival":
         best = sorted(pool, key=lambda x: (-summarise(expected[x[0]["template_id"]], terrain_weights)["score"],
@@ -425,8 +433,9 @@ def rank(rows, technologies, opponents, opponent_info, *, dlcs=(), stat_context=
         naive = next((row, mine) for _, row, mine in screened if row["template_id"] == naive_id)
         picked = picked[:max_candidates - 1] + [naive]  # keep the naive single-stat top for comparison
     out, means = [], {}
-    for row, mine in picked:
-        summary, means[row["template_id"]], cells, extra = judge(row, mine, runs, "stochastic")
+    fought = fight_each(sim, adapter, [mine for _, mine in picked], opponents, terrains, runs, seed, "stochastic")
+    for (row, mine), own in zip(picked, fought):
+        summary, means[row["template_id"]], cells, extra = judge(row, mine, runs, "stochastic", own)
         out.append({**row, "combat": {**summary, "cells": cells, **({"rival_cells": extra} if extra else {})}})
     out.sort(key=lambda r: (-r["combat"]["score"], -means[r["template_id"]] if scoring == "worst-cell" else 0.0,
                             r["equipment_ic"], r["template_id"]))
