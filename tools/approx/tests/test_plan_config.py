@@ -1,6 +1,7 @@
 """Focused regressions for the plan configuration file (X083, PLANNING_APPROXIMATION).
 
-The configuration file is user input, never evidence; nothing here is a golden."""
+The configuration file is user input, never evidence; nothing here is a golden.
+Some slow full-run tests live unchanged in test_plan_config_replay.py so CI can place them in another shard."""
 import argparse
 import io
 import json
@@ -138,46 +139,10 @@ def test_force_for_date_bad_config_exits_2_json(tmp_path):
     assert json.loads(out)["status"] == "FAILED_CLOSED" and "bogus" in json.loads(out)["error"]
 
 
-def test_branch_compare_and_campaign_plan_accept_config(tmp_path):
-    f = cfg(tmp_path, {"tag": "ROM", "branch-a": "x", "branch-b": "y", "no-such": 1})
-    code, out = run(bc.main, ["--config", f])
-    assert code == 2 and "no-such" in out
-    f = cfg(tmp_path, {"tag": "ROM", "wars": "GER@1938.1.1", "tank-roles": ["light"], "top": 1, "tank-limit": 10,
-                       "division-limit": 30, "air-limit": 50, "ship-limit": 20, "max-hulls": 1,
-                       "allocation": json.dumps({"infantry_equipment_1": 0.7, "artillery_equipment_1": 0.3}),
-                       "assume-technologies": COMMON[COMMON.index("--assume-technologies") + 1:],
-                       "format": "json"}, "camp.json")
-    code, out = run(cpl.main, ["--config", f])
-    assert code == 0, out
-    rep = json.loads(out)
-    assert rep["configuration"]["resolved"]["wars"] == "GER@1938.1.1"
-
-
 def test_typed_override_wins_over_invalid_file_value(tmp_path):
     # an option typed on the command line replaces the file's entry, so that entry is never interpreted
     a = pc.parse_args(parser(), ["--tag", "ROM", "--config", cfg(tmp_path, {"tag": 5})])
     assert a.tag == "ROM"
-
-
-def test_saved_plan_replays_the_stockpile_choice(tmp_path):
-    """M016: a config written with --no-start-stockpile replays without the stockpile, byte for byte."""
-    out = tmp_path / "w.json"
-    args = COMMON[2:] + ["--tag", "SWE", "--war-date", "1937.1.1", "--field", "infantry_10", "--training",
-                         "--division-objective", "soft_attack_per_ic", "--format", "json"]
-    code, first = run(ffd.main, args + ["--no-start-stockpile", "--write-config", str(out)])
-    assert code == 0, first
-    assert json.loads(out.read_text(encoding="utf-8"))["no-start-stockpile"] is True
-    code2, second = run(ffd.main, ["--config", str(out)])
-    assert code2 == 0 and second == first
-    rep = json.loads(second)
-    assert rep["configuration"]["start_stockpile"]["value"] == "excluded"
-    # the default stays on, is recorded, and is a different plan from the excluded one
-    code3, with_stock = run(ffd.main, args + ["--write-config", str(tmp_path / "d.json")])
-    default = json.loads(with_stock)
-    assert code3 == 0 and default["configuration"]["start_stockpile"]["value"] == "included"
-    assert json.loads((tmp_path / "d.json").read_text(encoding="utf-8"))["no-start-stockpile"] is False
-    assert default["training"]["divisions_equipped"]["value"] > rep["training"]["divisions_equipped"]["value"]
-    assert default["configuration"]["sha256"] != rep["configuration"]["sha256"]
 
 
 def test_old_config_without_the_stockpile_key_says_the_default_applies(tmp_path):

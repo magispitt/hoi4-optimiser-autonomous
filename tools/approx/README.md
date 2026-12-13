@@ -309,7 +309,7 @@ It schedules the route across N parallel research slots from `--start` (default 
 
   Here y is the number of years before 1 January of the technology's `start_year`. Without ahead-of-time research both bounds equal the base-day schedule, and more slots never finish later than one slot.
 
-Tests: `python -m pytest -q tools/approx/tests` (CI workflow `.github/workflows/approx-tools.yml`, which since X081 runs the test files as three parallel shards chosen by `tools/approx/tests/ci_shard.py`, plus a parallel `smoke` job).
+Tests: `python -m pytest -q tools/approx/tests` (CI workflow `.github/workflows/approx-tools.yml`, which since X081 runs the test files as 20 parallel shards chosen by `tools/approx/tests/ci_shard.py`, plus parallel `smoke` and acceptance jobs).
 
 ### Technologies at a date (`tech_at_date.py`)
 

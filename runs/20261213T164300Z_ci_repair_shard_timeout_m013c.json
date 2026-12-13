@@ -1,0 +1,40 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-13T16:05:45Z",
+ "run_finished_at": "2026-12-13T16:43:00Z",
+ "starting_commit": "1c705f468255305f8d98d49183c85a1decc27977",
+ "precommit_head": "1c705f468255305f8d98d49183c85a1decc27977",
+ "topic": "CI repair: split test_plan_config.py, rebalance to 20 test shards, raise the shard job limit to 60 minutes; queue cursor unchanged at 176 (A031)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  ".github/workflows/approx-tools.yml",
+  "tools/approx/README.md",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_ci_workflow.py",
+  "tools/approx/tests/test_plan_config.py",
+  "tools/approx/tests/test_plan_config_replay.py",
+  "runs/20261213T164300Z_ci_repair_shard_timeout_m013c.json"
+ ],
+ "tests": [
+  {"name": "pytest tools/approx/tests/test_ci_workflow.py tools/approx/tests/test_front_door.py (92 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "pytest tools/approx/tests/test_plan_config.py (25 passed, 1265.81s with the replay file running beside it)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "pytest tools/approx/tests/test_plan_config_replay.py (2 passed, 1162.09s with the other file running beside it)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "full approximation-tools workflow", "status": "NOT_RUN", "environment": "local Claude Code checkout (Python 3.13)"}
+ ],
+ "ci_observation": {
+  "checked_head": "1c705f468255305f8d98d49183c85a1decc27977",
+  "status": "FAIL",
+  "details": "HOI4 approximation tools 49123441725 concluded cancelled: tests shard 7 of 18 was cancelled at the 45-minute limit and the final approx-tools job failed; every other test, smoke and acceptance job succeeded. Repository validation 49123441652 succeeded."
+ },
+ "evidence_used": [
+  "job durations of runs 49096411490, 49111186965 and 49123441725",
+  "shard 7 logs of runs 49111186965 (86 passed in 37:58) and 49123441725 (cancelled, no durations)",
+  "--durations output of the shard logs of run 49123441725",
+  "local timing of one tank_designs ranking with and without --ic-rounded, twice each"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Confirm this commit's exact-SHA CI (all 20 shards), then A031.",
+ "notes": "Project O02 (infrastructure repair; needed because no queued task may start on a failed HEAD). What the user can now do: nothing new; CI can again reach a verdict on the current tools. Example: python tools/approx/tests/ci_shard.py --shard 8 --of 20. No test was removed, skipped or weakened: two tests moved unchanged to test_plan_config_replay.py, and test_ci_workflow.py's pinned shard matrix was updated from 18 to 20. The shard job limit was raised 45 -> 60 minutes because test_war_date_sweep.py and test_strategy_search_pair.py each took about 41 minutes alone in run 49123441725; acceptance and smoke limits are unchanged. Shard weights are from CI durations; the split of the plan_config weight is an estimate from run 49111186965. Effect on dependent projects and limitation (a known cost, not fixed here): M013c's exact-equal-IC comparison roughly doubles tank ranking time (python -m tools.approx.tank_designs --tag ROM --date 1936.6.1 --role light --top 1 --limit 10 --assume-technologies gwtank_chassis engine_tech_1 armor_tech_1: 133 s and 139 s by default, 64 s and 68 s with --ic-rounded, local, 2 CPUs). This likely explains much of the slower CI shards; runner variation was not separated out. No recommendation, verdict or acceptance record changed. Flagship advisor output unaffected."
+}
