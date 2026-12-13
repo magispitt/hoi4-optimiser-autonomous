@@ -65,10 +65,9 @@
       "initial_deliverable": "land_lab: scenario-file-driven CLI exposing the certified simulator's supported inputs for both sides, mixed groups, equal-IC/manpower sizing, outcome classification, trajectories, losses and replacement IC, batch runs; directive §5 acceptance scenarios 1-5 committed as scenario files.",
       "readiness_criteria": "Laboratory readiness: every directive §5 example scenario (1-7, CAS/AA provisional) runs from a committed scenario file and reports per its documented model; unsupported inputs are rejected with clear errors; limitations listed. Model validation is separate.",
       "next_work": [
-        "L01a scenario format + exposed modifiers",
-        "L01b outcome/loss/trajectory reporting",
-        "L01c batch and sensitivity",
-        "L01d acceptance scenarios + lab readiness record"
+        "L01a-L01f committed (scenario files, outcome/loss/trajectory reports, batch/sensitivity, directive examples and lab readiness, tank designs, CAS/AA)",
+        "L01g doctrine and MIO stat modifiers on a land_lab side",
+        "S01a start-OOB export as land_lab scenarios"
       ]
     },
     {
@@ -145,7 +144,9 @@
       "initial_deliverable": "Land-lab option: CAS wing vs divisional AA, with sensitivity over the provisional CAS assumptions.",
       "readiness_criteria": "Directive §5 scenario 7 runs with disclosed assumptions.",
       "next_work": [
-        "L01f CAS/AA scenario (provisional)"
+        "L01f CAS/AA scenario (provisional) - committed",
+        "L04a equal-IC comparison: extra divisions vs CAS wing vs divisional AA, first L04 readiness record",
+        "L04b provisional air-superiority input from air_lab results, with alternatives (after L02b)"
       ]
     },
     {
@@ -177,7 +178,8 @@
       "next_work": [
         "M017 economic sensitivity",
         "M010 production start at availability",
-        "L05a industry_lab policy comparison with ranges"
+        "L05a industry_lab policy comparison with ranges",
+        "L05b example policy questions and L05 laboratory readiness"
       ]
     },
     {
@@ -204,7 +206,8 @@
       "readiness_criteria": "As L05.",
       "next_work": [
         "L06a research_lab schedule files with date ranges",
-        "L06b example schedules and laboratory readiness"
+        "L06b example schedules and laboratory readiness",
+        "L06c combat labs fed by a research_lab schedule"
       ]
     },
     {
@@ -281,7 +284,8 @@
       "initial_deliverable": "Role-objective search on land_lab with Pareto output.",
       "readiness_criteria": "Competitive with meaningful baselines per role, reproducible in the lab.",
       "next_work": [
-        "O01a role-objective search on the land_lab evaluator with Pareto output (after L01e/L01f)"
+        "O01a role-objective search on the land_lab evaluator with Pareto output",
+        "O01b role examples, land_lab reproduction and O01 optimizer readiness record"
       ]
     },
     {
@@ -302,13 +306,14 @@
       "coverage": "Armor-role division candidates carry a combat-ranked tank design by default (M011c, K=1 per tank class); production plans it. Acceptance covers light tanks only.",
       "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
       "gaps": [
-    "Acceptance judges light tanks only, against infantry, cavalry and motorized references (no enemy tanks or anti-tank specialists); no mixed tank classes; reliability and fuel not modelled; published armoured template width/equipment discrepancies to treat explicitly."
-   ],
+        "Acceptance judges light tanks only, against infantry, cavalry and motorized references (no enemy tanks or anti-tank specialists); no mixed tank classes; reliability and fuel not modelled; published armoured template width/equipment discrepancies to treat explicitly."
+      ],
       "initial_deliverable": "Tank designs evaluated inside fixed armoured templates in land_lab.",
       "readiness_criteria": "As O01.",
       "next_work": [
-        "M011",
-        "M013"
+        "M013 light tank ranking vs head-to-head",
+        "O02b community 36-width armored template 9-vs-8 battalion treatment",
+        "O02a tank ranking inside a fixed armored template vs enemy tank/AT references in land_lab"
       ]
     },
     {
@@ -354,7 +359,8 @@
       "initial_deliverable": "",
       "readiness_criteria": "As O01.",
       "next_work": [
-        "M015"
+        "M015 light cruiser NO_CANDIDATE cause",
+        "O04a ship ranking inside a fixed fleet with the naval_lab evaluator (after L03c)"
       ]
     },
     {
@@ -485,7 +491,9 @@
       ],
       "initial_deliverable": "",
       "readiness_criteria": "",
-      "next_work": []
+      "next_work": [
+        "F01a mix of role templates under one IC/manpower budget evaluated in land_lab (after O01b)"
+      ]
     },
     {
       "id": "F02",
@@ -571,7 +579,9 @@
       "gaps": [],
       "initial_deliverable": "",
       "readiness_criteria": "",
-      "next_work": []
+      "next_work": [
+        "S01a start-OOB templates exported as land_lab scenarios"
+      ]
     },
     {
       "id": "S02",

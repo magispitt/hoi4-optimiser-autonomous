@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-13T07:10:30Z",
+  "run_finished_at": "2026-12-13T07:21:00Z",
+  "starting_commit": "3f25cad518924e7fb5edaf6d0d8cdf94a80bc0c2",
+  "precommit_head": "3f25cad518924e7fb5edaf6d0d8cdf94a80bc0c2",
+  "topic": "Planner top-up (a2): 16 tasks - land_lab doctrine/MIO modifiers, start-OOB export, Combined Arms Lab equal-IC and air-superiority alternatives, tank and ship optimizers on the lab evaluators, L05/L06 follow-ups, role examples, army composition, and five exactness diagnostics",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "PRODUCT_ROADMAP.json",
+    "runs/20261213T072000Z_planner_topup_l01g_l04_o02_exact.json"
+  ],
+  "tests": [
+    {"name": "python3 tools/validate_control_plane.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)", "details": "CONTROL_PLANE_OK"},
+    {"name": "python3 -m pytest -q tools/approx/tests -k 'readiness or roadmap'", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)", "details": "9 passed"},
+    {"name": "queue integrity check (unique ids; cursor 173 -> M013 unchanged; 16 tasks inserted after O03a before the deferred block; final task A013 refill; git diff shows insertions only)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"}
+  ],
+  "ci_observation": {
+    "checked_head": "3f25cad518924e7fb5edaf6d0d8cdf94a80bc0c2",
+    "status": "PASS",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/49076743641",
+    "details": "Starting HEAD: HOI4 repository validation 49076743894 success; HOI4 approximation tools 49076743641 success (waited for completion before committing). This queue-only commit's own CI not observed by this run."
+  },
+  "evidence_used": [
+    "OWNER_DIRECTIVE_2026-12-11.md (sections 3-9, 11-12); OWNER_DIRECTIVE_2026-12-07.md (exactness share); AUTOMATION_PROVIDER.md 'Scheduled task roles'",
+    "PRODUCT_ROADMAP.json gaps and next_work for L01, L04, L05, L06, O01, O02, O04, F01, S01",
+    "tools/approx/land_lab.py NOT_SUPPORTED (doctrine, enemy_air_defense_penalty) and docstring (L01a-L01f); tools/approx/stat_modifiers.py (X062), modifier_overlay.py (X063), start_oob.py (X065), tank_combat.py, community_templates.json (community_tank_36w, community_tank_spart_36w)",
+    "runs/20261213T062737Z_L01f_land_lab_cas.json, runs/20261213T060936Z_E002_external_claims_register.json (9-vs-8 battalion finding), runs/20261213T044000Z_M011c_armor_tank_default.json (no enemy tank/AT references), runs/20261213T061429Z_A030_country_state_variable_reach.json",
+    "working/v090/source_provenance/BLOCKER_REMAINDER.md next-evidence column (MIO initial_trait, MIO activation, country_leader, DLC bitset)",
+    "GitHub issue #1 owner comments (account 96706608): latest 7493968714 of 2026-12-07; no new comments since prior planner runs, all already dispositioned"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker: confirm exact-SHA CI for this commit, then tasks[173] M013.",
+  "notes": "Precedence: no pending_owner_reprioritization or owner_reorder_request; HUMAN_ACTION_REQUEST HAR-2026-11-30-X014-LAND-GOLDENS is CLOSED_UNRECOVERABLE, so the cursor is not blocked; tasks[173] M013 is not a refill task. Alignment review of tasks[173..182] (M013, A031, R013, M017, A032, M015, L02a, A033, L03a, L02b): no change - M013/M015 fix known tool defects, R013 removes an uninformative smoke verdict, M017 is the directive's provisional-mechanics sensitivity (three parameter values, not near-identical template screening), the lab tasks expose certified kernels, the A tasks follow BLOCKER_REMAINDER next evidence; no duplicates. Top-up justification: 20 active non-refill tasks remained from the cursor to A013 (11 DEFERRED/SUPERSEDED entries not counted, as in the 2026-12-12 top-up), fewer than 24. Inserted after O03a and before the deferred block, in dependency-aware value order: L01g (exposes existing doctrine/MIO modifier tools in the land lab), A036, S01a (fight your real start army), L04a (equal-IC land vs air investment; first L04 readiness record), A037, O02b (explicit treatment of the E002 9-vs-8 battalion discrepancy before O02a uses the templates), O02a (tank ranking against enemy tank/AT references via land_lab; after M013), A038, L04b (after L02b), L05b (after L05a), A039, L06c (after L06b), O01b (after O01a), O04a (after L03c and M015), A040 (after A032-A039), F01a (after O01b). Exactness share: 5 of 16 new; 12 of 36 active overall (productive independent exactness work limited to the remaining source-only next-evidence items). PRODUCT_ROADMAP.json next_work updated for the nine touched projects (one pre-existing mis-indented O02 gaps block normalised by re-serialisation, no content change). Nothing deleted, reordered or amended; no done condition changed; cursor unchanged at 173."
+}
