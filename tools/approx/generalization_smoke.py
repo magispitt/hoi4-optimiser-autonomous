@@ -6,8 +6,11 @@ The sample is derived from the pinned game files with no tag named in this modul
   * ``OTHERS`` tags evenly spaced through the alphabetical list of all remaining tags that have a history file.
 
 Each country is classified OK (completed, nothing unresolved), UNRESOLVED_ONLY (completed with listed
-unresolved items) or ERROR (exception, including a fail-closed refusal, or invalid output). Any ERROR makes
-the run fail. Countries run in parallel worker processes when more than one CPU is available. This proves only that the chain runs and fails closed; it is **never evidence of plan quality**.
+unresolved items) or ERROR (exception, including a fail-closed refusal, invalid output, or a land stage with no
+combat-ranked division recommendation for a country that holds land technologies). Any ERROR makes the run fail.
+Every completed country also records, per stage (and per division role, tank role, air mission and ship hull), what
+the chain actually produced: FORECAST, COMBAT_RANKED, SINGLE_STAT, ALLOCATION or NO_OUTPUT, with the reason where
+a ranking is missing (R013). The outcome says that output exists, never that it is good. Countries run in parallel worker processes when more than one CPU is available. This proves only that the chain runs and fails closed; it is **never evidence of plan quality**.
 
     python -m tools.approx.generalization_smoke            # run and print the summary
     python -m tools.approx.generalization_smoke --check    # also require the committed summary byte-equal
@@ -26,10 +29,11 @@ from pathlib import Path
 
 from tools.approx import country_start as cs
 from tools.approx import force_for_date as ffd
+from tools.approx import tech_index
 from tools.approx.clausewitz import open_pinned
 from tools.approx.tech_index import CLASSIFICATION
 
-SCHEMA = "generalization_smoke/1"
+SCHEMA = "generalization_smoke/2"
 SUMMARY = Path(__file__).resolve().parent / "generalization_smoke_results.json"
 MAJORS, OTHERS = 10, 22
 WAR_DATE = "1937.6.1"
@@ -42,6 +46,9 @@ WAR_DATE = "1937.6.1"
 BOUNDS = {"tank_roles": ["light"], "top": 1, "tank_limit": 10, "division_limit": 30, "air_limit": 50,
           "ship_limit": 20, "max_hulls": 1, "combat_options": {"max_candidates": 3, "runs": 2, "screen_cap": 40}}
 SECTIONS = ("construction", "technologies", "land", "air", "navy", "production")
+# Technology source files whose technologies unlock land sub-units and their equipment.
+LAND_TECH_FILES = tuple(f"common/technologies/{n}.txt" for n in ("infantry", "support", "artillery", "armor",
+                                                                   "NSB_armor"))
 
 
 def history_tags(zf):
@@ -94,6 +101,93 @@ def invalid_reason(report, tag):
     return None
 
 
+_land_tech_cache = {}
+
+
+def land_technology_ids(zf):
+    """Ids of the technologies defined in the land technology files of the pinned source."""
+    key = getattr(zf, "filename", None) or id(zf)
+    if key not in _land_tech_cache:
+        _land_tech_cache[key] = frozenset(t for t, v in tech_index.build_index(zf)["technologies"].items()
+                                          if v["file"] in LAND_TECH_FILES)
+    return _land_tech_cache[key]
+
+
+def _value(node, key):
+    """``node[key]["value"]`` for a tagged entry, else None."""
+    entry = node.get(key) if isinstance(node, dict) else None
+    return entry.get("value") if isinstance(entry, dict) else None
+
+
+def _why(node, *starts):
+    """First unresolved message of a stage that starts with one of ``starts`` (else the first one), shortened."""
+    values = [str(u.get("value")) for u in (node.get("unresolved") or []) if isinstance(u, dict)]
+    picked = [v for v in values if v.startswith(starts)] if starts else []
+    return (picked or values or ["no reason recorded"])[0][:200]
+
+
+def _design_outcome(node):
+    if not node.get("designs"):
+        return {"outcome": "NO_OUTPUT", "reason": _why(node, "no ")}
+    ranking = str(_value(node, "design_ranking"))
+    if ranking.startswith("simulated combat"):
+        return {"outcome": "COMBAT_RANKED"}
+    return {"outcome": "SINGLE_STAT", "reason": _why(node, "UNRESOLVED-combat")}
+
+
+def _division_outcome(node):
+    templates = node.get("templates")
+    if not templates:
+        return {"outcome": "NO_OUTPUT", "reason": _why(node, "no ")}
+    objective = _value(node, "objective")
+    if isinstance(objective, dict) and objective.get("stat") == "combat" and templates[0].get("combat"):
+        return {"outcome": "COMBAT_RANKED"}
+    return {"outcome": "SINGLE_STAT", "reason": "the top template carries no simulated combat ranking"}
+
+
+def stage_outcomes(report):
+    """What each stage of one ``force_for_date`` report actually produced."""
+    construction, land = report.get("construction") or {}, report.get("land") or {}
+    technologies = _value(report.get("technologies") or {}, "technologies")
+    lines = (report.get("production") or {}).get("lines")
+    completions = construction.get("completions")
+    return {
+        "construction": ({"outcome": "FORECAST", "factory_completions": len(completions or [])}
+                         if _value(construction, "monthly") else {"outcome": "NO_OUTPUT", "reason": _why(construction)}),
+        "technologies": ({"outcome": "FORECAST", "held_at_war_date": len(technologies)} if technologies
+                         else {"outcome": "NO_OUTPUT", "reason": "no technology held at the war date"}),
+        "land_divisions": {role: _division_outcome(v) for role, v in (land.get("division_templates") or {}).items()},
+        "land_tanks": {role: ({"outcome": "COMBAT_RANKED" if v.get("combat") else "SINGLE_STAT"} if v.get("designs")
+                              else {"outcome": "NO_OUTPUT", "reason": _why(v, "no ")})
+                       for role, v in (land.get("tank_designs") or {}).items()},
+        "air": {m: _design_outcome(v) for m, v in (report.get("air") or {}).items() if isinstance(v, dict)},
+        "navy": {h: _design_outcome(v) for h, v in (report.get("navy") or {}).items() if isinstance(v, dict)},
+        "production": ({"outcome": "ALLOCATION", "lines": len(lines)} if lines
+                       else {"outcome": "NO_OUTPUT", "reason": _why(report.get("production") or {})}),
+    }
+
+
+def land_failure(zf, report, stages):
+    """None, or why the land design stage fails the run."""
+    held = _value(report.get("technologies") or {}, "technologies")
+    if not held or not set(held) & land_technology_ids(zf):
+        return None
+    if any(v["outcome"] == "COMBAT_RANKED" for v in stages["land_divisions"].values()):
+        return None
+    return "land design: no combat-ranked division recommendation although the country holds land technologies"
+
+
+def outcome_counts(rows):
+    """{stage: {outcome: number of rankings}} over all completed countries."""
+    counts = {}
+    for row in rows:
+        for stage, node in row.get("stages", {}).items():
+            for entry in ([node] if "outcome" in node else node.values()):
+                per = counts.setdefault(stage, {})
+                per[entry["outcome"]] = per.get(entry["outcome"], 0) + 1
+    return counts
+
+
 def classify(zf, tag, build=None):
     build = build or ffd.build_report
     try:
@@ -104,7 +198,14 @@ def classify(zf, tag, build=None):
     if reason:
         return {"tag": tag, "status": "ERROR", "error": f"invalid output: {reason}"}
     count = len(report["unresolved"])
-    return {"tag": tag, "status": "UNRESOLVED_ONLY" if count else "OK", "unresolved_items": count}
+    try:
+        stages = stage_outcomes(report)
+        failure = land_failure(zf, report, stages)
+    except Exception as exc:  # a report the outcome reader cannot read is a failure too
+        return {"tag": tag, "status": "ERROR", "error": f"invalid output: {type(exc).__name__}: {str(exc)[:300]}"}
+    if failure:
+        return {"tag": tag, "status": "ERROR", "error": failure, "stages": stages}
+    return {"tag": tag, "status": "UNRESOLVED_ONLY" if count else "OK", "unresolved_items": count, "stages": stages}
 
 
 _worker_zip = None  # each worker process opens its own handle: a forked handle would share one file offset
@@ -148,10 +249,11 @@ def run(zf, build=None, tags=None, jobs=None):
             for t, row in zip(chosen, classify_all(zf, chosen, build, jobs))]
     return {
         "schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
-        "meaning": "proves only that the chain runs and fails closed; never evidence of plan quality",
+        "meaning": "proves only that the chain runs, fails closed and which outputs exist; never evidence of plan quality",
         "war_date": WAR_DATE, "bounds": BOUNDS,
         "sample": {"history_tag_count": len(history_tags(zf)), "top_factory_tags": MAJORS, "spaced_tags": OTHERS},
         "counts": {s: sum(r["status"] == s for r in rows) for s in ("OK", "UNRESOLVED_ONLY", "ERROR")},
+        "stage_outcome_counts": outcome_counts(rows),
         "countries": rows,
     }
 

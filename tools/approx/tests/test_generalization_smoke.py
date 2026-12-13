@@ -98,3 +98,44 @@ def test_smoke_screen_bound_reaches_the_division_screen_only(zf):
 
     walk(report)
     assert infos and all(c == cap and screened <= cap for c, screened in infos)
+
+
+def _land_report(technologies, templates, objective="combat"):
+    tagged = lambda v: {"value": v, "status": "APPROXIMATED"}
+    return {"schema": gs.ffd.SCHEMA, "classification": gs.CLASSIFICATION, "exactness_evidence": False, "tag": "TAG",
+            "unresolved": [], **{s: {"present": True} for s in gs.SECTIONS},
+            "technologies": {"technologies": tagged(technologies)},
+            "land": {"division_templates": {"infantry": {
+                "objective": tagged({"stat": objective}), "templates": templates, "unresolved": []}},
+                "tank_designs": {"light": {"designs": [], "unresolved": [tagged("no buildable armor design")]}}},
+            "air": {"fighter": {"designs": [{}], "design_ranking": tagged("single stat x, UNRESOLVED-combat"),
+                                "unresolved": [tagged("other"), tagged("UNRESOLVED-combat: fighter (why)")]}},
+            "navy": {"destroyer": {"designs": [{}], "design_ranking": tagged("simulated combat against ENG"),
+                                   "unresolved": []}}}
+
+
+def test_stage_outcomes_say_what_was_produced_and_why_not(zf):
+    row = gs.classify(zf, "TAG", lambda *a, **k: _land_report(["infantry_weapons"], [{"combat": {"x": 1}}]))
+    assert row["status"] == "OK"
+    s = row["stages"]
+    assert s["land_divisions"] == {"infantry": {"outcome": "COMBAT_RANKED"}}
+    assert s["land_tanks"]["light"] == {"outcome": "NO_OUTPUT", "reason": "no buildable armor design"}
+    assert s["air"]["fighter"] == {"outcome": "SINGLE_STAT", "reason": "UNRESOLVED-combat: fighter (why)"}
+    assert s["navy"]["destroyer"] == {"outcome": "COMBAT_RANKED"}
+    assert s["construction"]["outcome"] == s["production"]["outcome"] == "NO_OUTPUT"
+    assert gs.outcome_counts([row])["land_tanks"] == {"NO_OUTPUT": 1}
+
+
+@pytest.mark.parametrize("templates,objective", [([], "combat"), ([{}], "combat"), ([{"combat": {}}], "soft_attack")])
+def test_land_without_a_combat_ranked_recommendation_fails(zf, templates, objective):
+    row = gs.classify(zf, "TAG", lambda *a, **k: _land_report(["infantry_weapons"], templates, objective))
+    assert row["status"] == "ERROR" and row["error"].startswith("land design: no combat-ranked")
+    # without any land technology (industry only) the same output is recorded, not failed
+    row = gs.classify(zf, "TAG", lambda *a, **k: _land_report(["basic_machine_tools"], templates, objective))
+    assert row["status"] == "OK"
+
+
+def test_land_technology_set_is_read_from_the_source_files(zf):
+    ids = gs.land_technology_ids(zf)
+    assert {"infantry_weapons", "gw_artillery", "tech_support"} <= ids
+    assert "basic_machine_tools" not in ids and "fuel_silos" not in ids

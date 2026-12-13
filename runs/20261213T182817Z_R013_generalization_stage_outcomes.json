@@ -1,0 +1,53 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-13T18:05:28Z",
+ "run_finished_at": "2026-12-13T18:28:17Z",
+ "starting_commit": "7f5028b416c85f5303cd997a3cf534114baab1de",
+ "status": "PROGRESS_COMMITTED",
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "precommit_head": "99e8f479bdcc4f3aff6c1b93664d5e72c6debdfd",
+ "topic": "R013: per-country, per-stage outcomes in the generalization smoke",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "tools/approx/generalization_smoke.py",
+  "tools/approx/generalization_smoke_results.json",
+  "tools/approx/README.md",
+  "tools/approx/tests/test_generalization_smoke.py",
+  "runs/20261213T182817Z_R013_generalization_stage_outcomes.json"
+ ],
+ "tests": [
+  {
+   "name": "python -m tools.approx.generalization_smoke --write: 32 countries, 0 ERROR, 384 s",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_generalization_smoke (byte-equal regeneration test deselected): 16 passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "test_committed_summary_regenerates_byte_equal_within_the_workflow_limit",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13)",
+   "details": "left to CI; the committed file was written by this code in this run"
+  },
+  {
+   "name": "pytest test_project_readiness: 6 passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "99e8f479bdcc4f3aff6c1b93664d5e72c6debdfd",
+  "status": "PASS",
+  "details": "HOI4 repository validation and source-contract v2 success; approximation tools path-filtered (not applicable)."
+ },
+ "evidence_used": [
+  "pinned game-files archive, read-only"
+ ],
+ "next_action": "Check this commit's exact-SHA CI (approximation tools takes about 70 minutes), then tasks[178] (M017).",
+ "notes": "project: S04. user can now: see for each sampled country and each stage whether the chain produced anything, instead of only UNRESOLVED_ONLY. example command: python3 -m tools.approx.generalization_smoke --check (results: tools/approx/generalization_smoke_results.json, field stage_outcome_counts). result at 1937.6.1 with the smoke's bounds, all 32 countries: combat-ranked infantry template 32, production allocation 32, construction and technology forecasts 32; air fighter, navy destroyer and light tank produced NO output in all 32 (no buildable design: no declared DLCs, no research targets). limitation removed: a silent lack of air/navy/tank output is now visible. known failures / deficiencies: the default chain gives no air, naval or tank recommendation in this sample; follow-up for the planner. outcomes do not measure plan quality. flagship advisor output and benchmarks: unchanged. dependents: S04 readiness can cite these counts. the new failure rule triggers for no sampled country."
+}
