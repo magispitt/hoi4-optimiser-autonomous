@@ -693,6 +693,26 @@ This is the single country-general Land entry point. It combines `tech_at_date` 
 
 The value tags are the source tools' own tags. Design and template stats are the certified Land Designer v0.14's exact outputs (`SOURCE_DERIVED`). They are **EXPERIMENTAL**, because the Land golden corpus is unrecoverable. Availability at the date, search bounds, candidate pools and objectives are `APPROXIMATED`. The tank designs are **not** inserted into the armor division templates, and the report lists this as `UNRESOLVED`. Doctrines, ideas, MIO and design-company bonuses are also not applied. The same DLC set (default No Step Back) is used for both tanks and divisions. There are no per-tag defaults. An unknown tank or division role, or an unknown research target, fails closed with exit 2. CI runs only a bounded smoke search.
 
+### Armor divisions with a specific tank design (M011a, opt-in)
+
+```
+python -m tools.approx.land_force_design --tag GER --date 1939.9.1 --division-roles armor --tank-roles medium \
+    --assume-technologies gwtank_chassis basic_medium_tank_chassis engine_tech_1 armor_tech_1 radio motorised_infantry \
+    --armor-tank-designs 1 --format text
+python -m tools.approx.force_for_date --tag GER --war-date 1939.9.1 <same technologies> \
+    --armor-tank-designs 1 --tank-roles medium --division-roles armor --objective fieldable
+```
+
+`--armor-tank-designs K` builds the armor role's candidates with the top K ranked tank designs of each `--tank-roles`
+class: the design's stats and IC enter the division's combat evaluation, and `force_for_date` plans that design as a
+production line (the armor template becomes the production template; `armor` is added first when `--division-roles`
+is not given). `--armor-design-templates N` bounds the templates per generator pool (default `--division-limit`).
+Both bounds are printed. Sub-units that would be filled with a bare modular chassis (no gun) are rejected and listed;
+with no tank design there is no armor recommendation. APPROXIMATED: one tank design per template (no mixed classes);
+templates without a tank are left to the mobile role. **Default output is unchanged and still has the defect** that
+armor templates can be filled with a bare chassis when the technology set unlocks one (to be replaced by default in
+M011c, after the runtime work of M011b). The land acceptance record does not cover this option.
+
 ## Production inputs table (`production_table.py`)
 
 ```

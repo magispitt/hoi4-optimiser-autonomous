@@ -183,7 +183,8 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                  design_availability=False, user_objective=None, checklist=False, apply_rewards=True,
                  target_laws=None, resources=None, slot_cap=True, fill_idle=None, decisions=None,
                  training_template=None, division_objective=None, enemy_tag=None, combat_options=None, dlcs=None,
-                 border_weights=None, design_objective=None, infantry_width_min=None):
+                 border_weights=None, design_objective=None, infantry_width_min=None, armor_tank_designs=None,
+                 armor_design_templates=None):
     from tools.approx import air_designs as ad
     from tools.approx import construction_plan as cp
     from tools.approx import land_force_design as lfd
@@ -196,6 +197,11 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
         raise ForceForDateError("--decisions cannot be combined with --save (the save's completed decisions and "
                                 "state are not wired into the reward model)")
     p = dict(DEFAULTS)
+    if armor_tank_designs is not None:  # M011a: the armoured division with its tank design is what gets produced
+        if division_roles is None:
+            division_roles = ["armor"] + [r for r in DEFAULTS["division_roles"] if r != "armor"]
+        elif "armor" not in division_roles:
+            raise ForceForDateError("--armor-tank-designs needs armor in --division-roles")
     for k, v in (("construction_policy", construction_policy), ("objective", objective),
                  ("division_roles", division_roles), ("tank_roles", tank_roles), ("air_missions", air_missions),
                  ("ship_hulls", ship_hulls), ("top", top), ("tank_limit", tank_limit),
@@ -380,7 +386,10 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                                        tank_limit=p["tank_limit"], division_limit=p["division_limit"],
                                        max_support=p["max_support"], targets=list(targets), assume=list(design_assume),
                                        **({} if infantry_width_min is None else
-                                          {"infantry_width_min": infantry_width_min}))
+                                          {"infantry_width_min": infantry_width_min}),
+                                       **({} if armor_tank_designs is None and armor_design_templates is None else
+                                          {"armor_tank_designs": armor_tank_designs,
+                                           "armor_design_templates": armor_design_templates}))
         # 4. air / 5. navy (M007: simulated combat by default; a stat ranking only where no kernel can rank)
         opp = str(enemy_tags[0]) if enemy_tags else None  # an X066 PrebuiltEstimate prints as its tag
         sec["air"], sec["navy"] = {}, {}
@@ -410,14 +419,30 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
             from tools.approx import start_stockpile as ss
             if ss.enabled():
                 owned = list(ss.cached_report(zf, tag, start_dlcs_of(dlcs))["by_type"])
+        # M011a: the tank design of the armoured template to be produced is a production line of its own
+        design_rows, designs, production_role = None, None, p["division_roles"][0]
+        if armor_tank_designs is not None:
+            production_role = "armor"
+            top = sec["land"]["division_templates"]["armor"]["templates"]
+            if top:
+                used = sec["land"]["division_templates"]["armor"]["tank_designs_used"]["value"]
+                info = next(d for d in used if d["design_id"] == top[0]["tank_design"])
+                source = tagged(info["build_cost_ic"], "SOURCE_DERIVED", "certified Land Designer v0.14 design cost")
+                design_rows = {info["design_id"]: {
+                    "id": info["design_id"], "is_archetype": False, "archetype": info["archetype"], "buildable": True,
+                    "build_cost_ic": source,
+                    "resources": tagged(info["resources"], "SOURCE_DERIVED", "certified designer resources")}}
+                designs = {info["design_id"]: info["design"]}
+        dkw = {} if design_rows is None else {"design_rows": design_rows}
         avail = pp.line_availability(zf, sec["technologies"]["per_technology"],
-                                     start if save_start is None else save_start["date"], design_assume, owned)
+                                     start if save_start is None else save_start["date"], design_assume, owned,
+                                     designs=designs)
         extra = []
         if allocation is not None:
             search, alloc = None, allocation
             cand_note = tagged("user allocation", "APPROXIMATED")
         else:
-            role = p["division_roles"][0]
+            role = production_role
             tpls = sec["land"]["division_templates"][role]["templates"]
             if not tpls:
                 raise ForceForDateError(f"no legal {role} template at {war_date}: production candidates UNRESOLVED; "
@@ -433,13 +458,15 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
                 search["fieldable"] = {"template": template_counts(tpls[0]["template"], tpls[0]["template_id"])}
             alloc = None
             cand_note = tagged({"role": role, "template_id": tpls[0]["template_id"], "candidates": cands},
-                               "APPROXIMATED", "candidates are the equipment of the top-ranked template of the first "
-                                               "division role; weights 1 per unit unless the objective is ic")
+                               "APPROXIMATED", "candidates are the equipment of the top-ranked template of the "
+                                               + ("first division role" if armor_tank_designs is None else
+                                                  "armor role (--armor-tank-designs)")
+                                               + "; weights 1 per unit unless the objective is ic")
         if objective_scored:  # X082: score each switch candidate by the X043 objective of its production plan
             def _score(pl):
                 r = pp.build_report(zf, tag, war_date, None, pl, None, None, search, rewards=effects,
                                     law_changes=law_changes, save_start=save_start, slot_cap=slot_cap,
-                                    availability=avail)
+                                    availability=avail, **dkw)
                 try:
                     return r["search"]["value"]["pools"]["military"]["best"]["objective"]
                 except KeyError as exc:
@@ -458,7 +485,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
             sec["construction"]["switch_optimisation"] = switch
         sec["production"] = pp.build_report(zf, tag, war_date, alloc, p["construction_policy"], None, None, search,
                                               rewards=effects, law_changes=law_changes, save_start=save_start,
-                                              slot_cap=slot_cap, availability=avail)
+                                              slot_cap=slot_cap, availability=avail, **dkw)
         if resources is not None:  # X055: apply to the chosen allocation, then to the construction stage
             if save_start is not None:
                 raise ForceForDateError("--resources cannot be combined with --save")
@@ -466,7 +493,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
             searched = sec["production"].get("search")
             sec["production"] = pp.build_report(zf, tag, war_date, chosen if alloc is None else alloc,
                                                 p["construction_policy"], rewards=effects, law_changes=law_changes,
-                                                resources=resources, slot_cap=slot_cap, availability=avail)
+                                                resources=resources, slot_cap=slot_cap, availability=avail, **dkw)
             if searched is not None:
                 sec["production"]["search"] = searched
                 sec["production"]["resources"]["unresolved"].append(
@@ -491,7 +518,7 @@ def build_report(zf, tag, war_date, goal=None, objective=None, allocation=None, 
             def _prod_at(date):
                 return pp.build_report(zf, tag, date, chosen_t, p["construction_policy"], None, None, None,
                                        rewards=effects, law_changes=law_changes, resources=res_arg,
-                                       save_start=save_start, slot_cap=slot_cap, availability=avail)
+                                       save_start=save_start, slot_cap=slot_cap, availability=avail, **dkw)
             try:
                 field_now = pp.field_force(zf, tag, sec["production"], training_template)
                 sec["training"] = trn.build(zf, training_template, war_date, start, field_now,
@@ -777,6 +804,10 @@ def _lines(rep):
                 ", not available before the war date: nothing produced")
         L.append(("Production by the war date",
                   f"{ln['equipment']}: {how}, units {ln['units']} [APPROXIMATED]{late}"))
+    for eid, row in rep["production"].get("design_equipment", {}).items():  # M011a
+        L.append(("Production by the war date",
+                  f"{eid} is the tank design of the armoured template ({row['archetype']}, IC "
+                  f"{row['build_cost_ic']['value']}) [APPROXIMATED choice]"))
     waits = rep["production"].get("equipment_availability")
     if waits and waits["waiting_factory_days"]["value"]:
         L.append(("Production by the war date",
@@ -957,6 +988,8 @@ def main(argv=None):
     ap.add_argument("--grid-step", type=float, default=None)
     ap.add_argument("--training", action="store_true",
                     help="add divisions ready after the --field template's training time (X086); single war date")
+    from tools.approx import land_force_design as lfd
+    lfd.add_armor_arguments(ap)
     ap.add_argument("--design-availability", action="store_true",
                     help="report when each recommended design becomes available (design_techs, X038)")
     ap.add_argument("--checklist", action="store_true",
@@ -1027,6 +1060,9 @@ def main(argv=None):
                       division_objective=a.division_objective, enemy_tag=None,
                       combat_options=_dd.combat_options(a), dlcs=a.declared_dlcs,
                       design_objective=a.design_objective,
+                      **({} if a.armor_tank_designs is None and a.armor_design_templates is None else
+                         {"armor_tank_designs": a.armor_tank_designs,
+                          "armor_design_templates": a.armor_design_templates}),
                       **({"fill_idle": a.fill_idle} if a.fill_idle != "none" else {}))
         if dates is not None and a.target_law:
             raise ForceForDateError("--target-law is not supported with a war-date sweep")

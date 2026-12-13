@@ -103,14 +103,26 @@ def _positive(name, v):
         raise DivisionDesignsError(f"{name} must be a positive integer")
 
 
-def candidate_pool(mod, bcat, unit_ids, unlocked):
-    """-> (DivisionUnitCandidate list, {unit: equipment ids}, unresolved items)."""
+BARE_CHASSIS = "bare tank chassis, no armament: needs a tank design"
+
+
+def candidate_pool(mod, bcat, unit_ids, unlocked, profiles=None, chassis=frozenset()):
+    """-> (DivisionUnitCandidate list, {unit: equipment ids}, unresolved items).
+
+    M011a (opt-in): ``profiles`` {requirement: EquipmentProfile} supplies designed equipment (a tank design), and a
+    requirement without one that resolves to an id in ``chassis`` (a bare modular chassis) rejects the sub-unit."""
     cands, equipment, unresolved = [], {}, []
     for uid in unit_ids:
         b = bcat.battalions[uid]
         assigns, missing = [], []
         for req in sorted(b.need_map):
-            prof, _ = resolve_equipment(req, unlocked, bcat.equipment)
+            if profiles and req in profiles:
+                prof = profiles[req]
+            else:
+                prof, _ = resolve_equipment(req, unlocked, bcat.equipment)
+                if prof is not None and prof.id in chassis:
+                    missing.append(f"{req} ({prof.id}: {BARE_CHASSIS})")
+                    continue
             if prof is None:
                 missing.append(req)
             else:
@@ -126,7 +138,7 @@ def candidate_pool(mod, bcat, unit_ids, unlocked):
 
 def designs_for(technologies, width, role="infantry", line_units=None, support_units=None, dlcs=(),
                 objective=None, top=DEFAULT_TOP, limit=DEFAULT_LIMIT, width_slack=0.0,
-                max_support=DEFAULT_MAX_SUPPORT, stat_context="date", land=None):
+                max_support=DEFAULT_MAX_SUPPORT, stat_context="date", land=None, profiles=None):
     """Run the bridged generator + Pareto pruner. Returns the designs section of the report."""
     _positive("--top", top)
     _positive("--limit", limit)
@@ -167,8 +179,9 @@ def designs_for(technologies, width, role="infantry", line_units=None, support_u
         support_ids = sorted(k for k, v in bcat.battalions.items() if v.is_support)
     techs = sorted(set(technologies))
     unlocked, conditional = unlocked_equipment(techs, full)
-    line_c, line_eq, line_unres = candidate_pool(mod, bcat, line_ids, unlocked)
-    sup_c, sup_eq, sup_unres = candidate_pool(mod, bcat, support_ids, unlocked)
+    chassis = frozenset() if profiles is None else frozenset(mod.TankCatalog.from_compiled(full).chassis)
+    line_c, line_eq, line_unres = candidate_pool(mod, bcat, line_ids, unlocked, profiles, chassis)
+    sup_c, sup_eq, sup_unres = candidate_pool(mod, bcat, support_ids, unlocked, profiles, chassis)
     uobj = objective if isinstance(objective, Objective) else None
     if uobj is not None:
         stat, per_ic = "weighted:" + "+".join(sorted(uobj.weights)), False
@@ -348,17 +361,23 @@ def complete_compositions(sec, technologies, dlcs, stat_context, land, have, wid
 
 
 def combat_pool(technologies, width, role, line_units, support_units, dlcs, limit, width_slack, max_support,
-                stat_context, land):
+                stat_context, land, profiles=None, pair_units=None):
     """Candidate section for the combat objective: the whole-pool Pareto set merged with the Pareto set of every
     two-line-unit sub-pool. The generator stops at ``limit`` in unit order, so the whole-pool prefix alone can
-    miss entire families of templates (e.g. infantry-heavy ones)."""
+    miss entire families of templates (e.g. infantry-heavy ones).
+
+    M011a (opt-in): ``profiles`` supplies designed equipment (``candidate_pool``) and ``pair_units`` keeps only the
+    sub-pools holding one of these line units."""
     def run(units, cap=limit):
         return designs_for(technologies, width, role, units, support_units, dlcs, None, ALL_ROWS, cap,
-                           width_slack, max_support, stat_context, land)
+                           width_slack, max_support, stat_context, land, profiles)
     sec = run(line_units)
     ids = sorted(sec["line_candidates"]["value"])
     rows = {r["template_id"]: r for r in sec["templates"]}
-    pairs = list(itertools.combinations(ids, 2))[:MAX_PAIR_POOLS] if len(ids) > 2 else []
+    pairs = list(itertools.combinations(ids, 2)) if len(ids) > 2 else []
+    if pair_units is not None:
+        pairs = [p for p in pairs if set(p) & set(pair_units)]
+    pairs = pairs[:MAX_PAIR_POOLS]
     stopped = 0
     for pair in pairs:
         sub = run(list(pair), min(limit, PAIR_POOL_LIMIT))

@@ -1,0 +1,67 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-13T00:05:42Z",
+ "run_finished_at": "2026-12-13T00:36:53Z",
+ "starting_commit": "1a0005a230f1d3c2b071a3b07e7bce694de1ae76",
+ "precommit_head": "1a0005a230f1d3c2b071a3b07e7bce694de1ae76",
+ "topic": "M011a armor-role division candidates with specific tank designs (opt-in --armor-tank-designs); force_for_date plans the chosen design",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "tools/approx/armor_designs.py",
+  "tools/approx/division_designs.py",
+  "tools/approx/land_force_design.py",
+  "tools/approx/force_for_date.py",
+  "tools/approx/production_plan.py",
+  "tools/approx/README.md",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_armor_tank_designs.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_armor_tank_designs: 8 passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 cores)"
+  },
+  {
+   "name": "pytest test_land_force_design, test_division_designs, test_division_combat, test_front_door: 85 passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 cores)"
+  },
+  {
+   "name": "pytest test_production_land, test_field_force, test_ci_workflow, test_project_readiness, test_land_lab_tank_designs, test_equipment_availability (and test_production_plan* where present): 104 passed",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 cores)"
+  },
+  {
+   "name": "python3 tools/validate_control_plane.py: CONTROL_PLANE_OK",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 cores)"
+  },
+  {
+   "name": "default output before (worktree at 1a0005a) vs after: land_force_design JSON and force_for_date markdown byte-identical; force_for_date JSON differs only in two random bridge temp-directory paths (GER 1939.9.1, assumed tank technologies, bounded)",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 cores)"
+  },
+  {
+   "name": "test_force_for_date*, acceptance matrix and the remaining approximation-tool tests (run by CI)",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13, 2 cores)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "1a0005a230f1d3c2b071a3b07e7bce694de1ae76",
+  "status": "PASS",
+  "details": "HOI4 repository validation success; approximation tools not triggered by the planner queue-only commit."
+ },
+ "evidence_used": [
+  "certified Land Designer v0.14 tank legality, stats and cost through land_lab.designed_profiles (unmodified bridge)",
+  "certified division generator, Pareto pruner and Land Combat Simulator through division_designs/division_combat (unmodified)",
+  "pinned 1.19.2 game files"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Confirm exact-SHA CI, then tasks[168] M011b (runtime budget).",
+ "notes": "project: O02 (reuses L01/O01). user can now: ask for armored division recommendations in which the tank is a specific design, and have force_for_date plan and field that design. example command: python3 -m tools.approx.land_force_design --tag GER --date 1939.9.1 --division-roles armor --tank-roles medium --assume-technologies gwtank_chassis basic_medium_tank_chassis engine_tech_1 armor_tech_1 radio motorised_infantry --armor-tank-designs 1 --format text . evidence: that command (12 candidates, 20 runs, seed 1, plains and forest, references infantry_10, infantry_7_2, infantry_9_1, cavalry_10, motorized_10; 3m56s) ranks first 5 cavalry + 2 medium armor + 2 motorized artillery + engineer with design tank-98a1851f846fcf40 (score 0.629, win 0.300, exchange 0.329). The same command without the option did not finish within the remaining tool timeout, so no default comparison at these bounds is claimed. A smaller probe (6 candidates, 4 runs, light chassis also assumed) gave default top cavalry score 0.070 vs designed medium armor 0.406. A bounded force_for_date run planned 5312 units of the chosen design. implementation note: templates come from the certified generator with the designed profiles substituted (the same override build_count_template uses); land_lab.designed_profiles is reused, designed_template is not needed. limitation removed: armor candidates can hold a real gun tank on the opt-in path, and a bare chassis is rejected there; design lines are dated by their latest part. known failures: the DEFAULT armor pool still fills tank sub-units with a gunless bare chassis (light_tank_chassis_1, medium_tank_chassis_1, heavy_tank_chassis_0 seen in the pool) when the technology set unlocks them; it is left unchanged by this task's requirement and belongs to M011c. remaining limitations: one design per template; designs are the top ranked of the tank stage, not jointly optimised with the template; generator prefix bounds; combat ranking does not model reliability, fuel or design resources; designer goldens unverified; armor recommendations are low-scoring in absolute terms. effects on dependents: M011b measures this path's runtime; M011c makes it default and re-records land acceptance; O01 and L01 unaffected. flagship advisor gains the option; default advice, acceptance record and Milestone A result unchanged."
+}

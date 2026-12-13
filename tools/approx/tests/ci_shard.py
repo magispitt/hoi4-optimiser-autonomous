@@ -13,6 +13,7 @@ REPO_ROOT = TESTS.parents[2]
 DEFAULT_WEIGHT = 10
 WEIGHTS = {
     "test_land_lab_directive_examples.py": 90,
+    "test_armor_tank_designs.py": 100,
     "test_land_lab_tank_designs.py": 45,
     "test_equipment_availability.py": 120,
     "test_coalition.py": 145,

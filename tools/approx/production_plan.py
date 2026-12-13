@@ -727,8 +727,10 @@ def _combined(pools, weights):
 def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_override=None,
                  naval_allocation=None, search=None, apply_modifiers=True, tank_allocation=None, tank_limit=100,
                  assume=(), rewards=None, law_changes=None, resources=None, save_start=None, slot_cap=True,
-                 availability=None):
-    """``save_start`` (X056): start at the save date; observed lines continue and ``allocation`` (optional) applies
+                 availability=None, design_rows=None):
+    """``design_rows`` (M011a): {design id: equipment row (``archetype``, ``build_cost_ic``, ``resources``)} of designed
+    equipment, added to the compiled rows so a design can be a line and counts toward its archetype.
+    ``save_start`` (X056): start at the save date; observed lines continue and ``allocation`` (optional) applies
     to the military factories not on them.
     ``resources`` (X055): None, "import" (civilian factories pay for shortfalls) or "none" (short lines are
     reported unsupplied).
@@ -807,6 +809,7 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
     from tools.approx.designer_bridge import load_compiled
     from tools.approx.production_table import equipment_rows
     rows = {r["id"]: r for r in equipment_rows(load_compiled()[0])}
+    rows.update(design_rows or {})
     costs, cost_tags = resolve_costs(alloc, rows, mil_user_costs, tank_tags)
     nav_costs, nav_cost_tags = resolve_costs(nav_alloc, rows, nav_user_costs,
                                              None if domains is None else domains.naval["tags"] if domains.naval
@@ -1054,6 +1057,8 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
                                                       "import factories beyond the available civilian factories; "
                                                       "those lines are not fully supplied")
         rep["resources"] = sec
+    if design_rows:
+        rep["design_equipment"] = design_rows  # M011a: lets field_force count a design line toward its archetype
     if law_changes:
         rep["law_changes"] = tagged(
             [{"date": c["date"], "law": c["law"], "production_modifier_sums": c["sums"]} for c in dated.values()],
@@ -1115,6 +1120,7 @@ def field_force(zf, tag, rep, template_data, rows=None, pre=None, start_dlcs=Non
         from tools.approx.designer_bridge import load_compiled
         from tools.approx.production_table import equipment_rows
         rows = {r["id"]: r for r in equipment_rows(load_compiled()[0])}
+    rows = {**rows, **rep.get("design_equipment", {})}
     produced, unmatched = {}, []
     for ln in rep["lines"]:
         eid = ln["equipment"]
@@ -1261,7 +1267,7 @@ def _availability_rows(lines, avail, results, start, war_date):
                                         "share cap)")}
 
 
-def line_availability(zf, per_technology, start, assume=(), owned=()):
+def line_availability(zf, per_technology, start, assume=(), owned=(), designs=None):
     """M010: a ``build_report`` availability function from a ``tech_at_date`` schedule (``per_technology``), the
     user-asserted technologies and the equipment ids already owned at the start (stockpile)."""
     from tools.approx import design_techs as dt
@@ -1269,7 +1275,26 @@ def line_availability(zf, per_technology, start, assume=(), owned=()):
     assume, owned = set(assume), set(owned)
 
     def fn(eid):
-        techs = sorted({u["technology"] for u in unlock.get(eid, [])})
+        if designs and eid in designs:  # M011a: a design waits for the last of its parts
+            return design_date(designs[eid])
+        return dated_by(eid, sorted({u["technology"] for u in unlock.get(eid, [])}))
+
+    def design_date(design):
+        index = dt.unlock_index(zf)
+        rows = []
+        for cat, pid in dt.design_parts(design)[1]:
+            techs = sorted({u["technology"] for u in index[cat].get(pid, [])})
+            if techs:  # a part no technology names is granted otherwise; the designer accepted it at the war date
+                rows.append((pid, dated_by(pid, techs)))
+        late = [(pid, r) for pid, r in rows if r["date"] is None]
+        if late:
+            return {"date": None, "status": late[0][1]["status"], "note": f"design part {late[0][0]}: {late[0][1]['note']}"}
+        if not rows:
+            return {"date": None, "status": "UNRESOLVED", "note": "no design part has an unlocking technology"}
+        pid, last = max(rows, key=lambda x: date_to_day(x[1]["date"]))
+        return {"date": last["date"], "status": "APPROXIMATED", "note": f"design part {pid}: {last['note']}"}
+
+    def dated_by(eid, techs):
         if any(per_technology.get(t, {}).get("status") == "start" for t in techs):
             return {"date": start, "status": "SOURCE_DERIVED", "note": "unlocked by a start technology"}
         held = [t for t in techs if t in assume]

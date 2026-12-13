@@ -22,7 +22,8 @@ bounds, candidate pools and ranking objectives are APPROXIMATED; doctrines, idea
 bonuses and other country modifiers are UNRESOLVED. R005: tanks are ranked by simulated combat by default
 (``tank_designs.combat_section``, R003 metric, same opponents/seeds/terrains as the division stage); a single-stat
 ``--tank-objective`` stays an explicit, labelled option. The tank designs are NOT inserted into the armor
-division templates (modular tank sub-units are left out of the division pools and listed UNRESOLVED).
+division templates by default (modular tank sub-units are left out of the division pools and listed UNRESOLVED);
+``--armor-tank-designs K`` (M011a, opt-in) builds the armor candidates with them (``tools.approx.armor_designs``).
 
 Reads the pinned game files read-only; never writes to or feeds back into certified v0.89, frozen
 designers/simulators, exact owners, evidence or audits, and is never exactness evidence. Nothing here
@@ -35,7 +36,7 @@ CLI:  python -m tools.approx.land_force_design --tag <TAG> --date <YYYY.M.D> [--
           [--division-objective OBJ] [--top N] [--tank-limit K] [--division-limit K]
           [--max-support M] [--width-slack S] [--upgrades] [--research-targets ID ...]
           [--priority-file F] [--assume-technologies ID ...] [--dlc NAME ...] [--start 1936.1.1]
-          [--format text|json|markdown]
+          [--armor-tank-designs K [--armor-design-templates N]] [--format text|json|markdown]
 """
 from __future__ import annotations
 
@@ -43,6 +44,7 @@ import argparse
 import json
 import sys
 
+from tools.approx import armor_designs as armor
 from tools.approx import division_combat as dc
 from tools.approx import division_designs as dd
 from tools.approx import tank_designs as td
@@ -110,8 +112,10 @@ def build_report(zf, tag, date, width=DEFAULT_WIDTH, tank_roles=DEFAULT_TANK_ROL
                  top=DEFAULT_TOP, tank_limit=DEFAULT_TANK_LIMIT, division_limit=DEFAULT_DIVISION_LIMIT,
                  max_support=DEFAULT_MAX_SUPPORT, width_slack=0.0, upgrades=False, targets=(), assume=(),
                  dlcs=td.DEFAULT_DLCS, start="1936.1.1", land=None, enemy=None, combat_options=None,
-                 start_dlcs=None, infantry_width_min=None):
-    """``infantry_width_min`` (M008g, opt-in): the infantry role searches widths ``[infantry_width_min, width]``."""
+                 start_dlcs=None, infantry_width_min=None, armor_tank_designs=None, armor_design_templates=None):
+    """``infantry_width_min`` (M008g, opt-in): the infantry role searches widths ``[infantry_width_min, width]``.
+    ``armor_tank_designs`` K (M011a, opt-in): armor candidates are built with the top K tank designs of each tank
+    class (``armor_designs``), ``armor_design_templates`` templates per generator pool (default ``division_limit``)."""
     if infantry_width_min is not None and not 0 < float(infantry_width_min) <= float(width):
         raise LandForceDesignError("infantry_width_min must be > 0 and not above --width")
     from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
@@ -126,6 +130,16 @@ def build_report(zf, tag, date, width=DEFAULT_WIDTH, tank_roles=DEFAULT_TANK_ROL
     bad = [r for r in division_roles if r not in dd.ROLE_GROUPS]
     if bad:
         raise LandForceDesignError(f"division role(s) {bad} UNRESOLVED: supported {sorted(dd.ROLE_GROUPS)}")
+    if armor_tank_designs is not None:
+        if armor.ROLE not in division_roles:
+            raise LandForceDesignError("--armor-tank-designs needs the armor division role")
+        armor_design_templates = division_limit if armor_design_templates is None else armor_design_templates
+        for name, v in (("--armor-tank-designs", armor_tank_designs),
+                        ("--armor-design-templates", armor_design_templates)):
+            if not isinstance(v, int) or isinstance(v, bool) or v < 1:
+                raise LandForceDesignError(f"{name} must be a positive integer")
+    elif armor_design_templates is not None:
+        raise LandForceDesignError("--armor-design-templates applies only with --armor-tank-designs")
     try:
         tr = tech_report(zf, tag, date, targets, start, dlcs=start_dlcs)
     except TechAtDateError as exc:
@@ -142,9 +156,10 @@ def build_report(zf, tag, date, width=DEFAULT_WIDTH, tank_roles=DEFAULT_TANK_ROL
         raise LandForceDesignError("--enemy applies only to a combat objective")
     try:
         for r in tank_roles:
-            tanks[r] = (td.combat_section(zf, tr["tag"], date, all_techs, r, None, dlcs, top, tank_limit, upgrades,
+            listed = top if armor_tank_designs is None else max(top, armor_tank_designs)
+            tanks[r] = (td.combat_section(zf, tr["tag"], date, all_techs, r, None, dlcs, listed, tank_limit, upgrades,
                                           land, enemy, start, assume, combat_options, start_dlcs=start_dlcs) if tank_by_combat else
-                        td.designs_for(all_techs, r, None, dlcs, tank_objective, top, tank_limit, upgrades, land))
+                        td.designs_for(all_techs, r, None, dlcs, tank_objective, listed, tank_limit, upgrades, land))
         if by_combat:
             dd._positive("--top", top)
             if enemy:
@@ -153,12 +168,20 @@ def build_report(zf, tag, date, width=DEFAULT_WIDTH, tank_roles=DEFAULT_TANK_ROL
         for r in division_roles:
             slack = (float(width) - float(infantry_width_min)
                      if r == "infantry" and infantry_width_min is not None else width_slack)
-            if not by_combat:
+            designed = armor_tank_designs is not None and r == armor.ROLE
+            if designed:
+                sec = armor.armor_section(all_techs, width, dlcs, tanks, armor_tank_designs, armor_design_templates,
+                                          slack, max_support, land)
+                if not by_combat:
+                    divisions[r] = armor.stat_rank(sec, division_objective, top)
+                    continue
+            elif not by_combat:
                 divisions[r] = dd.designs_for(all_techs, width, r, None, None, dlcs, division_objective, top,
                                               division_limit, slack, max_support, "date", land)
                 continue
-            sec = dd.combat_pool(all_techs, width, r, None, None, dlcs, division_limit, slack, max_support,
-                                 "date", land)
+            if not designed:
+                sec = dd.combat_pool(all_techs, width, r, None, None, dlcs, division_limit, slack, max_support,
+                                     "date", land)
             if not enemy:
                 fam = r in dc.MOBILE_ROLES
                 if fam not in refs:
@@ -168,10 +191,14 @@ def build_report(zf, tag, date, width=DEFAULT_WIDTH, tank_roles=DEFAULT_TANK_ROL
                                                   combat_options)
     except (td.TankDesignsError, dd.DivisionDesignsError, dc.CombatRankError) as exc:
         raise LandForceDesignError(str(exc)) from exc
+    if armor_tank_designs is not None:
+        for sec in tanks.values():  # the extra designs searched for the armor stage are not listed beyond --top
+            sec["designs"] = sec["designs"][:top]
     research = tr["research"]
     extra = [
         ("report", tagged("the tank designs are not inserted into the armor division templates: modular tank "
-                          "sub-units need a design and are left out of the division candidate pools", "UNRESOLVED")),
+                          "sub-units need a design and are left out of the division candidate pools", "UNRESOLVED")
+         if armor_tank_designs is None else tagged(armor.ONE_DESIGN_NOTE, "APPROXIMATED")),
         ("report", tagged("doctrines, ideas, MIO/design-company bonuses, Army-XP costs and other country stat "
                           "modifiers are not applied", "UNRESOLVED")),
         ("technologies", tagged("conditional (e.g. DLC-gated) start technologies are excluded by tech_at_date; "
@@ -191,6 +218,9 @@ def build_report(zf, tag, date, width=DEFAULT_WIDTH, tank_roles=DEFAULT_TANK_ROL
     return {
         "schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
         "tag": tr["tag"], "date": date,
+        **({} if armor_tank_designs is None else {"armor_tank_designs": tagged(
+            {"tank_designs_per_class": armor_tank_designs, "templates_per_pool_limit": armor_design_templates,
+             "ranking_of_designs": tank_objective}, "APPROXIMATED", "M011a opt-in search bounds")}),
         "date_assumption": tagged(
             f"technologies are those held at {date}: start technologies on {start} plus research targets whose "
             "completion falls on or before the date under both ahead-of-time penalty bounds", "APPROXIMATED"),
@@ -234,7 +264,8 @@ def _tank_line(i, d):
 
 def _div_line(i, r):
     s = r["stats"]
-    return (f"{i}. {r['composition']} width={s['combat_width']} objective={r['objective']['value']} "
+    design = f"tank design {r['tank_design']} " if r.get("tank_design") else ""
+    return (f"{i}. {r['composition']} {design}width={s['combat_width']} objective={r['objective']['value']} "
             f"{dd.combat_note(r)}SA={s.get('soft_attack')} DEF={s.get('defense')} IC={s.get('equipment_ic')} [stats SOURCE_DERIVED]")
 
 
@@ -258,6 +289,9 @@ def _lines(rep, bullet=""):
         out.append(("div", f"role {role}: width {p['width']}, Pareto {sec['pareto_size']}, "
                            f"objective {sec['objective']['value']['stat']}{'/IC' if sec['objective']['value']['per_ic'] else ''}"))
         out += [("div", line.strip()) for line in dd.combat_lines(sec.get("combat"))]
+        for d in (sec.get("tank_designs_used") or {}).get("value", []):
+            out.append(("div", f"armor tank design {d['design_id']} ({d['tank_role']} rank {d['tank_rank']}, "
+                               f"{d['chassis_id']}, IC {d['build_cost_ic']})"))
         out += [("div", bullet + _div_line(i, r)) for i, r in enumerate(sec["templates"], 1)]
         if not sec["templates"]:
             out.append(("div", bullet + "no legal template [UNRESOLVED]"))
@@ -295,6 +329,14 @@ def render_markdown(rep):
     return "\n".join(L) + "\n"
 
 
+def add_armor_arguments(ap):
+    ap.add_argument("--armor-tank-designs", type=int, default=None, metavar="K",
+                    help="M011a (opt-in): build the armor division candidates with the top K ranked tank designs "
+                         "of each tank class (default: off, no tank design in armor templates)")
+    ap.add_argument("--armor-design-templates", type=int, default=None, metavar="N",
+                    help="with --armor-tank-designs: templates per generator pool (default --division-limit)")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Land force design (tanks + divisions) for a date (PLANNING_APPROXIMATION)")
     ap.add_argument("--tag", required=True)
@@ -314,6 +356,7 @@ def main(argv=None):
     ap.add_argument("--max-support", type=int, default=DEFAULT_MAX_SUPPORT)
     ap.add_argument("--width-slack", type=float, default=0.0)
     ap.add_argument("--upgrades", action="store_true")
+    add_armor_arguments(ap)
     ap.add_argument("--research-targets", nargs="*", default=[])
     ap.add_argument("--priority-file", default=None)
     ap.add_argument("--assume-technologies", nargs="*", default=[])
@@ -334,7 +377,8 @@ def main(argv=None):
                                a.division_objective or a.objective, a.top,
                                a.tank_limit, a.division_limit, a.max_support, a.width_slack, a.upgrades, targets,
                                a.assume_technologies, tuple(a.dlc), a.start, enemy=a.enemy,
-                               combat_options=dd.combat_options(a))
+                               combat_options=dd.combat_options(a), armor_tank_designs=a.armor_tank_designs,
+                               armor_design_templates=a.armor_design_templates)
     except (LandForceDesignError, td.TankDesignsError, dd.DivisionDesignsError, DesignerBridgeError,
             TechAtDateError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED",
