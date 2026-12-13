@@ -97,6 +97,7 @@ WEIGHTS = {
     "test_strategy_search.py": 700,
     "test_tank_combat.py": 110,
     "test_tank_designs.py": 155,
+    "test_tank_ic_normalisation.py": 40,
     "test_tech_at_date.py": 8,
     "test_tech_check.py": 6,
     "test_tech_path.py": 1,

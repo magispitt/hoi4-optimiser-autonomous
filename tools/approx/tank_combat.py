@@ -104,7 +104,7 @@ def naive_top(rows):
 
 def rank(rows, technologies, opponents, opponent_info, *, dlcs=(), stat_context="date", land, combat=None,
          max_candidates=dc.DEFAULT_CANDIDATES, terrains=dc.DEFAULT_TERRAINS, runs=dc.DEFAULT_RUNS,
-         seed=dc.DEFAULT_SEED, terrain_weights=None):
+         seed=dc.DEFAULT_SEED, terrain_weights=None, ic_exact=False):
     """Rank tank designer rows by simulated combat -> (ranked rows with ``combat``, combat report section)."""
     dc._positive("--combat-candidates", max_candidates)
     dc._positive("--combat-runs", runs)
@@ -125,7 +125,7 @@ def rank(rows, technologies, opponents, opponent_info, *, dlcs=(), stat_context=
             skipped[mine] = skipped.get(mine, 0) + 1
             continue
         score = dc.summarise(dc.fight_cells(ref.sim, ref.adapter, mine, opponents, terrains, 1, seed,
-                                            "expected"), terrain_weights)["score"]
+                                            "expected", ic_exact=ic_exact), terrain_weights)["score"]
         screened.append((score, row, line, mine))
     screened.sort(key=lambda x: (-x[0], x[3][0]["stats"]["value"][dc.IC_STAT], x[1]["design_id"]))
     picked = screened[:max_candidates]
@@ -133,7 +133,7 @@ def rank(rows, technologies, opponents, opponent_info, *, dlcs=(), stat_context=
         picked = picked[:max_candidates - 1] + [x for x in screened if x[1]["design_id"] == naive["design_id"]]
     out = []
     for _, row, line, mine in picked:
-        cells = dc.fight_cells(ref.sim, ref.adapter, mine, opponents, terrains, runs, seed)
+        cells = dc.fight_cells(ref.sim, ref.adapter, mine, opponents, terrains, runs, seed, ic_exact=ic_exact)
         out.append({**row, "division": {"line": line, "equipment_ic": mine[0]["stats"]["value"][dc.IC_STAT]},
                     "combat": {**dc.summarise(cells, terrain_weights), "cells": cells}})
     out.sort(key=lambda r: (-r["combat"]["score"], r["division"]["equipment_ic"], r["design_id"]))
@@ -145,8 +145,10 @@ def rank(rows, technologies, opponents, opponent_info, *, dlcs=(), stat_context=
             "naive_top_soft_attack_per_ic": naive["design_id"] if naive else None, "opponents": opponent_info,
             "terrains": list(terrains), "engine": "stochastic", "runs": runs, "seed": seed,
             **({"terrain_weights": terrain_weights} if terrain_weights else {}),
-            "equal_ic": f"enemy: {dc.DEPTH} x divisions filling the terrain base width; you: same total equipment IC, "
-                        "rounded down (at least 1)",
+            "equal_ic": f"enemy: {dc.DEPTH} x divisions filling the terrain base width; you: "
+                        + ("exactly the same total equipment IC, as the weighted mix of the two neighbouring whole "
+                           "division counts (M013 --ic-exact; at least 1 division, even when that exceeds the enemy's "
+                           "total)" if ic_exact else "same total equipment IC, rounded down (at least 1)"),
             "not_modelled": list(dc.NOT_MODELLED) + ["tank reliability losses, fuel use and designer resource costs",
                                                      "other armoured template compositions or support companies"]}
     return out, tagged(info, "APPROXIMATED", "simulated by the certified Land Combat Simulator on an APPROXIMATED "

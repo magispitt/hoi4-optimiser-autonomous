@@ -1,0 +1,35 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-13T08:05:35Z",
+ "run_finished_at": "2026-12-13T08:46:00Z",
+ "starting_commit": "4aa0939d11da5d66cf99a25fa106d0b0b13f54b1",
+ "precommit_head": "4aa0939d11da5d66cf99a25fa106d0b0b13f54b1",
+ "topic": "M013: light tank FAIL diagnosed as equipment-IC normalisation; opt-in --ic-exact; queue cursor 173 -> 174 (M013b)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "tools/approx/README.md",
+  "tools/approx/division_combat.py",
+  "tools/approx/tank_combat.py",
+  "tools/approx/tank_designs.py",
+  "tools/approx/m013_ic_exact_measurement.py",
+  "tools/approx/m013_ic_exact_measurement.json",
+  "tools/approx/tests/test_tank_ic_normalisation.py",
+  "tools/approx/tests/ci_shard.py",
+  "runs/20261213T084600Z_m013_tank_ic_normalisation.json"
+ ],
+ "tests": [
+  {"name": "pytest test_tank_ic_normalisation.py test_tank_combat.py test_acceptance.py test_ci_workflow.py (60 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "tank_designs --ic-exact example command (reduced bounds, see notes)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "pytest test_tank_designs.py test_armor_tank_designs.py test_land_lab_tank_designs.py (terminated at 450 s while three acceptance runs shared 2 CPUs; no result)", "status": "NOT_RUN", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "m013_ic_exact_measurement.py as committed (the committed JSON came from the same code path, run through acceptance --out before the default was reverted to rounding down)", "status": "NOT_RUN", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "full approximation-tools workflow", "status": "NOT_RUN", "environment": "local Claude Code checkout (Python 3.13)"}
+ ],
+ "ci_observation": {"checked_head": "4aa0939d11da5d66cf99a25fa106d0b0b13f54b1", "status": "PASS", "details": "HOI4 repository validation success (49081185049); approximation tools not triggered by the planner queue-only commit."},
+ "evidence_used": ["pinned game files read-only via tank_designs and tech_at_date", "tools/approx/acceptance_results.json tank records"],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then M013b (one-division floor, exact IC as default, re-record six tank scenarios).",
+ "notes": "Project O02. Capability: tank_designs --ic-exact compares designs at the opponent's exact equipment IC. Example run: python -m tools.approx.tank_designs --tag ROM --date 1939.9.1 --role light --ic-exact --research-targets basic_light_tank_chassis improved_light_tank_chassis --limit 20 --combat-candidates 2 --combat-runs 2 --top 2 --format text. Diagnosis: reference opponents cost 500-703 IC a division, so the tank side is often 1-2 divisions; rounding down gives each design price a different budget, and a design dearer than the whole reference force is floored at one division and keeps the excess (old GER/ENG recommendation: 4222 IC per division against 3000 for infantry_10). Effect with --ic-exact (not the default): GER and ENG light FAIL -> PASS only because the recommendation is the naive tank itself (SAME_TEMPLATE, passes by construction, shows nothing better than the baseline); ROM light still FAIL (head-to-head exchange 0.482, non-domination PASS); medium and heavy PASS. Acceptance record, default ranking, land rankings and verdicts unchanged: tank_designs stays NOT READY. M013 amended (original kept in the queue) and M013b added. Flagship advisor unaffected. Remaining: one-division floor; ranking against infantry does not predict tank-against-tank results; 1936.6.1 effect of --ic-exact not measured. Chain stops here: time limit."
+}

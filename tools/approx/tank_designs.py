@@ -399,6 +399,9 @@ def main(argv=None):
     ap.add_argument("--zip", default=None)
     from tools.approx import modifier_overlay as mo
     mo.add_argument(ap)
+    ap.add_argument("--ic-exact", action="store_true",
+                    help="M013: combat ranking gives you exactly the opponent's equipment IC (mix of two division counts) "
+                         "instead of rounding your count down")
     a = ap.parse_args(argv)
     from tools.approx.designer_bridge import DesignerBridgeError
     from tools.approx.tech_at_date import TechAtDateError, read_priority_file
@@ -408,10 +411,15 @@ def main(argv=None):
         if a.priority_file:
             targets += read_priority_file(a.priority_file)
         dlcs = DEFAULT_DLCS if a.dlc is None else tuple(a.dlc)
+        options = combat_options(a)
+        if a.ic_exact:
+            if (a.objective or COMBAT_OBJECTIVE) != COMBAT_OBJECTIVE:
+                raise TankDesignsError("--ic-exact applies only to --objective combat")
+            options = {**(options or {}), "ic_exact": True}
         with open_pinned(a.zip) as zf:
             rep = build_report(zf, a.tag, a.date, a.role, a.chassis_class, a.objective, a.top, a.limit,
                                a.upgrades, targets, a.assume_technologies, dlcs, a.start, a.enemy,
-                               combat_options(a))
+                               options)
             if mo.wanted(mods):
                 rep["modifier_overlay"] = modifier_section(zf, rep, mods, a.top, a.limit, a.upgrades, a.chassis_class)
     except (mo.ModifierOverlayError, TankDesignsError, DesignerBridgeError, TechAtDateError) as exc:

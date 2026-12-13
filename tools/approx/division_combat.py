@@ -294,8 +294,25 @@ def equal_ic_counts(sim, terrain, my_ic, enemy_ic, enemy_width):
     return max(1, int(math.floor(n_en * enemy_ic / my_ic + 1e-9))), n_en
 
 
-def fight_cells(sim, adapter, mine, opponents, terrains, runs, seed, engine="stochastic"):
-    """Every (opponent, terrain, attack/defence) cell for one accepted candidate ``(evaluation, stats)``."""
+def ic_exact_counts(sim, terrain, my_ic, enemy_ic, enemy_width):
+    """M013: the whole division counts around the exactly equal-IC count -> ([(n_my, weight)], n_my_exact, n_en).
+
+    ``equal_ic_counts`` rounds your count down, so your side fields up to one division less IC than the enemy's, by an
+    amount that depends on the unit price (two designs of different price are compared at different budgets). Here the
+    two neighbouring counts are weighted so the weighted IC equals the enemy's. Below one division, one is fielded."""
+    _, n_en = equal_ic_counts(sim, terrain, my_ic, enemy_ic, enemy_width)
+    exact = max(1.0, n_en * enemy_ic / my_ic)
+    low = int(math.floor(exact + 1e-9))
+    part = exact - low
+    counts = [(low, 1.0)] if part <= 1e-9 else [(low, 1.0 - part), (low + 1, part)]
+    return counts, exact, n_en
+
+
+def fight_cells(sim, adapter, mine, opponents, terrains, runs, seed, engine="stochastic", ic_exact=False):
+    """Every (opponent, terrain, attack/defence) cell for one accepted candidate ``(evaluation, stats)``.
+
+    ``ic_exact`` (M013) replaces the rounded-down division count by the IC-weighted mix of ``ic_exact_counts``
+    (APPROXIMATED: linear in the two neighbouring whole-count battles)."""
     from tools.approx import division_matchup as dm
     my_eval, my_stats = mine
     my_ic = my_eval["stats"]["value"][IC_STAT]
@@ -303,22 +320,28 @@ def fight_cells(sim, adapter, mine, opponents, terrains, runs, seed, engine="sto
     for opp in opponents:
         en_ic = opp["evaluation"]["stats"]["value"][IC_STAT]
         for terrain in terrains:
-            n_my, n_en = equal_ic_counts(sim, terrain, my_ic, en_ic, opp["stats"].width)
+            if ic_exact:
+                counts, shown, n_en = ic_exact_counts(sim, terrain, my_ic, en_ic, opp["stats"].width)
+            else:
+                shown, n_en = equal_ic_counts(sim, terrain, my_ic, en_ic, opp["stats"].width)
+                counts = [(shown, 1.0)]
             for attacker in dm.SIDES:
-                try:
-                    _, _, view, _ = dm.matchup(sim, adapter, my_eval, opp["evaluation"], terrain, attacker, n_my,
-                                               n_en, engine=engine, runs=runs, seed=seed)
-                except dm.MatchupError as exc:
-                    raise CombatRankError(str(exc)) from exc
-                s = view[engine]
-                suffix = "_mean" if engine == "stochastic" else ""
-                m = s["my_manpower_lost" + suffix] / (n_my * my_stats.manpower)
-                e = s["enemy_manpower_lost" + suffix] / (n_en * opp["stats"].manpower)
-                win = s["my_win_probability"] if engine == "stochastic" else float(s["my_win"])
+                win = exchange = 0.0
+                for n_my, weight in counts:
+                    try:
+                        _, _, view, _ = dm.matchup(sim, adapter, my_eval, opp["evaluation"], terrain, attacker, n_my,
+                                                   n_en, engine=engine, runs=runs, seed=seed)
+                    except dm.MatchupError as exc:
+                        raise CombatRankError(str(exc)) from exc
+                    s = view[engine]
+                    suffix = "_mean" if engine == "stochastic" else ""
+                    m = s["my_manpower_lost" + suffix] / (n_my * my_stats.manpower)
+                    e = s["enemy_manpower_lost" + suffix] / (n_en * opp["stats"].manpower)
+                    win += weight * (s["my_win_probability"] if engine == "stochastic" else float(s["my_win"]))
+                    exchange += weight * (e / (e + m) if e + m > 0 else 0.5)
                 cells.append({"opponent": opp["id"], "terrain": terrain,
                               "posture": "attack" if attacker == "mine" else "defence",
-                              "divisions": [n_my, n_en], "win_rate": win,
-                              "exchange": e / (e + m) if e + m > 0 else 0.5})
+                              "divisions": [round(shown, 4), n_en], "win_rate": win, "exchange": exchange})
     return cells
 
 

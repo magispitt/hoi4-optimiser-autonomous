@@ -4,7 +4,7 @@
   "branch": "autonomous-dev",
   "milestone": "v0.90",
   "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
-  "cursor": 173,
+  "cursor": 174,
   "queue_rules": {
     "one_task_per_scheduled_invocation": false,
     "max_task_commits_per_invocation": 3,
@@ -2573,7 +2573,7 @@
       "id": "M013",
       "track": "approximation (milestone A)",
       "title": "Light tank recommendation fix: the combat ranking disagrees with head-to-head at 1939.9.1",
-      "objective": "R007 records light-class FAIL for ROM, GER and ENG at 1939.9.1: the recommended light tank loses head-to-head (exchange 0.495) to the naive top soft_attack_per_ic design and is dominated by three candidates, while medium and heavy pass. Diagnose (ranking opponents, IC normalisation, reliability or speed effects not in the kernel) and fix the cause, or apply M012's ranking mode if it is the cause; re-record tank acceptance.",
+      "objective": "Diagnose the light tank FAIL, add the IC-rounding fix as an opt-in (--ic-exact) with a constructed-pair regression, and record its measured effect on the 1939.9.1 scenarios.",
       "required_semantics": [
         "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
         "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
@@ -2582,9 +2582,35 @@
         "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
         "If the cause is a mechanic the certified kernel does not model, record it as a limitation with the measured effect and leave the verdict FAIL."
       ],
-      "done_when": "Diagnosis, fix or recorded limitation, re-recorded tank acceptance, regressions (the diagnosed effect reproduced on a constructed pair) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one.",
+      "done_when": "Diagnosis, opt-in fix, committed measurement and regressions, approx-tools CI passing; queue cursor advances by exactly one.",
       "planner_inserted": "planner top-up 2026-12-08 (session_015GHZVwvPvo7N8LkhuWb8SD), ROADMAP.md 'Milestone-based development'; OWNER_DIRECTIVE_2026-12-07.md; directive priority 7 (tank usefulness acceptance failures); R007 findings",
-      "project": "O02"
+      "project": "O02",
+      "amended": {
+        "original": {
+          "objective": "R007 records light-class FAIL for ROM, GER and ENG at 1939.9.1: the recommended light tank loses head-to-head (exchange 0.495) to the naive top soft_attack_per_ic design and is dominated by three candidates, while medium and heavy pass. Diagnose (ranking opponents, IC normalisation, reliability or speed effects not in the kernel) and fix the cause, or apply M012's ranking mode if it is the cause; re-record tank acceptance.",
+          "done_when": "Diagnosis, fix or recorded limitation, re-recorded tank acceptance, regressions (the diagnosed effect reproduced on a constructed pair) committed with approx-tools CI passing (the suite runs in CI); queue cursor advances by exactly one."
+        },
+        "reason": "Diagnosed as IC normalisation (whole-division rounding and the one-division floor). Re-recording all six tank scenarios under the fix exceeds one worker invocation (about 20 minutes for the three 1939.9.1 scenarios alone on 2 cores), so the default switch, the floor and the re-record are M013b. Verdicts and record unchanged here.",
+        "date": "2026-12-13",
+        "by": "worker session_015GHZW25raFEKcL6TKger7m"
+      }
+    },
+    {
+      "id": "M013b",
+      "track": "approximation (milestone A)",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+        "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+        "If the cause is a mechanic the certified kernel does not model, record it as a limitation with the measured effect and leave the verdict FAIL."
+      ],
+      "project": "O02",
+      "title": "Tank equal-IC comparison: remove the one-division floor, make exact IC the default, re-record all six tank scenarios",
+      "objective": "A design dearer than the whole reference force fields one division and keeps the excess budget. Scale the enemy force (or otherwise equalise IC) so neither side is favoured, make exact IC the default of tank ranking and tank acceptance, and re-record all six scenarios. A light PASS that is SAME_TEMPLATE must be reported as passing by construction. Start from tools/approx/m013_ic_exact_measurement.json.",
+      "done_when": "Both IC effects handled or recorded, six tank scenarios re-recorded and passing --check in CI, regressions committed; queue cursor advances by exactly one. Split if it exceeds one invocation.",
+      "planner_inserted": "worker session_015GHZW25raFEKcL6TKger7m follow-up to M013"
     },
     {
       "id": "A031",
@@ -3566,6 +3592,13 @@
       "by": "planner session_015GHZW1n3WZEAy3vrqeTdeN",
       "authority": "AUTOMATION_PROVIDER.md planner top-up (owner decision 2026-11-29) and 'Owner directive 2026-12-11'",
       "summary": "Top-up (a2): 16 tasks (L01g, A036, S01a, L04a, A037, O02b, O02a, A038, L04b, L05b, A039, L06c, O01b, O04a, A040, F01a) inserted after O03a (tasks[192]), before the deferred/superseded block and the final refill task A013: 11 approximation-track tasks for L01, S01, L04, O02, L05, L06, O01, O04 and F01 and 5 exactness diagnostics. 20 active non-refill tasks remained from the cursor (11 deferred/superseded entries not counted). Nothing deleted, reordered or amended; no done condition changed; cursor unchanged at 173."
+    },
+    {
+      "date": "2026-12-13",
+      "by": "worker session_015GHZW25raFEKcL6TKger7m",
+      "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' (Worker: task amendment with recorded justification)",
+      "summary": "M013 amended: default switch, one-division floor and six-scenario re-record split into new task M013b inserted directly after it. Nothing deleted or weakened. Cursor 173 -> 174 (M013b).",
+      "unnamed_tasks_kept": []
     }
   ]
 }
