@@ -1,0 +1,67 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-13T23:11:06Z",
+ "run_finished_at": "2026-12-13T23:20:00Z",
+ "starting_commit": "d3ba30205d65e33bc8449aa0f706a5f4e9c83b71",
+ "precommit_head": "d3ba30205d65e33bc8449aa0f706a5f4e9c83b71",
+ "topic": "Planner option (b): FEATURE_TIMELINE.md updated (stale since 3a78779, cursor 156 -> 178), second edition by modular project with recorded readiness",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "FEATURE_TIMELINE.md",
+  "runs/20261213T232000Z_planner_feature_timeline_v2.json"
+ ],
+ "tests": [
+  {
+   "name": "starting-head CI",
+   "status": "PASS",
+   "environment": "GitHub Actions",
+   "details": "Exact SHA d3ba302: HOI4 repository validation run 49170538673 success; HOI4 approximation tools run 49170538631 success."
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "CONTROL_PLANE_OK"
+  },
+  {
+   "name": "timeline integrity (scripted)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "First-estimate cells of every pre-existing queue row and project row copied unchanged from d3ba302 (project rows marked 'first estimate set 2026-12-12'); actuals for the 22 tasks E001..R013 generated from exact-SHA workflow-run lookups (gh api actions/runs?head_sha=...), naming the first SHA with every triggered workflow successful for M013 (11cb2e5) and M013c (7f5028b); current estimates only for the 33 active queued tasks; DEFERRED/SUPERSEDED rows without estimates."
+  },
+  {
+   "name": "receipt JSON Schema validation against RUN_RECEIPT_SCHEMA.json",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "d3ba30205d65e33bc8449aa0f706a5f4e9c83b71",
+  "status": "PASS",
+  "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/49170538631",
+  "details": "Repository validation 49170538673 success; approximation tools 49170538631 success."
+ },
+ "evidence_used": [
+  "OWNER_DIRECTIVE_2026-12-11.md \u00a711, \u00a715; AUTOMATION_PROVIDER.md planner timeline rules and order of precedence",
+  "AUTONOMOUS_ATOMIC_QUEUE.json at d3ba302: cursor 178 (M017), 223 tasks, A013 last; no pending_owner_reprioritization or owner_reorder_request; 44 non-refill entries from the cursor to A013 (33 active, 8 DEFERRED, 3 SUPERSEDED)",
+  "HUMAN_ACTION_REQUEST.json: only HAR-2026-11-30-X014-LAND-GOLDENS, CLOSED_UNRECOVERABLE; cursor not blocked",
+  "PRODUCT_ROADMAP.json (edition 2026-12-11) status labels; tools/approx/readiness.json at d3ba302 (L01 laboratory READY; O01 optimizer and S04 integrated planner NOT_READY); PROJECT_STATE.json primary blocker unchanged",
+  "automation-telemetry START/END records 2026-12-12T07:15Z..2026-12-13T22:28Z (20 worker slots, all PROGRESS_COMMITTED)",
+  "git log autonomous-dev 0b0fbaa..d3ba302 and exact-SHA workflow runs for each commit",
+  "runs/20261213T205330Z_M017_economy_sensitivity_rom.json and runs/20261213T220800Z_ci_repair_readiness_m017.json (M017 part 1 status)",
+  "Issue #1 comments from owner account 96706608: newest is 7493968714 (2026-12-07); no comment newer than those already dispositioned by earlier planner runs"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Worker finishes M017 (cursor 178: GER/ENG parts, merge, CAP-004/CAP-005 note, advance cursor). Top-up not due until fewer than 24 non-refill tasks remain (33 active now; about 10 more tasks, ESTIMATE 2026-12-15). PROJECT_HEALTH_REPORT.md (edition 2026-12-07, more than three days old and not organised by modular project) is due at the next planner run with no queue action (option b2).",
+ "notes": "Precedence: no pending_owner_reprioritization (a0) or owner_reorder_request (a0b); tasks[178]=M017 not blocked (a1) and not a refill task (a). Alignment review (a3) of the next ten (M017, A032, M015, L02a, A033, L03a, L02b, A034, L03b, L06a): no change. M017 is in progress with a bounded finish (worker END session_015GHZW29GD4XGYDLwrw5Aa8: GER/ENG parts ran locally in about 9 minutes) and is economic sensitivity analysis the 2026-12-11 directive asks to preserve; it is not repeated screening (its GER/ENG logs show verdict changes, so results are still changing). M015 removes a known ship-designer defect (O04). L02a-b, L03a-b and L06a are the directive's immediate laboratory priorities, exposing certified simulators before rebuilding; A032-A034 are productive independent exactness diagnostics. No duplicates and no stalled optimization (M008m stays DEFERRED). Top-up (a2) not due: 33 active non-refill tasks from the cursor to A013. (b) applies: FEATURE_TIMELINE.md was last updated at 3a78779 (cursor 156); 22 tasks completed and two top-ups happened since. Changes: header; 'Modular projects' second edition with a readiness column from tools/approx/readiness.json (L01 laboratory READY recorded as an Actual at 5dd9e5d, the first project-level Actual; first-edition first estimates kept; first estimates set now for projects newly queued); throughput bullet (22 tasks + 3 CI repairs in 20 slots; central rate lowered to 9/day, range 13-6, because approximation-tools CI now takes 60-70 min); queue rows regenerated in queue order from E001 with actuals and estimates; Milestone A note; change-log entry. No milestone, v0.90 row or project status label changed. PRODUCT_ROADMAP.json not edited. Issue #1: no owner comment newer than 7493968714. capacity_stop_reason=planner_single_commit; substantive_stages=1; project_commits=1; ci_cycles=0.",
+ "automation_execution": {
+  "automation_id": "trig_01WSGzeErnP3qAhNzpWovbt7",
+  "run_id": "session_015GHZW2KpxEmK98DueB5VAX",
+  "scheduled_for": "2026-12-13T23:10:00Z",
+  "started_at": "2026-12-13T23:11:06Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-13/session_015GHZW2KpxEmK98DueB5VAX.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-13/session_015GHZW2KpxEmK98DueB5VAX.end.json"
+ }
+}
