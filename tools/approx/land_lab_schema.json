@@ -15,6 +15,10 @@
   "engine": {"unit": "object"}
  },
  "side": {
+  "cas": {
+   "unit": "object: close air support wing of this side",
+   "description": "planes (integer >= 1); exactly one of ground_attack (typed, 0-100) or design {rank, limit} (certified air designer, ranked by air_ground_attack; assume the air technologies in assume_technologies); mission_efficiency (0-1, default 1); night_fraction (0-1, default 0); hit_model certified_kernel (default) or no_hit_factor. Damage and air support come from the certified air CAS kernel; the other side's divisional air_attack reduces it"
+  },
   "tag": {"required": true, "unit": "country tag"},
   "assume_technologies": {"unit": "list of technology ids", "default": [], "description": "user assertion, added to the set at the date"},
   "groups": {"required": true, "unit": "list of division groups"},

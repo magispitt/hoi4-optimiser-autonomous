@@ -265,7 +265,7 @@
    "claim": "That cap is multiplied by a terrain share: plains/marsh 100%, hills 95%, forest/mountain 90%, jungle 75%, urban 50%.",
    "assumptions": "none stated",
    "classification": "PENDING",
-   "testable_with": "L01f: locate in common/terrain/00_terrain.txt"
+   "testable_with": "not covered by L01f; common/terrain/00_terrain.txt and the air CAS kernel"
   },
   {
    "id": "A03",
@@ -285,8 +285,8 @@
    "claim": "Damage per tick = planes x ground attack x 0.1 x 0.035 x mission efficiency x (1 - AA reduction); 100 CAS with 16 ground attack do about 17.64 strength and 35.28 organisation damage per day.",
    "assumptions": "100% efficiency, no AA, 2 day ticks and 1 night tick",
    "classification": "external_model",
-   "testable_with": "L01f reproduces both calculations",
-   "note": "The archived CAS model is reported to differ by x2.5 (extra 40% hit factor); this is in CAPTURE_BACKLOG.json and unresolved. The 0.1 factor was not located in the defines searched."
+   "testable_with": "tools.approx.cas_check",
+   "note": "L01f: the x2.5 is the certified kernel's 0.40 hit chance (1 - CHANCE_TO_AVOID_HIT_AT_NO_DEF); the page omits it. Whether the engine applies it to CAS is unresolved (CAPTURE_BACKLOG.json CAP-011). See tools/approx/cas_check_result.md."
   },
   {
    "id": "A05",
@@ -309,7 +309,8 @@
    "game_file_evidence": [
     "common/defines/00_defines.lua: AIR_SUPPORT_BASE 0.25 (base value)"
    ],
-   "note": "Only the 0.25 value is checked; dependence on plane numbers is engine code, PENDING in L01f."
+   "note": "Only the 0.25 value is checked; the certified kernel models it as linear in participating planes, which is its own assumption.",
+   "testable_with": "not covered by L01f; common/terrain/00_terrain.txt and the air CAS kernel"
   },
   {
    "id": "A07",
@@ -317,12 +318,12 @@
    "project": "L04",
    "claim": "Divisional AA reduces CAS damage: 15 air attack 16%, 25 31.25%, 32 42%, capped at 75% from about 55.77.",
    "assumptions": "none stated",
-   "classification": "unresolved_discrepancy",
+   "classification": "external_model",
    "game_file_evidence": [
-    "common/defines/00_defines.lua: ANTI_AIR_ATTACK_TO_DAMAGE_REDUCTION_FACTOR 2.5, ANTI_AIR_MAXIMUM_DAMAGE_REDUCTION_FACTOR 0.75"
+    "common/defines/00_defines.lua: ENEMY_AIR_SUPERIORITY_DEFENSE 0.75, _STEEPNESS 625, ANTI_AIR_ATTACK_TO_DAMAGE_REDUCTION_FACTOR 2.5, ANTI_AIR_MAXIMUM_DAMAGE_REDUCTION_FACTOR 0.75"
    ],
-   "testable_with": "L01f",
-   "note": "The cap agrees; the curve between is not stated in the files and factor 2.5 applied linearly does not give these figures."
+   "testable_with": "tools.approx.cas_check; land_lab cas block",
+   "note": "Corrected by L01f: the certified air CAS kernel's curve 2.5 x 0.75 x AA^1.5/(AA^1.5+625), capped at 0.75, gives 16%, 31.25%, 42% and about 75% at these values. How the engine combines the constants is the kernel's reading, not stated in the files."
   },
   {
    "id": "A08",
@@ -330,11 +331,12 @@
    "project": "L04",
    "claim": "Divisional AA has a 7% chance per tick to down at least one CAS plane.",
    "assumptions": "none stated",
-   "classification": "PENDING",
+   "classification": "external_model",
    "game_file_evidence": [
-    "common/defines/00_defines.lua: ANTI_AIR_PLANE_DAMAGE_CHANCE 0.1 (not obviously the same quantity)"
+    "common/defines/00_defines.lua: ANTI_AIR_TARGETTING_TO_CHANCE 0.07, ANTI_AIR_ATTACK_TO_AMOUNT 0.005 (land values)"
    ],
-   "testable_with": "L01f"
+   "testable_with": "tools.approx.cas_check",
+   "note": "Corrected by L01f: the 7% matches the define, and the kernel's provisional loss diagnostic gives the page's 1.31 planes per day at 25 air attack. The engine's random loss law is unverified."
   },
   {
    "id": "A09",

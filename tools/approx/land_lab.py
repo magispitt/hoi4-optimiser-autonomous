@@ -40,6 +40,7 @@ from pathlib import Path
 
 from tools.approx import division_eval as de
 from tools.approx import division_matchup as dm
+from tools.approx import land_cas
 from tools.approx.clausewitz import PINNED_ZIP, open_pinned
 from tools.approx.tech_index import CLASSIFICATION, tagged
 
@@ -53,11 +54,11 @@ SIZING_MODES = ("explicit", "equal_ic", "equal_manpower")
 TACTICS = ("disabled", "catalogue")
 MAX_DIVISIONS = 10_000  # simulator DivisionGroup bound
 NOT_SUPPORTED = {
-    "air_support": "air superiority / CAS is not exposed yet (queued task L01f)",
-    "enemy_air_defense_penalty": "air interaction is not exposed yet (queued task L01f)",
-    "cas_hp_damage_per_hour": "CAS is not exposed yet (queued task L01f)",
-    "cas_org_damage_per_hour": "CAS is not exposed yet (queued task L01f)",
-    "enemy_cas_damage_reduction": "divisional anti-air against CAS is not exposed yet (queued task L01f)",
+    "air_support": "derived from the side's cas block (planes and design or ground_attack); not typed in",
+    "enemy_air_defense_penalty": "air superiority combat against the land force is not exposed",
+    "cas_hp_damage_per_hour": "derived from the side's cas block (planes and design or ground_attack); not typed in",
+    "cas_org_damage_per_hour": "derived from the side's cas block (planes and design or ground_attack); not typed in",
+    "enemy_cas_damage_reduction": "derived from the side's cas block (planes and design or ground_attack); not typed in",
     "weather": "the certified simulator has no weather model",
     "doctrine": "doctrine stat bonuses are not modelled; give tactic unlocks as side doctrine_sources",
 }
@@ -68,6 +69,12 @@ OUTCOMES = {"Attacker wins": "attacker_victory", "Defender wins": "defender_vict
 TRAJECTORY_FIELDS = ("engaged", "reserves", "org", "hp", "org_damage_taken", "hp_damage_taken")
 LOSS_NOTE = ("division strength lost in the certified simulator x the template's equipment bill and unit IC (certified "
              "designer) x the simulator's combat loss factor, less post-combat recovery; means over runs")
+
+
+CAS_NOTE = ("certified air CAS kernel (packet SOURCE_INFERRED, validation pending) copied onto the battle by the "
+            "cas_land bridge; CAS is constant for the whole battle")
+CAS_UNRESOLVED = ("CAS aircraft losses, air superiority, interception, weather and sortie depletion are not "
+                  "simulated; the CAS hit chance is unverified (hit_model)")
 
 
 class LandLabError(dm.MatchupError):
@@ -132,6 +139,11 @@ def validate_scenario(sc):
             _int(engine[key], f"engine.{key}", low=0 if key == "seed" else 1)
     for side in SIDES:
         s = _section(sides[side], "side", f"sides.{side}")
+        if "cas" in s:
+            try:
+                land_cas.check_block(s["cas"], f"sides.{side}.cas")
+            except land_cas.CasError as exc:
+                raise LandLabError(str(exc)) from exc
         for key, value in (("dlc", sc.get("dlc", [])), ("assume_technologies", s.get("assume_technologies", [])),
                            ("doctrine_sources", s.get("doctrine_sources", []))):
             if not isinstance(value, list) or not all(isinstance(v, str) for v in value):
@@ -527,6 +539,7 @@ def build_report(zf, scenario, base_dir=HERE, combat=None, land=None, zip_path=N
             spec, stats = dm.adapt_side(adapter, sim, ev, label)
             groups.append({"label": label, "template_name": name, "stats": stats, "spec": spec, "designs": designs,
                            "quantity": g["quantity"], "unresolved": ev["unresolved"],
+                           "air_attack": float(ev["designer_raw"]["stat_result"]["stats"]["air_attack"]),
                            "equipment": ev["designer_raw"]["stat_result"]["equipment_requirements"]})
         groups_by_side[side] = groups
         side_out[side] = {"tag": tr["tag"], "technologies": tagged(len(techs), "APPROXIMATED",
@@ -558,6 +571,31 @@ def build_report(zf, scenario, base_dir=HERE, combat=None, land=None, zip_path=N
     else:
         kwargs["tactics"] = "disabled"
 
+    wings, cas_report = {}, {}
+    for side in SIDES:
+        if "cas" not in sc["sides"][side]:
+            continue
+        where = f"sides.{side}.cas"
+        try:
+            block = land_cas.check_block(sc["sides"][side]["cas"], where)
+            aircraft, source = land_cas.wing(zf, block, side_out[side]["tag"], date,
+                                             sc["sides"][side].get("assume_technologies", []), dlcs,
+                                             sc.get("start", "1936.1.1"), where)
+        except land_cas.CasError as exc:
+            raise LandLabError(str(exc)) from exc
+        wings[side] = (block, aircraft, source)
+
+    def apply_cas(battle):
+        for side, (block, aircraft, source) in wings.items():
+            target = groups_by_side["enemy" if side == "mine" else "mine"]
+            divisions = sum(g["quantity"] for g in target)
+            air_attack = sum(g["quantity"] * g["air_attack"] for g in target) / divisions
+            width = min(sum(g["quantity"] * g["stats"].width for g in target), sim.battle_width(battle))
+            result = land_cas.mission(aircraft, block, width, air_attack)
+            land_cas.apply(battle, result, "attacker" if side == attacker else "defender")
+            cas_report[side] = {"inputs": block, "wing": source, "target_divisional_air_attack": air_attack,
+                                "target_engaged_width": width, "kernel_result": result}
+
     def factory():
         def army(side):
             return sim.Army(name=side, modifiers=sim.SideModifiers(**sc["sides"][side].get("modifiers", {})),
@@ -565,6 +603,7 @@ def build_report(zf, scenario, base_dir=HERE, combat=None, land=None, zip_path=N
                                     for g in groups_by_side[side]])
         battle = sim.Battle(attacker=army(attacker), defender=army(defender), terrain=terrain, targeting="width",
                             **kwargs)
+        apply_cas(battle)
         try:
             battle.validate()
         except (ValueError, TypeError) as exc:
@@ -630,13 +669,23 @@ def build_report(zf, scenario, base_dir=HERE, combat=None, land=None, zip_path=N
                                 for name, (s, r) in histories.items()}, "APPROXIMATED",
                                "hourly records of one simulator run (stochastic: the first seed only, not a mean)"),
         "warnings": warnings,
+        **({"cas": tagged(cas_report, "APPROXIMATED", CAS_NOTE)} if cas_report else {}),
         "unresolved": [tagged(u, "UNRESOLVED") for u in (
-            "air support, CAS and divisional anti-air interaction are not applied (queued L01f)",
+            (CAS_UNRESOLVED if cas_report else "no CAS or air support applied (no side has a cas block)"),
             "weather and season, movement and map-dependent reinforcement are not modelled",
             "doctrine, idea, law, MIO and design-company stat bonuses are applied only if typed in as modifiers",
             "equipment capture, attrition and reliability losses are not modelled; losses are combat losses only",
             "Land division golden corpus unrecoverable: designer stats are not golden-verified")],
     }
+
+
+def cas_lines(rep):
+    return [f"  CAS ({side}): {c['inputs']['planes']} planes, ground attack {c['wing']['ground_attack']}, "
+            f"{c['inputs']['hit_model']}; org/strength damage per hour before anti-air "
+            f"{c['kernel_result']['pre_aa_org_damage_per_hour']:.3f}/"
+            f"{c['kernel_result']['pre_aa_str_damage_per_hour']:.3f}; divisional air attack "
+            f"{c['target_divisional_air_attack']:.1f} removes {c['kernel_result']['target_aa_damage_reduction']:.0%}"
+            for side, c in rep.get("cas", {}).get("value", {}).items()]
 
 
 def render_text(rep):
@@ -666,6 +715,7 @@ def render_text(rep):
     for engine, sides in rep["losses"]["value"].items():
         L.append(f"  {engine} losses, replacement IC: mine {sides['mine']['replacement_ic']:.1f} / enemy "
                  f"{sides['enemy']['replacement_ic']:.1f}")
+    L += cas_lines(rep)
     L += [f"  WARNING: {w}" for w in rep["warnings"]]
     L += [f"  [UNRESOLVED] {u['value']}" for u in rep["unresolved"]]
     return "\n".join(L)
@@ -712,6 +762,8 @@ def render_markdown(rep):
             L.append(f"| {engine} | {side} | {x['manpower']:.1f} | {x['replacement_ic']:.1f} |")
             detail += [f"| {engine} | {side} | {k} | {v['units']:.1f} | {v['replacement_ic']:.1f} |"
                        for k, v in x["equipment"].items()]
+    if "cas" in rep:
+        L += ["", "## Close air support", ""] + ["- " + line.strip() for line in cas_lines(rep)]
     L += detail + ["", "## Not modelled", ""] + [f"- {u['value']}" for u in rep["unresolved"]]
     L += [f"- WARNING: {w}" for w in rep["warnings"]]
     return "\n".join(L)

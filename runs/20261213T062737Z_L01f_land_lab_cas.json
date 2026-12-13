@@ -1,0 +1,78 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-13T06:05:38Z",
+ "run_finished_at": "2026-12-13T06:27:37Z",
+ "starting_commit": "89196559a2c8d4c1fc2c6f26422dab91b1a0a0f3",
+ "precommit_head": "f7491746620ea146e490c5ff0ace3a0d048b6e2c",
+ "topic": "L01f: CAS wing and divisional anti-air in the land lab; CAS x2.5 check",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "CAPTURE_BACKLOG.json",
+  "PRODUCT_ROADMAP.json",
+  "docs/land_lab_examples/README.md",
+  "docs/land_lab_examples/directive_1_equal_ic.md",
+  "docs/land_lab_examples/directive_2_terrain_and_role.md",
+  "docs/land_lab_examples/directive_3_extra_artillery.md",
+  "docs/land_lab_examples/directive_4_entrenchment.md",
+  "docs/land_lab_examples/directive_5_divisions_needed.md",
+  "docs/land_lab_examples/directive_6_tank_designs.md",
+  "evidence/external_claims/stratemgames.json",
+  "tools/approx/README.md",
+  "tools/approx/__main__.py",
+  "tools/approx/cas_check.py",
+  "tools/approx/cas_check_result.md",
+  "tools/approx/land_cas.py",
+  "tools/approx/land_lab.py",
+  "tools/approx/land_lab_schema.json",
+  "tools/approx/land_scenarios/cas_vs_divisional_aa_1940.json",
+  "tools/approx/project_readiness.py",
+  "tools/approx/tests/test_land_lab.py",
+  "tools/approx/tests/test_land_lab_batch.py",
+  "tools/approx/tests/test_land_lab_cas.py",
+  "runs/20261213T062737Z_L01f_land_lab_cas.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_land_lab_cas, test_land_lab, test_land_lab_batch, test_land_lab_directive_examples, test_land_lab_tank_designs, test_ci_workflow: 107 passed (before the tool registration and docs edits)",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_project_readiness, test_front_door, test_land_lab_cas, test_ci_workflow: 106 passed (after registration)",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_land_lab, test_land_lab_directive_examples, test_land_lab_tank_designs: 66 passed (after the docs edits)",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "python3 tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code cloud checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "f7491746620ea146e490c5ff0ace3a0d048b6e2c",
+  "status": "PASS",
+  "details": "HOI4 repository validation success; approximation tools path-filtered at that commit."
+ },
+ "evidence_used": [
+  "certified Air Combat Simulator v2.7 CAS kernel (air_cas.py, unmodified) and cas_land bridge (unmodified)",
+  "certified Land Designer and Land Combat Simulator (unmodified)",
+  "pinned 1.19.2 defines",
+  "StratemGames CAS article (retrieved 2026-12-13)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Confirm this commit's exact-SHA CI (repository validation and the full approximation-tools workflow), then tasks[173] (M013).",
+ "notes": "project: L04 (L01). user can now: give either side a CAS wing (typed ground attack or a generated CAS design) in a land_lab scenario and see outcome, duration and losses with the target's divisional anti-air applied, under two hit models. example command: python3 -m tools.approx.land_lab cas_vs_divisional_aa_1940 --format text; report: python3 -m tools.approx.cas_check (tools/approx/cas_check_result.md). result: the x2.5 factor is the certified kernel's 0.40 hit chance = 1 - CHANCE_TO_AVOID_HIT_AT_NO_DEF (defines line 921); whether the engine applies it to CAS stays UNRESOLVED (CAP-011 updated); certified mechanics unchanged. scenario 7 (GER 5 x 9/1 with 200 CAS vs FRA 4 x 9 infantry): no CAS time limit 336 h; certified kernel win in 151 h with FRA anti-air vs 146 h without; FRA manpower lost 4733 vs 5008. registry correction: claims A07 and A08 in the E002 register (this run) were wrong or incomplete and are corrected: the kernel's curve reproduces the page's anti-air percentages. behaviour changes: land_lab reports now carry 'no CAS or air support applied' instead of the queued-L01f line; typed air_support/cas modifiers are still rejected (two test messages updated to match). limitations: no air superiority, interception, aircraft depletion or weather; CAS constant for the whole battle; design generation is bounded and may pick a carrier airframe; one scenario. L04 laboratory readiness not assessed. flagship advisor and Milestone A unchanged. known failures: none known; full approximation suite not run locally."
+}

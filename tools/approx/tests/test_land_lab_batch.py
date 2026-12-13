@@ -115,7 +115,7 @@ def test_range_values_and_label_names():
 @pytest.mark.parametrize("change,needle", [
     (lambda b: b.update(morale=1), "unsupported key"),
     (lambda b: b.update(scenarios=["infantry_9_1_vs_10_0"]), "exactly one"),
-    (lambda b: b["grid"].update({"sides.enemy.modifiers.air_support": [1]}), "L01f"),
+    (lambda b: b["grid"].update({"sides.enemy.modifiers.air_support": [1]}), "cas block"),
     (lambda b: b["grid"].update({"sides.mine.groups.3.quantity": [1]}), "index"),
     (lambda b: b.update(sensitivity={"input": "battle.terrain", "values": ["plains", "hills"]}), "already a grid key"),
     (lambda b: b.update(sensitivity={"input": "battle.fort_level", "values": [1]}), "two different"),

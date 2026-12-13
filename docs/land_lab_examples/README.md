@@ -13,7 +13,7 @@ PLANNING_APPROXIMATION, not exactness evidence. Each report is the unedited outp
 | 4. More defender entrenchment | `directive_4_entrenchment` | ROM attacks SOV, entrenchment 0, 5, 10, 20 | The attack fails sooner and trades worse: 10/0 IC exchange 0.297, 0.258, 0.232, 0.184. |
 | 5. Attacking divisions needed against 6 defenders | `directive_5_divisions_needed` | GER attacks FRA (entrenchment 5, plains), 1, 3 or 5 attack directions, at least half the battles won | From 1 direction: not reached with up to 48. From 3: 7/2 needs 21, 9/1 needs 20, 10/0 not reached. From 5: 13, 13 and 16. |
 
-Question 7 (anti-air against CAS) is task L01f and is not answered here.
+Question 7 (anti-air against CAS): `tools/approx/cas_check_result.md` (L01f), from `tools/approx/land_scenarios/cas_vs_divisional_aa_1940.json`.
 
 ## Question 6: tank designs inside identical armoured divisions (`directive_6_tank_designs`)
 

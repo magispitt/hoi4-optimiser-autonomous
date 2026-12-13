@@ -18,7 +18,7 @@ PLANNING_APPROXIMATION: not exactness evidence.
 
 ## Not modelled
 
-- air support, CAS and divisional anti-air interaction are not applied (queued L01f)
+- no CAS or air support applied (no side has a cas block)
 - weather and season, movement and map-dependent reinforcement are not modelled
 - doctrine, idea, law, MIO and design-company stat bonuses are applied only if typed in as modifiers
 - equipment capture, attrition and reliability losses are not modelled; losses are combat losses only

@@ -181,7 +181,7 @@
         "the archived CAS model is correct",
         "a StratemGames worked example, which differs by x2.5 (an extra 40% hit factor), is correct"
       ],
-      "existing_evidence": "PRODUCT_ROADMAP.json L04: external finding, not yet verified against sources (task L01f checks it); certified mechanics are not changed to match an article.",
+      "existing_evidence": "L01f (tools/approx/cas_check_result.md): reproduced; the factor is exactly the kernel's 0.40 undefended hit chance, i.e. 1 - CHANCE_TO_AVOID_HIT_AT_NO_DEF (common/defines/00_defines.lua line 921, land-combat section), applied to air-to-ground attacks by analogy. The game files do not say whether the engine does so: UNRESOLVED. Certified mechanics are unchanged.",
       "proposed_procedure": "One static land battle with a known number of CAS of a known design and no enemy air or AA; fight the same battle without CAS.",
       "required_observations": "Battle and air-region screens showing CAS sorties and damage, organization and strength of the defender every few hours, both saves.",
       "expected_information_gain": "HIGH for combined-arms questions; L01f may settle part of it from sources first.",

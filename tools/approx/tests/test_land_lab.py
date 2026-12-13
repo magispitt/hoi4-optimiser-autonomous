@@ -121,7 +121,7 @@ def _cli(argv):
 
 def test_cli_rejects_unknown_modifier_and_illegal_template(tmp_path, base):
     for change, needle in (
-            (lambda s: s["sides"]["mine"].update(modifiers={"air_support": 0.1}), "L01f"),
+            (lambda s: s["sides"]["mine"].update(modifiers={"air_support": 0.1}), "cas block"),
             (lambda s: s["sides"]["mine"].update(modifiers={"morale": 1}), "unsupported key"),
             (lambda s: s["sides"]["mine"]["groups"][0].update(
                 template={"name": "bad", "line": {"light_armor": 30}}), "template")):
