@@ -1,0 +1,40 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-13T06:05:38Z",
+ "run_finished_at": "2026-12-13T06:09:36Z",
+ "starting_commit": "89196559a2c8d4c1fc2c6f26422dab91b1a0a0f3",
+ "precommit_head": "89196559a2c8d4c1fc2c6f26422dab91b1a0a0f3",
+ "topic": "E002: external claims register (StratemGames)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "evidence/external_claims/stratemgames.json",
+  "runs/20261213T060936Z_E002_external_claims_register.json"
+ ],
+ "tests": [
+  {
+   "name": "python3 tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout"
+  },
+  {
+   "name": "register structure assertions in the generating script (unique ids, source URL and retrieval date, classification, PENDING has a tool or note)",
+   "status": "PASS",
+   "environment": "local Claude Code cloud checkout"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "89196559a2c8d4c1fc2c6f26422dab91b1a0a0f3",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools success; this confirms the land_force_design acceptance jobs left pending by the M011c run."
+ },
+ "evidence_used": [
+  "nine StratemGames pages (URLs and retrieval dates in the register)",
+  "pinned game-files archive, read-only: defines, buildings, units, economic ideas"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[171] (A030).",
+ "notes": "project: L01 (links L02, L05, L06, L07, L08, L04, O01, O02, O05, O07, F01). user can now: look up 53 testable StratemGames claims, see which cited constants match the pinned game files (28), which differ or are internally inconsistent (7), and which tool could test the rest. example command: python3 -c \"import json;[print(c['id'],c['claim']) for c in json.load(open('evidence/external_claims/stratemgames.json'))['claims'] if c['classification']=='unresolved_discrepancy']\". findings: the published 36-width medium tank and SP artillery templates list 9 armoured battalions, but the page totals and width imply 8; tools/approx/community_templates.json stores 9 for community_tank_36w and community_tank_spart_36w (stored Milestone B comparators, not used by current benchmarks) and was not changed because this task is docs/data only, so Milestone B work must handle it before using them. limitations: claims are paraphrased from a summarising fetch tool; several pages are the tool's stored copies with earlier retrieval dates; only cited constants were checked, not engine formulas; not every StratemGames article was read (support tier list, meta offensive/defense, HQ and aircraft template pages omitted); no schema test added to CI. no mechanics change; flagship advisor and benchmark results unchanged. known failures: none new."
+}

@@ -1,0 +1,678 @@
+{
+ "schema": "external_claims/1",
+ "publisher": "StratemGames (unaffiliated community site)",
+ "classification": "PLANNING_APPROXIMATION",
+ "provenance": "EXTERNAL_UNVERIFIED",
+ "note": "Testable hypotheses, never authoritative mechanics or exactness evidence. Claims are paraphrased from a summarising fetch tool, not transcribed by hand; re-open the page before changing a model. 'agrees_with_game_files' covers only the constants cited in game_file_evidence, not how the engine combines them. Game files: pinned archive baseline/v089/project/HOI4 basic information.zip (read-only).",
+ "game_version_note": "game_version is null where the page states none. Displayed dates are day.month.year or month.day.year; ambiguous ones are kept as shown.",
+ "classes": {
+  "agrees_with_game_files": "Cited constants or counts match the pinned game files.",
+  "external_model": "Comparable only with an external mathematical model.",
+  "observed_gameplay": "Claimed gameplay observation; not reproduced.",
+  "community_advice": "Strategic advice or opinion.",
+  "unresolved_discrepancy": "Differs from the game files or is internally inconsistent; not resolved.",
+  "PENDING": "Not yet checkable from what was searched; see testable_with."
+ },
+ "projects_source": "PRODUCT_ROADMAP.json",
+ "sources": {
+  "infantry": {
+   "url": "https://stratemgames.space/en/hearts-of-iron-iv/clusters/everything-about-divisions/complete-division-guide/best-division-templates/best-infantry-template-2026",
+   "title": "Best Infantry Template 2026",
+   "page_updated_as_shown": "22.10.2026",
+   "game_version": null,
+   "retrieved": "2026-12-12 (stored copy served by the fetch tool)"
+  },
+  "tank": {
+   "url": "https://stratemgames.space/en/hearts-of-iron-iv/clusters/everything-about-divisions/complete-division-guide/best-division-templates/best-tank-division-template-2026",
+   "title": "Best Tank Division Template 2026",
+   "page_updated_as_shown": "15.10.2026",
+   "game_version": null,
+   "retrieved": "2026-12-11 (stored copy)"
+  },
+  "tiers": {
+   "url": "https://stratemgames.space/en/hearts-of-iron-iv/clusters/everything-about-divisions/complete-division-guide/division-stats-and-combat/division-stats-tier-list-by-importance",
+   "title": "Division stats tier list by importance",
+   "page_updated_as_shown": "03.12.2026",
+   "game_version": null,
+   "retrieved": "2026-12-13"
+  },
+  "armor": {
+   "url": "https://stratemgames.space/en/hearts-of-iron-iv/clusters/everything-about-divisions/complete-division-guide/division-stats-and-combat/division-armor",
+   "title": "Division armor",
+   "page_updated_as_shown": "27.07.2026",
+   "game_version": null,
+   "retrieved": "2026-12-13"
+  },
+  "cas": {
+   "url": "https://stratemgames.space/en/hearts-of-iron-iv/clusters/everything-about-air/complete-air-guide/air-basics/how-does-close-air-support-work",
+   "title": "How does close air support work",
+   "page_updated_as_shown": "03.12.2026",
+   "game_version": null,
+   "retrieved": "2026-12-13"
+  },
+  "aircombat": {
+   "url": "https://stratemgames.space/en/hearts-of-iron-iv/clusters/everything-about-air/complete-air-guide/air-basics/air-combat-mechanics",
+   "title": "Air combat mechanics",
+   "page_updated_as_shown": "04.12.2026",
+   "game_version": null,
+   "retrieved": "2026-12-13"
+  },
+  "industry": {
+   "url": "https://stratemgames.space/en/hearts-of-iron-iv/industry-guide",
+   "title": "Industry guide",
+   "page_updated_as_shown": null,
+   "game_version": "patch 1.19+, all DLC, single player",
+   "retrieved": "2026-12-08 (stored copy)"
+  },
+  "supply": {
+   "url": "https://stratemgames.space/en/hearts-of-iron-iv/supply-guide",
+   "title": "Supply guide",
+   "page_updated_as_shown": null,
+   "game_version": "1.19+, all DLC, single player",
+   "retrieved": "2026-11-25 (stored copy)"
+  },
+  "doctrine": {
+   "url": "https://stratemgames.space/en/hearts-of-iron-iv/meta-doctrines",
+   "title": "Meta doctrines",
+   "page_updated_as_shown": null,
+   "game_version": "1.19+ (tier list says 1.18+), all DLC, single player",
+   "retrieved": "2026-12-11 (stored copy)"
+  }
+ },
+ "claims": [
+  {
+   "id": "T01",
+   "source": "infantry",
+   "project": "O01",
+   "claim": "Width 10: 5 infantry + engineer company costs 5300 manpower, 510 infantry equipment, 30 support equipment, width 10.",
+   "assumptions": "page counts, support company costs included",
+   "classification": "agrees_with_game_files",
+   "game_file_evidence": [
+    "common/units/infantry.txt: infantry width 2, manpower 1000, 100 infantry_equipment",
+    "common/units/engineer.txt: manpower 300, 10 infantry_equipment, 30 support_equipment"
+   ]
+  },
+  {
+   "id": "T02",
+   "source": "infantry",
+   "project": "O01",
+   "claim": "Width 15: 6 infantry + 1 artillery, engineer and support artillery costs 7100 manpower, 610 infantry equipment, 30 support equipment, 36 towed artillery.",
+   "assumptions": "page counts",
+   "classification": "agrees_with_game_files",
+   "game_file_evidence": [
+    "infantry 6x(1000, 100 equipment, width 2)",
+    "common/units/artillery_brigade.txt: width 3, manpower 500, 24 artillery_equipment",
+    "common/units/artillery.txt: manpower 300, 12 artillery_equipment",
+    "common/units/engineer.txt: 300, 10+30"
+   ]
+  },
+  {
+   "id": "T03",
+   "source": "infantry",
+   "project": "O01",
+   "claim": "14 width is the best width for forests and plains; 10 width suits weak minors, 14 is a workhorse, 18 a mid major, 20 critical sectors, 25 mountains and marshes.",
+   "assumptions": "single player",
+   "classification": "community_advice",
+   "testable_with": "python3 -m tools.approx.division_matchup / land_lab scenario; community_templates.json; per terrain"
+  },
+  {
+   "id": "T04",
+   "source": "infantry",
+   "project": "L01",
+   "claim": "The width 10 and 20 SP anti-air variants (armoured) halve damage from enemy infantry that cannot pierce them.",
+   "assumptions": "enemy cannot pierce",
+   "classification": "PENDING",
+   "game_file_evidence": [
+    "mitigation factor 0.5 itself: see C02"
+   ],
+   "testable_with": "python3 -m tools.approx.division_matchup / land_lab scenario; community_templates.json",
+   "note": "The factor agrees with the defines; whether these templates keep armour above real enemy piercing is untested."
+  },
+  {
+   "id": "T05",
+   "source": "infantry",
+   "project": "O01",
+   "claim": "Majors should hold with width 18/20 and attack with 25/36; minors hold with 10/14 and attack with 15 (or 20).",
+   "assumptions": "industry permits",
+   "classification": "community_advice",
+   "testable_with": "land_force_design / force_for_date comparisons"
+  },
+  {
+   "id": "T06",
+   "source": "infantry",
+   "project": "L01",
+   "claim": "Remove support companies if division organisation falls below about 40-45.",
+   "assumptions": "none stated",
+   "classification": "community_advice",
+   "testable_with": "division_eval organisation, then land_lab"
+  },
+  {
+   "id": "K01",
+   "source": "tank",
+   "project": "O02",
+   "claim": "Width 10 (2 medium tank + 3 motorized) uses 100 medium tanks; width 20 (4 + 6) uses 200.",
+   "assumptions": "page counts",
+   "classification": "agrees_with_game_files",
+   "game_file_evidence": [
+    "common/units/medium_armor.txt: 50 medium_tank_chassis per battalion, width 2",
+    "common/units/infantry.txt: motorized width 2"
+   ]
+  },
+  {
+   "id": "K02",
+   "source": "tank",
+   "project": "O02",
+   "claim": "Width 36 tank template lists 9 medium tank + 10 motorized battalions with 400 medium tanks.",
+   "assumptions": "page counts",
+   "classification": "unresolved_discrepancy",
+   "game_file_evidence": [
+    "9+10 battalions x width 2 = 38, not 36",
+    "9 x 50 = 450 medium tanks, not 400",
+    "8 medium + 10 motorized gives width 36 and 400 tanks"
+   ],
+   "note": "The page totals imply 8 medium battalions (inference). community_templates.json community_tank_36w stores 9; it is used only as a stored Milestone B comparator and was not changed here."
+  },
+  {
+   "id": "K03",
+   "source": "tank",
+   "project": "O02",
+   "claim": "Width 36 SP artillery template lists 9 medium SP artillery + 10 motorized battalions with 320 SP artillery.",
+   "assumptions": "page counts",
+   "classification": "unresolved_discrepancy",
+   "game_file_evidence": [
+    "common/units/sp_artillery_brigade.txt: 40 medium_tank_artillery_chassis per battalion, width 2",
+    "9 gives 360 vehicles and width 38; 8 gives 320 and width 36"
+   ],
+   "note": "Same as K02; community_tank_spart_36w stores 9."
+  },
+  {
+   "id": "K04",
+   "source": "tank",
+   "project": "O02",
+   "claim": "Width 36 mixed template (4 medium tank, 4 medium SP artillery, 10 motorized) uses 200 medium tanks and 160 SP artillery.",
+   "assumptions": "page counts",
+   "classification": "agrees_with_game_files",
+   "game_file_evidence": [
+    "50 per medium tank battalion, 40 per SP artillery battalion; 18 battalions x 2 = 36"
+   ]
+  },
+  {
+   "id": "K05",
+   "source": "tank",
+   "project": "F01",
+   "claim": "Tank template choice by industry: width 10 for 10-30 military factories, 20 for 30-70, 36 for strong majors.",
+   "assumptions": "single player against AI",
+   "classification": "community_advice",
+   "testable_with": "force_for_date production check"
+  },
+  {
+   "id": "S01",
+   "source": "tiers",
+   "project": "L01",
+   "claim": "Core division stats are speed, organisation, supply use, soft attack, breakthrough, defense, equipment capture ratio and combat width; hard attack, air attack, armor, piercing, HP, initiative and manpower are situational.",
+   "assumptions": "author's opinion, no numbers",
+   "classification": "community_advice",
+   "testable_with": "land_lab_batch sensitivity (speed, supply use and capture are outside the battle kernel)"
+  },
+  {
+   "id": "C01",
+   "source": "armor",
+   "project": "L01",
+   "claim": "Damage share by piercing/armor ratio: >=1.00 100%, 0.75-0.99 80%, 0.50-0.74 65%, below 0.50 50%.",
+   "assumptions": "none stated",
+   "classification": "agrees_with_game_files",
+   "game_file_evidence": [
+    "common/defines/00_defines.lua: PIERCING_THRESHOLDS 1.00/0.75/0.50/0.00, PIERCING_THRESHOLD_DAMAGE_VALUES 1.00/0.80/0.65/0.50"
+   ],
+   "note": "Wording differs: the page calls this the damage taken by the armoured side; the define is the share dealt by the attacker's piercing."
+  },
+  {
+   "id": "C02",
+   "source": "armor",
+   "project": "L01",
+   "claim": "An armored division the enemy cannot pierce takes 50% less strength and organisation damage.",
+   "assumptions": "none stated",
+   "classification": "agrees_with_game_files",
+   "game_file_evidence": [
+    "common/defines/00_defines.lua: LAND_COMBAT_STR_ARMOR_DEFLECTION_FACTOR 0.5, LAND_COMBAT_ORG_ARMOR_DEFLECTION_FACTOR 0.5"
+   ],
+   "testable_with": "land_lab"
+  },
+  {
+   "id": "C03",
+   "source": "armor",
+   "project": "L01",
+   "claim": "In one German invasion of Poland, more tank armor cut manpower losses from about 3.5k to 1.5-2k.",
+   "assumptions": "armor values and settings not given; anecdote, not reproducible",
+   "classification": "observed_gameplay"
+  },
+  {
+   "id": "A01",
+   "source": "cas",
+   "project": "L04",
+   "claim": "At most 3 CAS/TAC per point of enemy combat width join a land battle.",
+   "assumptions": "none stated",
+   "classification": "agrees_with_game_files",
+   "game_file_evidence": [
+    "common/defines/00_defines.lua: LAND_AIR_COMBAT_MAX_PLANES_PER_ENEMY_WIDTH 3"
+   ],
+   "testable_with": "land_lab CAS inputs (L01f)"
+  },
+  {
+   "id": "A02",
+   "source": "cas",
+   "project": "L04",
+   "claim": "That cap is multiplied by a terrain share: plains/marsh 100%, hills 95%, forest/mountain 90%, jungle 75%, urban 50%.",
+   "assumptions": "none stated",
+   "classification": "PENDING",
+   "testable_with": "L01f: locate in common/terrain/00_terrain.txt"
+  },
+  {
+   "id": "A03",
+   "source": "cas",
+   "project": "L04",
+   "claim": "Air-to-ground dice average 1.5 (strength) and 3 (organisation) with damage factor 0.035 each, so organisation damage is twice strength damage.",
+   "assumptions": "none stated",
+   "classification": "agrees_with_game_files",
+   "game_file_evidence": [
+    "common/defines/00_defines.lua: LAND_AIR_COMBAT_STR_DICE_SIZE 2, ORG_DICE_SIZE 5, STR/ORG_DAMAGE_MODIFIER 0.035"
+   ]
+  },
+  {
+   "id": "A04",
+   "source": "cas",
+   "project": "L04",
+   "claim": "Damage per tick = planes x ground attack x 0.1 x 0.035 x mission efficiency x (1 - AA reduction); 100 CAS with 16 ground attack do about 17.64 strength and 35.28 organisation damage per day.",
+   "assumptions": "100% efficiency, no AA, 2 day ticks and 1 night tick",
+   "classification": "external_model",
+   "testable_with": "L01f reproduces both calculations",
+   "note": "The archived CAS model is reported to differ by x2.5 (extra 40% hit factor); this is in CAPTURE_BACKLOG.json and unresolved. The 0.1 factor was not located in the defines searched."
+  },
+  {
+   "id": "A05",
+   "source": "cas",
+   "project": "L04",
+   "claim": "CAS damage at night is multiplied by 0.1.",
+   "assumptions": "none stated",
+   "classification": "agrees_with_game_files",
+   "game_file_evidence": [
+    "common/defines/00_defines.lua: CAS_NIGHT_ATTACK_FACTOR 0.1"
+   ]
+  },
+  {
+   "id": "A06",
+   "source": "cas",
+   "project": "L04",
+   "claim": "The air support combat bonus is up to 25% and depends on plane numbers, not ground attack.",
+   "assumptions": "none stated",
+   "classification": "agrees_with_game_files",
+   "game_file_evidence": [
+    "common/defines/00_defines.lua: AIR_SUPPORT_BASE 0.25 (base value)"
+   ],
+   "note": "Only the 0.25 value is checked; dependence on plane numbers is engine code, PENDING in L01f."
+  },
+  {
+   "id": "A07",
+   "source": "cas",
+   "project": "L04",
+   "claim": "Divisional AA reduces CAS damage: 15 air attack 16%, 25 31.25%, 32 42%, capped at 75% from about 55.77.",
+   "assumptions": "none stated",
+   "classification": "unresolved_discrepancy",
+   "game_file_evidence": [
+    "common/defines/00_defines.lua: ANTI_AIR_ATTACK_TO_DAMAGE_REDUCTION_FACTOR 2.5, ANTI_AIR_MAXIMUM_DAMAGE_REDUCTION_FACTOR 0.75"
+   ],
+   "testable_with": "L01f",
+   "note": "The cap agrees; the curve between is not stated in the files and factor 2.5 applied linearly does not give these figures."
+  },
+  {
+   "id": "A08",
+   "source": "cas",
+   "project": "L04",
+   "claim": "Divisional AA has a 7% chance per tick to down at least one CAS plane.",
+   "assumptions": "none stated",
+   "classification": "PENDING",
+   "game_file_evidence": [
+    "common/defines/00_defines.lua: ANTI_AIR_PLANE_DAMAGE_CHANCE 0.1 (not obviously the same quantity)"
+   ],
+   "testable_with": "L01f"
+  },
+  {
+   "id": "A09",
+   "source": "cas",
+   "project": "L04",
+   "claim": "At most 10,000 wings can attack in one land battle.",
+   "assumptions": "none stated",
+   "classification": "agrees_with_game_files",
+   "game_file_evidence": [
+    "common/defines/00_defines.lua: COMBAT_MAX_WINGS_AT_GROUND_ATTACK 10000"
+   ]
+  },
+  {
+   "id": "R01",
+   "source": "aircombat",
+   "project": "L02",
+   "claim": "At most 3 planes engage one enemy plane.",
+   "assumptions": "none stated",
+   "classification": "agrees_with_game_files",
+   "game_file_evidence": [
+    "common/defines/00_defines.lua: COMBAT_MULTIPLANE_CAP 3.0"
+   ],
+   "testable_with": "air_matchup"
+  },
+  {
+   "id": "R02",
+   "source": "aircombat",
+   "project": "L02",
+   "claim": "Speed advantage raises damage (65% of the advantage plus 2.5% per 100 km/h, ratio capped at 3.5); better agility cuts damage taken by 45% of the excess (ratio capped at 4).",
+   "assumptions": "none stated",
+   "classification": "agrees_with_game_files",
+   "game_file_evidence": [
+    "common/defines/00_defines.lua: COMBAT_BETTER_SPEED_DAMAGE_INCREASE 0.65, TOP_SPEED_DAMAGE_BONUS_FACTOR 0.025, BIGGEST_SPEED_FACTOR_DIFF 3.5, COMBAT_BETTER_AGILITY_DAMAGE_REDUCTION 0.45, BIGGEST_AGILITY_FACTOR_DIFF 4.0"
+   ],
+   "testable_with": "air_matchup",
+   "note": "Constants only; how they combine is engine code."
+  },
+  {
+   "id": "R03",
+   "source": "aircombat",
+   "project": "L02",
+   "claim": "Interception damage is scaled by 0.3; disruption factor is 4 on land and 6 for carriers; escort factor 2; fighter air attack and agility add nothing to disruption.",
+   "assumptions": "none stated",
+   "classification": "agrees_with_game_files",
+   "game_file_evidence": [
+    "common/defines/00_defines.lua: INTERCEPTION_DAMAGE_SCALE 0.3, DISRUPTION_FACTOR 4.0, DISRUPTION_FACTOR_CARRIER 6.0, ESCORT_FACTOR 2.0, DISRUPTION_AGILITY_FACTOR 0.0, DISRUPTION_ATTACK_FACTOR 0.0"
+   ],
+   "testable_with": "air_matchup"
+  },
+  {
+   "id": "R04",
+   "source": "aircombat",
+   "project": "L02",
+   "claim": "Detection: 10% from control, up to 50% from radar, up to 80% from friendly planes (3,000 ceiling).",
+   "assumptions": "none stated",
+   "classification": "agrees_with_game_files",
+   "game_file_evidence": [
+    "common/defines/00_defines.lua: DETECT_CHANCE_FROM_OCCUPATION 0.10, _FROM_RADARS 0.5, _FROM_AIRCRAFTS 0.8, _EFFECTIVE_COUNT 3000"
+   ]
+  },
+  {
+   "id": "R05",
+   "source": "aircombat",
+   "project": "L02",
+   "claim": "Night reduces detection by 50%.",
+   "assumptions": "none stated",
+   "classification": "unresolved_discrepancy",
+   "game_file_evidence": [
+    "common/defines/00_defines.lua: DETECT_CHANCE_FROM_NIGHT -0.2"
+   ],
+   "note": "Static or weather modifiers not checked; they could account for the difference."
+  },
+  {
+   "id": "R06",
+   "source": "aircombat",
+   "project": "L02",
+   "claim": "30-day test with 1940 fighters: at 1:1 both lose 18.8; at 3:1 19.0 vs 32.5; at 6:1 19.3 vs 36.4.",
+   "assumptions": "author's single test; designs and settings incomplete",
+   "classification": "observed_gameplay",
+   "testable_with": "air_matchup with equivalent designs (qualitative comparison only)"
+  },
+  {
+   "id": "R07",
+   "source": "aircombat",
+   "project": "L02",
+   "claim": "Deployed wing stats cap at 100 (air attack, defense, agility) and 800 km/h; wing size cap 1,000.",
+   "assumptions": "none stated",
+   "classification": "agrees_with_game_files",
+   "game_file_evidence": [
+    "common/defines/00_defines.lua: AIR_WING_MAX_STATS_* 100/800, AIR_WING_MAX_SIZE 1000"
+   ]
+  },
+  {
+   "id": "I01",
+   "source": "industry",
+   "project": "L05",
+   "claim": "Construction costs: civilian factory 10,800, military factory 7,200, dockyard 6,400, synthetic refinery 14,500, infrastructure 6,000.",
+   "assumptions": "none stated",
+   "classification": "agrees_with_game_files",
+   "game_file_evidence": [
+    "common/buildings/00_buildings.txt: base_cost of industrial_complex, arms_factory, dockyard, synthetic_refinery, infrastructure"
+   ],
+   "testable_with": "construction_plan"
+  },
+  {
+   "id": "I02",
+   "source": "industry",
+   "project": "L05",
+   "claim": "A dam gives +15% construction speed, +10% resources and +15% building slots.",
+   "assumptions": "none stated",
+   "classification": "agrees_with_game_files",
+   "game_file_evidence": [
+    "common/buildings/00_buildings.txt: dam state_production_speed_buildings_factor 0.15, state_resources_factor 0.1, local_building_slots_factor 0.15"
+   ]
+  },
+  {
+   "id": "I03",
+   "source": "industry",
+   "project": "L05",
+   "claim": "Each infrastructure level gives +20% construction speed and +15-20% resource output.",
+   "assumptions": "none stated",
+   "classification": "PENDING",
+   "game_file_evidence": [
+    "common/defines/00_defines.lua: INFRASTRUCTURE_RESOURCE_BONUS 0.15, INFRA_MAX_CONSTRUCTION_COST_EFFECT 1"
+   ],
+   "testable_with": "construction_plan / construction_check",
+   "note": "Resource side agrees at 15% (not 20%); construction side needs the engine formula."
+  },
+  {
+   "id": "I04",
+   "source": "industry",
+   "project": "L08",
+   "claim": "Civilian Economy gives -30% construction speed.",
+   "assumptions": "none stated",
+   "classification": "agrees_with_game_files",
+   "game_file_evidence": [
+    "common/ideas/_economic.txt: civilian_economy production_speed_industrial_complex_factor -0.3 and arms_factory -0.3"
+   ],
+   "testable_with": "law_path",
+   "note": "Checked for civilian and military factory construction only."
+  },
+  {
+   "id": "I05",
+   "source": "industry",
+   "project": "L08",
+   "claim": "Use War Economy at 50% war support, otherwise Partial Mobilisation.",
+   "assumptions": "none stated",
+   "classification": "community_advice",
+   "game_file_evidence": [
+    "common/ideas/_economic.txt: war_economy available has_war_support > 0.5 plus government/country conditions; partial mobilisation > 0.25"
+   ],
+   "testable_with": "law_path"
+  },
+  {
+   "id": "I06",
+   "source": "industry",
+   "project": "O05",
+   "claim": "Build infrastructure first, then civilian factories until January 1938, then military factories (brief refinery or supply pause in early 1939).",
+   "assumptions": "Germany-style war horizon, single player",
+   "classification": "community_advice",
+   "testable_with": "construction_plan switch dates per war date (switch_optimiser)",
+   "note": "Directive: evaluate against country-specific war horizons, not one universal switch date."
+  },
+  {
+   "id": "I07",
+   "source": "industry",
+   "project": "O05",
+   "claim": "Following the guide Germany reaches 116 civilian / 160 military factories and 2,200 rifles per day on 1 September 1939, against 96 / 124 / 1,300 without it.",
+   "assumptions": "save and focus order not published",
+   "classification": "observed_gameplay",
+   "testable_with": "construction_plan + production_plan for GER (order-of-magnitude comparison only)"
+  },
+  {
+   "id": "I08",
+   "source": "industry",
+   "project": "L06",
+   "claim": "Leaving the fourth research slot empty for 30 days and then filling it saves 30 days.",
+   "assumptions": "none stated",
+   "classification": "PENDING",
+   "testable_with": "tech_schedule once research bonus-day accumulation is checked against the defines"
+  },
+  {
+   "id": "P01",
+   "source": "supply",
+   "project": "L07",
+   "claim": "Divisions carry 72 hours of supply.",
+   "assumptions": "none stated",
+   "classification": "agrees_with_game_files",
+   "game_file_evidence": [
+    "common/defines/00_defines.lua: SUPPLY_GRACE 72"
+   ],
+   "note": "The same page also says 3-4 days elsewhere."
+  },
+  {
+   "id": "P02",
+   "source": "supply",
+   "project": "L07",
+   "claim": "Out of supply costs up to 80% of organisation, up to 30% attrition and 30% of organisation recovery.",
+   "assumptions": "none stated",
+   "classification": "unresolved_discrepancy",
+   "game_file_evidence": [
+    "common/defines/00_defines.lua: SUPPLY_ORG_MAX_CAP 0.35, OUT_OF_SUPPLY_ATTRITION 0.20, OUT_OF_SUPPLY_MORALE -0.2"
+   ],
+   "note": "Other modifiers may stack; not checked."
+  },
+  {
+   "id": "P03",
+   "source": "supply",
+   "project": "L07",
+   "claim": "Out of supply costs 50% attack and defense.",
+   "assumptions": "none stated",
+   "classification": "unresolved_discrepancy",
+   "game_file_evidence": [
+    "common/defines/00_defines.lua: COMBAT_SUPPLY_LACK_ attacker attack -0.25 / defend -0.65, defender attack -0.35 / defend -0.15"
+   ],
+   "testable_with": "land_lab does not model supply (stated limitation)"
+  },
+  {
+   "id": "P04",
+   "source": "supply",
+   "project": "L07",
+   "claim": "Out-of-supply movement speed -80%.",
+   "assumptions": "none stated",
+   "classification": "agrees_with_game_files",
+   "game_file_evidence": [
+    "common/defines/00_defines.lua: OUT_OF_SUPPLY_SPEED -0.8"
+   ]
+  },
+  {
+   "id": "P05",
+   "source": "supply",
+   "project": "L07",
+   "claim": "Railway throughput is 10 plus 5 per railway level (35 at level 5).",
+   "assumptions": "none stated",
+   "classification": "agrees_with_game_files",
+   "game_file_evidence": [
+    "common/defines/00_defines.lua: RAILWAY_BASE_FLOW 10, RAILWAY_FLOW_PER_LEVEL 5"
+   ]
+  },
+  {
+   "id": "P06",
+   "source": "supply",
+   "project": "L07",
+   "claim": "Delivery from a hub falls 0.5 for the first province and 0.7 for each further one.",
+   "assumptions": "none stated",
+   "classification": "agrees_with_game_files",
+   "game_file_evidence": [
+    "common/defines/00_defines.lua: NODE_STARTING_PENALTY_PER_PROVINCE 0.50, NODE_ADDED_PENALTY_PER_PROVINCE 0.70"
+   ]
+  },
+  {
+   "id": "P07",
+   "source": "supply",
+   "project": "L07",
+   "claim": "Supply hub costs 20,000; naval base 5,000 then +1,000 per level.",
+   "assumptions": "none stated",
+   "classification": "agrees_with_game_files",
+   "game_file_evidence": [
+    "common/buildings/00_buildings.txt: supply_node base_cost 20000; naval_base 5000, per_level_extra_cost 1000"
+   ]
+  },
+  {
+   "id": "P08",
+   "source": "supply",
+   "project": "L07",
+   "claim": "Railway costs 170 construction per level.",
+   "assumptions": "none stated",
+   "classification": "unresolved_discrepancy",
+   "game_file_evidence": [
+    "common/buildings/00_buildings.txt: rail_way base_cost 170, per_level_extra_cost 130"
+   ],
+   "note": "170 is the base; the per-level extra is not mentioned on the page."
+  },
+  {
+   "id": "P09",
+   "source": "supply",
+   "project": "L07",
+   "claim": "Full hub motorisation needs 60 trucks, partial needs 30.",
+   "assumptions": "none stated",
+   "classification": "PENDING",
+   "game_file_evidence": [
+    "common/defines/00_defines.lua: SUPPLY_HUB_FULL_MOTORIZATION_TRUCK_COST 60"
+   ],
+   "note": "The 60 agrees; the partial level is not a define found."
+  },
+  {
+   "id": "P10",
+   "source": "supply",
+   "project": "L07",
+   "claim": "Battalion supply use: infantry 0.06, artillery 0.21, rocket artillery 0.22; light/medium/heavy/modern/amphibious tank 0.22/0.25/0.32/0.25/0.2; light/medium/heavy SP artillery 0.42/0.46/0.6.",
+   "assumptions": "none stated",
+   "classification": "agrees_with_game_files",
+   "game_file_evidence": [
+    "common/units/*.txt supply_consumption for each named sub-unit"
+   ]
+  },
+  {
+   "id": "M01",
+   "source": "doctrine",
+   "project": "L06",
+   "claim": "Unused doctrine mastery banks at 25% up to 200.",
+   "assumptions": "none stated",
+   "classification": "agrees_with_game_files",
+   "game_file_evidence": [
+    "common/defines/00_defines.lua: MASTERY_BANK_CONVERSION_RATE 0.25, MASTERY_BANK_MAX 200"
+   ]
+  },
+  {
+   "id": "M02",
+   "source": "doctrine",
+   "project": "L06",
+   "claim": "Training earns mastery at 10% of the combat rate.",
+   "assumptions": "none stated",
+   "classification": "agrees_with_game_files",
+   "game_file_evidence": [
+    "common/defines/00_defines.lua: TRAINING_MASTERY_GAIN_FACTOR 0.1"
+   ],
+   "note": "The page also says '10% slower' elsewhere, which would contradict the define."
+  },
+  {
+   "id": "M03",
+   "source": "doctrine",
+   "project": "L06",
+   "claim": "A military attache transfers 10% of the host's mastery; theater commanders add 1% of unit earnings per skill point; faction sharing gives 10 per month plus 2 per theater commander.",
+   "assumptions": "none stated",
+   "classification": "agrees_with_game_files",
+   "game_file_evidence": [
+    "common/defines/00_defines.lua: MILITARY_ATTACHE_MASTERY_TRANSFER_FACTOR 0.1, THEATER_COMMANDER_UNITS_MASTERY_GAIN_FACTOR_PER_SKILL 0.01, DOCTRINE_SHARING_BASE_MASTERY_GAIN_MONTHLY 10, _PER_COMMANDER 2"
+   ]
+  },
+  {
+   "id": "M04",
+   "source": "doctrine",
+   "project": "O07",
+   "claim": "A researched doctrine makes a division 2-3 times as effective; prioritise Infantry, then Operations, Artillery, Armor.",
+   "assumptions": "no method published",
+   "classification": "community_advice",
+   "testable_with": "land_lab with assumed doctrine techs where the simulator supports them"
+  }
+ ]
+}
