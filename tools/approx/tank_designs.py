@@ -400,8 +400,8 @@ def main(argv=None):
     from tools.approx import modifier_overlay as mo
     mo.add_argument(ap)
     ap.add_argument("--ic-exact", action="store_true",
-                    help="M013: combat ranking gives you exactly the opponent's equipment IC (mix of two division counts) "
-                         "instead of rounding your count down")
+                    help="M013/M013b: both sides of the combat ranking hold exactly the same equipment IC (mix of two "
+                         "division counts; the enemy is scaled up when one of your divisions costs more)")
     a = ap.parse_args(argv)
     from tools.approx.designer_bridge import DesignerBridgeError
     from tools.approx.tech_at_date import TechAtDateError, read_priority_file

@@ -1,0 +1,802 @@
+{
+ "classification": "PLANNING_APPROXIMATION",
+ "exactness_evidence": false,
+ "what": "M013b: tank acceptance scenarios with exact equipment IC in ranking and held-out fights and the enemy scaled up (no one-division floor); declared start. 4 of 6; ENG not run. Not the acceptance record.",
+ "how": "tools.approx.acceptance with ic_exact as the default of tank_combat.rank and division_combat.fight_cells; ROM 1936.6.1 and GER 1939.9.1 reused identical battle results from a local on-disk cache.",
+ "scenarios": {
+  "tank_designs:GER:1936.6.1": {
+   "verdict": "PASS",
+   "technologies": {
+    "count": 39,
+    "sha256": "d677a899b880c7ba5bdba0d0eccf6e82d66fc4abd34208ec95ae639e7e4f2e34",
+    "research_targets": [
+     "basic_heavy_tank_chassis",
+     "basic_light_tank_chassis",
+     "basic_medium_tank_chassis",
+     "improved_light_tank_chassis",
+     "improved_medium_tank_chassis"
+    ],
+    "research_targets_tag": "APPROXIMATED",
+    "start_declared_dlcs": [
+     "No Step Back"
+    ]
+   },
+   "opponents": [
+    "infantry_10",
+    "infantry_7_2",
+    "infantry_9_1"
+   ],
+   "opponents_by_role": {
+    "light": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ],
+    "medium": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ],
+    "heavy": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ],
+    "super_heavy": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ],
+    "modern": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ],
+    "land_cruiser": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ]
+   },
+   "roles": {
+    "light": {
+     "verdict": "PASS",
+     "recommended": "tank-13b5bcb2bf7c37b6",
+     "naive": "tank-13b5bcb2bf7c37b6",
+     "head_to_head": "SAME_TEMPLATE",
+     "head_to_head_result": null,
+     "non_domination": "PASS",
+     "dominated_by": [],
+     "recommended_holdout": {
+      "score": 0.35315226257193955,
+      "mean_win_rate": 0.14465183188811087,
+      "mean_exchange": 0.20850043068382865
+     },
+     "candidates": 12,
+     "stability": {
+      "status": "STABLE",
+      "first_top": "tank-13b5bcb2bf7c37b6",
+      "second_top": "tank-13b5bcb2bf7c37b6",
+      "candidates": 12,
+      "margin_of": {
+       "top": "tank-13b5bcb2bf7c37b6",
+       "over": "tank-b4852a6b9d8cfdba"
+      },
+      "margin": {
+       "battles": 12,
+       "margin": 0.008377199749779967,
+       "low": 0.002707887171918319,
+       "high": 0.015440030340836566,
+       "includes_zero": false,
+       "resamples": 1000,
+       "bootstrap_seed": 7,
+       "level": 0.95
+      },
+      "margin_separated": true,
+      "second_seed": 101,
+      "terrain_order": [
+       "forest",
+       "plains"
+      ],
+      "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
+      "tag": "APPROXIMATED"
+     }
+    },
+    "medium": {
+     "verdict": "PASS",
+     "recommended": "tank-2f8e1044b44f3227",
+     "naive": "tank-07469a5ec162828e",
+     "head_to_head": "PASS",
+     "head_to_head_result": {
+      "score": 0.529458991723362,
+      "mean_win_rate": 0.025,
+      "mean_exchange": 0.504458991723362
+     },
+     "non_domination": "PASS",
+     "dominated_by": [],
+     "recommended_holdout": {
+      "score": 0.3159977075680409,
+      "mean_win_rate": 0.12019162945443224,
+      "mean_exchange": 0.1958060781136087
+     },
+     "candidates": 12,
+     "stability": {
+      "status": "STABLE",
+      "first_top": "tank-2f8e1044b44f3227",
+      "second_top": "tank-2f8e1044b44f3227",
+      "candidates": 12,
+      "margin_of": {
+       "top": "tank-2f8e1044b44f3227",
+       "over": "tank-761b0f39c804aaed"
+      },
+      "margin": {
+       "battles": 12,
+       "margin": 0.004684953679655959,
+       "low": 0.0011313889278320919,
+       "high": 0.009072585080789479,
+       "includes_zero": false,
+       "resamples": 1000,
+       "bootstrap_seed": 7,
+       "level": 0.95
+      },
+      "margin_separated": true,
+      "second_seed": 101,
+      "terrain_order": [
+       "forest",
+       "plains"
+      ],
+      "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
+      "tag": "APPROXIMATED"
+     }
+    },
+    "heavy": {
+     "verdict": "PASS",
+     "recommended": "tank-1cf71c3aeda98094",
+     "naive": "tank-1cf71c3aeda98094",
+     "head_to_head": "SAME_TEMPLATE",
+     "head_to_head_result": null,
+     "non_domination": "PASS",
+     "dominated_by": [],
+     "recommended_holdout": {
+      "score": 0.16030632911490608,
+      "mean_win_rate": 0.020185449358059906,
+      "mean_exchange": 0.14012087975684617
+     },
+     "candidates": 12,
+     "stability": {
+      "status": "STABLE",
+      "first_top": "tank-1cf71c3aeda98094",
+      "second_top": "tank-1cf71c3aeda98094",
+      "candidates": 12,
+      "margin_of": {
+       "top": "tank-1cf71c3aeda98094",
+       "over": "tank-7a505ce015f1d4c2"
+      },
+      "margin": {
+       "battles": 12,
+       "margin": 0.0,
+       "low": 0.0,
+       "high": 0.0,
+       "includes_zero": true,
+       "resamples": 1000,
+       "bootstrap_seed": 7,
+       "level": 0.95
+      },
+      "margin_separated": false,
+      "second_seed": 101,
+      "terrain_order": [
+       "forest",
+       "plains"
+      ],
+      "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
+      "tag": "APPROXIMATED"
+     }
+    },
+    "super_heavy": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "modern": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "land_cruiser": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    }
+   }
+  },
+  "tank_designs:GER:1939.9.1": {
+   "verdict": "PASS",
+   "technologies": {
+    "count": 40,
+    "sha256": "f2e1b24ab373e3ff54e3567fe37773583d1790f41285ac9a560d8c6876ec75a3",
+    "research_targets": [
+     "basic_heavy_tank_chassis",
+     "basic_light_tank_chassis",
+     "basic_medium_tank_chassis",
+     "improved_light_tank_chassis",
+     "improved_medium_tank_chassis"
+    ],
+    "research_targets_tag": "APPROXIMATED",
+    "start_declared_dlcs": [
+     "No Step Back"
+    ]
+   },
+   "opponents": [
+    "infantry_10",
+    "infantry_7_2",
+    "infantry_9_1"
+   ],
+   "opponents_by_role": {
+    "light": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ],
+    "medium": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ],
+    "heavy": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ],
+    "super_heavy": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ],
+    "modern": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ],
+    "land_cruiser": [
+     "infantry_10",
+     "infantry_7_2",
+     "infantry_9_1"
+    ]
+   },
+   "roles": {
+    "light": {
+     "verdict": "PASS",
+     "recommended": "tank-13b5bcb2bf7c37b6",
+     "naive": "tank-13b5bcb2bf7c37b6",
+     "head_to_head": "SAME_TEMPLATE",
+     "head_to_head_result": null,
+     "non_domination": "PASS",
+     "dominated_by": [],
+     "recommended_holdout": {
+      "score": 0.35315226257193955,
+      "mean_win_rate": 0.14465183188811087,
+      "mean_exchange": 0.20850043068382865
+     },
+     "candidates": 12,
+     "stability": {
+      "status": "STABLE",
+      "first_top": "tank-13b5bcb2bf7c37b6",
+      "second_top": "tank-13b5bcb2bf7c37b6",
+      "candidates": 12,
+      "margin_of": {
+       "top": "tank-13b5bcb2bf7c37b6",
+       "over": "tank-b4852a6b9d8cfdba"
+      },
+      "margin": {
+       "battles": 12,
+       "margin": 0.008377199749779967,
+       "low": 0.002707887171918319,
+       "high": 0.015440030340836566,
+       "includes_zero": false,
+       "resamples": 1000,
+       "bootstrap_seed": 7,
+       "level": 0.95
+      },
+      "margin_separated": true,
+      "second_seed": 101,
+      "terrain_order": [
+       "forest",
+       "plains"
+      ],
+      "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
+      "tag": "APPROXIMATED"
+     }
+    },
+    "medium": {
+     "verdict": "PASS",
+     "recommended": "tank-2f8e1044b44f3227",
+     "naive": "tank-07469a5ec162828e",
+     "head_to_head": "PASS",
+     "head_to_head_result": {
+      "score": 0.529458991723362,
+      "mean_win_rate": 0.025,
+      "mean_exchange": 0.504458991723362
+     },
+     "non_domination": "PASS",
+     "dominated_by": [],
+     "recommended_holdout": {
+      "score": 0.3159977075680409,
+      "mean_win_rate": 0.12019162945443224,
+      "mean_exchange": 0.1958060781136087
+     },
+     "candidates": 12,
+     "stability": {
+      "status": "STABLE",
+      "first_top": "tank-2f8e1044b44f3227",
+      "second_top": "tank-2f8e1044b44f3227",
+      "candidates": 12,
+      "margin_of": {
+       "top": "tank-2f8e1044b44f3227",
+       "over": "tank-761b0f39c804aaed"
+      },
+      "margin": {
+       "battles": 12,
+       "margin": 0.004684953679655959,
+       "low": 0.0011313889278320919,
+       "high": 0.009072585080789479,
+       "includes_zero": false,
+       "resamples": 1000,
+       "bootstrap_seed": 7,
+       "level": 0.95
+      },
+      "margin_separated": true,
+      "second_seed": 101,
+      "terrain_order": [
+       "forest",
+       "plains"
+      ],
+      "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
+      "tag": "APPROXIMATED"
+     }
+    },
+    "heavy": {
+     "verdict": "PASS",
+     "recommended": "tank-1cf71c3aeda98094",
+     "naive": "tank-1cf71c3aeda98094",
+     "head_to_head": "SAME_TEMPLATE",
+     "head_to_head_result": null,
+     "non_domination": "PASS",
+     "dominated_by": [],
+     "recommended_holdout": {
+      "score": 0.16030632911490608,
+      "mean_win_rate": 0.020185449358059906,
+      "mean_exchange": 0.14012087975684617
+     },
+     "candidates": 12,
+     "stability": {
+      "status": "STABLE",
+      "first_top": "tank-1cf71c3aeda98094",
+      "second_top": "tank-1cf71c3aeda98094",
+      "candidates": 12,
+      "margin_of": {
+       "top": "tank-1cf71c3aeda98094",
+       "over": "tank-7a505ce015f1d4c2"
+      },
+      "margin": {
+       "battles": 12,
+       "margin": 0.0,
+       "low": 0.0,
+       "high": 0.0,
+       "includes_zero": true,
+       "resamples": 1000,
+       "bootstrap_seed": 7,
+       "level": 0.95
+      },
+      "margin_separated": false,
+      "second_seed": 101,
+      "terrain_order": [
+       "forest",
+       "plains"
+      ],
+      "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
+      "tag": "APPROXIMATED"
+     }
+    },
+    "super_heavy": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "modern": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "land_cruiser": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    }
+   }
+  },
+  "tank_designs:ROM:1936.6.1": {
+   "verdict": "FAIL",
+   "technologies": {
+    "count": 16,
+    "sha256": "c17dea3dcf2df8b3a89a1818077427ef8c579100417085433f722716bd373bc7",
+    "research_targets": [
+     "basic_heavy_tank_chassis",
+     "basic_light_tank_chassis",
+     "basic_medium_tank_chassis",
+     "improved_light_tank_chassis",
+     "improved_medium_tank_chassis"
+    ],
+    "research_targets_tag": "APPROXIMATED",
+    "start_declared_dlcs": [
+     "No Step Back"
+    ]
+   },
+   "opponents": [
+    "infantry_10",
+    "infantry_9_1"
+   ],
+   "opponents_by_role": {
+    "light": [
+     "infantry_10",
+     "infantry_9_1"
+    ],
+    "medium": [
+     "infantry_10",
+     "infantry_9_1"
+    ],
+    "heavy": [
+     "infantry_10",
+     "infantry_9_1"
+    ],
+    "super_heavy": [
+     "infantry_10",
+     "infantry_9_1"
+    ],
+    "modern": [
+     "infantry_10",
+     "infantry_9_1"
+    ],
+    "land_cruiser": [
+     "infantry_10",
+     "infantry_9_1"
+    ]
+   },
+   "roles": {
+    "light": {
+     "verdict": "PASS",
+     "recommended": "tank-13b5bcb2bf7c37b6",
+     "naive": "tank-13b5bcb2bf7c37b6",
+     "head_to_head": "SAME_TEMPLATE",
+     "head_to_head_result": null,
+     "non_domination": "PASS",
+     "dominated_by": [],
+     "recommended_holdout": {
+      "score": 0.3099124866087857,
+      "mean_win_rate": 0.11486735822177672,
+      "mean_exchange": 0.19504512838700896
+     },
+     "candidates": 12,
+     "stability": {
+      "status": "STABLE",
+      "first_top": "tank-13b5bcb2bf7c37b6",
+      "second_top": "tank-13b5bcb2bf7c37b6",
+      "candidates": 12,
+      "margin_of": {
+       "top": "tank-13b5bcb2bf7c37b6",
+       "over": "tank-b4852a6b9d8cfdba"
+      },
+      "margin": {
+       "battles": 8,
+       "margin": 0.009828332002482999,
+       "low": 0.0021035421773452304,
+       "high": 0.02021228438426554,
+       "includes_zero": false,
+       "resamples": 1000,
+       "bootstrap_seed": 7,
+       "level": 0.95
+      },
+      "margin_separated": true,
+      "second_seed": 101,
+      "terrain_order": [
+       "forest",
+       "plains"
+      ],
+      "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
+      "tag": "APPROXIMATED"
+     }
+    },
+    "medium": {
+     "verdict": "FAIL",
+     "recommended": "tank-833bb4daf9546c6d",
+     "naive": "tank-07469a5ec162828e",
+     "head_to_head": "FAIL",
+     "head_to_head_result": {
+      "score": 0.548269884561536,
+      "mean_win_rate": 0.05426923076923078,
+      "mean_exchange": 0.49400065379230523
+     },
+     "non_domination": "PASS",
+     "dominated_by": [],
+     "recommended_holdout": {
+      "score": 0.278459587270233,
+      "mean_win_rate": 0.09586338198178428,
+      "mean_exchange": 0.18259620528844872
+     },
+     "candidates": 12,
+     "stability": {
+      "status": "STABLE",
+      "first_top": "tank-833bb4daf9546c6d",
+      "second_top": "tank-833bb4daf9546c6d",
+      "candidates": 12,
+      "margin_of": {
+       "top": "tank-833bb4daf9546c6d",
+       "over": "tank-2f8e1044b44f3227"
+      },
+      "margin": {
+       "battles": 8,
+       "margin": 0.005314471825937998,
+       "low": -0.033480837636657206,
+       "high": 0.051845108475779195,
+       "includes_zero": true,
+       "resamples": 1000,
+       "bootstrap_seed": 7,
+       "level": 0.95
+      },
+      "margin_separated": false,
+      "second_seed": 101,
+      "terrain_order": [
+       "forest",
+       "plains"
+      ],
+      "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
+      "tag": "APPROXIMATED"
+     }
+    },
+    "heavy": {
+     "verdict": "PASS",
+     "recommended": "tank-7a505ce015f1d4c2",
+     "naive": "tank-7a505ce015f1d4c2",
+     "head_to_head": "SAME_TEMPLATE",
+     "head_to_head_result": null,
+     "non_domination": "PASS",
+     "dominated_by": [],
+     "recommended_holdout": {
+      "score": 0.17237202494495196,
+      "mean_win_rate": 0.030278174037089857,
+      "mean_exchange": 0.1420938509078621
+     },
+     "candidates": 12,
+     "stability": {
+      "status": "STABLE",
+      "first_top": "tank-7a505ce015f1d4c2",
+      "second_top": "tank-7a505ce015f1d4c2",
+      "candidates": 12,
+      "margin_of": {
+       "top": "tank-7a505ce015f1d4c2",
+       "over": "tank-39da606bb2832d62"
+      },
+      "margin": {
+       "battles": 8,
+       "margin": 0.005118100256395588,
+       "low": -0.00027842073368220357,
+       "high": 0.013952244030819029,
+       "includes_zero": true,
+       "resamples": 1000,
+       "bootstrap_seed": 7,
+       "level": 0.95
+      },
+      "margin_separated": false,
+      "second_seed": 101,
+      "terrain_order": [
+       "forest",
+       "plains"
+      ],
+      "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
+      "tag": "APPROXIMATED"
+     }
+    },
+    "super_heavy": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "modern": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "land_cruiser": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    }
+   }
+  },
+  "tank_designs:ROM:1939.9.1": {
+   "verdict": "FAIL",
+   "technologies": {
+    "count": 19,
+    "sha256": "3b355f64efc6dd428eda8f3ae26d09c738dcabba7e37bac3c40208e741515a81",
+    "research_targets": [
+     "basic_heavy_tank_chassis",
+     "basic_light_tank_chassis",
+     "basic_medium_tank_chassis",
+     "improved_light_tank_chassis",
+     "improved_medium_tank_chassis"
+    ],
+    "research_targets_tag": "APPROXIMATED",
+    "start_declared_dlcs": [
+     "No Step Back"
+    ]
+   },
+   "opponents": [
+    "infantry_10",
+    "infantry_9_1"
+   ],
+   "opponents_by_role": {
+    "light": [
+     "infantry_10",
+     "infantry_9_1"
+    ],
+    "medium": [
+     "infantry_10",
+     "infantry_9_1"
+    ],
+    "heavy": [
+     "infantry_10",
+     "infantry_9_1"
+    ],
+    "super_heavy": [
+     "infantry_10",
+     "infantry_9_1"
+    ],
+    "modern": [
+     "infantry_10",
+     "infantry_9_1"
+    ],
+    "land_cruiser": [
+     "infantry_10",
+     "infantry_9_1"
+    ]
+   },
+   "roles": {
+    "light": {
+     "verdict": "PASS",
+     "recommended": "tank-13b5bcb2bf7c37b6",
+     "naive": "tank-13b5bcb2bf7c37b6",
+     "head_to_head": "SAME_TEMPLATE",
+     "head_to_head_result": null,
+     "non_domination": "PASS",
+     "dominated_by": [],
+     "recommended_holdout": {
+      "score": 0.3099124866087857,
+      "mean_win_rate": 0.11486735822177672,
+      "mean_exchange": 0.19504512838700896
+     },
+     "candidates": 12,
+     "stability": {
+      "status": "STABLE",
+      "first_top": "tank-13b5bcb2bf7c37b6",
+      "second_top": "tank-13b5bcb2bf7c37b6",
+      "candidates": 12,
+      "margin_of": {
+       "top": "tank-13b5bcb2bf7c37b6",
+       "over": "tank-b4852a6b9d8cfdba"
+      },
+      "margin": {
+       "battles": 8,
+       "margin": 0.009828332002482999,
+       "low": 0.0021035421773452304,
+       "high": 0.02021228438426554,
+       "includes_zero": false,
+       "resamples": 1000,
+       "bootstrap_seed": 7,
+       "level": 0.95
+      },
+      "margin_separated": true,
+      "second_seed": 101,
+      "terrain_order": [
+       "forest",
+       "plains"
+      ],
+      "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
+      "tag": "APPROXIMATED"
+     }
+    },
+    "medium": {
+     "verdict": "FAIL",
+     "recommended": "tank-833bb4daf9546c6d",
+     "naive": "tank-07469a5ec162828e",
+     "head_to_head": "FAIL",
+     "head_to_head_result": {
+      "score": 0.548269884561536,
+      "mean_win_rate": 0.05426923076923078,
+      "mean_exchange": 0.49400065379230523
+     },
+     "non_domination": "PASS",
+     "dominated_by": [],
+     "recommended_holdout": {
+      "score": 0.278459587270233,
+      "mean_win_rate": 0.09586338198178428,
+      "mean_exchange": 0.18259620528844872
+     },
+     "candidates": 12,
+     "stability": {
+      "status": "STABLE",
+      "first_top": "tank-833bb4daf9546c6d",
+      "second_top": "tank-833bb4daf9546c6d",
+      "candidates": 12,
+      "margin_of": {
+       "top": "tank-833bb4daf9546c6d",
+       "over": "tank-2f8e1044b44f3227"
+      },
+      "margin": {
+       "battles": 8,
+       "margin": 0.005314471825937998,
+       "low": -0.033480837636657206,
+       "high": 0.051845108475779195,
+       "includes_zero": true,
+       "resamples": 1000,
+       "bootstrap_seed": 7,
+       "level": 0.95
+      },
+      "margin_separated": false,
+      "second_seed": 101,
+      "terrain_order": [
+       "forest",
+       "plains"
+      ],
+      "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
+      "tag": "APPROXIMATED"
+     }
+    },
+    "heavy": {
+     "verdict": "PASS",
+     "recommended": "tank-1cf71c3aeda98094",
+     "naive": "tank-1cf71c3aeda98094",
+     "head_to_head": "SAME_TEMPLATE",
+     "head_to_head_result": null,
+     "non_domination": "PASS",
+     "dominated_by": [],
+     "recommended_holdout": {
+      "score": 0.17237202494495196,
+      "mean_win_rate": 0.030278174037089857,
+      "mean_exchange": 0.1420938509078621
+     },
+     "candidates": 12,
+     "stability": {
+      "status": "STABLE",
+      "first_top": "tank-1cf71c3aeda98094",
+      "second_top": "tank-1cf71c3aeda98094",
+      "candidates": 12,
+      "margin_of": {
+       "top": "tank-1cf71c3aeda98094",
+       "over": "tank-7a505ce015f1d4c2"
+      },
+      "margin": {
+       "battles": 8,
+       "margin": 0.0,
+       "low": 0.0,
+       "high": 0.0,
+       "includes_zero": true,
+       "resamples": 1000,
+       "bootstrap_seed": 7,
+       "level": 0.95
+      },
+      "margin_separated": false,
+      "second_seed": 101,
+      "terrain_order": [
+       "forest",
+       "plains"
+      ],
+      "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
+      "tag": "APPROXIMATED"
+     }
+    },
+    "super_heavy": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "modern": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    },
+    "land_cruiser": {
+     "verdict": "NO_CANDIDATE",
+     "reason": "no tank design could be fought in the reference armoured division at this date (no substitute is used)"
+    }
+   }
+  }
+ }
+}

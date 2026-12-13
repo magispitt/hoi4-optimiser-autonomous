@@ -1,8 +1,9 @@
-"""Regressions for M013: tank fights compare at exactly equal equipment IC (PLANNING_APPROXIMATION)."""
+"""Regressions for M013/M013b: tank fights compare at exactly equal equipment IC (PLANNING_APPROXIMATION)."""
 import copy
 
 import pytest
 
+from tools.approx import acceptance as ac
 from tools.approx import division_combat as dc
 from tools.approx import tank_combat as tc
 from tools.approx import tank_designs as td
@@ -34,19 +35,29 @@ def test_counts_weight_the_two_neighbouring_counts_to_exactly_equal_ic(pair):
     rounded, n_en = dc.equal_ic_counts(ref.sim, "plains", my_ic, en_ic, opp["stats"].width)
     counts, exact, n_en_exact = dc.ic_exact_counts(ref.sim, "plains", my_ic, en_ic, opp["stats"].width)
     assert n_en_exact == n_en and rounded * my_ic < n_en * en_ic  # the diagnosed shortfall
-    assert [n for n, _ in counts] == [rounded, rounded + 1]
-    assert sum(w for _, w in counts) == pytest.approx(1.0)
-    assert sum(n * w for n, w in counts) * my_ic == pytest.approx(n_en * en_ic)
+    assert [(n, e) for n, e, _ in counts] == [(rounded, n_en), (rounded + 1, n_en)]
+    assert sum(w for _, _, w in counts) == pytest.approx(1.0)
+    assert sum(n * w for n, _, w in counts) * my_ic == pytest.approx(n_en * en_ic)
     assert exact == pytest.approx(n_en * en_ic / my_ic)
 
 
-def test_whole_count_and_below_one_division_need_no_mix(pair):
+def test_whole_counts_need_no_mix(pair):
+    ref, mine, opp = pair
+    counts, exact, n_en = dc.ic_exact_counts(ref.sim, "plains", 100.0, 100.0, opp["stats"].width)
+    assert counts == [(n_en, n_en, 1.0)] and exact == n_en
+
+
+def test_a_division_dearer_than_the_whole_enemy_force_scales_the_enemy_up(pair):
+    """M013b: the old one-division floor kept the excess budget, favouring expensive designs."""
     ref, mine, opp = pair
     width = opp["stats"].width
-    counts, exact, n_en = dc.ic_exact_counts(ref.sim, "plains", 100.0, 100.0, width)
-    assert counts == [(n_en, 1.0)] and exact == n_en
-    counts, exact, _ = dc.ic_exact_counts(ref.sim, "plains", 1e9, 1.0, width)
-    assert counts == [(1, 1.0)] and exact == 1.0
+    _, n_ref = dc.equal_ic_counts(ref.sim, "plains", 1.0, 1.0, width)
+    my_ic, en_ic = 100.0 * (n_ref + 0.25), 100.0
+    counts, n_my, n_en = dc.ic_exact_counts(ref.sim, "plains", my_ic, en_ic, width)
+    assert n_my == 1.0 and n_en == pytest.approx(n_ref + 0.25)
+    assert [(a, b) for a, b, _ in counts] == [(1, n_ref), (1, n_ref + 1)]
+    assert [w for _, _, w in counts] == pytest.approx([0.75, 0.25])
+    assert n_my * my_ic == pytest.approx(n_en * en_ic)
 
 
 def test_ic_exact_fight_is_the_weighted_mix_and_removes_the_rounding_penalty(pair):
@@ -75,16 +86,28 @@ def test_tank_ranking_states_and_uses_the_exact_ic_comparison():
     for row in rep["designs"]:
         for cell in row["combat"]["cells"]:
             my_ic, n_my, n_en = row["division"]["equipment_ic"], *cell["divisions"]
-            # one division is the floor when yours costs more than the whole enemy force
-            assert n_my == pytest.approx(max(1.0, n_en * _opponent_ic(rep, cell["opponent"]) / my_ic), abs=1e-3)
+            # equal IC in every cell, including when one division costs more than the reference enemy force
+            assert n_my >= 1.0
+            assert n_my * my_ic == pytest.approx(n_en * _opponent_ic(rep, cell["opponent"]), rel=1e-3)
 
 
 def test_default_ranking_still_rounds_down_so_committed_records_are_unchanged():
+    """M013c switches the default together with the re-recorded tank scenarios."""
     with open_pinned(None) as zf:
         rep = td.build_report(zf, "ROM", "1936.6.1", role="medium", limit=20, assume=ASSUME, top=1,
                               combat_options={"max_candidates": 1, "runs": 1, "seed": 1, "terrains": TERRAINS})
     assert "rounded down" in rep["combat"]["value"]["equal_ic"]
     assert all(c["divisions"][0] == int(c["divisions"][0]) for c in rep["designs"][0]["combat"]["cells"])
+
+
+def test_same_template_pass_is_reported_as_passing_by_construction():
+    scores = {"a": {"mean_win_rate": 0.0, "mean_exchange": 0.5}}
+    role = ac.judge_role("a", "a", None, scores)
+    assert role["verdict"] == "PASS" and role["head_to_head"] == "SAME_TEMPLATE"
+    res = {"verdict": "PASS", "opponents": ["x"], "technologies": {"count": 0, "sha256": "0" * 64,
+                                                                    "research_targets": []},
+           "roles": {"light": role}}
+    assert "passes by construction" in ac.describe(f"{ac.TANK_TOOL}:ROM:1939.9.1", res)
 
 
 def _opponent_ic(rep, name):

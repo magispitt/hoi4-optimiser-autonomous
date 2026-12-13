@@ -295,17 +295,24 @@ def equal_ic_counts(sim, terrain, my_ic, enemy_ic, enemy_width):
 
 
 def ic_exact_counts(sim, terrain, my_ic, enemy_ic, enemy_width):
-    """M013: the whole division counts around the exactly equal-IC count -> ([(n_my, weight)], n_my_exact, n_en).
+    """M013/M013b: whole division counts around exactly equal equipment IC -> ([(n_my, n_en, weight)], n_my, n_en).
 
     ``equal_ic_counts`` rounds your count down, so your side fields up to one division less IC than the enemy's, by an
     amount that depends on the unit price (two designs of different price are compared at different budgets). Here the
-    two neighbouring counts are weighted so the weighted IC equals the enemy's. Below one division, one is fielded."""
+    two neighbouring counts are weighted so the weighted IC equals the enemy's. When your one division costs more than
+    the whole reference enemy force, you field one and the enemy force is scaled up to that budget instead (M013b), by
+    the same weighting of its two neighbouring whole counts; the returned ``n_my``/``n_en`` are the exact (possibly
+    fractional) counts, so ``n_my * my_ic == n_en * enemy_ic`` always."""
     _, n_en = equal_ic_counts(sim, terrain, my_ic, enemy_ic, enemy_width)
-    exact = max(1.0, n_en * enemy_ic / my_ic)
-    low = int(math.floor(exact + 1e-9))
-    part = exact - low
-    counts = [(low, 1.0)] if part <= 1e-9 else [(low, 1.0 - part), (low + 1, part)]
-    return counts, exact, n_en
+    exact = n_en * enemy_ic / my_ic
+    scale_enemy = exact < 1.0
+    target = my_ic / enemy_ic if scale_enemy else exact
+    low = int(math.floor(target + 1e-9))
+    part = target - low
+    mix = [(low, 1.0)] if part <= 1e-9 else [(low, 1.0 - part), (low + 1, part)]
+    if scale_enemy:
+        return [(1, n, w) for n, w in mix], 1.0, target
+    return [(n, n_en, w) for n, w in mix], exact, n_en
 
 
 def fight_cells(sim, adapter, mine, opponents, terrains, runs, seed, engine="stochastic", ic_exact=False):
@@ -321,13 +328,13 @@ def fight_cells(sim, adapter, mine, opponents, terrains, runs, seed, engine="sto
         en_ic = opp["evaluation"]["stats"]["value"][IC_STAT]
         for terrain in terrains:
             if ic_exact:
-                counts, shown, n_en = ic_exact_counts(sim, terrain, my_ic, en_ic, opp["stats"].width)
+                counts, shown, shown_en = ic_exact_counts(sim, terrain, my_ic, en_ic, opp["stats"].width)
             else:
-                shown, n_en = equal_ic_counts(sim, terrain, my_ic, en_ic, opp["stats"].width)
-                counts = [(shown, 1.0)]
+                shown, shown_en = equal_ic_counts(sim, terrain, my_ic, en_ic, opp["stats"].width)
+                counts = [(shown, shown_en, 1.0)]
             for attacker in dm.SIDES:
                 win = exchange = 0.0
-                for n_my, weight in counts:
+                for n_my, n_en, weight in counts:
                     try:
                         _, _, view, _ = dm.matchup(sim, adapter, my_eval, opp["evaluation"], terrain, attacker, n_my,
                                                    n_en, engine=engine, runs=runs, seed=seed)
@@ -341,7 +348,7 @@ def fight_cells(sim, adapter, mine, opponents, terrains, runs, seed, engine="sto
                     exchange += weight * (e / (e + m) if e + m > 0 else 0.5)
                 cells.append({"opponent": opp["id"], "terrain": terrain,
                               "posture": "attack" if attacker == "mine" else "defence",
-                              "divisions": [round(shown, 4), n_en], "win_rate": win, "exchange": exchange})
+                              "divisions": [round(shown, 4), round(shown_en, 4)], "win_rate": win, "exchange": exchange})
     return cells
 
 

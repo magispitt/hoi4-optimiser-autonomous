@@ -1,0 +1,34 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-13T12:05:34Z",
+ "run_finished_at": "2026-12-13T12:47:00Z",
+ "starting_commit": "11cb2e5ab0ae4f6d6048779eb1a7d6dbad0d3acb",
+ "precommit_head": "11cb2e5ab0ae4f6d6048779eb1a7d6dbad0d3acb",
+ "topic": "M013b: exact-IC tank comparison scales the enemy instead of keeping a one-division floor; SAME_TEMPLATE reported as passing by construction; default switch split to M013c; queue cursor 174 -> 175",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "tools/approx/README.md",
+  "tools/approx/acceptance.py",
+  "tools/approx/division_combat.py",
+  "tools/approx/tank_combat.py",
+  "tools/approx/tank_designs.py",
+  "tools/approx/m013b_tank_exact_ic_records.json",
+  "tools/approx/tests/test_tank_ic_normalisation.py",
+  "runs/20261213T124700Z_M013b_tank_equal_ic_floor.json"
+ ],
+ "tests": [
+  {"name": "pytest tools/approx/tests/test_tank_ic_normalisation.py (7 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "pytest test_front_door.py test_project_readiness.py test_ci_workflow.py (97 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "tank acceptance at exact IC: ROM and GER, 1936.6.1 and 1939.9.1 (verdicts in m013b_tank_exact_ic_records.json; a measurement, not the record)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "tank acceptance at exact IC: ENG, both dates (stopped for time)", "status": "NOT_RUN", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "test_acceptance.py, test_tank_designs.py, full approximation-tools workflow", "status": "NOT_RUN", "environment": "local Claude Code checkout (Python 3.13)"}
+ ],
+ "ci_observation": {"checked_head": "11cb2e5ab0ae4f6d6048779eb1a7d6dbad0d3acb", "status": "PASS", "details": "HOI4 repository validation and HOI4 approximation tools completed success."},
+ "evidence_used": ["pinned game files read-only via tank_designs and tech_at_date", "tools/approx/acceptance_results.json tank records"],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then M013c (default switch and six re-records).",
+ "notes": "Project O02 (Tank Optimizer). What the user can now do: tank_designs --ic-exact compares designs at truly equal equipment IC, including designs dearer than the whole reference force (the enemy is scaled up; before, the tank side kept the excess budget). Example: python -m tools.approx.tank_designs --tag ROM --date 1939.9.1 --role light --ic-exact --research-targets basic_light_tank_chassis improved_light_tank_chassis --format text (command not executed this run). Measured (ROM, GER; both dates): GER scenarios FAIL -> PASS, but light and heavy are SAME_TEMPLATE (by construction) and only medium is a real test (exchange 0.504); ROM stays FAIL, with medium now failing (exchange 0.494) and light passing by construction. Trial of the default switch: the test ranking's top design becomes a cheaper one that still out-trades the single-stat top (exchange 0.636, win rate 0.191 against 0.000) but scores 0.83, below the 1.0 pinned in test_tank_combat; ranking against infantry does not pick the best tank-against-tank design. No default, acceptance record, verdict or certified artifact changed; tank_designs stays NOT READY. No test weakened; the --ic-exact regressions were rewritten for the new enemy-scaling counts. Flagship advisor and other projects unaffected until M013c. Known failures: the six recorded tank FAILs."
+}

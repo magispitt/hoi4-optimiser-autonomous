@@ -147,8 +147,9 @@ def rank(rows, technologies, opponents, opponent_info, *, dlcs=(), stat_context=
             **({"terrain_weights": terrain_weights} if terrain_weights else {}),
             "equal_ic": f"enemy: {dc.DEPTH} x divisions filling the terrain base width; you: "
                         + ("exactly the same total equipment IC, as the weighted mix of the two neighbouring whole "
-                           "division counts (M013 --ic-exact; at least 1 division, even when that exceeds the enemy's "
-                           "total)" if ic_exact else "same total equipment IC, rounded down (at least 1)"),
+                           "division counts (M013); when one of your divisions costs more than that whole enemy force, "
+                           "you field 1 and the enemy force is scaled up to your IC (M013b)" if ic_exact
+                           else "same total equipment IC, rounded down (at least 1)"),
             "not_modelled": list(dc.NOT_MODELLED) + ["tank reliability losses, fuel use and designer resource costs",
                                                      "other armoured template compositions or support companies"]}
     return out, tagged(info, "APPROXIMATED", "simulated by the certified Land Combat Simulator on an APPROXIMATED "

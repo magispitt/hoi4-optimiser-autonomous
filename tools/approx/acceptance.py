@@ -604,8 +604,10 @@ def describe(key, res):
             shown = " " + " ".join(f"{k}={v:.3f}" if v is not None else f"{k}=None" for k, v in head.items())
         else:
             shown = f" exchange={head['mean_exchange']:.3f} win={head['mean_win_rate']:.3f}" if head else ""
+        note = (" (head-to-head passes by construction: the recommendation is the naive design, so nothing shows it "
+                "is better)" if r["head_to_head"] == "SAME_TEMPLATE" else "")
         lines.append(f"  {role}: {r['verdict']} recommended={r['recommended']} naive={r['naive']} "
-                     f"head_to_head={r['head_to_head']}{shown} non_domination={r['non_domination']} "
+                     f"head_to_head={r['head_to_head']}{note}{shown} non_domination={r['non_domination']} "
                      f"dominated_by={r['dominated_by']} of {r['candidates']} candidates")
         if "stability" in r:
             lines.append(f"    {rs.describe(r['stability'])}")

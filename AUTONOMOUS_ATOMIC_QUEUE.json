@@ -4,7 +4,7 @@
   "branch": "autonomous-dev",
   "milestone": "v0.90",
   "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
-  "cursor": 174,
+  "cursor": 175,
   "queue_rules": {
     "one_task_per_scheduled_invocation": false,
     "max_task_commits_per_invocation": 3,
@@ -2607,10 +2607,37 @@
         "If the cause is a mechanic the certified kernel does not model, record it as a limitation with the measured effect and leave the verdict FAIL."
       ],
       "project": "O02",
-      "title": "Tank equal-IC comparison: remove the one-division floor, make exact IC the default, re-record all six tank scenarios",
-      "objective": "A design dearer than the whole reference force fields one division and keeps the excess budget. Scale the enemy force (or otherwise equalise IC) so neither side is favoured, make exact IC the default of tank ranking and tank acceptance, and re-record all six scenarios. A light PASS that is SAME_TEMPLATE must be reported as passing by construction. Start from tools/approx/m013_ic_exact_measurement.json.",
-      "done_when": "Both IC effects handled or recorded, six tank scenarios re-recorded and passing --check in CI, regressions committed; queue cursor advances by exactly one. Split if it exceeds one invocation.",
-      "planner_inserted": "worker session_015GHZW25raFEKcL6TKger7m follow-up to M013"
+      "title": "Tank equal-IC comparison: remove the one-division floor, report by-construction passes",
+      "objective": "A design dearer than the whole reference force fields one division and keeps the excess budget. Scale the enemy force so neither side is favoured in the exact-IC comparison, and report a SAME_TEMPLATE head-to-head as passing by construction. The default switch and the six re-records are M013c.",
+      "done_when": "Floor removed in the exact-IC comparison, by-construction note, partial exact-IC records and regressions committed; queue cursor advances by exactly one.",
+      "planner_inserted": "worker session_015GHZW25raFEKcL6TKger7m follow-up to M013",
+      "amended": {
+        "date": "2026-12-13",
+        "by": "worker session_015GHZVyPy9eZDfAc6N9hy32",
+        "reason": "Re-recording six scenarios at exact IC did not fit one invocation (11-24 minutes each on 2 CPUs); the default switch must land together with the re-recorded record, so both move to M013c.",
+        "original": {
+          "title": "Tank equal-IC comparison: remove the one-division floor, make exact IC the default, re-record all six tank scenarios",
+          "objective": "A design dearer than the whole reference force fields one division and keeps the excess budget. Scale the enemy force (or otherwise equalise IC) so neither side is favoured, make exact IC the default of tank ranking and tank acceptance, and re-record all six scenarios. A light PASS that is SAME_TEMPLATE must be reported as passing by construction. Start from tools/approx/m013_ic_exact_measurement.json.",
+          "done_when": "Both IC effects handled or recorded, six tank scenarios re-recorded and passing --check in CI, regressions committed; queue cursor advances by exactly one. Split if it exceeds one invocation."
+        }
+      }
+    },
+    {
+      "id": "M013c",
+      "track": "approximation (milestone A)",
+      "required_semantics": [
+        "Output labelled PLANNING_APPROXIMATION; every value tagged SOURCE_DERIVED, APPROXIMATED (simplification named) or UNRESOLVED per ROADMAP.md 'Usefulness-first approximation track'.",
+        "Read the pinned game files read-only from baseline/v089/project/HOI4 basic information.zip; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never cite as exactness evidence.",
+        "Country-general: no country-specific hard-coding; no gameplay captures.",
+        "No acceptance threshold, seed, bound or scenario is weakened or dropped to make a verdict pass; failures are recorded and shown as NOT READY, never hidden. Seeds, opponents and bounds are printed with every verdict.",
+        "A regression that pins a known defective recommendation is updated when the defect is fixed, and the receipt says so; certified artifacts and historical evidence are never changed.",
+        "If the cause is a mechanic the certified kernel does not model, record it as a limitation with the measured effect and leave the verdict FAIL."
+      ],
+      "project": "O02",
+      "title": "Tank ranking and tank acceptance default to exact equipment IC; re-record all six tank scenarios",
+      "objective": "Make exact IC the default of tank_combat.rank (tank_designs, armour tank choice) and of the tank acceptance held-out fights, with --ic-rounded keeping the previous comparison, and re-record all six scenarios. m013b_tank_exact_ic_records.json holds ROM and GER results (both dates): GER light/medium/heavy PASS (light and heavy SAME_TEMPLATE), ROM medium PASS -> FAIL, ROM light FAIL -> PASS by construction; ENG is not run. Measured: the default switch changes the test ranking's top design to a cheaper one that still out-trades the single-stat top (exchange 0.636) but scores 0.83, below the 1.0 pinned by test_tank_combat (R003 head-to-head); update that pin honestly (keep the original check on the rounded comparison) and record the limitation. Run the armour, land_force_design, force_for_date and land_lab tank tests, which use the same ranking default.",
+      "done_when": "Default switched, six tank scenarios re-recorded and passing --check in CI, affected regressions updated and listed; queue cursor advances by exactly one. Split if it exceeds one invocation.",
+      "planner_inserted": "worker session_015GHZVyPy9eZDfAc6N9hy32 split of M013b"
     },
     {
       "id": "A031",
@@ -3599,6 +3626,12 @@
       "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' (Worker: task amendment with recorded justification)",
       "summary": "M013 amended: default switch, one-division floor and six-scenario re-record split into new task M013b inserted directly after it. Nothing deleted or weakened. Cursor 173 -> 174 (M013b).",
       "unnamed_tasks_kept": []
+    },
+    {
+      "date": "2026-12-13",
+      "by": "worker session_015GHZVyPy9eZDfAc6N9hy32",
+      "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' (Worker: task amendment with recorded justification)",
+      "summary": "M013b amended: default switch and six-scenario re-record split into new task M013c inserted directly after it. Nothing deleted or weakened. Cursor 174 -> 175 (M013c)."
     }
   ]
 }
