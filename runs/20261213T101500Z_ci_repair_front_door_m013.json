@@ -1,0 +1,39 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-13T10:05:34Z",
+ "run_finished_at": "2026-12-13T10:06:52Z",
+ "starting_commit": "1c02f4ece1711ecc28a3c7e6d8f1858e7c497b57",
+ "precommit_head": "1c02f4ece1711ecc28a3c7e6d8f1858e7c497b57",
+ "topic": "CI repair: register m013_ic_exact_measurement in the front door and project readiness map; queue cursor unchanged at 174 (M013b)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/approx/__main__.py",
+  "tools/approx/project_readiness.py",
+  "runs/20261213T101500Z_ci_repair_front_door_m013.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest tools/approx/tests/test_front_door.py tools/approx/tests/test_project_readiness.py (83 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "full approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "1c02f4ece1711ecc28a3c7e6d8f1858e7c497b57",
+  "status": "FAIL",
+  "details": "HOI4 approximation tools 49088635599 failure (shard 15: test_front_door::test_tool_list_equals_modules_with_a_command_line); repository validation 49088635611 success."
+ },
+ "evidence_used": [
+  "shard 15 job log of run 49088635599"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then M013b.",
+ "notes": "Project O02 (infrastructure repair). M013 added a command-line measurement module without listing it in the front door, so approx-tools CI failed on the exact starting HEAD. It is now reachable as python -m tools.approx m013_ic_exact_measurement --out PATH (writes only PATH) and appears in python -m tools.approx list under O02 optimizer. No mechanics, verdicts or acceptance records changed; tank_designs stays NOT READY. No test was changed. Flagship advisor unaffected."
+}
