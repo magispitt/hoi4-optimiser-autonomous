@@ -1,5 +1,6 @@
-"""Regressions for M013/M013b: tank fights compare at exactly equal equipment IC (PLANNING_APPROXIMATION)."""
+"""Regressions for M013/M013b/M013c: tank fights compare at exactly equal equipment IC (PLANNING_APPROXIMATION)."""
 import copy
+import json
 
 import pytest
 
@@ -91,11 +92,21 @@ def test_tank_ranking_states_and_uses_the_exact_ic_comparison():
             assert n_my * my_ic == pytest.approx(n_en * _opponent_ic(rep, cell["opponent"]), rel=1e-3)
 
 
-def test_default_ranking_still_rounds_down_so_committed_records_are_unchanged():
-    """M013c switches the default together with the re-recorded tank scenarios."""
+@pytest.mark.parametrize("flags, expected", [((), "exactly the same total"), (("--ic-exact",), "exactly the same total"),
+                                             (("--ic-rounded",), "rounded down")])
+def test_cli_compares_at_exact_ic_by_default_and_ic_rounded_keeps_the_previous_comparison(flags, expected, capsys):
+    """M013c: the default switch and the option that keeps the previous comparison."""
+    assert td.main(["--tag", "ROM", "--date", "1936.6.1", "--role", "medium", "--limit", "20", "--top", "1",
+                    "--combat-candidates", "1", "--combat-runs", "1", "--terrain", *TERRAINS,
+                    "--assume-technologies", *ASSUME, *flags]) == 0
+    assert expected in json.loads(capsys.readouterr().out)["combat"]["value"]["equal_ic"]
+
+
+def test_rounded_ranking_uses_whole_division_counts():
     with open_pinned(None) as zf:
         rep = td.build_report(zf, "ROM", "1936.6.1", role="medium", limit=20, assume=ASSUME, top=1,
-                              combat_options={"max_candidates": 1, "runs": 1, "seed": 1, "terrains": TERRAINS})
+                              combat_options={"max_candidates": 1, "runs": 1, "seed": 1, "terrains": TERRAINS,
+                                              "ic_exact": False})
     assert "rounded down" in rep["combat"]["value"]["equal_ic"]
     assert all(c["divisions"][0] == int(c["divisions"][0]) for c in rep["designs"][0]["combat"]["cells"])
 

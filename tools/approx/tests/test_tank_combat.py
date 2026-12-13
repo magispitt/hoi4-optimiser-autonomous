@@ -63,19 +63,47 @@ def test_combat_ranking_is_deterministic(combat):
         [(r["design_id"], r["combat"]) for r in combat["designs"]]
 
 
-def test_combat_top_tank_wins_the_division_matchup_against_the_single_stat_top(land, combat, single):
-    best, naive = combat["designs"][0], single["designs"][0]
+@pytest.fixture(scope="module")
+def rounded():
+    """The comparison before M013c: your division count rounded down."""
+    return _build(top=3, combat_options={**OPTS, "ic_exact": False})
+
+
+def _head_to_head(land, report, single, ic_exact):
+    """-> (recommended against naive, naive against recommended) summaries on held-out runs."""
+    best, naive = report["designs"][0], single["designs"][0]
     assert best["design_id"] != naive["design_id"]
-    ref = tc.Reference(combat["technologies"]["value"] + ASSUME, td.DEFAULT_DLCS, "date", land)
+    ref = tc.Reference(report["technologies"]["value"] + ASSUME, td.DEFAULT_DLCS, "date", land)
     mine, theirs = ref.division(best)[1], ref.division(naive)[1]
 
     def fight(a, b):
         return dc.summarise(dc.fight_cells(ref.sim, ref.adapter, a, [{"id": "o", "evaluation": b[0], "stats": b[1]}],
-                                           ("plains", "forest"), 20, 1))
+                                           ("plains", "forest"), 20, 1, ic_exact=ic_exact))
 
-    forward, mirrored = fight(mine, theirs), fight(theirs, mine)
+    return fight(mine, theirs), fight(theirs, mine)
+
+
+def test_combat_top_tank_wins_the_division_matchup_against_the_single_stat_top(land, rounded, single):
+    """The R003 check, unchanged, on the rounded comparison it was written for."""
+    assert "rounded down" in rounded["combat"]["value"]["equal_ic"]
+    forward, mirrored = _head_to_head(land, rounded, single, ic_exact=False)
     assert forward["mean_exchange"] > 0.5 and forward["score"] > 1.0
     assert forward["mean_win_rate"] > mirrored["mean_win_rate"] and mirrored["score"] < 1.0
+
+
+def test_default_recommendation_out_trades_the_single_stat_top_at_exactly_equal_ic(land, combat, single):
+    assert "exactly the same total" in combat["combat"]["value"]["equal_ic"]
+    forward, mirrored = _head_to_head(land, combat, single, ic_exact=True)
+    assert forward["mean_exchange"] > 0.5 > mirrored["mean_exchange"]
+    assert forward["mean_win_rate"] > mirrored["mean_win_rate"]
+
+
+@pytest.mark.xfail(strict=True, reason="M013c known limitation: ranking against the infantry reference set does not "
+                                       "pick the best tank-against-tank design; at exactly equal IC the default "
+                                       "recommendation out-trades the single-stat top but scores below 1.0")
+def test_default_recommendation_scores_above_one_against_the_single_stat_top(land, combat, single):
+    forward, _ = _head_to_head(land, combat, single, ic_exact=True)
+    assert forward["score"] > 1.0
 
 
 def test_enemy_with_single_stat_objective_fails_closed():

@@ -3663,7 +3663,7 @@
    }
   },
   "tank_designs:ENG:1936.6.1": {
-   "verdict": "FAIL",
+   "verdict": "PASS",
    "technologies": {
     "count": 32,
     "sha256": "9ca29d61b6450701b26ec4252d0a6b82a83ff23666f40a547aa886de37f595b3",
@@ -3718,46 +3718,39 @@
    },
    "roles": {
     "light": {
-     "verdict": "FAIL",
-     "recommended": "tank-40406a3c27418bce",
+     "verdict": "PASS",
+     "recommended": "tank-13b5bcb2bf7c37b6",
      "naive": "tank-13b5bcb2bf7c37b6",
-     "head_to_head": "FAIL",
-     "head_to_head_result": {
-      "score": 0.9951589842277884,
-      "mean_win_rate": 0.5,
-      "mean_exchange": 0.49515898422778837
-     },
-     "non_domination": "FAIL",
-     "dominated_by": [
-      "tank-4f33f285daae2657",
-      "tank-777ca2af8f13e923"
-     ],
+     "head_to_head": "SAME_TEMPLATE",
+     "head_to_head_result": null,
+     "non_domination": "PASS",
+     "dominated_by": [],
      "recommended_holdout": {
-      "score": 0.27370830255211054,
-      "mean_win_rate": 0.08333333333333333,
-      "mean_exchange": 0.1903749692187772
+      "score": 0.35315226257193955,
+      "mean_win_rate": 0.14465183188811087,
+      "mean_exchange": 0.20850043068382865
      },
      "candidates": 12,
      "stability": {
-      "status": "UNSTABLE",
-      "first_top": "tank-40406a3c27418bce",
-      "second_top": "tank-4f33f285daae2657",
+      "status": "STABLE",
+      "first_top": "tank-13b5bcb2bf7c37b6",
+      "second_top": "tank-13b5bcb2bf7c37b6",
       "candidates": 12,
       "margin_of": {
-       "top": "tank-4f33f285daae2657",
-       "over": "tank-40406a3c27418bce"
+       "top": "tank-13b5bcb2bf7c37b6",
+       "over": "tank-b4852a6b9d8cfdba"
       },
       "margin": {
        "battles": 12,
-       "margin": 0.0010395945922866063,
-       "low": -0.0030577439391129917,
-       "high": 0.0054252880186790075,
-       "includes_zero": true,
+       "margin": 0.008377199749779967,
+       "low": 0.002707887171918319,
+       "high": 0.015440030340836566,
+       "includes_zero": false,
        "resamples": 1000,
        "bootstrap_seed": 7,
        "level": 0.95
       },
-      "margin_separated": false,
+      "margin_separated": true,
       "second_seed": 101,
       "terrain_order": [
        "forest",
@@ -3769,42 +3762,42 @@
     },
     "medium": {
      "verdict": "PASS",
-     "recommended": "tank-98a1851f846fcf40",
+     "recommended": "tank-2f8e1044b44f3227",
      "naive": "tank-07469a5ec162828e",
      "head_to_head": "PASS",
      "head_to_head_result": {
-      "score": 1.0041654334176402,
-      "mean_win_rate": 0.5,
-      "mean_exchange": 0.5041654334176402
+      "score": 0.529458991723362,
+      "mean_win_rate": 0.025,
+      "mean_exchange": 0.504458991723362
      },
      "non_domination": "PASS",
      "dominated_by": [],
      "recommended_holdout": {
-      "score": 0.27918125496626656,
-      "mean_win_rate": 0.08750000000000001,
-      "mean_exchange": 0.19168125496626656
+      "score": 0.3159977075680409,
+      "mean_win_rate": 0.12019162945443224,
+      "mean_exchange": 0.1958060781136087
      },
      "candidates": 12,
      "stability": {
       "status": "STABLE",
-      "first_top": "tank-98a1851f846fcf40",
-      "second_top": "tank-98a1851f846fcf40",
+      "first_top": "tank-2f8e1044b44f3227",
+      "second_top": "tank-2f8e1044b44f3227",
       "candidates": 12,
       "margin_of": {
-       "top": "tank-98a1851f846fcf40",
-       "over": "tank-12ce7d2c7f27c7d9"
+       "top": "tank-2f8e1044b44f3227",
+       "over": "tank-761b0f39c804aaed"
       },
       "margin": {
        "battles": 12,
-       "margin": 0.0012012859316280248,
-       "low": -0.0038679227055527995,
-       "high": 0.0058046725791117415,
-       "includes_zero": true,
+       "margin": 0.004684953679655959,
+       "low": 0.0011313889278320919,
+       "high": 0.009072585080789479,
+       "includes_zero": false,
        "resamples": 1000,
        "bootstrap_seed": 7,
        "level": 0.95
       },
-      "margin_separated": false,
+      "margin_separated": true,
       "second_seed": 101,
       "terrain_order": [
        "forest",
@@ -3816,36 +3809,32 @@
     },
     "heavy": {
      "verdict": "PASS",
-     "recommended": "tank-75606c7c0b3e6911",
+     "recommended": "tank-7a505ce015f1d4c2",
      "naive": "tank-7a505ce015f1d4c2",
-     "head_to_head": "PASS",
-     "head_to_head_result": {
-      "score": 0.6970649833099716,
-      "mean_win_rate": 0.1875,
-      "mean_exchange": 0.5095649833099716
-     },
+     "head_to_head": "SAME_TEMPLATE",
+     "head_to_head_result": null,
      "non_domination": "PASS",
      "dominated_by": [],
      "recommended_holdout": {
-      "score": 0.3241224683536792,
-      "mean_win_rate": 0.1125,
-      "mean_exchange": 0.21162246835367918
+      "score": 0.16030632911490608,
+      "mean_win_rate": 0.020185449358059906,
+      "mean_exchange": 0.14012087975684617
      },
      "candidates": 12,
      "stability": {
       "status": "STABLE",
-      "first_top": "tank-75606c7c0b3e6911",
-      "second_top": "tank-75606c7c0b3e6911",
+      "first_top": "tank-7a505ce015f1d4c2",
+      "second_top": "tank-7a505ce015f1d4c2",
       "candidates": 12,
       "margin_of": {
-       "top": "tank-75606c7c0b3e6911",
-       "over": "tank-7a505ce015f1d4c2"
+       "top": "tank-7a505ce015f1d4c2",
+       "over": "tank-7374ce1c01479124"
       },
       "margin": {
        "battles": 12,
-       "margin": 0.003930567471737123,
-       "low": -0.005720729126936701,
-       "high": 0.01142614000208029,
+       "margin": 0.0034697374426463598,
+       "low": -0.0019600559368454984,
+       "high": 0.010392253597425323,
        "includes_zero": true,
        "resamples": 1000,
        "bootstrap_seed": 7,
@@ -3876,7 +3865,7 @@
    }
   },
   "tank_designs:ENG:1939.9.1": {
-   "verdict": "FAIL",
+   "verdict": "PASS",
    "technologies": {
     "count": 35,
     "sha256": "503403e63399d4e534b85250230a548c673d1d7a986cf30d6ef7c564e9adb849",
@@ -3931,47 +3920,39 @@
    },
    "roles": {
     "light": {
-     "verdict": "FAIL",
-     "recommended": "tank-40406a3c27418bce",
+     "verdict": "PASS",
+     "recommended": "tank-13b5bcb2bf7c37b6",
      "naive": "tank-13b5bcb2bf7c37b6",
-     "head_to_head": "FAIL",
-     "head_to_head_result": {
-      "score": 0.9951589842277884,
-      "mean_win_rate": 0.5,
-      "mean_exchange": 0.49515898422778837
-     },
-     "non_domination": "FAIL",
-     "dominated_by": [
-      "tank-4f33f285daae2657",
-      "tank-777ca2af8f13e923",
-      "tank-97f66c001417784e"
-     ],
+     "head_to_head": "SAME_TEMPLATE",
+     "head_to_head_result": null,
+     "non_domination": "PASS",
+     "dominated_by": [],
      "recommended_holdout": {
-      "score": 0.27370830255211054,
-      "mean_win_rate": 0.08333333333333333,
-      "mean_exchange": 0.1903749692187772
+      "score": 0.35315226257193955,
+      "mean_win_rate": 0.14465183188811087,
+      "mean_exchange": 0.20850043068382865
      },
      "candidates": 12,
      "stability": {
-      "status": "UNSTABLE",
-      "first_top": "tank-40406a3c27418bce",
-      "second_top": "tank-4f33f285daae2657",
+      "status": "STABLE",
+      "first_top": "tank-13b5bcb2bf7c37b6",
+      "second_top": "tank-13b5bcb2bf7c37b6",
       "candidates": 12,
       "margin_of": {
-       "top": "tank-4f33f285daae2657",
-       "over": "tank-40406a3c27418bce"
+       "top": "tank-13b5bcb2bf7c37b6",
+       "over": "tank-b4852a6b9d8cfdba"
       },
       "margin": {
        "battles": 12,
-       "margin": 0.0010395945922866063,
-       "low": -0.0030577439391129917,
-       "high": 0.0054252880186790075,
-       "includes_zero": true,
+       "margin": 0.008377199749779967,
+       "low": 0.002707887171918319,
+       "high": 0.015440030340836566,
+       "includes_zero": false,
        "resamples": 1000,
        "bootstrap_seed": 7,
        "level": 0.95
       },
-      "margin_separated": false,
+      "margin_separated": true,
       "second_seed": 101,
       "terrain_order": [
        "forest",
@@ -3983,42 +3964,42 @@
     },
     "medium": {
      "verdict": "PASS",
-     "recommended": "tank-98a1851f846fcf40",
+     "recommended": "tank-2f8e1044b44f3227",
      "naive": "tank-07469a5ec162828e",
      "head_to_head": "PASS",
      "head_to_head_result": {
-      "score": 1.0041654334176402,
-      "mean_win_rate": 0.5,
-      "mean_exchange": 0.5041654334176402
+      "score": 0.529458991723362,
+      "mean_win_rate": 0.025,
+      "mean_exchange": 0.504458991723362
      },
      "non_domination": "PASS",
      "dominated_by": [],
      "recommended_holdout": {
-      "score": 0.27918125496626656,
-      "mean_win_rate": 0.08750000000000001,
-      "mean_exchange": 0.19168125496626656
+      "score": 0.3159977075680409,
+      "mean_win_rate": 0.12019162945443224,
+      "mean_exchange": 0.1958060781136087
      },
      "candidates": 12,
      "stability": {
       "status": "STABLE",
-      "first_top": "tank-98a1851f846fcf40",
-      "second_top": "tank-98a1851f846fcf40",
+      "first_top": "tank-2f8e1044b44f3227",
+      "second_top": "tank-2f8e1044b44f3227",
       "candidates": 12,
       "margin_of": {
-       "top": "tank-98a1851f846fcf40",
-       "over": "tank-adb4e584c9460d6d"
+       "top": "tank-2f8e1044b44f3227",
+       "over": "tank-761b0f39c804aaed"
       },
       "margin": {
        "battles": 12,
-       "margin": 0.0,
-       "low": 0.0,
-       "high": 0.0,
-       "includes_zero": true,
+       "margin": 0.004684953679655959,
+       "low": 0.0011313889278320919,
+       "high": 0.009072585080789479,
+       "includes_zero": false,
        "resamples": 1000,
        "bootstrap_seed": 7,
        "level": 0.95
       },
-      "margin_separated": false,
+      "margin_separated": true,
       "second_seed": 101,
       "terrain_order": [
        "forest",
@@ -4030,30 +4011,26 @@
     },
     "heavy": {
      "verdict": "PASS",
-     "recommended": "tank-75606c7c0b3e6911",
+     "recommended": "tank-7a505ce015f1d4c2",
      "naive": "tank-7a505ce015f1d4c2",
-     "head_to_head": "PASS",
-     "head_to_head_result": {
-      "score": 0.6970649833099716,
-      "mean_win_rate": 0.1875,
-      "mean_exchange": 0.5095649833099716
-     },
+     "head_to_head": "SAME_TEMPLATE",
+     "head_to_head_result": null,
      "non_domination": "PASS",
      "dominated_by": [],
      "recommended_holdout": {
-      "score": 0.3241224683536792,
-      "mean_win_rate": 0.1125,
-      "mean_exchange": 0.21162246835367918
+      "score": 0.16030632911490608,
+      "mean_win_rate": 0.020185449358059906,
+      "mean_exchange": 0.14012087975684617
      },
      "candidates": 12,
      "stability": {
       "status": "STABLE",
-      "first_top": "tank-75606c7c0b3e6911",
-      "second_top": "tank-75606c7c0b3e6911",
+      "first_top": "tank-7a505ce015f1d4c2",
+      "second_top": "tank-7a505ce015f1d4c2",
       "candidates": 12,
       "margin_of": {
-       "top": "tank-75606c7c0b3e6911",
-       "over": "tank-be08f7a82df77d6f"
+       "top": "tank-7a505ce015f1d4c2",
+       "over": "tank-f73e391e1f0546b1"
       },
       "margin": {
        "battles": 12,
@@ -4090,7 +4067,7 @@
    }
   },
   "tank_designs:GER:1936.6.1": {
-   "verdict": "FAIL",
+   "verdict": "PASS",
    "technologies": {
     "count": 39,
     "sha256": "d677a899b880c7ba5bdba0d0eccf6e82d66fc4abd34208ec95ae639e7e4f2e34",
@@ -4145,47 +4122,39 @@
    },
    "roles": {
     "light": {
-     "verdict": "FAIL",
-     "recommended": "tank-40406a3c27418bce",
+     "verdict": "PASS",
+     "recommended": "tank-13b5bcb2bf7c37b6",
      "naive": "tank-13b5bcb2bf7c37b6",
-     "head_to_head": "FAIL",
-     "head_to_head_result": {
-      "score": 0.9951589842277884,
-      "mean_win_rate": 0.5,
-      "mean_exchange": 0.49515898422778837
-     },
-     "non_domination": "FAIL",
-     "dominated_by": [
-      "tank-4f33f285daae2657",
-      "tank-777ca2af8f13e923",
-      "tank-97f66c001417784e"
-     ],
+     "head_to_head": "SAME_TEMPLATE",
+     "head_to_head_result": null,
+     "non_domination": "PASS",
+     "dominated_by": [],
      "recommended_holdout": {
-      "score": 0.27370830255211054,
-      "mean_win_rate": 0.08333333333333333,
-      "mean_exchange": 0.1903749692187772
+      "score": 0.35315226257193955,
+      "mean_win_rate": 0.14465183188811087,
+      "mean_exchange": 0.20850043068382865
      },
      "candidates": 12,
      "stability": {
-      "status": "UNSTABLE",
-      "first_top": "tank-40406a3c27418bce",
-      "second_top": "tank-4f33f285daae2657",
+      "status": "STABLE",
+      "first_top": "tank-13b5bcb2bf7c37b6",
+      "second_top": "tank-13b5bcb2bf7c37b6",
       "candidates": 12,
       "margin_of": {
-       "top": "tank-4f33f285daae2657",
-       "over": "tank-40406a3c27418bce"
+       "top": "tank-13b5bcb2bf7c37b6",
+       "over": "tank-b4852a6b9d8cfdba"
       },
       "margin": {
        "battles": 12,
-       "margin": 0.0010395945922866063,
-       "low": -0.0030577439391129917,
-       "high": 0.0054252880186790075,
-       "includes_zero": true,
+       "margin": 0.008377199749779967,
+       "low": 0.002707887171918319,
+       "high": 0.015440030340836566,
+       "includes_zero": false,
        "resamples": 1000,
        "bootstrap_seed": 7,
        "level": 0.95
       },
-      "margin_separated": false,
+      "margin_separated": true,
       "second_seed": 101,
       "terrain_order": [
        "forest",
@@ -4197,42 +4166,42 @@
     },
     "medium": {
      "verdict": "PASS",
-     "recommended": "tank-98a1851f846fcf40",
+     "recommended": "tank-2f8e1044b44f3227",
      "naive": "tank-07469a5ec162828e",
      "head_to_head": "PASS",
      "head_to_head_result": {
-      "score": 1.0041654334176402,
-      "mean_win_rate": 0.5,
-      "mean_exchange": 0.5041654334176402
+      "score": 0.529458991723362,
+      "mean_win_rate": 0.025,
+      "mean_exchange": 0.504458991723362
      },
      "non_domination": "PASS",
      "dominated_by": [],
      "recommended_holdout": {
-      "score": 0.27918125496626656,
-      "mean_win_rate": 0.08750000000000001,
-      "mean_exchange": 0.19168125496626656
+      "score": 0.3159977075680409,
+      "mean_win_rate": 0.12019162945443224,
+      "mean_exchange": 0.1958060781136087
      },
      "candidates": 12,
      "stability": {
       "status": "STABLE",
-      "first_top": "tank-98a1851f846fcf40",
-      "second_top": "tank-98a1851f846fcf40",
+      "first_top": "tank-2f8e1044b44f3227",
+      "second_top": "tank-2f8e1044b44f3227",
       "candidates": 12,
       "margin_of": {
-       "top": "tank-98a1851f846fcf40",
-       "over": "tank-12ce7d2c7f27c7d9"
+       "top": "tank-2f8e1044b44f3227",
+       "over": "tank-761b0f39c804aaed"
       },
       "margin": {
        "battles": 12,
-       "margin": 0.0012012859316280248,
-       "low": -0.0038679227055527995,
-       "high": 0.0058046725791117415,
-       "includes_zero": true,
+       "margin": 0.004684953679655959,
+       "low": 0.0011313889278320919,
+       "high": 0.009072585080789479,
+       "includes_zero": false,
        "resamples": 1000,
        "bootstrap_seed": 7,
        "level": 0.95
       },
-      "margin_separated": false,
+      "margin_separated": true,
       "second_seed": 101,
       "terrain_order": [
        "forest",
@@ -4244,30 +4213,26 @@
     },
     "heavy": {
      "verdict": "PASS",
-     "recommended": "tank-75606c7c0b3e6911",
+     "recommended": "tank-1cf71c3aeda98094",
      "naive": "tank-1cf71c3aeda98094",
-     "head_to_head": "PASS",
-     "head_to_head_result": {
-      "score": 0.6967473002498572,
-      "mean_win_rate": 0.1875,
-      "mean_exchange": 0.5092473002498572
-     },
+     "head_to_head": "SAME_TEMPLATE",
+     "head_to_head_result": null,
      "non_domination": "PASS",
      "dominated_by": [],
      "recommended_holdout": {
-      "score": 0.3241224683536792,
-      "mean_win_rate": 0.1125,
-      "mean_exchange": 0.21162246835367918
+      "score": 0.16030632911490608,
+      "mean_win_rate": 0.020185449358059906,
+      "mean_exchange": 0.14012087975684617
      },
      "candidates": 12,
      "stability": {
       "status": "STABLE",
-      "first_top": "tank-75606c7c0b3e6911",
-      "second_top": "tank-75606c7c0b3e6911",
+      "first_top": "tank-1cf71c3aeda98094",
+      "second_top": "tank-1cf71c3aeda98094",
       "candidates": 12,
       "margin_of": {
-       "top": "tank-75606c7c0b3e6911",
-       "over": "tank-be08f7a82df77d6f"
+       "top": "tank-1cf71c3aeda98094",
+       "over": "tank-7a505ce015f1d4c2"
       },
       "margin": {
        "battles": 12,
@@ -4304,7 +4269,7 @@
    }
   },
   "tank_designs:GER:1939.9.1": {
-   "verdict": "FAIL",
+   "verdict": "PASS",
    "technologies": {
     "count": 40,
     "sha256": "f2e1b24ab373e3ff54e3567fe37773583d1790f41285ac9a560d8c6876ec75a3",
@@ -4359,47 +4324,39 @@
    },
    "roles": {
     "light": {
-     "verdict": "FAIL",
-     "recommended": "tank-40406a3c27418bce",
+     "verdict": "PASS",
+     "recommended": "tank-13b5bcb2bf7c37b6",
      "naive": "tank-13b5bcb2bf7c37b6",
-     "head_to_head": "FAIL",
-     "head_to_head_result": {
-      "score": 0.9951589842277884,
-      "mean_win_rate": 0.5,
-      "mean_exchange": 0.49515898422778837
-     },
-     "non_domination": "FAIL",
-     "dominated_by": [
-      "tank-4f33f285daae2657",
-      "tank-777ca2af8f13e923",
-      "tank-97f66c001417784e"
-     ],
+     "head_to_head": "SAME_TEMPLATE",
+     "head_to_head_result": null,
+     "non_domination": "PASS",
+     "dominated_by": [],
      "recommended_holdout": {
-      "score": 0.27370830255211054,
-      "mean_win_rate": 0.08333333333333333,
-      "mean_exchange": 0.1903749692187772
+      "score": 0.35315226257193955,
+      "mean_win_rate": 0.14465183188811087,
+      "mean_exchange": 0.20850043068382865
      },
      "candidates": 12,
      "stability": {
-      "status": "UNSTABLE",
-      "first_top": "tank-40406a3c27418bce",
-      "second_top": "tank-4f33f285daae2657",
+      "status": "STABLE",
+      "first_top": "tank-13b5bcb2bf7c37b6",
+      "second_top": "tank-13b5bcb2bf7c37b6",
       "candidates": 12,
       "margin_of": {
-       "top": "tank-4f33f285daae2657",
-       "over": "tank-40406a3c27418bce"
+       "top": "tank-13b5bcb2bf7c37b6",
+       "over": "tank-b4852a6b9d8cfdba"
       },
       "margin": {
        "battles": 12,
-       "margin": 0.0010395945922866063,
-       "low": -0.0030577439391129917,
-       "high": 0.0054252880186790075,
-       "includes_zero": true,
+       "margin": 0.008377199749779967,
+       "low": 0.002707887171918319,
+       "high": 0.015440030340836566,
+       "includes_zero": false,
        "resamples": 1000,
        "bootstrap_seed": 7,
        "level": 0.95
       },
-      "margin_separated": false,
+      "margin_separated": true,
       "second_seed": 101,
       "terrain_order": [
        "forest",
@@ -4411,42 +4368,42 @@
     },
     "medium": {
      "verdict": "PASS",
-     "recommended": "tank-98a1851f846fcf40",
+     "recommended": "tank-2f8e1044b44f3227",
      "naive": "tank-07469a5ec162828e",
      "head_to_head": "PASS",
      "head_to_head_result": {
-      "score": 1.0041654334176402,
-      "mean_win_rate": 0.5,
-      "mean_exchange": 0.5041654334176402
+      "score": 0.529458991723362,
+      "mean_win_rate": 0.025,
+      "mean_exchange": 0.504458991723362
      },
      "non_domination": "PASS",
      "dominated_by": [],
      "recommended_holdout": {
-      "score": 0.27918125496626656,
-      "mean_win_rate": 0.08750000000000001,
-      "mean_exchange": 0.19168125496626656
+      "score": 0.3159977075680409,
+      "mean_win_rate": 0.12019162945443224,
+      "mean_exchange": 0.1958060781136087
      },
      "candidates": 12,
      "stability": {
       "status": "STABLE",
-      "first_top": "tank-98a1851f846fcf40",
-      "second_top": "tank-98a1851f846fcf40",
+      "first_top": "tank-2f8e1044b44f3227",
+      "second_top": "tank-2f8e1044b44f3227",
       "candidates": 12,
       "margin_of": {
-       "top": "tank-98a1851f846fcf40",
-       "over": "tank-adb4e584c9460d6d"
+       "top": "tank-2f8e1044b44f3227",
+       "over": "tank-761b0f39c804aaed"
       },
       "margin": {
        "battles": 12,
-       "margin": 0.0,
-       "low": 0.0,
-       "high": 0.0,
-       "includes_zero": true,
+       "margin": 0.004684953679655959,
+       "low": 0.0011313889278320919,
+       "high": 0.009072585080789479,
+       "includes_zero": false,
        "resamples": 1000,
        "bootstrap_seed": 7,
        "level": 0.95
       },
-      "margin_separated": false,
+      "margin_separated": true,
       "second_seed": 101,
       "terrain_order": [
        "forest",
@@ -4458,30 +4415,26 @@
     },
     "heavy": {
      "verdict": "PASS",
-     "recommended": "tank-75606c7c0b3e6911",
+     "recommended": "tank-1cf71c3aeda98094",
      "naive": "tank-1cf71c3aeda98094",
-     "head_to_head": "PASS",
-     "head_to_head_result": {
-      "score": 0.6967473002498572,
-      "mean_win_rate": 0.1875,
-      "mean_exchange": 0.5092473002498572
-     },
+     "head_to_head": "SAME_TEMPLATE",
+     "head_to_head_result": null,
      "non_domination": "PASS",
      "dominated_by": [],
      "recommended_holdout": {
-      "score": 0.3241224683536792,
-      "mean_win_rate": 0.1125,
-      "mean_exchange": 0.21162246835367918
+      "score": 0.16030632911490608,
+      "mean_win_rate": 0.020185449358059906,
+      "mean_exchange": 0.14012087975684617
      },
      "candidates": 12,
      "stability": {
       "status": "STABLE",
-      "first_top": "tank-75606c7c0b3e6911",
-      "second_top": "tank-75606c7c0b3e6911",
+      "first_top": "tank-1cf71c3aeda98094",
+      "second_top": "tank-1cf71c3aeda98094",
       "candidates": 12,
       "margin_of": {
-       "top": "tank-75606c7c0b3e6911",
-       "over": "tank-be08f7a82df77d6f"
+       "top": "tank-1cf71c3aeda98094",
+       "over": "tank-7a505ce015f1d4c2"
       },
       "margin": {
        "battles": 12,
@@ -4566,46 +4519,39 @@
    },
    "roles": {
     "light": {
-     "verdict": "FAIL",
-     "recommended": "tank-40406a3c27418bce",
+     "verdict": "PASS",
+     "recommended": "tank-13b5bcb2bf7c37b6",
      "naive": "tank-13b5bcb2bf7c37b6",
-     "head_to_head": "FAIL",
-     "head_to_head_result": {
-      "score": 0.9951589842277884,
-      "mean_win_rate": 0.5,
-      "mean_exchange": 0.49515898422778837
-     },
-     "non_domination": "FAIL",
-     "dominated_by": [
-      "tank-4f33f285daae2657",
-      "tank-777ca2af8f13e923"
-     ],
+     "head_to_head": "SAME_TEMPLATE",
+     "head_to_head_result": null,
+     "non_domination": "PASS",
+     "dominated_by": [],
      "recommended_holdout": {
-      "score": 0.33148673867704204,
-      "mean_win_rate": 0.125,
-      "mean_exchange": 0.20648673867704206
+      "score": 0.3099124866087857,
+      "mean_win_rate": 0.11486735822177672,
+      "mean_exchange": 0.19504512838700896
      },
      "candidates": 12,
      "stability": {
-      "status": "UNSTABLE",
-      "first_top": "tank-40406a3c27418bce",
-      "second_top": "tank-4f33f285daae2657",
+      "status": "STABLE",
+      "first_top": "tank-13b5bcb2bf7c37b6",
+      "second_top": "tank-13b5bcb2bf7c37b6",
       "candidates": 12,
       "margin_of": {
-       "top": "tank-4f33f285daae2657",
-       "over": "tank-40406a3c27418bce"
+       "top": "tank-13b5bcb2bf7c37b6",
+       "over": "tank-b4852a6b9d8cfdba"
       },
       "margin": {
        "battles": 8,
-       "margin": 0.0018083731450625018,
-       "low": -0.004159088415660991,
-       "high": 0.0075294650824074705,
-       "includes_zero": true,
+       "margin": 0.009828332002482999,
+       "low": 0.0021035421773452304,
+       "high": 0.02021228438426554,
+       "includes_zero": false,
        "resamples": 1000,
        "bootstrap_seed": 7,
        "level": 0.95
       },
-      "margin_separated": false,
+      "margin_separated": true,
       "second_seed": 101,
       "terrain_order": [
        "forest",
@@ -4616,37 +4562,37 @@
      }
     },
     "medium": {
-     "verdict": "PASS",
-     "recommended": "tank-98a1851f846fcf40",
+     "verdict": "FAIL",
+     "recommended": "tank-833bb4daf9546c6d",
      "naive": "tank-07469a5ec162828e",
-     "head_to_head": "PASS",
+     "head_to_head": "FAIL",
      "head_to_head_result": {
-      "score": 1.0041654334176402,
-      "mean_win_rate": 0.5,
-      "mean_exchange": 0.5041654334176402
+      "score": 0.548269884561536,
+      "mean_win_rate": 0.05426923076923078,
+      "mean_exchange": 0.49400065379230523
      },
      "non_domination": "PASS",
      "dominated_by": [],
      "recommended_holdout": {
-      "score": 0.3389533844698276,
-      "mean_win_rate": 0.13125,
-      "mean_exchange": 0.2077033844698276
+      "score": 0.278459587270233,
+      "mean_win_rate": 0.09586338198178428,
+      "mean_exchange": 0.18259620528844872
      },
      "candidates": 12,
      "stability": {
-      "status": "UNSTABLE",
-      "first_top": "tank-98a1851f846fcf40",
-      "second_top": "tank-12ce7d2c7f27c7d9",
+      "status": "STABLE",
+      "first_top": "tank-833bb4daf9546c6d",
+      "second_top": "tank-833bb4daf9546c6d",
       "candidates": 12,
       "margin_of": {
-       "top": "tank-12ce7d2c7f27c7d9",
-       "over": "tank-98a1851f846fcf40"
+       "top": "tank-833bb4daf9546c6d",
+       "over": "tank-2f8e1044b44f3227"
       },
       "margin": {
        "battles": 8,
-       "margin": 9.125198797883642e-05,
-       "low": -0.00434879148839342,
-       "high": 0.00650108063737897,
+       "margin": 0.005314471825937998,
+       "low": -0.033480837636657206,
+       "high": 0.051845108475779195,
        "includes_zero": true,
        "resamples": 1000,
        "bootstrap_seed": 7,
@@ -4664,36 +4610,32 @@
     },
     "heavy": {
      "verdict": "PASS",
-     "recommended": "tank-75606c7c0b3e6911",
+     "recommended": "tank-7a505ce015f1d4c2",
      "naive": "tank-7a505ce015f1d4c2",
-     "head_to_head": "PASS",
-     "head_to_head_result": {
-      "score": 0.6970649833099716,
-      "mean_win_rate": 0.1875,
-      "mean_exchange": 0.5095649833099716
-     },
+     "head_to_head": "SAME_TEMPLATE",
+     "head_to_head_result": null,
      "non_domination": "PASS",
      "dominated_by": [],
      "recommended_holdout": {
-      "score": 0.39396358152383715,
-      "mean_win_rate": 0.16875,
-      "mean_exchange": 0.22521358152383714
+      "score": 0.17237202494495196,
+      "mean_win_rate": 0.030278174037089857,
+      "mean_exchange": 0.1420938509078621
      },
      "candidates": 12,
      "stability": {
       "status": "STABLE",
-      "first_top": "tank-75606c7c0b3e6911",
-      "second_top": "tank-75606c7c0b3e6911",
+      "first_top": "tank-7a505ce015f1d4c2",
+      "second_top": "tank-7a505ce015f1d4c2",
       "candidates": 12,
       "margin_of": {
-       "top": "tank-75606c7c0b3e6911",
-       "over": "tank-7a505ce015f1d4c2"
+       "top": "tank-7a505ce015f1d4c2",
+       "over": "tank-39da606bb2832d62"
       },
       "margin": {
        "battles": 8,
-       "margin": 0.0013087927038969616,
-       "low": -0.0114107440752949,
-       "high": 0.01138357173912078,
+       "margin": 0.005118100256395588,
+       "low": -0.00027842073368220357,
+       "high": 0.013952244030819029,
        "includes_zero": true,
        "resamples": 1000,
        "bootstrap_seed": 7,
@@ -4772,47 +4714,39 @@
    },
    "roles": {
     "light": {
-     "verdict": "FAIL",
-     "recommended": "tank-40406a3c27418bce",
+     "verdict": "PASS",
+     "recommended": "tank-13b5bcb2bf7c37b6",
      "naive": "tank-13b5bcb2bf7c37b6",
-     "head_to_head": "FAIL",
-     "head_to_head_result": {
-      "score": 0.9951589842277884,
-      "mean_win_rate": 0.5,
-      "mean_exchange": 0.49515898422778837
-     },
-     "non_domination": "FAIL",
-     "dominated_by": [
-      "tank-4f33f285daae2657",
-      "tank-777ca2af8f13e923",
-      "tank-97f66c001417784e"
-     ],
+     "head_to_head": "SAME_TEMPLATE",
+     "head_to_head_result": null,
+     "non_domination": "PASS",
+     "dominated_by": [],
      "recommended_holdout": {
-      "score": 0.33148673867704204,
-      "mean_win_rate": 0.125,
-      "mean_exchange": 0.20648673867704206
+      "score": 0.3099124866087857,
+      "mean_win_rate": 0.11486735822177672,
+      "mean_exchange": 0.19504512838700896
      },
      "candidates": 12,
      "stability": {
-      "status": "UNSTABLE",
-      "first_top": "tank-40406a3c27418bce",
-      "second_top": "tank-4f33f285daae2657",
+      "status": "STABLE",
+      "first_top": "tank-13b5bcb2bf7c37b6",
+      "second_top": "tank-13b5bcb2bf7c37b6",
       "candidates": 12,
       "margin_of": {
-       "top": "tank-4f33f285daae2657",
-       "over": "tank-40406a3c27418bce"
+       "top": "tank-13b5bcb2bf7c37b6",
+       "over": "tank-b4852a6b9d8cfdba"
       },
       "margin": {
        "battles": 8,
-       "margin": 0.0018083731450625018,
-       "low": -0.004159088415660991,
-       "high": 0.0075294650824074705,
-       "includes_zero": true,
+       "margin": 0.009828332002482999,
+       "low": 0.0021035421773452304,
+       "high": 0.02021228438426554,
+       "includes_zero": false,
        "resamples": 1000,
        "bootstrap_seed": 7,
        "level": 0.95
       },
-      "margin_separated": false,
+      "margin_separated": true,
       "second_seed": 101,
       "terrain_order": [
        "forest",
@@ -4823,37 +4757,37 @@
      }
     },
     "medium": {
-     "verdict": "PASS",
-     "recommended": "tank-98a1851f846fcf40",
+     "verdict": "FAIL",
+     "recommended": "tank-833bb4daf9546c6d",
      "naive": "tank-07469a5ec162828e",
-     "head_to_head": "PASS",
+     "head_to_head": "FAIL",
      "head_to_head_result": {
-      "score": 1.0041654334176402,
-      "mean_win_rate": 0.5,
-      "mean_exchange": 0.5041654334176402
+      "score": 0.548269884561536,
+      "mean_win_rate": 0.05426923076923078,
+      "mean_exchange": 0.49400065379230523
      },
      "non_domination": "PASS",
      "dominated_by": [],
      "recommended_holdout": {
-      "score": 0.3389533844698276,
-      "mean_win_rate": 0.13125,
-      "mean_exchange": 0.2077033844698276
+      "score": 0.278459587270233,
+      "mean_win_rate": 0.09586338198178428,
+      "mean_exchange": 0.18259620528844872
      },
      "candidates": 12,
      "stability": {
-      "status": "UNSTABLE",
-      "first_top": "tank-98a1851f846fcf40",
-      "second_top": "tank-12ce7d2c7f27c7d9",
+      "status": "STABLE",
+      "first_top": "tank-833bb4daf9546c6d",
+      "second_top": "tank-833bb4daf9546c6d",
       "candidates": 12,
       "margin_of": {
-       "top": "tank-12ce7d2c7f27c7d9",
-       "over": "tank-98a1851f846fcf40"
+       "top": "tank-833bb4daf9546c6d",
+       "over": "tank-2f8e1044b44f3227"
       },
       "margin": {
        "battles": 8,
-       "margin": 9.125198797883642e-05,
-       "low": -0.00434879148839342,
-       "high": 0.00650108063737897,
+       "margin": 0.005314471825937998,
+       "low": -0.033480837636657206,
+       "high": 0.051845108475779195,
        "includes_zero": true,
        "resamples": 1000,
        "bootstrap_seed": 7,
@@ -4871,30 +4805,26 @@
     },
     "heavy": {
      "verdict": "PASS",
-     "recommended": "tank-75606c7c0b3e6911",
+     "recommended": "tank-1cf71c3aeda98094",
      "naive": "tank-1cf71c3aeda98094",
-     "head_to_head": "PASS",
-     "head_to_head_result": {
-      "score": 0.6967473002498572,
-      "mean_win_rate": 0.1875,
-      "mean_exchange": 0.5092473002498572
-     },
+     "head_to_head": "SAME_TEMPLATE",
+     "head_to_head_result": null,
      "non_domination": "PASS",
      "dominated_by": [],
      "recommended_holdout": {
-      "score": 0.39396358152383715,
-      "mean_win_rate": 0.16875,
-      "mean_exchange": 0.22521358152383714
+      "score": 0.17237202494495196,
+      "mean_win_rate": 0.030278174037089857,
+      "mean_exchange": 0.1420938509078621
      },
      "candidates": 12,
      "stability": {
       "status": "STABLE",
-      "first_top": "tank-75606c7c0b3e6911",
-      "second_top": "tank-75606c7c0b3e6911",
+      "first_top": "tank-1cf71c3aeda98094",
+      "second_top": "tank-1cf71c3aeda98094",
       "candidates": 12,
       "margin_of": {
-       "top": "tank-75606c7c0b3e6911",
-       "over": "tank-be08f7a82df77d6f"
+       "top": "tank-1cf71c3aeda98094",
+       "over": "tank-7a505ce015f1d4c2"
       },
       "margin": {
        "battles": 8,

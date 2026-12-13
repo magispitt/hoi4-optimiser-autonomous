@@ -1,0 +1,77 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-13T14:05:54Z",
+ "run_finished_at": "2026-12-13T14:46:30Z",
+ "starting_commit": "ae7d822ae121acde5da347dfbc2693390a981e45",
+ "precommit_head": "ae7d822ae121acde5da347dfbc2693390a981e45",
+ "topic": "M013c: tank ranking and tank acceptance compare at exactly equal equipment IC by default; six tank scenarios re-recorded (ENG, GER PASS; ROM FAIL); queue cursor 175 -> 176",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "PRODUCT_ROADMAP.json",
+  "tools/approx/README.md",
+  "tools/approx/acceptance.py",
+  "tools/approx/acceptance_results.json",
+  "tools/approx/tank_combat.py",
+  "tools/approx/tank_designs.py",
+  "tools/approx/tests/test_tank_combat.py",
+  "tools/approx/tests/test_tank_ic_normalisation.py",
+  "runs/20261213T144630Z_M013c_tank_exact_ic_default.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_tank_ic_normalisation.py test_tank_combat.py test_start_technologies_declared_dlcs.py (25 passed, 1 xfailed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_acceptance.py test_front_door.py test_project_readiness.py test_ci_workflow.py against the new record (131 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_tank_designs.py (9 passed), test_land_lab_tank_designs.py (19 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_armor_tank_designs.py: 10 passed, then stopped by the 420 s limit; the rest not run",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "acceptance --tool tank_designs --tag ENG --date 1936.6.1 and 1939.9.1 --declared-start --out (both PASS)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "ROM and GER tank records: taken from the M013b measurement (m013b_tank_exact_ic_records.json), not re-run here; CI acceptance-tank --check re-runs all six",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "examples --check: stopped by the time limit; the three committed examples build no tank, so no tank ranking runs in them",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "test_land_force_design.py, test_force_for_date*.py, full approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "ae7d822ae121acde5da347dfbc2693390a981e45",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools completed success."
+ },
+ "evidence_used": [
+  "pinned game files read-only via tank_designs and tech_at_date",
+  "tools/approx/m013b_tank_exact_ic_records.json"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI (acceptance-tank re-runs all six records), then A031.",
+ "notes": "Project O02 (Tank Optimizer). What the user can now do: tank_designs and the armour-role tank choice compare designs at truly equal equipment IC without any extra option; --ic-rounded reproduces the previous comparison. Example: python -m tools.approx.tank_designs --tag ROM --date 1939.9.1 --role light --research-targets basic_light_tank_chassis improved_light_tank_chassis --format text (not executed this run). Measured: tank acceptance ENG and GER FAIL -> PASS at both dates; ROM stays FAIL at both, with medium now failing (exchange 0.494) and light passing by construction. Light and heavy are SAME_TEMPLATE in all six scenarios, so only medium is a real head-to-head test (ENG/GER exchange 0.504): the PASSes are weak evidence, and tank_designs stays NOT READY. Regression updates: the R003 head-to-head check (score above 1.0) is kept unchanged on the rounded comparison; on the default it now asserts exchange and win rate above the single-stat top, and a strict xfail records that the score is below 1.0 (ranking against infantry does not pick the best tank-against-tank design). The test that pinned rounding as the default is replaced by default/--ic-exact/--ic-rounded CLI checks. No threshold, seed, bound or scenario changed. Dependent projects: armour candidates in land_force_design, force_for_date and land_lab may carry different tank designs; committed land acceptance rankings use a single-stat tank objective."
+}

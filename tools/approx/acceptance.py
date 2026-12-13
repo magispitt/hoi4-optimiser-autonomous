@@ -270,15 +270,16 @@ def scenario_technologies(zf, tag, label):
     return list(build_report(zf, tag, date, targets)["technologies"]["value"]), targets
 
 
-def run_tank_scenario(zf, tag, date, land=None, declared_start=False):
+def run_tank_scenario(zf, tag, date, land=None, declared_start=False, ic_exact=True):
     """R007: per chassis class, the combat-recommended tank against the naive top soft_attack_per_ic tank, both fielded
-    in the same reference armoured division at equal equipment IC (``tank_combat.Reference``), on the held-out seed."""
+    in the same reference armoured division at equal equipment IC (``tank_combat.Reference``), on the held-out seed.
+    Ranking and held-out fights hold exactly equal IC (M013c); ``ic_exact=False`` rounds your division count down."""
     from tools.approx import division_combat as dc
     from tools.approx import tank_combat as tc
     from tools.approx import tank_designs as td
     land = land or td._land()
     options = {"max_candidates": TANK_BOUNDS["combat_candidates"], "runs": RUNS, "seed": RANK_SEED,
-               "terrains": tuple(TANK_BOUNDS["terrains"])}
+               "terrains": tuple(TANK_BOUNDS["terrains"]), "ic_exact": ic_exact}
     terrains = tuple(TANK_BOUNDS["terrains"])
     roles, techs, ref, opponents, opp_ids = {}, None, None, None, []
     targets = tank_research_targets(zf)
@@ -306,7 +307,8 @@ def run_tank_scenario(zf, tag, date, land=None, declared_start=False):
             continue
 
         def fight(design_id, against, _mine=mine, _terrains=terrains):
-            return dc.fight_cells(ref.sim, ref.adapter, _mine[design_id], against, _terrains, RUNS, HOLDOUT_SEED)
+            return dc.fight_cells(ref.sim, ref.adapter, _mine[design_id], against, _terrains, RUNS, HOLDOUT_SEED,
+                                  ic_exact=ic_exact)
         head = None
         if top_id != naive_id:
             head = dc.summarise(fight(top_id, [{"id": naive_id, "evaluation": mine[naive_id][0],
@@ -467,13 +469,15 @@ def run_ship_scenario(zf, tag, date, declared_start=False):
             "opponents_by_role": {h: ref_by_hull.get(h, []) for h in roles}, "roles": roles}
 
 
-def run_scenario(zf, tool, tag, label, land=None, cache=None, declared_start=False):
+def run_scenario(zf, tool, tag, label, land=None, cache=None, declared_start=False, ic_rounded=False):
+    if ic_rounded and tool != TANK_TOOL:
+        raise ValueError("--ic-rounded applies to the tank scenarios only (M013c)")
     if tool == SHIP_TOOL:
         return run_ship_scenario(zf, tag, label, declared_start)
     if tool == AIR_TOOL:
         return run_air_scenario(zf, tag, label, declared_start)
     if tool == TANK_TOOL:
-        return run_tank_scenario(zf, tag, label, land, declared_start)
+        return run_tank_scenario(zf, tag, label, land, declared_start, ic_exact=not ic_rounded)
     if declared_start:
         raise ValueError("--declared-start applies to the tank, air and ship scenarios only (land scenarios keep their "
                          "own DLC handling; M014)")
@@ -636,6 +640,9 @@ def main(argv=None):
     ap.add_argument("--declared-start", action="store_true",
                     help="M014: tank/air/ship scenarios read start technologies under the scenario's declared DLC set "
                          "(tank No Step Back, air By Blood Alone, ship Man the Guns); not the committed record's mode")
+    ap.add_argument("--ic-rounded", action="store_true",
+                    help="tank scenarios only: the comparison before M013c (your division count rounded down); not the "
+                         "committed record's mode")
     ap.add_argument("--zip", default=None)
     a = ap.parse_args(argv)
     if a.merge:
@@ -652,7 +659,8 @@ def main(argv=None):
             for tag in a.tag:
                 for date in [d for d in a.date if d in tool_dates(tool)]:
                     key = scenario_key(tool, tag, date)
-                    fresh[key] = run_scenario(zf, tool, tag, date, cache=cache, declared_start=a.declared_start)
+                    fresh[key] = run_scenario(zf, tool, tag, date, cache=cache, declared_start=a.declared_start,
+                                              ic_rounded=a.ic_rounded)
                     print(describe(key, fresh[key]), flush=True)
                     if a.out:
                         _write(a.out, fresh)

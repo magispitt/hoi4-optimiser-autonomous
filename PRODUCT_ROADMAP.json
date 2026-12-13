@@ -303,15 +303,15 @@
         "M011 (queued)"
       ],
       "status": "EXPERIMENTAL_STANDALONE",
-      "coverage": "Armor-role division candidates carry a combat-ranked tank design by default (M011c, K=1 per tank class); production plans it. Acceptance covers light tanks only.",
+      "coverage": "Armor-role division candidates carry a combat-ranked tank design by default (M011c, K=1 per tank class); production plans it. Designs are compared at exactly equal equipment IC by default (M013c); --ic-rounded keeps the previous comparison. Tank acceptance (M013c): ENG and GER PASS at both dates, ROM FAIL (medium) at both dates.",
       "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
       "gaps": [
-        "Acceptance judges light tanks only, against infantry, cavalry and motorized references (no enemy tanks or anti-tank specialists); no mixed tank classes; reliability and fuel not modelled; published armoured template width/equipment discrepancies to treat explicitly."
+        "Acceptance judges against infantry templates only (no enemy tanks or anti-tank specialists); light and heavy pass by construction (recommendation equals the naive design), so only medium is a real head-to-head test, at exchange 0.494-0.504; ranking against infantry does not pick the best tank-against-tank design; no mixed tank classes; reliability and fuel not modelled; published armoured template width/equipment discrepancies to treat explicitly."
       ],
       "initial_deliverable": "Tank designs evaluated inside fixed armoured templates in land_lab.",
       "readiness_criteria": "As O01.",
       "next_work": [
-        "M013 light tank ranking vs head-to-head",
+        "O02a-first: ROM medium FAIL and the by-construction light/heavy passes need tank/AT opponents in ranking and a naive baseline that differs from the recommendation",
         "O02b community 36-width armored template 9-vs-8 battalion treatment",
         "O02a tank ranking inside a fixed armored template vs enemy tank/AT references in land_lab"
       ]

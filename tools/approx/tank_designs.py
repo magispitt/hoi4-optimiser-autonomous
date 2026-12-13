@@ -399,9 +399,12 @@ def main(argv=None):
     ap.add_argument("--zip", default=None)
     from tools.approx import modifier_overlay as mo
     mo.add_argument(ap)
-    ap.add_argument("--ic-exact", action="store_true",
-                    help="M013/M013b: both sides of the combat ranking hold exactly the same equipment IC (mix of two "
-                         "division counts; the enemy is scaled up when one of your divisions costs more)")
+    ic = ap.add_mutually_exclusive_group()
+    ic.add_argument("--ic-exact", action="store_true",
+                    help="the default since M013c: both sides of the combat ranking hold exactly the same equipment IC "
+                         "(mix of two division counts; the enemy is scaled up when one of your divisions costs more)")
+    ic.add_argument("--ic-rounded", action="store_true",
+                    help="the comparison before M013c: your division count is rounded down (at least 1)")
     a = ap.parse_args(argv)
     from tools.approx.designer_bridge import DesignerBridgeError
     from tools.approx.tech_at_date import TechAtDateError, read_priority_file
@@ -412,10 +415,10 @@ def main(argv=None):
             targets += read_priority_file(a.priority_file)
         dlcs = DEFAULT_DLCS if a.dlc is None else tuple(a.dlc)
         options = combat_options(a)
-        if a.ic_exact:
+        if a.ic_exact or a.ic_rounded:
             if (a.objective or COMBAT_OBJECTIVE) != COMBAT_OBJECTIVE:
-                raise TankDesignsError("--ic-exact applies only to --objective combat")
-            options = {**(options or {}), "ic_exact": True}
+                raise TankDesignsError("--ic-exact and --ic-rounded apply only to --objective combat")
+            options = {**(options or {}), "ic_exact": not a.ic_rounded}
         with open_pinned(a.zip) as zf:
             rep = build_report(zf, a.tag, a.date, a.role, a.chassis_class, a.objective, a.top, a.limit,
                                a.upgrades, targets, a.assume_technologies, dlcs, a.start, a.enemy,

@@ -104,8 +104,11 @@ def naive_top(rows):
 
 def rank(rows, technologies, opponents, opponent_info, *, dlcs=(), stat_context="date", land, combat=None,
          max_candidates=dc.DEFAULT_CANDIDATES, terrains=dc.DEFAULT_TERRAINS, runs=dc.DEFAULT_RUNS,
-         seed=dc.DEFAULT_SEED, terrain_weights=None, ic_exact=False):
-    """Rank tank designer rows by simulated combat -> (ranked rows with ``combat``, combat report section)."""
+         seed=dc.DEFAULT_SEED, terrain_weights=None, ic_exact=True):
+    """Rank tank designer rows by simulated combat -> (ranked rows with ``combat``, combat report section).
+
+    Both sides hold exactly the same equipment IC by default (M013c); ``ic_exact=False`` keeps the previous comparison,
+    which rounds your division count down."""
     dc._positive("--combat-candidates", max_candidates)
     dc._positive("--combat-runs", runs)
     terrain_weights = dc.check_weights(terrain_weights)
