@@ -1,0 +1,22 @@
+{
+ "schema": "naval_lab_batch/1",
+ "name": "Destroyer screen size behind a battle line, by weather",
+ "description": "Screened vs unscreened battle line: how many destroyers to add, across an uncertain weather hit factor. Screen counts differ in IC, so IC exchange is compared, not equal budgets.",
+ "base": "screened_vs_unscreened_battle_line",
+ "grid": {
+  "sides.mine.fleet.1.quantity": [
+   4,
+   8,
+   16
+  ]
+ },
+ "sensitivity": {
+  "input": "battle.weather_naval_hit_factor",
+  "values": [
+   0.5,
+   0.75,
+   1.0
+  ],
+  "metric": "ic_exchange"
+ }
+}

@@ -11,6 +11,7 @@ from contextlib import redirect_stdout
 import pytest
 
 from tools.approx import naval_lab as nl
+from tools.approx import naval_lab_batch as nb
 from tools.approx import naval_matchup as nm
 from tools.approx.clausewitz import open_pinned
 
@@ -129,3 +130,69 @@ def test_schema_exposes_every_simulator_setting_with_its_default(sim):
         fields = {f.name: f.default for f in dataclasses.fields(cls) if f.name not in ("side_a", "side_b")}
         assert {k: v["default"] for k, v in nl.SPEC[section].items()} == fields
         assert all(v["provenance"] for v in nl.SPEC[section].values())
+
+
+# L03b: hourly timeline, per-side outcomes, CSV and batches
+
+@pytest.mark.parametrize("name", [LINE, IC])
+def test_timeline_ends_at_the_reported_end_state(zf, name):
+    rep = nl.build_report(zf, _scenario(name))
+    rows, final = rep["timeline"]["value"], rep["results"]["value"]["final"]
+    assert rows[-1] == {k: final[k] for k in nl.TIMELINE_COLUMNS}
+    assert [r["hour"] for r in rows] == list(range(final["hour"] + 1))
+    o, s = rep["outcomes"]["value"], rep["summary"]["value"]
+    assert o["mine"]["hp_end"] == rows[-1]["a_total_hp"] and o["enemy"]["hp_end"] == rows[-1]["b_total_hp"]
+    assert o["enemy"]["full_hp_ship_equivalents_lost"] == pytest.approx(
+        rows[0]["b_full_hp_ship_equivalents"] - rows[-1]["b_full_hp_ship_equivalents"])
+    assert o["mine"]["ic_equivalent_strength_damage"] == s["my_ic_equivalent_damage_taken"]
+    assert o["more_hp_at_end"] == ("mine" if rows[-1]["a_total_hp"] > rows[-1]["b_total_hp"] else "enemy")
+
+
+def test_timeline_csv_from_the_cli(tmp_path):
+    path = tmp_path / "hours.csv"
+    code, out = _cli([LINE, "--csv", str(path), "--format", "json"])
+    assert code == 0
+    lines = path.read_text(encoding="utf-8").splitlines()
+    assert lines[0].split(",") == list(nl.TIMELINE_COLUMNS)
+    assert len(lines) == len(json.loads(out)["timeline"]["value"]) + 1
+    code, out = _cli([LINE, "--csv", str(tmp_path / "no" / "dir.csv")])
+    assert code == 2 and "cannot write --csv" in out
+
+
+def test_committed_batch_runs_from_its_file(tmp_path):
+    name = "eng_screen_count_by_weather"
+    assert nb.batch_names() == [name]
+    path = tmp_path / "rows.csv"
+    code, out = _cli(["--batch", name, "--format", "json", "--csv", str(path)])
+    rep = json.loads(out)
+    assert code == 0 and rep["row_count"] == 9 and rep["failed_rows"] == 0
+    assert len(path.read_text(encoding="utf-8").splitlines()) == 10
+    context = rep["sensitivity"]["value"]["contexts"][0]
+    assert [e["value"] for e in context["per_value"]] == [0.5, 0.75, 1.0]
+    code, out = _cli(["--batch", name])
+    assert code == 0 and "Sensitivity to battle.weather_naval_hit_factor" in out
+
+
+@pytest.mark.parametrize("batch", [{"scenarios": [LINE]}, {"base": LINE}])
+def test_one_point_batch_equals_the_single_scenario_report(zf, batch):
+    rep = nl.build_report(zf, _scenario(LINE))
+    row, = nb.build_batch_report({"schema": nb.BATCH_SCHEMA, **batch}, zf=zf)["rows"]
+    o = rep["outcomes"]["value"]
+    assert row["status"] == "OK" and row["ic_exchange"] == rep["summary"]["value"]["ic_exchange"]
+    for side in nl.SIDES:
+        assert row[f"{side}_ic_damage"] == o[side]["ic_equivalent_strength_damage"]
+        assert row[f"{side}_hp_lost_fraction"] == o[side]["hp_lost_fraction"]
+        assert row[f"{side}_ic_fielded"] == rep["sides"][side]["ic_fielded"]
+
+
+@pytest.mark.parametrize("batch,message", [
+    ({"base": LINE, "extra": 1}, "unsupported key"),
+    ({"base": LINE, "grid": {"sides.mine.fleet.9.quantity": [1]}}, "not an index"),
+    ({"base": LINE, "grid": {"battle.region": ["x"]}}, "unsupported key"),
+    ({"base": LINE, "sensitivity": {"input": "battle.duration_hours", "values": [1, 2], "metric": "x"}}, "metric"),
+])
+def test_bad_batches_fail_closed(tmp_path, batch, message):
+    path = tmp_path / "b.json"
+    path.write_text(json.dumps({"schema": nb.BATCH_SCHEMA, **batch}))
+    code, out = _cli(["--batch", str(path)])
+    assert code == 2 and message in out

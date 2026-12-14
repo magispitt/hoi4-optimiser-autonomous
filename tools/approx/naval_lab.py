@@ -8,12 +8,16 @@ v0.5; several entries may share a hull, so mixed designs are allowed. Designs re
 Simulator v2.2 only through the designer's own adapter; both are imported unmodified and nothing here recomputes a
 combat formula. Unknown keys and unsupported inputs fail closed (exit 2). Never exactness evidence.
 
-CLI:  python -m tools.approx.naval_lab <scenario.json | example name> [--format json|text|markdown]
-      python -m tools.approx.naval_lab --list-examples
+L03b adds the hourly timeline (``--csv``), per-side outcomes and batches (``naval_lab_batch``).
+
+CLI:  python -m tools.approx.naval_lab <scenario.json | example name> [--format json|text|markdown] [--csv FILE]
+      python -m tools.approx.naval_lab --batch <batch.json | batch name> [--format ...] [--csv FILE]
+      python -m tools.approx.naval_lab --list-examples | --list-batches
 """
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import math
 import sys
@@ -51,6 +55,16 @@ UNRESOLVED_ALWAYS = (
     "conditional (e.g. DLC-gated) start technologies are excluded by tech_at_date; name them in "
     "assume_technologies if wanted",
 )
+
+TIMELINE_COLUMNS = ("hour", "a_screen_hp", "a_capital_hp", "a_carrier_hp", "a_sub_hp", "a_total_hp",
+                    "b_screen_hp", "b_capital_hp", "b_carrier_hp", "b_sub_hp", "b_total_hp", "a_screen_efficiency",
+                    "b_screen_efficiency", "a_positioning", "b_positioning", "a_full_hp_ship_equivalents",
+                    "b_full_hp_ship_equivalents", "a_ic_equivalent_str_damage", "b_ic_equivalent_str_damage")
+TIMELINE_NOTE = "columns a_ are side 'mine', b_ side 'enemy'; HP is expected value by line"
+OUTCOME_NOTE = ("strength damage only: the kernel has no retreat and removes no ship at a sinking threshold, so "
+                "'full-HP ship equivalents lost' is HP lost over ship HP, not a count of ships sunk, and 'more HP "
+                "at the end' is not a victory")
+TEXT_EVERY_HOURS = 6
 
 
 class NavalLabError(nm.NavalMatchupError):
@@ -288,6 +302,20 @@ def size_fleets(fleets, sizing):
     return counts, budget
 
 
+def outcomes(summary):
+    """Per-side losses read off ``naval_matchup.summary``, and which side holds more HP at the end."""
+    out = {}
+    for side, key, ic in (("mine", "my", "my_ic_equivalent_damage_taken"),
+                          ("enemy", "enemy", "enemy_ic_equivalent_damage_taken")):
+        hp, ships = summary[f"{key}_hp"], summary[f"{key}_full_hp_ship_equivalents"]
+        out[side] = {"hp_start": hp["start"], "hp_end": hp["end"], "hp_lost_fraction": hp["lost_fraction"],
+                     "full_hp_ship_equivalents_lost": ships["start"] - ships["end"],
+                     "ic_equivalent_strength_damage": summary[ic]}
+    a, b = out["mine"]["hp_end"], out["enemy"]["hp_end"]
+    out["more_hp_at_end"] = "equal" if math.isclose(a, b, rel_tol=1e-9) else "mine" if a > b else "enemy"
+    return out
+
+
 def build_report(zf, scenario):
     from tools.approx.designer_bridge import load_designer
     sc = validate_scenario(scenario)
@@ -338,6 +366,9 @@ def build_report(zf, scenario):
         "results": tagged({"hour_0": res["timeline"][0], "final": res["timeline"][-1],
                            "model_status": res["model_status"]}, "APPROXIMATED", nm.SIM_NOTE),
         "summary": tagged(nm.summary(result), "APPROXIMATED", nm.SIM_NOTE + "; from your side"),
+        "outcomes": tagged(outcomes(nm.summary(result)), "APPROXIMATED", OUTCOME_NOTE),
+        "timeline": tagged([{k: point[k] for k in TIMELINE_COLUMNS} for point in res["timeline"]], "APPROXIMATED",
+                           TIMELINE_NOTE),
         "unresolved": [tagged(u, "UNRESOLVED") for u in UNRESOLVED_ALWAYS],
     }
 
@@ -376,6 +407,26 @@ def _outcome_rows(rep):
            _fmt(s["enemy_ic_equivalent_damage_taken"], 1)]
 
 
+def _timeline_table(rep):
+    """Every ``TEXT_EVERY_HOURS`` hours and the last hour; every hour is in json and --csv."""
+    rows = rep["timeline"]["value"]
+    header = ["hour"] + [f"{s} {c}" for s in SIDES for c in ("screen HP", "capital HP", "carrier HP", "sub HP",
+                                                             "screening", "positioning")]
+    body = [[str(r["hour"])] + [_fmt(r[f"{p}_{c}"], 2 if c in ("screen_efficiency", "positioning") else 1)
+                                for p in "ab" for c in ("screen_hp", "capital_hp", "carrier_hp", "sub_hp",
+                                                        "screen_efficiency", "positioning")]
+            for i, r in enumerate(rows) if r["hour"] % TEXT_EVERY_HOURS == 0 or i == len(rows) - 1]
+    return header, body
+
+
+def write_csv(rep, path):
+    """The hourly timeline as CSV."""
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, TIMELINE_COLUMNS)
+        writer.writeheader()
+        writer.writerows(rep["timeline"]["value"])
+
+
 def _head(rep):
     sz = rep["sizing"]["value"]
     size = "explicit ship counts" if sz["mode"] == "explicit" else f"equal IC (budget {sz['ic_budget']:g})"
@@ -390,6 +441,9 @@ def render_text(rep):
     L += [f"  {x}" for x in _setting_lines(rep)]
     L += [f"  {name} [APPROXIMATED]: mine {a}, enemy {b}" for name, a, b in _outcome_rows(rep)]
     L.append(f"  IC exchange (enemy damage / mine) [APPROXIMATED]: {_fmt(rep['summary']['value']['ic_exchange'])}")
+    L.append(f"  more HP at end [APPROXIMATED]: {rep['outcomes']['value']['more_hp_at_end']} ({OUTCOME_NOTE})")
+    header, body = _timeline_table(rep)
+    L += [f"  Timeline (every {TEXT_EVERY_HOURS} h):", "  " + " | ".join(header)] + ["  " + " | ".join(r) for r in body]
     L += [f"  [UNRESOLVED] {u['value']}" for u in rep["unresolved"]]
     return "\n".join(L)
 
@@ -402,7 +456,11 @@ def render_markdown(rep):
     L += ["", "## Outcome", "", "| measure | mine | enemy |", "|---|---|---|"]
     L += ["| " + " | ".join(row) + " |" for row in _outcome_rows(rep)]
     L += ["", f"IC exchange (enemy damage / mine): {_fmt(rep['summary']['value']['ic_exchange'])}.",
-          "", "## Not modelled", ""] + [f"- {u['value']}" for u in rep["unresolved"]]
+          "", f"More HP at end: {rep['outcomes']['value']['more_hp_at_end']} ({OUTCOME_NOTE}).", "",
+          f"## Timeline (every {TEXT_EVERY_HOURS} h)", ""]
+    header, body = _timeline_table(rep)
+    L += ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)] + ["| " + " | ".join(r) + " |" for r in body]
+    L += ["", "## Not modelled", ""] + [f"- {u['value']}" for u in rep["unresolved"]]
     return "\n".join(L)
 
 
@@ -431,9 +489,20 @@ def main(argv=None):
     ap.add_argument("scenario", nargs="?", help="scenario JSON file or bundled example name")
     ap.add_argument("--format", choices=("json", "text", "markdown"), default="text")
     ap.add_argument("--list-examples", action="store_true")
+    ap.add_argument("--csv", default=None, help="also write the hourly timeline (or batch rows) to this CSV file")
+    ap.add_argument("--batch", default=None, help="batch JSON file or bundled batch name (see --list-batches)")
+    ap.add_argument("--list-batches", action="store_true")
     ap.add_argument("--zip", default=None)
     a = ap.parse_args(argv)
+    from tools.approx import naval_lab_batch as nb
     try:
+        if a.list_batches:
+            print("\n".join(nb.batch_names()))
+            return 0
+        if a.batch:
+            if a.scenario:
+                raise NavalLabError("give a scenario or --batch, not both")
+            return nb.run_cli(a.batch, a.format, a.csv, a.zip)
         if a.list_examples:
             print("\n".join(example_names()))
             return 0
@@ -442,6 +511,11 @@ def main(argv=None):
         scenario = validate_scenario(load_scenario(a.scenario))
         with open_pinned(a.zip) as zf:
             rep = build_report(zf, scenario)
+        if a.csv:
+            try:
+                write_csv(rep, a.csv)
+            except OSError as exc:
+                raise NavalLabError(f"cannot write --csv {a.csv}: {exc}") from exc
     except (nm.NavalMatchupError, DesignerBridgeError, TechAtDateError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "result": "UNRESOLVED",
                           "error": str(exc)}))

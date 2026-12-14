@@ -1,0 +1,46 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-14T10:05:38Z",
+ "run_finished_at": "2026-12-14T10:16:00Z",
+ "starting_commit": "42dc7c4d6e8d2cc75ad4f5691d59a56df24aa81c",
+ "precommit_head": "6d043cec7b9427b8df49a6a7e8f16cddb9fb990b",
+ "status": "PROGRESS_COMMITTED",
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "topic": "L03b complete: naval_lab timelines, outcomes, CSV and batch; cursor 186 -> 187",
+ "files_changed": [
+  "tools/approx/naval_lab.py",
+  "tools/approx/naval_lab_batch.py",
+  "tools/approx/naval_batches/eng_screen_count_by_weather.json",
+  "tools/approx/tests/test_naval_lab.py",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/README.md",
+  "PRODUCT_ROADMAP.json",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261214T101600Z_L03b_naval_lab_reports_batch.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest tools/approx/tests/test_front_door.py test_project_readiness.py test_naval_matchup.py test_naval_lab.py (133 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "evidence_used": [
+  "certified Naval Combat Simulator v2.2 and Ship Designer v0.5 through designer_bridge (imported unmodified)",
+  "pinned game files (read-only)"
+ ],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[187] (L06a).",
+ "notes": "project: L03. user can now: see a naval battle hour by hour (HP by line, screening, positioning; CSV), read each side's HP, ship-equivalent and IC-equivalent losses, and compare fleet options in a batch with a sensitivity table. example: python -m tools.approx.naval_lab --batch eng_screen_count_by_weather. In that batch 16 destroyers give the highest IC exchange of 4/8/16 at all three weather factors, but the options cost different IC, so this is not an equal-budget result. evidence: a one-point batch equals the single-scenario report; the last timeline row equals the reported end state. limitations: expected-value timeline up to 72 h; strength damage only, no retreat or sinking threshold, so ship equivalents are not ships sunk; no spotting, doctrines, MIOs or carrier wings from designs; no in-game reference. effects: L04 can build on the timeline; L03c is next for L03. flagship advisor and benchmark results unchanged. known failures: none new (ship_designs reliability and IC-composition contradictions still apply)."
+}
