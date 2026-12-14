@@ -21,7 +21,7 @@ def test_committed_report_and_markdown_are_reproducible():
 
 
 def test_counts_equal_the_inputs_counts(inputs):
-    matrix, condition, dlc, leader, v3 = inputs
+    matrix, condition, dlc, leader, v3 = inputs[:5]
     r = committed()
     t = r["totals"]
     assert t["matrix_instances"] == matrix["instance_count"] == len(matrix["instances"])
@@ -53,11 +53,64 @@ def test_unknown_reason_is_not_silently_dropped(inputs):
     bad = copy.deepcopy(inputs)
     next(i for i in bad[0]["instances"] if i["category"] == "UNRESOLVED")["diagnostic_reason"] = "NEW_REASON"
     with pytest.raises(ValueError, match="no evidence requirement"):
-        m.build_report(*bad)
+        m.build_report(*bad, **cli.snapshot_fingerprints())
 
 
 def test_inputs_from_different_sources_are_rejected(inputs):
     bad = copy.deepcopy(inputs)
     bad[3]["source_sha256"] = "0" * 64
     with pytest.raises(ValueError, match="disagree on source_sha256"):
-        m.build_report(*bad)
+        m.build_report(*bad, **cli.snapshot_fingerprints())
+
+
+def test_v2_counts_equal_the_later_inputs_counts(inputs):
+    mio, autonomy, reach, tristate = inputs[5:]
+    r = committed()
+    t = r["totals"]
+    assert r["report_version"] == 2
+    truth = [row["truth"] for row in tristate["rows"]]
+    assert t["unresolved_sites_tristate"] == {k: truth.count(k) for k in ("TRUE", "FALSE", "UNKNOWN")}
+    assert sum(t["unresolved_sites_tristate"].values()) == t["unresolved"] == tristate["evaluated_instance_count"]
+    for name, d in r["domains"].items():
+        assert sum(d["unresolved_tristate"].values()) == d["category_counts"]["UNRESOLVED"], name
+    fields = r["v3_fields"]
+    status = [f["blocker_status"] for f in fields.values()]
+    assert t["v3_field_blocker_status"] == {k: status.count(k)
+                                            for k in ("RESOLVED", "BOUNDED_NO_EFFECT", "UNRESOLVED")}
+    assert f"{mio['counts']['bounded_none']} of {mio['counts']['organizations']}" \
+        in fields["mio_instances"]["bound_evidence"]
+    for name, kind in (("country_state", "original_tag"), ("variable_values", "country_variable")):
+        assert f"for {reach['summary'][kind]['instances']} sites, " \
+               f"{reach['summary'][kind]['by_category']['UNRESOLVED']} of them unresolved" \
+            in fields[name]["bound_evidence"]
+    assert f"for {autonomy['observed_relation_count']} observed relations" \
+        in fields["active_subjects"]["bound_evidence"]
+
+
+def test_only_the_subject_field_is_bounded_and_its_limit_is_stated():
+    fields = committed()["v3_fields"]
+    bounded = [n for n, f in fields.items() if f["blocker_status"] == "BOUNDED_NO_EFFECT"]
+    assert bounded == ["active_subjects"]
+    assert "not examined" in fields["active_subjects"]["bound_limit"]
+    assert all(f["v3_presence_state"] == "UNRESOLVED" for f in fields.values())
+
+
+def test_losing_a_bound_reopens_the_field(inputs):
+    bad = copy.deepcopy(inputs)
+    bad[6]["active_subjects_effect_on_factory_efficiency_via_autonomy_rules"] = "ALTERNATIVES_LISTED"
+    r = m.build_report(*bad, **cli.snapshot_fingerprints())
+    assert r["v3_fields"]["active_subjects"]["blocker_status"] == "UNRESOLVED"
+    assert r["totals"]["v3_field_blocker_status"]["BOUNDED_NO_EFFECT"] == 0
+
+
+@pytest.mark.parametrize("index, mutate, message", [
+    (5, lambda d: d.update(snapshot_sha256="0" * 64), "MIO bound is for a different snapshot"),
+    (6, lambda d: d.update(snapshot_sha256="0" * 64), "autonomy bound is for a different snapshot"),
+    (7, lambda d: d["instances"][0].update(path="common/nowhere.txt"), "does not match its matrix instance"),
+    (8, lambda d: d["rows"].pop(), "not the matrix's UNRESOLVED instances"),
+])
+def test_later_inputs_that_disagree_are_rejected(inputs, index, mutate, message):
+    bad = copy.deepcopy(inputs)
+    mutate(bad[index])
+    with pytest.raises(ValueError, match=message):
+        m.build_report(*bad, **cli.snapshot_fingerprints())

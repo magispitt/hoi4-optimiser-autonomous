@@ -1,0 +1,50 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-14T02:05:38Z",
+ "run_finished_at": "2026-12-14T02:09:08Z",
+ "starting_commit": "24ed4aac5c33d3d9ceefd9ca6320170292e6994c",
+ "precommit_head": "24ed4aac5c33d3d9ceefd9ca6320170292e6994c",
+ "status": "PROGRESS_COMMITTED",
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "topic": "A032 complete: v0.90 blocker remainder report v2; cursor 179 -> 180",
+ "files_changed": [
+  "working/v090/source_provenance/source_blocker_remainder.py",
+  "working/v090/source_provenance/source_blocker_remainder_cli.py",
+  "working/v090/source_provenance/test_source_blocker_remainder.py",
+  "working/v090/source_provenance/BLOCKER_REMAINDER.json",
+  "working/v090/source_provenance/BLOCKER_REMAINDER.md",
+  ".github/workflows/control-plane.yml",
+  "OPEN_ISSUES.json",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261214T020908Z_A032_blocker_remainder_v2.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_source_blocker_remainder.py (12 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "source-contract-v2 workflow pytest list (508 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "source_blocker_remainder_cli.py --check and tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "coverage matrix v2 --check step (needs intermediate CI outputs)",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "evidence_used": [
+  "committed diagnostic reports A016, A022, A024-A026, A028-A031 and the accepted pre-turn snapshot (read-only)"
+ ],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[180] (M015).",
+ "notes": "project: exact. user can now: read in one file, per v3-blocked field, whether it still matters for factory-efficiency start provenance, with the bound, its limit and the next evidence. example: python working/v090/source_provenance/source_blocker_remainder_cli.py --check; less working/v090/source_provenance/BLOCKER_REMAINDER.md. result: 0 fields RESOLVED, 1 BOUNDED_NO_EFFECT (active_subjects, autonomy-state definitions only), 6 UNRESOLVED; 117 unresolved sites of which 3 FALSE and 114 UNKNOWN against observed pre-turn state. evidence: report counts equal the inputs' counts; inputs for another snapshot or mismatched instances fail closed. limitations: a summary only; nothing is resolved, no ledger is attempted, the primary blocker stays open; DLC stays UNRESOLVED because 29 sites are unanchored. flagship advisor and benchmark results unchanged. dependent projects: A040 (report v3) builds on this. known failures: none observed. one step added to control-plane.yml so the report's staleness is checked when only source_universe reports change."
+}

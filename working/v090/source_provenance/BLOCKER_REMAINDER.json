@@ -127,7 +127,12 @@
         "UNRESOLVED": 0
       },
       "instance_count": 10,
-      "unresolved_reasons": []
+      "unresolved_reasons": [],
+      "unresolved_tristate": {
+        "FALSE": 0,
+        "TRUE": 0,
+        "UNKNOWN": 0
+      }
     },
     "common/country_leader": {
       "category_counts": {
@@ -149,7 +154,12 @@
           "instance_count": 49,
           "next_evidence": "Source-backed proof of which serialized fields list every adviser/leader trait in force, so that an absent trait id can be read as inactive."
         }
-      ]
+      ],
+      "unresolved_tristate": {
+        "FALSE": 0,
+        "TRUE": 0,
+        "UNKNOWN": 49
+      }
     },
     "common/decisions": {
       "category_counts": {
@@ -171,7 +181,12 @@
           "instance_count": 7,
           "next_evidence": "Source-backed proof that active decision modifiers are completely serialized, so that an absent decision id can be read as inactive."
         }
-      ]
+      ],
+      "unresolved_tristate": {
+        "FALSE": 0,
+        "TRUE": 0,
+        "UNKNOWN": 7
+      }
     },
     "common/dynamic_modifiers": {
       "category_counts": {
@@ -180,7 +195,12 @@
         "UNRESOLVED": 0
       },
       "instance_count": 71,
-      "unresolved_reasons": []
+      "unresolved_reasons": [],
+      "unresolved_tristate": {
+        "FALSE": 0,
+        "TRUE": 0,
+        "UNKNOWN": 0
+      }
     },
     "common/ideas": {
       "category_counts": {
@@ -202,7 +222,12 @@
           "instance_count": 3,
           "next_evidence": "Brace-path anchoring of the modifier line to one idea id in the pinned file, then the same active-idea membership test the other idea rows use."
         }
-      ]
+      ],
+      "unresolved_tristate": {
+        "FALSE": 3,
+        "TRUE": 0,
+        "UNKNOWN": 0
+      }
     },
     "common/military_industrial_organization": {
       "category_counts": {
@@ -263,7 +288,12 @@
           "instance_count": 8,
           "next_evidence": "Activation semantics for an unlocked trait (assigned design team/line), since unlocking is not use."
         }
-      ]
+      ],
+      "unresolved_tristate": {
+        "FALSE": 0,
+        "TRUE": 0,
+        "UNKNOWN": 53
+      }
     },
     "common/modifiers": {
       "category_counts": {
@@ -283,7 +313,12 @@
           "instance_count": 4,
           "next_evidence": "A source-defined rule saying when the static difficulty modifier is applied."
         }
-      ]
+      ],
+      "unresolved_tristate": {
+        "FALSE": 0,
+        "TRUE": 0,
+        "UNKNOWN": 4
+      }
     },
     "common/national_focus": {
       "category_counts": {
@@ -303,7 +338,12 @@
           "instance_count": 1,
           "next_evidence": "A complete completed-focus history for the granting country; the single-value field cannot show absence."
         }
-      ]
+      ],
+      "unresolved_tristate": {
+        "FALSE": 0,
+        "TRUE": 0,
+        "UNKNOWN": 1
+      }
     },
     "common/technologies": {
       "category_counts": {
@@ -312,13 +352,18 @@
         "UNRESOLVED": 0
       },
       "instance_count": 11,
-      "unresolved_reasons": []
+      "unresolved_reasons": [],
+      "unresolved_tristate": {
+        "FALSE": 0,
+        "TRUE": 0,
+        "UNKNOWN": 0
+      }
     }
   },
   "factory_efficiency_execution_authorized": false,
   "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
   "primary_blocker_status": "OPEN",
-  "report_version": 1,
+  "report_version": 2,
   "snapshot_sha256": "6f043919c81deb8446463751d1ff63f07511e6db0379634336622b0110c004e9",
   "source_applicability_proven": false,
   "source_sha256": "f5cda349e661ab608534f15723ecc591d890873d3221a35092412c8c52cdb845",
@@ -328,40 +373,71 @@
     "resolved_active": 6,
     "resolved_inactive": 209,
     "unresolved": 117,
+    "unresolved_sites_tristate": {
+      "FALSE": 3,
+      "TRUE": 0,
+      "UNKNOWN": 114
+    },
+    "v3_field_blocker_status": {
+      "BOUNDED_NO_EFFECT": 1,
+      "RESOLVED": 0,
+      "UNRESOLVED": 6
+    },
     "v3_unresolved_fields": 7
   },
   "v3_fields": {
     "active_dlc_ids": {
+      "blocker_status": "UNRESOLVED",
+      "bound_evidence": "A025: 17 sites reference has_dlc, 0 of them active or unresolved; 29 sites could not be anchored.",
+      "bound_limit": "An unanchored site may be DLC-gated, and a lexical has_dlc is not proof of gating.",
       "next_evidence": "A source-defined bit order for the serialized DLC bitset.",
       "reason": "Chat 1 preserves DLC state as integer bitset 257535. v2 requires textual DLC IDs and offers no unresolved/bitset representation; converting it requires source/decoder semantics not present in the accepted observation.",
       "v3_presence_state": "UNRESOLVED"
     },
     "active_identifiers": {
+      "blocker_status": "UNRESOLVED",
+      "bound_evidence": "A026: BOUNDED_NO_CAP_GAIN_START_KEY_FOR_ANY_SERIALIZED_LEADER (active country-leader traits only).",
+      "bound_limit": "The leader pointer and decision/conditional identities stay unresolved.",
       "next_evidence": "A source-backed active-leader pointer rule and complete decision/conditional identities.",
       "reason": "The v2 field is bare arrays with no completeness/presence wrapper. Chat 1 has an unresolved active-country-leader pointer and unresolved decision/conditional semantics, so emitting arrays could falsely imply a complete active set.",
       "v3_presence_state": "UNRESOLVED"
     },
     "active_persistent_effects": {
+      "blocker_status": "UNRESOLVED",
+      "bound_evidence": "A031: of 117 unresolved sites 0 are TRUE, 3 FALSE and 114 UNKNOWN against observed flags, decisions, focuses and ideas.",
+      "bound_limit": "FALSE uses the matrix's reading that the observed idea list is complete.",
       "next_evidence": "Source binding of each observed flag, decision, focus and timed idea to its effect.",
       "reason": "Flags, decisions, focus/history and timed-idea state are observed, but v2 requires source-bound active persistent-effect containers. Source applicability/provenance is unresolved and the bare array cannot encode that unresolved state.",
       "v3_presence_state": "UNRESOLVED"
     },
     "active_subjects": {
-      "next_evidence": "Per-subject military and civilian factory counts from an accepted pre-turn source.",
+      "blocker_status": "BOUNDED_NO_EFFECT",
+      "bound_evidence": "A029: BOUNDED_NONE for 11 observed relations; 21 autonomy states scanned, 0 with any efficiency key.",
+      "bound_limit": "Autonomy state definitions only: content merely conditional on having subjects is not examined, and the field itself stays UNRESOLVED in v3.",
+      "next_evidence": "None for factory efficiency within the stated limit.",
       "reason": "The 11 subject/autonomy relations are exact, but v2 additionally requires per-subject military_factory_counts and civilian_factory_counts. Those inventories are not present in the accepted Chat 1 snapshot.",
       "v3_presence_state": "UNRESOLVED"
     },
     "country_state": {
+      "blocker_status": "UNRESOLVED",
+      "bound_evidence": "A030: original_tag is gating for 82 sites, 14 of them unresolved.",
+      "bound_limit": "Conditions are not evaluated.",
       "next_evidence": "An attested original_tag value for the observed country.",
       "reason": "v2 requires original_tag as a string. The accepted Chat 1 snapshot does not serialize or attest original_tag; ENG target context cannot be promoted to an observed original_tag.",
       "v3_presence_state": "UNRESOLVED"
     },
     "mio_instances": {
+      "blocker_status": "UNRESOLVED",
+      "bound_evidence": "A028: 4 of 16 serialized organisations are bounded to none; 12 keep efficiency alternatives.",
+      "bound_limit": "Selected traits and policies are not serialized; allowed_policies completeness is not attested.",
       "next_evidence": "Serialized or source-derivable selected policies and selected traits per MIO.",
       "reason": "Every serialized MIO explicitly lacks a distinct selected-policy field. v2 requires selected_policies and selected_traits arrays with no ABSENT/UNRESOLVED state. Empty arrays would incorrectly turn absence into none; unlocked_traits are not silently relabelled selected_traits.",
       "v3_presence_state": "UNRESOLVED"
     },
     "variable_values": {
+      "blocker_status": "UNRESOLVED",
+      "bound_evidence": "A030: country variables are gating for 76 sites, 5 of them unresolved.",
+      "bound_limit": "Conditions are not evaluated.",
       "next_evidence": "A representation or source rule for the serialized array-valued country variables.",
       "reason": "Chat 1 country variables include the serialized random array as well as numeric values. v2 permits only number/numeric-string values and has no presence/completeness wrapper, so silently dropping incompatible serialized state would overclaim completeness.",
       "v3_presence_state": "UNRESOLVED"

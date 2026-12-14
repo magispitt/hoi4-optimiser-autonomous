@@ -1,6 +1,6 @@
-"""v0.90 blocker remainder report (A027, diagnostics only).
+"""v0.90 blocker remainder report v2 (A027, extended by A032; diagnostics only).
 
-Aggregates five committed diagnostics into one list of every remaining reason
+Aggregates nine committed diagnostics into one list of every remaining reason
 the factory-efficiency cap/gain/start provenance is unresolved, grouped by
 contributor domain and by v3 root field, with the next evidence each needs:
 
@@ -8,7 +8,15 @@ contributor domain and by v3 root field, with the next evidence each needs:
 * tri-state evaluation of RESOLVED_ACTIVE contributors (A024),
 * DLC-gated contributor bound (A025),
 * serialized ruling-party leader bound (A026),
-* v3 presence-aware reconciliation (A016).
+* v3 presence-aware reconciliation (A016),
+* MIO efficiency bound (A028), autonomy-rule bound (A029), original_tag and
+  country-variable reach (A030),
+* tri-state evaluation of UNRESOLVED instances (A031).
+
+Each v3 field gets a blocker status: ``BOUNDED_NO_EFFECT`` only where a bound
+says so (with its scope and limit), else ``UNRESOLVED``. No field is ever
+``RESOLVED`` here, because the reconciliation must still project all of them
+as UNRESOLVED.
 
 It resolves nothing and authorizes nothing. An input that disagrees with the
 others, or carries a reason this module has no evidence requirement for, fails
@@ -18,7 +26,9 @@ import json
 from collections import Counter
 
 CLASSIFICATION = "NON_AUTHORITATIVE_V090_BLOCKER_REMAINDER"
-REPORT_VERSION = 1
+REPORT_VERSION = 2
+BOUNDED = "BOUNDED_NO_EFFECT"
+UNRESOLVED = "UNRESOLVED"
 BLOCKER = "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED"
 
 # (source_domain, category_reason, diagnostic_reason) -> next evidence needed.
@@ -69,11 +79,92 @@ def _require(condition, message):
         raise ValueError(message)
 
 
-def build_report(matrix, condition_eval, dlc, leader, reconciliation):
-    """Combine the five parsed input reports. Pure; raises ValueError on inconsistency."""
+def _site(row):
+    return (row["path"], tuple(row["brace_path"]), tuple(row["components"]))
+
+
+def _check_later_inputs(matrix, mio, autonomy, reach, tristate, snapshot_file_sha256,
+                        snapshot_canonical_sha256):
+    """A028-A031 must describe the same snapshot and the same matrix instances."""
+    _require(snapshot_canonical_sha256 == matrix["snapshot_sha256"], "matrix is for a different snapshot")
+    for name, report in (("MIO bound", mio), ("variable reach", reach)):
+        _require(report["snapshot_sha256"] == snapshot_canonical_sha256, f"{name} is for a different snapshot")
+    # A029 records the hash of the snapshot file rather than the canonical snapshot hash.
+    _require(autonomy["snapshot_sha256"] == snapshot_file_sha256, "autonomy bound is for a different snapshot")
+
+    instances = matrix["instances"]
+    _require(reach["instance_count"] == len(instances), "variable reach instance count differs from the matrix")
+    for row in reach["instances"]:
+        i = row["instance"]
+        _require(0 <= i < len(instances) and instances[i]["path"] == row["path"]
+                 and instances[i]["category"] == row["category"]
+                 and instances[i]["components"] == row["components"],
+                 f"variable reach row {i} does not match its matrix instance")
+    _require(Counter(map(_site, tristate["rows"]))
+             == Counter(_site(i) for i in instances if i["category"] == UNRESOLVED),
+             "UNRESOLVED tri-state rows are not the matrix's UNRESOLVED instances")
+
+
+def _unresolved_reaching(reach, kind):
+    return sum(1 for row in reach["instances"] if row["category"] == UNRESOLVED
+               and any(ref["gating"] and ref["kind"] == kind for ref in row["references"]))
+
+
+def _field_statuses(dlc, leader, mio, autonomy, reach, tristate):
+    """v3 field -> (blocker status, evidence, limit), each read from the inputs."""
+    truth = Counter(r["truth"] for r in tristate["rows"])
+    dlc_open = sum(dlc["gated_by_matrix_category"][c] for c in ("RESOLVED_ACTIVE", "UNRESOLVED"))
+    dlc_bounded = dlc_open == 0 and dlc["unanchored_instance_count"] == 0
+    subjects = autonomy["active_subjects_effect_on_factory_efficiency_via_autonomy_rules"]
+    counts = mio["counts"]
+    return {
+        "active_dlc_ids": (
+            BOUNDED if dlc_bounded else UNRESOLVED,
+            f"A025: {dlc['gated_instance_count']} sites reference has_dlc, {dlc_open} of them active or "
+            f"unresolved; {dlc['unanchored_instance_count']} sites could not be anchored.",
+            "An unanchored site may be DLC-gated, and a lexical has_dlc is not proof of gating."),
+        "active_identifiers": (
+            UNRESOLVED,
+            f"A026: {leader['bound_status']} (active country-leader traits only).",
+            "The leader pointer and decision/conditional identities stay unresolved."),
+        "active_persistent_effects": (
+            UNRESOLVED,
+            f"A031: of {len(tristate['rows'])} unresolved sites {truth['TRUE']} are TRUE, {truth['FALSE']} FALSE "
+            f"and {truth['UNKNOWN']} UNKNOWN against observed flags, decisions, focuses and ideas.",
+            "FALSE uses the matrix's reading that the observed idea list is complete."),
+        "active_subjects": (
+            BOUNDED if subjects == "BOUNDED_NONE" else UNRESOLVED,
+            f"A029: {subjects} for {autonomy['observed_relation_count']} observed relations; "
+            f"{autonomy['autonomy_states_scanned']} autonomy states scanned, "
+            f"{len(autonomy['autonomy_states_with_any_efficiency_key'])} with any efficiency key.",
+            "Autonomy state definitions only: content merely conditional on having subjects is not examined, "
+            "and the field itself stays UNRESOLVED in v3."),
+        "country_state": (
+            BOUNDED if reach["country_state_original_tag"] == BOUNDED else UNRESOLVED,
+            f"A030: original_tag is gating for {reach['summary']['original_tag']['instances']} sites, "
+            f"{_unresolved_reaching(reach, 'original_tag')} of them unresolved.",
+            "Conditions are not evaluated."),
+        "mio_instances": (
+            BOUNDED if counts["with_alternatives"] == 0 else UNRESOLVED,
+            f"A028: {counts['bounded_none']} of {counts['organizations']} serialized organisations are bounded "
+            f"to none; {counts['with_alternatives']} keep efficiency alternatives.",
+            "Selected traits and policies are not serialized; allowed_policies completeness is not attested."),
+        "variable_values": (
+            BOUNDED if reach["variable_values"] == BOUNDED else UNRESOLVED,
+            f"A030: country variables are gating for {reach['summary']['country_variable']['instances']} sites, "
+            f"{_unresolved_reaching(reach, 'country_variable')} of them unresolved.",
+            "Conditions are not evaluated."),
+    }
+
+
+def build_report(matrix, condition_eval, dlc, leader, reconciliation, mio, autonomy, reach, tristate,
+                 *, snapshot_file_sha256, snapshot_canonical_sha256):
+    """Combine the nine parsed input reports. Pure; raises ValueError on inconsistency."""
     for key in ("source_sha256", "snapshot_sha256"):
-        values = {r[key] for r in (matrix, condition_eval, dlc, leader)}
+        values = {r[key] for r in (matrix, condition_eval, dlc, leader, tristate)}
         _require(len(values) == 1, f"inputs disagree on {key}: {sorted(values)}")
+    _check_later_inputs(matrix, mio, autonomy, reach, tristate, snapshot_file_sha256,
+                        snapshot_canonical_sha256)
     _require(reconciliation["source_snapshot_fingerprint"].startswith(
         "v090preturn-" + matrix["snapshot_sha256"][:40]), "v3 reconciliation is for a different snapshot")
 
@@ -106,8 +197,10 @@ def build_report(matrix, condition_eval, dlc, leader, reconciliation):
                 "component_counts": dict(sorted(Counter(c for m in members for c in m["components"]).items())),
                 "next_evidence": INSTANCE_EVIDENCE[key],
             })
+        rows_truth = Counter(r["truth"] for r in tristate["rows"] if r["source_domain"] == domain)
         domains[domain] = {
             "instance_count": len(rows),
+            "unresolved_tristate": {t: rows_truth[t] for t in ("TRUE", "FALSE", "UNKNOWN")},
             "category_counts": {c: counts[c] for c in ("RESOLVED_ACTIVE", "RESOLVED_INACTIVE", "UNRESOLVED")},
             "unresolved_reasons": reasons,
         }
@@ -120,6 +213,7 @@ def build_report(matrix, condition_eval, dlc, leader, reconciliation):
     fields = reconciliation["fields"]
     _require(len(fields) == reconciliation["unresolved_field_count"],
              "v3 reconciliation field count disagrees with its fields")
+    statuses = _field_statuses(dlc, leader, mio, autonomy, reach, tristate)
     v3_fields = {}
     for name in sorted(fields):
         state = fields[name]["v3_projection_presence_state"]
@@ -130,6 +224,10 @@ def build_report(matrix, condition_eval, dlc, leader, reconciliation):
             "reason": fields[name]["v2_blocking_reason"],
             "next_evidence": FIELD_EVIDENCE[name],
         }
+        status, evidence, limit = statuses[name]
+        v3_fields[name].update(blocker_status=status, bound_evidence=evidence, bound_limit=limit)
+        if status == BOUNDED:
+            v3_fields[name]["next_evidence"] = "None for factory efficiency within the stated limit."
 
     leader_traits = {t for row in leader["leaders"] for t in row["candidate_trait_ids"]}
     overlap = sum(1 for i in instances if i["source_domain"] == "common/country_leader"
@@ -152,6 +250,8 @@ def build_report(matrix, condition_eval, dlc, leader, reconciliation):
     }
 
     unresolved = by_category["UNRESOLVED"]
+    unresolved_truth = Counter(r["truth"] for r in tristate["rows"])
+    field_status = Counter(f["blocker_status"] for f in v3_fields.values())
     return {
         "classification": CLASSIFICATION,
         "report_version": REPORT_VERSION,
@@ -170,6 +270,8 @@ def build_report(matrix, condition_eval, dlc, leader, reconciliation):
             "unresolved": unresolved,
             "applicability_unresolved": sum(1 for i in instances if i["applicability"] == "UNRESOLVED"),
             "v3_unresolved_fields": len(v3_fields),
+            "v3_field_blocker_status": {s: field_status[s] for s in ("RESOLVED", BOUNDED, UNRESOLVED)},
+            "unresolved_sites_tristate": {t: unresolved_truth[t] for t in ("TRUE", "FALSE", "UNKNOWN")},
         },
         "cross_cutting_reasons": [
             {"id": "APPLICABILITY_NOT_PROVEN",
@@ -200,14 +302,20 @@ def dumps(report):
 
 def render_markdown(r):
     t = r["totals"]
+    s, u = t["v3_field_blocker_status"], t["unresolved_sites_tristate"]
     out = [
-        "# v0.90 blocker remainder (A027)", "",
+        "# v0.90 blocker remainder v2 (A027, A032)", "",
         f"Classification: `{r['classification']}`. Summary of existing diagnostics: it resolves nothing and "
         f"authorizes no execution. Primary blocker `{r['primary_blocker']}` stays **{r['primary_blocker_status']}**.",
         "",
         f"{t['matrix_instances']} contributor source sites: {t['resolved_active']} resolved active, "
         f"{t['resolved_inactive']} resolved inactive, **{t['unresolved']} unresolved**. "
         f"{t['v3_unresolved_fields']} v3 root fields unresolved.",
+        "",
+        f"For this blocker: {s['RESOLVED']} v3 fields resolved, {s['BOUNDED_NO_EFFECT']} bounded to no effect, "
+        f"{s['UNRESOLVED']} unresolved. Of the unresolved sites, observed pre-turn state makes {u['TRUE']} TRUE, "
+        f"{u['FALSE']} FALSE and {u['UNKNOWN']} UNKNOWN (matrix categories are not rewritten). Not every "
+        "contributor is bounded or resolved, so no ledger attempt is in scope.",
         "", "## Reasons that apply to everything", "",
     ]
     for c in r["cross_cutting_reasons"]:
@@ -221,9 +329,14 @@ def render_markdown(r):
         for g in d["unresolved_reasons"]:
             why = g["diagnostic_reason"] or g["category_reason"]
             out.append(f"| {head} | `{why}` | {g['instance_count']} | {g['next_evidence']} |")
-    out += ["", "## Unresolved v3 root fields", "", "| Field | Why | Next evidence |", "|---|---|---|"]
+    out += ["", "## v3 root fields", "",
+            "All are still UNRESOLVED in the v3 contract. The status column is about this blocker only.", "",
+            "| Field | Blocker status | Bound evidence | Limit | Next evidence |", "|---|---|---|---|---|"]
     for name, f in r["v3_fields"].items():
-        out.append(f"| `{name}` | {f['reason']} | {f['next_evidence']} |")
+        out.append(f"| `{name}` | **{f['blocker_status']}** | {f['bound_evidence']} | {f['bound_limit']} | "
+                   f"{f['next_evidence']} |")
+    out += ["", "Why each field is v3-blocked:", ""]
+    out += [f"- `{name}`: {f['reason']}" for name, f in r["v3_fields"].items()]
     dlc, lead = r["bounds"]["dlc"], r["bounds"]["country_leader"]
     out += ["", "## What is already bounded", "",
             f"- DLC: {dlc['gated_instance_count']} sites reference `has_dlc` "

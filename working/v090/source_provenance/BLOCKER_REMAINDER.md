@@ -1,8 +1,10 @@
-# v0.90 blocker remainder (A027)
+# v0.90 blocker remainder v2 (A027, A032)
 
 Classification: `NON_AUTHORITATIVE_V090_BLOCKER_REMAINDER`. Summary of existing diagnostics: it resolves nothing and authorizes no execution. Primary blocker `FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED` stays **OPEN**.
 
 332 contributor source sites: 6 resolved active, 209 resolved inactive, **117 unresolved**. 7 v3 root fields unresolved.
+
+For this blocker: 0 v3 fields resolved, 1 bounded to no effect, 6 unresolved. Of the unresolved sites, observed pre-turn state makes 0 TRUE, 3 FALSE and 114 UNKNOWN (matrix categories are not rewritten). Not every contributor is bounded or resolved, so no ledger attempt is in scope.
 
 ## Reasons that apply to everything
 
@@ -28,17 +30,29 @@ Classification: `NON_AUTHORITATIVE_V090_BLOCKER_REMAINDER`. Summary of existing 
 | `common/national_focus` | 1 | 1 | `ABSENT_FROM_SINGLE_VALUE_COMPLETED_FIELD_COMPLETENESS_NOT_ATTESTED` | 1 | A complete completed-focus history for the granting country; the single-value field cannot show absence. |
 | `common/technologies` | 11 | 0 | none by presence (applicability still unresolved) | 0 | — |
 
-## Unresolved v3 root fields
+## v3 root fields
 
-| Field | Why | Next evidence |
-|---|---|---|
-| `active_dlc_ids` | Chat 1 preserves DLC state as integer bitset 257535. v2 requires textual DLC IDs and offers no unresolved/bitset representation; converting it requires source/decoder semantics not present in the accepted observation. | A source-defined bit order for the serialized DLC bitset. |
-| `active_identifiers` | The v2 field is bare arrays with no completeness/presence wrapper. Chat 1 has an unresolved active-country-leader pointer and unresolved decision/conditional semantics, so emitting arrays could falsely imply a complete active set. | A source-backed active-leader pointer rule and complete decision/conditional identities. |
-| `active_persistent_effects` | Flags, decisions, focus/history and timed-idea state are observed, but v2 requires source-bound active persistent-effect containers. Source applicability/provenance is unresolved and the bare array cannot encode that unresolved state. | Source binding of each observed flag, decision, focus and timed idea to its effect. |
-| `active_subjects` | The 11 subject/autonomy relations are exact, but v2 additionally requires per-subject military_factory_counts and civilian_factory_counts. Those inventories are not present in the accepted Chat 1 snapshot. | Per-subject military and civilian factory counts from an accepted pre-turn source. |
-| `country_state` | v2 requires original_tag as a string. The accepted Chat 1 snapshot does not serialize or attest original_tag; ENG target context cannot be promoted to an observed original_tag. | An attested original_tag value for the observed country. |
-| `mio_instances` | Every serialized MIO explicitly lacks a distinct selected-policy field. v2 requires selected_policies and selected_traits arrays with no ABSENT/UNRESOLVED state. Empty arrays would incorrectly turn absence into none; unlocked_traits are not silently relabelled selected_traits. | Serialized or source-derivable selected policies and selected traits per MIO. |
-| `variable_values` | Chat 1 country variables include the serialized random array as well as numeric values. v2 permits only number/numeric-string values and has no presence/completeness wrapper, so silently dropping incompatible serialized state would overclaim completeness. | A representation or source rule for the serialized array-valued country variables. |
+All are still UNRESOLVED in the v3 contract. The status column is about this blocker only.
+
+| Field | Blocker status | Bound evidence | Limit | Next evidence |
+|---|---|---|---|---|
+| `active_dlc_ids` | **UNRESOLVED** | A025: 17 sites reference has_dlc, 0 of them active or unresolved; 29 sites could not be anchored. | An unanchored site may be DLC-gated, and a lexical has_dlc is not proof of gating. | A source-defined bit order for the serialized DLC bitset. |
+| `active_identifiers` | **UNRESOLVED** | A026: BOUNDED_NO_CAP_GAIN_START_KEY_FOR_ANY_SERIALIZED_LEADER (active country-leader traits only). | The leader pointer and decision/conditional identities stay unresolved. | A source-backed active-leader pointer rule and complete decision/conditional identities. |
+| `active_persistent_effects` | **UNRESOLVED** | A031: of 117 unresolved sites 0 are TRUE, 3 FALSE and 114 UNKNOWN against observed flags, decisions, focuses and ideas. | FALSE uses the matrix's reading that the observed idea list is complete. | Source binding of each observed flag, decision, focus and timed idea to its effect. |
+| `active_subjects` | **BOUNDED_NO_EFFECT** | A029: BOUNDED_NONE for 11 observed relations; 21 autonomy states scanned, 0 with any efficiency key. | Autonomy state definitions only: content merely conditional on having subjects is not examined, and the field itself stays UNRESOLVED in v3. | None for factory efficiency within the stated limit. |
+| `country_state` | **UNRESOLVED** | A030: original_tag is gating for 82 sites, 14 of them unresolved. | Conditions are not evaluated. | An attested original_tag value for the observed country. |
+| `mio_instances` | **UNRESOLVED** | A028: 4 of 16 serialized organisations are bounded to none; 12 keep efficiency alternatives. | Selected traits and policies are not serialized; allowed_policies completeness is not attested. | Serialized or source-derivable selected policies and selected traits per MIO. |
+| `variable_values` | **UNRESOLVED** | A030: country variables are gating for 76 sites, 5 of them unresolved. | Conditions are not evaluated. | A representation or source rule for the serialized array-valued country variables. |
+
+Why each field is v3-blocked:
+
+- `active_dlc_ids`: Chat 1 preserves DLC state as integer bitset 257535. v2 requires textual DLC IDs and offers no unresolved/bitset representation; converting it requires source/decoder semantics not present in the accepted observation.
+- `active_identifiers`: The v2 field is bare arrays with no completeness/presence wrapper. Chat 1 has an unresolved active-country-leader pointer and unresolved decision/conditional semantics, so emitting arrays could falsely imply a complete active set.
+- `active_persistent_effects`: Flags, decisions, focus/history and timed-idea state are observed, but v2 requires source-bound active persistent-effect containers. Source applicability/provenance is unresolved and the bare array cannot encode that unresolved state.
+- `active_subjects`: The 11 subject/autonomy relations are exact, but v2 additionally requires per-subject military_factory_counts and civilian_factory_counts. Those inventories are not present in the accepted Chat 1 snapshot.
+- `country_state`: v2 requires original_tag as a string. The accepted Chat 1 snapshot does not serialize or attest original_tag; ENG target context cannot be promoted to an observed original_tag.
+- `mio_instances`: Every serialized MIO explicitly lacks a distinct selected-policy field. v2 requires selected_policies and selected_traits arrays with no ABSENT/UNRESOLVED state. Empty arrays would incorrectly turn absence into none; unlocked_traits are not silently relabelled selected_traits.
+- `variable_values`: Chat 1 country variables include the serialized random array as well as numeric values. v2 permits only number/numeric-string values and has no presence/completeness wrapper, so silently dropping incompatible serialized state would overclaim completeness.
 
 ## What is already bounded
 
