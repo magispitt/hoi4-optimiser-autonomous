@@ -1,0 +1,53 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-14T23:10:56Z",
+ "run_finished_at": "2026-12-14T23:28:00Z",
+ "starting_commit": "f53425f82a40456f246f136bf05173fa384fc99a",
+ "precommit_head": "f53425f82a40456f246f136bf05173fa384fc99a",
+ "topic": "Planner top-up (a2): 15 tasks - model-validation records for L01/L04, L02 and L05 against the external claim register; optimizer examples and readiness records for O02, O03, O04 and F01; research_lab category bonuses; start air/naval export; force_for_date laboratory reproduction; heavy-airframe complete search; four exactness diagnostics",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "PRODUCT_ROADMAP.json",
+  "runs/20261214T232800Z_planner_topup_validation_optimizer_readiness.json"
+ ],
+ "tests": [
+  {
+   "name": "python3 tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "CONTROL_PLANE_OK"
+  },
+  {
+   "name": "python3 -m pytest -q tools/approx/tests -k 'readiness or roadmap'",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "9 passed"
+  },
+  {
+   "name": "queue integrity check (unique ids; cursor 194 -> L06b unchanged; 15 tasks inserted after F01a before the deferred block; every pre-existing task byte-equal after parsing; final task A013 refill; git diff on the queue shows insertions only)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "f53425f82a40456f246f136bf05173fa384fc99a",
+  "status": "PASS",
+  "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/49407050667",
+  "details": "Starting HEAD: HOI4 repository validation success; HOI4 approximation tools 49407050667 success (waited for completion, 23:26Z, before committing). This queue-only commit's own CI not observed by this run."
+ },
+ "evidence_used": [
+  "runs/20261214T221754Z_O01a_division_roles.json, runs/20261214T201707Z_L05a_industry_lab.json, runs/20261214T183800Z_L02d_air_design_completeness.json (next actions, limitations, no new defects opened)",
+  "tools/approx/readiness.json: L01-L03 laboratory READY, model_validation NOT_ASSESSED for every project",
+  "evidence/external_claims/stratemgames.json: claims R01-R03/R06 (air), C01/C02/T04/A01-A07 (land/CAS), I06/I07/I08 (industry/research) with their classifications",
+  "PRODUCT_ROADMAP.json next_work and gaps (L02 heavy airframes beyond the per-airframe bound; L06 category bonuses not applied)",
+  "working/v090/source_provenance/BLOCKER_REMAINDER.md next evidence (original_tag, 29 unanchored has_dlc sites, APPLICABILITY_NOT_PROVEN, 114 UNKNOWN sites)",
+  "OWNER_DIRECTIVE_2026-12-11.md sections 4, 7, 8, 9; AUTOMATION_PROVIDER.md planner rules",
+  "GitHub issue #1 owner comments (account 96706608): latest 7493968714 of 2026-12-07; no newer owner comment, nothing new to consider"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Worker: confirm exact-SHA CI for this commit, then tasks[194] L06b.",
+ "notes": "Precedence: no pending_owner_reprioritization or owner_reorder_request; HUMAN_ACTION_REQUEST HAR-2026-11-30-X014-LAND-GOLDENS is CLOSED_UNRECOVERABLE, so the cursor is not blocked; tasks[194] L06b is not a refill task. Alignment review of tasks[194..203] (L06b, O03a, L01g, A036, S01a, L04a, A037, O02b, O02a, A038): no change - O03a now follows the L02d completeness repair, each task maps to a roadmap project and immediate priority or the exactness track, no duplicates, no near-identical screening, no known defect preserved (OPEN_ISSUES has no new approximation defect since L02d). Top-up justification: 18 active non-refill tasks remained from the cursor to A013 (11 DEFERRED/SUPERSEDED entries not counted, as in earlier top-ups), fewer than 24. Inserted after F01a and before the deferred block, in dependency-aware value order: O03b (after O03a), L02e (first model-validation record: every project's model_validation is NOT_ASSESSED), L01h (L01 and L04 model validation from game-file-agreeing claims), O02c (after O02a/O02b; ends light/heavy by-construction passes), A041, L05c (after L05b), L06d (after L06c; roadmap gap), S01b (after S01a), O04b (after O04a), A042, S04a (after O01b/O02a/O03a/O04a; directive section 7 reproduction), F01b (after F01a), A043, L02f (roadmap next_work; after O03b), A044. Exactness share: 4 of 15 new (A041-A044, from BLOCKER_REMAINDER next evidence not covered by A036-A040); productive independent exactness work is limited to source-only routes. 33 active non-refill tasks now remain. PRODUCT_ROADMAP.json next_work updated for O03, L02 (the existing heavy-airframe item replaced by its task L02f), L01, L04, O02, L05, L06, S01, O04, S04 and F01. Nothing deleted, reordered or amended; no done condition changed; cursor unchanged at 194. The planner implemented no code and answered no human action request."
+}
