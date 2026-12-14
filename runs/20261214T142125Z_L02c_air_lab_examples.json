@@ -1,0 +1,73 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-14T14:05:48Z",
+ "run_finished_at": "2026-12-14T14:21:25Z",
+ "starting_commit": "62281ce344148f7f74b5675e8ccf42e51d3ac01a",
+ "precommit_head": "74cc12704a2066d98debd77500099bcd55d814a7",
+ "topic": "L02c: air lab example reports and L02 laboratory readiness (amended); air designer completeness defect recorded; cursor 189 -> 190",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "OPEN_ISSUES.json",
+  "PRODUCT_ROADMAP.json",
+  "tools/approx/README.md",
+  "tools/approx/readiness.json",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_air_lab.py",
+  "docs/air_lab_examples/README.md",
+  "docs/air_lab_examples/ger_heavy_or_light_1939.md",
+  "docs/air_lab_examples/ger_vs_eng_1939_by_detection.md",
+  "docs/air_lab_examples/ger_vs_eng_1939_by_mission_efficiency.md",
+  "docs/air_lab_examples/ger_vs_eng_1939_gun_choice.md",
+  "docs/air_lab_examples/ger_vs_eng_1939_superiority.md",
+  "docs/air_lab_examples/rom_vs_sov_1939_30_day_campaign.md",
+  "tools/approx/air_batches/ger_heavy_or_light_1939.json",
+  "tools/approx/air_batches/ger_vs_eng_1939_by_detection.json",
+  "tools/approx/air_batches/ger_vs_eng_1939_by_mission_efficiency.json",
+  "tools/approx/air_batches/ger_vs_eng_1939_gun_choice.json",
+  "tools/approx/air_scenarios/ger_heavy_vs_light_equal_ic.json",
+  "tools/approx/air_scenarios/ger_vs_eng_1939_fighters.json",
+  "tools/approx/air_scenarios/ger_vs_eng_1939_superiority.json",
+  "tools/approx/air_scenarios/rom_vs_sov_1939_30_day_campaign.json",
+  "tools/approx/tests/test_air_lab_examples.py",
+  "runs/20261214T142125Z_L02c_air_lab_examples.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest tools/approx/tests/test_air_lab, test_air_lab_examples, test_project_readiness, test_front_door (128 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest tools/approx/tests/test_milestone_a.py (21 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "74cc12704a2066d98debd77500099bcd55d814a7",
+  "status": "PASS",
+  "details": "HOI4 repository validation and source-contract v2 regression both success; approximation tools not applicable."
+ },
+ "evidence_used": [
+  "certified Air Combat Simulator v2.7 and Air Designer v0.8 through designer_bridge (unmodified)",
+  "pinned game files (read-only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [
+  "AIR_DESIGNER_GENERATOR_OMITS_LEGAL_DESIGNS"
+ ],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI (approximation tools takes about 70 minutes). Planner: queue the air design completeness repair ahead of O03a.",
+ "notes": "project: L02. user can now: run committed example air questions (gun fit, mission efficiency, detection with numbers superiority, 30-day campaign with replacements, heavy vs light) and read the reports with assumptions. example: python -m tools.approx.air_lab --batch ger_vs_eng_1939_gun_choice --format markdown. evidence: each report is reproduced by a test from its file. amended: no 'best available' claim, listed designs only (original objective under amended.original). L02 laboratory readiness READY for specified designs, with the defect listed as a failure. KNOWN FAILURE (new): the certified air design generator omits legal designs (4 emitted vs 173 with the last choice of each slot forced to empty, small airframe, LMG+HMG techs); affects air_designs, rank selection and air recommendations; certified code not modified, no repair in this commit. limitations: technologies assumed, no independent air outcome reference. effects: O03a should wait for the repair; flagship air recommendations may be affected; benchmark results unchanged. test_air_lab inventory lists extended for the new examples (no acceptance test weakened)."
+}

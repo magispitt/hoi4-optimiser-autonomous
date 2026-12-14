@@ -1,0 +1,35 @@
+{
+ "schema": "air_lab_batch/1",
+ "name": "Heavy or light fighter for the same IC? GER against a SOV light fighter (1939.9.1)",
+ "description": "Three listed designs (one light, two heavy), not a search; 4000 IC per side. Technologies are assumptions typed into the file.",
+ "base": "ger_heavy_vs_light_equal_ic",
+ "grid": {
+  "sides.mine.wings.0.design": [
+   {
+    "airframe_id": "small_plane_airframe_1",
+    "modules": {
+     "fixed_main_weapon_slot": "light_mg_4x",
+     "fixed_auxiliary_weapon_slot_1": "light_mg_4x"
+    }
+   },
+   {
+    "airframe_id": "medium_plane_airframe_1",
+    "modules": {
+     "fixed_main_weapon_slot": "light_mg_4x",
+     "fixed_auxiliary_weapon_slot_1": "light_mg_4x"
+    }
+   },
+   {
+    "airframe_id": "medium_plane_airframe_1",
+    "modules": {
+     "fixed_main_weapon_slot": "light_mg_2x",
+     "fixed_auxiliary_weapon_slot_3": "light_mg_4x",
+     "special_type_slot_1": "lmg_defense_turret",
+     "special_type_slot_2": "lmg_defense_turret_2x",
+     "special_type_slot_3": "lmg_defense_turret_2x",
+     "special_type_slot_4": "lmg_defense_turret_2x"
+    }
+   }
+  ]
+ }
+}

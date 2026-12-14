@@ -1,0 +1,60 @@
+{
+ "schema": "air_lab_scenario/1",
+ "name": "GER fighters with 2:1 numbers over ENG fighters, 1939.9.1",
+ "description": "300 GER against 150 ENG planes. Technologies are assumptions typed into the file, and the designs are listed by hand, not found by a search.",
+ "date": "1939.9.1",
+ "mission": "air_superiority",
+ "sides": {
+  "mine": {
+   "tag": "GER",
+   "assume_technologies": [
+    "basic_small_airframe",
+    "aa_lmg",
+    "aa_hmg",
+    "aa_cannon_1",
+    "engines_1",
+    "engines_2"
+   ],
+   "wings": [
+    {
+     "name": "GER fighter",
+     "design": {
+      "airframe_id": "small_plane_airframe_1",
+      "modules": {
+       "fixed_main_weapon_slot": "light_mg_4x",
+       "fixed_auxiliary_weapon_slot_1": "light_mg_4x"
+      }
+     },
+     "planes": 300
+    }
+   ]
+  },
+  "enemy": {
+   "tag": "ENG",
+   "assume_technologies": [
+    "basic_small_airframe",
+    "aa_lmg",
+    "aa_hmg",
+    "aa_cannon_1",
+    "engines_1",
+    "engines_2"
+   ],
+   "wings": [
+    {
+     "name": "ENG fighter",
+     "design": {
+      "airframe_id": "small_plane_airframe_1",
+      "modules": {
+       "fixed_main_weapon_slot": "light_mg_4x",
+       "fixed_auxiliary_weapon_slot_1": "light_mg_4x"
+      }
+     },
+     "planes": 150
+    }
+   ]
+  }
+ },
+ "sizing": {
+  "mode": "explicit"
+ }
+}

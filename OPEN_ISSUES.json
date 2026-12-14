@@ -41,6 +41,13 @@
       "owner": "Source provenance / Shared interface",
       "summary": "The structurally repaired v2 contract still cannot truthfully represent 7 of 18 required root fields from the accepted Chat 1 snapshot without converting ABSENT/UNRESOLVED/source-dependent state into fabricated complete values.",
       "next": "The additive v3 presence-aware contract exists and represents all seven v2-blocked fields, but its non-authoritative projection leaves all seven UNRESOLVED (CHAT1_V3_PRESENCE_AWARE_RECONCILIATION.json). Resolve those fields from independent source/pre-turn evidence; preserve v1/v2/v3 unchanged and do not emit an authoritative real-root contract instance while any required field is unresolved. A028 (working/v090/source_universe/MIO_FACTORY_EFFICIENCY_BOUND_REPORT.md) bounds mio_instances: 4 of 16 serialized organisations have no efficiency key in any candidate trait or serialized allowed policy; 12 keep alternatives, including all manufacturers of the 15 bound military lines; selected traits and policies are still unserialized. A032 (working/v090/source_provenance/BLOCKER_REMAINDER.md) states each field's status for this blocker: active_subjects BOUNDED_NO_EFFECT through autonomy state definitions only; active_dlc_ids, active_identifiers, active_persistent_effects, country_state, mio_instances and variable_values UNRESOLVED. All seven stay UNRESOLVED in v3."
+    },
+    {
+      "id": "AIR_DESIGNER_GENERATOR_OMITS_LEGAL_DESIGNS",
+      "status": "OPEN",
+      "owner": "Approximation track (L02/O03); certified v0.89 Air Designer v0.8 stays unmodified",
+      "summary": "AircraftExhaustiveGenerator leaves a rejected module selected when a slot's last choice fails the count or conflict check (no clean-up after the slot loop, unlike ShipExhaustiveGenerator), so later legal combinations are pruned. Reproduced on small_plane_airframe_1 with basic_small_airframe, aa_lmg, aa_hmg, engines_1: 4 designs emitted, 173 when every slot's last choice is 'empty'. Affects air_designs, air_matchup rank selection, air combat ranking and anything choosing aircraft from them (force_for_date air). Exact designs given as airframe + modules are unaffected.",
+      "next": "Planner: queue an approximation-layer repair (tools/approx subclass or wrapper with cleared slot state for optional AND required slots, the certified code unmodified), with a brute-force completeness regression on one frame, a CI cost check (more designs to rank) and regeneration of affected reports. Do before O03a. Check heavy, CAS and naval bomber roles."
     }
   ],
   "schema_version": 1

@@ -1,0 +1,44 @@
+{
+ "schema": "air_lab_batch/1",
+ "name": "Does the gun choice depend on your mission efficiency? GER vs ENG at equal IC (1939.9.1)",
+ "description": "The better of the listed armaments as one uncertain input is varied from 0.4 to 1.0. Both sides' technologies are assumptions typed into the file, and the designs are listed by hand, not found by a search.",
+ "base": "ger_vs_eng_1939_fighters",
+ "grid": {
+  "sides.mine.wings.0.design": [
+   {
+    "airframe_id": "small_plane_airframe_1",
+    "modules": {
+     "fixed_main_weapon_slot": "light_mg_4x",
+     "fixed_auxiliary_weapon_slot_1": "light_mg_4x"
+    }
+   },
+   {
+    "airframe_id": "small_plane_airframe_1",
+    "modules": {
+     "fixed_main_weapon_slot": "light_mg_4x",
+     "fixed_auxiliary_weapon_slot_1": "light_mg_4x",
+     "engine_type_slot": "engine_2_1x"
+    }
+   },
+   {
+    "airframe_id": "small_plane_airframe_1",
+    "modules": {
+     "fixed_main_weapon_slot": "heavy_mg_2x"
+    }
+   },
+   {
+    "airframe_id": "small_plane_airframe_1",
+    "modules": {
+     "fixed_main_weapon_slot": "aircraft_cannon_1_1x",
+     "fixed_auxiliary_weapon_slot_1": "light_mg_4x"
+    }
+   }
+  ]
+ },
+ "sensitivity": {
+  "input": "sides.mine.wings.0.mission_efficiency",
+  "from": 0.4,
+  "to": 1.0,
+  "steps": 4
+ }
+}

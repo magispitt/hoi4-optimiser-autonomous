@@ -4,7 +4,7 @@
   "branch": "autonomous-dev",
   "milestone": "v0.90",
   "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
-  "cursor": 189,
+  "cursor": 190,
   "queue_rules": {
     "one_task_per_scheduled_invocation": false,
     "max_task_commits_per_invocation": 3,
@@ -2873,7 +2873,7 @@
       "title": "Air Combat Laboratory 3: example questions, committed reports and the L02 laboratory readiness record",
       "project": "L02",
       "track": "approximation (L02)",
-      "objective": "Commit air_lab scenarios and generated reports (docs/air_lab_examples/) that answer realistic questions with disclosed assumptions, e.g. for GER vs ENG and ROM vs SOV at 1939.9.1: the best available fighter versus the enemy's at equal planes and at equal IC; a 30-day campaign with reinforcements; sensitivity of the IC exchange to detection and mission efficiency; heavy fighter versus fighter at equal IC. Record L02 laboratory readiness in the per-project readiness record (P001): consistent evaluation by the documented model, not model validation or optimizer readiness.",
+      "objective": "Commit air_lab scenarios and generated reports (docs/air_lab_examples/) that answer realistic questions with disclosed assumptions, e.g. for GER vs ENG and ROM vs SOV at 1939.9.1: listed fighter designs (not a search) versus the enemy's at equal planes and at equal IC; a 30-day campaign with reinforcements; sensitivity of the IC exchange to detection and mission efficiency; heavy fighter versus fighter at equal IC. Record L02 laboratory readiness in the per-project readiness record (P001): consistent evaluation by the documented model, not model validation or optimizer readiness.",
       "constraints": [
         "Reuse the certified simulator named in the objective through tools.approx.designer_bridge, imported unmodified; expose, do not reimplement; nothing here recomputes a combat formula.",
         "Follow the land_lab conventions (scenario JSON with a versioned schema file, fail-closed unknown keys and unsupported inputs with exit 2 and a message naming the limitation, json/text/markdown output, --list-examples) so the laboratories share one interoperable scenario style; factor shared helpers only where it removes duplication without changing land_lab behaviour or its committed reports.",
@@ -2883,7 +2883,15 @@
         "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects and known failures."
       ],
       "done_when": "Committed with approx-tools CI passing on the exact SHA; each scenario runs from its file and its report states assumptions and limitations; an acceptance test reruns them; L02 laboratory readiness recorded with the evidence. Queue cursor advances by one.",
-      "planner_inserted": "planner top-up 2026-12-12 (session_015GHZVyziSkizUrsYp9SFKi); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §6 common interface, §7 evaluate before optimizing; PRODUCT_ROADMAP.json"
+      "planner_inserted": "planner top-up 2026-12-12 (session_015GHZVyziSkizUrsYp9SFKi); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §6 common interface, §7 evaluate before optimizing; PRODUCT_ROADMAP.json",
+      "amended": {
+        "date": "2026-12-14",
+        "by": "worker session_015GHZVyNkE8BTc6hYkryPyp",
+        "reason": "AIR_DESIGNER_GENERATOR_OMITS_LEGAL_DESIGNS (found while preparing this task): the design search omits legal designs, so no report may claim the 'best available' fighter. The examples compare listed airframe + modules designs instead.",
+        "original": {
+          "objective": "Commit air_lab scenarios and generated reports (docs/air_lab_examples/) that answer realistic questions with disclosed assumptions, e.g. for GER vs ENG and ROM vs SOV at 1939.9.1: the best available fighter versus the enemy's at equal planes and at equal IC; a 30-day campaign with reinforcements; sensitivity of the IC exchange to detection and mission efficiency; heavy fighter versus fighter at equal IC. Record L02 laboratory readiness in the per-project readiness record (P001): consistent evaluation by the documented model, not model validation or optimizer readiness."
+        }
+      }
     },
     {
       "id": "L03c",

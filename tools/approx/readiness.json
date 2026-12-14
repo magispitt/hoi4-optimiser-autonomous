@@ -32,9 +32,16 @@
   },
   "L02": {
    "laboratory": {
-    "status": "NOT_ASSESSED",
-    "evidence": [],
-    "failures": []
+    "status": "READY",
+    "evidence": [
+     "docs/air_lab_examples/README.md: example questions computed from tools/approx/air_scenarios and air_batches (L02c)",
+     "tools/approx/tests/test_air_lab_examples.py (each example runs from its file and reproduces its report)",
+     "tools/approx/tests/test_air_lab.py (a scenario equals a direct call of the certified Air Combat Simulator v2.7)",
+     "readiness means consistent evaluation of specified designs by the documented model, not model validation and not design search"
+    ],
+    "failures": [
+     "AIR_DESIGNER_GENERATOR_OMITS_LEGAL_DESIGNS (design selection by rank; explicit airframe + modules wings are unaffected)"
+    ]
    },
    "model_validation": {
     "status": "NOT_ASSESSED",

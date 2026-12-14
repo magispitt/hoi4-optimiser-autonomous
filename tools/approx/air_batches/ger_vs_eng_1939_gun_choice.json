@@ -1,0 +1,48 @@
+{
+ "schema": "air_lab_batch/1",
+ "name": "Which GER gun fit, at equal planes and at equal IC, against an ENG LMG fighter (1939.9.1)",
+ "description": "Four listed armaments, not a search; 200 planes per side or 4000 IC per side. Both sides' technologies are assumptions typed into the file, and the designs are listed by hand, not found by a search.",
+ "base": "ger_vs_eng_1939_fighters",
+ "grid": {
+  "sides.mine.wings.0.design": [
+   {
+    "airframe_id": "small_plane_airframe_1",
+    "modules": {
+     "fixed_main_weapon_slot": "light_mg_4x",
+     "fixed_auxiliary_weapon_slot_1": "light_mg_4x"
+    }
+   },
+   {
+    "airframe_id": "small_plane_airframe_1",
+    "modules": {
+     "fixed_main_weapon_slot": "light_mg_4x",
+     "fixed_auxiliary_weapon_slot_1": "light_mg_4x",
+     "engine_type_slot": "engine_2_1x"
+    }
+   },
+   {
+    "airframe_id": "small_plane_airframe_1",
+    "modules": {
+     "fixed_main_weapon_slot": "heavy_mg_2x"
+    }
+   },
+   {
+    "airframe_id": "small_plane_airframe_1",
+    "modules": {
+     "fixed_main_weapon_slot": "aircraft_cannon_1_1x",
+     "fixed_auxiliary_weapon_slot_1": "light_mg_4x"
+    }
+   }
+  ],
+  "sizing": [
+   {
+    "mode": "equal_planes",
+    "planes": 200
+   },
+   {
+    "mode": "equal_ic",
+    "budget": 4000
+   }
+  ]
+ }
+}

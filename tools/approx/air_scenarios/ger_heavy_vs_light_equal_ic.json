@@ -1,0 +1,57 @@
+{
+ "schema": "air_lab_scenario/1",
+ "name": "Heavy fighter against light fighter at equal IC (1939.9.1)",
+ "description": "One listed medium-airframe design against one listed light fighter. Both sides' technologies are assumptions typed into the file, and the designs are listed by hand, not found by a search.",
+ "date": "1939.9.1",
+ "mission": "air_superiority",
+ "sides": {
+  "mine": {
+   "tag": "GER",
+   "assume_technologies": [
+    "basic_small_airframe",
+    "basic_medium_airframe",
+    "aa_lmg",
+    "engines_1",
+    "engines_2"
+   ],
+   "wings": [
+    {
+     "name": "GER fighter",
+     "design": {
+      "airframe_id": "medium_plane_airframe_1",
+      "modules": {
+       "fixed_main_weapon_slot": "light_mg_4x",
+       "fixed_auxiliary_weapon_slot_1": "light_mg_4x"
+      }
+     }
+    }
+   ]
+  },
+  "enemy": {
+   "tag": "SOV",
+   "assume_technologies": [
+    "basic_small_airframe",
+    "basic_medium_airframe",
+    "aa_lmg",
+    "engines_1",
+    "engines_2"
+   ],
+   "wings": [
+    {
+     "name": "light fighter",
+     "design": {
+      "airframe_id": "small_plane_airframe_1",
+      "modules": {
+       "fixed_main_weapon_slot": "light_mg_4x",
+       "fixed_auxiliary_weapon_slot_1": "light_mg_4x"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "sizing": {
+  "mode": "equal_ic",
+  "budget": 4000
+ }
+}

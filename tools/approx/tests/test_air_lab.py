@@ -16,7 +16,8 @@ from tools.approx import air_lab_batch as ab
 from tools.approx import air_matchup as am
 from tools.approx.clausewitz import open_pinned
 
-EXAMPLES = ["eng_two_wings_30_day_campaign", "eng_vs_ger_fighters_equal_ic"]
+EXAMPLES = ["eng_two_wings_30_day_campaign", "eng_vs_ger_fighters_equal_ic", "ger_heavy_vs_light_equal_ic",
+            "ger_vs_eng_1939_fighters", "ger_vs_eng_1939_superiority", "rom_vs_sov_1939_30_day_campaign"]
 
 
 @pytest.fixture(scope="module")
@@ -187,7 +188,9 @@ def test_one_combat_outcome_is_the_kernel_expected_losses(zf, tmp_path):
 
 
 def test_committed_batch_runs_from_its_file(tmp_path):
-    assert ab.batch_names() == ["eng_armament_by_mission_efficiency"]
+    assert ab.batch_names() == ["eng_armament_by_mission_efficiency", "ger_heavy_or_light_1939",
+                                "ger_vs_eng_1939_by_detection", "ger_vs_eng_1939_by_mission_efficiency",
+                                "ger_vs_eng_1939_gun_choice"]
     path = tmp_path / "rows.csv"
     code, out = _cli(["--batch", "eng_armament_by_mission_efficiency", "--format", "json", "--csv", str(path)])
     body = json.loads(out)

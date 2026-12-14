@@ -83,15 +83,15 @@
         "air_stat_check"
       ],
       "status": "EXPERIMENTAL_STANDALONE",
-      "coverage": "air_matchup: ranked designs vs enemy designs, plane counts, efficiency, detection, days, combats per day, assumed techs, DLC. L02a air_lab: scenario files with listed or exact designs, several wings (pairwise), explicit / equal-plane / equal-IC sizing, combat modifiers, one combat or a campaign with replacements. L02b: per-side outcomes, daily campaign trajectories (CSV) and air_lab --batch over scenario lists or grids with a one-input sensitivity table.",
+      "coverage": "air_matchup: ranked designs vs enemy designs, plane counts, efficiency, detection, days, combats per day, assumed techs, DLC. L02a air_lab: scenario files with listed or exact designs, several wings (pairwise), explicit / equal-plane / equal-IC sizing, combat modifiers, one combat or a campaign with replacements. L02b: per-side outcomes, daily campaign trajectories (CSV) and air_lab --batch over scenario lists or grids with a one-input sensitivity table. L02c: example questions with committed reports (docs/air_lab_examples/) and laboratory readiness READY for specified designs.",
       "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
       "gaps": [
-        "Committed example questions and reports, and the laboratory readiness record (L02c). Range, airbases, fuel, weather and radar are not in the certified kernel; no mixed-wing combat."
+        "Design search: the certified Air Designer generator omits legal designs (OPEN_ISSUES AIR_DESIGNER_GENERATOR_OMITS_LEGAL_DESIGNS), so ranked selection is unreliable. Range, airbases, fuel, weather and radar are not in the certified kernel; no mixed-wing combat; no independent outcome reference."
       ],
       "initial_deliverable": "air_lab with scenario files and equal-IC comparisons over a multi-day campaign.",
       "readiness_criteria": "As L01, for air.",
       "next_work": [
-        "L02c example questions and laboratory readiness"
+        "Repair design generation completeness in the approximation layer"
       ]
     },
     {
@@ -327,7 +327,8 @@
       "coverage": "Combat-ranked; acceptance UNRESOLVED.",
       "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
       "gaps": [
-        "Use L02 evaluator; mission context."
+        "Use L02 evaluator; mission context.",
+        "O03a must wait for AIR_DESIGNER_GENERATOR_OMITS_LEGAL_DESIGNS to be repaired: ranking an incomplete design list is not a best-design recommendation."
       ],
       "initial_deliverable": "",
       "readiness_criteria": "As O01.",

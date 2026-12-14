@@ -1883,6 +1883,8 @@ Milestone A benchmark results are the `low` level and are unchanged.
 
 ## Air Combat Laboratory (`air_lab.py`, L02a)
 
+Example questions and computed reports (L02c): `docs/air_lab_examples/README.md`. **Known defect:** the certified air design generator omits legal designs (`OPEN_ISSUES.json`, `AIR_DESIGNER_GENERATOR_OMITS_LEGAL_DESIGNS`), so `rank` and `air_designs` do not give the best available design; give `airframe_id` + `modules` to evaluate a design of your own.
+
 ```
 python -m tools.approx.air_lab --list-examples
 python -m tools.approx.air_lab eng_vs_ger_fighters_equal_ic
