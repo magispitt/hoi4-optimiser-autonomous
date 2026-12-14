@@ -2911,6 +2911,26 @@
       "planner_inserted": "planner top-up 2026-12-12 (session_015GHZVyziSkizUrsYp9SFKi); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §6 common interface, §7 evaluate before optimizing; PRODUCT_ROADMAP.json"
     },
     {
+      "id": "L02d",
+      "title": "Air design completeness repair: approximation-layer generator that emits every legal design the certified AircraftExhaustiveGenerator omits",
+      "project": "L02",
+      "track": "approximation (L02)",
+      "objective": "Fix AIR_DESIGNER_GENERATOR_OMITS_LEGAL_DESIGNS in the approximation layer so air_designs, air_matchup rank selection, air_lab design lists and every caller choosing aircraft from them (force_for_date air, land_cas, enemy_air_naval, production) see the full legal design space: a tools/approx subclass or wrapper of the certified AircraftExhaustiveGenerator that clears the slot selection after a rejected last choice for optional AND required slots (as ShipExhaustiveGenerator does), with the certified Air Designer v0.8 imported unmodified through designer_bridge. Check fighter, heavy fighter, CAS and naval bomber roles. As a diagnostic only, run the same brute-force completeness check on one TankExhaustiveGenerator chassis and record whether the tank generator shares the defect (a tank repair, if needed, is reported to the planner, not done here).",
+      "constraints": [
+        "Reuse the certified simulator named in the objective through tools.approx.designer_bridge, imported unmodified; expose, do not reimplement; nothing here recomputes a combat formula.",
+        "Follow the land_lab conventions (scenario JSON with a versioned schema file, fail-closed unknown keys and unsupported inputs with exit 2 and a message naming the limitation, json/text/markdown output, --list-examples) so the laboratories share one interoperable scenario style; factor shared helpers only where it removes duplication without changing land_lab behaviour or its committed reports.",
+        "Output stays PLANNING_APPROXIMATION; every exposed input and default is tagged with its provenance (SOURCE_DERIVED / APPROXIMATED / UNRESOLVED); mechanics the kernel lacks are listed as UNRESOLVED limitations, never approximated silently.",
+        "Read the pinned game files read-only; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never exactness evidence; country-general; no gameplay captures.",
+        "Focused tests in tools/approx/tests; no repeated screening of near-identical scenarios; CI cost bounded (mark slow example runs so they run in an existing shard, not a new job).",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects and known failures.",
+        "Certified v0.89 Air Designer v0.8 and its tests stay byte-unchanged; the repair lives only in tools/approx and is labelled PLANNING_APPROXIMATION; the certified generator's emitted designs must be a subset of the repaired generator's on every checked frame.",
+        "CI cost check: report design counts and ranking runtime before and after on the committed air_lab examples and the air acceptance scenarios; if ranking time grows materially, bound it with an explicit printed candidate bound or Pareto pre-filter, never by silently dropping legal designs.",
+        "Regenerate committed reports (docs/air_lab_examples, air acceptance records) whose results change and state the differences in the receipt; tests that pinned the defective output are updated with that reason recorded."
+      ],
+      "done_when": "Committed with approx-tools CI passing on the exact SHA; a brute-force completeness regression on small_plane_airframe_1 (basic_small_airframe, aa_lmg, aa_hmg, engines_1) shows the repaired generator emits every legal design (173 in the recorded reproduction, or the brute-force count with the discrepancy explained) and is a superset of the certified output; fighter, heavy fighter, CAS and naval bomber roles checked; tank-generator diagnostic result recorded; AIR_DESIGNER_GENERATOR_OMITS_LEGAL_DESIGNS closed or narrowed with evidence. Queue cursor advances by one.",
+      "planner_inserted": "planner alignment review 2026-12-14 (session_015GHZW1EzhgD5vdLDFyQhSY); OPEN_ISSUES.json AIR_DESIGNER_GENERATOR_OMITS_LEGAL_DESIGNS 'next'; runs/20261214T142125Z_L02c_air_lab_examples.json next_action; OWNER_DIRECTIVE_2026-12-11.md §7 evaluate before optimizing"
+    },
+    {
       "id": "L05a",
       "title": "Industrial Laboratory 1: industry_lab policy files and side-by-side policy comparison with ranges",
       "project": "L05",
@@ -3657,6 +3677,12 @@
       "by": "worker session_015GHZVyPy9eZDfAc6N9hy32",
       "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' (Worker: task amendment with recorded justification)",
       "summary": "M013b amended: default switch and six-scenario re-record split into new task M013c inserted directly after it. Nothing deleted or weakened. Cursor 174 -> 175 (M013c)."
+    },
+    {
+      "date": "2026-12-14",
+      "by": "planner session_015GHZW1EzhgD5vdLDFyQhSY",
+      "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' (Planner: alignment review) and 'Owner directive 2026-12-11' (underlying limitation becomes the next task)",
+      "summary": "O03a (and L04a's CAS wing and later air consumers) would preserve the known defect AIR_DESIGNER_GENERATOR_OMITS_LEGAL_DESIGNS. Inserted L02d (approximation-layer air design completeness repair) at index 191, after L03c and ahead of O03a. Nothing deleted, reordered, superseded or amended; no done condition changed. Cursor unchanged at 190 (L03c)."
     }
   ]
 }
