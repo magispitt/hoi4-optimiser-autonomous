@@ -258,6 +258,23 @@
       "effect_on_usefulness": "Exactness of 4 difficulty-modifier sites; no approximation tool result depends on it.",
       "dependencies_and_affected_tools": "v0.90 exactness track",
       "priority": "14: added after the 1-13 ranking and not re-ranked; cheap to add to the CAP-005 screenshots"
+    },
+    {
+      "id": "CAP-015",
+      "added": "2026-12-14",
+      "mechanic": "Whether a production stat written under a MIO policy's equipment_bonus (mio_policy_land_heavy_gantry_cranes: production_efficiency_cap_factor) is applied to production lines.",
+      "competing_hypotheses": [
+        "it raises the efficiency cap of lines producing the named equipment",
+        "it is ignored because equipment_bonus takes equipment stats and script_enums lists this key only as a production stat"
+      ],
+      "existing_evidence": "MIO_POLICY_SITES.md (A035): three source lines, scopes heavy_tank_chassis, train_equipment and railway_gun_equipment; no serialized bound line of the three ENG organisations produces that equipment.",
+      "proposed_procedure": "In any game, attach the Heavy Gantry Cranes policy to a land MIO assigned to a heavy tank or train production line and open that line's efficiency cap tooltip before and after.",
+      "required_observations": "The two tooltips and the policy tooltip.",
+      "expected_information_gain": "LOW: does not change the accepted ENG snapshot's current lines; settles whether heavy tank, train and railway gun plans should include this cap bonus.",
+      "estimated_owner_effort": "LOW-MEDIUM (ESTIMATE 5 minutes; the MIO needs size above 5).",
+      "effect_on_usefulness": "Exactness of 9 contributor instances; a small production-planning effect for heavy tanks and trains.",
+      "dependencies_and_affected_tools": "v0.90 exactness track; production_plan if MIO policies are modelled",
+      "priority": "15: added after the 1-13 ranking and not re-ranked"
     }
   ],
   "owner_directive_2026_12_07": "OWNER_DIRECTIVE_2026-12-07.md sections 10-12; HUMAN_ESCALATION_POLICY.md 'Non-blocking empirical evidence'.",

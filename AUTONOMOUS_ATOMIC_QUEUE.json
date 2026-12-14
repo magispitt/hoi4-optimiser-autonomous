@@ -4,7 +4,7 @@
   "branch": "autonomous-dev",
   "milestone": "v0.90",
   "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
-  "cursor": 188,
+  "cursor": 189,
   "queue_rules": {
     "one_task_per_scheduled_invocation": false,
     "max_task_commits_per_invocation": 3,
@@ -2847,8 +2847,8 @@
     {
       "id": "A035",
       "track": "EXACTNESS",
-      "title": "MIO include/override structure: resolve the 9 SOURCE_SITE_MIO_STRUCTURE_UNRESOLVED sites to one trait each (diagnostics)",
-      "objective": "BLOCKER_REMAINDER.md lists 9 MIO sites with DIAGNOSTIC_STATUS_SOURCE_SITE_MIO_STRUCTURE_UNRESOLVED; next evidence is source resolution of the include/override structure so each modifier line maps to one MIO trait. Using the pinned common/military_industrial_organization files and A017's hash-verified extraction (reuse A028's catalogue), resolve include and override semantics only as far as the source files define them, map each site to its trait or record why it stays ambiguous, and regenerate the A027 remainder report.",
+      "title": "MIO structure-unresolved sites: map the 9 SOURCE_SITE_MIO_STRUCTURE_UNRESOLVED sites to their source structure (diagnostics)",
+      "objective": "Map each of the 9 sites to the source structure the pinned files define (policy, bonus block, equipment scope) or record why it stays ambiguous, reusing A017's hash-verified catalogue; bound the named equipment scope against each organisation's serialized pre-turn lines; regenerate the A027 remainder report. Selection and application stay UNRESOLVED.",
       "required_semantics": [
         "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
         "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
@@ -2857,7 +2857,16 @@
       ],
       "done_when": "Diagnostic committed; regressions re-derive two mapped sites by hand from the pinned files and show an ambiguous site stays UNRESOLVED; BLOCKER_REMAINDER regenerated; exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
       "planner_inserted": "planner top-up 2026-12-12 (session_015GHZVyziSkizUrsYp9SFKi); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §6 common interface, §7 evaluate before optimizing; PRODUCT_ROADMAP.json; exactness share (OWNER_DIRECTIVE_2026-12-07.md §13); next evidence named in working/v090/source_provenance/BLOCKER_REMAINDER.md (A027)",
-      "project": "exact"
+      "project": "exact",
+      "amended": {
+        "date": "2026-12-14",
+        "by": "worker session_015GHZVyNkE8BTc6hYkryPyp",
+        "reason": "The premise was wrong. All 9 sites are three lines (71, 75, 79) of policy mio_policy_land_heavy_gantry_cranes in policies/_land_policies.txt, repeated for three ENG organisations. They are not traits and involve no include or override structure: A011 flags them because the efficiency keys sit under equipment_bonus. Mapping them to 'one MIO trait' would invent an identity.",
+        "original": {
+          "title": "MIO include/override structure: resolve the 9 SOURCE_SITE_MIO_STRUCTURE_UNRESOLVED sites to one trait each (diagnostics)",
+          "objective": "BLOCKER_REMAINDER.md lists 9 MIO sites with DIAGNOSTIC_STATUS_SOURCE_SITE_MIO_STRUCTURE_UNRESOLVED; next evidence is source resolution of the include/override structure so each modifier line maps to one MIO trait. Using the pinned common/military_industrial_organization files and A017's hash-verified extraction (reuse A028's catalogue), resolve include and override semantics only as far as the source files define them, map each site to its trait or record why it stays ambiguous, and regenerate the A027 remainder report."
+        }
+      }
     },
     {
       "id": "L02c",

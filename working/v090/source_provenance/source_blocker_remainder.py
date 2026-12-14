@@ -1,6 +1,6 @@
 """v0.90 blocker remainder report v2 (A027, extended by A032; diagnostics only).
 
-Aggregates ten committed diagnostics into one list of every remaining reason
+Aggregates eleven committed diagnostics into one list of every remaining reason
 the factory-efficiency cap/gain/start provenance is unresolved, grouped by
 contributor domain and by v3 root field, with the next evidence each needs:
 
@@ -12,7 +12,7 @@ contributor domain and by v3 root field, with the next evidence each needs:
 * MIO efficiency bound (A028), autonomy-rule bound (A029), original_tag and
   country-variable reach (A030),
 * tri-state evaluation of UNRESOLVED instances (A031),
-* idea line anchoring (A033) and the difficulty-modifier rule search (A034).
+* idea line anchoring (A033), the difficulty-modifier rule search (A034) and the MIO policy site mapping (A035).
 
 Each v3 field gets a blocker status: ``BOUNDED_NO_EFFECT`` only where a bound
 says so (with its scope and limit), else ``UNRESOLVED``. No field is ever
@@ -142,6 +142,20 @@ def _difficulty_search(matrix, difficulty):
             "observed_difficulty": difficulty["observed_state"]["difficulty"]["value"]}
 
 
+def _policy_sites(matrix, sites):
+    """A035 policy-site mapping, checked against the matrix instances it describes. Resolves nothing."""
+    _require(sites["source_sha256"] == matrix["source_sha256"]
+             and sites["snapshot_sha256"] == matrix["snapshot_sha256"],
+             "MIO policy site mapping is for a different source or snapshot")
+    targets = sorted((i["numeric_save_id"], i["opening_lines"][0]) for i in matrix["instances"]
+                     if i["category_reason"] == "DIAGNOSTIC_STATUS_SOURCE_SITE_MIO_STRUCTURE_UNRESOLVED")
+    _require(sorted((i["numeric_save_id"], i["line"]) for i in sites["instances"]) == targets,
+             "MIO policy site mapping does not cover exactly the unresolved structure instances")
+    return {"instance_count": sites["instance_count"], "distinct_source_sites": sites["distinct_source_sites"],
+            "identity_status_counts": sites["identity_status_counts"],
+            "line_scope_counts": sites["line_scope_counts"]}
+
+
 def _unresolved_reaching(reach, kind):
     return sum(1 for row in reach["instances"] if row["category"] == UNRESOLVED
                and any(ref["gating"] and ref["kind"] == kind for ref in row["references"]))
@@ -195,8 +209,8 @@ def _field_statuses(dlc, leader, mio, autonomy, reach, tristate):
 
 
 def build_report(matrix, condition_eval, dlc, leader, reconciliation, mio, autonomy, reach, tristate,
-                 anchor, difficulty, *, snapshot_file_sha256, snapshot_canonical_sha256):
-    """Combine the eleven parsed input reports. Pure; raises ValueError on inconsistency."""
+                 anchor, difficulty, policy_sites, *, snapshot_file_sha256, snapshot_canonical_sha256):
+    """Combine the twelve parsed input reports. Pure; raises ValueError on inconsistency."""
     for key in ("source_sha256", "snapshot_sha256"):
         values = {r[key] for r in (matrix, condition_eval, dlc, leader, tristate)}
         _require(len(values) == 1, f"inputs disagree on {key}: {sorted(values)}")
@@ -207,6 +221,7 @@ def build_report(matrix, condition_eval, dlc, leader, reconciliation, mio, auton
 
     anchored = _anchored_ideas(matrix, anchor)
     searched = _difficulty_search(matrix, difficulty)
+    mapped = _policy_sites(matrix, policy_sites)
     instances = matrix["instances"]
     by_category = Counter(i["category"] for i in instances)
     _require(dict(by_category) == {k: v for k, v in matrix["category_counts"].items() if v},
@@ -248,6 +263,20 @@ def build_report(matrix, condition_eval, dlc, leader, reconciliation, mio, auton
                         "further search of this source helps. Needs a gameplay observation or a source outside the "
                         f"pinned zip saying which container difficulty '{searched['observed_difficulty']}' applies "
                         "and to whom (CAPTURE_BACKLOG CAP-014).")
+        if domain == "common/military_industrial_organization":
+            for reason in reasons:
+                if reason["category_reason"] != "DIAGNOSTIC_STATUS_SOURCE_SITE_MIO_STRUCTURE_UNRESOLVED":
+                    continue
+                reason["site_mapping"] = mapped
+                if mapped["identity_status_counts"] == {"MAPPED_TO_POLICY_EQUIPMENT_SCOPE": mapped["instance_count"]}:
+                    scope = mapped["line_scope_counts"]
+                    reason["next_evidence"] = (
+                        f"None for identity: A035 maps the {mapped['instance_count']} sites to "
+                        f"{mapped['distinct_source_sites']} policy lines (no traits). "
+                        f"{scope.get('SERIALIZED_LINE_IN_NAMED_SCOPE', 0)} sites have a serialized line in the named "
+                        "equipment scope. Needs the selected policy, and a source-defined rule or gameplay "
+                        "observation saying whether a production stat under equipment_bonus applies "
+                        "(CAPTURE_BACKLOG CAP-015).")
         if domain == "common/ideas":
             counts_by = anchored["instance_status_counts"]
             for reason in reasons:
@@ -369,7 +398,7 @@ def render_markdown(r):
     t = r["totals"]
     s, u = t["v3_field_blocker_status"], t["unresolved_sites_tristate"]
     out = [
-        "# v0.90 blocker remainder v2 (A027, A032, A033, A034)", "",
+        "# v0.90 blocker remainder v2 (A027, A032, A033, A034, A035)", "",
         f"Classification: `{r['classification']}`. Summary of existing diagnostics: it resolves nothing and "
         f"authorizes no execution. Primary blocker `{r['primary_blocker']}` stays **{r['primary_blocker_status']}**.",
         "",

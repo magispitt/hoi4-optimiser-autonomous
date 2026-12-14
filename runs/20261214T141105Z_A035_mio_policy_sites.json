@@ -1,0 +1,63 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-14T14:05:48Z",
+ "run_finished_at": "2026-12-14T14:11:05Z",
+ "starting_commit": "62281ce344148f7f74b5675e8ccf42e51d3ac01a",
+ "precommit_head": "62281ce344148f7f74b5675e8ccf42e51d3ac01a",
+ "topic": "A035: MIO structure-unresolved sites mapped to policy source lines (amended); cursor 188 -> 189",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  ".github/workflows/source-contract-v2.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "CAPTURE_BACKLOG.json",
+  "working/v090/source_provenance/BLOCKER_REMAINDER.json",
+  "working/v090/source_provenance/BLOCKER_REMAINDER.md",
+  "working/v090/source_provenance/source_blocker_remainder.py",
+  "working/v090/source_provenance/source_blocker_remainder_cli.py",
+  "working/v090/source_provenance/MIO_POLICY_SITES.json",
+  "working/v090/source_provenance/MIO_POLICY_SITES.md",
+  "working/v090/source_provenance/source_mio_policy_sites.py",
+  "working/v090/source_provenance/test_source_mio_policy_sites.py",
+  "runs/20261214T141105Z_A035_mio_policy_sites.json"
+ ],
+ "tests": [
+  {
+   "name": "source-contract workflow pytest list, including test_source_mio_policy_sites.py (540 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "every --check step of the source-contract workflow",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest working/v090/source_universe (72 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "62281ce344148f7f74b5675e8ccf42e51d3ac01a",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools both success; source-contract not applicable."
+ },
+ "evidence_used": [
+  "pinned game files (read-only): policies, script_enums, equipment definitions",
+  "accepted pre-turn ENG snapshot",
+  "A017 hash-verified MIO catalogue",
+  "COVERAGE_MATRIX_V2.json"
+ ],
+ "issues_closed": [],
+ "issues_opened": [
+  "CAPTURE_BACKLOG CAP-015"
+ ],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[189] (L02c).",
+ "notes": "project: exact. user can now: see that the 9 'MIO structure unresolved' instances are just 3 source lines of one policy (Heavy Gantry Cranes: efficiency cap +0.05 for heavy tank chassis, trains, railway guns) and that none of the three ENG organisations' serialized lines builds that equipment. example: python working/v090/source_provenance/source_mio_policy_sites.py --check (table in MIO_POLICY_SITES.md). amended: the task asked to map each site to a trait through include/override; the sites are not traits (original text kept under amended.original). evidence: two of the three lines re-read by line number from the pinned file in the tests; ambiguous structures stay UNRESOLVED. still unresolved: policy selection, and whether a production stat under equipment_bonus is applied; line bound covers only pre-turn lines. effects: A040 can fold this in. flagship advisor and benchmark results unchanged; the v0.90 primary blocker stays open. known failures: none new."
+}
