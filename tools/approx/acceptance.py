@@ -102,7 +102,7 @@ TANK_BOUNDS = {"design_limit": 300, "combat_candidates": 12, "combat_runs": RUNS
 AIR_RANK_BUDGET_IC = 35000.0
 AIR_HOLDOUT_BUDGETS_IC = (10000.0, 100000.0)
 AIR_HOLDOUT_REFERENCE_STATS = ("air_superiority", "reliability")  # stats the ranking's reference set never used
-AIR_BOUNDS = {"design_limit": 300, "missions": list(AIR_MISSIONS), "combat_missions": ["fighter", "heavy"],
+AIR_BOUNDS = {"design_limit": 20_000, "missions": list(AIR_MISSIONS), "combat_missions": ["fighter", "heavy"],
               "rank_budget_ic": AIR_RANK_BUDGET_IC, "holdout_budgets_ic": list(AIR_HOLDOUT_BUDGETS_IC),
               "simulator": "Air Combat Simulator v2.7 expected-value (deterministic; no seed)",
               "reference_set": "per-stat best of the own design pool (air_naval_combat.AIR_REFERENCE_STATS)",

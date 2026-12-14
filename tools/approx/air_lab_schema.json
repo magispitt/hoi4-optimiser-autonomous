@@ -34,7 +34,7 @@
   "design_id": {"unit": "air_designs design id", "provenance": "APPROXIMATED", "description": "a design of the listed Pareto set; instead of rank"},
   "designer_mission": {"unit": "fighter|heavy", "default": "fighter", "provenance": "APPROXIMATED", "description": "air_designs mission that generates the list"},
   "objective": {"unit": "mission-view stat, optional /ic", "default": "air_attack", "provenance": "APPROXIMATED", "description": "ranking objective of the list"},
-  "limit": {"unit": "integer 1..2000", "default": 200, "provenance": "APPROXIMATED", "description": "designer generation bound"},
+  "limit": {"unit": "integer 1..20000", "default": 20000, "provenance": "APPROXIMATED", "description": "designs generated per airframe (safety bound; a small value ranks a biased prefix)"},
   "airframe_id": {"unit": "airframe id", "provenance": "APPROXIMATED", "description": "instead of rank/design_id: evaluate this exact design with the certified Air Designer v0.8"},
   "modules": {"unit": "object {slot id: module id}", "default": {}, "provenance": "APPROXIMATED", "description": "only with airframe_id"}
  },

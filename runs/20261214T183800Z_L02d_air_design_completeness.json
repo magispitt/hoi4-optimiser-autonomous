@@ -1,0 +1,85 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-14T18:05:44Z",
+ "run_finished_at": "2026-12-14T18:38:00Z",
+ "starting_commit": "6fb2999523d05ce9684cd4477e067f2143c79669",
+ "precommit_head": "6fb2999523d05ce9684cd4477e067f2143c79669",
+ "topic": "L02d: complete air design generation in the approximation layer; cursor 191 -> 192",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "OPEN_ISSUES.json",
+  "PRODUCT_ROADMAP.json",
+  "docs/air_lab_examples/README.md",
+  "tools/approx/README.md",
+  "tools/approx/acceptance.py",
+  "tools/approx/acceptance_results.json",
+  "tools/approx/air_designs.py",
+  "tools/approx/air_lab.py",
+  "tools/approx/air_lab_schema.json",
+  "tools/approx/air_matchup.py",
+  "tools/approx/enemy_air_naval.py",
+  "tools/approx/enemy_force.py",
+  "tools/approx/force_for_date.py",
+  "tools/approx/production_table.py",
+  "tools/approx/readiness.json",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_air_lab_examples.py",
+  "tools/approx/air_generator.py",
+  "tools/approx/tests/test_air_generator.py",
+  "runs/20261214T183800Z_L02d_air_design_completeness.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest tools/approx/tests/test_air_generator.py (10 passed: brute force 173 on small_plane_airframe_1, four roles, fast Pareto equals certified pruner, tank diagnostic)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_air_designs (17), test_air_matchup (14), test_air_naval_combat (6), test_air_thrust_overlay (9), test_air_stat_check (8), test_air_lab_examples (7), test_enemy_air_naval (9), test_enemy_force (10), test_land_lab_cas (10), test_modifier_overlay (11), test_examples (12)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_acceptance (34), test_production_table (7), test_front_door and test_project_readiness, after fixing one failure each on the first run (stale air record; --design-limit not passed to air designs)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "acceptance --tool air_designs --declared-start for ROM, GER, ENG at 1936.6.1 and 1939.9.1, merged into acceptance_results.json",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "test_force_for_date.py and test_force_for_date_combat.py (about 2500 s each in CI; not finished within the run)",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "6fb2999523d05ce9684cd4477e067f2143c79669",
+  "status": "PASS",
+  "details": "HOI4 repository validation success; HOI4 approximation tools success (finished 2026-12-14T17:17:07Z); source-contract regression not applicable."
+ },
+ "evidence_used": [
+  "certified Air Designer v0.8 through designer_bridge (unmodified)",
+  "pinned game files (read-only)"
+ ],
+ "issues_closed": [
+  "AIR_DESIGNER_GENERATOR_OMITS_LEGAL_DESIGNS"
+ ],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI (air jobs do more work now), then tasks[192] (L05a, industry_lab).",
+ "notes": "project: L02. user can now: rank and select aircraft from every legal design of a frame instead of a small arbitrary subset (air_designs, air_matchup, air_lab rank, force_for_date air, enemy air). example: python -m tools.approx.air_designs --tag ROM --date 1939.9.1 --mission fighter --assume-technologies basic_small_airframe aa_lmg aa_hmg engines_1 --format text. counts: reproduction frame 4 (certified) to 173; acceptance ROM 1939.9.1 fighter 86 to 504 ranked candidates, GER/ENG 1939.9.1 fighter 131 to 4042, heavy up to 30610. results changed: all six air acceptance scenarios keep their verdicts, but every recommended fighter/heavy design changed; ENG 1936.6.1 fighter is now UNSTABLE (was STABLE). air_lab example reports list designs by hand and are unchanged. cost: GER 1939.9.1 air acceptance scenario 18 s before, 72 s after (same machine, concurrent runs under load; indicative). The certified Pareto pass took 9.6 s for 916 designs, so the tools use a vector version with identical survivors (tested on fighter, CAS, naval bomber). other changes: --limit/design limits are now per airframe with default 20000 (air_matchup 200, force_for_date/enemy 100, acceptance 300, production table 100 before), because a small global bound on the complete space kept only carrier frames; truncated airframes are printed. tank diagnostic: tank generator emits 3402 of 3402 brute-force designs on amphibious_tank_chassis_1; no tank repair needed. test updates: test_air_lab_examples test renamed for the closed defect (assertions unchanged); no acceptance threshold changed. limitations: heavy airframes with mid-war technology exceed 20000 designs and are ranked on a prefix; air ranking has no independent reference. m014_declared_start_scenarios.json is a historical measurement and keeps the old design IDs. effects: unblocks O03a; air laboratory failure entry narrowed. known failures: none seen; force_for_date tests unverified until CI."
+}

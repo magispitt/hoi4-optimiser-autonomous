@@ -24,6 +24,7 @@ WEIGHTS = {
     "test_fill_idle.py": 270,
     "test_ai_enemy.py": 1310,
     "test_air_designs.py": 13,
+    "test_air_generator.py": 25,
     "test_air_lab.py": 40,
     "test_air_lab_examples.py": 30,
     "test_air_matchup.py": 5,

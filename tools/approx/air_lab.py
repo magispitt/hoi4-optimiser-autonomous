@@ -41,7 +41,7 @@ SIDES = ("mine", "enemy")
 SIZING_MODES = ("explicit", "equal_planes", "equal_ic")
 ENGINES = ("combat", "campaign")
 CAMPAIGN_ONLY = ("reinforcements_per_day", "combat_availability")
-MAX_WINGS, MAX_PLANES, MAX_LIMIT = 10, 100_000, 2000
+MAX_WINGS, MAX_PLANES, MAX_LIMIT = 10, 100_000, 20_000
 _NO = "not in the certified fighter kernel (UNRESOLVED)"
 NOT_SUPPORTED = {
     "range": f"range and geography are {_NO}; give mission_efficiency",

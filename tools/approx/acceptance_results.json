@@ -43,7 +43,7 @@
   ]
  },
  "air_bounds": {
-  "design_limit": 300,
+  "design_limit": 20000,
   "missions": [
    "fighter",
    "heavy",
@@ -156,19 +156,19 @@
     ]
    },
    "opponents": [
-    "aircraft-d06c78b5d4ec4439",
-    "aircraft-33e4c4afc77a9d48",
+    "aircraft-166ffe0f26902bef",
+    "aircraft-207bb53c6d216b18",
     "aircraft-366093dc06b623ea"
    ],
    "opponents_by_role": {
     "fighter": [
-     "aircraft-5fa4ed19dea5f3bf",
-     "aircraft-17f4fb285e157aa1",
-     "aircraft-109e0d53e9d65b2e"
+     "aircraft-5873a290fcee5251",
+     "aircraft-784a4b3e624cb297",
+     "aircraft-8c219300e6a53f5d"
     ],
     "heavy": [
-     "aircraft-d06c78b5d4ec4439",
-     "aircraft-33e4c4afc77a9d48",
+     "aircraft-166ffe0f26902bef",
+     "aircraft-207bb53c6d216b18",
      "aircraft-366093dc06b623ea"
     ],
     "cas": [],
@@ -177,16 +177,74 @@
    "roles": {
     "fighter": {
      "verdict": "PASS",
-     "recommended": "aircraft-7e8172e4ad97205b",
-     "naive": "aircraft-5fa4ed19dea5f3bf",
+     "recommended": "aircraft-9203a4784b8caa4c",
+     "naive": "aircraft-5873a290fcee5251",
+     "stability": {
+      "status": "UNSTABLE",
+      "first_top": "aircraft-9203a4784b8caa4c",
+      "second_top": "aircraft-2ca46d2966aaf3e1",
+      "candidates": 1780,
+      "margin_of": {
+       "top": "aircraft-2ca46d2966aaf3e1",
+       "over": "aircraft-9203a4784b8caa4c"
+      },
+      "margin": {
+       "battles": 3,
+       "margin": 0.0007646697019783044,
+       "low": -0.0005064540941515094,
+       "high": 0.00316601346097789,
+       "includes_zero": true,
+       "resamples": 1000,
+       "bootstrap_seed": 7,
+       "level": 0.95
+      },
+      "margin_separated": false,
+      "second_seed": null,
+      "terrain_order": null,
+      "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
+      "tag": "APPROXIMATED"
+     },
+     "head_to_head": "PASS",
+     "head_to_head_result": {
+      "balance_10000": 0.6413817618568171,
+      "balance_100000": 0.6414495003482308
+     },
+     "non_domination": "PASS",
+     "dominated_by": [],
+     "recommended_holdout": {
+      "score_35000": 0.616487388554358,
+      "score_10000": 0.6165325499765583,
+      "score_100000": 0.6165005862751477,
+      "score_holdout_opponents": 0.9194373056832094
+     },
+     "candidates": 1780,
+     "naive_scores": {
+      "score_35000": -0.014940888675681182,
+      "score_10000": -0.01486351816204399,
+      "score_100000": -0.01503239496859273,
+      "score_holdout_opponents": 0.6511903716490591
+     },
+     "reference_set": [
+      "aircraft-5873a290fcee5251",
+      "aircraft-784a4b3e624cb297",
+      "aircraft-8c219300e6a53f5d"
+     ],
+     "holdout_reference_set": [
+      "aircraft-1800a77646999826"
+     ]
+    },
+    "heavy": {
+     "verdict": "PASS",
+     "recommended": "aircraft-019b7b8db9e23cd6",
+     "naive": "aircraft-166ffe0f26902bef",
      "stability": {
       "status": "STABLE",
-      "first_top": "aircraft-7e8172e4ad97205b",
-      "second_top": "aircraft-7e8172e4ad97205b",
-      "candidates": 142,
+      "first_top": "aircraft-019b7b8db9e23cd6",
+      "second_top": "aircraft-019b7b8db9e23cd6",
+      "candidates": 28258,
       "margin_of": {
-       "top": "aircraft-7e8172e4ad97205b",
-       "over": "aircraft-dcc3b90a079d80c5"
+       "top": "aircraft-019b7b8db9e23cd6",
+       "over": "aircraft-303405b2147cd1cb"
       },
       "margin": {
        "battles": 3,
@@ -206,85 +264,27 @@
      },
      "head_to_head": "PASS",
      "head_to_head_result": {
-      "balance_10000": 0.5481171548117154,
-      "balance_100000": 0.5477806982511214
+      "balance_10000": 0.25944964105623053,
+      "balance_100000": 0.25944964105623064
      },
      "non_domination": "PASS",
      "dominated_by": [],
      "recommended_holdout": {
-      "score_35000": 0.5978169170207326,
-      "score_10000": 0.597875115986827,
-      "score_100000": 0.5978655542058277,
-      "score_holdout_opponents": 0.8694703143782447
+      "score_35000": 0.4663950620053801,
+      "score_10000": 0.46651302333314365,
+      "score_100000": 0.4663129691931847,
+      "score_holdout_opponents": 0.8546395993028783
      },
-     "candidates": 142,
+     "candidates": 28258,
      "naive_scores": {
-      "score_35000": 0.13691916495666123,
-      "score_10000": 0.13657582864306572,
-      "score_100000": 0.13689775197718168,
-      "score_holdout_opponents": 0.6142901983242608
+      "score_35000": 0.24637998777853168,
+      "score_10000": 0.2465145979747608,
+      "score_100000": 0.24627890301434022,
+      "score_holdout_opponents": 0.7572859238632805
      },
      "reference_set": [
-      "aircraft-5fa4ed19dea5f3bf",
-      "aircraft-17f4fb285e157aa1",
-      "aircraft-109e0d53e9d65b2e"
-     ],
-     "holdout_reference_set": [
-      "aircraft-1404df0056a5e6b8"
-     ]
-    },
-    "heavy": {
-     "verdict": "PASS",
-     "recommended": "aircraft-53a595a00c84c90c",
-     "naive": "aircraft-d06c78b5d4ec4439",
-     "stability": {
-      "status": "UNSTABLE",
-      "first_top": "aircraft-53a595a00c84c90c",
-      "second_top": "aircraft-33e4c4afc77a9d48",
-      "candidates": 240,
-      "margin_of": {
-       "top": "aircraft-33e4c4afc77a9d48",
-       "over": "aircraft-53a595a00c84c90c"
-      },
-      "margin": {
-       "battles": 3,
-       "margin": 0.0004865842166454544,
-       "low": -0.0020710924259070007,
-       "high": 0.005051857551062189,
-       "includes_zero": true,
-       "resamples": 1000,
-       "bootstrap_seed": 7,
-       "level": 0.95
-      },
-      "margin_separated": false,
-      "second_seed": null,
-      "terrain_order": null,
-      "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
-      "tag": "APPROXIMATED"
-     },
-     "head_to_head": "PASS",
-     "head_to_head_result": {
-      "balance_10000": 0.24162816373726587,
-      "balance_100000": 0.2414585192440567
-     },
-     "non_domination": "PASS",
-     "dominated_by": [],
-     "recommended_holdout": {
-      "score_35000": 0.21528842848666604,
-      "score_10000": 0.21540771806090664,
-      "score_100000": 0.214947531883245,
-      "score_holdout_opponents": 0.6596072950999313
-     },
-     "candidates": 240,
-     "naive_scores": {
-      "score_35000": -0.02351614674112341,
-      "score_10000": -0.023130551713405157,
-      "score_100000": -0.023435090519573477,
-      "score_holdout_opponents": 0.48306436951435416
-     },
-     "reference_set": [
-      "aircraft-d06c78b5d4ec4439",
-      "aircraft-33e4c4afc77a9d48",
+      "aircraft-166ffe0f26902bef",
+      "aircraft-207bb53c6d216b18",
       "aircraft-366093dc06b623ea"
      ],
      "holdout_reference_set": [
@@ -324,20 +324,20 @@
     ]
    },
    "opponents": [
-    "aircraft-d1d079ab9913071d",
-    "aircraft-44fa5e73c2d738c4",
-    "aircraft-88a98eaed12233ff"
+    "aircraft-0619f4be52a1dfa7",
+    "aircraft-a7ad0cd4bc3eb846",
+    "aircraft-1c4345d5ed7775a4"
    ],
    "opponents_by_role": {
     "fighter": [
-     "aircraft-a24688e69a069ba2",
-     "aircraft-a6365d0fccfab9bd",
-     "aircraft-276d5f47f6d5908c"
+     "aircraft-6ece68287d59738c",
+     "aircraft-784a4b3e624cb297",
+     "aircraft-8c219300e6a53f5d"
     ],
     "heavy": [
-     "aircraft-d1d079ab9913071d",
-     "aircraft-44fa5e73c2d738c4",
-     "aircraft-88a98eaed12233ff"
+     "aircraft-0619f4be52a1dfa7",
+     "aircraft-a7ad0cd4bc3eb846",
+     "aircraft-1c4345d5ed7775a4"
     ],
     "cas": [],
     "naval": []
@@ -345,28 +345,28 @@
    "roles": {
     "fighter": {
      "verdict": "PASS",
-     "recommended": "aircraft-c3687f7e1feaf6fa",
-     "naive": "aircraft-a24688e69a069ba2",
+     "recommended": "aircraft-99f59c87b7990a93",
+     "naive": "aircraft-6ece68287d59738c",
      "stability": {
-      "status": "UNSTABLE",
-      "first_top": "aircraft-c3687f7e1feaf6fa",
-      "second_top": "aircraft-de6560b1f4d373d5",
-      "candidates": 131,
+      "status": "STABLE",
+      "first_top": "aircraft-99f59c87b7990a93",
+      "second_top": "aircraft-99f59c87b7990a93",
+      "candidates": 4042,
       "margin_of": {
-       "top": "aircraft-de6560b1f4d373d5",
-       "over": "aircraft-c3687f7e1feaf6fa"
+       "top": "aircraft-99f59c87b7990a93",
+       "over": "aircraft-0b8e253f6c5b7fa6"
       },
       "margin": {
        "battles": 3,
-       "margin": 0.0009298741349123377,
-       "low": -0.00021789429702800955,
-       "high": 0.002936306142664935,
-       "includes_zero": true,
+       "margin": 0.007543258284358571,
+       "low": 0.0008911814743729485,
+       "high": 0.010961361387276214,
+       "includes_zero": false,
        "resamples": 1000,
        "bootstrap_seed": 7,
        "level": 0.95
       },
-      "margin_separated": false,
+      "margin_separated": true,
       "second_seed": null,
       "terrain_order": null,
       "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
@@ -374,57 +374,57 @@
      },
      "head_to_head": "PASS",
      "head_to_head_result": {
-      "balance_10000": 0.7272655050876585,
-      "balance_100000": 0.7270964396010413
+      "balance_10000": 0.6552723768622328,
+      "balance_100000": 0.6553987302369273
      },
      "non_domination": "PASS",
      "dominated_by": [],
      "recommended_holdout": {
-      "score_35000": 0.5900736188746256,
-      "score_10000": 0.5897234236614551,
-      "score_100000": 0.5900422424863225,
-      "score_holdout_opponents": 0.811327556450777
+      "score_35000": 0.6603502930272075,
+      "score_10000": 0.6601364092369627,
+      "score_100000": 0.6604734324039296,
+      "score_holdout_opponents": 0.9310391911405212
      },
-     "candidates": 131,
+     "candidates": 4042,
      "naive_scores": {
-      "score_35000": -0.1232777928431215,
-      "score_10000": -0.1237543956221296,
-      "score_100000": -0.12315590917264672,
-      "score_holdout_opponents": 0.20521921157936918
+      "score_35000": 0.05326410267549708,
+      "score_10000": 0.052951230567397665,
+      "score_100000": 0.05330811196668384,
+      "score_holdout_opponents": 0.7364601965001155
      },
      "reference_set": [
-      "aircraft-a24688e69a069ba2",
-      "aircraft-a6365d0fccfab9bd",
-      "aircraft-276d5f47f6d5908c"
+      "aircraft-6ece68287d59738c",
+      "aircraft-784a4b3e624cb297",
+      "aircraft-8c219300e6a53f5d"
      ],
      "holdout_reference_set": [
-      "aircraft-064b1983b1452069"
+      "aircraft-1800a77646999826"
      ]
     },
     "heavy": {
      "verdict": "PASS",
-     "recommended": "aircraft-1b26608e4fd932f1",
-     "naive": "aircraft-d1d079ab9913071d",
+     "recommended": "aircraft-226a4f518ce4b109",
+     "naive": "aircraft-0619f4be52a1dfa7",
      "stability": {
       "status": "STABLE",
-      "first_top": "aircraft-1b26608e4fd932f1",
-      "second_top": "aircraft-1b26608e4fd932f1",
-      "candidates": 240,
+      "first_top": "aircraft-226a4f518ce4b109",
+      "second_top": "aircraft-226a4f518ce4b109",
+      "candidates": 30610,
       "margin_of": {
-       "top": "aircraft-1b26608e4fd932f1",
-       "over": "aircraft-5bb8819368881947"
+       "top": "aircraft-226a4f518ce4b109",
+       "over": "aircraft-6558bbeb265f5cff"
       },
       "margin": {
        "battles": 3,
-       "margin": 0.0,
-       "low": 0.0,
-       "high": 0.0,
-       "includes_zero": true,
+       "margin": 0.02362450103685489,
+       "low": 0.014647502669135282,
+       "high": 0.0281880048213608,
+       "includes_zero": false,
        "resamples": 1000,
        "bootstrap_seed": 7,
        "level": 0.95
       },
-      "margin_separated": false,
+      "margin_separated": true,
       "second_seed": null,
       "terrain_order": null,
       "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
@@ -432,28 +432,28 @@
      },
      "head_to_head": "PASS",
      "head_to_head_result": {
-      "balance_10000": 0.25427939018669465,
-      "balance_100000": 0.25320161798175184
+      "balance_10000": 0.5345534478754851,
+      "balance_100000": 0.5353527025569759
      },
      "non_domination": "PASS",
      "dominated_by": [],
      "recommended_holdout": {
-      "score_35000": 0.18627888088840847,
-      "score_10000": 0.1870887916535943,
-      "score_100000": 0.1861005623662666,
-      "score_holdout_opponents": 0.5895118193011137
+      "score_35000": 0.5088767404065767,
+      "score_10000": 0.5080424130104864,
+      "score_100000": 0.5089140609770261,
+      "score_holdout_opponents": 0.7877820622044692
      },
-     "candidates": 240,
+     "candidates": 30610,
      "naive_scores": {
-      "score_35000": -0.06803574888289349,
-      "score_10000": -0.06830483550761124,
-      "score_100000": -0.06816396618870972,
-      "score_holdout_opponents": 0.37965727478352496
+      "score_35000": -0.041215437281060925,
+      "score_10000": -0.04138345485910075,
+      "score_100000": -0.04131976830387415,
+      "score_holdout_opponents": 0.43997964478968143
      },
      "reference_set": [
-      "aircraft-d1d079ab9913071d",
-      "aircraft-44fa5e73c2d738c4",
-      "aircraft-88a98eaed12233ff"
+      "aircraft-0619f4be52a1dfa7",
+      "aircraft-a7ad0cd4bc3eb846",
+      "aircraft-1c4345d5ed7775a4"
      ],
      "holdout_reference_set": [
       "aircraft-3accc85b4d39237b"
@@ -492,20 +492,20 @@
     ]
    },
    "opponents": [
-    "aircraft-d1d079ab9913071d",
-    "aircraft-44fa5e73c2d738c4",
-    "aircraft-88a98eaed12233ff"
+    "aircraft-0619f4be52a1dfa7",
+    "aircraft-a7ad0cd4bc3eb846",
+    "aircraft-1c4345d5ed7775a4"
    ],
    "opponents_by_role": {
     "fighter": [
-     "aircraft-c4f1a8377a768b48",
-     "aircraft-a6365d0fccfab9bd",
-     "aircraft-276d5f47f6d5908c"
+     "aircraft-6ece68287d59738c",
+     "aircraft-784a4b3e624cb297",
+     "aircraft-8c219300e6a53f5d"
     ],
     "heavy": [
-     "aircraft-d1d079ab9913071d",
-     "aircraft-44fa5e73c2d738c4",
-     "aircraft-88a98eaed12233ff"
+     "aircraft-0619f4be52a1dfa7",
+     "aircraft-a7ad0cd4bc3eb846",
+     "aircraft-1c4345d5ed7775a4"
     ],
     "cas": [],
     "naval": []
@@ -513,28 +513,28 @@
    "roles": {
     "fighter": {
      "verdict": "PASS",
-     "recommended": "aircraft-256d243093983b90",
-     "naive": "aircraft-c4f1a8377a768b48",
+     "recommended": "aircraft-99f59c87b7990a93",
+     "naive": "aircraft-6ece68287d59738c",
      "stability": {
       "status": "STABLE",
-      "first_top": "aircraft-256d243093983b90",
-      "second_top": "aircraft-256d243093983b90",
-      "candidates": 127,
+      "first_top": "aircraft-99f59c87b7990a93",
+      "second_top": "aircraft-99f59c87b7990a93",
+      "candidates": 2504,
       "margin_of": {
-       "top": "aircraft-256d243093983b90",
-       "over": "aircraft-ef27b904936c5300"
+       "top": "aircraft-99f59c87b7990a93",
+       "over": "aircraft-0b8e253f6c5b7fa6"
       },
       "margin": {
        "battles": 3,
-       "margin": 0.0,
-       "low": 0.0,
-       "high": 0.0,
-       "includes_zero": true,
+       "margin": 0.007543258284358571,
+       "low": 0.0008911814743729485,
+       "high": 0.010961361387276214,
+       "includes_zero": false,
        "resamples": 1000,
        "bootstrap_seed": 7,
        "level": 0.95
       },
-      "margin_separated": false,
+      "margin_separated": true,
       "second_seed": null,
       "terrain_order": null,
       "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
@@ -542,45 +542,45 @@
      },
      "head_to_head": "PASS",
      "head_to_head_result": {
-      "balance_10000": 0.5471923536439666,
-      "balance_100000": 0.547714725206587
+      "balance_10000": 0.6552723768622328,
+      "balance_100000": 0.6553987302369273
      },
      "non_domination": "PASS",
      "dominated_by": [],
      "recommended_holdout": {
-      "score_35000": 0.5692019170281606,
-      "score_10000": 0.568456682852876,
-      "score_100000": 0.5690122480695715,
-      "score_holdout_opponents": 0.8583070872914905
+      "score_35000": 0.6603502930272075,
+      "score_10000": 0.6601364092369627,
+      "score_100000": 0.6604734324039296,
+      "score_holdout_opponents": 0.9310391911405212
      },
-     "candidates": 127,
+     "candidates": 2504,
      "naive_scores": {
-      "score_35000": 0.08667474898170179,
-      "score_10000": 0.08659527651045369,
-      "score_100000": 0.08667914933658212,
-      "score_holdout_opponents": 0.5859526346763377
+      "score_35000": 0.05326410267549708,
+      "score_10000": 0.052951230567397665,
+      "score_100000": 0.05330811196668384,
+      "score_holdout_opponents": 0.7364601965001155
      },
      "reference_set": [
-      "aircraft-c4f1a8377a768b48",
-      "aircraft-a6365d0fccfab9bd",
-      "aircraft-276d5f47f6d5908c"
+      "aircraft-6ece68287d59738c",
+      "aircraft-784a4b3e624cb297",
+      "aircraft-8c219300e6a53f5d"
      ],
      "holdout_reference_set": [
-      "aircraft-064b1983b1452069"
+      "aircraft-1800a77646999826"
      ]
     },
     "heavy": {
      "verdict": "PASS",
-     "recommended": "aircraft-1b26608e4fd932f1",
-     "naive": "aircraft-d1d079ab9913071d",
+     "recommended": "aircraft-226a4f518ce4b109",
+     "naive": "aircraft-0619f4be52a1dfa7",
      "stability": {
       "status": "STABLE",
-      "first_top": "aircraft-1b26608e4fd932f1",
-      "second_top": "aircraft-1b26608e4fd932f1",
-      "candidates": 130,
+      "first_top": "aircraft-226a4f518ce4b109",
+      "second_top": "aircraft-226a4f518ce4b109",
+      "candidates": 26946,
       "margin_of": {
-       "top": "aircraft-1b26608e4fd932f1",
-       "over": "aircraft-5bb8819368881947"
+       "top": "aircraft-226a4f518ce4b109",
+       "over": "aircraft-9cac2bfc443639b0"
       },
       "margin": {
        "battles": 3,
@@ -600,31 +600,31 @@
      },
      "head_to_head": "PASS",
      "head_to_head_result": {
-      "balance_10000": 0.25427939018669465,
-      "balance_100000": 0.25320161798175184
+      "balance_10000": 0.5345534478754851,
+      "balance_100000": 0.5353527025569759
      },
      "non_domination": "PASS",
      "dominated_by": [],
      "recommended_holdout": {
-      "score_35000": 0.18627888088840847,
-      "score_10000": 0.1870887916535943,
-      "score_100000": 0.1861005623662666,
-      "score_holdout_opponents": 0.5895118193011137
+      "score_35000": 0.5088767404065767,
+      "score_10000": 0.5080424130104864,
+      "score_100000": 0.5089140609770261,
+      "score_holdout_opponents": 0.7877820622044692
      },
-     "candidates": 130,
+     "candidates": 26946,
      "naive_scores": {
-      "score_35000": -0.06803574888289349,
-      "score_10000": -0.06830483550761124,
-      "score_100000": -0.06816396618870972,
-      "score_holdout_opponents": 0.37965727478352496
+      "score_35000": -0.041215437281060925,
+      "score_10000": -0.04138345485910075,
+      "score_100000": -0.04131976830387415,
+      "score_holdout_opponents": 0.43997964478968143
      },
      "reference_set": [
-      "aircraft-d1d079ab9913071d",
-      "aircraft-44fa5e73c2d738c4",
-      "aircraft-88a98eaed12233ff"
+      "aircraft-0619f4be52a1dfa7",
+      "aircraft-a7ad0cd4bc3eb846",
+      "aircraft-1c4345d5ed7775a4"
      ],
      "holdout_reference_set": [
-      "aircraft-865dc7cd3c6b83f1"
+      "aircraft-3accc85b4d39237b"
      ]
     },
     "cas": {
@@ -660,20 +660,20 @@
     ]
    },
    "opponents": [
-    "aircraft-d1d079ab9913071d",
-    "aircraft-44fa5e73c2d738c4",
-    "aircraft-88a98eaed12233ff"
+    "aircraft-0619f4be52a1dfa7",
+    "aircraft-a7ad0cd4bc3eb846",
+    "aircraft-1c4345d5ed7775a4"
    ],
    "opponents_by_role": {
     "fighter": [
-     "aircraft-a24688e69a069ba2",
-     "aircraft-a6365d0fccfab9bd",
-     "aircraft-276d5f47f6d5908c"
+     "aircraft-6ece68287d59738c",
+     "aircraft-784a4b3e624cb297",
+     "aircraft-8c219300e6a53f5d"
     ],
     "heavy": [
-     "aircraft-d1d079ab9913071d",
-     "aircraft-44fa5e73c2d738c4",
-     "aircraft-88a98eaed12233ff"
+     "aircraft-0619f4be52a1dfa7",
+     "aircraft-a7ad0cd4bc3eb846",
+     "aircraft-1c4345d5ed7775a4"
     ],
     "cas": [],
     "naval": []
@@ -681,28 +681,28 @@
    "roles": {
     "fighter": {
      "verdict": "PASS",
-     "recommended": "aircraft-c3687f7e1feaf6fa",
-     "naive": "aircraft-a24688e69a069ba2",
+     "recommended": "aircraft-99f59c87b7990a93",
+     "naive": "aircraft-6ece68287d59738c",
      "stability": {
-      "status": "UNSTABLE",
-      "first_top": "aircraft-c3687f7e1feaf6fa",
-      "second_top": "aircraft-de6560b1f4d373d5",
-      "candidates": 131,
+      "status": "STABLE",
+      "first_top": "aircraft-99f59c87b7990a93",
+      "second_top": "aircraft-99f59c87b7990a93",
+      "candidates": 4042,
       "margin_of": {
-       "top": "aircraft-de6560b1f4d373d5",
-       "over": "aircraft-c3687f7e1feaf6fa"
+       "top": "aircraft-99f59c87b7990a93",
+       "over": "aircraft-0b8e253f6c5b7fa6"
       },
       "margin": {
        "battles": 3,
-       "margin": 0.0009298741349123377,
-       "low": -0.00021789429702800955,
-       "high": 0.002936306142664935,
-       "includes_zero": true,
+       "margin": 0.007543258284358571,
+       "low": 0.0008911814743729485,
+       "high": 0.010961361387276214,
+       "includes_zero": false,
        "resamples": 1000,
        "bootstrap_seed": 7,
        "level": 0.95
       },
-      "margin_separated": false,
+      "margin_separated": true,
       "second_seed": null,
       "terrain_order": null,
       "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
@@ -710,57 +710,57 @@
      },
      "head_to_head": "PASS",
      "head_to_head_result": {
-      "balance_10000": 0.7272655050876585,
-      "balance_100000": 0.7270964396010413
+      "balance_10000": 0.6552723768622328,
+      "balance_100000": 0.6553987302369273
      },
      "non_domination": "PASS",
      "dominated_by": [],
      "recommended_holdout": {
-      "score_35000": 0.5900736188746256,
-      "score_10000": 0.5897234236614551,
-      "score_100000": 0.5900422424863225,
-      "score_holdout_opponents": 0.811327556450777
+      "score_35000": 0.6603502930272075,
+      "score_10000": 0.6601364092369627,
+      "score_100000": 0.6604734324039296,
+      "score_holdout_opponents": 0.9310391911405212
      },
-     "candidates": 131,
+     "candidates": 4042,
      "naive_scores": {
-      "score_35000": -0.1232777928431215,
-      "score_10000": -0.1237543956221296,
-      "score_100000": -0.12315590917264672,
-      "score_holdout_opponents": 0.20521921157936918
+      "score_35000": 0.05326410267549708,
+      "score_10000": 0.052951230567397665,
+      "score_100000": 0.05330811196668384,
+      "score_holdout_opponents": 0.7364601965001155
      },
      "reference_set": [
-      "aircraft-a24688e69a069ba2",
-      "aircraft-a6365d0fccfab9bd",
-      "aircraft-276d5f47f6d5908c"
+      "aircraft-6ece68287d59738c",
+      "aircraft-784a4b3e624cb297",
+      "aircraft-8c219300e6a53f5d"
      ],
      "holdout_reference_set": [
-      "aircraft-064b1983b1452069"
+      "aircraft-1800a77646999826"
      ]
     },
     "heavy": {
      "verdict": "PASS",
-     "recommended": "aircraft-1b26608e4fd932f1",
-     "naive": "aircraft-d1d079ab9913071d",
+     "recommended": "aircraft-226a4f518ce4b109",
+     "naive": "aircraft-0619f4be52a1dfa7",
      "stability": {
       "status": "STABLE",
-      "first_top": "aircraft-1b26608e4fd932f1",
-      "second_top": "aircraft-1b26608e4fd932f1",
-      "candidates": 240,
+      "first_top": "aircraft-226a4f518ce4b109",
+      "second_top": "aircraft-226a4f518ce4b109",
+      "candidates": 30610,
       "margin_of": {
-       "top": "aircraft-1b26608e4fd932f1",
-       "over": "aircraft-5bb8819368881947"
+       "top": "aircraft-226a4f518ce4b109",
+       "over": "aircraft-6558bbeb265f5cff"
       },
       "margin": {
        "battles": 3,
-       "margin": 0.0,
-       "low": 0.0,
-       "high": 0.0,
-       "includes_zero": true,
+       "margin": 0.02362450103685489,
+       "low": 0.014647502669135282,
+       "high": 0.0281880048213608,
+       "includes_zero": false,
        "resamples": 1000,
        "bootstrap_seed": 7,
        "level": 0.95
       },
-      "margin_separated": false,
+      "margin_separated": true,
       "second_seed": null,
       "terrain_order": null,
       "simplification": "the same candidate set is re-scored (screening is not repeated); battles are the unit resampled; air/naval kernels have no seed, so only their held-out score parts are re-ranked",
@@ -768,28 +768,28 @@
      },
      "head_to_head": "PASS",
      "head_to_head_result": {
-      "balance_10000": 0.25427939018669465,
-      "balance_100000": 0.25320161798175184
+      "balance_10000": 0.5345534478754851,
+      "balance_100000": 0.5353527025569759
      },
      "non_domination": "PASS",
      "dominated_by": [],
      "recommended_holdout": {
-      "score_35000": 0.18627888088840847,
-      "score_10000": 0.1870887916535943,
-      "score_100000": 0.1861005623662666,
-      "score_holdout_opponents": 0.5895118193011137
+      "score_35000": 0.5088767404065767,
+      "score_10000": 0.5080424130104864,
+      "score_100000": 0.5089140609770261,
+      "score_holdout_opponents": 0.7877820622044692
      },
-     "candidates": 240,
+     "candidates": 30610,
      "naive_scores": {
-      "score_35000": -0.06803574888289349,
-      "score_10000": -0.06830483550761124,
-      "score_100000": -0.06816396618870972,
-      "score_holdout_opponents": 0.37965727478352496
+      "score_35000": -0.041215437281060925,
+      "score_10000": -0.04138345485910075,
+      "score_100000": -0.04131976830387415,
+      "score_holdout_opponents": 0.43997964478968143
      },
      "reference_set": [
-      "aircraft-d1d079ab9913071d",
-      "aircraft-44fa5e73c2d738c4",
-      "aircraft-88a98eaed12233ff"
+      "aircraft-0619f4be52a1dfa7",
+      "aircraft-a7ad0cd4bc3eb846",
+      "aircraft-1c4345d5ed7775a4"
      ],
      "holdout_reference_set": [
       "aircraft-3accc85b4d39237b"
@@ -938,15 +938,15 @@
     ]
    },
    "opponents": [
-    "aircraft-200ffc6941912073",
-    "aircraft-776bbbf8bb3109bf",
-    "aircraft-b1e8f87cc281c4e6"
+    "aircraft-3b43e3c37292f890",
+    "aircraft-784a4b3e624cb297",
+    "aircraft-f3f13475cf50f029"
    ],
    "opponents_by_role": {
     "fighter": [
-     "aircraft-200ffc6941912073",
-     "aircraft-776bbbf8bb3109bf",
-     "aircraft-b1e8f87cc281c4e6"
+     "aircraft-3b43e3c37292f890",
+     "aircraft-784a4b3e624cb297",
+     "aircraft-f3f13475cf50f029"
     ],
     "heavy": [],
     "cas": [],
@@ -955,22 +955,22 @@
    "roles": {
     "fighter": {
      "verdict": "PASS",
-     "recommended": "aircraft-97a099d9fdb66374",
-     "naive": "aircraft-200ffc6941912073",
+     "recommended": "aircraft-2966d865b37a5927",
+     "naive": "aircraft-3b43e3c37292f890",
      "stability": {
       "status": "STABLE",
-      "first_top": "aircraft-97a099d9fdb66374",
-      "second_top": "aircraft-97a099d9fdb66374",
-      "candidates": 86,
+      "first_top": "aircraft-2966d865b37a5927",
+      "second_top": "aircraft-2966d865b37a5927",
+      "candidates": 504,
       "margin_of": {
-       "top": "aircraft-97a099d9fdb66374",
-       "over": "aircraft-250ce0f1225c3ccb"
+       "top": "aircraft-2966d865b37a5927",
+       "over": "aircraft-41b10f97faf2469e"
       },
       "margin": {
        "battles": 3,
-       "margin": 0.0014661768989637596,
-       "low": -0.018855959641497444,
-       "high": 0.011744866376636132,
+       "margin": 0.0,
+       "low": 0.0,
+       "high": 0.0,
        "includes_zero": true,
        "resamples": 1000,
        "bootstrap_seed": 7,
@@ -984,31 +984,31 @@
      },
      "head_to_head": "PASS",
      "head_to_head_result": {
-      "balance_10000": 0.43741741005514684,
-      "balance_100000": 0.43653126792880087
+      "balance_10000": 0.4388734164303509,
+      "balance_100000": 0.4388937314847909
      },
      "non_domination": "PASS",
      "dominated_by": [],
      "recommended_holdout": {
-      "score_35000": 0.2929214572901708,
-      "score_10000": 0.2933985118017354,
-      "score_100000": 0.2929444636788104,
-      "score_holdout_opponents": 0.3753418419098247
+      "score_35000": 0.47136937462538725,
+      "score_10000": 0.4711747326550457,
+      "score_100000": 0.4714047367554175,
+      "score_holdout_opponents": 0.6145750873653885
      },
-     "candidates": 86,
+     "candidates": 504,
      "naive_scores": {
-      "score_35000": -0.17556419539764448,
-      "score_10000": -0.17597479526778345,
-      "score_100000": -0.17545067077502963,
-      "score_holdout_opponents": -0.11773647727298506
+      "score_35000": 0.021616794192302027,
+      "score_10000": 0.021464435260716605,
+      "score_100000": 0.021739170569940514,
+      "score_holdout_opponents": 0.19912569332268984
      },
      "reference_set": [
-      "aircraft-200ffc6941912073",
-      "aircraft-776bbbf8bb3109bf",
-      "aircraft-b1e8f87cc281c4e6"
+      "aircraft-3b43e3c37292f890",
+      "aircraft-784a4b3e624cb297",
+      "aircraft-f3f13475cf50f029"
      ],
      "holdout_reference_set": [
-      "aircraft-04209d0b1264167f"
+      "aircraft-f403e6ec58ffcd6b"
      ]
     },
     "heavy": {

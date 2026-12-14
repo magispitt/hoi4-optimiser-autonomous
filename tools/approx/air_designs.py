@@ -34,12 +34,16 @@ import argparse
 import json
 import sys
 
+from tools.approx.air_generator import complete_generator, pareto_survivors
 from tools.approx.clausewitz import open_pinned
 from tools.approx.tech_index import CLASSIFICATION, tagged
 
 SCHEMA = "air_designs/1"
 DEFAULT_DLCS = ("By Blood Alone",)
-DEFAULT_LIMIT = 300
+# Designs generated per airframe, so that no airframe is left out by the bound. It is a safety bound, not a sample size:
+# fighter, CAS and naval spaces are complete below it in ordinary technology sets; heavy airframes with many modules can
+# reach it, and the report then names them.
+DEFAULT_LIMIT = 20_000
 DEFAULT_TOP = 5
 # mission -> (designer role, mission view, default objective stat)
 MISSIONS = {
@@ -143,13 +147,22 @@ def designs_for(mission, technologies, dlcs=DEFAULT_DLCS, objective=None, top=DE
         cprov = {"bundle": "caller-supplied compiled data (tests)"}
     ctx = air.AircraftDesignContext.from_dict({"game_version": "1.19.2", "enabled_dlcs": list(dlcs),
                                                "technologies": sorted(technologies)})
-    req = air.AircraftGenerationRequest.create(roles=[role], output_limit=limit)
-    gen = air.AircraftExhaustiveGenerator.from_compiled(compiled)
+    gen = complete_generator(air, compiled)  # certified generator omits legal designs
     pruner = air.AircraftParetoPruner.from_compiled(compiled, policy=air.AircraftParetoPolicy.safe_default())
-    result = pruner.generate_and_prune(gen, ctx, req)
-    gstats = gen.last_stats.to_dict()
+    gstats, truncated = {}, []
+
+    def generated():  # one bounded search per airframe (a single bound would keep only the first airframes in ID order)
+        for frame_id in sorted(f for f, frame in gen.catalog.airframes.items() if not frame.is_archetype):
+            req = air.AircraftGenerationRequest.create(roles=[role], airframe_ids=[frame_id], output_limit=limit)
+            yield from gen.iter_designs(ctx, req)
+            for key, value in gen.last_stats.to_dict().items():
+                gstats[key] = bool(gstats.get(key) or value) if isinstance(value, bool) else gstats.get(key, 0) + value
+            if gen.last_stats.stopped_by_limit:
+                truncated.append(frame_id)
+
+    candidates, pareto = pareto_survivors(air, pruner, pruner.candidates_from_generated(generated(), ctx), ctx)
     rows = []
-    for c in result.candidates:
+    for c in candidates:
         d = c.to_dict()
         s = d["stats"]
         rows.append({"design": d["design"], "design_id": s["design_id"], "resolved_role": s["resolved_role"],
@@ -169,16 +182,18 @@ def designs_for(mission, technologies, dlcs=DEFAULT_DLCS, objective=None, top=DE
     if not rows:
         unresolved.append(tagged(f"no buildable {role} design for this technology/DLC set", "UNRESOLVED"))
     if gstats.get("stopped_by_limit"):
-        unresolved.append(tagged(f"generation stopped at --limit {limit}: the Pareto set and ranking cover only "
-                                 "the generated prefix, not every legal design", "APPROXIMATED"))
+        unresolved.append(tagged(f"generation stopped at --limit {limit} designs per airframe for "
+                                 f"{', '.join(truncated)}: the Pareto set and ranking cover only the generated prefix "
+                                 "of those airframes, not every legal design", "APPROXIMATED"))
     return {
         "mission": mission, "designer_role": role, "mission_view": view,
         "objective": tagged({"stat": stat, "per_ic": per_ic, "mission_view": view,
                              "order": "objective desc, build_cost_ic asc, design_id"}, "APPROXIMATED",
                             "named ranking objective; not a combat-value model"),
-        "search_bounds": tagged({"output_limit": limit, "pareto_policy": "AircraftParetoPolicy.safe_default",
+        "search_bounds": tagged({"output_limit": limit, "output_limit_scope": "per airframe",
+                                 "truncated_airframes": truncated, "pareto_policy": "AircraftParetoPolicy.safe_default",
                                  "stopped_by_limit": bool(gstats.get("stopped_by_limit"))}, "APPROXIMATED"),
-        "generation": gstats, "pareto": dict(result.stats), "pareto_size": len(rows),
+        "generation": gstats, "pareto": pareto, "pareto_size": len(rows),
         "designs": listed,
         "designer": {"bundle": bundle, "compiled_data": cprov,
                      "stats_note": "SOURCE_DERIVED: exact outputs of the certified Air Designer v0.8; "

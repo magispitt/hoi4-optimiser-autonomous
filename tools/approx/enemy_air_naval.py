@@ -26,7 +26,7 @@ SHIP_LINES = ("destroyer", "light_cruiser", "heavy_cruiser", "battleship", "carr
 LINES = {"air": AIR_LINES, "naval": SHIP_LINES}
 DEFAULT_SPLIT_NAME = "default_split_v1"
 DEFAULT_SPLIT = {"air": {"fighter": 0.2, "cas": 0.1, "naval": 0.1}, "naval": {"destroyer": 0.5, "submarine": 0.5}}
-BOUNDS = {"air_limit": 100, "ship_limit": 50, "max_hulls": 1}
+BOUNDS = {"air_limit": 20_000, "ship_limit": 50, "max_hulls": 1}
 SPLIT_NOTE = ("APPROXIMATED production split: air shares are of all military factories (the rest is not counted "
               "here), naval shares are of dockyards; AI production behaviour is UNRESOLVED")
 SIMPLIFICATIONS = [

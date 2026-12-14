@@ -35,7 +35,7 @@ def test_scenario_report_is_reproduced_from_its_file(zf, capsys, name):
     assert capsys.readouterr().out.strip() == committed(name).strip()
 
 
-def test_readme_states_assumptions_limitations_and_the_open_defect():
+def test_readme_states_assumptions_limitations_and_the_design_search_repair():  # L02d closed the defect
     text = (REPORTS / "README.md").read_text(encoding="utf-8")
     assert "## Assumptions" in text and "## Limitations" in text
     assert "AIR_DESIGNER_GENERATOR_OMITS_LEGAL_DESIGNS" in text

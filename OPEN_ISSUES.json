@@ -44,10 +44,10 @@
     },
     {
       "id": "AIR_DESIGNER_GENERATOR_OMITS_LEGAL_DESIGNS",
-      "status": "OPEN",
+      "status": "CLOSED",
       "owner": "Approximation track (L02/O03); certified v0.89 Air Designer v0.8 stays unmodified",
       "summary": "AircraftExhaustiveGenerator leaves a rejected module selected when a slot's last choice fails the count or conflict check (no clean-up after the slot loop, unlike ShipExhaustiveGenerator), so later legal combinations are pruned. Reproduced on small_plane_airframe_1 with basic_small_airframe, aa_lmg, aa_hmg, engines_1: 4 designs emitted, 173 when every slot's last choice is 'empty'. Affects air_designs, air_matchup rank selection, air combat ranking and anything choosing aircraft from them (force_for_date air). Exact designs given as airframe + modules are unaffected.",
-      "next": "Planner: queue an approximation-layer repair (tools/approx subclass or wrapper with cleared slot state for optional AND required slots, the certified code unmodified), with a brute-force completeness regression on one frame, a CI cost check (more designs to rank) and regeneration of affected reports. Do before O03a. Check heavy, CAS and naval bomber roles."
+      "next": "Closed by L02d (2026-12-14): tools/approx/air_generator.py, certified source unmodified; brute force matches on small_plane_airframe_1 (173) and on the fighter, CAS, naval bomber and heavy fighter role checks in tools/approx/tests/test_air_generator.py. The tank generator passed the same check on amphibious_tank_chassis_1 (3402 of 3402, slot choices restricted to three per slot for the request). Residual, not this defect: heavy airframes can exceed the 20,000-per-airframe generation bound and are then reported as truncated."
     }
   ],
   "schema_version": 1

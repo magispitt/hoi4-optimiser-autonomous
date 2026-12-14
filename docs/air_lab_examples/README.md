@@ -26,8 +26,10 @@ PLANNING_APPROXIMATION, not exactness evidence. Each report is the unedited outp
 
 ## Limitations
 
-- **Design search is incomplete (open defect).** The certified Air Designer v0.8 exhaustive generator omits legal
-  designs (`OPEN_ISSUES.json`, `AIR_DESIGNER_GENERATOR_OMITS_LEGAL_DESIGNS`). Do not read `air_designs` rankings or a
-  wing given by `rank` as "the best available". Wings given by `airframe_id` + `modules`, as here, are unaffected.
+- **Design search.** The certified Air Designer v0.8 exhaustive generator omits legal designs
+  (`AIR_DESIGNER_GENERATOR_OMITS_LEGAL_DESIGNS`); since L02d, `air_designs` and wings given by `rank` use the complete
+  generator in `tools/approx/air_generator.py`. A ranking is still relative to its objective and reference set, and an
+  airframe that reaches the per-airframe `--limit` is ranked on its generated prefix only. The reports here list their
+  designs by hand and did not change.
 - No range, airbases, fuel, weather, radar, aces or doctrines; no mixed-wing combat; only air superiority and
   interception. No air outcome has an independent reference.

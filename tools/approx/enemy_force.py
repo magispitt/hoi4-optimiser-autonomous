@@ -446,7 +446,7 @@ def main(argv=None):
     ap.add_argument("--air-naval", action="store_true", help="add the enemy air and naval estimate (X067)")
     ap.add_argument("--enemy-allocation", default=None,
                     help='enemy production split {"air": {...}, "naval": {...}} (implies --air-naval)')
-    ap.add_argument("--air-limit", type=int, default=None, help="air designs generated per line (default 100)")
+    ap.add_argument("--air-limit", type=int, default=None, help="air designs generated per airframe (default 20000)")
     ap.add_argument("--ship-limit", type=int, default=None, help="ship designs generated per hull (default 50)")
     ap.add_argument("--max-hulls", type=int, default=None, help="newest hulls searched per class (default 1)")
     ap.add_argument("--border", action="store_true",

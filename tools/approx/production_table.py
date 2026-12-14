@@ -183,14 +183,16 @@ def tank_rows(techs, tank_roles, top=3, limit=100):
     return out
 
 
-def design_rows(zf, tag, date, air_missions=(), ship_hulls=(), assume=(), top=3, limit=100, tank_roles=()):
+def design_rows(zf, tag, date, air_missions=(), ship_hulls=(), assume=(), top=3, limit=None, tank_roles=()):
+    # An unset bound means each designer's default here: 100, except air (per airframe; 100 would rank a biased prefix).
+    air_limit, limit = (20_000, 100) if limit is None else (limit, limit)
     techs = date_technologies(zf, tag, date, assume)
     out = []
     if air_missions:
         from tools.approx.air_designs import AirDesignsError, designs_for as air_for
         for m in air_missions:
             try:
-                sec = air_for(m, techs, top=top, limit=limit)
+                sec = air_for(m, techs, top=top, limit=air_limit)
             except AirDesignsError as exc:
                 raise ProductionTableError(str(exc)) from exc
             for r in sec["designs"]:
@@ -218,7 +220,7 @@ def design_rows(zf, tag, date, air_missions=(), ship_hulls=(), assume=(), top=3,
 
 
 def build_report(zf, name_filter=None, buildable_only=False, tag=None, date=None, air_missions=(), ship_hulls=(),
-                 assume=(), design_top=3, design_limit=100, tank_roles=(), land_equipment=False):
+                 assume=(), design_top=3, design_limit=None, tank_roles=(), land_equipment=False):
     from tools.approx.designer_bridge import load_compiled
     compiled, cprov = load_compiled()
     rep = {
@@ -302,7 +304,7 @@ def main(argv=None):
     ap.add_argument("--land-equipment", action="store_true", help="generic land equipment available at the date")
     ap.add_argument("--assume-technologies", nargs="*", default=[])
     ap.add_argument("--design-top", type=int, default=3)
-    ap.add_argument("--design-limit", type=int, default=100)
+    ap.add_argument("--design-limit", type=int, default=None)
     ap.add_argument("--format", choices=("json", "text"), default="json")
     ap.add_argument("--zip", default=None)
     a = ap.parse_args(argv)

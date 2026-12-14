@@ -67,7 +67,7 @@ STAGE_TOOLS = {
 }
 DEFAULTS = {"construction_policy": ["mil-only"], "objective": None, "division_roles": ["infantry"],
             "tank_roles": ["light", "medium"], "air_missions": ["fighter"], "ship_hulls": ["destroyer"],
-            "top": 2, "tank_limit": 20, "division_limit": 60, "max_support": 1, "air_limit": 100,
+            "top": 2, "tank_limit": 20, "division_limit": 60, "max_support": 1, "air_limit": 20_000,
             "ship_limit": 50, "max_hulls": 1, "grid_step": 0.25}
 
 

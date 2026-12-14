@@ -51,7 +51,7 @@ from tools.approx.tech_index import CLASSIFICATION, tagged
 SCHEMA = "air_matchup/1"
 SIM_MISSIONS = ("air_superiority", "interception")
 DESIGNER_MISSIONS = ("fighter", "heavy")
-DEFAULT_LIMIT = 200
+DEFAULT_LIMIT = 20_000  # per airframe, as air_designs.DEFAULT_LIMIT: a smaller bound ranks only a biased prefix
 SIM_NOTE = "exact output of the certified Air Combat Simulator v2.7 on the APPROXIMATED setup"
 # simulator AircraftStats field <- designer mission-view stat (renames only; no arithmetic)
 STAT_MAP = {
