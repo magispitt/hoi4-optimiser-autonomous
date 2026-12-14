@@ -211,6 +211,19 @@
       "instance_count": 125,
       "unresolved_reasons": [
         {
+          "anchored_presence": {
+            "instance_status_counts": {
+              "RESOLVED_ACTIVE": 0,
+              "RESOLVED_INACTIVE": 3,
+              "UNRESOLVED": 0
+            },
+            "line_status_counts": {
+              "RESOLVED_ACTIVE": 0,
+              "RESOLVED_INACTIVE": 39,
+              "UNRESOLVED": 0
+            },
+            "premise": "Each file's single unclosed brace is read as the outer `ideas` block. How the game parses these files is not verified."
+          },
           "category_reason": "DIAGNOSTIC_STATUS_UNRESOLVED",
           "component_counts": {
             "cap": 3,
@@ -220,7 +233,7 @@
           "diagnostic": "idea_save_activation",
           "diagnostic_reason": null,
           "instance_count": 3,
-          "next_evidence": "Brace-path anchoring of the modifier line to one idea id in the pinned file, then the same active-idea membership test the other idea rows use."
+          "next_evidence": "None for presence: A033 anchored all 39 modifier lines (3 sites inactive, 0 active). The matrix rows are not rewritten; applicability stays unresolved as for every site."
         }
       ],
       "unresolved_tristate": {
@@ -373,6 +386,10 @@
     "resolved_active": 6,
     "resolved_inactive": 209,
     "unresolved": 117,
+    "unresolved_sites_anchored_by_presence": {
+      "RESOLVED_ACTIVE": 0,
+      "RESOLVED_INACTIVE": 3
+    },
     "unresolved_sites_tristate": {
       "FALSE": 3,
       "TRUE": 0,

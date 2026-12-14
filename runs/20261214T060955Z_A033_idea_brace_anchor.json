@@ -1,0 +1,50 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-14T06:05:53Z",
+ "run_finished_at": "2026-12-14T06:09:55Z",
+ "starting_commit": "693d7b924dc156a17474f4c8f59cba4e6c336d0c",
+ "precommit_head": "693d7b924dc156a17474f4c8f59cba4e6c336d0c",
+ "status": "PROGRESS_COMMITTED",
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "topic": "A033 complete: idea brace-path anchoring diagnostic; cursor 182 -> 183",
+ "files_changed": [
+  "working/v090/source_provenance/source_idea_brace_anchor.py",
+  "working/v090/source_provenance/test_source_idea_brace_anchor.py",
+  "working/v090/source_provenance/IDEA_BRACE_ANCHOR.json",
+  "working/v090/source_provenance/IDEA_BRACE_ANCHOR.md",
+  "working/v090/source_provenance/source_blocker_remainder.py",
+  "working/v090/source_provenance/source_blocker_remainder_cli.py",
+  "working/v090/source_provenance/test_source_blocker_remainder.py",
+  "working/v090/source_provenance/BLOCKER_REMAINDER.json",
+  "working/v090/source_provenance/BLOCKER_REMAINDER.md",
+  ".github/workflows/source-contract-v2.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261214T060955Z_A033_idea_brace_anchor.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest working/v090/source_provenance/ (523 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "source-contract-v2 workflow python steps before this change (full pinned-source pipeline)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13), at starting commit"
+  },
+  {
+   "name": "source_idea_brace_anchor.py --check, source_blocker_remainder_cli.py, tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "evidence_used": [
+  "pinned source archive (common/ideas/SOV.txt, persia.txt, switzerland.txt)",
+  "accepted pre-turn snapshot (read-only)",
+  "COVERAGE_MATRIX_V2.json (read-only)"
+ ],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[183] (L03a).",
+ "notes": "project: exact. user can now: see, per modifier line, which idea each of the 39 factory-efficiency lines in the three unsplit idea files belongs to and whether ENG had it pre-turn. example: python working/v090/source_provenance/source_idea_brace_anchor.py --check; less working/v090/source_provenance/IDEA_BRACE_ANCHOR.md. result: the 3 matrix 'sites' are whole files missing their final closing brace; all 39 lines anchor and are RESOLVED_INACTIVE by presence, agreeing with A031's 3 FALSE. evidence: an independent brace walk in the regressions reproduces every anchor; ambiguous brace structure, duplicate idea id or incomplete idea lists fail closed. limitations: presence only; the premise that the unclosed brace is the outer ideas block is how the files read, not verified game parser behaviour; coverage-matrix rows are deliberately not rewritten, so the remainder totals stay 117 unresolved with the 3 reported beside them; primary blocker stays open. flagship advisor and benchmark results unchanged. dependent projects: a later matrix revision could count these 3 as inactive. known failures: none observed."
+}

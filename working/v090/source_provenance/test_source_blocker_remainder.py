@@ -64,7 +64,7 @@ def test_inputs_from_different_sources_are_rejected(inputs):
 
 
 def test_v2_counts_equal_the_later_inputs_counts(inputs):
-    mio, autonomy, reach, tristate = inputs[5:]
+    mio, autonomy, reach, tristate = inputs[5:9]
     r = committed()
     t = r["totals"]
     assert r["report_version"] == 2
@@ -108,9 +108,24 @@ def test_losing_a_bound_reopens_the_field(inputs):
     (6, lambda d: d.update(snapshot_sha256="0" * 64), "autonomy bound is for a different snapshot"),
     (7, lambda d: d["instances"][0].update(path="common/nowhere.txt"), "does not match its matrix instance"),
     (8, lambda d: d["rows"].pop(), "not the matrix's UNRESOLVED instances"),
+    (9, lambda d: d.update(snapshot_sha256="0" * 64), "idea anchoring is for a different source or snapshot"),
+    (9, lambda d: d["instances"].pop(), "does not cover exactly"),
 ])
 def test_later_inputs_that_disagree_are_rejected(inputs, index, mutate, message):
     bad = copy.deepcopy(inputs)
     mutate(bad[index])
     with pytest.raises(ValueError, match=message):
         m.build_report(*bad, **cli.snapshot_fingerprints())
+
+
+def test_a033_anchoring_is_reported_without_rewriting_matrix_counts(inputs):
+    matrix, anchor = inputs[0], inputs[9]
+    r = committed()
+    assert r["totals"]["unresolved"] == matrix["unresolved_instance_count"]
+    found = [g["anchored_presence"] for d in r["domains"].values() for g in d["unresolved_reasons"]
+             if "anchored_presence" in g]
+    assert len(found) == 1
+    assert found[0]["instance_status_counts"] == anchor["instance_status_counts"]
+    assert found[0]["line_status_counts"] == anchor["line_status_counts"]
+    assert r["totals"]["unresolved_sites_anchored_by_presence"]["RESOLVED_INACTIVE"] \
+        == anchor["instance_status_counts"]["RESOLVED_INACTIVE"]

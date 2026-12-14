@@ -1,10 +1,12 @@
-# v0.90 blocker remainder v2 (A027, A032)
+# v0.90 blocker remainder v2 (A027, A032, A033)
 
 Classification: `NON_AUTHORITATIVE_V090_BLOCKER_REMAINDER`. Summary of existing diagnostics: it resolves nothing and authorizes no execution. Primary blocker `FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED` stays **OPEN**.
 
 332 contributor source sites: 6 resolved active, 209 resolved inactive, **117 unresolved**. 7 v3 root fields unresolved.
 
 For this blocker: 0 v3 fields resolved, 1 bounded to no effect, 6 unresolved. Of the unresolved sites, observed pre-turn state makes 0 TRUE, 3 FALSE and 114 UNKNOWN (matrix categories are not rewritten). Not every contributor is bounded or resolved, so no ledger attempt is in scope.
+
+A033 line anchoring of the unresolved idea sites: 3 inactive and 0 active by presence (counted above as unresolved because the matrix rows are not rewritten).
 
 ## Reasons that apply to everything
 
@@ -20,7 +22,7 @@ For this blocker: 0 v3 fields resolved, 1 bounded to no effect, 6 unresolved. Of
 | `common/country_leader` | 49 | 49 | `EXACT_ID_NOT_FOUND_TRAIT_SERIALIZATION_COMPLETENESS_UNATTESTED` | 49 | Source-backed proof of which serialized fields list every adviser/leader trait in force, so that an absent trait id can be read as inactive. |
 | `common/decisions` | 7 | 7 | `EXACT_ID_NOT_FOUND_SERIALIZATION_COMPLETENESS_UNATTESTED` | 7 | Source-backed proof that active decision modifiers are completely serialized, so that an absent decision id can be read as inactive. |
 | `common/dynamic_modifiers` | 71 | 0 | none by presence (applicability still unresolved) | 0 | — |
-| `common/ideas` | 125 | 3 | `DIAGNOSTIC_STATUS_UNRESOLVED` | 3 | Brace-path anchoring of the modifier line to one idea id in the pinned file, then the same active-idea membership test the other idea rows use. |
+| `common/ideas` | 125 | 3 | `DIAGNOSTIC_STATUS_UNRESOLVED` | 3 | None for presence: A033 anchored all 39 modifier lines (3 sites inactive, 0 active). The matrix rows are not rewritten; applicability stays unresolved as for every site. |
 | `common/military_industrial_organization` | 53 | 53 | `DIAGNOSTIC_STATUS_INITIAL_TRAIT_SERIALIZATION_ABSENT` | 3 | Source-defined rule for when an MIO initial_trait applies (the save does not serialize it). |
 | `common/military_industrial_organization` | 53 | 53 | `DIAGNOSTIC_STATUS_SELECTED_POLICY_SERIALIZATION_ABSENT` | 12 | A serialized or source-derivable selected-policy value per MIO; unlocked lists are not selection. |
 | `common/military_industrial_organization` | 53 | 53 | `DIAGNOSTIC_STATUS_SOURCE_SITE_MIO_STRUCTURE_UNRESOLVED` | 9 | Source resolution of include/override MIO structure so the modifier line maps to one MIO trait. |

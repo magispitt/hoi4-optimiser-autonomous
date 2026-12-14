@@ -105,6 +105,25 @@ def _check_later_inputs(matrix, mio, autonomy, reach, tristate, snapshot_file_sh
              "UNRESOLVED tri-state rows are not the matrix's UNRESOLVED instances")
 
 
+def _anchored_ideas(matrix, anchor):
+    """A033 line anchoring, checked against the matrix instances it describes. Rewrites nothing."""
+    _require(anchor["source_sha256"] == matrix["source_sha256"]
+             and anchor["snapshot_sha256"] == matrix["snapshot_sha256"],
+             "idea anchoring is for a different source or snapshot")
+    instances = matrix["instances"]
+    targets = {n for n, i in enumerate(instances) if i["source_domain"] == "common/ideas"
+               and i["category"] == UNRESOLVED and not i["brace_path"]}
+    _require({a["instance"] for a in anchor["instances"]} == targets
+             and all(instances[a["instance"]]["path"] == a["path"] for a in anchor["instances"]),
+             "idea anchoring does not cover exactly the unanchored idea instances")
+    status = Counter(a["status"] for a in anchor["instances"])
+    lines = Counter(row["status"] for a in anchor["instances"] for row in a["lines"])
+    order = ("RESOLVED_ACTIVE", "RESOLVED_INACTIVE", UNRESOLVED)
+    return {"instance_status_counts": {s: status[s] for s in order},
+            "line_status_counts": {s: lines[s] for s in order},
+            "premise": anchor["premise"]}
+
+
 def _unresolved_reaching(reach, kind):
     return sum(1 for row in reach["instances"] if row["category"] == UNRESOLVED
                and any(ref["gating"] and ref["kind"] == kind for ref in row["references"]))
@@ -158,8 +177,8 @@ def _field_statuses(dlc, leader, mio, autonomy, reach, tristate):
 
 
 def build_report(matrix, condition_eval, dlc, leader, reconciliation, mio, autonomy, reach, tristate,
-                 *, snapshot_file_sha256, snapshot_canonical_sha256):
-    """Combine the nine parsed input reports. Pure; raises ValueError on inconsistency."""
+                 anchor, *, snapshot_file_sha256, snapshot_canonical_sha256):
+    """Combine the ten parsed input reports. Pure; raises ValueError on inconsistency."""
     for key in ("source_sha256", "snapshot_sha256"):
         values = {r[key] for r in (matrix, condition_eval, dlc, leader, tristate)}
         _require(len(values) == 1, f"inputs disagree on {key}: {sorted(values)}")
@@ -168,6 +187,7 @@ def build_report(matrix, condition_eval, dlc, leader, reconciliation, mio, auton
     _require(reconciliation["source_snapshot_fingerprint"].startswith(
         "v090preturn-" + matrix["snapshot_sha256"][:40]), "v3 reconciliation is for a different snapshot")
 
+    anchored = _anchored_ideas(matrix, anchor)
     instances = matrix["instances"]
     by_category = Counter(i["category"] for i in instances)
     _require(dict(by_category) == {k: v for k, v in matrix["category_counts"].items() if v},
@@ -197,6 +217,18 @@ def build_report(matrix, condition_eval, dlc, leader, reconciliation, mio, auton
                 "component_counts": dict(sorted(Counter(c for m in members for c in m["components"]).items())),
                 "next_evidence": INSTANCE_EVIDENCE[key],
             })
+        if domain == "common/ideas":
+            counts_by = anchored["instance_status_counts"]
+            for reason in reasons:
+                if reason["diagnostic"] != "idea_save_activation":
+                    continue
+                reason["anchored_presence"] = anchored
+                if counts_by[UNRESOLVED] == 0:
+                    reason["next_evidence"] = (
+                        f"None for presence: A033 anchored all {sum(anchored['line_status_counts'].values())} "
+                        f"modifier lines ({counts_by['RESOLVED_INACTIVE']} sites inactive, "
+                        f"{counts_by['RESOLVED_ACTIVE']} active). The matrix rows are not rewritten; "
+                        "applicability stays unresolved as for every site.")
         rows_truth = Counter(r["truth"] for r in tristate["rows"] if r["source_domain"] == domain)
         domains[domain] = {
             "instance_count": len(rows),
@@ -272,6 +304,8 @@ def build_report(matrix, condition_eval, dlc, leader, reconciliation, mio, auton
             "v3_unresolved_fields": len(v3_fields),
             "v3_field_blocker_status": {s: field_status[s] for s in ("RESOLVED", BOUNDED, UNRESOLVED)},
             "unresolved_sites_tristate": {t: unresolved_truth[t] for t in ("TRUE", "FALSE", "UNKNOWN")},
+            "unresolved_sites_anchored_by_presence": {
+                s: anchored["instance_status_counts"][s] for s in ("RESOLVED_ACTIVE", "RESOLVED_INACTIVE")},
         },
         "cross_cutting_reasons": [
             {"id": "APPLICABILITY_NOT_PROVEN",
@@ -304,7 +338,7 @@ def render_markdown(r):
     t = r["totals"]
     s, u = t["v3_field_blocker_status"], t["unresolved_sites_tristate"]
     out = [
-        "# v0.90 blocker remainder v2 (A027, A032)", "",
+        "# v0.90 blocker remainder v2 (A027, A032, A033)", "",
         f"Classification: `{r['classification']}`. Summary of existing diagnostics: it resolves nothing and "
         f"authorizes no execution. Primary blocker `{r['primary_blocker']}` stays **{r['primary_blocker_status']}**.",
         "",
@@ -316,6 +350,11 @@ def render_markdown(r):
         f"{s['UNRESOLVED']} unresolved. Of the unresolved sites, observed pre-turn state makes {u['TRUE']} TRUE, "
         f"{u['FALSE']} FALSE and {u['UNKNOWN']} UNKNOWN (matrix categories are not rewritten). Not every "
         "contributor is bounded or resolved, so no ledger attempt is in scope.",
+        "",
+        f"A033 line anchoring of the unresolved idea sites: "
+        f"{t['unresolved_sites_anchored_by_presence']['RESOLVED_INACTIVE']} inactive and "
+        f"{t['unresolved_sites_anchored_by_presence']['RESOLVED_ACTIVE']} active by presence "
+        "(counted above as unresolved because the matrix rows are not rewritten).",
         "", "## Reasons that apply to everything", "",
     ]
     for c in r["cross_cutting_reasons"]:
