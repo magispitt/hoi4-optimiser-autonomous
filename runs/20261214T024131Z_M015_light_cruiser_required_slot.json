@@ -1,0 +1,59 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-14T02:05:38Z",
+ "run_finished_at": "2026-12-14T02:41:31Z",
+ "starting_commit": "24ed4aac5c33d3d9ceefd9ca6320170292e6994c",
+ "precommit_head": "274e31639e406fcc532ccaf8e10d64255cfcae9e",
+ "status": "PROGRESS_COMMITTED",
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "topic": "M015 complete: missing light cruiser traced to a required fire-control slot; ship acceptance re-recorded; cursor 180 -> 181",
+ "files_changed": [
+  "tools/approx/ship_designs.py",
+  "tools/approx/acceptance.py",
+  "tools/approx/acceptance_results.json",
+  "tools/approx/tests/test_ship_required_slots.py",
+  "tools/approx/README.md",
+  "PRODUCT_ROADMAP.json",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261214T024131Z_M015_light_cruiser_required_slot.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_ship_required_slots, test_ci_workflow, test_project_readiness, test_front_door, test_acceptance (136 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_ship_designs, test_ship_overlay (20 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_naval_matchup, test_air_naval_combat, test_modifier_overlay, test_vs_domains (46 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "acceptance --tool ship_designs --declared-start, six scenarios run and merged into the record (not re-run with --check)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "full approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "evidence_used": [
+  "pinned game-files archive, read-only: common/units/equipment/ship_hull_cruiser.txt, common/technologies/electronic_mechanical_engineering.txt"
+ ],
+ "next_action": "Check this commit's exact-SHA CI (approximation tools takes about an hour), then tasks[181] (L02a).",
+ "notes": "project: O04 (links L03). user can now: get a light cruiser recommendation for ROM at 1939.9.1 in the ship acceptance, and when ship_designs finds no design see which required slot is empty and which technologies unlock a module for it. example: python -m tools.approx.ship_designs --tag ROM --date 1939.9.1 --hull light_cruiser --research-targets basic_ship_hull_cruiser --format text (not executed this run; the message is covered by test_ship_required_slots). cause: the cruiser hull's fire-control slot is required = yes and the acceptance research targets named no module for it; a harness defect, the designer was correct. scope correction: the task text (from R009) says ROM and GER; since M014b GER holds sonar, which fills the slot, so only ROM was still affected. changed results: ROM 1939.9.1 light_cruiser NO_CANDIDATE -> PASS (head-to-head balance +0.099 at 6 and 24 ships); ROM 1936.6.1 stays NO_CANDIDATE (no cruiser hull researched); no scenario verdict changed; GER now also gets fire control, so its recommended cruiser changes at both dates and remains SAME_TEMPLATE (PASS by construction, weak evidence); ENG roles and recommendations unchanged. limitations: ship_designs stays NOT READY; fleet context is not modelled. flagship advisor and Milestone A benchmarks not re-run and not edited. dependent projects: O04a starts from a ranking that includes cruisers. known failures: none observed."
+}

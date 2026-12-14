@@ -69,7 +69,8 @@ SHIP_HULLS_NOT_RUN = ("heavy_cruiser", "battleship", "carrier", "submarine")
 # scenario researches the unlock technologies of these parts (a chosen gameplay parameter, APPROXIMATED; the technology
 # ids come from the pinned files' unlock index; only those completed by the date under tech_at_date's default plan are held)
 SHIP_RESEARCH_EQUIPMENT = ("ship_hull_light_1", "ship_hull_light_2", "ship_hull_cruiser_1", "ship_hull_cruiser_2")
-SHIP_RESEARCH_MODULES = ("light_ship_engine_1", "light_ship_engine_2", "cruiser_ship_engine_1", "cruiser_ship_engine_2",
+# M015: the cruiser hull's fire-control slot is required, so without a fire-control module there is no cruiser design.
+SHIP_RESEARCH_MODULES = ("ship_fire_control_system_0", "light_ship_engine_1", "light_ship_engine_2", "cruiser_ship_engine_1", "cruiser_ship_engine_2",
                          "ship_armor_cruiser_1", "ship_armor_cruiser_2", "ship_light_battery_1", "ship_light_battery_2",
                          "ship_light_medium_battery_1", "ship_light_medium_battery_2", "ship_medium_battery_1",
                          "ship_medium_battery_2", "ship_secondaries_1", "ship_secondaries_2", "ship_torpedo_1",

@@ -114,6 +114,21 @@ def family_hulls(ship, family, technologies, max_hulls):
     return [h.hull_id for h in out[:max_hulls]], [h.hull_id for h in out[max_hulls:]]
 
 
+def unmet_required_slots(catalog, hull_ids, technologies, dlcs):
+    """M015: required hull slots that no module held by this technology/DLC set can fill, from the designer catalogue."""
+    techs, dlcs, out = set(technologies), set(dlcs), []
+    for hid in hull_ids:
+        for slot in catalog.hulls[hid].slots:
+            if not slot.required:
+                continue
+            modules = [m for m in catalog.modules.values() if m.category in slot.allowed_module_categories]
+            if any(set(m.unlock_technologies) & techs and set(m.required_dlcs) <= dlcs for m in modules):
+                continue
+            out.append({"hull_id": hid, "slot_id": slot.slot_id,
+                        "unlocking_technologies": sorted({t for m in modules for t in m.unlock_technologies})})
+    return out
+
+
 def designs_for(hull, technologies, dlcs=DEFAULT_DLCS, objective=None, top=DEFAULT_TOP,
                 limit=DEFAULT_LIMIT, max_hulls=DEFAULT_MAX_HULLS, keep_stat_result=False):
     """``keep_stat_result`` also keeps each row's full designer stat result (``stat_result``), which the
@@ -171,6 +186,10 @@ def designs_for(hull, technologies, dlcs=DEFAULT_DLCS, objective=None, top=DEFAU
         unresolved.append(tagged(f"no {family} hull unlocked by this technology set", "UNRESOLVED"))
     elif not rows:
         unresolved.append(tagged(f"no buildable {cls} design for this technology/DLC set", "UNRESOLVED"))
+        cat = ship.ShipSourceCatalog(compiled, unlocks)
+        for u in unmet_required_slots(cat, hull_ids, technologies, dlcs):
+            unresolved.append(tagged(f"{u['hull_id']}: required slot {u['slot_id']} has no module in this set; it is "
+                                     f"unlocked by any of {u['unlocking_technologies']}", "SOURCE_DERIVED"))
     if unresolved_class:
         unresolved.append(tagged(f"{unresolved_class} Pareto designs not class-resolvable by the designer adapter "
                                  "(excluded)", "UNRESOLVED"))
