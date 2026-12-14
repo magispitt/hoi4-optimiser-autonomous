@@ -1,0 +1,48 @@
+{
+ "schema": "naval_lab_scenario/1",
+ "name": "Destroyers vs light cruisers at equal IC",
+ "date": "1939.9.1",
+ "sizing": {
+  "mode": "equal_ic",
+  "budget": 30000
+ },
+ "sides": {
+  "mine": {
+   "tag": "ENG",
+   "assume_technologies": [
+    "early_ship_hull_light",
+    "basic_battery",
+    "basic_torpedo",
+    "basic_depth_charges"
+   ],
+   "fleet": [
+    {
+     "name": "destroyers",
+     "quantity": 1,
+     "design": {
+      "hull": "destroyer"
+     }
+    }
+   ]
+  },
+  "enemy": {
+   "tag": "GER",
+   "assume_technologies": [
+    "early_ship_hull_cruiser",
+    "basic_cruiser_armor_scheme",
+    "basic_light_battery",
+    "basic_medium_battery",
+    "basic_fire_control_system"
+   ],
+   "fleet": [
+    {
+     "name": "light cruisers",
+     "quantity": 1,
+     "design": {
+      "hull": "light_cruiser"
+     }
+    }
+   ]
+  }
+ }
+}

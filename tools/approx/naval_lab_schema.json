@@ -1,0 +1,391 @@
+{
+ "schema_note": "naval_lab scenario keys (naval_lab_scenario/1). Unknown keys fail closed. Provenance: SOURCE_DERIVED, APPROXIMATED or UNRESOLVED.",
+ "top": {
+  "schema": {
+   "required": true,
+   "unit": "text",
+   "note": "naval_lab_scenario/1"
+  },
+  "name": {
+   "unit": "text"
+  },
+  "date": {
+   "required": true,
+   "unit": "date",
+   "note": "YYYY.M.D; technology availability date"
+  },
+  "start": {
+   "unit": "date",
+   "default": "1936.1.1",
+   "provenance": "SOURCE_DERIVED"
+  },
+  "dlc": {
+   "unit": "list",
+   "default": [
+    "Man the Guns"
+   ],
+   "provenance": "APPROXIMATED"
+  },
+  "sizing": {
+   "unit": "object"
+  },
+  "battle": {
+   "unit": "object"
+  },
+  "sides": {
+   "required": true,
+   "unit": "object",
+   "note": "exactly 'mine' and 'enemy'; fleet A in the simulator is 'mine'"
+  }
+ },
+ "side": {
+  "tag": {
+   "required": true,
+   "unit": "tag"
+  },
+  "assume_technologies": {
+   "unit": "list",
+   "default": [],
+   "provenance": "APPROXIMATED"
+  },
+  "fleet": {
+   "required": true,
+   "unit": "list",
+   "note": "1 to 20 entries; several entries may share a hull"
+  },
+  "settings": {
+   "unit": "object",
+   "note": "certified BattleSideSettings fields (section side_settings)"
+  }
+ },
+ "entry": {
+  "name": {
+   "unit": "text"
+  },
+  "quantity": {
+   "required": true,
+   "unit": "ships",
+   "note": "with sizing.mode equal_ic: the mix weight on a scaled side"
+  },
+  "design": {
+   "required": true,
+   "unit": "object",
+   "note": "either hull (+ rank or design_id, objective, limit, max_hulls) or hull_id + modules"
+  }
+ },
+ "design": {
+  "hull": {
+   "unit": "name",
+   "note": "ship_designs hull: destroyer, light_cruiser, heavy_cruiser, battleship, carrier, submarine"
+  },
+  "rank": {
+   "unit": "integer",
+   "default": 1,
+   "provenance": "APPROXIMATED"
+  },
+  "design_id": {
+   "unit": "name"
+  },
+  "objective": {
+   "unit": "stat",
+   "provenance": "APPROXIMATED",
+   "note": "single-stat ranking objective; default is the hull's ship_designs stat"
+  },
+  "limit": {
+   "unit": "integer",
+   "default": 50,
+   "provenance": "APPROXIMATED"
+  },
+  "max_hulls": {
+   "unit": "integer",
+   "default": 1,
+   "provenance": "APPROXIMATED"
+  },
+  "hull_id": {
+   "unit": "name"
+  },
+  "modules": {
+   "unit": "object",
+   "default": {},
+   "provenance": "SOURCE_DERIVED",
+   "note": "slot: module; legality checked by the certified Ship Designer"
+  }
+ },
+ "sizing": {
+  "mode": {
+   "unit": "name",
+   "default": "explicit",
+   "provenance": "APPROXIMATED"
+  },
+  "budget": {
+   "unit": "IC per side",
+   "provenance": "APPROXIMATED"
+  },
+  "reference_side": {
+   "unit": "side",
+   "provenance": "APPROXIMATED"
+  }
+ },
+ "battle": {
+  "duration_hours": {
+   "unit": "integer",
+   "default": 72,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "weather_naval_hit_factor": {
+   "unit": "number",
+   "default": 1.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "global_str_only_damage_factor": {
+   "unit": "number",
+   "default": 1.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "use_screening_hit_bonus": {
+   "unit": "boolean",
+   "default": true,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "night_combat_fraction": {
+   "unit": "number",
+   "default": 0.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  }
+ },
+ "side_settings": {
+  "naval_hit_chance_factor": {
+   "unit": "number",
+   "default": 1.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "light_attack_factor": {
+   "unit": "number",
+   "default": 1.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "heavy_attack_factor": {
+   "unit": "number",
+   "default": 1.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "torpedo_attack_factor": {
+   "unit": "number",
+   "default": 1.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "torpedo_hit_chance_factor": {
+   "unit": "number",
+   "default": 1.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "screening_efficiency_factor": {
+   "unit": "number",
+   "default": 1.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "positioning_adjustment": {
+   "unit": "number",
+   "default": 0.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "asw_reveal_multiplier": {
+   "unit": "number",
+   "default": 1.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "sub_attack_participation": {
+   "unit": "number",
+   "default": 0.5,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "carrier_air_pre_aa_str_damage": {
+   "unit": "number",
+   "default": 0.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "str_damage_taken_factor": {
+   "unit": "number",
+   "default": 1.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "asw_attack_factor": {
+   "unit": "number",
+   "default": 1.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "torpedo_cooldown_hours": {
+   "unit": "integer",
+   "default": 4,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "carrier_air_interval_hours": {
+   "unit": "integer",
+   "default": 3,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "carrier_air_positioning_penalty": {
+   "unit": "number",
+   "default": 0.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "torpedo_screen_penetration": {
+   "unit": "number",
+   "default": 0.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "critical_receive_chance_modifier": {
+   "unit": "number",
+   "default": 0.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "critical_score_chance_modifier": {
+   "unit": "number",
+   "default": 0.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "naval_damage_factor": {
+   "unit": "number",
+   "default": 1.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "light_gun_hit_chance_factor": {
+   "unit": "number",
+   "default": 1.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "heavy_gun_hit_chance_factor": {
+   "unit": "number",
+   "default": 1.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "torpedo_reveal_chance_factor": {
+   "unit": "number",
+   "default": 1.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "naval_speed_factor": {
+   "unit": "number",
+   "default": 1.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "navy_visibility_factor": {
+   "unit": "number",
+   "default": 1.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "naval_detection_factor": {
+   "unit": "number",
+   "default": 1.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "submarine_detection_factor": {
+   "unit": "number",
+   "default": 1.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "screen_attack_factor": {
+   "unit": "number",
+   "default": 1.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "capital_ship_attack_factor": {
+   "unit": "number",
+   "default": 1.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "submarine_attack_factor": {
+   "unit": "number",
+   "default": 1.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "navy_aa_attack_factor": {
+   "unit": "number",
+   "default": 1.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "capital_ship_armor_factor": {
+   "unit": "number",
+   "default": 1.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "enemy_fleet_size_penalty_factor": {
+   "unit": "number",
+   "default": 1.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "navy_org_factor": {
+   "unit": "number",
+   "default": 1.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "night_attack_factor": {
+   "unit": "number",
+   "default": 0.5,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "carrier_air_attack_factor": {
+   "unit": "number",
+   "default": 1.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "carrier_sortie_efficiency_factor": {
+   "unit": "number",
+   "default": 1.0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "carrier_sortie_delay_hours": {
+   "unit": "integer",
+   "default": 0,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  },
+  "sub_reveal_memory_hours": {
+   "unit": "integer",
+   "default": 8,
+   "provenance": "APPROXIMATED",
+   "note": "certified Naval Combat Simulator v2.2 default; not re-verified against the game files here"
+  }
+ }
+}

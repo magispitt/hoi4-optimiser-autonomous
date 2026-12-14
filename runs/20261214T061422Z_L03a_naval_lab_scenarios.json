@@ -1,0 +1,49 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-14T06:05:53Z",
+ "run_finished_at": "2026-12-14T06:14:22Z",
+ "starting_commit": "693d7b924dc156a17474f4c8f59cba4e6c336d0c",
+ "precommit_head": "9a541d3dbe812f1e10a65b7a5c6d3249fda02794",
+ "status": "PROGRESS_COMMITTED",
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "topic": "L03a complete: Naval Combat Laboratory scenario files; cursor 183 -> 184",
+ "files_changed": [
+  "tools/approx/naval_lab.py",
+  "tools/approx/naval_lab_schema.json",
+  "tools/approx/naval_scenarios/screened_vs_unscreened_battle_line.json",
+  "tools/approx/naval_scenarios/destroyers_vs_light_cruisers_equal_ic.json",
+  "tools/approx/tests/test_naval_lab.py",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/__main__.py",
+  "tools/approx/project_readiness.py",
+  "tools/approx/README.md",
+  "PRODUCT_ROADMAP.json",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261214T061422Z_L03a_naval_lab_scenarios.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest tools/approx/tests/test_naval_lab.py test_air_lab.py (35 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest tools/approx/tests/test_front_door.py test_project_readiness.py test_naval_matchup.py (106 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "evidence_used": [
+  "certified Naval Combat Simulator v2.2 and Ship Designer v0.5 through designer_bridge (imported unmodified)",
+  "pinned game files (read-only)"
+ ],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[184] (L02b).",
+ "notes": "project: L03. user can now: write a JSON scenario with two mixed fleets (several designs per hull, exact hull + modules or ranked), battle settings and per-side modifiers, at explicit counts or equal IC, and run it. example: python -m tools.approx.naval_lab screened_vs_unscreened_battle_line. evidence: a scenario equals simulate_battle called directly; an exact design equals the ship_designs row; unknown keys and fields exit 2; every BattleSideSettings field and default is checked against the simulator dataclass. limitations: expected-value timeline up to 72 h; no retreat, spotting, carrier air wings from designs, doctrines or MIOs; example technology sets are user assumptions; equal IC rounds down; no in-game reference. effects: L03b (timelines, batch) and L04 build on this. flagship advisor and benchmark results unchanged. known failures: none new (ship_designs reliability and IC-composition contradictions still apply)."
+}

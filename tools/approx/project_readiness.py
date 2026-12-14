@@ -27,7 +27,7 @@ _GROUPS = {
     ("L01", "model_validation"): "land_stat_check",
     ("L02", "laboratory"): "air_designs air_lab air_matchup",
     ("L02", "model_validation"): "air_stat_check",
-    ("L03", "laboratory"): "naval_matchup ship_designs",
+    ("L03", "laboratory"): "naval_lab naval_matchup ship_designs",
     ("L03", "model_validation"): "ship_stat_check",
     ("L04", "model_validation"): "cas_check",
     ("L05", "laboratory"): "construction_plan construction_table milestone_a_economy production_plan production_table resources",

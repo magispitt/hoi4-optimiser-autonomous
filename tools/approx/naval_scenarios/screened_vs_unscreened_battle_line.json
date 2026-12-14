@@ -1,0 +1,75 @@
+{
+ "schema": "naval_lab_scenario/1",
+ "name": "Screened battle line vs unscreened battle line",
+ "date": "1939.9.1",
+ "battle": {
+  "duration_hours": 24,
+  "night_combat_fraction": 0.3
+ },
+ "sides": {
+  "mine": {
+   "tag": "ENG",
+   "assume_technologies": [
+    "early_ship_hull_heavy",
+    "basic_heavy_battery",
+    "basic_heavy_armor_scheme",
+    "basic_medium_battery",
+    "early_ship_hull_light",
+    "basic_battery",
+    "basic_torpedo",
+    "basic_depth_charges"
+   ],
+   "fleet": [
+    {
+     "name": "battle line",
+     "quantity": 4,
+     "design": {
+      "hull_id": "ship_hull_heavy_1",
+      "modules": {
+       "fixed_ship_battery_slot": "ship_heavy_battery_1",
+       "front_1_custom_slot": "ship_heavy_battery_2",
+       "rear_1_custom_slot": "ship_heavy_battery_2"
+      }
+     }
+    },
+    {
+     "name": "destroyer screen",
+     "quantity": 16,
+     "design": {
+      "hull_id": "ship_hull_light_1",
+      "modules": {
+       "fixed_ship_battery_slot": "ship_light_battery_1",
+       "fixed_ship_torpedo_slot": "ship_torpedo_1",
+       "mid_1_custom_slot": "ship_torpedo_1",
+       "rear_1_custom_slot": "ship_torpedo_1"
+      }
+     }
+    }
+   ]
+  },
+  "enemy": {
+   "tag": "GER",
+   "assume_technologies": [
+    "early_ship_hull_heavy",
+    "basic_battery",
+    "basic_heavy_battery",
+    "basic_heavy_armor_scheme",
+    "basic_medium_battery"
+   ],
+   "fleet": [
+    {
+     "name": "unscreened battle line",
+     "quantity": 4,
+     "design": {
+      "hull_id": "ship_hull_heavy_1",
+      "modules": {
+       "fixed_ship_battery_slot": "ship_heavy_battery_1",
+       "front_1_custom_slot": "ship_heavy_battery_2",
+       "rear_1_custom_slot": "ship_heavy_battery_2"
+      }
+     }
+    }
+   ]
+  }
+ }
+}
