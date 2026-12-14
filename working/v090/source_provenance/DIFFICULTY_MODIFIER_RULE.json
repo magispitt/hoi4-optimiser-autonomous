@@ -1,0 +1,126 @@
+{
+  "authoritative_modifier_ledger": null,
+  "classification": "NON_AUTHORITATIVE_DIFFICULTY_MODIFIER_RULE_SEARCH",
+  "factory_efficiency_execution_authorized": false,
+  "members_searched": 5660,
+  "missing": "A source-defined rule mapping the serialized difficulty value to a diff_<level>_player container and saying which countries receive it. The pinned source holds only the definitions and display names, so the observed difficulty value cannot be applied.",
+  "not_source_defined_reading": {
+    "sibling_containers": {
+      "diff_normal_player": {
+        "efficiency_keys": [],
+        "opening_line": 391
+      }
+    },
+    "statement": "If the container suffix followed the difficulty value (a naming pattern, not a rule), the observed value would select a sibling container instead of any listed site.",
+    "status": "NOT_SOURCE_DEFINED_NOT_USED"
+  },
+  "observed_state": {
+    "difficulty": {
+      "presence": "PRESENT",
+      "source_path": "global difficulty",
+      "value": "normal"
+    },
+    "difficulty_settings": {
+      "presence": "PRESENT",
+      "source_path": "global difficulty_settings",
+      "value": []
+    },
+    "game_rules": {
+      "presence": "PRESENT",
+      "source_path": "global game_rules",
+      "value": []
+    }
+  },
+  "rows": [
+    {
+      "applicability": "UNRESOLVED",
+      "application_rule_status": "NO_SOURCE_DEFINED_APPLICATION_RULE",
+      "modifier": "diff_easy_player",
+      "reference_count": 2,
+      "references": [
+        {
+          "kind": "LOCALISATION",
+          "line": 42,
+          "path": "english localization/core_l_english.yml",
+          "text": "diff_easy_player: \"Recruit Difficulty\""
+        },
+        {
+          "kind": "DEFINITION",
+          "line": 379,
+          "path": "common/modifiers/00_static_modifiers.txt",
+          "text": "diff_easy_player = {"
+        }
+      ],
+      "resolved": false
+    },
+    {
+      "applicability": "UNRESOLVED",
+      "application_rule_status": "NO_SOURCE_DEFINED_APPLICATION_RULE",
+      "modifier": "diff_hard_player",
+      "reference_count": 2,
+      "references": [
+        {
+          "kind": "LOCALISATION",
+          "line": 43,
+          "path": "english localization/core_l_english.yml",
+          "text": "diff_hard_player: \"Veteran Difficulty\""
+        },
+        {
+          "kind": "DEFINITION",
+          "line": 395,
+          "path": "common/modifiers/00_static_modifiers.txt",
+          "text": "diff_hard_player = {"
+        }
+      ],
+      "resolved": false
+    },
+    {
+      "applicability": "UNRESOLVED",
+      "application_rule_status": "NO_SOURCE_DEFINED_APPLICATION_RULE",
+      "modifier": "diff_very_easy_player",
+      "reference_count": 2,
+      "references": [
+        {
+          "kind": "LOCALISATION",
+          "line": 41,
+          "path": "english localization/core_l_english.yml",
+          "text": "diff_very_easy_player: \"Civilian Difficulty\""
+        },
+        {
+          "kind": "DEFINITION",
+          "line": 367,
+          "path": "common/modifiers/00_static_modifiers.txt",
+          "text": "diff_very_easy_player = {"
+        }
+      ],
+      "resolved": false
+    },
+    {
+      "applicability": "UNRESOLVED",
+      "application_rule_status": "NO_SOURCE_DEFINED_APPLICATION_RULE",
+      "modifier": "diff_very_hard_player",
+      "reference_count": 2,
+      "references": [
+        {
+          "kind": "LOCALISATION",
+          "line": 44,
+          "path": "english localization/core_l_english.yml",
+          "text": "diff_very_hard_player: \"Elite Difficulty\""
+        },
+        {
+          "kind": "DEFINITION",
+          "line": 403,
+          "path": "common/modifiers/00_static_modifiers.txt",
+          "text": "diff_very_hard_player = {"
+        }
+      ],
+      "resolved": false
+    }
+  ],
+  "search_limit": "Lexical search of the pinned source zip only; the game executable, which may apply these by name, is not part of it.",
+  "snapshot_fields_naming_a_player": [],
+  "snapshot_sha256": "6f043919c81deb8446463751d1ff63f07511e6db0379634336622b0110c004e9",
+  "source_applicability_proven": false,
+  "source_sha256": "f5cda349e661ab608534f15723ecc591d890873d3221a35092412c8c52cdb845",
+  "source_zip_sha256": "f5cda349e661ab608534f15723ecc591d890873d3221a35092412c8c52cdb845"
+}

@@ -27,6 +27,7 @@ urgent; it is for one session when you choose to run one. Every time is an ESTIM
 | 11 | CAP-007 | Usable factory capacity (subject transfers, trade, consumer goods) and what happens to existing lines when capacity changes. | MEDIUM (ESTIMATE 20 minutes). |
 | 12 | CAP-013 | Which division templates and counts the AI actually fields by a war date. | MEDIUM (ESTIMATE 20 minutes plus the time to play or observe to 1939). |
 | 13 | CAP-008 | Meaning of the save's DLC bitset (bit order). | LOW for the list (ESTIMATE 2 minutes); MEDIUM for decoding (ESTIMATE 5 minutes per DLC). |
+| 14 | CAP-014 | Which difficulty static modifier the player country receives (added later, not re-ranked). | LOW (ESTIMATE 3 minutes, same loaded save as CAP-005). |
 
 If you only have 15 minutes: load the accepted save and do CAP-005 and CAP-004.
 
@@ -54,6 +55,13 @@ ESTIMATE 35 minutes; CAP-007 is the longest part and can be skipped.
 - **Collect:** Factory count tooltips per source, subject list with autonomy levels, line assignments before and after the change, saves at both points.
 - **Settles:** subject autonomy factors apply as catalogued with simple rounding / conditions or aggregation and rounding differ / UNKNOWN: how existing lines are reassigned when capacity drops
 - **Why:** Industry available to construction and production plans. Gain: MEDIUM: needed for exact capacity; affects approximations mainly for countries with subjects.
+
+### CAP-014 (rank 14): Which difficulty static modifier the player country receives.
+
+- **Do:** On the loaded accepted save, open the production efficiency cap tooltip; optionally repeat in a new game at another difficulty level.
+- **Collect:** Screenshots of the full tooltip with the selected difficulty level noted.
+- **Settles:** the matching diff_<level>_player container is applied to the player only / a different mapping
+- **Why:** Would show whether 4 unresolved contributor sites are inactive (A034). Gain: LOW.
 
 ## Session B. Designer and screen readouts in any 1.19.2 game
 

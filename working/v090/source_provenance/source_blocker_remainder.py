@@ -1,6 +1,6 @@
 """v0.90 blocker remainder report v2 (A027, extended by A032; diagnostics only).
 
-Aggregates nine committed diagnostics into one list of every remaining reason
+Aggregates ten committed diagnostics into one list of every remaining reason
 the factory-efficiency cap/gain/start provenance is unresolved, grouped by
 contributor domain and by v3 root field, with the next evidence each needs:
 
@@ -11,7 +11,8 @@ contributor domain and by v3 root field, with the next evidence each needs:
 * v3 presence-aware reconciliation (A016),
 * MIO efficiency bound (A028), autonomy-rule bound (A029), original_tag and
   country-variable reach (A030),
-* tri-state evaluation of UNRESOLVED instances (A031).
+* tri-state evaluation of UNRESOLVED instances (A031),
+* idea line anchoring (A033) and the difficulty-modifier rule search (A034).
 
 Each v3 field gets a blocker status: ``BOUNDED_NO_EFFECT`` only where a bound
 says so (with its scope and limit), else ``UNRESOLVED``. No field is ever
@@ -124,6 +125,23 @@ def _anchored_ideas(matrix, anchor):
             "premise": anchor["premise"]}
 
 
+def _difficulty_search(matrix, difficulty):
+    """A034 reference search, checked against the matrix instances it describes. Resolves nothing."""
+    _require(difficulty["source_sha256"] == matrix["source_sha256"]
+             and difficulty["snapshot_sha256"] == matrix["snapshot_sha256"],
+             "difficulty-modifier search is for a different source or snapshot")
+    targets = sorted(i["brace_path"][0] for i in matrix["instances"] if i["source_domain"] == "common/modifiers"
+                     and i["category"] == UNRESOLVED)
+    _require([row["modifier"] for row in difficulty["rows"]] == targets,
+             "difficulty-modifier search does not cover exactly the unresolved modifier instances")
+    _require(all(row["resolved"] is False for row in difficulty["rows"]), "difficulty-modifier search resolved a site")
+    references = [ref for row in difficulty["rows"] for ref in row["references"]]
+    return {"reference_count": len(references),
+            "other_reference_count": sum(1 for ref in references if ref["kind"] == "OTHER"),
+            "members_searched": difficulty["members_searched"],
+            "observed_difficulty": difficulty["observed_state"]["difficulty"]["value"]}
+
+
 def _unresolved_reaching(reach, kind):
     return sum(1 for row in reach["instances"] if row["category"] == UNRESOLVED
                and any(ref["gating"] and ref["kind"] == kind for ref in row["references"]))
@@ -177,8 +195,8 @@ def _field_statuses(dlc, leader, mio, autonomy, reach, tristate):
 
 
 def build_report(matrix, condition_eval, dlc, leader, reconciliation, mio, autonomy, reach, tristate,
-                 anchor, *, snapshot_file_sha256, snapshot_canonical_sha256):
-    """Combine the ten parsed input reports. Pure; raises ValueError on inconsistency."""
+                 anchor, difficulty, *, snapshot_file_sha256, snapshot_canonical_sha256):
+    """Combine the eleven parsed input reports. Pure; raises ValueError on inconsistency."""
     for key in ("source_sha256", "snapshot_sha256"):
         values = {r[key] for r in (matrix, condition_eval, dlc, leader, tristate)}
         _require(len(values) == 1, f"inputs disagree on {key}: {sorted(values)}")
@@ -188,6 +206,7 @@ def build_report(matrix, condition_eval, dlc, leader, reconciliation, mio, auton
         "v090preturn-" + matrix["snapshot_sha256"][:40]), "v3 reconciliation is for a different snapshot")
 
     anchored = _anchored_ideas(matrix, anchor)
+    searched = _difficulty_search(matrix, difficulty)
     instances = matrix["instances"]
     by_category = Counter(i["category"] for i in instances)
     _require(dict(by_category) == {k: v for k, v in matrix["category_counts"].items() if v},
@@ -217,6 +236,18 @@ def build_report(matrix, condition_eval, dlc, leader, reconciliation, mio, auton
                 "component_counts": dict(sorted(Counter(c for m in members for c in m["components"]).items())),
                 "next_evidence": INSTANCE_EVIDENCE[key],
             })
+        if domain == "common/modifiers":
+            for reason in reasons:
+                if reason["diagnostic_reason"] != "NO_SOURCE_DEFINED_APPLICATION_RULE":
+                    continue
+                reason["reference_search"] = searched
+                if searched["other_reference_count"] == 0:
+                    reason["next_evidence"] = (
+                        f"A034 searched {searched['members_searched']} pinned files: the "
+                        f"{searched['reference_count']} references are definitions and display names only, so no "
+                        "further search of this source helps. Needs a gameplay observation or a source outside the "
+                        f"pinned zip saying which container difficulty '{searched['observed_difficulty']}' applies "
+                        "and to whom (CAPTURE_BACKLOG CAP-014).")
         if domain == "common/ideas":
             counts_by = anchored["instance_status_counts"]
             for reason in reasons:
@@ -338,7 +369,7 @@ def render_markdown(r):
     t = r["totals"]
     s, u = t["v3_field_blocker_status"], t["unresolved_sites_tristate"]
     out = [
-        "# v0.90 blocker remainder v2 (A027, A032, A033)", "",
+        "# v0.90 blocker remainder v2 (A027, A032, A033, A034)", "",
         f"Classification: `{r['classification']}`. Summary of existing diagnostics: it resolves nothing and "
         f"authorizes no execution. Primary blocker `{r['primary_blocker']}` stays **{r['primary_blocker_status']}**.",
         "",

@@ -129,3 +129,15 @@ def test_a033_anchoring_is_reported_without_rewriting_matrix_counts(inputs):
     assert found[0]["line_status_counts"] == anchor["line_status_counts"]
     assert r["totals"]["unresolved_sites_anchored_by_presence"]["RESOLVED_INACTIVE"] \
         == anchor["instance_status_counts"]["RESOLVED_INACTIVE"]
+
+
+def test_a034_search_is_reported_and_must_cover_the_unresolved_modifier_sites(inputs):
+    search = inputs[10]
+    groups = committed()["domains"]["common/modifiers"]["unresolved_reasons"]
+    assert [g["reference_search"]["reference_count"] for g in groups] \
+        == [sum(row["reference_count"] for row in search["rows"])]
+    assert "CAP-014" in groups[0]["next_evidence"]
+    bad = copy.deepcopy(inputs)
+    bad[10]["rows"].pop()
+    with pytest.raises(ValueError, match="does not cover exactly the unresolved modifier"):
+        m.build_report(*bad, **cli.snapshot_fingerprints())

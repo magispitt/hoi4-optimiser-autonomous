@@ -241,6 +241,23 @@
       "effect_on_usefulness": "Exactness of DLC-gated contributors; approximation tools already accept a declared DLC list.",
       "dependencies_and_affected_tools": "v0.90 exactness track, save_summary (S01)",
       "priority": "13 of 13: approximations already take a declared DLC list"
+    },
+    {
+      "id": "CAP-014",
+      "added": "2026-12-14",
+      "mechanic": "Which diff_<level>_player static modifier the player country receives at each difficulty level.",
+      "competing_hypotheses": [
+        "the container matching the selected level is applied to the player country only (at 'normal': diff_normal_player, which has no factory-efficiency key)",
+        "UNKNOWN: a different mapping or additional countries"
+      ],
+      "existing_evidence": "DIFFICULTY_MODIFIER_RULE.md (A034): the pinned source holds only the definitions and display names of the four other _player containers; no application rule.",
+      "proposed_procedure": "On the loaded accepted save, open the production efficiency cap tooltip; optionally start a new game at one other difficulty level and open the same tooltip.",
+      "required_observations": "Screenshots of the full tooltip with the selected difficulty level noted.",
+      "expected_information_gain": "LOW: would show whether 4 unresolved contributor sites are inactive for the accepted save.",
+      "estimated_owner_effort": "LOW (ESTIMATE 3 minutes, same loaded save as CAP-005).",
+      "effect_on_usefulness": "Exactness of 4 difficulty-modifier sites; no approximation tool result depends on it.",
+      "dependencies_and_affected_tools": "v0.90 exactness track",
+      "priority": "14: added after the 1-13 ranking and not re-ranked; cheap to add to the CAP-005 screenshots"
     }
   ],
   "owner_directive_2026_12_07": "OWNER_DIRECTIVE_2026-12-07.md sections 10-12; HUMAN_ESCALATION_POLICY.md 'Non-blocking empirical evidence'.",
