@@ -12,7 +12,7 @@
         "modifiers stack differently from the model",
         "per-equipment MIO effects raise some lines only"
       ],
-      "existing_evidence": "production_check after the source-resolved modifiers: speed about x1.51-1.56 military and x1.43-1.47 naval, some lines up to 1.25x the modified cap and about 1.19x the growth: CONTRADICTION.",
+      "existing_evidence": "production_check after the source-resolved modifiers: speed about x1.51-1.56 military and x1.43-1.47 naval, some lines up to 1.25x the modified cap and about 1.19x the growth: CONTRADICTION. M017 (2026-12-14, milestone_a_economy.json): raising military output multiplier or efficiency cap alone to the largest observed value changes GER's Milestone A verdicts against infantry_7_2 (PASS to FAIL) and its historical start template (FAIL to PASS); ENG against infantry_7_2 changes only when parameters are raised together. Sensitivity, not validation.",
       "proposed_procedure": "Load the accepted ENG save 'UK midnight tick.hoi4' (1940.3.8, game 1.19.2; identity in working/v090/preturn_modifier_state/) and hover several production lines (military and naval), including one at 100% efficiency.",
       "required_observations": "Per line: output, efficiency, efficiency cap and growth tooltips with full breakdowns; assigned MIO with its unlocked traits and selected policy; factories assigned.",
       "expected_information_gain": "HIGH: bears on both the approximation forecasts and the open v0.90 factory-efficiency cap/gain provenance (V090-MODIFIER-PROVENANCE, V090-SOURCE-CONTRACT-V2-SEMANTICS). A screenshot does not by itself make any value exact.",
@@ -30,7 +30,7 @@
         "modifiers stack differently from the multiplicative and additive candidates",
         "the infrastructure effect curve differs"
       ],
-      "existing_evidence": "construction_check on the frozen UK saves: tick, line cap, fill order and cost PASS; speed CONTRADICTED, residual x1.328 (arms factory) and x1.25 (coastal bunkers).",
+      "existing_evidence": "construction_check on the frozen UK saves: tick, line cap, fill order and cost PASS; speed CONTRADICTED, residual x1.328 (arms factory) and x1.25 (coastal bunkers). M017 (2026-12-14, milestone_a_economy.json): raising construction speed alone to the largest observed value changes GER's Milestone A verdicts against infantry_7_2 (PASS to FAIL) and its historical start template (FAIL to PASS). Sensitivity, not validation.",
       "proposed_procedure": "Load the accepted ENG save 'UK midnight tick.hoi4' (1940.3.8, game 1.19.2; identity in working/v090/preturn_modifier_state/) and hover each construction queue line and the state's infrastructure.",
       "required_observations": "Construction speed tooltip with the complete modifier breakdown for an arms factory line and a coastal bunker line; factories on each line; state infrastructure level.",
       "expected_information_gain": "HIGH: a tooltip breakdown would name the missing sources directly.",

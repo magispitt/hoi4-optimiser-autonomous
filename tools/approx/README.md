@@ -1855,7 +1855,7 @@ them onto the battle, and the other side's mean divisional `air_attack` reduces 
 
 ## Milestone A economy sensitivity (`milestone_a_economy.py`, M017)
 
-PLANNING_APPROXIMATION; `milestone_a_economy.json` / `.md` (committed results cover the ROM force set only; GER and ENG are not yet recorded). The production and construction forecasts are contradicted by
+PLANNING_APPROXIMATION; `milestone_a_economy.json` / `.md` (committed results cover the ROM, GER and ENG force sets). The production and construction forecasts are contradicted by
 the frozen save evidence, so four parameters are **PROVISIONAL**: military output multiplier, efficiency cap, efficiency
 growth multiplier and military-factory construction-speed multiplier. Each Milestone A force set is re-run at `low` (the
 model as it is), `high` (the largest value `production_check` / `construction_check` observe: one country-date, UK 1940.3,
@@ -1870,3 +1870,8 @@ python -m tools.approx.milestone_a_economy --merge part_rom.json part_ger.json p
 `production_plan.build_report(..., economy={...})` accepts the same four keys (unknown keys fail closed). The template
 ranking takes no production input, so only the production split, divisions fielded and duel verdicts can change. The
 versus-enemy-estimate table and the air and naval stages are not re-run.
+
+**Result: the Milestone A duel verdicts do not all survive the range.** GER and ENG lose the pass against
+`infantry_7_2` at `central` and `high`, and GER gains a pass against its historical start template; ROM changes no
+verdict. Where manpower then binds, the reported split of surplus output is not a recommendation. The committed
+Milestone A benchmark results are the `low` level and are unchanged.

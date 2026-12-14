@@ -63,7 +63,7 @@ def test_bad_economy_override_fails_closed(zf, economy):
 
 def test_committed_report_is_consistent_with_the_benchmarks(report):
     assert report["classification"] == "PLANNING_APPROXIMATION" and report["parameter_status"] == "PROVISIONAL"
-    assert [s["force_set"] for s in report["force_sets"]] == ["rom"]
+    assert [s["force_set"] for s in report["force_sets"]] == ["rom", "ger", "eng"]
     templates = mae.load_templates()
     for s in report["force_sets"]:
         assert s["low_reproduces_committed"] is True

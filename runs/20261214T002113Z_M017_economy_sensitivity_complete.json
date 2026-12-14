@@ -1,0 +1,49 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-14T00:05:49Z",
+ "run_finished_at": "2026-12-14T00:21:13Z",
+ "starting_commit": "90dae1f0347b29562b7f9792bb9b4dfda67c342c",
+ "precommit_head": "90dae1f0347b29562b7f9792bb9b4dfda67c342c",
+ "status": "PROGRESS_COMMITTED",
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "topic": "M017 complete: Milestone A economy sensitivity for ROM, GER and ENG; cursor 178 -> 179",
+ "files_changed": [
+  "tools/approx/milestone_a_economy.json",
+  "tools/approx/milestone_a_economy.md",
+  "tools/approx/tests/test_milestone_a_economy.py",
+  "tools/approx/README.md",
+  "CAPTURE_BACKLOG.json",
+  "AUTONOMOUS_ATOMIC_QUEUE.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest tools/approx/tests/test_milestone_a_economy.py test_project_readiness.py test_front_door.py test_ci_workflow.py test_milestone_a.py test_production_plan.py (137 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "milestone_a_economy --only ger and --only eng (low level reproduces the committed benchmarks)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "full approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "evidence_used": [
+  "pinned game-files archive, read-only",
+  "frozen save evidence through production_check and construction_check, read-only calibration",
+  "ROM part committed by runs/20261213T205330Z_M017_economy_sensitivity_rom.json"
+ ],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[179] (A032).",
+ "notes": "project: L05. user can now: see whether the ROM, GER and ENG Milestone A duel verdicts survive the plausible range of four PROVISIONAL production/construction parameters, and which parameter alone changes a verdict. example: python3 -m tools.approx.milestone_a_economy --only ger --out part_ger.json. result: not all verdicts survive. GER and ENG recommended template vs infantry_7_2 goes PASS (low) to FAIL (central and high); GER vs historical_start_template goes FAIL to PASS; ROM verdicts unchanged. For GER, military output, efficiency cap or construction speed alone at high each change both GER verdicts; the ENG change is a joint effect. Manpower binds on the recommended force at central or high, so the surplus production split there is not a recommendation. The recommended template is unchanged because its ranking takes no production input (by construction, not evidence of robustness). limitation removed: GER and ENG sensitivity was unrecorded. benchmarks and flagship advisor output: unchanged (the advisor report itself does not yet carry the PROVISIONAL label or this caveat). remaining limitations: ranges come from one country-date (UK 1940.3), transfer unverified, calibration not validation; central is an arbitrary midpoint; versus-enemy table, air and naval stages not re-run. effects on dependents: CAP-004 and CAP-005 now record the decision impact; advisor and L05 results that rest on Milestone A GER/ENG duels against infantry_7_2 should be read as sensitive. known failures: the Milestone A GER/ENG pass against infantry_7_2 is not robust."
+}
