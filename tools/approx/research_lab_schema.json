@@ -1,0 +1,31 @@
+{
+ "schema_note": "research_lab schedule-file keys (research_lab_scenario/1). Unknown keys fail closed. Provenance: SOURCE_DERIVED, APPROXIMATED or UNRESOLVED.",
+ "top": {
+  "schema": {"required": true, "unit": "text", "note": "research_lab_scenario/1"},
+  "name": {"unit": "text"},
+  "tag": {"required": true, "unit": "country tag"},
+  "start": {"required": true, "unit": "date", "note": "YYYY.M.D; research begins on this date"},
+  "history_date": {"unit": "date", "default": "1936.1.1", "provenance": "SOURCE_DERIVED", "note": "country-history date for technologies, ideas, laws and slots held at the start"},
+  "targets": {"unit": "list", "note": "target technology ids in priority order; missing prerequisites are added. Give targets or slot_orders"},
+  "order": {"unit": "text", "default": "listed", "provenance": "APPROXIMATED", "note": "listed: each target's route before the next target; source: the tech_path/tech_schedule order"},
+  "slot_orders": {"unit": "list", "note": "one list of technology ids per research slot, researched in that order; prerequisites are not added"},
+  "slots": {"unit": "count", "note": "initial research slots; default: country history, else NCountry.BASE_RESEARCH_SLOTS"},
+  "slot_changes": {"unit": "list", "note": "objects {date, slots}: total slots from that date; slots can only increase"},
+  "research_speed_bonuses": {"unit": "list", "note": "objects {value, from, name}: additive research-speed factor (0.1 = +10%), optionally only from a date (APPROXIMATED)"}
+ },
+ "slot_change": {
+  "date": {"required": true, "unit": "date"},
+  "slots": {"required": true, "unit": "count"}
+ },
+ "speed_bonus": {
+  "value": {"required": true, "unit": "factor"},
+  "from": {"unit": "date"},
+  "name": {"unit": "text"}
+ },
+ "speed_range": {
+  "residual_min": 0.10,
+  "residual_max": 1.27745,
+  "status": "APPROXIMATED",
+  "evidence": "tools.approx.tech_check (speed CONTRADICTED): observed points_factor minus the tech_schedule multiplier for the five in-progress projects of one accepted pre-turn snapshot (ENG, 1940.3.8). One country and date; not a statistical interval; the cause of the residual is UNRESOLVED."
+ }
+}

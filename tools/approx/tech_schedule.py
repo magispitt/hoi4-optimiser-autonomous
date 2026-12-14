@@ -316,12 +316,37 @@ def fill_skipped(techs, fill, owned, route, done, until):
     return {"technologies": out, "exclusive_pairs": [list(p) for p in sorted(pairs)]}
 
 
-def schedule(index, route_ids, granted, slots, start_date, speed=None, rewards=None, fill=None, until=None):
+def _queued(techs, queues, free, owned, done, t0):
+    """Yield the next technology of explicit slot orders: the queue head with satisfied prerequisites that can
+    start earliest (ties by slot). The caller pops it and records it in ``done``."""
+    while any(queues):
+        ready = []
+        for slot, q in enumerate(queues):
+            if not q:
+                continue
+            t = techs[q[0]]
+            deps = [d for d in t["dependencies"] if isinstance(d, str) and d not in owned]
+            parents = [] if any(p in owned for p in t["parents"]) else t["parents"]
+            if all(d in done for d in deps) and (not parents or any(p in done for p in parents)):
+                at = max([t0, free[slot]] + [done[d] for d in deps]
+                         + ([min(done[p] for p in parents if p in done)] if parents else []))
+                ready.append((at, slot, q[0]))
+        if not ready:
+            raise ScheduleError("slot orders cannot be completed: no next technology has its prerequisites "
+                                f"(blocked: {[q[0] for q in queues if q]}); check for a missing prerequisite or "
+                                "an order that waits on itself")
+        yield min(ready)[2]
+
+
+def schedule(index, route_ids, granted, slots, start_date, speed=None, rewards=None, fill=None, until=None,
+             slot_orders=None):
     """``speed``: optional result of ``resolve_research_speed`` (multiplier applied to progress).
     ``rewards``: optional focus_apply effects (research_slots, tech_bonuses, idea_changes); see
     ``focus_apply.SIMPLIFICATIONS``. ``fill``: ``parse_fill`` result with ``until`` (Y.M.D): once a slot has no
     target left it researches by that policy; those rows are reported separately as ``fill_rows`` and never
-    change the target rows or totals."""
+    change the target rows or totals. ``slot_orders`` (research_lab): one technology list per slot, together
+    exactly ``route_ids``; each slot researches its own list in order, and technologies are placed in order of
+    earliest possible start instead of route order."""
     techs = index["technologies"]
     s = speed["multiplier"]["value"] if speed else 1.0
     factor_t = index["defines"]["BASE_YEAR_AHEAD_PENALTY_FACTOR"]
@@ -351,7 +376,10 @@ def schedule(index, route_ids, granted, slots, start_date, speed=None, rewards=N
         speed_changes[bound] = []
         done = {}
         rows = []
-        for tid in route_ids:
+        queues = [list(q) for q in slot_orders] if slot_orders is not None else None
+        if queues is not None and len(queues) > len(free):
+            raise ScheduleError(f"{len(queues)} slot orders but only {len(free)} research slots")
+        for tid in (route_ids if queues is None else _queued(techs, queues, free, owned, done, t0)):
             t = techs[tid]
             bd = t["base_days"]["value"]
             if bd is None:
@@ -365,7 +393,11 @@ def schedule(index, route_ids, granted, slots, start_date, speed=None, rewards=N
                 if not pdone:
                     raise ScheduleError(f"no scheduled parent for {tid!r}")
                 ready = max(ready, min(pdone))
-            slot = min(range(len(free)), key=lambda i: (free[i], i))
+            if queues is None:
+                slot = min(range(len(free)), key=lambda i: (free[i], i))
+            else:
+                slot = next(i for i, q in enumerate(queues) if q and q[0] == tid)
+                queues[slot].pop(0)
             earliest = max(ready, free[slot])
             sy = t["start_year"]["value"]
             s_now = _speed_at(s, r_ideas, earliest, floor) if r_ideas else s

@@ -17,6 +17,7 @@ WEIGHTS = {
     "test_armor_tank_designs.py": 320,
     "test_combat_parallel.py": 40,
     "test_land_lab_tank_designs.py": 45,
+    "test_research_lab.py": 25,
     "test_equipment_availability.py": 120,
     "test_coalition.py": 540,
     "test_report_render.py": 770,

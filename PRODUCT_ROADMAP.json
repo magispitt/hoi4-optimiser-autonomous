@@ -190,18 +190,18 @@
         "tech_path",
         "design_techs",
         "tech_check",
-        "opening_plan"
+        "opening_plan",
+        "research_lab"
       ],
       "status": "EXPERIMENTAL_STANDALONE",
-      "coverage": "Research timing model and paths; speed contradicted by snapshot evidence.",
+      "coverage": "Research timing model and paths; speed contradicted by snapshot evidence. research_lab (L06a): schedule files (targets or per-slot orders, added slots, dated speed bonuses) to completion dates with an early/central/late range.",
       "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
       "gaps": [
-        "Research-speed contradiction; ahead-of-time penalties and bonuses exposure; schedule-in, dates-out interface with uncertainty."
+        "Research-speed contradiction (the date range rests on one snapshot's residual); advisors, design teams, MIOs, tech sharing and category tech bonuses are not applied; no L06 laboratory readiness record yet."
       ],
       "initial_deliverable": "Schedule-file CLI returning completion dates with ranges.",
       "readiness_criteria": "As L05.",
       "next_work": [
-        "L06a research_lab schedule files with date ranges",
         "L06b example schedules and laboratory readiness",
         "L06c combat labs fed by a research_lab schedule"
       ]

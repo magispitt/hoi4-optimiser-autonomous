@@ -1,0 +1,60 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-14T12:05:59Z",
+ "run_finished_at": "2026-12-14T12:31:00Z",
+ "starting_commit": "5dff4ed4f5f069f98085bfebe12c7f6670ba89c4",
+ "precommit_head": "5dff4ed4f5f069f98085bfebe12c7f6670ba89c4",
+ "topic": "L06a: research_lab schedule files to completion dates with ranges; cursor 187 -> 188",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/approx/research_lab.py",
+  "tools/approx/research_lab_schema.json",
+  "tools/approx/research_scenarios/ger_1936_slot_orders.json",
+  "tools/approx/research_scenarios/rom_1936_priority_targets.json",
+  "tools/approx/tests/test_research_lab.py",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tech_schedule.py",
+  "tools/approx/project_readiness.py",
+  "tools/approx/__main__.py",
+  "tools/approx/README.md",
+  "PRODUCT_ROADMAP.json",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261214T123100Z_L06a_research_lab.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest tools/approx/tests/ test_tech_at_date, test_tech_schedule, test_tech_path, test_tech_check, test_design_techs, test_research_lab, test_project_readiness, test_front_door (163 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest tools/approx/tests/test_fill_idle.py (8 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "5dff4ed4f5f069f98085bfebe12c7f6670ba89c4",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools both success; source-contract not applicable."
+ },
+ "evidence_used": [
+  "pinned game files (read-only)",
+  "tech_check research-speed residuals from the accepted pre-turn ENG snapshot (1940.3.8), recorded in research_lab_schema.json"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[188] (A035).",
+ "notes": "project: L06. user can now: write a schedule file (tag, start date, targets in priority order or one order per slot, slots added at dates, dated research-speed bonuses) and get each technology's start and completion dates under both ahead-of-time penalty bounds, an early date, penalty days and the prerequisite chain. example: python -m tools.approx.research_lab ger_1936_slot_orders. reuse: tech_schedule, tech_path and country history; tech_schedule.schedule gained an optional slot_orders input, default behaviour unchanged. evidence: lower and upper dates equal the tech_path --start CLI (one target, and two in source order); the early-bound residual equals tech_check's; unknown technology, prerequisite cycle and unsupported keys exit 2. range: the only documented speed evidence is one snapshot of one country (residual +0.10 to +1.27745 over the model), so 'early' is wide, 'late' is the central upper bound and is not a guaranteed bound, and neither is a confidence interval. limitations: advisors, design teams, MIOs, tech sharing, category tech bonuses, focus rewards and later law changes are not applied; allow conditions not evaluated; L06 laboratory readiness not yet recorded (L06b). effects: L06c can feed combat labs from these dates. flagship advisor and benchmark results unchanged. known failures: research-speed model still contradicted by the snapshot."
+}
