@@ -1,0 +1,75 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-14T16:05:49Z",
+ "run_finished_at": "2026-12-14T16:18:00Z",
+ "starting_commit": "5f71e0dc911445f49b8b9aa5899a6f067978e3d3",
+ "precommit_head": "5f71e0dc911445f49b8b9aa5899a6f067978e3d3",
+ "topic": "L03c: naval lab example reports and L03 laboratory readiness; cursor 190 -> 191",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "PRODUCT_ROADMAP.json",
+  "tools/approx/README.md",
+  "tools/approx/naval_lab_batch.py",
+  "tools/approx/readiness.json",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_naval_lab.py",
+  "docs/naval_lab_examples/README.md",
+  "docs/naval_lab_examples/carrier_group_vs_battle_line.md",
+  "docs/naval_lab_examples/destroyers_vs_light_cruisers_equal_ic.md",
+  "docs/naval_lab_examples/eng_battle_line_mix_equal_ic.md",
+  "docs/naval_lab_examples/eng_carriers_screens_and_air.md",
+  "docs/naval_lab_examples/eng_dd_vs_cl_night_and_weather.md",
+  "docs/naval_lab_examples/eng_screen_count_by_weather.md",
+  "docs/naval_lab_examples/eng_screen_saturation.md",
+  "docs/naval_lab_examples/screened_vs_unscreened_battle_line.md",
+  "tools/approx/naval_batches/eng_battle_line_mix_equal_ic.json",
+  "tools/approx/naval_batches/eng_carriers_screens_and_air.json",
+  "tools/approx/naval_batches/eng_dd_vs_cl_night_and_weather.json",
+  "tools/approx/naval_batches/eng_screen_saturation.json",
+  "tools/approx/naval_scenarios/carrier_group_vs_battle_line.json",
+  "tools/approx/tests/test_naval_lab_examples.py",
+  "runs/20261214T161800Z_L03c_naval_lab_examples.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest tools/approx/tests/test_naval_lab, test_naval_lab_examples, test_project_readiness, test_front_door, test_naval_matchup (144 passed, 1 failed on a report not yet generated; the examples file then rerun: 11 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest tools/approx/tests/test_air_lab, test_land_lab_batch (51 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest tools/approx/tests/test_milestone_a.py (21 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "5f71e0dc911445f49b8b9aa5899a6f067978e3d3",
+  "status": "PASS",
+  "details": "HOI4 repository validation success; other workflows not applicable to the queue-only planner commit."
+ },
+ "evidence_used": [
+  "certified Naval Combat Simulator v2.2 and Ship Designer v0.5 through designer_bridge (unmodified)",
+  "pinned game files (read-only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[191] (L02d, air design generator completeness).",
+ "notes": "project: L03. user can now: run committed example naval questions (screen count, equal-IC battle line mix, destroyers vs light cruisers by night and weather, carriers with and without screens) and read reports with assumptions; batch tables now show final screening efficiency and positioning. example: python -m tools.approx.naval_lab --batch eng_screen_saturation. findings under stated assumptions: screening efficiency stops rising at 12 destroyers behind 4 battleships (0.625, positioning floor) while the IC-unequal outcome keeps improving; night 1.0 and weather 0.5 give identical rows. evidence: each report is reproduced by a test from its file. L03 laboratory readiness READY for specified fleets, failures listed. limitations: carrier air wings UNRESOLVED (typed damage only); no retreat, sinking, spotting or doctrines; no independent reference. test_naval_lab inventory assertions extended for the new files (no acceptance test weakened). effects: O04a can use naval_lab; flagship advisor and benchmark results unchanged. known failures: none new."
+}

@@ -46,7 +46,7 @@ def _entries(sim, rep, side):
 
 
 def test_examples_are_listed_and_run():
-    assert nl.example_names() == [IC, LINE]
+    assert nl.example_names() == ["carrier_group_vs_battle_line", IC, LINE]
     for name in (IC, LINE):
         for fmt in ("text", "markdown"):
             code, out = _cli([name, "--format", fmt])
@@ -161,7 +161,7 @@ def test_timeline_csv_from_the_cli(tmp_path):
 
 def test_committed_batch_runs_from_its_file(tmp_path):
     name = "eng_screen_count_by_weather"
-    assert nb.batch_names() == [name]
+    assert name in nb.batch_names()
     path = tmp_path / "rows.csv"
     code, out = _cli(["--batch", name, "--format", "json", "--csv", str(path)])
     rep = json.loads(out)

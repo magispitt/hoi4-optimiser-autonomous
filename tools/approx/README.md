@@ -1906,6 +1906,8 @@ A batch (`air_lab_batch/1`, see `air_lab_batch.py`) takes a list of scenarios, o
 
 ## Naval Combat Laboratory (`naval_lab.py`, L03a)
 
+Example questions and computed reports (L03c): `docs/naval_lab_examples/README.md`. Batch rows also report the final screening efficiency and positioning of side `mine`.
+
 ```
 python -m tools.approx.naval_lab --list-examples
 python -m tools.approx.naval_lab screened_vs_unscreened_battle_line

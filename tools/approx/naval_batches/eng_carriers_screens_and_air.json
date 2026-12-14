@@ -1,0 +1,18 @@
+{
+ "schema": "naval_lab_batch/1",
+ "name": "Carriers with 1 to 16 screens, with and without typed air damage",
+ "description": "Two carriers with a growing destroyer screen against four unscreened battleships. Carrier air damage is a typed-in assumption (0, 50 or 100 strength damage per sortie before AA), not a calculation from air wings.",
+ "base": "carrier_group_vs_battle_line",
+ "grid": {
+  "sides.mine.fleet.1.quantity": [
+   1,
+   8,
+   16
+  ],
+  "sides.mine.settings.carrier_air_pre_aa_str_damage": [
+   0,
+   50,
+   100
+  ]
+ }
+}

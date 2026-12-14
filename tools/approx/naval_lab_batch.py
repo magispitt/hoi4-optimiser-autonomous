@@ -42,7 +42,8 @@ DEFAULT_METRIC = "ic_exchange"
 TABLE = (("mine_ic_fielded", "IC"), ("enemy_ic_fielded", "enemy IC"), ("mine_hp_lost_fraction", "HP lost"),
          ("enemy_hp_lost_fraction", "enemy HP lost"), ("mine_ships_lost_equivalent", "ship eq. lost"),
          ("enemy_ships_lost_equivalent", "enemy ship eq. lost"), ("mine_ic_damage", "IC damage"),
-         ("enemy_ic_damage", "enemy IC damage"), ("ic_exchange", "IC exchange"), ("more_hp_at_end", "more HP"))
+         ("enemy_ic_damage", "enemy IC damage"), ("ic_exchange", "IC exchange"), ("more_hp_at_end", "more HP"),
+         ("mine_screen_efficiency", "screening"), ("mine_positioning", "positioning"))
 ROW_ERRORS = (nm.NavalMatchupError, DesignerBridgeError, TechAtDateError)
 
 
@@ -156,7 +157,9 @@ def _row(run, zf):
     except ROW_ERRORS as exc:
         return {**row, "status": "FAILED_CLOSED", "error": str(exc)}, []
     o = rep["outcomes"]["value"]
-    row.update(status="OK", ic_exchange=rep["summary"]["value"]["ic_exchange"], more_hp_at_end=o["more_hp_at_end"])
+    last = rep["timeline"]["value"][-1]
+    row.update(status="OK", ic_exchange=rep["summary"]["value"]["ic_exchange"], more_hp_at_end=o["more_hp_at_end"],
+               mine_screen_efficiency=last["a_screen_efficiency"], mine_positioning=last["a_positioning"])
     for side in nl.SIDES:
         row.update({f"{side}_ic_fielded": rep["sides"][side]["ic_fielded"],
                     f"{side}_hp_lost_fraction": o[side]["hp_lost_fraction"],

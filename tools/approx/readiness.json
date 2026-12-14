@@ -61,9 +61,17 @@
   },
   "L03": {
    "laboratory": {
-    "status": "NOT_ASSESSED",
-    "evidence": [],
-    "failures": []
+    "status": "READY",
+    "evidence": [
+     "docs/naval_lab_examples/README.md: example questions computed from tools/approx/naval_scenarios and naval_batches (L03c)",
+     "tools/approx/tests/test_naval_lab_examples.py (each example runs from its file and reproduces its report)",
+     "tools/approx/tests/test_naval_lab.py (a scenario equals a direct call of the certified Naval Combat Simulator v2.2)",
+     "readiness means consistent evaluation of specified fleets by the documented model, not model validation and not design or fleet search"
+    ],
+    "failures": [
+     "carrier air wings from designs are not simulated (typed damage only)",
+     "ship_designs stat contradictions with cited values (submarine reliability, template IC)"
+    ]
    },
    "model_validation": {
     "status": "NOT_ASSESSED",

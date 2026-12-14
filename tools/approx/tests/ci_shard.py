@@ -72,6 +72,7 @@ WEIGHTS = {
     "test_law_pp_check.py": 3,
     "test_modifier_overlay.py": 30,
     "test_naval_lab.py": 90,
+    "test_naval_lab_examples.py": 90,
     "test_naval_matchup.py": 41,
     "test_objective.py": 27,
     "test_opening_plan.py": 9,
