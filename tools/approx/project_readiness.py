@@ -36,7 +36,7 @@ _GROUPS = {
     ("L06", "model_validation"): "tech_check",
     ("L08", "laboratory"): "decision_rewards focus_branch focus_index focus_path focus_rewards law_path war_triggers",
     ("L08", "model_validation"): "focus_check law_pp_check",
-    ("O01", "optimizer"): "division_designs land_force_design m008h_opponent_measurement m008i_scoring_separation "
+    ("O01", "optimizer"): "division_designs division_roles land_force_design m008h_opponent_measurement m008i_scoring_separation "
                           "m008l_cross_benchmark milestone_a_bounds milestone_a_diagnosis milestone_a_feasibility "
                           "milestone_a_remedy_probe milestone_a_width_range",
     ("O02", "optimizer"): "m013_ic_exact_measurement",

@@ -52,6 +52,7 @@ WEIGHTS = {
     "test_division_designs.py": 10,
     "test_division_eval.py": 2,
     "test_division_matchup.py": 9,
+    "test_division_roles.py": 300,
     "test_enemy_air_naval.py": 30,
     "test_enemy_force.py": 40,
     "test_enemy_estimate.py": 230,

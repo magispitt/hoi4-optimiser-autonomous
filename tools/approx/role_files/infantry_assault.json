@@ -1,0 +1,112 @@
+{
+ "schema": "division_roles/1",
+ "name": "Infantry assault (ROM attacks HUN 9/1, 1939)",
+ "description": "Which template attacks best for the same equipment IC? The ROM candidate attacks HUN's 9/1 infantry with full planning (planning typed as a modifier, APPROXIMATED).",
+ "scenario": {
+  "schema": "land_lab_scenario/1",
+  "date": "1939.9.1",
+  "sides": {
+   "mine": {
+    "tag": "ROM",
+    "assume_technologies": [
+     "tech_support",
+     "tech_engineers",
+     "tech_recon",
+     "gw_artillery"
+    ]
+   },
+   "enemy": {
+    "tag": "HUN",
+    "assume_technologies": [
+     "tech_support",
+     "tech_engineers",
+     "tech_recon",
+     "gw_artillery"
+    ],
+    "groups": [
+     {
+      "template": {
+       "name": "infantry 9/1",
+       "line": {
+        "infantry": 9,
+        "artillery_brigade": 1
+       },
+       "support": [
+        "engineer",
+        "artillery"
+       ]
+      },
+      "quantity": 8
+     }
+    ]
+   }
+  },
+  "battle": {
+   "attacker": "mine"
+  },
+  "sizing": {
+   "mode": "equal_ic",
+   "reference_side": "enemy"
+  },
+  "engine": {
+   "engine": "stochastic",
+   "runs": 30,
+   "seed": 1
+  }
+ },
+ "conditions": [
+  {
+   "name": "plains",
+   "set": {
+    "battle.terrain": "plains",
+    "sides.mine.modifiers.planning": 0.3
+   }
+  },
+  {
+   "name": "forest",
+   "set": {
+    "battle.terrain": "forest",
+    "sides.mine.modifiers.planning": 0.3
+   }
+  }
+ ],
+ "candidates": {
+  "community": [
+   "community_inf_10w",
+   "community_inf_15w"
+  ],
+  "templates": [
+   "infantry_10",
+   "infantry_9_1",
+   "infantry_7_2"
+  ],
+  "compositions": {
+   "line_units": [
+    "infantry",
+    "artillery_brigade"
+   ],
+   "min_width": 14,
+   "max_width": 16,
+   "support_sets": [
+    [
+     "engineer"
+    ],
+    [
+     "engineer",
+     "artillery"
+    ]
+   ]
+  }
+ },
+ "objectives": [
+  {
+   "metric": "enemy_replacement_ic"
+  },
+  {
+   "metric": "ic_exchange"
+  },
+  {
+   "metric": "enemy_ic_per_1000_manpower"
+  }
+ ]
+}

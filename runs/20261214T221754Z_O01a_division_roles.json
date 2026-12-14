@@ -1,0 +1,64 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-14T22:06:45Z",
+ "run_finished_at": "2026-12-14T22:17:54Z",
+ "starting_commit": "13734d76532abbb3e05338db73a31de0b4e1e8e7",
+ "precommit_head": "13734d76532abbb3e05338db73a31de0b4e1e8e7",
+ "topic": "O01a: division_roles role-objective template search on the land_lab evaluator with Pareto output; cursor 193 -> 194",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "PRODUCT_ROADMAP.json",
+  "tools/approx/README.md",
+  "tools/approx/project_readiness.py",
+  "tools/approx/__main__.py",
+  "tools/approx/division_roles.py",
+  "tools/approx/role_files/defensive_holding_per_ic.json",
+  "tools/approx/role_files/infantry_assault.json",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_division_roles.py",
+  "runs/20261214T221754Z_O01a_division_roles.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest tools/approx/tests/test_project_readiness.py (first run failed: division_roles unmapped; 6 passed after mapping it to O01)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest tools/approx/tests/test_division_roles.py test_front_door.py test_ci_workflow.py (114 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python -m tools.approx.division_roles defensive_holding_per_ic and infantry_assault",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "13734d76532abbb3e05338db73a31de0b4e1e8e7",
+  "status": "PASS",
+  "details": "HOI4 repository validation success; HOI4 approximation tools success."
+ },
+ "evidence_used": [
+  "land_lab / land_lab_batch (certified Land Combat Simulator, Designer Combat Adapter, Land Designer through them)",
+  "community_templates.json (SPECULATIVE baselines)",
+  "pinned game files (read-only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[194] (L06b, research_lab examples).",
+ "notes": "project: O01. user can now: name a role (objectives, conditions, candidate set) in one JSON file and get the Pareto set of infantry templates fought in land_lab under equal IC or manpower, plus land_lab scenario files that reproduce each recommendation. example: python -m tools.approx.division_roles defensive_holding_per_ic --out roles_out. evidence: emitted scenarios re-run through land_lab give the search's metrics; no Pareto candidate is dominated (regressions). results (ROM vs HUN 9/1, 1939.9.1, 22 candidates, plains and forest, 30 runs, seed 1): defence keeps three templates (community 15-width, 2 artillery + 4 infantry, 2 artillery + 5 infantry), all holding in every run; assault keeps one (2 artillery + 4 infantry with engineer and artillery support), with mean IC exchange about 0.48, so attacking at equal IC still loses the exchange. added beyond the task: metric enemy_ic_per_1000_manpower, because minimising manpower lost alone kept a template that barely fights in the assault Pareto set. limitations: only listed candidates; point estimates, no held-out seed; infantry and artillery candidates only in the bundled roles; whole divisions (budget ratio 0.954-1.047); land_lab's unmodelled mechanics. effects: feeds O01b (role examples and readiness record). Milestone A verdicts unchanged (NOT_MET), printed as diagnostics only. known failures: none seen."
+}
