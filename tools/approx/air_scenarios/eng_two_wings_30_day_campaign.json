@@ -1,0 +1,73 @@
+{
+ "schema": "air_lab_scenario/1",
+ "name": "30-day campaign: two ENG fighter wings against a GER wing with replacements",
+ "description": "Each ENG wing meets the GER wing as a separate engagement (no mixed-wing combat). Sizes, efficiency, detection and replacement rates are illustrative assumptions.",
+ "date": "1940.6.1",
+ "mission": "interception",
+ "sides": {
+  "mine": {
+   "tag": "ENG",
+   "assume_technologies": [
+    "basic_small_airframe",
+    "aa_lmg",
+    "engines_1"
+   ],
+   "wings": [
+    {
+     "name": "turret fighter",
+     "design": {
+      "airframe_id": "small_plane_airframe_1",
+      "modules": {
+       "fixed_main_weapon_slot": "light_mg_4x",
+       "fixed_auxiliary_weapon_slot_1": "light_mg_4x",
+       "special_type_slot_1": "lmg_defense_turret"
+      }
+     },
+     "planes": 200,
+     "enemy_detection": 0.6,
+     "reinforcements_per_day": 4
+    },
+    {
+     "name": "light fighter",
+     "design": {
+      "airframe_id": "small_plane_airframe_1",
+      "modules": {
+       "fixed_main_weapon_slot": "light_mg_4x",
+       "fixed_auxiliary_weapon_slot_1": "light_mg_2x"
+      }
+     },
+     "planes": 220,
+     "enemy_detection": 0.6,
+     "reinforcements_per_day": 4
+    }
+   ]
+  },
+  "enemy": {
+   "tag": "GER",
+   "assume_technologies": [
+    "basic_small_airframe",
+    "aa_lmg",
+    "engines_1"
+   ],
+   "wings": [
+    {
+     "name": "rank-1 fighter",
+     "design": {
+      "rank": 1
+     },
+     "planes": 250,
+     "mission_efficiency": 0.8,
+     "reinforcements_per_day": 5
+    }
+   ]
+  }
+ },
+ "sizing": {
+  "mode": "explicit"
+ },
+ "engine": {
+  "type": "campaign",
+  "horizon_days": 30,
+  "combats_per_day": 2
+ }
+}

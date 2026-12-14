@@ -1,0 +1,54 @@
+{
+ "schema": "air_lab_scenario/1",
+ "name": "ENG heavy-gun fighter vs GER light fighter at equal IC",
+ "description": "An exact ENG design (two LMG x4 and a defence turret) against an exact, cheaper GER design (LMG x4 + x2, no turret), same IC each. The listed technologies are an assumption: the 1936 start sets of these tags hold no airframe.",
+ "date": "1940.6.1",
+ "mission": "air_superiority",
+ "sides": {
+  "mine": {
+   "tag": "ENG",
+   "assume_technologies": [
+    "basic_small_airframe",
+    "aa_lmg",
+    "engines_1"
+   ],
+   "wings": [
+    {
+     "name": "turret fighter",
+     "design": {
+      "airframe_id": "small_plane_airframe_1",
+      "modules": {
+       "fixed_main_weapon_slot": "light_mg_4x",
+       "fixed_auxiliary_weapon_slot_1": "light_mg_4x",
+       "special_type_slot_1": "lmg_defense_turret"
+      }
+     }
+    }
+   ]
+  },
+  "enemy": {
+   "tag": "GER",
+   "assume_technologies": [
+    "basic_small_airframe",
+    "aa_lmg",
+    "engines_1"
+   ],
+   "wings": [
+    {
+     "name": "light fighter",
+     "design": {
+      "airframe_id": "small_plane_airframe_1",
+      "modules": {
+       "fixed_main_weapon_slot": "light_mg_4x",
+       "fixed_auxiliary_weapon_slot_1": "light_mg_2x"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "sizing": {
+  "mode": "equal_ic",
+  "budget": 3000
+ }
+}

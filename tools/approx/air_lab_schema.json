@@ -1,0 +1,58 @@
+{
+ "schema": "air_lab_scenario/1",
+ "note": "PLANNING_APPROXIMATION. Allowed keys of an air_lab scenario file, with units, defaults and provenance. air_lab rejects any key not listed here.",
+ "top": {
+  "schema": {"required": true, "unit": "text", "description": "must be air_lab_scenario/1"},
+  "name": {"unit": "text", "description": "label shown in the report"},
+  "description": {"unit": "text", "description": "free text"},
+  "date": {"required": true, "unit": "YYYY.M.D", "provenance": "APPROXIMATED", "description": "date of the technology sets (both sides)"},
+  "start": {"unit": "YYYY.M.D", "default": "1936.1.1", "provenance": "APPROXIMATED", "description": "research start date for tech_at_date"},
+  "dlc": {"unit": "list of DLC names", "default": ["By Blood Alone"], "provenance": "APPROXIMATED", "description": "enabled DLCs for design legality"},
+  "mission": {"unit": "air_superiority|interception", "default": "air_superiority", "provenance": "APPROXIMATED", "description": "mission view of the designer stats; other missions are rejected"},
+  "sides": {"required": true, "unit": "object with keys mine and enemy"},
+  "sizing": {"unit": "object"},
+  "engine": {"unit": "object"}
+ },
+ "side": {
+  "tag": {"required": true, "unit": "country tag", "provenance": "APPROXIMATED"},
+  "assume_technologies": {"unit": "list of technology ids", "default": [], "provenance": "APPROXIMATED", "description": "user assertion, added to the set at the date"},
+  "wings": {"required": true, "unit": "list of 1 to 10 wings", "description": "every mine wing is fought against every enemy wing as a separate engagement; the certified kernel has no mixed-wing combat"}
+ },
+ "wing": {
+  "name": {"unit": "text", "description": "label shown in the report"},
+  "design": {"unit": "object", "default": {"rank": 1}, "description": "see the design section"},
+  "planes": {"unit": "integer 1..100000", "provenance": "APPROXIMATED", "description": "wing size; required with sizing.mode explicit, rejected otherwise"},
+  "mission_efficiency": {"unit": "0..1", "default": 1.0, "provenance": "APPROXIMATED"},
+  "enemy_detection": {"unit": "0..1", "default": 1.0, "provenance": "APPROXIMATED"},
+  "modifiers": {"unit": "object", "default": {}, "description": "AircraftCombatModifiers"},
+  "combat_damage_modifier": {"unit": "fraction, -1..10", "default": 0.0, "provenance": "APPROXIMATED", "description": "one combat with explicit sizing, or a campaign; the certified equal-IC / equal-plane comparisons have no such input"},
+  "reinforcements_per_day": {"unit": "planes per day, >= 0", "default": 0.0, "provenance": "APPROXIMATED", "description": "campaign only"},
+  "combat_availability": {"unit": "0..1", "default": 1.0, "provenance": "APPROXIMATED", "description": "campaign only"}
+ },
+ "design": {
+  "rank": {"unit": "integer >= 1", "default": 1, "provenance": "APPROXIMATED", "description": "rank in the air_designs list for the side's tag (which design is built is a user choice, not AI behaviour)"},
+  "design_id": {"unit": "air_designs design id", "provenance": "APPROXIMATED", "description": "a design of the listed Pareto set; instead of rank"},
+  "designer_mission": {"unit": "fighter|heavy", "default": "fighter", "provenance": "APPROXIMATED", "description": "air_designs mission that generates the list"},
+  "objective": {"unit": "mission-view stat, optional /ic", "default": "air_attack", "provenance": "APPROXIMATED", "description": "ranking objective of the list"},
+  "limit": {"unit": "integer 1..2000", "default": 200, "provenance": "APPROXIMATED", "description": "designer generation bound"},
+  "airframe_id": {"unit": "airframe id", "provenance": "APPROXIMATED", "description": "instead of rank/design_id: evaluate this exact design with the certified Air Designer v0.8"},
+  "modules": {"unit": "object {slot id: module id}", "default": {}, "provenance": "APPROXIMATED", "description": "only with airframe_id"}
+ },
+ "modifiers": {
+  "air_attack": {"unit": "fraction, -1..10", "default": 0.0, "provenance": "APPROXIMATED"},
+  "air_defence": {"unit": "fraction, -1..10", "default": 0.0, "provenance": "APPROXIMATED"},
+  "agility": {"unit": "fraction, -1..10", "default": 0.0, "provenance": "APPROXIMATED"},
+  "speed": {"unit": "fraction, -1..10", "default": 0.0, "provenance": "APPROXIMATED"}
+ },
+ "sizing": {
+  "mode": {"unit": "explicit|equal_planes|equal_ic", "default": "explicit", "provenance": "APPROXIMATED"},
+  "planes": {"unit": "integer 1..100000", "provenance": "APPROXIMATED", "description": "equal_planes: planes per side"},
+  "budget": {"unit": "IC per side", "provenance": "APPROXIMATED", "description": "equal_ic: give budget or reference_side"},
+  "reference_side": {"unit": "mine|enemy", "provenance": "APPROXIMATED", "description": "equal_ic: budget = planes x IC of that side's only wing (the wing then gives planes)"}
+ },
+ "engine": {
+  "type": {"unit": "combat|campaign", "default": "combat", "provenance": "APPROXIMATED"},
+  "horizon_days": {"unit": "integer 1..180", "default": 30, "provenance": "APPROXIMATED", "description": "campaign only"},
+  "combats_per_day": {"unit": "integer 0..8", "default": 3, "provenance": "APPROXIMATED", "description": "campaign only"}
+ }
+}

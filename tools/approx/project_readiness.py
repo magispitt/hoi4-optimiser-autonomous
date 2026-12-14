@@ -25,7 +25,7 @@ _GROUPS = {
     ("L01", "laboratory"): "designer_bridge division_eval division_matchup land_lab manpower_check stat_modifiers "
                            "tank_designs",
     ("L01", "model_validation"): "land_stat_check",
-    ("L02", "laboratory"): "air_designs air_matchup",
+    ("L02", "laboratory"): "air_designs air_lab air_matchup",
     ("L02", "model_validation"): "air_stat_check",
     ("L03", "laboratory"): "naval_matchup ship_designs",
     ("L03", "model_validation"): "ship_stat_check",

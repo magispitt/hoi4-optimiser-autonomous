@@ -23,6 +23,7 @@ WEIGHTS = {
     "test_fill_idle.py": 270,
     "test_ai_enemy.py": 1310,
     "test_air_designs.py": 13,
+    "test_air_lab.py": 15,
     "test_air_matchup.py": 5,
     "test_air_naval_combat.py": 75,
     "test_air_stat_check.py": 1,

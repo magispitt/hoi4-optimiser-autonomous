@@ -1,0 +1,64 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-14T04:05:34Z",
+ "run_finished_at": "2026-12-14T04:10:18Z",
+ "starting_commit": "847d83365a7e0046546ab0a1281f89881b76604c",
+ "precommit_head": "847d83365a7e0046546ab0a1281f89881b76604c",
+ "status": "PROGRESS_COMMITTED",
+ "topic": "L02a complete: air_lab scenario files for the certified air combat simulator; cursor 181 -> 182",
+ "files_changed": [
+  "tools/approx/air_lab.py",
+  "tools/approx/air_lab_schema.json",
+  "tools/approx/air_scenarios/eng_vs_ger_fighters_equal_ic.json",
+  "tools/approx/air_scenarios/eng_two_wings_30_day_campaign.json",
+  "tools/approx/tests/test_air_lab.py",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/__main__.py",
+  "tools/approx/project_readiness.py",
+  "tools/approx/README.md",
+  "PRODUCT_ROADMAP.json",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261214T041018Z_L02a_air_lab_scenarios.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_air_lab, test_air_matchup, test_project_readiness, test_front_door (116 passed, 1 failed: a schema key lacked a provenance tag; fixed, then test_air_lab re-run 18 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_ci_workflow, test_project_readiness, test_front_door (100 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python -m tools.approx.air_lab, both committed examples, text and markdown",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "full approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "starting_head": "847d83365a7e0046546ab0a1281f89881b76604c",
+  "repository_validation": "success",
+  "approximation_tools": "success"
+ },
+ "evidence_used": [
+  "certified Air Combat Simulator v2.7 and Air Designer v0.8 through tools.approx.designer_bridge, unmodified",
+  "pinned game-files archive, read-only"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[182] (A033).",
+ "notes": "project: L02. user can now: write an air scenario file with exact airframe+module designs or listed designs, several wings per side, combat modifiers, explicit/equal-plane/equal-IC sizing and a single combat or a campaign with replacements, without editing Python. example: python -m tools.approx.air_lab eng_two_wings_30_day_campaign --format markdown. evidence: scenarios equal direct certified-simulator calls (equal IC and campaign); exact designs match the air_designs row. interpretation: the task asks for one or more wings but the certified kernel has no mixed-wing combat, so each mine/enemy wing pair is a separate engagement and no combined outcome is given. limitations: air superiority and interception only; no range, airbases, fuel, weather, radar; no trajectories, CSV or batch yet (L02b); combat_damage_modifier is rejected with equal-IC/equal-plane single combats; example technologies are an assumption. flagship advisor and benchmarks unchanged and not re-run. dependent projects: L02b and O03 can build on it; L02 laboratory readiness stays NOT_ASSESSED (L02c). known failures: none observed."
+}
