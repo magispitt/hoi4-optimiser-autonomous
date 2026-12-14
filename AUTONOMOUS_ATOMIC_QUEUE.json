@@ -4,7 +4,7 @@
   "branch": "autonomous-dev",
   "milestone": "v0.90",
   "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
-  "cursor": 192,
+  "cursor": 193,
   "queue_rules": {
     "one_task_per_scheduled_invocation": false,
     "max_task_commits_per_invocation": 3,
@@ -2932,6 +2932,7 @@
     },
     {
       "id": "L05a",
+      "amended": {"original": {"objective_clause": "the lab runs each through construction_plan and production_plan unmodified"}, "reason": "production_plan could not receive a consumer-goods fraction, one of the required policy inputs; an optional consumer_fraction argument (default None, behaviour unchanged) is passed through to construction_plan. No combat or acceptance test changed.", "date": "2026-12-14", "by": "worker session_015GHZVwxBM81q2h1BANfrtQ"},
       "title": "Industrial Laboratory 1: industry_lab policy files and side-by-side policy comparison with ranges",
       "project": "L05",
       "track": "approximation (L05)",

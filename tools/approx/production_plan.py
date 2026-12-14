@@ -233,10 +233,11 @@ def _months_between(start, end):
 
 
 def factories_series(zf, tag, war_date, policy_args, rewards=None, law_changes=None, trade=None,
-                     save_start=None, slot_cap=True, speed_multiplier=None):
+                     save_start=None, slot_cap=True, speed_multiplier=None, consumer_fraction=None):
     """Military factories per day from START (or the save date) up to (not including) war_date.
     ``speed_multiplier`` (M017): PROVISIONAL total military-factory construction-speed multiplier replacing the
-    plan's source-derived one."""
+    plan's source-derived one.
+    ``consumer_fraction`` (L05a): user consumer-goods fraction passed to ``construction_plan`` (None: the law's)."""
     start = START if save_start is None else save_start["date"]
     try:
         start_day, war_day = date_to_day(start), date_to_day(war_date)
@@ -264,7 +265,7 @@ def factories_series(zf, tag, war_date, policy_args, rewards=None, law_changes=N
         policy = parse_policy(policy_args[0], policy_args[1] if len(policy_args) > 1 else None)
         months = _months_between(start, war_date)
         build = dict(rewards=rewards, law_changes=law_changes, trade=trade, save_start=save_start,
-                     slot_cap=slot_cap)
+                     slot_cap=slot_cap, consumer_fraction=consumer_fraction)
         plan = build_plan(zf, tag, months, policy, start, **build)
         if speed_multiplier is not None:
             own = plan["inputs"]["construction_speed_multiplier"]["value"]["arms_factory"]
@@ -738,11 +739,13 @@ def _combined(pools, weights):
 def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_override=None,
                  naval_allocation=None, search=None, apply_modifiers=True, tank_allocation=None, tank_limit=100,
                  assume=(), rewards=None, law_changes=None, resources=None, save_start=None, slot_cap=True,
-                 availability=None, design_rows=None, economy=None):
+                 availability=None, design_rows=None, economy=None, consumer_fraction=None):
     """``economy`` (M017): None, or PROVISIONAL absolute values replacing the model's own for some of
     ``ECONOMY_KEYS`` (sensitivity analysis only; not with ``law_changes``).
     ``design_rows`` (M011a): {design id: equipment row (``archetype``, ``build_cost_ic``, ``resources``)} of designed
     equipment, added to the compiled rows so a design can be a line and counts toward its archetype.
+    ``consumer_fraction`` (L05a): None, or the consumer-goods fraction ``construction_plan`` uses instead of the
+    economy law's (it changes nothing with --construction-policy none).
     ``save_start`` (X056): start at the save date; observed lines continue and ``allocation`` (optional) applies
     to the military factories not on them.
     ``resources`` (X055): None, "import" (civilian factories pay for shortfalls) or "none" (short lines are
@@ -860,7 +863,8 @@ def build_report(zf, tag, war_date, allocation, policy_args=("mil-only",), rate_
             raise ProductionPlanError(str(exc)) from exc
     series, fsrc = factories_series(zf, tag, war_date, list(policy_args), rewards, law_changes, slot_cap=slot_cap,
                                     trade=tplan.factories if resources == "import" else None, save_start=save_start,
-                                    speed_multiplier=economy.get("construction_speed_multiplier"))
+                                    speed_multiplier=economy.get("construction_speed_multiplier"),
+                                    consumer_fraction=consumer_fraction)
     mapped, total_series = None, series
     if save_start is not None:
         from tools.approx import save_lines

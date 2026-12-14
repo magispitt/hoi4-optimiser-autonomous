@@ -62,6 +62,7 @@ WEIGHTS = {
     "test_focus_index.py": 1,
     "test_focus_path.py": 1,
     "test_focus_rewards.py": 12,
+    "test_industry_lab.py": 220,
     "test_force_for_date.py": 1320,
     "test_force_for_date_combat.py": 1480,
     "test_front_door.py": 3,

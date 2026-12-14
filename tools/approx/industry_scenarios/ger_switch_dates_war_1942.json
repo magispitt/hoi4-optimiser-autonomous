@@ -1,0 +1,40 @@
+{
+ "schema": "industry_lab_scenario/1",
+ "name": "GER: when to switch from civilian to military construction, war on 1942.1.1",
+ "tag": "GER",
+ "war_date": "1942.1.1",
+ "policies": [
+  {
+   "name": "mil-only",
+   "construction": [
+    "mil-only"
+   ],
+   "allocation": {
+    "infantry_equipment_1": 0.6,
+    "artillery_equipment_1": 0.4
+   }
+  },
+  {
+   "name": "switch 1937.1",
+   "construction": [
+    "civ-first-until",
+    "1937.1.1"
+   ],
+   "allocation": {
+    "infantry_equipment_1": 0.6,
+    "artillery_equipment_1": 0.4
+   }
+  },
+  {
+   "name": "switch 1938.1",
+   "construction": [
+    "civ-first-until",
+    "1938.1.1"
+   ],
+   "allocation": {
+    "infantry_equipment_1": 0.6,
+    "artillery_equipment_1": 0.4
+   }
+  }
+ ]
+}

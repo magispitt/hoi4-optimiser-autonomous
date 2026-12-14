@@ -1,0 +1,66 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-14T20:05:38Z",
+ "run_finished_at": "2026-12-14T20:17:07Z",
+ "starting_commit": "2d67642b86412f08276431d85dc01f32a653c301",
+ "precommit_head": "2d67642b86412f08276431d85dc01f32a653c301",
+ "topic": "L05a: industry_lab policy files and side-by-side comparison with ranges; cursor 192 -> 193",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "PRODUCT_ROADMAP.json",
+  "tools/approx/README.md",
+  "tools/approx/__main__.py",
+  "tools/approx/industry_lab.py",
+  "tools/approx/industry_lab_schema.json",
+  "tools/approx/industry_scenarios/ger_switch_dates_war_1939.json",
+  "tools/approx/industry_scenarios/ger_switch_dates_war_1942.json",
+  "tools/approx/production_plan.py",
+  "tools/approx/project_readiness.py",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_industry_lab.py",
+  "runs/20261214T201707Z_L05a_industry_lab.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest tools/approx/tests/test_industry_lab.py (12 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_front_door, test_project_readiness, test_ci_workflow, test_production_plan, test_production_plan_search, test_production_modifiers, test_production_land, test_construction_plan (157 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python -m tools.approx.industry_lab ger_switch_dates_war_1939 and ger_switch_dates_war_1942",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "2d67642b86412f08276431d85dc01f32a653c301",
+  "status": "PASS",
+  "details": "HOI4 repository validation success; HOI4 approximation tools success; source-contract regression not applicable."
+ },
+ "evidence_used": [
+  "construction_plan, production_plan and resources (approximation track)",
+  "M017 calibration ranges (milestone_a_economy)",
+  "pinned game files (read-only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[193] (O01a, division role search).",
+ "notes": "project: L05. user can now: put two or more industrial policies (civilian-to-military switch date or split, consumer goods, production allocation) in one file and read factories by month, equipment, IC and resource shortfalls side by side with low/central/high values. example: python -m tools.approx.industry_lab ger_switch_dates_war_1939. evidence: one-policy file equals direct construction_plan/production_plan outputs at the low and high levels (regressions). result of the examples: GER, 60/40 infantry/artillery allocation, mil-only makes the most military IC at both 1939.9.1 and 1942.1.1 at all three levels; the gap to a 1937.1 switch narrows from about 18% to 8% (central). The external war-horizon hypothesis is therefore only partly visible: the horizon changes the size of the gap, not the winner, in this one scenario. limitations: ranges cover four parameters from one UK 1940.3 observation; the underlying forecasts are contradicted by frozen evidence; start 1936.1.1 only; no law changes, focuses, trade, start lines or stockpile; shortage effects not applied; about 90 s per example with ranges. amendment: production_plan gained an optional consumer_fraction argument (see task amended). effects: feeds L05b. known failures: none seen."
+}

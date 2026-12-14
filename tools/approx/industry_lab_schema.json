@@ -1,0 +1,19 @@
+{
+ "schema_note": "industry_lab policy-file keys (industry_lab_scenario/1). Unknown keys fail closed. Provenance: SOURCE_DERIVED, APPROXIMATED or UNRESOLVED.",
+ "top": {
+  "schema": {"required": true, "unit": "text", "note": "industry_lab_scenario/1"},
+  "name": {"unit": "text"},
+  "tag": {"required": true, "unit": "country tag"},
+  "start": {"unit": "date", "default": "1936.1.1", "provenance": "SOURCE_DERIVED", "note": "only 1936.1.1: production_plan starts there without a save"},
+  "war_date": {"required": true, "unit": "date", "provenance": "APPROXIMATED", "note": "horizon; factories, equipment and shortfalls are reported up to this date"},
+  "ranges": {"unit": "true/false", "default": true, "provenance": "APPROXIMATED", "note": "run the PROVISIONAL M017 low/central/high levels; false runs only the model's own values"},
+  "policies": {"required": true, "unit": "list", "note": "one or more policy objects, compared side by side"}
+ },
+ "policy": {
+  "name": {"required": true, "unit": "text", "note": "unique"},
+  "construction": {"required": true, "unit": "list", "provenance": "APPROXIMATED", "note": "[\"mil-only\"], [\"civ-first-until\", \"YYYY.M.D\"] (the civilian-to-military switch date) or [\"split\", civilian ratio]"},
+  "consumer_goods": {"unit": "fraction", "default": "the economy law's consumer-goods modifier", "provenance": "APPROXIMATED", "note": "fraction of civilian factories on consumer goods, held to the war date"},
+  "allocation": {"unit": "object", "provenance": "APPROXIMATED", "note": "military equipment id -> share of military factories (sum at most 1)"},
+  "naval_allocation": {"unit": "object", "provenance": "APPROXIMATED", "note": "naval equipment id -> share of dockyards, or {share, build_cost_ic} for a user design"}
+ }
+}
