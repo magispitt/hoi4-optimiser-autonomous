@@ -1,0 +1,56 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-14T08:05:42Z",
+ "run_finished_at": "2026-12-14T08:11:51Z",
+ "starting_commit": "f876cd2cbe10acdbf49651e6da3dc47774f06c03",
+ "precommit_head": "f876cd2cbe10acdbf49651e6da3dc47774f06c03",
+ "status": "PROGRESS_COMMITTED",
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "topic": "L02b complete: air_lab outcomes, daily trajectories, CSV and batch/sensitivity; cursor 184 -> 185",
+ "files_changed": [
+  "tools/approx/air_lab.py",
+  "tools/approx/air_lab_batch.py",
+  "tools/approx/air_batches/eng_armament_by_mission_efficiency.json",
+  "tools/approx/land_lab_batch.py",
+  "tools/approx/tests/test_air_lab.py",
+  "tools/approx/README.md",
+  "PRODUCT_ROADMAP.json",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261214T081151Z_L02b_air_lab_reports_batch.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest tools/approx/tests/test_air_lab.py test_land_lab_batch.py (47 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_front_door.py test_land_lab_directive_examples.py test_air_lab.py (133 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_project_readiness.py test_front_door.py test_land_lab_batch.py (103 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "evidence_used": [
+  "certified Air Combat Simulator v2.7 and Air Designer v0.8 through designer_bridge (imported unmodified)",
+  "pinned game files (read-only)"
+ ],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[185] (A034).",
+ "notes": "project: L02. user can now: see each side's remaining planes, combat losses, reinforcements, IC lost, kill/loss and IC exchange per engagement; read or export the daily campaign trajectory; compare scenarios or a parameter grid and see whether the better option changes across an uncertain input. example: python -m tools.approx.air_lab --batch eng_armament_by_mission_efficiency ; python -m tools.approx.air_lab eng_two_wings_30_day_campaign --csv days.csv. evidence: trajectory rows sum to the campaign totals; a one-point batch equals the single-scenario report; one-combat outcomes equal the kernel's expected losses. In the committed batch the LMG x4 second slot has 14.7% better IC exchange than x2 at mission efficiency 0.6, 0.8 and 1.0 (illustrative designs, model result, not validated in game). limitations: expected values only; no mixed-wing combat, range, airbases, fuel, weather or radar; one-combat remaining and IC lost are bookkeeping on the kernel's losses; batches run serially (no --jobs). shared code: land_lab_batch._compare gained an optional 'higher' argument; land behaviour unchanged (its batch and directive example tests pass). effects: L02c and L04 can use these reports. flagship advisor and benchmark results unchanged. known failures: none new."
+}

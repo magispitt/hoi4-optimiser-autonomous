@@ -83,15 +83,14 @@
         "air_stat_check"
       ],
       "status": "EXPERIMENTAL_STANDALONE",
-      "coverage": "air_matchup: ranked designs vs enemy designs, plane counts, efficiency, detection, days, combats per day, assumed techs, DLC. L02a air_lab: scenario files with listed or exact designs, several wings (pairwise), explicit / equal-plane / equal-IC sizing, combat modifiers, one combat or a campaign with replacements.",
+      "coverage": "air_matchup: ranked designs vs enemy designs, plane counts, efficiency, detection, days, combats per day, assumed techs, DLC. L02a air_lab: scenario files with listed or exact designs, several wings (pairwise), explicit / equal-plane / equal-IC sizing, combat modifiers, one combat or a campaign with replacements. L02b: per-side outcomes, daily campaign trajectories (CSV) and air_lab --batch over scenario lists or grids with a one-input sensitivity table.",
       "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
       "gaps": [
-        "Daily trajectories, CSV, batch and sensitivity (L02b). Range, airbases, fuel, weather and radar are not in the certified kernel; no mixed-wing combat."
+        "Committed example questions and reports, and the laboratory readiness record (L02c). Range, airbases, fuel, weather and radar are not in the certified kernel; no mixed-wing combat."
       ],
       "initial_deliverable": "air_lab with scenario files and equal-IC comparisons over a multi-day campaign.",
       "readiness_criteria": "As L01, for air.",
       "next_work": [
-        "L02b reports, trajectories and batch",
         "L02c example questions and laboratory readiness"
       ]
     },

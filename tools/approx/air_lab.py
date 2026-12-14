@@ -11,12 +11,17 @@ missions and unsupported inputs fail closed (exit 2).
 The kernel fights one wing against one wing: with several wings, every mine wing meets every enemy wing as a separate
 engagement, and no combined outcome is claimed. Never exactness evidence.
 
-CLI:  python -m tools.approx.air_lab <scenario.json | example name> [--format json|text|markdown]
-      python -m tools.approx.air_lab --list-examples
+Reports (L02b) give each engagement's outcome per side and, for a campaign, the kernel's daily trajectory (``--csv``
+writes it). ``--batch`` compares scenarios or a parameter grid with a sensitivity table (``air_lab_batch``).
+
+CLI:  python -m tools.approx.air_lab <scenario.json | example name> [--format json|text|markdown] [--csv out.csv]
+      python -m tools.approx.air_lab --batch <batch.json | bundled name> [--format ...] [--csv out.csv]
+      python -m tools.approx.air_lab --list-examples | --list-batches
 """
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import math
 import sys
@@ -57,6 +62,37 @@ UNRESOLVED_ALWAYS = (
     "assume_technologies if wanted",
 )
 SIM_NOTE = am.SIM_NOTE
+OUTCOME_NOTE = ("campaign: the certified simulator's own totals; one combat: its expected losses per combat (capped at "
+                "the planes present), remaining = planes - losses, IC lost = losses x design IC, no reinforcements")
+DAY_FIELDS = ("start", "losses", "reinforcements", "end", "ic_lost")
+_DAY_SOURCE = {"start": "start", "losses": "losses_day", "reinforcements": "reinforcements", "end": "end",
+               "ic_lost": "ic_lost"}
+TRAJECTORY_COLUMNS = ("engagement", "mine_wing", "enemy_wing", "day") + tuple(
+    f"{side}_{field}" for side in SIDES for field in DAY_FIELDS)
+
+
+def _outcomes(result, planes, costs, campaign):
+    """Per-side outcome of one engagement, read from the simulator result (side a = mine, b = enemy)."""
+    out = {}
+    for i, (side, x) in enumerate(zip(SIDES, ("a", "b"))):
+        if campaign:
+            losses, ic_lost = result[f"{x}_combat_losses"], result[f"{x}_ic_lost"]
+            remaining, received = result[f"{x}_remaining"], result[f"{x}_reinforcements_received"]
+            ratio, exchange = result[f"{x}_kill_loss_ratio"], result[f"{x}_ic_exchange_ratio"]
+        else:
+            losses = min(float(planes[i]), result[f"{x}_losses_per_combat"])
+            ic_lost, remaining, received = losses * costs[i], planes[i] - losses, 0.0
+            ratio, exchange = result[f"kill_loss_ratio_{x}"], result[f"ic_exchange_{x}"]
+        out[side] = {"planes": planes[i], "remaining": remaining, "combat_losses": losses,
+                     "reinforcements_received": received, "ic_lost": ic_lost, "kill_loss_ratio": ratio,
+                     "ic_exchange_ratio": exchange}
+    return out
+
+
+def _trajectory(days):
+    """The kernel's ``AirCampaignDay`` rows with mine/enemy names."""
+    return [{"day": d["day"], **{f"{side}_{field}": d[f"{x}_{_DAY_SOURCE[field]}"]
+                                 for side, x in zip(SIDES, ("a", "b")) for field in DAY_FIELDS}} for d in days]
 
 
 class AirLabError(am.AirMatchupError):
@@ -329,7 +365,9 @@ def engage(sim, a, b, sizing, engine):
         combat = sim.compare_equal_planes(a["aircraft"], b["aircraft"], planes_per_side=n, **pair).combat
     else:
         planes = (a["planes"], b["planes"])
-    if engine.get("type", "combat") == "combat":
+    days = []
+    campaign = engine.get("type", "combat") == "campaign"
+    if not campaign:
         if mode == "explicit":
             wa, wb = (sim.AirWing(aircraft=w["aircraft"], planes=n, mission_efficiency=w["mission_efficiency"],
                                   enemy_detection=w["enemy_detection"], modifiers=w["modifiers"],
@@ -345,10 +383,12 @@ def engage(sim, a, b, sizing, engine):
             extra_combat_damage_modifier=w["combat_damage_modifier"]) for w, n in zip((a, b), planes))
         scen = sim.AirCampaignScenario(side_a=sa, side_b=sb, horizon_days=engine.get("horizon_days", 30),
                                        combats_per_day=engine.get("combats_per_day", 3))
-        result = {k: v for k, v in sim.simulate_campaign(scen, include_history=False).to_dict().items() if k != "days"}
+        result = sim.simulate_campaign(scen).to_dict()
+        days = _trajectory(result.pop("days"))
+    costs = (a["aircraft"].ic_cost, b["aircraft"].ic_cost)
     return {"planes": {"mine": planes[0], "enemy": planes[1]}, "equal_ic_budget": budget,
-            "ic_fielded": {"mine": planes[0] * a["aircraft"].ic_cost, "enemy": planes[1] * b["aircraft"].ic_cost},
-            "result": result}
+            "ic_fielded": {"mine": planes[0] * costs[0], "enemy": planes[1] * costs[1]},
+            "result": result, "outcomes": _outcomes(result, planes, costs, campaign), "trajectory": days}
 
 
 def build_report(zf, scenario):
@@ -364,6 +404,8 @@ def build_report(zf, scenario):
                    **engage(sim, a, b, sizing, engine)} for a in wings["mine"] for b in wings["enemy"]]
     except sim.AirCombatError as exc:
         raise AirLabError(f"rejected by the certified simulator: {exc}") from exc
+    trajectory = [{"engagement": i, "mine_wing": f["mine_wing"], "enemy_wing": f["enemy_wing"], **day}
+                  for i, f in enumerate(fights, 1) for day in f.pop("trajectory")]
     setup = {"sizing": {"mode": "explicit", **sizing}, "engine": {"type": etype}}
     if etype == "campaign":
         setup["engine"].update(horizon_days=engine.get("horizon_days", 30),
@@ -394,6 +436,9 @@ def build_report(zf, scenario):
         "setup": tagged(setup, "APPROXIMATED", "user inputs and schema defaults"),
         "sides": sides, "simulator": sreport,
         "engagements": tagged(fights, "APPROXIMATED", SIM_NOTE),
+        "outcome_note": tagged(OUTCOME_NOTE, "APPROXIMATED", SIM_NOTE),
+        "trajectory": tagged(trajectory, "APPROXIMATED", "one row per engagement and campaign day (empty for one "
+                             "combat); " + SIM_NOTE),
         "unresolved": [tagged(u, "UNRESOLVED") for u in UNRESOLVED_ALWAYS],
     }
 
@@ -440,6 +485,39 @@ def _head(rep):
     return f"mission {rep['mission']['value']}, sizing {st['sizing']['mode']}, {run}"
 
 
+OUTCOME_COLUMNS = ("engagement", "side", "planes", "remaining", "combat losses", "reinforcements", "IC lost",
+                   "kill/loss", "IC exchange")
+
+
+def _outcome_rows(rep):
+    for f in rep["engagements"]["value"]:
+        for side in SIDES:
+            o = f["outcomes"][side]
+            yield [f"{f['mine_wing']} vs {f['enemy_wing']}", side, str(o["planes"])] + [
+                f"{o[k]:.1f}" for k in ("remaining", "combat_losses", "reinforcements_received", "ic_lost")
+            ] + [_fmt(o["kill_loss_ratio"]), _fmt(o["ic_exchange_ratio"])]
+
+
+def _day_table(rep):
+    header = ["engagement", "day"] + [f"{side} {field.replace('_', ' ')}" for side in SIDES for field in DAY_FIELDS]
+    body = [[str(r["engagement"]), str(r["day"])] + [f"{r[c]:.1f}" for c in TRAJECTORY_COLUMNS[4:]]
+            for r in rep["trajectory"]["value"]]
+    return header, body
+
+
+def _md_table(header, body):
+    return ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)] + [
+        "| " + " | ".join(str(c).replace("|", "/") for c in row) + " |" for row in body]
+
+
+def write_csv(rep, path):
+    """The daily trajectory as CSV (campaign engine only)."""
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, TRAJECTORY_COLUMNS)
+        writer.writeheader()
+        writer.writerows(rep["trajectory"]["value"])
+
+
 def render_text(rep):
     L = [f"{rep['classification']} air scenario {rep['name'] or ''} at {rep['date']} (not exactness evidence; "
          f"schema {rep['schema']})", f"  setup [APPROXIMATED]: {_head(rep)}"]
@@ -448,6 +526,11 @@ def render_text(rep):
     for row in _rows(rep):
         L.append(f"  {row[0]} vs {row[1]} [APPROXIMATED]: "
                  + "; ".join(f"{c} {v}" for c, v in zip(cols[2:], row[2:])))
+    L += ["  Outcome per side:", "  " + " | ".join(OUTCOME_COLUMNS)]
+    L += ["  " + " | ".join(row) for row in _outcome_rows(rep)]
+    if rep["trajectory"]["value"]:
+        header, body = _day_table(rep)
+        L += ["  Daily trajectory:", "  " + " | ".join(header)] + ["  " + " | ".join(row) for row in body]
     L += [f"  [UNRESOLVED] {u['value']}" for u in rep["unresolved"]]
     return "\n".join(L)
 
@@ -460,6 +543,9 @@ def render_markdown(rep):
     L += ["", "## Engagements (mine / enemy; ratios from your side)", "",
           "| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
     L += ["| " + " | ".join(row) + " |" for row in _rows(rep)]
+    L += ["", "## Outcome per side", ""] + _md_table(OUTCOME_COLUMNS, _outcome_rows(rep))
+    if rep["trajectory"]["value"]:
+        L += ["", "## Daily trajectory", ""] + _md_table(*_day_table(rep))
     L += ["", "## Not modelled", ""] + [f"- {u['value']}" for u in rep["unresolved"]]
     return "\n".join(L)
 
@@ -489,17 +575,35 @@ def main(argv=None):
     ap.add_argument("scenario", nargs="?", help="scenario JSON file or bundled example name")
     ap.add_argument("--format", choices=("json", "text", "markdown"), default="text")
     ap.add_argument("--list-examples", action="store_true")
+    ap.add_argument("--csv", default=None, help="also write the daily trajectory (or batch rows) to this CSV file")
+    ap.add_argument("--batch", default=None, help="batch JSON file or bundled batch name (see --list-batches)")
+    ap.add_argument("--list-batches", action="store_true")
     ap.add_argument("--zip", default=None)
     a = ap.parse_args(argv)
+    from tools.approx import air_lab_batch as ab
     try:
+        if a.list_batches:
+            print("\n".join(ab.batch_names()))
+            return 0
+        if a.batch:
+            if a.scenario:
+                raise AirLabError("give a scenario or --batch, not both")
+            return ab.run_cli(a.batch, a.format, a.csv, a.zip)
         if a.list_examples:
             print("\n".join(example_names()))
             return 0
         if not a.scenario:
             raise AirLabError("give a scenario file or example name")
         scenario = validate_scenario(load_scenario(a.scenario))
+        if a.csv and scenario.get("engine", {}).get("type", "combat") != "campaign":
+            raise AirLabError("--csv writes daily trajectories and needs engine.type 'campaign'")
         with open_pinned(a.zip) as zf:
             rep = build_report(zf, scenario)
+        if a.csv:
+            try:
+                write_csv(rep, a.csv)
+            except OSError as exc:
+                raise AirLabError(f"cannot write --csv {a.csv}: {exc}") from exc
     except (am.AirMatchupError, DesignerBridgeError, TechAtDateError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "result": "UNRESOLVED",
                           "error": str(exc)}))

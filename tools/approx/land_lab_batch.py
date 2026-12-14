@@ -369,9 +369,10 @@ def _work(row):
     return out, delta
 
 
-def _compare(values, metric, rows):
-    """Leaders per value of the uncertain input among ``rows`` (one context)."""
-    higher = METRICS[metric]
+def _compare(values, metric, rows, higher=None):
+    """Leaders per value of the uncertain input among ``rows`` (one context). ``higher`` is given by callers with
+    their own metrics (``air_lab_batch``)."""
+    higher = METRICS[metric] if higher is None else higher
     by_option = {}
     for row in rows:
         by_option.setdefault((row["option"], row["option_label"]), []).append(row)

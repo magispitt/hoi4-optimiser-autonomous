@@ -1,0 +1,15 @@
+{
+ "schema": "air_lab_batch/1",
+ "name": "ENG second gun slot (LMG x2 or x4) against the GER fighter, by mission efficiency",
+ "description": "Equal IC (3000 per side). Your mission efficiency is uncertain, so it is varied; the table says whether the better armament depends on it. Designs and technologies are illustrative assumptions.",
+ "base": "eng_vs_ger_fighters_equal_ic",
+ "grid": {
+  "sides.mine.wings.0.design.modules.fixed_auxiliary_weapon_slot_1": ["light_mg_2x", "light_mg_4x"]
+ },
+ "sensitivity": {
+  "input": "sides.mine.wings.0.mission_efficiency",
+  "from": 0.6,
+  "to": 1.0,
+  "steps": 3
+ }
+}

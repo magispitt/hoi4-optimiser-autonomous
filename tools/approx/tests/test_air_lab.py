@@ -3,6 +3,7 @@
 No outcome number is hard-coded: a scenario must equal a direct call of the same certified simulator on the same
 designer stats, and unsupported inputs must fail closed."""
 import copy
+import csv
 import io
 import json
 from contextlib import redirect_stdout
@@ -11,6 +12,7 @@ import pytest
 
 from tools.approx import air_designs as ad
 from tools.approx import air_lab as al
+from tools.approx import air_lab_batch as ab
 from tools.approx import air_matchup as am
 from tools.approx.clausewitz import open_pinned
 
@@ -145,3 +147,102 @@ def test_every_schema_input_with_a_default_states_provenance():
         for key, spec in al.SPEC[name].items():
             if "default" in spec and spec.get("unit") != "object":
                 assert spec.get("provenance"), (name, key)
+
+
+# L02b: per-side outcomes, daily trajectories, CSV and batches
+
+
+def test_campaign_trajectory_rows_sum_to_the_campaign_totals(zf, tmp_path):
+    rep = al.build_report(zf, _scenario("eng_two_wings_30_day_campaign"))
+    rows = rep["trajectory"]["value"]
+    assert len(rows) == 2 * 30
+    for i, fight in enumerate(rep["engagements"]["value"], 1):
+        days = [r for r in rows if r["engagement"] == i]
+        assert [r["day"] for r in days] == list(range(1, 31))
+        for side, x in (("mine", "a"), ("enemy", "b")):
+            out = fight["outcomes"][side]
+            assert sum(r[f"{side}_losses"] for r in days) == pytest.approx(fight["result"][f"{x}_combat_losses"])
+            assert sum(r[f"{side}_ic_lost"] for r in days) == pytest.approx(out["ic_lost"])
+            assert sum(r[f"{side}_reinforcements"] for r in days) == pytest.approx(out["reinforcements_received"])
+            assert days[0][f"{side}_start"] == out["planes"] and days[-1][f"{side}_end"] == out["remaining"]
+    path = tmp_path / "days.csv"
+    code, out = _cli(["eng_two_wings_30_day_campaign", "--csv", str(path)])
+    assert code == 0 and "Daily trajectory" in out and "Outcome per side" in out
+    with open(path, newline="", encoding="utf-8") as fh:
+        written = list(csv.DictReader(fh))
+    assert len(written) == len(rows) and list(written[0]) == list(al.TRAJECTORY_COLUMNS)
+    assert float(written[-1]["mine_end"]) == rows[-1]["mine_end"]
+
+
+def test_one_combat_outcome_is_the_kernel_expected_losses(zf, tmp_path):
+    rep = al.build_report(zf, _scenario())
+    fight = rep["engagements"]["value"][0]
+    mine = fight["outcomes"]["mine"]
+    assert mine["combat_losses"] == fight["result"]["a_losses_per_combat"]
+    assert mine["remaining"] == mine["planes"] - mine["combat_losses"]
+    assert mine["ic_exchange_ratio"] == fight["result"]["ic_exchange_a"]
+    assert rep["trajectory"]["value"] == []
+    code, out = _cli(["eng_vs_ger_fighters_equal_ic", "--csv", str(tmp_path / "x.csv")])
+    assert code == 2 and "campaign" in json.loads(out)["error"]
+
+
+def test_committed_batch_runs_from_its_file(tmp_path):
+    assert ab.batch_names() == ["eng_armament_by_mission_efficiency"]
+    path = tmp_path / "rows.csv"
+    code, out = _cli(["--batch", "eng_armament_by_mission_efficiency", "--format", "json", "--csv", str(path)])
+    body = json.loads(out)
+    assert code == 0 and body["row_count"] == 6 and body["failed_rows"] == 0
+    sens = body["sensitivity"]["value"]
+    assert sens["values"] == [0.6, 0.8, 1.0] and len(sens["contexts"][0]["per_value"]) == 3
+    assert len(path.read_text(encoding="utf-8").splitlines()) == 7
+    for fmt in ("text", "markdown"):
+        code, out = _cli(["--batch", "eng_armament_by_mission_efficiency", "--format", fmt])
+        assert code == 0 and "Leading option changes" in out
+
+
+@pytest.mark.parametrize("name", EXAMPLES)
+def test_one_point_batch_equals_the_single_scenario_report(zf, name):
+    single = al.build_report(zf, _scenario(name))
+    for batch in ({"scenarios": [name]},
+                  {"base": name, "grid": {"sides.mine.tag": ["ENG"]}}):
+        rep = ab.build_batch_report({"schema": ab.BATCH_SCHEMA, **batch}, zf=zf)
+        assert rep["row_count"] == len(single["engagements"]["value"]) and rep["failed_rows"] == 0
+        for row, fight in zip(rep["rows"], single["engagements"]["value"]):
+            assert (row["mine_wing"], row["enemy_wing"]) == (fight["mine_wing"], fight["enemy_wing"])
+            for side in al.SIDES:
+                o = fight["outcomes"][side]
+                assert (row[f"{side}_planes"], row[f"{side}_remaining"], row[f"{side}_losses"],
+                        row[f"{side}_ic_lost"]) == (o["planes"], o["remaining"], o["combat_losses"], o["ic_lost"])
+            assert row["ic_exchange"] == fight["outcomes"]["mine"]["ic_exchange_ratio"]
+
+
+def test_batch_compares_each_enemy_wing_separately_and_lists_failed_rows(zf):
+    sc = _scenario()
+    enemy = sc["sides"]["enemy"]["wings"][0]
+    sc["sides"]["enemy"]["wings"].append(dict(enemy, name="second"))
+    rep = ab.build_batch_report({"schema": ab.BATCH_SCHEMA, "base": sc,
+                                 "grid": {"sides.mine.wings.0.design": [{"rank": 1}, {"rank": 1999}]},
+                                 "sensitivity": {"input": "sizing.budget", "values": [3000, 6000],
+                                                 "metric": "enemy_losses"}}, zf=zf)
+    assert rep["row_count"] == 8 and rep["failed_rows"] == 4
+    contexts = rep["sensitivity"]["value"]["contexts"]
+    assert [c["context"] for c in contexts] == ["vs light fighter", "vs second"]
+    assert all(len(c["excluded_options"]) == 1 and c["leading_option_changes"] is None for c in contexts)
+
+
+@pytest.mark.parametrize("batch, message", [
+    ({"base": "eng_vs_ger_fighters_equal_ic", "bogus": 1}, "unsupported key"),
+    ({"base": "eng_vs_ger_fighters_equal_ic", "scenarios": []}, "exactly one"),
+    ({"base": "eng_vs_ger_fighters_equal_ic",
+      "sensitivity": {"input": "sizing.budget", "values": [1000, 2000], "metric": "hours"}}, "metric"),
+    ({"base": "eng_vs_ger_fighters_equal_ic", "sensitivity": {"input": "sizing.budget", "values": [1000]}},
+     "two different"),
+    ({"base": "eng_vs_ger_fighters_equal_ic", "grid": {"sides.mine.wings.5.planes": [1]}}, "not an index"),
+    ({"base": "eng_vs_ger_fighters_equal_ic", "grid": {"weather": ["rain"]}}, "weather"),
+])
+def test_bad_batches_fail_closed(tmp_path, batch, message):
+    path = tmp_path / "b.json"
+    path.write_text(json.dumps({"schema": ab.BATCH_SCHEMA, **batch}), encoding="utf-8")
+    code, out = _cli(["--batch", str(path)])
+    body = json.loads(out)
+    assert code == 2 and body["status"] == "FAILED_CLOSED" and message in body["error"]
