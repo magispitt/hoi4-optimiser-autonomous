@@ -1,4 +1,4 @@
-# v0.90 blocker remainder v2 (A027, A032, A033, A034, A035, A036)
+# v0.90 blocker remainder v2 (A027, A032, A033, A034, A035, A036, A037)
 
 Classification: `NON_AUTHORITATIVE_V090_BLOCKER_REMAINDER`. Summary of existing diagnostics: it resolves nothing and authorizes no execution. Primary blocker `FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED` stays **OPEN**.
 
@@ -60,3 +60,4 @@ Why each field is v3-blocked:
 
 - DLC: 17 sites reference `has_dlc` ({'RESOLVED_ACTIVE': 0, 'RESOLVED_INACTIVE': 17, 'UNRESOLVED': 0}); 29 sites could not be anchored by the scan. A lexical has_dlc is not proof that the DLC condition gates the factory-efficiency modifier. The unresolved DLC bitset can change the applicability of exactly the listed instances and no others reached by this scan; RESOLVED_INACTIVE instances stay inactive for their other, independently resolved reasons.
 - Active leader: `BOUNDED_NO_CAP_GAIN_START_KEY_FOR_ANY_SERIALIZED_LEADER`; 0 matrix sites sit on a serialized leader trait. The active country leader is one of the serialized ruling-party references. The snapshot lists them but carries no pointer, so this premise is stated, not proven. Active country-leader traits and country_leader blocks only. Appointed advisors, ideas, ideology and every other contributor domain are outside this bound.
+- Start-date traits (A037): of 49 country_leader sites, 0 SOURCE_PRESENT_AT_START, 5 SOURCE_ABSENT_AT_START, 44 UNRESOLVED for ENG at 1940-03-08. SOURCE_ABSENT_AT_START bounds source reachability of the trait for ENG; it does not attest the save's serialization completeness, and gameplay between the scenario start and the snapshot is not excluded beyond the stated references. The matrix rows are not rewritten.

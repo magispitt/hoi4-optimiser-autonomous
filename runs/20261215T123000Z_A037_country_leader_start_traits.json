@@ -1,0 +1,59 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-15T12:05:41Z",
+ "run_finished_at": "2026-12-15T12:30:00Z",
+ "starting_commit": "3467b29074a7ebaee29f226fbd65ff4293947f6f",
+ "precommit_head": "418d6b5a05f462c585ae4a263d540326497259ea",
+ "topic": "A037: source-derived start-date leader/adviser trait presence for the 49 common/country_leader sites (diagnostics only)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "working/v090/source_provenance/source_leader_start_traits.py",
+  "working/v090/source_provenance/source_leader_start_traits_cli.py",
+  "working/v090/source_provenance/test_source_leader_start_traits.py",
+  "working/v090/source_provenance/COUNTRY_LEADER_START_TRAITS.json",
+  "working/v090/source_provenance/COUNTRY_LEADER_START_TRAITS.md",
+  "working/v090/source_provenance/source_blocker_remainder.py",
+  "working/v090/source_provenance/source_blocker_remainder_cli.py",
+  "working/v090/source_provenance/BLOCKER_REMAINDER.json",
+  "working/v090/source_provenance/BLOCKER_REMAINDER.md",
+  ".github/workflows/control-plane.yml",
+  ".github/workflows/source-contract-v2.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261215T123000Z_A037_country_leader_start_traits.json"
+ ],
+ "tests": [
+  {
+   "name": "working/v090/source_provenance/test_source_leader_start_traits.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "17 passed: committed report reproducible; rows equal the matrix's 49 country_leader sites; two ABSENT classifications (GER_four_year_plan_plenipotentiary, JAN_polarizing_leader) re-derived by plain-text search of the pinned zip; the_academic stays UNRESOLVED because it is referenced outside definitions; no ENG.txt character holds any of the 49 ids; real ENG history contexts hand-read (Churchill top level, Chamberlain in 1939.1.1, Menzies and Jack Churchill inside has_dlc ifs); synthetic archives isolate each rule: top-level and dated recruit PRESENT, conditional or after-snapshot recruit UNRESOLVED, retire, instance allowed condition, other-country holders, unattributed files, read-only has_ triggers, comments."
+  },
+  {
+   "name": "working/v090/source_provenance/test_source_blocker_remainder.py and neighbouring leader/matrix tests",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "86 passed across blocker remainder, leader adviser identity, leader contributor bound and coverage matrix tests; blocker remainder --check current"
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout",
+   "details": "CONTROL_PLANE_OK"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "418d6b5a05f462c585ae4a263d540326497259ea",
+  "status": "PASS",
+  "details": "HOI4 repository validation completed success at the previous commit (V02a); approximation tools not triggered. Source-contract v2 workflow applies to this commit (path filter) and is checked at exact SHA by END telemetry or the next receipt."
+ },
+ "evidence_used": [
+  "pinned archive SHA-256 f5cda349e661ab608534f15723ecc591d890873d3221a35092412c8c52cdb845: common/characters, history/countries/ENG - Britain.txt, common/ events/ history/ text",
+  "COVERAGE_MATRIX_V2.json country_leader instances",
+  "accepted pre-turn snapshot canonical hash only (no after-state input)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Cursor 203. Primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays OPEN.",
+ "notes": "WORKER run, second chain link, cursor 202 -> 203. Project: exact. Result: of 49 sites, 0 SOURCE_PRESENT_AT_START, 5 SOURCE_ABSENT_AT_START, 44 UNRESOLVED; no ENG-attributed character in the pinned files holds any of the 49 traits. user_can_now: read per trait why the leader/adviser contributor sites cannot be read as inactive from the save alone, and which 5 are source-bounded away from ENG; example_command: python working/v090/source_provenance/source_leader_start_traits_cli.py --check && python -m pytest -q working/v090/source_provenance/test_source_leader_start_traits.py. limitations: ABSENT is source reachability for ENG, not save serialization completeness; PRESENT would be roster presence only; instance allowed conditions are not evaluated; character-to-country attribution is by file name; no magnitude, stacking or ledger. effects_on_dependents: BLOCKER_REMAINDER regenerated (adds A037 line and bounds.country_leader.start_traits, counts equal inputs); matrix rows not rewritten; no v1/v2/v3 schema, snapshot, evidence or exact owner changed. During implementation a first draft missed characters whose roles sit inside instance blocks (mis-classified BEL_man_with_a_plan as ABSENT); fixed and covered by the real-file regressions. known_failures: none. Flagship advisor and benchmarks unchanged."
+}

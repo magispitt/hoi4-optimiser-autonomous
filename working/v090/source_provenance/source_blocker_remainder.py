@@ -169,6 +169,22 @@ def _initial_trait_rule(matrix, rule):
             "outcome_counts": rule["outcome_counts"]}
 
 
+def _start_traits(matrix, report, snapshot_canonical_sha256):
+    """A037 start-date trait classification, checked against the matrix sites it describes. Resolves nothing."""
+    _require(report["classification"] == "NON_AUTHORITATIVE_COUNTRY_LEADER_START_TRAITS", "wrong A037 report")
+    _require(report["snapshot_sha256"] == snapshot_canonical_sha256 == matrix["snapshot_sha256"]
+             and report["source_sha256"] == matrix["source_sha256"], "A037 report is for a different snapshot or source")
+    sites = [(n, i["brace_path"][-1]) for n, i in enumerate(matrix["instances"])
+             if i["source_domain"] == "common/country_leader"]
+    _require([(r["instance"], r["trait_id"]) for r in report["rows"]] == sites,
+             "A037 rows are not the matrix's common/country_leader sites")
+    counts = Counter(r["classification"] for r in report["rows"])
+    _require(dict(counts) == {k: v for k, v in report["counts"].items() if v}
+             and report["site_count"] == len(sites), "A037 counts disagree with its rows")
+    return {"site_count": report["site_count"], "counts": report["counts"], "country": report["country"],
+            "snapshot_date": report["snapshot_date"], "limit": report["limits"][2]}
+
+
 def _unresolved_reaching(reach, kind):
     return sum(1 for row in reach["instances"] if row["category"] == UNRESOLVED
                and any(ref["gating"] and ref["kind"] == kind for ref in row["references"]))
@@ -222,8 +238,9 @@ def _field_statuses(dlc, leader, mio, autonomy, reach, tristate):
 
 
 def build_report(matrix, condition_eval, dlc, leader, reconciliation, mio, autonomy, reach, tristate,
-                 anchor, difficulty, policy_sites, initial_trait, *, snapshot_file_sha256, snapshot_canonical_sha256):
-    """Combine the twelve parsed input reports. Pure; raises ValueError on inconsistency."""
+                 anchor, difficulty, policy_sites, initial_trait, start_traits, *, snapshot_file_sha256,
+                 snapshot_canonical_sha256):
+    """Combine the thirteen parsed input reports. Pure; raises ValueError on inconsistency."""
     for key in ("source_sha256", "snapshot_sha256"):
         values = {r[key] for r in (matrix, condition_eval, dlc, leader, tristate)}
         _require(len(values) == 1, f"inputs disagree on {key}: {sorted(values)}")
@@ -236,6 +253,7 @@ def build_report(matrix, condition_eval, dlc, leader, reconciliation, mio, auton
     searched = _difficulty_search(matrix, difficulty)
     mapped = _policy_sites(matrix, policy_sites)
     ruled = _initial_trait_rule(matrix, initial_trait)
+    starts = _start_traits(matrix, start_traits, snapshot_canonical_sha256)
     instances = matrix["instances"]
     by_category = Counter(i["category"] for i in instances)
     _require(dict(by_category) == {k: v for k, v in matrix["category_counts"].items() if v},
@@ -364,6 +382,7 @@ def build_report(matrix, condition_eval, dlc, leader, reconciliation, mio, auton
             "bound_status": leader["bound_status"],
             "active_country_leader_pointer": leader["active_country_leader_pointer"],
             "matrix_instances_on_a_serialized_leader_trait": overlap,
+            "start_traits": starts,
             "premise": leader["premise"],
             "scope": leader["scope"],
         },
@@ -426,7 +445,7 @@ def render_markdown(r):
     t = r["totals"]
     s, u = t["v3_field_blocker_status"], t["unresolved_sites_tristate"]
     out = [
-        "# v0.90 blocker remainder v2 (A027, A032, A033, A034, A035, A036)", "",
+        "# v0.90 blocker remainder v2 (A027, A032, A033, A034, A035, A036, A037)", "",
         f"Classification: `{r['classification']}`. Summary of existing diagnostics: it resolves nothing and "
         f"authorizes no execution. Primary blocker `{r['primary_blocker']}` stays **{r['primary_blocker_status']}**.",
         "",
@@ -470,5 +489,10 @@ def render_markdown(r):
             f"({dlc['gated_by_matrix_category']}); {dlc['unanchored_instance_count']} sites could not be "
             f"anchored by the scan. {dlc['limit']}",
             f"- Active leader: `{lead['bound_status']}`; {lead['matrix_instances_on_a_serialized_leader_trait']} "
-            f"matrix sites sit on a serialized leader trait. {lead['premise']} {lead['scope']}", ""]
+            f"matrix sites sit on a serialized leader trait. {lead['premise']} {lead['scope']}",
+            f"- Start-date traits (A037): of {lead['start_traits']['site_count']} country_leader sites, "
+            f"{lead['start_traits']['counts']['SOURCE_PRESENT_AT_START']} SOURCE_PRESENT_AT_START, "
+            f"{lead['start_traits']['counts']['SOURCE_ABSENT_AT_START']} SOURCE_ABSENT_AT_START, "
+            f"{lead['start_traits']['counts']['UNRESOLVED']} UNRESOLVED for {lead['start_traits']['country']} at "
+            f"{lead['start_traits']['snapshot_date']}. {lead['start_traits']['limit']} The matrix rows are not rewritten.", ""]
     return "\n".join(out)
