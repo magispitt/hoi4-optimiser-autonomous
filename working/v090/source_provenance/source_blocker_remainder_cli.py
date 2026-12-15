@@ -1,4 +1,4 @@
-"""Write (or --check) the committed blocker remainder report (A027, v2 A032, A033, A034, A035, A036)."""
+"""Write (or --check) the committed blocker remainder report (A027, v2 A032, A033, A034, A035, A036, A038)."""
 import argparse
 import hashlib
 import json
@@ -23,7 +23,8 @@ INPUTS = tuple(PROV / name for name in (
                                                     PROV / "DIFFICULTY_MODIFIER_RULE.json",
                                                     PROV / "MIO_POLICY_SITES.json",
                                                     PROV / "MIO_INITIAL_TRAIT_RULE.json",
-                                                    PROV / "COUNTRY_LEADER_START_TRAITS.json")
+                                                    PROV / "COUNTRY_LEADER_START_TRAITS.json",
+                                                    PROV / "MIO_TRAIT_ACTIVATION.json")
 SNAPSHOT = PROV.parent / "preturn_modifier_state" / "V090_ENG_1940_03_08_24_PRETURN_MODIFIER_STATE.json"
 OUT_JSON = PROV / "BLOCKER_REMAINDER.json"
 OUT_MD = PROV / "BLOCKER_REMAINDER.md"

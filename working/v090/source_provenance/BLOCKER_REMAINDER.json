@@ -330,7 +330,15 @@
           "diagnostic": "mio_identity",
           "diagnostic_reason": null,
           "instance_count": 8,
-          "next_evidence": "Activation semantics for an unlocked trait (assigned design team/line), since unlocking is not use."
+          "next_evidence": "A038 found the source rule (a trait's production bonus applies when the trait is unlocked and the MIO is assigned to a production line within the equipment scope): 4 site(s) have a serialized assigned line in scope, 0 have every line outside it, 4 stay unresolved (unknown equipment scope word, an including-organisation override or no observed assignment). Needs magnitude and stacking rules, completeness of the unlocked list, and an audited promotion of the statuses.",
+          "trait_activation": {
+            "outcome_counts": {
+              "UNLOCKED_AND_ASSIGNED_LINE_IN_SCOPE": 4,
+              "UNRESOLVED": 4
+            },
+            "rule_status": "SOURCE_STATES_CONDITIONAL_RULE",
+            "site_count": 8
+          }
         }
       ],
       "unresolved_tristate": {

@@ -1,4 +1,4 @@
-# v0.90 blocker remainder v2 (A027, A032, A033, A034, A035, A036, A037)
+# v0.90 blocker remainder v2 (A027, A032, A033, A034, A035, A036, A037, A038)
 
 Classification: `NON_AUTHORITATIVE_V090_BLOCKER_REMAINDER`. Summary of existing diagnostics: it resolves nothing and authorizes no execution. Primary blocker `FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED` stays **OPEN**.
 
@@ -27,7 +27,7 @@ A033 line anchoring of the unresolved idea sites: 3 inactive and 0 active by pre
 | `common/military_industrial_organization` | 53 | 53 | `DIAGNOSTIC_STATUS_SELECTED_POLICY_SERIALIZATION_ABSENT` | 12 | A serialized or source-derivable selected-policy value per MIO; unlocked lists are not selection. |
 | `common/military_industrial_organization` | 53 | 53 | `DIAGNOSTIC_STATUS_SOURCE_SITE_MIO_STRUCTURE_UNRESOLVED` | 9 | None for identity: A035 maps the 9 sites to 3 policy lines (no traits). 0 sites have a serialized line in the named equipment scope. Needs the selected policy, and a source-defined rule or gameplay observation saying whether a production stat under equipment_bonus applies (CAPTURE_BACKLOG CAP-015). |
 | `common/military_industrial_organization` | 53 | 53 | `DIAGNOSTIC_STATUS_TOKEN_NOT_IN_UNLOCKED_TRAITS_COMPLETENESS_UNATTESTED` | 21 | Source-backed proof that the serialized unlocked-trait list is complete for each MIO. |
-| `common/military_industrial_organization` | 53 | 53 | `IDENTITY_MATCH_ACTIVATION_UNRESOLVED` | 8 | Activation semantics for an unlocked trait (assigned design team/line), since unlocking is not use. |
+| `common/military_industrial_organization` | 53 | 53 | `IDENTITY_MATCH_ACTIVATION_UNRESOLVED` | 8 | A038 found the source rule (a trait's production bonus applies when the trait is unlocked and the MIO is assigned to a production line within the equipment scope): 4 site(s) have a serialized assigned line in scope, 0 have every line outside it, 4 stay unresolved (unknown equipment scope word, an including-organisation override or no observed assignment). Needs magnitude and stacking rules, completeness of the unlocked list, and an audited promotion of the statuses. |
 | `common/modifiers` | 5 | 4 | `NO_SOURCE_DEFINED_APPLICATION_RULE` | 4 | A034 searched 5660 pinned files: the 8 references are definitions and display names only, so no further search of this source helps. Needs a gameplay observation or a source outside the pinned zip saying which container difficulty 'normal' applies and to whom (CAPTURE_BACKLOG CAP-014). |
 | `common/national_focus` | 1 | 1 | `ABSENT_FROM_SINGLE_VALUE_COMPLETED_FIELD_COMPLETENESS_NOT_ATTESTED` | 1 | A complete completed-focus history for the granting country; the single-value field cannot show absence. |
 | `common/technologies` | 11 | 0 | none by presence (applicability still unresolved) | 0 | — |

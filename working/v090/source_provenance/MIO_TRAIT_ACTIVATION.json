@@ -1,0 +1,376 @@
+{
+ "authoritative_modifier_ledger": null,
+ "classification": "NON_AUTHORITATIVE_MIO_TRAIT_ACTIVATION",
+ "documentation": {
+  "path": "common/military_industrial_organization/organizations/_documentation.md",
+  "statements": {
+   "DEFAULT_MIO_EQUIPMENT_TYPES": {
+    "lines": [
+     150
+    ],
+    "text": "By default, the bonuses in traits are applied to the equipment types at MIO level"
+   },
+   "LIMIT_TO_CONTAINED_TYPES": {
+    "lines": [
+     151
+    ],
+    "text": "But you can restrict them to equipment type contained in the ones at MIO level"
+   },
+   "ORGANIZATION_MODIFIER_IS_SEPARATE": {
+    "lines": [
+     169
+    ],
+    "text": "Defines modifiers that will apply on the Organization the trait is part of."
+   },
+   "PRODUCTION_BONUS_NEEDS_LINE": {
+    "lines": [
+     162
+    ],
+    "text": "Defines the bonus given when the trait is unlocked, and the MIO is assigned to a production line"
+   }
+  }
+ },
+ "factory_efficiency_execution_authorized": false,
+ "limits": [
+  "Source documentation only: engine behaviour is not observed.",
+  "Assignment is read from the serialized pre-turn line-to-manufacturer bindings; lines assigned later are not seen.",
+  "Completeness of the serialized unlocked-trait list is not attested; an exact token match is not use.",
+  "No magnitude, stacking or rounding is resolved and no matrix status is promoted."
+ ],
+ "outcome_counts": {
+  "UNLOCKED_AND_ASSIGNED_LINE_IN_SCOPE": 4,
+  "UNRESOLVED": 4
+ },
+ "rule_status": "SOURCE_STATES_CONDITIONAL_RULE",
+ "site_count": 8,
+ "sites": [
+  {
+   "defined_in": "generic_infantry_tank_organization",
+   "equipment_scope": [
+    "armor"
+   ],
+   "equipment_scope_source": "equipment_type",
+   "include_chain": [
+    "ENG_vauxhall_organization",
+    "generic_infantry_tank_organization"
+   ],
+   "key_container": [
+    "production_bonus"
+   ],
+   "keys": [
+    "production_efficiency_cap_factor",
+    "production_efficiency_gain_factor"
+   ],
+   "line": 523,
+   "mio_equipment_type": [
+    "armor"
+   ],
+   "mio_equipment_type_from": "generic_infantry_tank_organization",
+   "numeric_save_id": 31,
+   "organization": "ENG_vauxhall_organization",
+   "outcome": "UNRESOLVED",
+   "outcome_reason": "LINE_OR_SCOPE_TYPE_UNKNOWN",
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt",
+   "serialized_lines": [
+    {
+     "archetype": "light_tank_chassis",
+     "equipment_type": "light_tank_chassis_1",
+     "line_id": 12,
+     "result": "UNKNOWN"
+    },
+    {
+     "archetype": "medium_tank_chassis",
+     "equipment_type": "medium_tank_chassis_0",
+     "line_id": 1630,
+     "result": "UNKNOWN"
+    }
+   ],
+   "token_in_serialized_unlocked_list": true,
+   "trait_block_line": 523,
+   "trait_token": "generic_mio_trait_adaptable_chassis",
+   "trait_token_line": 524
+  },
+  {
+   "defined_in": "generic_cas_aircraft_organization",
+   "equipment_scope": [
+    "small_plane_cas_airframe",
+    "cv_small_plane_cas_airframe"
+   ],
+   "equipment_scope_source": "equipment_type",
+   "include_chain": [
+    "ENG_hawker_organization",
+    "generic_cas_aircraft_organization"
+   ],
+   "key_container": [
+    "production_bonus"
+   ],
+   "keys": [
+    "production_efficiency_gain_factor"
+   ],
+   "line": 5394,
+   "mio_equipment_type": [
+    "small_plane_cas_airframe",
+    "cv_small_plane_cas_airframe"
+   ],
+   "mio_equipment_type_from": "generic_cas_aircraft_organization",
+   "numeric_save_id": 37,
+   "organization": "ENG_hawker_organization",
+   "outcome": "UNRESOLVED",
+   "outcome_reason": "LINE_OR_SCOPE_TYPE_UNKNOWN",
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt",
+   "serialized_lines": [
+    {
+     "archetype": null,
+     "equipment_type": "small_plane_cas_airframe_1",
+     "line_id": 364,
+     "result": "UNKNOWN"
+    }
+   ],
+   "token_in_serialized_unlocked_list": true,
+   "trait_block_line": 5394,
+   "trait_token": "generic_mio_trait_selectional_construction",
+   "trait_token_line": 5395
+  },
+  {
+   "defined_in": "generic_medium_aircraft_organization",
+   "equipment_scope": [
+    "mio_cat_eq_all_medium_plane"
+   ],
+   "equipment_scope_source": "limit_to_equipment_type",
+   "include_chain": [
+    "ENG_de_havilland_organization",
+    "generic_medium_aircraft_organization"
+   ],
+   "key_container": [
+    "production_bonus"
+   ],
+   "keys": [
+    "production_efficiency_gain_factor"
+   ],
+   "line": 4778,
+   "mio_equipment_type": [
+    "mio_cat_eq_all_medium_plane",
+    "transport_plane_equipment"
+   ],
+   "mio_equipment_type_from": "generic_medium_aircraft_organization",
+   "numeric_save_id": 38,
+   "organization": "ENG_de_havilland_organization",
+   "outcome": "UNRESOLVED",
+   "outcome_reason": "LINE_OR_SCOPE_TYPE_UNKNOWN",
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt",
+   "serialized_lines": [
+    {
+     "archetype": "medium_plane_airframe",
+     "equipment_type": "medium_plane_airframe_1",
+     "line_id": 16,
+     "result": "UNKNOWN"
+    }
+   ],
+   "token_in_serialized_unlocked_list": true,
+   "trait_block_line": 4778,
+   "trait_token": "generic_mio_trait_narrow_build",
+   "trait_token_line": 4779
+  },
+  {
+   "defined_in": "generic_infantry_equipment_organization",
+   "equipment_scope": [
+    "infantry_equipment"
+   ],
+   "equipment_scope_source": "equipment_type",
+   "include_chain": [
+    "ENG_rsaf_enfield_organization",
+    "generic_infantry_equipment_organization"
+   ],
+   "key_container": [
+    "production_bonus"
+   ],
+   "keys": [
+    "production_efficiency_gain_factor"
+   ],
+   "line": 7512,
+   "mio_equipment_type": [
+    "infantry_equipment"
+   ],
+   "mio_equipment_type_from": "generic_infantry_equipment_organization",
+   "numeric_save_id": 41,
+   "organization": "ENG_rsaf_enfield_organization",
+   "outcome": "UNLOCKED_AND_ASSIGNED_LINE_IN_SCOPE",
+   "outcome_reason": "ASSIGNED_LINE_IN_SCOPE",
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt",
+   "serialized_lines": [
+    {
+     "archetype": "infantry_equipment",
+     "equipment_type": "infantry_equipment_2",
+     "line_id": 9,
+     "result": "IN_SCOPE"
+    }
+   ],
+   "token_in_serialized_unlocked_list": true,
+   "trait_block_line": 7512,
+   "trait_token": "generic_mio_trait_advanced_barrel_forging",
+   "trait_token_line": 7513
+  },
+  {
+   "defined_in": "generic_infantry_equipment_organization",
+   "equipment_scope": [
+    "infantry_equipment"
+   ],
+   "equipment_scope_source": "equipment_type",
+   "include_chain": [
+    "ENG_rsaf_enfield_organization",
+    "generic_infantry_equipment_organization"
+   ],
+   "key_container": [
+    "production_bonus"
+   ],
+   "keys": [
+    "production_efficiency_cap_factor"
+   ],
+   "line": 7527,
+   "mio_equipment_type": [
+    "infantry_equipment"
+   ],
+   "mio_equipment_type_from": "generic_infantry_equipment_organization",
+   "numeric_save_id": 41,
+   "organization": "ENG_rsaf_enfield_organization",
+   "outcome": "UNLOCKED_AND_ASSIGNED_LINE_IN_SCOPE",
+   "outcome_reason": "ASSIGNED_LINE_IN_SCOPE",
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt",
+   "serialized_lines": [
+    {
+     "archetype": "infantry_equipment",
+     "equipment_type": "infantry_equipment_2",
+     "line_id": 9,
+     "result": "IN_SCOPE"
+    }
+   ],
+   "token_in_serialized_unlocked_list": true,
+   "trait_block_line": 7527,
+   "trait_token": "generic_mio_trait_mass_rifle_production",
+   "trait_token_line": 7528
+  },
+  {
+   "defined_in": "generic_artillery_organization",
+   "equipment_scope": [
+    "artillery_equipment",
+    "anti_tank_equipment",
+    "anti_air_equipment",
+    "rocket_artillery_equipment"
+   ],
+   "equipment_scope_source": "equipment_type",
+   "include_chain": [
+    "ENG_royal_arsenal_organization",
+    "generic_artillery_organization"
+   ],
+   "key_container": [
+    "production_bonus"
+   ],
+   "keys": [
+    "production_efficiency_gain_factor"
+   ],
+   "line": 7170,
+   "mio_equipment_type": [
+    "artillery_equipment",
+    "anti_tank_equipment",
+    "anti_air_equipment",
+    "rocket_artillery_equipment"
+   ],
+   "mio_equipment_type_from": "generic_artillery_organization",
+   "numeric_save_id": 43,
+   "organization": "ENG_royal_arsenal_organization",
+   "outcome": "UNLOCKED_AND_ASSIGNED_LINE_IN_SCOPE",
+   "outcome_reason": "ASSIGNED_LINE_IN_SCOPE",
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt",
+   "serialized_lines": [
+    {
+     "archetype": "artillery_equipment",
+     "equipment_type": "artillery_equipment_2",
+     "line_id": 10,
+     "result": "IN_SCOPE"
+    },
+    {
+     "archetype": "anti_air_equipment",
+     "equipment_type": "anti_air_equipment_1",
+     "line_id": 706,
+     "result": "IN_SCOPE"
+    }
+   ],
+   "token_in_serialized_unlocked_list": true,
+   "trait_block_line": 7170,
+   "trait_token": "generic_mio_trait_advanced_barrel_forging",
+   "trait_token_line": 7171
+  },
+  {
+   "defined_in": "generic_artillery_organization",
+   "equipment_scope": [
+    "artillery_equipment",
+    "anti_tank_equipment",
+    "anti_air_equipment",
+    "rocket_artillery_equipment"
+   ],
+   "equipment_scope_source": "equipment_type",
+   "include_chain": [
+    "ENG_royal_arsenal_organization",
+    "generic_artillery_organization"
+   ],
+   "key_container": [
+    "production_bonus"
+   ],
+   "keys": [
+    "production_efficiency_cap_factor",
+    "production_efficiency_gain_factor"
+   ],
+   "line": 7202,
+   "mio_equipment_type": [
+    "artillery_equipment",
+    "anti_tank_equipment",
+    "anti_air_equipment",
+    "rocket_artillery_equipment"
+   ],
+   "mio_equipment_type_from": "generic_artillery_organization",
+   "numeric_save_id": 43,
+   "organization": "ENG_royal_arsenal_organization",
+   "outcome": "UNLOCKED_AND_ASSIGNED_LINE_IN_SCOPE",
+   "outcome_reason": "ASSIGNED_LINE_IN_SCOPE",
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt",
+   "serialized_lines": [
+    {
+     "archetype": "artillery_equipment",
+     "equipment_type": "artillery_equipment_2",
+     "line_id": 10,
+     "result": "IN_SCOPE"
+    },
+    {
+     "archetype": "anti_air_equipment",
+     "equipment_type": "anti_air_equipment_1",
+     "line_id": 706,
+     "result": "IN_SCOPE"
+    }
+   ],
+   "token_in_serialized_unlocked_list": true,
+   "trait_block_line": 7202,
+   "trait_token": "generic_mio_trait_gun_mass_production",
+   "trait_token_line": 7203
+  },
+  {
+   "changed_by": {
+    "how": "OVERRIDE_TRAIT",
+    "organization": "ENG_crewe_works_organization"
+   },
+   "keys": [
+    "production_efficiency_gain_factor"
+   ],
+   "line": 8781,
+   "numeric_save_id": 45,
+   "organization": "ENG_crewe_works_organization",
+   "outcome": "UNRESOLVED",
+   "outcome_reason": "TRAIT_CHANGED_BY_INCLUDING_ORGANIZATION",
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt",
+   "token_in_serialized_unlocked_list": true,
+   "trait_token": "generic_mio_trait_joint_stock_scheme"
+  }
+ ],
+ "snapshot_sha256": "6f043919c81deb8446463751d1ff63f07511e6db0379634336622b0110c004e9",
+ "source_applicability_proven": false,
+ "source_sha256": "f5cda349e661ab608534f15723ecc591d890873d3221a35092412c8c52cdb845"
+}

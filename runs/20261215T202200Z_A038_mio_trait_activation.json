@@ -1,0 +1,51 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-15T20:05:30Z",
+ "run_finished_at": "2026-12-15T20:22:00Z",
+ "starting_commit": "f7475c597ce74d5b94cf71cfb4c11980c4f2817f",
+ "precommit_head": "5f17a2f6f77977b6654b6218327f0960f7a17d2c",
+ "topic": "A038: source semantics of unlocked-vs-in-force MIO traits for the 8 IDENTITY_MATCH_ACTIVATION_UNRESOLVED sites (diagnostics)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "working/v090/source_provenance/source_mio_trait_activation.py",
+  "working/v090/source_provenance/test_source_mio_trait_activation.py",
+  "working/v090/source_provenance/MIO_TRAIT_ACTIVATION.json",
+  "working/v090/source_provenance/MIO_TRAIT_ACTIVATION.md",
+  "working/v090/source_provenance/source_blocker_remainder.py",
+  "working/v090/source_provenance/source_blocker_remainder_cli.py",
+  "working/v090/source_provenance/BLOCKER_REMAINDER.json",
+  "working/v090/source_provenance/BLOCKER_REMAINDER.md",
+  ".github/workflows/source-contract-v2.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261215T202200Z_A038_mio_trait_activation.json"
+ ],
+ "tests": [
+  {
+   "name": "working/v090/source_provenance (full directory)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "581 passed including 14 new A038 regressions: synthetic rule cases (in-scope assigned line, trait limit narrowing, no observed assignment stays UNRESOLVED, unknown type never proves outside, token absent from unlocked list, organization_modifier container, including-organisation override/delete, missing documentation, wrong line); committed report current; two sites' rule text re-derived by hand from the pinned file (ENG_rsaf_enfield mass_rifle_production: cap factor 0.03 under production_bonus, no limit; ENG_de_havilland narrow_build: limited to mio_cat_eq_all_medium_plane, stays UNRESOLVED); matrix rows unchanged and still UNRESOLVED."
+  },
+  {
+   "name": "source_mio_trait_activation.py --check; source_blocker_remainder_cli.py --check; tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout",
+   "details": "report and remainder current; CONTROL_PLANE_OK"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "5f17a2f6f77977b6654b6218327f0960f7a17d2c",
+  "status": "PASS",
+  "details": "HOI4 repository validation success at the V01c commit (approximation tools path-filtered, not triggered). Source-contract v2 regression applies to this commit (path filter) and is checked in END telemetry."
+ },
+ "evidence_used": [
+  "pinned archive baseline/v089/project/HOI4 basic information.zip: common/military_industrial_organization/organizations/_documentation.md and 00_generic_organization.txt",
+  "accepted pre-turn snapshot V090_ENG_1940_03_08_24_PRETURN_MODIFIER_STATE.json (unlocked_traits, line_to_manufacturer_binding, equipment registry), read only",
+  "COVERAGE_MATRIX_V2.json (read only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Cursor 209 (V0R).",
+ "notes": "WORKER run, link 2, cursor 208 -> 209. Project exact (v0.90 blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays OPEN, 117 unresolved sites unchanged). user_can_now: see per site of the 8 unlocked-trait MIO sites exactly what the pinned source says makes the trait's production bonus apply (unlocked AND MIO assigned to a production line, within the trait's limit_to_equipment_type or the MIO's equipment_type; documentation lines recorded), and which pre-turn observation shows the assignment. Result: 4 sites have a serialized assigned line in scope (ENG_rsaf_enfield x2, ENG_royal_arsenal x2); 4 stay UNRESOLVED (vauxhall, hawker and de_havilland: the equipment scope word is a category or the line chassis the archetype table cannot place, so no 'outside' is inferred; crewe_works: an including organisation changes the trait). example_command: python working/v090/source_provenance/source_mio_trait_activation.py --check. limitations: source documentation, not observed engine behaviour; completeness of the serialized unlocked list not attested; assignment read from serialized pre-turn bindings only; no magnitude, stacking or ledger; no status promoted; matrix rows, schemas, snapshot and exact owners byte-unchanged. effects_on_dependents: BLOCKER_REMAINDER next-evidence for IDENTITY_MATCH_ACTIVATION_UNRESOLVED now cites A038; no counts changed; no lab or optimizer touched. known_failures: none. owner_action: none. Flagship advisor and benchmark results unchanged."
+}
