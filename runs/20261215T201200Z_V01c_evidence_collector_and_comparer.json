@@ -1,0 +1,56 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-15T20:05:30Z",
+ "run_finished_at": "2026-12-15T20:12:00Z",
+ "starting_commit": "f7475c597ce74d5b94cf71cfb4c11980c4f2817f",
+ "precommit_head": "f7475c597ce74d5b94cf71cfb4c11980c4f2817f",
+ "topic": "V01c: evidence collector and automated prediction comparison (static, synthetic archives only)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/validation/collect_evidence.py",
+  "tools/validation/collect_evidence.ps1",
+  "tools/validation/compare.py",
+  "tools/validation/test_compare.py",
+  "docs/validation/TESTING_MOD_GUIDE.md",
+  "docs/OWNER_ACTIONS.md",
+  "PRODUCT_ROADMAP.json",
+  ".github/workflows/control-plane.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261215T201200Z_V01c_evidence_collector_and_comparer.json"
+ ],
+ "tests": [
+  {
+   "name": "tools/validation/test_compare.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "19 passed: collector keeps only 'VAL <id>' log lines and saves named with the id (not IND-001a, IND-0019, other saves or notes), is deterministic, read-only, refuses when nothing matches; comparer refuses tampered/extra archive members and a prediction that is not the registered one; classifies in-range single run SOURCE_CONSISTENT (never SUPPORTED without a pre-fixed tolerance), single out-of-range run as candidate under INSUFFICIENT_EVIDENCE, repeated out-of-range runs EMPIRICALLY_CONTRADICTED, tolerance + required repeats EMPIRICALLY_SUPPORTED, differing 'deterministic' runs INSUFFICIENT_EVIDENCE, stochastic runs by 95% t interval, other game version VERSION_INCOMPATIBLE (not compared), missing/conflicting versions, wrong span, missing equipment and single save INSUFFICIENT_EVIDENCE; save_summary adapter shape; JSON/markdown/CLI."
+  },
+  {
+   "name": "tools/validation/ (all validation tests)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "57 passed"
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout",
+   "details": "CONTROL_PLANE_OK"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "f7475c597ce74d5b94cf71cfb4c11980c4f2817f",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools both success at the starting HEAD (O02a). Exact-SHA CI of this commit is recorded by END telemetry."
+ },
+ "evidence_used": [
+  "tools/validation/experiments/IND-001.json and predictions/IND-001.prediction.json (registered V01b)",
+  "tools/validation/build_mod.py (log line format 'VAL <id> day=N')",
+  "tools/approx/save_summary.py (stockpile record shape, read from source; adapter tested on a dict of that shape only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Cursor 208 (A038). OA-003 smoke test remains optional; nothing waits on it.",
+ "notes": "WORKER run, link 1, cursor 207 -> 208. Project V01. user_can_now: after an IND-001 run, pack only the experiment's log lines and named saves into a hashed zip (collect_evidence.ps1/.py, with a -WhatIfOnly preview) and get an automatic comparison with the pre-registered prediction as JSON and markdown with one of SOURCE_CONSISTENT / EMPIRICALLY_SUPPORTED / EMPIRICALLY_CONTRADICTED / INSUFFICIENT_EVIDENCE / VERSION_INCOMPATIBLE. example_command: python tools/validation/collect_evidence.py IND-001 --log <game.log> --saves <save games dir> --out IND-001.evidence.zip --game-version 1.19.2 && python tools/validation/compare.py --spec tools/validation/experiments/IND-001.json --prediction tools/validation/predictions/IND-001.prediction.json IND-001.evidence.zip. five_levels: {static_validation: executed (19 new regressions, CI); installation: NOT executed; in_game_execution: NOT executed; evidence_collection: NOT executed on real files (synthetic only); model_validation: NOT executed}. readiness: evidence_collection = UNTESTED_IN_GAME; prediction_comparison = TESTED_ON_SYNTHETIC. limitations: the real game.log location, whether 'VAL' lines reach it and the real save header 'version' field are unverified; the real-save path (certified parser via save_summary) was not run on any real or synthetic HOI4 save, only the adapter on a dict of its documented shape, so the comparer fails closed on unreadable saves; only the equipment_stockpile_delta outcome is compared (IC, factories, efficiency are listed as not compared); the stockpile delta is net of consumption and vanilla lines; tolerance semantics (relative fraction of the central value) are a comparer convention, null in IND-001 so EMPIRICALLY_SUPPORTED is unreachable for it; SOURCE_CONSISTENT here means consistent with the registered PROVISIONAL range only; the collected save files contain the player's save header (documented). effects_on_dependents: V01d/V01e reuse the collector and comparer unchanged (comparer is IND-001/stockpile-specific and needs an outcome adapter per experiment); V0R readiness tracks can read the two new statuses; no certified artifact, lab or exact owner changed. known_failures: none. owner_action: OA-003 text extended with the collector step (docs/OWNER_ACTIONS.md); still optional. Flagship advisor and benchmark results unchanged."
+}

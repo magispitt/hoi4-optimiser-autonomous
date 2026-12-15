@@ -4,7 +4,7 @@
 1. Static validation: executed (generator, checker, 13 regressions; CI).
 2. Installation: **not executed**.
 3. Execution in HOI4: **not executed**. The effect syntax is copied from vanilla files, but nothing has been parsed by the game.
-4. Evidence collection: not executed. 5. Model validation: not executed.
+4. Evidence collection: collector and comparer statically tested on synthetic files only (V01c); **not executed** on a real game.log or save. 5. Model validation: not executed.
 
 ## What it does
 Experiment **IND-001** (ROM, 1936.1.1 → 1936.2.1, 31 days): adds one `infantry_equipment_1` production line with 7 requested
@@ -23,7 +23,12 @@ reports the version differences this is not a prediction of your executable.
    and again without `-WhatIfOnly`. It writes only to `Documents\Paradox Interactive\Hearts of Iron IV\mod`.
 3. Paradox launcher → Playsets → **new playset** (e.g. "Optimiser testing") → enable only this mod. Never use it in a normal campaign playset.
 4. Start HOI4 from Steam, new game, Romania, 1936 start. Do **not** queue construction. Let it run to about 1936.1.3 (smoke test) or to 1936.2.1 (full run); save once at the start and once at the end.
-5. Return `Documents\Paradox Interactive\Hearts of Iron IV\logs\game.log` (or the file you find containing `VAL IND-001`) and the two saves.
+5. Save the two saves with `IND-001` in their names (e.g. `IND-001_before`, `IND-001_after`), then pack the evidence:
+   `powershell -ExecutionPolicy Bypass -File .\tools\validation\collect_evidence.ps1 -ExperimentId IND-001 -GameVersion <version from the main menu> -WhatIfOnly`
+   (lists what would be packed), then again without `-WhatIfOnly`. It reads only `game.log` lines marked `VAL IND-001` and saves whose
+   name contains `IND-001`, writes one zip, changes nothing and sends nothing. Return that zip (it contains the two save files in full,
+   which include your save header, e.g. the player name; check before sharing). Comparison, run by the repository side:
+   `python tools/validation/compare.py --spec tools/validation/experiments/IND-001.json --prediction tools/validation/predictions/IND-001.prediction.json IND-001.evidence.zip`.
 6. Remove: `powershell -ExecutionPolicy Bypass -File .\tools\validation\uninstall_testing_mod.ps1`, then delete the playset.
 
 ## What a smoke test answers (FEASIBILITY.md section E)
