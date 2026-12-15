@@ -16,7 +16,9 @@ from tools.approx import tech_schedule as ts
 from tools.approx.clausewitz import open_pinned
 from tools.approx.tech_index import build_index
 
-EXAMPLES = ["ger_1936_slot_orders", "rom_1936_priority_targets"]
+GER_EQUIPMENT = [f"ger_equipment_{n}" for n in ("infantry_first", "speed_bonus", "tank_first", "third_slot")]
+EXAMPLES = ["ger_1936_slot_orders", *GER_EQUIPMENT, "rom_1936_priority_targets"]
+REPORTS = rl.HERE.parents[1] / "docs" / "research_lab_examples"
 
 
 @pytest.fixture(scope="module")
@@ -51,6 +53,34 @@ def test_examples_are_listed_and_run_from_their_files():
         for fmt in ("text", "markdown"):
             code, out = _cli(rl.main, [str(rl.EXAMPLES_DIR / f"{name}.json"), "--format", fmt])
             assert code == 0 and "PLANNING_APPROXIMATION" in out and "not exactness evidence" in out
+
+
+@pytest.mark.parametrize("name", GER_EQUIPMENT)
+def test_committed_report_is_reproduced_and_summarised_from_its_file(zf, index, name):
+    rep = rl.build_report(zf, rl.load_scenario(name), index)
+    assert rl.render_markdown(rep).strip() == (REPORTS / f"{name}.md").read_text(encoding="utf-8").strip()
+    readme = (REPORTS / "README.md").read_text(encoding="utf-8")
+    low, high = rep["snapshot_disagreement"]["value"]["last_completion_days_earlier"]
+    assert f"| `{name}` | {low} to {high} |" in readme
+    rows, cells = _rows(rep), []
+    for tid in ("infantry_weapons2", "basic_medium_tank_chassis", "basic_small_airframe"):
+        a, b = (rows[tid]["complete"][f"central_{x}"] for x in ("lower", "upper"))
+        cells.append(a if a == b else f"{a} to {b}")
+    line = next(x for x in readme.splitlines() if x.startswith(f"| `{name}` ("))
+    assert line.endswith("| " + " | ".join(cells) + " |")
+
+
+def test_snapshot_disagreement_equals_runs_with_each_residual_typed_in(zf, index):
+    """The reported range is the two observed residuals applied to the schedule, nothing fitted."""
+    base = rl.load_scenario("ger_equipment_infantry_first")
+    rep = rl.build_report(zf, base, index)
+    central = ts.date_to_day(rep["completion"]["value"]["central_lower"])
+    days = []
+    for extra in (rl.SPEC["speed_range"]["residual_min"], rl.SPEC["speed_range"]["residual_max"]):
+        other = rl.build_report(zf, {**base, "research_speed_bonuses": [{"value": extra}]}, index)
+        days.append(central - ts.date_to_day(other["completion"]["value"]["central_lower"]))
+    assert rep["snapshot_disagreement"]["value"]["last_completion_days_earlier"] == sorted(days)
+    assert 0 < days[0] < days[1]
 
 
 @pytest.mark.parametrize("targets,order", [(["advanced_machine_tools"], "listed"),

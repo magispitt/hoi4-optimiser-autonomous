@@ -135,9 +135,16 @@
   },
   "L06": {
    "laboratory": {
-    "status": "NOT_ASSESSED",
-    "evidence": [],
-    "failures": []
+    "status": "READY",
+    "evidence": [
+     "docs/research_lab_examples/README.md: example questions computed from tools/approx/research_scenarios/ger_equipment_*.json (L06b)",
+     "tools/approx/tests/test_research_lab.py (each GER example report is reproduced from its file; central dates equal the tech_path schedule CLI)",
+     "readiness means consistent evaluation of a specified schedule by the documented model, not model validation and not order search"
+    ],
+    "failures": [
+     "research speed is CONTRADICTED by the one snapshot checked (observed +0.10 to +1.27745 above model): dates can be months early or late relative to the game",
+     "advisors, design teams, MIOs, tech sharing, category tech bonuses, focus rewards and later law changes are not applied"
+    ]
    },
    "model_validation": {
     "status": "NOT_ASSESSED",

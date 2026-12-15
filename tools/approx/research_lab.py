@@ -9,6 +9,8 @@ Dates per technology:
   * central: the ``tech_schedule`` model, under both ahead-of-time penalty bounds (lower / upper);
   * early: the model speed plus the largest research-speed residual observed by ``tech_check``, lower penalty bound;
   * late: the central upper-bound date. No slower speed than the model was observed, which does not rule one out.
+``snapshot_disagreement`` (L06b) states how many days earlier than central (lower bound) each date falls when the
+smallest and the largest observed residual are added: a range of disagreement, never a fitted correction.
 The range comes from one snapshot of one country (see ``speed_range`` in the schema). Never exactness evidence.
 
 CLI:  python -m tools.approx.research_lab <schedule.json | example name> [--format json|text|markdown]
@@ -215,10 +217,15 @@ def build_report(zf, sc, index=None):
                            slot_orders=orders)
 
     band = SPEC["speed_range"]
-    central, early = run(0.0), run(band["residual_max"])
+    central, early, least = run(0.0), run(band["residual_max"]), run(band["residual_min"])
     rows_of = {k: {r["id"]: r for r in s} for k, s in (("lower", central["lower"]["rows"]),
                                                       ("upper", central["upper"]["rows"]),
-                                                      ("early", early["lower"]["rows"]))}
+                                                      ("early", early["lower"]["rows"]),
+                                                      ("least", least["lower"]["rows"]))}
+
+    def earlier(central_date, *observed):
+        return sorted(ts.date_to_day(central_date) - ts.date_to_day(d) for d in observed)
+
     done = {tid: r["end_day"] for tid, r in rows_of["lower"].items()}
     rows = []
     for r in central["lower"]["rows"]:
@@ -231,6 +238,8 @@ def build_report(zf, sc, index=None):
                      "complete": {"early": fast["complete"], "central_lower": r["complete"],
                                   "central_upper": up["complete"], "late": up["complete"]},
                      "ahead_of_time_penalty": penalty, "base_days": r["base_days"],
+                     "snapshot_days_earlier": earlier(r["complete"], rows_of["least"][tid]["complete"],
+                                                      fast["complete"]),
                      "prerequisites": _chain(techs, tid, set(granted), done)})
     finish = {"early": early["lower"]["completion_date"], "central_lower": central["lower"]["completion_date"],
               "central_upper": central["upper"]["completion_date"], "late": central["upper"]["completion_date"]}
@@ -245,6 +254,11 @@ def build_report(zf, sc, index=None):
         "speed_range": band,
         "order": "slot_orders" if orders else sc.get("order", "listed"),
         "technologies": tagged(rows, "APPROXIMATED", "tech_schedule rows; early uses the speed residual"),
+        "snapshot_disagreement": tagged(
+            {"added_speed": [band["residual_min"], band["residual_max"]],
+             "last_completion_days_earlier": earlier(finish["central_lower"], least["lower"]["completion_date"],
+                                                     finish["early"])},
+            "APPROXIMATED", "days earlier than central (penalty lower bound) with each observed speed residual added"),
         "completion": tagged(finish, "APPROXIMATED", "date the last scheduled technology completes"),
         "already_researched_at_start": held,
         "conditions_not_evaluated": [t for t in route if techs[t]["conditions_present"]["status"] == "UNRESOLVED"],
@@ -254,7 +268,8 @@ def build_report(zf, sc, index=None):
 
 
 COLUMNS = ("technology", "slot", "start (penalty lower / upper)", "early", "central (penalty lower)", "central (penalty upper)",
-           "penalty days (lower-upper)", "after")
+           "penalty days (lower-upper)",
+           "days earlier at snapshot speed (min-max)", "after")
 
 
 def _rows(rep):
@@ -265,19 +280,24 @@ def _rows(rep):
                     r["complete"]["early"],
                     r["complete"]["central_lower"], r["complete"]["central_upper"],
                     f"{math.ceil(p['lower']['extra_days'])}-{math.ceil(p['upper']['extra_days'])}",
+                    "{}-{}".format(*r["snapshot_days_earlier"]),
                     ", ".join(r["prerequisites"]) or "-"))
     return out
 
 
 def _head(rep):
     f = rep["completion"]["value"]
+    gap = rep["snapshot_disagreement"]["value"]
     return [f"{rep['tag']} research from {rep['start']}, {rep['research_slots']['value']} slots, model speed "
             f"x{rep['research_speed']['value']} (dated bonuses apply from their date)",
             f"all scheduled research done: early {f['early']}, central {f['central_lower']} to "
             f"{f['central_upper']} (penalty bounds); latest reported date = central upper (no slower speed "
             "observed; not a guaranteed bound)",
             f"early assumes +{rep['speed_range']['residual_max']} speed, the largest residual seen in one "
-            "ENG 1940.3.8 snapshot (not a confidence interval)"]
+            "ENG 1940.3.8 snapshot (not a confidence interval)",
+            "disagreement with that snapshot (observed speed +{} to +{} above the model): on this schedule the last "
+            "completion would be {} to {} days earlier than central; a range, not a correction".format(
+                *gap["added_speed"], *gap["last_completion_days_earlier"])]
 
 
 def _facts(rep):

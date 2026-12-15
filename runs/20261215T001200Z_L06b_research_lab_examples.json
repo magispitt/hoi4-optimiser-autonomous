@@ -1,0 +1,62 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-15T00:05:43Z",
+ "run_finished_at": "2026-12-15T00:12:00Z",
+ "starting_commit": "4f37b6608c0f29cb3142f137c8b5890308f880d1",
+ "precommit_head": "4f37b6608c0f29cb3142f137c8b5890308f880d1",
+ "topic": "L06b: Research Laboratory example schedules, reports, snapshot-disagreement range and L06 laboratory readiness; cursor 194 -> 195",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/approx/research_lab.py",
+  "tools/approx/README.md",
+  "tools/approx/readiness.json",
+  "tools/approx/tests/test_research_lab.py",
+  "tools/approx/research_scenarios/ger_equipment_infantry_first.json",
+  "tools/approx/research_scenarios/ger_equipment_speed_bonus.json",
+  "tools/approx/research_scenarios/ger_equipment_tank_first.json",
+  "tools/approx/research_scenarios/ger_equipment_third_slot.json",
+  "docs/research_lab_examples/README.md",
+  "docs/research_lab_examples/ger_equipment_infantry_first.md",
+  "docs/research_lab_examples/ger_equipment_speed_bonus.md",
+  "docs/research_lab_examples/ger_equipment_tank_first.md",
+  "docs/research_lab_examples/ger_equipment_third_slot.md",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261215T001200Z_L06b_research_lab_examples.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest tools/approx/tests/ test_research_lab, test_project_readiness, test_front_door, test_tech_schedule, test_tech_path, test_tech_check (148 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest tools/approx/tests/test_milestone_a.py test_plan_config.py -k 'readiness or gate' (12 passed, 34 deselected)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "4f37b6608c0f29cb3142f137c8b5890308f880d1",
+  "status": "PASS",
+  "details": "HOI4 repository validation success; approximation tools and source-contract NOT_APPLICABLE (queue-only commit)."
+ },
+ "evidence_used": [
+  "pinned game files (read-only)",
+  "tech_check research-speed residuals from the accepted pre-turn ENG snapshot (1940.3.8)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[195] (O03a).",
+ "notes": "project: L06. user can now: compare two research orders, an extra slot and a speed bonus from committed schedule files, and every research_lab report states how many days earlier than central each date (and the last completion) falls with the smallest and largest observed speed residual. example: python -m tools.approx.research_lab ger_equipment_infantry_first --format markdown (reports and README in docs/research_lab_examples/). evidence: each report is reproduced from its file by test; the disagreement range equals runs with each residual typed in as a bonus. L06 laboratory readiness recorded READY with failures listed (consistent evaluation only, not model validation). L06a regression EXAMPLES list extended with the four new files; no test weakened. limitations: research-speed model contradicted by the only snapshot (+0.10 to +1.27745, cause unresolved); advisors, design teams, MIOs, tech sharing, category bonuses, focus rewards and later law changes not applied; allow conditions and DLC gating not evaluated by research_lab. effects: L06c/L06d build on these; O07 can reuse the lab. PRODUCT_ROADMAP.json L06 gap text (no readiness record) is now out of date and left for the planner. flagship advisor and benchmark results unchanged. known failures: speed contradiction."
+}
