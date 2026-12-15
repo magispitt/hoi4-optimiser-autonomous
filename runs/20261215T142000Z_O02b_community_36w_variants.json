@@ -1,0 +1,54 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-15T14:06:19Z",
+ "run_finished_at": "2026-12-15T14:20:00Z",
+ "starting_commit": "71c54660129fd1daebe9696e6abcba1aeed2965f",
+ "precommit_head": "71c54660129fd1daebe9696e6abcba1aeed2965f",
+ "topic": "O02b: community 36-width armoured templates kept as two named readings (9 listed vs 8 width-consistent battalions), measured with division_eval",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/approx/community_templates.json",
+  "tools/approx/community_variants.py",
+  "tools/approx/tests/test_community_variants.py",
+  "tools/approx/__main__.py",
+  "tools/approx/project_readiness.py",
+  "tools/approx/README.md",
+  "evidence/external_claims/stratemgames.json",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261215T142000Z_O02b_community_36w_variants.json"
+ ],
+ "tests": [
+  {
+   "name": "tools/approx/tests/test_community_variants.py + test_land_lab_tank_designs.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "26 passed"
+  },
+  {
+   "name": "tools/approx/tests/test_front_door.py + test_project_readiness.py (+ test_examples.py)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "92 passed for front door and readiness after mapping community_variants to L01; test_examples.py passed in the earlier combined run (90 passed before the readiness fix)"
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout",
+   "details": "CONTROL_PLANE_OK"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "71c54660129fd1daebe9696e6abcba1aeed2965f",
+  "status": "PASS",
+  "details": "HOI4 repository validation success at the starting HEAD. Exact-SHA CI of this commit is recorded by END telemetry or the next receipt."
+ },
+ "evidence_used": [
+  "evidence/external_claims/stratemgames.json K02, K03",
+  "pinned 1.19.2 files via certified Land Designer (division_eval, tank designer)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Cursor 205.",
+ "notes": "WORKER run, cursor 204 -> 205. Project O02 (data/labelling). user_can_now: name either reading of the published 36-width medium tank and SP artillery templates by its own id and see, from the certified designer, that the 9-battalion listing is 38 wide (450 tank chassis / 360 SP vehicles) while the 8-battalion reading is 36 wide (400 / 320) and matches the page. Example: python -m tools.approx.community_variants --format json. Remaining limitations: author intent UNRESOLVED; assault_engineer, medium_flame_tank and light_tank_recon support companies omitted from the evaluation (source width 0, they need tank designs); technologies and tank designs are APPROXIMATED; the page is undated by game version. Effects on dependents: none; existing ids unchanged; no benchmark verdict or threshold changed; the L01e width test still passes. Known failures: none. Owner action: none. Task amendment: none. Reported levels: static/model computation only; nothing run in HOI4."
+}

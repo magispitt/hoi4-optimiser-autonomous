@@ -170,7 +170,8 @@
     "9 x 50 = 450 medium tanks, not 400",
     "8 medium + 10 motorized gives width 36 and 400 tanks"
    ],
-   "note": "The page totals imply 8 medium battalions (inference). community_templates.json community_tank_36w stores 9; it is used only as a stored Milestone B comparator and was not changed here."
+   "note": "The page totals imply 8 medium battalions (inference). O02b (2026-12-15) keeps both readings under distinct ids in tools/approx/community_templates.json: community_tank_36w (AS_LISTED_9BN, unchanged) and community_tank_36w_8bn (WIDTH_CONSISTENT_8BN). Measured with division_eval (python -m tools.approx.community_variants): the 9-battalion reading is 38 wide and needs 450 medium tank chassis; the 8-battalion reading is 36 wide and 400, matching the page's stated width and total. Which reading the author meant stays UNRESOLVED.",
+   "disposition": "TREATED_AS_TWO_NAMED_READINGS"
   },
   {
    "id": "K03",
@@ -183,7 +184,8 @@
     "common/units/sp_artillery_brigade.txt: 40 medium_tank_artillery_chassis per battalion, width 2",
     "9 gives 360 vehicles and width 38; 8 gives 320 and width 36"
    ],
-   "note": "Same as K02; community_tank_spart_36w stores 9."
+   "note": "Same as K02 (O02b): community_tank_spart_36w is AS_LISTED_9BN (38 wide, 360 SP artillery vehicles); community_tank_spart_36w_8bn is WIDTH_CONSISTENT_8BN (36 wide, 320, matching the page). Author intent stays UNRESOLVED.",
+   "disposition": "TREATED_AS_TWO_NAMED_READINGS"
   },
   {
    "id": "K04",

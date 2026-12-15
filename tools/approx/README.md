@@ -1446,6 +1446,18 @@ The routine CI tests (`test_milestone_a.py`) re-derive the committed verdicts fr
 command above (about five minutes). **Limits:** one template per side, no tactics, planning, supply, air or movement; three
 held-out seeds are a small sample; the SOV opponents are the enemy-force estimate, not its real order of battle.
 
+### Community 36-width armoured templates: two named readings (O02b, 2026-12-15)
+
+The StratemGames tank page lists 9 armoured battalions for its 36-width medium tank and medium SP artillery templates, but its
+stated width (36) and totals (400 tanks, 320 SP artillery) imply 8 (claims K02, K03 in `evidence/external_claims/stratemgames.json`).
+`community_templates.json` keeps both readings under distinct ids (`tank_variants` records source URL, retrieval date, the exact
+claim and the reading): `community_tank_36w` / `community_tank_spart_36w` (AS_LISTED_9BN, contents unchanged) and
+`community_tank_36w_8bn` / `community_tank_spart_36w_8bn` (WIDTH_CONSISTENT_8BN). A consumer names the id; `resolve_variant` refuses
+anything else. `python -m tools.approx.community_variants` measures all four with `division_eval` (certified Land Designer, GER
+1941.6.1 technologies plus the example scenario's assumptions and `tech_logistics_company`; the three support companies that need a tank
+design and have source width 0 are omitted): all four are legal; the 9-battalion readings are 38 wide (450 tank chassis / 360
+SP vehicles), the 8-battalion readings 36 wide (400 / 320), matching the page. Which reading the author meant stays UNRESOLVED.
+
 ### Community-meta baselines (M018, 2026-12-11)
 
 `community_templates.json` holds the StratemGames 2026 infantry templates (10) and tank templates (5, stored for Milestone B, not

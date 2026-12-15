@@ -22,7 +22,7 @@ MILESTONE_A_RECORDS = (("O01", "optimizer"), ("S04", "integrated_planner"))
 
 # tool -> (roadmap project id, the readiness class the tool belongs to)
 _GROUPS = {
-    ("L01", "laboratory"): "designer_bridge division_eval division_matchup land_lab manpower_check stat_modifiers "
+    ("L01", "laboratory"): "community_variants designer_bridge division_eval division_matchup land_lab manpower_check stat_modifiers "
                            "tank_designs",
     ("L01", "model_validation"): "land_stat_check",
     ("L02", "laboratory"): "air_designs air_lab air_matchup",
