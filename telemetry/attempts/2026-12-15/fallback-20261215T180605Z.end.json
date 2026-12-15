@@ -1,0 +1,21 @@
+{
+ "run_id": "fallback-20261215T180605Z",
+ "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+ "role": "WORKER",
+ "scheduled_for": "2026-12-15T18:00:00Z",
+ "started_at": "2026-12-15T18:05:59Z",
+ "finished_at": "2026-12-15T18:38:45Z",
+ "duration_seconds": 1966,
+ "ran_over_one_hour": false,
+ "next_hour_boundary": "2026-12-15T19:00:00Z",
+ "overlap_into_next_slot_seconds": 0,
+ "project_start_head": "88527e61498e0906710a2a2d8920293a3ccf8f78",
+ "project_end_head": "f7475c597ce74d5b94cf71cfb4c11980c4f2817f",
+ "project_commit_sha": "f7475c597ce74d5b94cf71cfb4c11980c4f2817f",
+ "project_commits": [
+  "f7475c597ce74d5b94cf71cfb4c11980c4f2817f"
+ ],
+ "outcome": "PROGRESS_COMMITTED",
+ "ci_state_at_finish": "starting HEAD 88527e6 PASS (repository validation, approximation tools); f7475c5 HOI4 repository validation success; HOI4 approximation tools run 49612147004 still running at finish (queued runner capacity: 25/59 jobs success, 20 in progress, 14 queued, 0 failed)",
+ "notes": "Task O02a (cursor 206 -> 207): land_tank_rank (Pareto tank designs inside a fixed armoured template vs enemy armour and anti-tank at equal IC via land_lab_batch), example, 18 regressions, README/readiness/roadmap entries. Chain stopped before V01c (cursor 207): its exact-SHA approximation-tools CI was still pending after the 25-minute limit because the shard jobs queued behind runner capacity (no job failed). V01c (collect_evidence.py/.ps1, compare.py, 19 synthetic-archive tests, CI step, receipt) was implemented and passed locally (tools/validation 57 passed, CONTROL_PLANE_OK) but NOT committed, so the cursor stays at 207 and the next run redoes it; no work was stacked on unverified CI. The next run must check f7475c5 CI first (green -> V01c; failed -> atomic repair, same cursor). capacity_stop_reason=ci_pending_after_25_minutes; substantive_stages=2; project_commits=1; ci_cycles=1. Note: the first commit trailer's Claude-Session id was typo-checked and amended before push."
+}
