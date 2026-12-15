@@ -3238,6 +3238,20 @@
       "owner_inserted": "owner directive 2026-12-15 (OWNER_DIRECTIVE_2026-12-15.md); inserted by the owner session"
     },
     {
+      "id": "R016",
+      "project": "L01",
+      "track": "approximation (L01/O01/O02/F01 robustness)",
+      "title": "Equal-budget guard: show the actual cost ratio on every matchup and keep matchups more than 10% apart out of rankings",
+      "objective": "Equal-IC sizing rounds to whole divisions, so a side can get far more equipment than its opponent: docs/land_lab_examples/tank_rank_medium_vs_armour_and_at.md reports budget ratio 0.941-2.384 with 1-vs-1 and 1-vs-2 divisions, and the per-opponent table does not show the ratio, so a design can look better because it simply had more equipment (owner-relayed external review, 2026-12-15). Fix in every tool that sizes forces by equal IC or equal manpower (land_lab, land_tank_rank, division_roles, army composition, and air_lab/naval_lab where they size by budget): (1) print the actual budget ratio (my IC / opponent IC, and manpower ratio where relevant) on every matchup row in markdown and JSON; (2) by default exclude any matchup whose ratio is outside 1 +/- 0.10 (configurable --max-budget-gap) from rankings, Pareto sets and means, listing excluded matchups with the ratio and reason instead of dropping them silently; (3) before excluding, try a better whole-division sizing: scale both sides up to the smallest division counts (within a stated cap, e.g. 24 per side) that bring the ratio inside the tolerance, reusing the exact-IC enemy scaling from M013c where it applies; (4) label the ranking output NOT VALIDATED IN GAME next to PLANNING_APPROXIMATION; (5) regenerate committed examples that use budget sizing.",
+      "constraints": [
+        "The 10% default tolerance is never widened to make an example pass; a design whose matchups are all excluded is reported as UNRANKED with the cause.",
+        "Reuse existing sizing code; no new evaluator.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects and known failures."
+      ],
+      "done_when": "Code and regenerated examples committed with approx-tools CI passing. Regressions show: every matchup row carries a budget ratio; a constructed 1-vs-2 case at ratio ~2 is excluded from the ranking and listed; the improved sizing brings a case that was at ~1.4 inside 1 +/- 0.10 with more divisions; the regenerated tank_rank_medium_vs_armour_and_at example shows all ranked matchups within tolerance (or lists the exclusions). Queue cursor advances by one.",
+      "owner_inserted": "owner request 2026-12-15 (external review relayed by the owner); inserted at the cursor by the owner session"
+    },
+    {
       "id": "L04b",
       "title": "Combined Arms Laboratory 2: provisional air-superiority input from an air_lab campaign result, with alternatives",
       "project": "L04",
