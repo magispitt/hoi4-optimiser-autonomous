@@ -23,6 +23,7 @@
   "assume_technologies": {"unit": "list of technology ids", "default": [], "description": "user assertion, added to the set at the date"},
   "groups": {"required": true, "unit": "list of division groups"},
   "modifiers": {"unit": "object", "default": {}},
+  "stat_modifiers": {"unit": "object {doctrines: [ids], mio: [ids]} or path to stat_modifiers JSON output", "description": "doctrine / MIO stat bonuses applied to this side's division stats (APPROXIMATED additive stacking); ids as stat_modifiers accepts them; a file must match the side tag and not be dated after the scenario; unknown ids fail closed; availability is not evaluated"},
   "doctrine_sources": {"unit": "list of doctrine unlock source ids", "default": [], "description": "only with tactics catalogue; list with --list-doctrine-sources"}
  },
  "group": {

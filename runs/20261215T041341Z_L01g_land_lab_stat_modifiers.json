@@ -1,0 +1,56 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-15T04:05:41Z",
+ "run_finished_at": "2026-12-15T04:13:41Z",
+ "starting_commit": "065f2a8c5c8c46e690d6eb998364112a6b04b18a",
+ "precommit_head": "065f2a8c5c8c46e690d6eb998364112a6b04b18a",
+ "topic": "L01g: doctrine and MIO stat modifiers on a land_lab side (stat_modifiers block); cursor 196 -> 197",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/approx/land_modifiers.py",
+  "tools/approx/land_lab.py",
+  "tools/approx/land_lab_schema.json",
+  "tools/approx/land_batches/doctrine_attack_and_defence.json",
+  "tools/approx/README.md",
+  "tools/approx/tests/test_land_modifiers.py",
+  "tools/approx/tests/ci_shard.py",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261215T041341Z_L01g_land_lab_stat_modifiers.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest tools/approx/tests/test_land_modifiers.py (10 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_land_lab*.py, test_front_door, test_project_readiness, test_division_roles, test_modifier_overlay, test_stat_modifiers (214 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python3 tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "065f2a8c5c8c46e690d6eb998364112a6b04b18a",
+  "status": "PASS",
+  "details": "HOI4 repository validation success; HOI4 approximation tools success; source-contract NOT_APPLICABLE."
+ },
+ "evidence_used": [
+  "pinned game files (read-only)",
+  "certified Land Designer v0.14, Designer Combat Adapter and Land Combat Simulator v2.9 through existing bridges, unmodified"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[197] (A036).",
+ "notes": "project: L01. user can now: give either land_lab side a doctrine or MIO selection (or a stat_modifiers JSON file) and see which bonuses reached its division stats, with file and line, and how the battle changes. example: python -m tools.approx.land_lab --batch doctrine_attack_and_defence. result (PLANNING_APPROXIMATION; GER vs FRA 9/1, 4 divisions each, plains, 1939.9.1, large_unit_tactics.motorization_initiative on GER): GER attacking, IC exchange 0.320 -> 0.360, still loses; GER defending, 3.123 -> 3.432. evidence: hand check soft_attack and breakthrough x(1+0.1*9/12); empty selection reproduces the plain results; unknown ids fail closed with exit 2. limitations: additive stacking and sub-unit-count share are assumptions (count share is not stat share, so infantry bonuses can be over- or under-weighted when support weapons supply much of a stat); only six combat stats are applied; organisation, width, supply, terrain and country-wide effects are not; availability, exclusivity and mastery are not evaluated; a stat_modifiers file has no what-if override. effects: O01 and F01 consumers can pass the same block; division_roles does not yet. flagship advisor and benchmark results unchanged. known failures: none new."
+}

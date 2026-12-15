@@ -7,6 +7,9 @@ checked for legality by ``division_eval`` (certified Land Designer v0.14), mappe
 Adapter and fought by the certified Land Combat Simulator v2.9, both imported unmodified; nothing here recomputes a
 combat formula. Unknown keys, unsupported inputs and illegal templates fail closed (exit 2).
 
+L01g: a side may name ``stat_modifiers`` (doctrine / MIO selection, ``land_modifiers.py``), applied to its division
+stats before the adapter under the named additive-stacking assumption (APPROXIMATED).
+
 Division stats are SOURCE_DERIVED (Land goldens unrecoverable, so EXPERIMENTAL w.r.t. golden verification); every
 battle condition, modifier and technology set is APPROXIMATED; air support, weather, supply-state effects beyond
 the out_of_supply fraction, movement and country/idea/MIO stat modifiers not typed in by the user are UNRESOLVED.
@@ -41,6 +44,7 @@ from pathlib import Path
 from tools.approx import division_eval as de
 from tools.approx import division_matchup as dm
 from tools.approx import land_cas
+from tools.approx import land_modifiers as lm
 from tools.approx.clausewitz import PINNED_ZIP, open_pinned
 from tools.approx.tech_index import CLASSIFICATION, tagged
 
@@ -60,7 +64,8 @@ NOT_SUPPORTED = {
     "cas_org_damage_per_hour": "derived from the side's cas block (planes and design or ground_attack); not typed in",
     "enemy_cas_damage_reduction": "derived from the side's cas block (planes and design or ground_attack); not typed in",
     "weather": "the certified simulator has no weather model",
-    "doctrine": "doctrine stat bonuses are not modelled; give tactic unlocks as side doctrine_sources",
+    "doctrine": "not a key of its own: select doctrine stat bonuses in the side's stat_modifiers block "
+                "(tactic unlocks go in side doctrine_sources)",
 }
 
 
@@ -503,7 +508,7 @@ def build_report(zf, scenario, base_dir=HERE, combat=None, land=None, zip_path=N
     date, start = sc["date"], sc.get("start", "1936.1.1")
     dlcs, context = tuple(sc.get("dlc", ())), sc.get("stat_context", "date")
     battle_in, engine_in = sc.get("battle", {}), sc.get("engine", {})
-    groups_by_side, side_out = {}, {}
+    groups_by_side, side_out, overlays, scopes = {}, {}, {}, None
     for side in SIDES:
         s = sc["sides"][side]
         try:
@@ -513,7 +518,12 @@ def build_report(zf, scenario, base_dir=HERE, combat=None, land=None, zip_path=N
             raise LandLabError(f"sides.{side} ({s['tag']}): {exc}") from exc
         techs = list(tr["technologies"]["value"])
         assumed = [t for t in dict.fromkeys(s.get("assume_technologies", [])) if t not in techs]
-        groups = []
+        groups, mods, overlay_rows = [], None, []
+        if "stat_modifiers" in s:
+            mods, source = lm.resolve(zf, s["stat_modifiers"], tr["tag"], date, base_dir, cache,
+                                      f"sides.{side}.stat_modifiers", LandLabError)
+            scopes = scopes or cache.get("modifier_scopes", [str(zip_path)], lambda: lm.mo.Scopes(zf))
+            overlays[side] = (source, overlay_rows)
         for i, g in enumerate(s["groups"]):
             tpl = g["template"]
             if isinstance(tpl, str):
@@ -536,6 +546,9 @@ def build_report(zf, scenario, base_dir=HERE, combat=None, land=None, zip_path=N
                                    "without one the by-date rule would field a bare chassis with no armament; give "
                                    "tank_designs")
             label = f"{side} {tr['tag']} group {i} ({dm.tpl_name(tpl)})"
+            if mods is not None and ev.get("designer_raw") is not None:
+                ev, row = lm.apply(ev, mods, scopes)
+                overlay_rows.append({"template": name, **row})
             spec, stats = dm.adapt_side(adapter, sim, ev, label)
             groups.append({"label": label, "template_name": name, "stats": stats, "spec": spec, "designs": designs,
                            "quantity": g["quantity"], "unresolved": ev["unresolved"],
@@ -651,6 +664,8 @@ def build_report(zf, scenario, base_dir=HERE, combat=None, land=None, zip_path=N
                      "unresolved": g["unresolved"],
                      **({"tank_designs": tagged(g["designs"], "SOURCE_DERIVED", TANK_NOTE)} if g["designs"] else {})}
                     for g in groups_by_side[side]])
+        if side in overlays:
+            side_out[side]["stat_modifiers"] = lm.side_section(*overlays[side])
     setup = {k: getattr(battle, k) for k in
              ("terrain", "river", "fort_level", "attack_directions", "defender_encircled", "daylight_fraction",
               "daylight_start_hour", "max_hours", "targeting")}
@@ -673,10 +688,18 @@ def build_report(zf, scenario, base_dir=HERE, combat=None, land=None, zip_path=N
         "unresolved": [tagged(u, "UNRESOLVED") for u in (
             (CAS_UNRESOLVED if cas_report else "no CAS or air support applied (no side has a cas block)"),
             "weather and season, movement and map-dependent reinforcement are not modelled",
-            "doctrine, idea, law, MIO and design-company stat bonuses are applied only if typed in as modifiers",
+            ("doctrine and MIO stat bonuses are applied only from a side's stat_modifiers selection; idea, law and "
+             "design-company bonuses only if typed in as modifiers" if overlays else
+             "doctrine, idea, law, MIO and design-company stat bonuses are applied only if typed in as modifiers"),
             "equipment capture, attrition and reliability losses are not modelled; losses are combat losses only",
-            "Land division golden corpus unrecoverable: designer stats are not golden-verified")],
+            "Land division golden corpus unrecoverable: designer stats are not golden-verified",
+            *((lm.LIMITS,) if overlays else ()))],
     }
+
+
+def modifier_lines(rep):
+    return [x for side in SIDES if "stat_modifiers" in rep["sides"][side]
+            for x in lm.lines(side, rep["sides"][side]["stat_modifiers"])]
 
 
 def cas_lines(rep):
@@ -715,6 +738,7 @@ def render_text(rep):
     for engine, sides in rep["losses"]["value"].items():
         L.append(f"  {engine} losses, replacement IC: mine {sides['mine']['replacement_ic']:.1f} / enemy "
                  f"{sides['enemy']['replacement_ic']:.1f}")
+    L += ["  " + x for x in modifier_lines(rep)]
     L += cas_lines(rep)
     L += [f"  WARNING: {w}" for w in rep["warnings"]]
     L += [f"  [UNRESOLVED] {u['value']}" for u in rep["unresolved"]]
@@ -762,6 +786,8 @@ def render_markdown(rep):
             L.append(f"| {engine} | {side} | {x['manpower']:.1f} | {x['replacement_ic']:.1f} |")
             detail += [f"| {engine} | {side} | {k} | {v['units']:.1f} | {v['replacement_ic']:.1f} |"
                        for k, v in x["equipment"].items()]
+    if modifier_lines(rep):
+        L += ["", "## Stat modifiers", ""] + ["- " + x.strip() for x in modifier_lines(rep)]
     if "cas" in rep:
         L += ["", "## Close air support", ""] + ["- " + line.strip() for line in cas_lines(rep)]
     L += detail + ["", "## Not modelled", ""] + [f"- {u['value']}" for u in rep["unresolved"]]
