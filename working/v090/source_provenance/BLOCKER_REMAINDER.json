@@ -257,8 +257,17 @@
           },
           "diagnostic": "mio_identity",
           "diagnostic_reason": null,
+          "initial_trait_rule": {
+            "outcome_counts": {
+              "REPLACED_BY_INCLUDING_ORGANIZATION_OVERRIDE": 1,
+              "SERIALIZED_LINES_OUTSIDE_EQUIPMENT_SCOPE": 1,
+              "SOURCE_CONDITIONS_MET_FOR_A_SERIALIZED_LINE": 1
+            },
+            "rule_status": "SOURCE_STATES_CONDITIONAL_RULE",
+            "site_count": 3
+          },
           "instance_count": 3,
-          "next_evidence": "Source-defined rule for when an MIO initial_trait applies (the save does not serialize it)."
+          "next_evidence": "A036 found the source rule (unlocked from the start; production bonus applies to an assigned line in scope): 1 site meets it, 1 has its line outside the scope, 1 is replaced by an override. Needs magnitude and stacking rules, and an audited promotion of the statuses."
         },
         {
           "category_reason": "DIAGNOSTIC_STATUS_SELECTED_POLICY_SERIALIZATION_ABSENT",

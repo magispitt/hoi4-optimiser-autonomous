@@ -1,0 +1,1060 @@
+{
+ "authoritative_modifier_ledger": null,
+ "classification": "NON_AUTHORITATIVE_MIO_INITIAL_TRAIT_RULE",
+ "documentation": {
+  "path": "common/military_industrial_organization/organizations/_documentation.md",
+  "statements": {
+   "EQUIPMENT_LIMIT": {
+    "lines": [
+     151
+    ],
+    "text": "# But you can restrict them to equipment type contained in the ones at MIO level"
+   },
+   "OVERRIDE_BY_PART": {
+    "lines": [
+     214,
+     225
+    ],
+    "text": "# Usual trait API - just fill parts you want to override - the rest will keep the original values"
+   },
+   "PRODUCTION_BONUS_NEEDS_LINE": {
+    "lines": [
+     162
+    ],
+    "text": "# Defines the bonus given when the trait is unlocked, and the MIO is assigned to a production line"
+   },
+   "UNLOCKED_FROM_START": {
+    "lines": [
+     91
+    ],
+    "text": "This one is unlocked from the start, and the bonuses applies directly."
+   }
+  }
+ },
+ "factory_efficiency_execution_authorized": false,
+ "limits": [
+  "Source documentation only: engine behaviour is not observed.",
+  "Line results cover serialized pre-turn lines, not lines assigned later.",
+  "No magnitude, stacking or rounding is resolved and no matrix status is promoted."
+ ],
+ "outcome_counts": {
+  "REPLACED_BY_INCLUDING_ORGANIZATION_OVERRIDE": 1,
+  "SERIALIZED_LINES_OUTSIDE_EQUIPMENT_SCOPE": 1,
+  "SOURCE_CONDITIONS_MET_FOR_A_SERIALIZED_LINE": 1
+ },
+ "reference_count": 184,
+ "reference_kind_counts": {
+  "BLOCK_DEFINITION": 87,
+  "DOCUMENTATION": 4,
+  "INTERFACE": 1,
+  "LOCALISATION": 39,
+  "NAME_LOCALISATION_KEY": 51,
+  "TOKEN_DECLARATION": 2
+ },
+ "references": [
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 127,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 128,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 364,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 365,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 651,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 652,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 959,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 960,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 1186,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 1187,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 1423,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 1424,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 1683,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "TOKEN_DECLARATION",
+   "line": 1684,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 1685,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 1971,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 1972,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 2226,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 2227,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 2595,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 2596,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 2811,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 2812,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 3106,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 3107,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 3440,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 3441,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 3744,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 4150,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 4151,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 4429,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 4430,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 4767,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 4768,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 5081,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 5082,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 5385,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 5386,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 5639,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 5640,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 5919,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 5920,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 6279,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 6280,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 6557,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 6558,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 6996,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 6997,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 7411,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 7412,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 7696,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 7697,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 8088,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 8089,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 8395,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 8396,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 8618,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 8619,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 8752,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 8753,
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 135,
+   "path": "common/military_industrial_organization/organizations/AFG_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 162,
+   "path": "common/military_industrial_organization/organizations/AUS_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 163,
+   "path": "common/military_industrial_organization/organizations/AUS_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 255,
+   "path": "common/military_industrial_organization/organizations/AUS_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 597,
+   "path": "common/military_industrial_organization/organizations/AUS_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 722,
+   "path": "common/military_industrial_organization/organizations/AUS_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 862,
+   "path": "common/military_industrial_organization/organizations/AUS_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 26,
+   "path": "common/military_industrial_organization/organizations/BEL_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 588,
+   "path": "common/military_industrial_organization/organizations/BEL_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 589,
+   "path": "common/military_industrial_organization/organizations/BEL_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 681,
+   "path": "common/military_industrial_organization/organizations/BEL_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 758,
+   "path": "common/military_industrial_organization/organizations/BEL_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 95,
+   "path": "common/military_industrial_organization/organizations/CHI_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 96,
+   "path": "common/military_industrial_organization/organizations/CHI_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 84,
+   "path": "common/military_industrial_organization/organizations/COG_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 130,
+   "path": "common/military_industrial_organization/organizations/COG_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 216,
+   "path": "common/military_industrial_organization/organizations/COG_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 2132,
+   "path": "common/military_industrial_organization/organizations/CZE_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 2133,
+   "path": "common/military_industrial_organization/organizations/CZE_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 2366,
+   "path": "common/military_industrial_organization/organizations/CZE_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 2367,
+   "path": "common/military_industrial_organization/organizations/CZE_organization.txt"
+  },
+  {
+   "kind": "TOKEN_DECLARATION",
+   "line": 2368,
+   "path": "common/military_industrial_organization/organizations/CZE_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 2756,
+   "path": "common/military_industrial_organization/organizations/CZE_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 2757,
+   "path": "common/military_industrial_organization/organizations/CZE_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 353,
+   "path": "common/military_industrial_organization/organizations/DEN_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 447,
+   "path": "common/military_industrial_organization/organizations/DEN_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 882,
+   "path": "common/military_industrial_organization/organizations/DEN_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 76,
+   "path": "common/military_industrial_organization/organizations/ENG_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 229,
+   "path": "common/military_industrial_organization/organizations/ENG_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 882,
+   "path": "common/military_industrial_organization/organizations/ENG_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 1042,
+   "path": "common/military_industrial_organization/organizations/ENG_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 1043,
+   "path": "common/military_industrial_organization/organizations/ENG_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 70,
+   "path": "common/military_industrial_organization/organizations/FRA_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 466,
+   "path": "common/military_industrial_organization/organizations/FRA_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 467,
+   "path": "common/military_industrial_organization/organizations/FRA_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 889,
+   "path": "common/military_industrial_organization/organizations/GER_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 257,
+   "path": "common/military_industrial_organization/organizations/HUN_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 322,
+   "path": "common/military_industrial_organization/organizations/HUN_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 799,
+   "path": "common/military_industrial_organization/organizations/ITA_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 1133,
+   "path": "common/military_industrial_organization/organizations/ITA_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 1276,
+   "path": "common/military_industrial_organization/organizations/ITA_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 1277,
+   "path": "common/military_industrial_organization/organizations/ITA_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 957,
+   "path": "common/military_industrial_organization/organizations/JAP_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 2385,
+   "path": "common/military_industrial_organization/organizations/JAP_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 3197,
+   "path": "common/military_industrial_organization/organizations/JAP_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 3198,
+   "path": "common/military_industrial_organization/organizations/JAP_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 29,
+   "path": "common/military_industrial_organization/organizations/NOR_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 30,
+   "path": "common/military_industrial_organization/organizations/NOR_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 71,
+   "path": "common/military_industrial_organization/organizations/NOR_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 72,
+   "path": "common/military_industrial_organization/organizations/NOR_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 266,
+   "path": "common/military_industrial_organization/organizations/NOR_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 274,
+   "path": "common/military_industrial_organization/organizations/NOR_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 351,
+   "path": "common/military_industrial_organization/organizations/NOR_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 386,
+   "path": "common/military_industrial_organization/organizations/NOR_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 103,
+   "path": "common/military_industrial_organization/organizations/NZL_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 104,
+   "path": "common/military_industrial_organization/organizations/NZL_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 75,
+   "path": "common/military_industrial_organization/organizations/POL_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 23,
+   "path": "common/military_industrial_organization/organizations/ROM_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 66,
+   "path": "common/military_industrial_organization/organizations/ROM_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 191,
+   "path": "common/military_industrial_organization/organizations/ROM_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 193,
+   "path": "common/military_industrial_organization/organizations/SWE_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 194,
+   "path": "common/military_industrial_organization/organizations/SWE_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 382,
+   "path": "common/military_industrial_organization/organizations/SWE_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 383,
+   "path": "common/military_industrial_organization/organizations/SWE_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 88,
+   "path": "common/military_industrial_organization/organizations/SWI_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 89,
+   "path": "common/military_industrial_organization/organizations/SWI_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 121,
+   "path": "common/military_industrial_organization/organizations/SWI_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 122,
+   "path": "common/military_industrial_organization/organizations/SWI_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 107,
+   "path": "common/military_industrial_organization/organizations/USA_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 357,
+   "path": "common/military_industrial_organization/organizations/USA_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 498,
+   "path": "common/military_industrial_organization/organizations/USA_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 798,
+   "path": "common/military_industrial_organization/organizations/USA_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 898,
+   "path": "common/military_industrial_organization/organizations/USA_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 1031,
+   "path": "common/military_industrial_organization/organizations/USA_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 1483,
+   "path": "common/military_industrial_organization/organizations/USA_organization.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 1670,
+   "path": "common/military_industrial_organization/organizations/USA_organization.txt"
+  },
+  {
+   "kind": "NAME_LOCALISATION_KEY",
+   "line": 1671,
+   "path": "common/military_industrial_organization/organizations/USA_organization.txt"
+  },
+  {
+   "kind": "DOCUMENTATION",
+   "line": 92,
+   "path": "common/military_industrial_organization/organizations/_documentation.md"
+  },
+  {
+   "kind": "DOCUMENTATION",
+   "line": 95,
+   "path": "common/military_industrial_organization/organizations/_documentation.md"
+  },
+  {
+   "kind": "DOCUMENTATION",
+   "line": 211,
+   "path": "common/military_industrial_organization/organizations/_documentation.md"
+  },
+  {
+   "kind": "DOCUMENTATION",
+   "line": 215,
+   "path": "common/military_industrial_organization/organizations/_documentation.md"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 23,
+   "path": "common/military_industrial_organization/organizations/mio.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 228,
+   "path": "common/military_industrial_organization/organizations/mio.txt"
+  },
+  {
+   "kind": "BLOCK_DEFINITION",
+   "line": 254,
+   "path": "common/military_industrial_organization/organizations/mio.txt"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 274,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 275,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 771,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 1442,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 1443,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 1539,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 1568,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 1639,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 1891,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 1908,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 1954,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 1972,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 1994,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 2013,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 2033,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 2053,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 2072,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 2100,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 2121,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 2140,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 2160,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 2180,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 2203,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 2253,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 2273,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 2296,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 2317,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 2337,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 2358,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 2378,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 2401,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 2421,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 2452,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 2471,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 2490,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 2511,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 2529,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 2548,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "LOCALISATION",
+   "line": 2560,
+   "path": "english localization/military_industrial_organization_l_english.yml"
+  },
+  {
+   "kind": "INTERFACE",
+   "line": 248,
+   "path": "interface/military_industrial_organization/industrial_organization_list.gui"
+  }
+ ],
+ "rule_status": "SOURCE_STATES_CONDITIONAL_RULE",
+ "site_count": 3,
+ "sites": [
+  {
+   "equipment_scope": [
+    "infantry_equipment"
+   ],
+   "equipment_scope_source": "equipment_type",
+   "include_chain": [
+    "ENG_rsaf_enfield_organization",
+    "generic_infantry_equipment_organization"
+   ],
+   "keys": [
+    "production_efficiency_cap_factor"
+   ],
+   "line": 7411,
+   "mio_instance_in_snapshot": true,
+   "numeric_save_id": 41,
+   "organization": "ENG_rsaf_enfield_organization",
+   "outcome": "SOURCE_CONDITIONS_MET_FOR_A_SERIALIZED_LINE",
+   "outcome_reason": "ASSIGNED_LINE_IN_SCOPE",
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt",
+   "serialized_lines": [
+    {
+     "archetype": "infantry_equipment",
+     "equipment_type": "infantry_equipment_2",
+     "line_id": 9,
+     "result": "IN_SCOPE"
+    }
+   ]
+  },
+  {
+   "include_chain": [
+    "ENG_crewe_works_organization",
+    "generic_train_organization"
+   ],
+   "keys": [
+    "production_efficiency_cap_factor"
+   ],
+   "line": 8752,
+   "mio_instance_in_snapshot": true,
+   "numeric_save_id": 45,
+   "organization": "ENG_crewe_works_organization",
+   "outcome": "REPLACED_BY_INCLUDING_ORGANIZATION_OVERRIDE",
+   "outcome_reason": "OVERRIDE_BY_PART",
+   "path": "common/military_industrial_organization/organizations/00_generic_organization.txt",
+   "replaced_by": {
+    "line": 1042,
+    "organization": "ENG_crewe_works_organization",
+    "path": "common/military_industrial_organization/organizations/ENG_organization.txt"
+   }
+  },
+  {
+   "equipment_scope": [
+    "train_equipment"
+   ],
+   "equipment_scope_source": "limit_to_equipment_type",
+   "include_chain": [
+    "ENG_crewe_works_organization",
+    "generic_train_organization"
+   ],
+   "keys": [
+    "production_efficiency_cap_factor"
+   ],
+   "line": 1042,
+   "mio_instance_in_snapshot": true,
+   "numeric_save_id": 45,
+   "organization": "ENG_crewe_works_organization",
+   "outcome": "SERIALIZED_LINES_OUTSIDE_EQUIPMENT_SCOPE",
+   "outcome_reason": "EVERY_ASSIGNED_LINE_OUTSIDE_SCOPE",
+   "path": "common/military_industrial_organization/organizations/ENG_organization.txt",
+   "serialized_lines": [
+    {
+     "archetype": "support_equipment",
+     "equipment_type": "support_equipment_1",
+     "line_id": 11,
+     "result": "OUT_OF_SCOPE"
+    }
+   ]
+  }
+ ],
+ "snapshot_sha256": "6f043919c81deb8446463751d1ff63f07511e6db0379634336622b0110c004e9",
+ "source_applicability_proven": false,
+ "source_sha256": "f5cda349e661ab608534f15723ecc591d890873d3221a35092412c8c52cdb845"
+}

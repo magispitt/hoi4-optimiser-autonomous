@@ -1,0 +1,58 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-15T06:05:47Z",
+ "run_finished_at": "2026-12-15T06:09:15Z",
+ "starting_commit": "47e0cdae52671a3f95b3ac1d82da564a6048eb5c",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  ".github/workflows/source-contract-v2.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "working/v090/source_provenance/BLOCKER_REMAINDER.json",
+  "working/v090/source_provenance/BLOCKER_REMAINDER.md",
+  "working/v090/source_provenance/source_blocker_remainder.py",
+  "working/v090/source_provenance/source_blocker_remainder_cli.py",
+  "working/v090/source_provenance/MIO_INITIAL_TRAIT_RULE.json",
+  "working/v090/source_provenance/MIO_INITIAL_TRAIT_RULE.md",
+  "working/v090/source_provenance/source_mio_initial_trait.py",
+  "working/v090/source_provenance/test_source_mio_initial_trait.py",
+  "runs/20261215T060915Z_A036_mio_initial_trait_rule.json"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "precommit_head": "47e0cdae52671a3f95b3ac1d82da564a6048eb5c",
+ "topic": "A036: source rule for when a MIO initial_trait applies (diagnostics); cursor 197 -> 198",
+ "tests": [
+  {
+   "name": "pytest -q working/v090/source_provenance (550 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "source_mio_initial_trait.py --check; source_blocker_remainder_cli.py --check; brace-anchor, difficulty-rule and policy-site --check",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python3 tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "remaining control-plane workflow steps",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "47e0cdae52671a3f95b3ac1d82da564a6048eb5c",
+  "status": "PASS",
+  "details": "HOI4 repository validation success; HOI4 approximation tools success; source-contract NOT_APPLICABLE."
+ },
+ "evidence_used": [
+  "pinned game files (read-only, hash-verified)",
+  "accepted ENG pre-turn snapshot (read-only)"
+ ],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[198] (S01a).",
+ "notes": "project: exact (infrastructure/diagnostic; dependency: v0.90 blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED, which stays OPEN). user can now: see the source-stated rule for a MIO initial trait with file and line, and which of the 3 ENG sites meet it. example: python working/v090/source_provenance/source_mio_initial_trait.py --check; read MIO_INITIAL_TRAIT_RULE.md. result: conditional rule (unlocked from the start; production bonus on an assigned line, within equipment scope; override replaces the included part). RSAF Enfield meets it (line 9 infantry equipment); Crewe Works' own trait is limited to train equipment while its line 11 makes support equipment; the generic Crewe site is replaced by that override. limitations: source documentation only, engine behaviour not observed; magnitude and stacking unresolved; matrix statuses and unresolved count (117) unchanged. effects: a later audited step could reclassify the 3 sites; the matrix counts the replaced generic site as a separate contributor. flagship advisor and benchmark results unchanged. known failures: none."
+}

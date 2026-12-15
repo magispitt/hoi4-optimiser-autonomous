@@ -12,7 +12,7 @@ contributor domain and by v3 root field, with the next evidence each needs:
 * MIO efficiency bound (A028), autonomy-rule bound (A029), original_tag and
   country-variable reach (A030),
 * tri-state evaluation of UNRESOLVED instances (A031),
-* idea line anchoring (A033), the difficulty-modifier rule search (A034) and the MIO policy site mapping (A035).
+* idea line anchoring (A033), the difficulty-modifier rule search (A034), the MIO policy site mapping (A035) and the MIO initial_trait rule (A036).
 
 Each v3 field gets a blocker status: ``BOUNDED_NO_EFFECT`` only where a bound
 says so (with its scope and limit), else ``UNRESOLVED``. No field is ever
@@ -156,6 +156,19 @@ def _policy_sites(matrix, sites):
             "line_scope_counts": sites["line_scope_counts"]}
 
 
+def _initial_trait_rule(matrix, rule):
+    """A036 initial_trait rule, checked against the matrix instances it describes. Resolves nothing."""
+    _require(rule["source_sha256"] == matrix["source_sha256"]
+             and rule["snapshot_sha256"] == matrix["snapshot_sha256"],
+             "MIO initial_trait rule is for a different source or snapshot")
+    targets = sorted((i["numeric_save_id"], i["path"], i["opening_lines"][0]) for i in matrix["instances"]
+                     if i["category_reason"] == "DIAGNOSTIC_STATUS_INITIAL_TRAIT_SERIALIZATION_ABSENT")
+    _require(sorted((s["numeric_save_id"], s["path"], s["line"]) for s in rule["sites"]) == targets,
+             "MIO initial_trait rule does not cover exactly the unresolved initial_trait instances")
+    return {"rule_status": rule["rule_status"], "site_count": rule["site_count"],
+            "outcome_counts": rule["outcome_counts"]}
+
+
 def _unresolved_reaching(reach, kind):
     return sum(1 for row in reach["instances"] if row["category"] == UNRESOLVED
                and any(ref["gating"] and ref["kind"] == kind for ref in row["references"]))
@@ -209,7 +222,7 @@ def _field_statuses(dlc, leader, mio, autonomy, reach, tristate):
 
 
 def build_report(matrix, condition_eval, dlc, leader, reconciliation, mio, autonomy, reach, tristate,
-                 anchor, difficulty, policy_sites, *, snapshot_file_sha256, snapshot_canonical_sha256):
+                 anchor, difficulty, policy_sites, initial_trait, *, snapshot_file_sha256, snapshot_canonical_sha256):
     """Combine the twelve parsed input reports. Pure; raises ValueError on inconsistency."""
     for key in ("source_sha256", "snapshot_sha256"):
         values = {r[key] for r in (matrix, condition_eval, dlc, leader, tristate)}
@@ -222,6 +235,7 @@ def build_report(matrix, condition_eval, dlc, leader, reconciliation, mio, auton
     anchored = _anchored_ideas(matrix, anchor)
     searched = _difficulty_search(matrix, difficulty)
     mapped = _policy_sites(matrix, policy_sites)
+    ruled = _initial_trait_rule(matrix, initial_trait)
     instances = matrix["instances"]
     by_category = Counter(i["category"] for i in instances)
     _require(dict(by_category) == {k: v for k, v in matrix["category_counts"].items() if v},
@@ -277,6 +291,20 @@ def build_report(matrix, condition_eval, dlc, leader, reconciliation, mio, auton
                         "equipment scope. Needs the selected policy, and a source-defined rule or gameplay "
                         "observation saying whether a production stat under equipment_bonus applies "
                         "(CAPTURE_BACKLOG CAP-015).")
+        if domain == "common/military_industrial_organization":
+            for reason in reasons:
+                if reason["category_reason"] != "DIAGNOSTIC_STATUS_INITIAL_TRAIT_SERIALIZATION_ABSENT":
+                    continue
+                reason["initial_trait_rule"] = ruled
+                if ruled["rule_status"] == "SOURCE_STATES_CONDITIONAL_RULE":
+                    outcomes = ruled["outcome_counts"]
+                    reason["next_evidence"] = (
+                        "A036 found the source rule (unlocked from the start; production bonus applies to an "
+                        "assigned line in scope): "
+                        f"{outcomes.get('SOURCE_CONDITIONS_MET_FOR_A_SERIALIZED_LINE', 0)} site meets it, "
+                        f"{outcomes.get('SERIALIZED_LINES_OUTSIDE_EQUIPMENT_SCOPE', 0)} has its line outside the "
+                        f"scope, {outcomes.get('REPLACED_BY_INCLUDING_ORGANIZATION_OVERRIDE', 0)} is replaced by an "
+                        "override. Needs magnitude and stacking rules, and an audited promotion of the statuses.")
         if domain == "common/ideas":
             counts_by = anchored["instance_status_counts"]
             for reason in reasons:
@@ -398,7 +426,7 @@ def render_markdown(r):
     t = r["totals"]
     s, u = t["v3_field_blocker_status"], t["unresolved_sites_tristate"]
     out = [
-        "# v0.90 blocker remainder v2 (A027, A032, A033, A034, A035)", "",
+        "# v0.90 blocker remainder v2 (A027, A032, A033, A034, A035, A036)", "",
         f"Classification: `{r['classification']}`. Summary of existing diagnostics: it resolves nothing and "
         f"authorizes no execution. Primary blocker `{r['primary_blocker']}` stays **{r['primary_blocker_status']}**.",
         "",
