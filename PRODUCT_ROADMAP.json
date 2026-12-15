@@ -2,7 +2,7 @@
   "schema": "product_roadmap.v1",
   "authority": "OWNER_DIRECTIVE_2026-12-11.md",
   "maintained_by": "planner (AUTOMATION_PROVIDER.md 'Owner directive 2026-12-11')",
-  "edition": "2026-12-11 owner session, audit against autonomous-dev f8ac9c53",
+  "edition": "2026-12-11 owner session, audit against autonomous-dev f8ac9c53; 2026-12-15 owner session added V01/V02",
   "status_labels": [
     "NOT_STARTED",
     "INFRASTRUCTURE_AVAILABLE",
@@ -22,7 +22,8 @@
     "O01",
     "O02/O03/O04",
     "F01",
-    "S04"
+    "S04",
+    "V01 and V02 (cross-cutting, 2026-12-15) interleaved with laboratory work"
   ],
   "parallel": [
     "S01 and game-data infrastructure where they support the deliverables",
@@ -774,6 +775,100 @@
       "initial_deliverable": "",
       "readiness_criteria": "",
       "next_work": []
+    },
+    {
+      "id": "V01",
+      "name": "Empirical Validation Harness",
+      "tier": "cross-cutting",
+      "question": "Does the real HOI4 executable behave as our laboratories predict, measured with minimal owner effort?",
+      "dependencies": [
+        "L01",
+        "L02",
+        "L03",
+        "L04",
+        "L05",
+        "L06"
+      ],
+      "reuse": [
+        "laboratory scenario schemas (land_lab, air_lab, naval_lab, industry_lab, research_lab)",
+        "tools/approx/save_summary.py",
+        "workspace/campaign binary_save_import.py (melted saves)",
+        "working/v090/save_state_evidence extractors",
+        "CAPTURE_BACKLOG.json and docs/EVIDENCE_PACKAGE.md (E001)",
+        "frozen 1.19.2 evidence (V090_EXISTING_EVIDENCE_FREEZE_1.19.2.json)",
+        "cas_check.py (CAS x2.5 alternatives)"
+      ],
+      "status": "NOT_STARTED",
+      "coverage": "Evidence backlog and package exist; no testing mod, experiment specification, pre-registered predictions or automated comparison.",
+      "validation": "none",
+      "gaps": [
+        "Feasibility of setup (units, equipment, techs, war, positioning) and observation (log effect, on_actions, variables, saves, console) must be verified against game documentation, then in game by the owner.",
+        "Experiment specification shared with the lab scenarios.",
+        "Pre-registered, hashed predictions.",
+        "Evidence collector and automated comparison with statistical treatment.",
+        "Calibration and validation datasets kept separate."
+      ],
+      "initial_deliverable": "Minimal testing mod + Windows install/uninstall script + one industrial, one land and (if feasible) one CAS experiment, each generated from one specification with pre-registered predictions, an evidence collector, an automated comparison report and an owner guide.",
+      "readiness_criteria": {
+        "tracks": [
+          "mod_generation",
+          "installation",
+          "in_game_execution",
+          "setup_reproducibility",
+          "evidence_collection",
+          "prediction_comparison",
+          "model_validation"
+        ],
+        "note": "Each track has its own status. Static checks only establish mod_generation; installation and in_game_execution need an owner-run smoke test; a successful run is not model validation."
+      },
+      "next_work": [
+        "V01a feasibility + experiment spec + catalogue",
+        "V01b mod generator + IND-001",
+        "V01c evidence collector + comparison",
+        "V01d LAND-001",
+        "V01e CAS-001 + owner guide"
+      ],
+      "environment": "Scheduled cloud sessions have no HOI4 executable, Steam account, graphical environment, owner computer or newest game files. They can generate and statically check mod files, scripts, experiment specs and predictions, parse supplied evidence, and compare. In-game execution and evidence collection happen only when the owner voluntarily runs them."
+    },
+    {
+      "id": "V02",
+      "name": "Game Version Migration Engine",
+      "tier": "cross-cutting",
+      "question": "Which game version are this data, scenario, prediction and evidence from, what changed in a new HOI4 version, and which tools and tests does it affect?",
+      "dependencies": [],
+      "reuse": [
+        "baseline/v089/project/HOI4 basic information.zip (pinned 1.19.2 game files) and its readers",
+        "workspace/shared hoi4_shared_context compiler.py",
+        "working/v090/source_universe extraction hashes and verifiers",
+        "bootstrap/original_seed_control manifests"
+      ],
+      "status": "INFRASTRUCTURE_AVAILABLE",
+      "coverage": "Everything is pinned to 1.19.2; no version registry, importer, diff or impact analysis.",
+      "validation": "none",
+      "gaps": [
+        "Windows import utility (version detection, checksums, hashes, DLC list, minimal export).",
+        "Version registry with mismatch guards; multiple versions side by side.",
+        "Diff (numeric, structural, ids, scripted behaviour) and impact map to tools and tests.",
+        "Old-save rollback procedure documentation.",
+        "Storage of newer exports: proprietary files must not be published; location is an owner decision (the repository is public)."
+      ],
+      "initial_deliverable": "Import utility + manifests; registry with 1.19.2 preserved; diff and impact report (tested on synthetic changes until a newer export exists).",
+      "readiness_criteria": {
+        "tracks": [
+          "version_detection",
+          "data_migration",
+          "validation_impact_analysis"
+        ],
+        "note": "A new export alone is not support for a new version."
+      },
+      "next_work": [
+        "V02a import utility",
+        "V02b registry + mismatch guards",
+        "V02c diff + impact",
+        "V02d rollback/old-save doc"
+      ],
+      "environment": "Scheduled cloud sessions have no HOI4 executable, Steam account, graphical environment, owner computer or newest game files. They can generate and statically check mod files, scripts, experiment specs and predictions, parse supplied evidence, and compare. In-game execution and evidence collection happen only when the owner voluntarily runs them.",
+      "latest_known_version": "1.20.2 (patch notes dated 2026-12-10, secondary source patched.gg; 1.20.1 checksum 724a reported 2026-11-26). The importer reads the actual installed version."
     }
   ]
 }

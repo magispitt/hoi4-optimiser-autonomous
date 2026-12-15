@@ -17,6 +17,21 @@ The corrected master seed is imported and materialized on `autonomous-dev`. Inde
 8. Assemble a v0.90 release candidate only after focused and predecessor barriers pass.
 9. Stop at READY_FOR_INDEPENDENT_AUDIT.
 
+## Empirical validation and version compatibility (owner directive 2026-12-15)
+
+Source: `OWNER_DIRECTIVE_2026-12-15.md` (verbatim). Supplements the 2026-12-07 and 2026-12-11 directives; modular laboratory and optimizer development continues.
+
+- **V01 Empirical Validation Harness** and **V02 Game Version Migration Engine** are cross-cutting foundational projects in `PRODUCT_ROADMAP.json`, interleaved with laboratory work, never a blocking dependency for it.
+- **Goal:** the most reliable empirical evidence per minute of owner effort. Prefer deterministic mechanics tests (one modifier, one production tick) over whole wars; bundle several observations per game launch.
+- **Experimental integrity:** the testing mod sets up initial conditions and manipulates declared variables only; it never changes the mechanics being measured. Every intervention is documented with its possible influence.
+- **One specification:** a versioned experiment spec drives both the laboratory prediction and the in-game setup (reusing the lab scenario schemas); no second hand-written scenario.
+- **Predictions first:** predictions and assumptions are generated, hashed and committed before observations arrive; calibration data and validation data are kept separate.
+- **Statistics:** stochastic outcomes are compared as distributions with uncertainty; one battle validates nothing.
+- **Version awareness:** every export, scenario, prediction, observation and result records game version (and where possible checksum, DLC, mods, simulator version, commit, data-manifest id). Versions coexist; 1.19.2 certified artifacts and evidence are preserved; incompatible inputs are not silently combined; mismatches are disclosed prominently. Unchanged files do not prove unchanged executable behaviour.
+- **First priorities:** production/construction discrepancies; basic land combat; the CAS 40% hit factor (both interpretations kept until evidence decides); fighter combat; naval sinking/disengagement; research timing.
+- **Never without explicit owner authorization:** publishing the mod or uploading it to Steam Workshop; distributing game files, executables or assets; modifying the base game install or existing saves; installing software, touching the Steam account, or running unattended local automation. Original evidence saves are never modified.
+- **Readiness tracks:** mod generation, installation, in-game execution, setup reproducibility, evidence collection, prediction comparison, model validation, version detection, data migration, validation impact analysis — each separate; none implies the next.
+
 ## Modular product development (owner directive 2026-12-11) — governs approximation-track ordering
 
 Source: `OWNER_DIRECTIVE_2026-12-11.md` (verbatim); project registry: `PRODUCT_ROADMAP.json`. It supersedes conflicting ordering in "Milestone-based development" (2026-12-07), in particular the rule that the current infantry milestone comes before other useful capabilities. Everything else in the December 7 section stays in force: combat-based evaluation, fieldable forces, the three test classes, never weakening acceptance tests, the non-blocking evidence policy, and the exactness, certification and audit protections.

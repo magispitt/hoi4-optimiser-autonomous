@@ -2932,7 +2932,14 @@
     },
     {
       "id": "L05a",
-      "amended": {"original": {"objective_clause": "the lab runs each through construction_plan and production_plan unmodified"}, "reason": "production_plan could not receive a consumer-goods fraction, one of the required policy inputs; an optional consumer_fraction argument (default None, behaviour unchanged) is passed through to construction_plan. No combat or acceptance test changed.", "date": "2026-12-14", "by": "worker session_015GHZVwxBM81q2h1BANfrtQ"},
+      "amended": {
+        "original": {
+          "objective_clause": "the lab runs each through construction_plan and production_plan unmodified"
+        },
+        "reason": "production_plan could not receive a consumer-goods fraction, one of the required policy inputs; an optional consumer_fraction argument (default None, behaviour unchanged) is passed through to construction_plan. No combat or acceptance test changed.",
+        "date": "2026-12-14",
+        "by": "worker session_015GHZVwxBM81q2h1BANfrtQ"
+      },
       "title": "Industrial Laboratory 1: industry_lab policy files and side-by-side policy comparison with ranges",
       "project": "L05",
       "track": "approximation (L05)",
@@ -3059,6 +3066,20 @@
       "planner_inserted": "planner top-up 2026-12-13 (session_015GHZW1n3WZEAy3vrqeTdeN); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §5 Land Combat Laboratory, §6 common interface, §7 evaluate before optimizing; PRODUCT_ROADMAP.json"
     },
     {
+      "id": "V01a",
+      "project": "V01",
+      "track": "validation/versioning (V01)",
+      "title": "Validation harness 1: scripting feasibility study, experiment specification v1 and catalogue",
+      "objective": "Audit what HOI4 scripting can do for controlled experiments, using the pinned 1.19.2 files (common/*/_documentation.md, existing effect/trigger/on_action usage across the script tree) and existing save tooling: setting up initial conditions (create_unit / load_oob-style division creation, add_equipment_to_stockpile, equipment variants, set_technology, add_ideas/dynamic modifiers for controlled variables, declare war, game rules, start date/bookmark), observation (log effect to game.log, variables and game-value triggers, on_actions such as daily/weekly hooks, autosaves and plaintext/melted saves via binary_save_import, console commands and debug launch options), and what cannot be scripted (unit positioning, battle start). For each mechanism record VERIFIED_IN_FILES (with file:line examples) or NEEDS_IN_GAME_CHECK, and its possible influence on measured mechanics. Write docs/validation/FEASIBILITY.md. Define experiment specification v1 (tools/validation/experiment_schema.json): id, game version, DLC, mods, countries, date, technologies, designs and quantities, compositions, modifiers/conditions, independent/controlled variables, measured outcomes, repetitions, limitations, owner effort, the referenced lab scenario (by schema reuse, not a copy), setup method and observation method. Create tools/validation/catalogue.json with the directive's families (LAND-001..010, AIR-001..008, CAS-001..006, NAVAL-001..009, IND-001..008, RES-001..004), each mapped to projects, CAPTURE_BACKLOG entries and the six priority questions, ranked by information gain per owner minute, with feasibility from the study.",
+      "constraints": [
+        "Report the five levels separately (static validation, installation, in-game execution, evidence collection, model validation) and never claim one that was not executed; scheduled sessions cannot launch HOI4.",
+        "No public release, Workshop upload, or distribution of game files/assets; no change to the base game or saves; owner scripts are opt-in, transparent and documented.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects, known failures and any owner action needed (also listed in docs/OWNER_ACTIONS.md)."
+      ],
+      "done_when": "Feasibility doc, schema, catalogue and a schema validation test committed with CI passing; every catalogue entry has project mapping, feasibility verdict and owner-effort estimate. Queue cursor advances by one.",
+      "owner_inserted": "owner directive 2026-12-15 (OWNER_DIRECTIVE_2026-12-15.md); inserted by the owner session"
+    },
+    {
       "id": "L04a",
       "title": "Combined Arms Laboratory 1: equal-IC investment comparison of extra divisions vs a CAS wing vs divisional anti-air",
       "project": "L04",
@@ -3078,6 +3099,21 @@
       "planner_inserted": "planner top-up 2026-12-13 (session_015GHZW1n3WZEAy3vrqeTdeN); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §5 Land Combat Laboratory, §6 common interface, §7 evaluate before optimizing; PRODUCT_ROADMAP.json"
     },
     {
+      "id": "V02a",
+      "project": "V02",
+      "track": "validation/versioning (V02)",
+      "title": "Version migration 1: Windows game-data import utility with version detection and manifests",
+      "objective": "Write tools/gamedata/import_hoi4.py (Python 3 stdlib only) plus a PowerShell wrapper and docs/gamedata/IMPORT_GUIDE.md for Windows. Given an install path (default Steam location detection, overridable), it: detects the game version and checksum (launcher-settings.json and other files present in an install; record which source gave the value), lists DLC folders present, selects only the directories the project reads (derive the list from what the tools read in the pinned 1.19.2 zip, plus documentation/*.md), hashes every selected file, reports missing or unexpected files against the 1.19.2 manifest, and writes a minimal versioned export (zip) plus a JSON manifest (version, checksum, DLC, file list with sizes and SHA-256, tool version, timestamp). It reads only; never modifies the install; uploads nothing. Generate and commit the 1.19.2 manifest from the existing pinned zip (manifest only, no new game files).",
+      "constraints": [
+        "Report the five levels separately (static validation, installation, in-game execution, evidence collection, model validation) and never claim one that was not executed; scheduled sessions cannot launch HOI4.",
+        "No public release, Workshop upload, or distribution of game files/assets; no change to the base game or saves; owner scripts are opt-in, transparent and documented.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects, known failures and any owner action needed (also listed in docs/OWNER_ACTIONS.md).",
+        "Exported game files are not committed to this public repository; only manifests and hashes (owner decision OA-001 pending)."
+      ],
+      "done_when": "Utility, wrapper, guide and tests (against a synthetic fake install directory) committed with CI passing; the 1.19.2 manifest committed; OA-002 in docs/OWNER_ACTIONS.md updated to READY with the exact command. Queue cursor advances by one.",
+      "owner_inserted": "owner directive 2026-12-15 (OWNER_DIRECTIVE_2026-12-15.md); inserted by the owner session"
+    },
+    {
       "id": "A037",
       "track": "EXACTNESS",
       "title": "Country leader traits: source-derive the start-date leader/adviser trait set from history and characters files for the 49 country_leader sites (diagnostics)",
@@ -3091,6 +3127,20 @@
       "done_when": "Diagnostic committed; regressions re-derive two classifications by hand from the pinned files and show a conditionally recruited character stays UNRESOLVED; BLOCKER_REMAINDER regenerated with counts equal to its inputs; exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
       "planner_inserted": "planner top-up 2026-12-13 (session_015GHZW1n3WZEAy3vrqeTdeN); exactness share (OWNER_DIRECTIVE_2026-12-07.md §13, OWNER_DIRECTIVE_2026-12-11.md §4); next evidence named in working/v090/source_provenance/BLOCKER_REMAINDER.md (A027)",
       "project": "exact"
+    },
+    {
+      "id": "V01b",
+      "project": "V01",
+      "track": "validation/versioning (V01)",
+      "title": "Validation harness 2: testing-mod generator, Windows install/uninstall and the IND-001 experiment",
+      "objective": "Write tools/validation/build_mod.py that generates a HOI4 mod folder and .mod descriptor (name, version, supported_version, path) from experiment specs, plus install_testing_mod.ps1 / uninstall_testing_mod.ps1 that copy it into Documents/Paradox Interactive/Hearts of Iron IV/mod only (no game-folder changes, no save changes) and explain creating a separate launcher playset. First experiment IND-001 (military factory output over a short fixed span, deterministic, observed by script log and/or before-after saves): spec, generated mod content (each intervention documented with its possible influence), the pre-registered industry_lab/production prediction (committed with hash, commit and game version before any observation), and a static checker (brace balance, known effect/trigger names from the feasibility study, descriptor fields).",
+      "constraints": [
+        "Report the five levels separately (static validation, installation, in-game execution, evidence collection, model validation) and never claim one that was not executed; scheduled sessions cannot launch HOI4.",
+        "No public release, Workshop upload, or distribution of game files/assets; no change to the base game or saves; owner scripts are opt-in, transparent and documented.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects, known failures and any owner action needed (also listed in docs/OWNER_ACTIONS.md)."
+      ],
+      "done_when": "Generator, scripts, IND-001 spec, prediction and static checks committed with CI passing; readiness tracks: mod_generation = STATIC_CHECKED, installation and in_game_execution = UNTESTED; OA-003 updated. Queue cursor advances by one.",
+      "owner_inserted": "owner directive 2026-12-15 (OWNER_DIRECTIVE_2026-12-15.md); inserted by the owner session"
     },
     {
       "id": "O02b",
@@ -3112,6 +3162,20 @@
       "planner_inserted": "planner top-up 2026-12-13 (session_015GHZW1n3WZEAy3vrqeTdeN); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §5 Land Combat Laboratory, §6 common interface, §7 evaluate before optimizing; PRODUCT_ROADMAP.json"
     },
     {
+      "id": "V02b",
+      "project": "V02",
+      "track": "validation/versioning (V02)",
+      "title": "Version migration 2: game-data version registry and mismatch guards",
+      "objective": "Add a game-data registry (tools/gamedata/registry.json) with 1.19.2 registered (manifest id, source zip path, simulator versions). Tools that load game files resolve data through the registry by --game-version (default 1.19.2, unchanged behaviour). Lab scenarios, experiment specs, predictions and evidence carry game_version; combining different versions fails closed unless an explicit --allow-version-mismatch is given, which labels every output VERSION_MISMATCH prominently.",
+      "constraints": [
+        "Report the five levels separately (static validation, installation, in-game execution, evidence collection, model validation) and never claim one that was not executed; scheduled sessions cannot launch HOI4.",
+        "No public release, Workshop upload, or distribution of game files/assets; no change to the base game or saves; owner scripts are opt-in, transparent and documented.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects, known failures and any owner action needed (also listed in docs/OWNER_ACTIONS.md)."
+      ],
+      "done_when": "Registry, resolution and guards committed with CI passing; regressions show default behaviour unchanged, a mismatched scenario rejected (exit 2), and the override labelled. Queue cursor advances by one.",
+      "owner_inserted": "owner directive 2026-12-15 (OWNER_DIRECTIVE_2026-12-15.md); inserted by the owner session"
+    },
+    {
       "id": "O02a",
       "title": "Tank Optimizer 1: rank tank designs inside a user-fixed armored template against enemy tank and anti-tank references in land_lab",
       "project": "O02",
@@ -3131,6 +3195,20 @@
       "planner_inserted": "planner top-up 2026-12-13 (session_015GHZW1n3WZEAy3vrqeTdeN); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §5 Land Combat Laboratory, §6 common interface, §7 evaluate before optimizing; PRODUCT_ROADMAP.json"
     },
     {
+      "id": "V01c",
+      "project": "V01",
+      "track": "validation/versioning (V01)",
+      "title": "Validation harness 3: evidence collector and automated prediction comparison",
+      "objective": "Write tools/validation/collect_evidence.py (+ .ps1 wrapper) that the owner runs after an experiment: it gathers only files tied to the experiment id (the testing mod's log lines from game.log, saves whose names carry the experiment id) into one archive with a manifest and hashes, and nothing else (no unrelated saves or personal files). Write tools/validation/compare.py: parses the archive (log lines; saves via the existing melted-save import where needed), checks game version against the prediction, compares observations with the pre-registered prediction, uses distribution comparison and uncertainty for stochastic outcomes, and emits a classification (SOURCE_CONSISTENT / EMPIRICALLY_SUPPORTED / EMPIRICALLY_CONTRADICTED / INSUFFICIENT_EVIDENCE / VERSION_INCOMPATIBLE) in JSON and markdown. Test with synthetic evidence archives.",
+      "constraints": [
+        "Report the five levels separately (static validation, installation, in-game execution, evidence collection, model validation) and never claim one that was not executed; scheduled sessions cannot launch HOI4.",
+        "No public release, Workshop upload, or distribution of game files/assets; no change to the base game or saves; owner scripts are opt-in, transparent and documented.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects, known failures and any owner action needed (also listed in docs/OWNER_ACTIONS.md)."
+      ],
+      "done_when": "Collector, comparer and synthetic-archive tests committed with CI passing; readiness: evidence_collection = UNTESTED_IN_GAME, prediction_comparison = TESTED_ON_SYNTHETIC. Queue cursor advances by one.",
+      "owner_inserted": "owner directive 2026-12-15 (OWNER_DIRECTIVE_2026-12-15.md); inserted by the owner session"
+    },
+    {
       "id": "A038",
       "track": "EXACTNESS",
       "title": "MIO trait activation: source semantics of unlocked versus in-force traits for the 8 IDENTITY_MATCH_ACTIVATION_UNRESOLVED sites (diagnostics)",
@@ -3144,6 +3222,20 @@
       "done_when": "Diagnostic committed; regressions re-derive two sites' rule text by hand from the pinned files and show a site without an assignment observation stays UNRESOLVED; BLOCKER_REMAINDER regenerated; exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
       "planner_inserted": "planner top-up 2026-12-13 (session_015GHZW1n3WZEAy3vrqeTdeN); exactness share (OWNER_DIRECTIVE_2026-12-07.md §13, OWNER_DIRECTIVE_2026-12-11.md §4); next evidence named in working/v090/source_provenance/BLOCKER_REMAINDER.md (A027)",
       "project": "exact"
+    },
+    {
+      "id": "V0R",
+      "project": "V01",
+      "track": "validation/versioning (V01)",
+      "title": "Readiness tracks for V01 and V02 in readiness.json",
+      "objective": "Add the ten readiness tracks (mod generation, installation, in-game execution, setup reproducibility, evidence collection, prediction comparison, model validation, version detection, data migration, validation impact analysis) to the per-project readiness records with status and evidence, and show them in the front door list.",
+      "constraints": [
+        "Report the five levels separately (static validation, installation, in-game execution, evidence collection, model validation) and never claim one that was not executed; scheduled sessions cannot launch HOI4.",
+        "No public release, Workshop upload, or distribution of game files/assets; no change to the base game or saves; owner scripts are opt-in, transparent and documented.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects, known failures and any owner action needed (also listed in docs/OWNER_ACTIONS.md)."
+      ],
+      "done_when": "Committed with CI passing; a regression shows a STATIC_CHECKED mod does not mark installation or in-game execution ready. Queue cursor advances by one.",
+      "owner_inserted": "owner directive 2026-12-15 (OWNER_DIRECTIVE_2026-12-15.md); inserted by the owner session"
     },
     {
       "id": "L04b",
@@ -3165,6 +3257,20 @@
       "planner_inserted": "planner top-up 2026-12-13 (session_015GHZW1n3WZEAy3vrqeTdeN); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §5 Land Combat Laboratory, §6 common interface, §7 evaluate before optimizing; PRODUCT_ROADMAP.json"
     },
     {
+      "id": "V01d",
+      "project": "V01",
+      "track": "validation/versioning (V01)",
+      "title": "Validation harness 4: LAND-001 basic infantry combat experiment from a land_lab scenario",
+      "objective": "Generate LAND-001 from one experiment spec that references a land_lab scenario (e.g. infantry vs infantry, fixed terrain, no air, controlled modifiers): mod setup for the two forces and war, documented manual steps for anything not scriptable (e.g. ordering the attack), observation via script logs/saves of organisation, strength, duration and losses, repetitions chosen from the predicted variance, and the pre-registered land_lab prediction distribution.",
+      "constraints": [
+        "Report the five levels separately (static validation, installation, in-game execution, evidence collection, model validation) and never claim one that was not executed; scheduled sessions cannot launch HOI4.",
+        "No public release, Workshop upload, or distribution of game files/assets; no change to the base game or saves; owner scripts are opt-in, transparent and documented.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects, known failures and any owner action needed (also listed in docs/OWNER_ACTIONS.md)."
+      ],
+      "done_when": "Spec, generated mod content, owner steps, prediction and static checks committed with CI passing; owner effort estimated. Queue cursor advances by one.",
+      "owner_inserted": "owner directive 2026-12-15 (OWNER_DIRECTIVE_2026-12-15.md); inserted by the owner session"
+    },
+    {
       "id": "L05b",
       "title": "Industrial Laboratory 2: example policy questions, committed reports and the L05 laboratory readiness record",
       "project": "L05",
@@ -3184,6 +3290,20 @@
       "planner_inserted": "planner top-up 2026-12-13 (session_015GHZW1n3WZEAy3vrqeTdeN); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §5 Land Combat Laboratory, §6 common interface, §7 evaluate before optimizing; PRODUCT_ROADMAP.json"
     },
     {
+      "id": "V02c",
+      "project": "V02",
+      "track": "validation/versioning (V02)",
+      "title": "Version migration 3: version diff and dependency impact report",
+      "objective": "Write tools/gamedata/diff_versions.py comparing two exports/manifests: per area (defines, equipment and battalion stats, tank/air/ship modules, technologies, doctrines, tactics, terrain, focuses and decisions, ideas/laws/modifiers, industry, history, OOB, map/logistics, save structure where available) report numeric changes, structural changes, added/removed ids and scripted-behaviour changes, in JSON and markdown. Add an impact map from game-data paths to tools, certified kernels, labs, optimizers, validation experiments, regression fixtures and planners (derived from which files each reads), listing tests to repeat. Test on a synthetic modified copy of 1.19.2 data until a real newer export exists; mark historical evidence per area as possibly transferable or VERSION_INCOMPATIBLE.",
+      "constraints": [
+        "Report the five levels separately (static validation, installation, in-game execution, evidence collection, model validation) and never claim one that was not executed; scheduled sessions cannot launch HOI4.",
+        "No public release, Workshop upload, or distribution of game files/assets; no change to the base game or saves; owner scripts are opt-in, transparent and documented.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects, known failures and any owner action needed (also listed in docs/OWNER_ACTIONS.md)."
+      ],
+      "done_when": "Diff, impact map and synthetic tests committed with CI passing; a sample report on the synthetic change committed. Queue cursor advances by one.",
+      "owner_inserted": "owner directive 2026-12-15 (OWNER_DIRECTIVE_2026-12-15.md); inserted by the owner session"
+    },
+    {
       "id": "A039",
       "track": "EXACTNESS",
       "title": "DLC bitset 257535: search the pinned files for a source-defined DLC bit order (diagnostics)",
@@ -3197,6 +3317,20 @@
       "done_when": "Diagnostic committed with the searched locations and candidates listed (file/line) and a regression that the decoded bit positions of 257535 are computed correctly; no DLC id is attested without a source-defined order; BLOCKER_REMAINDER regenerated; exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
       "planner_inserted": "planner top-up 2026-12-13 (session_015GHZW1n3WZEAy3vrqeTdeN); exactness share (OWNER_DIRECTIVE_2026-12-07.md §13, OWNER_DIRECTIVE_2026-12-11.md §4); next evidence named in working/v090/source_provenance/BLOCKER_REMAINDER.md (A027)",
       "project": "exact"
+    },
+    {
+      "id": "V01e",
+      "project": "V01",
+      "track": "validation/versioning (V01)",
+      "title": "Validation harness 5: CAS-001/002 experiment, owner guide and first release bundle",
+      "objective": "If V01a found it feasible, generate CAS-001 (CAS ground damage without divisional AA) and CAS-002 (with AA) from specs referencing the L01f scenario, with both pre-registered predictions (certified kernel and no_hit_factor) so the in-game result decides between them. Write docs/validation/OWNER_GUIDE.md: one page, install, playset, launch, run IND-001, LAND-001 and CAS experiments in one session, collect evidence, return the archive, uninstall. Package a local release zip (not published).",
+      "constraints": [
+        "Report the five levels separately (static validation, installation, in-game execution, evidence collection, model validation) and never claim one that was not executed; scheduled sessions cannot launch HOI4.",
+        "No public release, Workshop upload, or distribution of game files/assets; no change to the base game or saves; owner scripts are opt-in, transparent and documented.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects, known failures and any owner action needed (also listed in docs/OWNER_ACTIONS.md)."
+      ],
+      "done_when": "CAS specs and predictions (or a recorded infeasibility with cause), guide and local release bundle committed with CI passing; docs/OWNER_ACTIONS.md OA-003/OA-004 set to READY. Queue cursor advances by one.",
+      "owner_inserted": "owner directive 2026-12-15 (OWNER_DIRECTIVE_2026-12-15.md); inserted by the owner session"
     },
     {
       "id": "L06c",
@@ -3216,6 +3350,21 @@
       ],
       "done_when": "Committed with approx-tools CI passing on the exact SHA; a committed example runs from its file; regressions: a schedule whose completed set equals a hand-typed list reproduces that list's land_lab result exactly; an unknown schedule file fails closed with exit 2. Queue cursor advances by one.",
       "planner_inserted": "planner top-up 2026-12-13 (session_015GHZW1n3WZEAy3vrqeTdeN); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §5 Land Combat Laboratory, §6 common interface, §7 evaluate before optimizing; PRODUCT_ROADMAP.json"
+    },
+    {
+      "id": "V02d",
+      "project": "V02",
+      "track": "validation/versioning (V02)",
+      "title": "Version migration 4: old-save compatibility and Steam rollback procedure",
+      "objective": "Document in docs/gamedata/OLD_SAVES.md how to open historical saves via Steam betas rollback (verify current procedure and available branches from official sources; cite them), how to do it without disturbing the normal install where possible, and the rule that original evidence saves are never modified. Mark existing 1.19.2 save evidence as preserved historical evidence with its version.",
+      "constraints": [
+        "Report the five levels separately (static validation, installation, in-game execution, evidence collection, model validation) and never claim one that was not executed; scheduled sessions cannot launch HOI4.",
+        "No public release, Workshop upload, or distribution of game files/assets; no change to the base game or saves; owner scripts are opt-in, transparent and documented.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects, known failures and any owner action needed (also listed in docs/OWNER_ACTIONS.md).",
+        "Docs only."
+      ],
+      "done_when": "Doc committed with control-plane CI passing; sources cited with retrieval dates. Queue cursor advances by one.",
+      "owner_inserted": "owner directive 2026-12-15 (OWNER_DIRECTIVE_2026-12-15.md); inserted by the owner session"
     },
     {
       "id": "O01b",
@@ -3963,6 +4112,12 @@
       "by": "planner session_015GHZW1EzhgD5vdLDFyQhSY",
       "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' (Planner: alignment review) and 'Owner directive 2026-12-11' (underlying limitation becomes the next task)",
       "summary": "O03a (and L04a's CAS wing and later air consumers) would preserve the known defect AIR_DESIGNER_GENERATOR_OMITS_LEGAL_DESIGNS. Inserted L02d (approximation-layer air design completeness repair) at index 191, after L03c and ahead of O03a. Nothing deleted, reordered, superseded or amended; no done condition changed. Cursor unchanged at 190 (L03c)."
+    },
+    {
+      "date": "2026-12-15",
+      "by": "owner session",
+      "authority": "OWNER_DIRECTIVE_2026-12-15.md §15, §17",
+      "summary": "Inserted V01a-V01e, V02a-V02d and V0R (validation harness, version migration, readiness tracks) interleaved with the existing laboratory/optimizer/exactness tasks from the cursor; nothing deferred or deleted; cursor unchanged."
     }
   ]
 }
