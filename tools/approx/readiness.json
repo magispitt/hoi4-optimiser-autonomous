@@ -91,9 +91,15 @@
   },
   "L04": {
    "laboratory": {
-    "status": "NOT_ASSESSED",
-    "evidence": [],
-    "failures": []
+    "status": "READY",
+    "evidence": [
+     "tools/approx/combined_arms_comparisons/ger_fra_1940_1500ic.json: equal-IC comparison of extra divisions, a CAS wing and defender anti-air, run from its file (L04a)",
+     "tools/approx/tests/test_combined_arms_lab.py: division, plane and anti-air-company conversions equal the certified designers' unit IC by hand; the CAS row equals a direct land_lab run",
+     "readiness means consistent evaluation of a stated investment comparison by the documented model, not model validation and not an optimizer"
+    ],
+    "failures": [
+     "CAS hit chance unverified (both hit models shown); no air superiority, interception, aircraft losses or sortie depletion; one bundled comparison; model validation stays NOT_ASSESSED (no in-game reference)"
+    ]
    },
    "model_validation": {
     "status": "NOT_ASSESSED",
@@ -719,6 +725,50 @@
    }
   },
   "C04": {
+   "laboratory": {
+    "status": "NOT_ASSESSED",
+    "evidence": [],
+    "failures": []
+   },
+   "model_validation": {
+    "status": "NOT_ASSESSED",
+    "evidence": [],
+    "failures": []
+   },
+   "optimizer": {
+    "status": "NOT_ASSESSED",
+    "evidence": [],
+    "failures": []
+   },
+   "integrated_planner": {
+    "status": "NOT_ASSESSED",
+    "evidence": [],
+    "failures": []
+   }
+  },
+  "V01": {
+   "laboratory": {
+    "status": "NOT_ASSESSED",
+    "evidence": [],
+    "failures": []
+   },
+   "model_validation": {
+    "status": "NOT_ASSESSED",
+    "evidence": [],
+    "failures": []
+   },
+   "optimizer": {
+    "status": "NOT_ASSESSED",
+    "evidence": [],
+    "failures": []
+   },
+   "integrated_planner": {
+    "status": "NOT_ASSESSED",
+    "evidence": [],
+    "failures": []
+   }
+  },
+  "V02": {
    "laboratory": {
     "status": "NOT_ASSESSED",
     "evidence": [],

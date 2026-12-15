@@ -1,0 +1,65 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-15T10:05:00Z",
+ "run_finished_at": "2026-12-15T10:30:00Z",
+ "starting_commit": "642b38dd101e591a6c15e27c7e6a95fb6e53df91",
+ "precommit_head": "642b38dd101e591a6c15e27c7e6a95fb6e53df91",
+ "topic": "L04a: Combined Arms Laboratory 1 - equal-IC comparison of extra divisions vs CAS wing vs divisional anti-air; first L04 laboratory readiness record",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/approx/combined_arms_lab.py",
+  "tools/approx/combined_arms_comparisons/ger_fra_1940_1500ic.json",
+  "tools/approx/combined_arms_comparisons/base_ger_attacks_fra_1940_no_air.json",
+  "tools/approx/tests/test_combined_arms_lab.py",
+  "tools/approx/__main__.py",
+  "tools/approx/project_readiness.py",
+  "tools/approx/readiness.json",
+  "tools/approx/README.md",
+  "PRODUCT_ROADMAP.json",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261215T100500Z_L04a_combined_arms_lab.json"
+ ],
+ "tests": [
+  {
+   "name": "tools/approx/tests/test_combined_arms_lab.py + test_front_door.py + test_project_readiness.py + test_land_lab_cas.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "111 passed. Conversions equal the certified designers' unit IC by hand (701 IC/division -> 2 divisions, 23 IC/plane -> 65 planes, anti-air company delta 80 IC); the CAS row equals a direct land_lab run with the design block; fail-closed cases; unaffordable budget; CLI."
+  },
+  {
+   "name": "tools/approx/tests/test_milestone_a.py + test_examples.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "33 passed."
+  },
+  {
+   "name": "full approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local",
+   "details": "Runs in CI (path-filtered, 16-17 minutes); exact-SHA CI is the authority."
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "642b38dd101e591a6c15e27c7e6a95fb6e53df91",
+  "status": "PASS",
+  "details": "HOI4 repository validation completed success at the starting HEAD. Exact-SHA CI of this commit is recorded by END telemetry or the next receipt."
+ },
+ "evidence_used": [
+  "OWNER_DIRECTIVE_2026-12-11.md sections 4-7 (via the queue task)",
+  "tools/approx/land_lab.py, land_cas.py, land_lab_batch.summarise (reused unmodified)",
+  "PRODUCT_ROADMAP.json L04"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Cursor 201 is the next queued task (A037 exactness diagnostic per the queue).",
+ "notes": "WORKER run, cursor 200 -> 201. Also fixed a pre-existing gap: readiness.json lacked V01 and V02 records (added NOT_ASSESSED), which test_project_readiness requires and which approx-tools CI would have failed once tools/approx changed; no acceptance test was weakened. | user_can_now: Ask what a fixed equipment-IC budget buys for an attacker (extra divisions or a CAS wing) and what the defender gains by spending a budget on divisional anti-air, in one table under both CAS hit models, from one JSON file. | example_command: python -m tools.approx.combined_arms_lab ger_fra_1940_1500ic | evidence: for GER 1940 with B=1500 IC, 2 extra divisions leave the battle a time-limit stalemate (no better than baseline); 65 CAS planes turn it into an attacker victory under both hit models (321 h certified_kernel, 176 h no_hit_factor); defender anti-air on all 4 divisions (320 IC) raises German replacement IC by about 10 and reduces French manpower losses, so it only mildly offsets the wing. Planning approximation, not validated. | remaining_limitations: [\"CAS hit chance unverified; no air superiority, interception, aircraft losses or sortie depletion\",\"aircraft IC is not recovered or replaced in combat results\",\"one bundled comparison; attacker must be side mine; base scenario must carry no cas block\",\"model validation NOT_ASSESSED (no in-game reference)\"] | dependent_effects: L04 laboratory readiness READY (model_validation unchanged NOT_ASSESSED); L01 land_lab unchanged; L04b can feed an air-superiority input into this comparison; no certified artefact, evidence or exact owner changed. | known_failures: [] | owner_action: None. | flagship_advisor_benefit: none directly | benchmark_results_changed: no",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZW1ZTTb77Z91tFUksvE",
+  "scheduled_for": "2026-12-15T10:00:00Z",
+  "started_at": "2026-12-15T10:05:00Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-15/session_015GHZW1ZTTb77Z91tFUksvE.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-15/session_015GHZW1ZTTb77Z91tFUksvE.end.json"
+ }
+}
