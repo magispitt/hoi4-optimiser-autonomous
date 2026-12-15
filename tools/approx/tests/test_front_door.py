@@ -11,6 +11,7 @@ from pathlib import Path
 import pytest
 
 from tools.approx import __main__ as door
+from tools.approx import project_readiness
 
 APPROX = Path(door.__file__).resolve().parent
 ROOT = APPROX.parents[1]
@@ -59,8 +60,13 @@ def _independent_table():
 def test_list_statuses_equal_readme_table():
     table = _independent_table()
     out = _cli("tools.approx", "list").stdout.decode()
+    lines = out.splitlines()
+    tracks = project_readiness.tracks_text(project_readiness.committed_projects())
+    assert [line.split(" ", 1)[0] for line in tracks] == ["V01", "V02"]
+    # Layout: header, one row per tool, the V01/V02 readiness track lines, footer.
+    assert lines[-len(tracks) - 1:-1] == tracks
     shown = {}
-    for line in out.splitlines()[1:-1]:
+    for line in lines[1:-len(tracks) - 1]:
         name, status, _ = re.split(r"\s{2,}", line, maxsplit=2)
         shown[name] = status
     assert list(shown) == list(door.TOOLS)

@@ -1,0 +1,40 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-15T22:05:48Z",
+ "run_finished_at": "2026-12-15T22:07:09Z",
+ "starting_commit": "70067483614b575339501a0fb87f5116e613b65b",
+ "precommit_head": "70067483614b575339501a0fb87f5116e613b65b",
+ "topic": "CI repair: front-door list test accounts for the V0R validation-track lines",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/approx/tests/test_front_door.py",
+  "runs/20261215T220709Z_CI_REPAIR_front_door_tracks.json"
+ ],
+ "tests": [
+  {
+   "name": "tools/approx/tests/test_front_door.py and test_project_readiness.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "98 passed"
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout",
+   "details": "CONTROL_PLANE_OK"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "70067483614b575339501a0fb87f5116e613b65b",
+  "status": "FAIL",
+  "details": "HOI4 repository validation success; HOI4 approximation tools failure: only tests (shard 15 of 20), test_front_door.py::test_list_statuses_equal_readme_table (ValueError), and the dependent approx-tools job."
+ },
+ "evidence_used": [
+  "GitHub Actions job log 152886350867"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Verify exact-SHA CI of this repair, then cursor 210 (L04b).",
+ "notes": "WORKER run, CI repair, cursor stays 210. Cause: V0R added two V01/V02 validation-track lines to `python -m tools.approx list`; the test parsed every line between header and footer as a tool row. V0R ran a selection of readiness consumers locally that did not include test_front_door. The test now asserts those lines equal project_readiness.tracks_text for V01 and V02 and checks all remaining rows against the README as before; no assertion removed and no product code changed. user_can_now: nothing new; restores green CI for the V0R front door. example_command: python -m tools.approx list. limitations: unchanged. effects_on_dependents: unblocks queued work. known_failures: none known locally. owner_action: none."
+}
