@@ -1,0 +1,50 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-15T18:05:59Z",
+ "run_finished_at": "2026-12-15T18:14:00Z",
+ "starting_commit": "88527e61498e0906710a2a2d8920293a3ccf8f78",
+ "precommit_head": "88527e61498e0906710a2a2d8920293a3ccf8f78",
+ "topic": "O02a: Tank Optimizer 1 - rank tank designs inside a user-fixed armoured template against enemy armour and anti-tank opponents in land_lab",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/approx/land_tank_rank.py",
+  "tools/approx/tank_rank_files/medium_tanks_vs_armour_and_at.json",
+  "tools/approx/tests/test_land_tank_rank.py",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/__main__.py",
+  "tools/approx/project_readiness.py",
+  "tools/approx/README.md",
+  "docs/land_lab_examples/tank_rank_medium_vs_armour_and_at.md",
+  "PRODUCT_ROADMAP.json",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261215T181300Z_O02a_tank_rank_vs_armour_and_at.json"
+ ],
+ "tests": [
+  {
+   "name": "tools/approx/tests/test_land_tank_rank.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "18 passed (validation, bounds and seed, Pareto non-domination, scores equal batch-column means, emitted scenarios reproduce the ranked metrics exactly in land_lab, committed example report matches the tool, illegal and unknown inputs fail closed)"
+  },
+  {
+   "name": "tools/approx/tests/test_front_door.py + test_project_readiness.py + test_acceptance.py + test_ci_workflow.py + test_land_lab_directive_examples.py + test_land_lab.py + test_land_lab_batch.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "front door/readiness 93 passed after registering the tool and mapping it to O02; acceptance, ci_workflow and directive examples 90 passed (with the new file); land_lab and land_lab_batch 128 passed with front door"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "88527e61498e0906710a2a2d8920293a3ccf8f78",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools both completed with success at the starting HEAD. Exact-SHA CI of this commit is recorded by END telemetry or the next receipt."
+ },
+ "evidence_used": [
+  "tools/approx/land_lab.py and land_lab_batch.py (reused unmodified); division_roles.py (Pareto helpers)",
+  "pinned 1.19.2 files via the certified Land Designer, tank designer and Land Combat Simulator through designer_bridge"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Cursor 207 (V01c). The chain stopped after this commit because its approximation-tools CI (about 16-17 minutes) must pass on the exact SHA before another task starts.",
+ "notes": "WORKER run, cursor 206 -> 207. Project O02 (optimizer); alignment: task is aligned with the 2026-12-11 directive (O02 gap: acceptance judged light tanks only against infantry; no enemy tanks or anti-tank), no amendment. user_can_now: give a fixed armoured template, 2-12 candidate tank designs and up to 8 opponents (an enemy armoured division fielding its own tank designs, an infantry line with anti-tank brigades, or any land_lab side) and get the Pareto set over mean win probability, mean IC exchange and mean own replacement IC at equal equipment IC, with the worst-opponent win probability and ordinary land_lab scenarios that reproduce each ranked battle. Example: python -m tools.approx.land_tank_rank medium_tanks_vs_armour_and_at --out rank_out ; python -m tools.approx.land_lab rank_out/medium_cannon_II__FRA_armoured_division.json. Evidence: committed example (GER 1941.6.1, 4 medium designs, 2 opponents, 20 runs, seed 1): Pareto = medium cannon II (win 0.025, exchange 0.509, own IC lost 375.5) and cannon II with welded armour (win 0.000, exchange 0.558, IC lost 329.9); medium howitzer and medium cannon are dominated; 8 battles; emitted scenarios re-run through land_lab give identical metrics (regression). The example is a hard attack by one equal-IC division on a prepared enemy (entrenchment 5), so win probabilities are near zero and exchange and IC lost separate the designs; that is the laboratory's own output, not a defect fixed here. Remaining limitations: only the listed designs and opponents are compared, equal weight per opponent; point estimates of seeded runs (differences can be sampling noise); whole divisions only (budget ratio 0.94-2.38 in the example because one division costs more than half the reference force); reliability, fuel, air support, weather and doctrine/MIO bonuses not modelled; Land tank goldens unrecoverable. Effects on dependents: none. tank_combat's default ranking and the acceptance thresholds are unchanged (the task keeps them until an acceptance task changes them); O02 readiness mapping now lists land_tank_rank; O02c (examples, readiness record) and the acceptance change can build on it. Known failures: none; the first example draft with 4 enemy armoured divisions gave zero wins for every design and was replaced by 1 armoured and 2 infantry enemy divisions, which is recorded here because the shipped example was chosen after looking at that run (no prediction pre-registration applies; this is not validation evidence). Owner action: none. Task amendment: none. Reported levels: static/model computation only; nothing run in HOI4."
+}
