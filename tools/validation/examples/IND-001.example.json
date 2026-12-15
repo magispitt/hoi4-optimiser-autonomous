@@ -1,0 +1,49 @@
+{
+  "schema": "experiment_spec/1",
+  "id": "IND-001",
+  "catalogue_id": "IND-001",
+  "title": "Military factory output (EXAMPLE of the specification, not a registered experiment)",
+  "question": "How many infantry equipment does a country with a stated number of military factories add to its stockpile over a stated number of days, compared with the industrial laboratory's forecast?",
+  "game": {"version": "1.19.2", "version_basis": "PINNED_FILES", "build_checksum": null, "dlc": [], "mods": []},
+  "countries": [{"tag": "ROM", "role": "PLAYER"}],
+  "start_date": "1936.1.1",
+  "technologies": {"set": [], "note": "start-of-game technologies of the bookmark; none added"},
+  "designs": [{"name": "infantry_equipment_1", "quantity": 0}],
+  "compositions": [{"side": "ROM", "kind": "none", "count": 0}],
+  "modifiers_and_conditions": [],
+  "independent_variables": [{"name": "days_observed", "levels": [7, 28]}],
+  "controlled_variables": [
+    {"name": "military_factories_assigned", "value": "all to infantry_equipment_1", "how_controlled": "add_equipment_production at setup (S11)"},
+    {"name": "consumer_goods_share", "value": "game default", "how_controlled": "recorded, not changed"}
+  ],
+  "measured_outcomes": [
+    {"name": "equipment_stockpile_delta", "unit": "equipment", "observation_methods": ["O02", "O05"], "tolerance": null},
+    {"name": "production_efficiency", "unit": "fraction", "observation_methods": ["O02", "O05"], "tolerance": null}
+  ],
+  "repetitions": {"required": 1, "deterministic": true, "basis": "production is a deterministic daily tick in the model; ESTIMATE until a second run confirms identical output"},
+  "known_limitations": [
+    "Whether production variables are readable from script is NEEDS_IN_GAME_CHECK (FEASIBILITY.md E2); the fallback is before/after saves.",
+    "The pinned files are 1.19.2; the owner's installed game is newer, so a prediction from these files is not a prediction of that executable until V02 reports the diff."
+  ],
+  "owner_effort": {"minutes": 10, "provenance": "ESTIMATE", "manual_steps": ["Start the testing playset from the launcher", "Pick the experiment bookmark", "Let the game run the stated days", "Return the evidence archive"]},
+  "lab_scenario": {
+    "lab": "industry_lab",
+    "scenario": {
+      "schema": "industry_lab_scenario/1",
+      "tag": "ROM",
+      "war_date": "1936.2.1",
+      "policies": [{"name": "baseline", "construction": ["mil-only"], "allocation": {"infantry_equipment_1": 1.0}}]
+    }
+  },
+  "setup": {
+    "mechanisms": ["S09", "S11", "S03"],
+    "interventions": [
+      {"id": "bookmark", "class": "INITIAL_CONDITION", "purpose": "fix start date and country", "possible_influence": "none on production formulas"},
+      {"id": "production_line", "class": "INITIAL_CONDITION", "purpose": "start a known production line", "possible_influence": "line starts at the game's initial efficiency"},
+      {"id": "daily_log", "class": "OBSERVATION", "purpose": "write one log line per game day", "possible_influence": "none expected; to be confirmed in game"}
+    ]
+  },
+  "observation": {"methods": ["O02", "O01", "O05"], "automatic": true, "fallback": "before/after saves read with tools/approx/save_summary.py"},
+  "prediction": {"status": "NOT_REGISTERED", "assumptions": ["PROVISIONAL M017 industry-lab central level; no prediction hashed in V01a"]},
+  "dataset_role": "UNASSIGNED"
+}

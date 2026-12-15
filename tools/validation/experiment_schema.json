@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HOI4 validation experiment specification v1",
+  "description": "experiment_spec/1 (V01a, owner directive 2026-12-15 section 4). One document drives the laboratory prediction (lab_scenario, validated by the lab's own validate_scenario, never copied) and, from V01b on, the generated in-game setup (setup) and observation plan (observation). Fields marked ESTIMATE are planning numbers, not measurements. Validated by tools/validation/experiment_spec.py (a subset validator: type, enum, const, pattern, required, items, properties, additionalProperties, minimum, minItems).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "catalogue_id", "title", "question", "game", "countries", "start_date", "technologies",
+               "designs", "compositions", "modifiers_and_conditions", "independent_variables", "controlled_variables",
+               "measured_outcomes", "repetitions", "known_limitations", "owner_effort", "lab_scenario", "setup",
+               "observation", "prediction", "dataset_role"],
+  "properties": {
+    "schema": {"const": "experiment_spec/1"},
+    "id": {"type": "string", "pattern": "^(LAND|AIR|CAS|NAVAL|IND|RES)-[0-9]{3}[a-z]?$", "description": "experiment id; a trailing letter marks a variant of the catalogue entry"},
+    "catalogue_id": {"type": "string", "pattern": "^(LAND|AIR|CAS|NAVAL|IND|RES)-[0-9]{3}$", "description": "entry of tools/validation/catalogue.json"},
+    "title": {"type": "string"},
+    "question": {"type": "string", "description": "the experimental question"},
+    "game": {
+      "type": "object", "additionalProperties": false,
+      "required": ["version", "version_basis", "dlc", "mods"],
+      "properties": {
+        "version": {"type": "string", "description": "game version the scenario and prediction target, e.g. 1.19.2"},
+        "version_basis": {"enum": ["PINNED_FILES", "OWNER_INSTALL_REPORTED", "UNKNOWN"], "description": "PINNED_FILES: derived from the pinned 1.19.2 files. A prediction made on PINNED_FILES is a statement about those files, not about the owner's updated executable."},
+        "build_checksum": {"type": ["string", "null"], "description": "executable/build identifier when known (V02); null when not accessible"},
+        "dlc": {"type": "array", "items": {"type": "string"}},
+        "mods": {"type": "array", "items": {"type": "string"}, "description": "enabled mods besides the testing mod, which is always listed by its id"}
+      }
+    },
+    "countries": {"type": "array", "minItems": 1, "items": {
+      "type": "object", "additionalProperties": false, "required": ["tag", "role"],
+      "properties": {"tag": {"type": "string", "pattern": "^[A-Z0-9]{3}$"}, "role": {"enum": ["PLAYER", "SIDE_A", "SIDE_B", "OBSERVER"]}}}},
+    "start_date": {"type": "string", "pattern": "^[0-9]{4}\\.[0-9]{1,2}\\.[0-9]{1,2}(\\.[0-9]{1,2})?$"},
+    "technologies": {"type": "object", "additionalProperties": false, "required": ["set"],
+      "properties": {"set": {"type": "array", "items": {"type": "string"}, "description": "technology ids granted by set_technology"},
+                     "note": {"type": "string"}}},
+    "designs": {"type": "array", "description": "equipment designs and quantities; each is defined by the lab scenario, referenced here", "items": {
+      "type": "object", "additionalProperties": false, "required": ["name", "quantity"],
+      "properties": {"name": {"type": "string"}, "quantity": {"type": "number", "minimum": 0}, "lab_ref": {"type": "string", "description": "JSON pointer into lab_scenario.scenario, so the design is not written twice"}}}},
+    "compositions": {"type": "array", "description": "division, aircraft or fleet compositions", "items": {
+      "type": "object", "additionalProperties": false, "required": ["side", "kind", "count"],
+      "properties": {"side": {"type": "string"}, "kind": {"enum": ["division", "air_wing", "fleet", "none"]}, "count": {"type": "number", "minimum": 0}, "lab_ref": {"type": "string"}, "note": {"type": "string"}}}},
+    "modifiers_and_conditions": {"type": "array", "items": {
+      "type": "object", "additionalProperties": false, "required": ["name", "kind"],
+      "properties": {"name": {"type": "string"}, "kind": {"enum": ["MODIFIER", "TERRAIN", "WEATHER", "SUPPLY", "DOCTRINE", "COMMANDER", "OTHER"]}, "value": {}, "note": {"type": "string"}}}},
+    "independent_variables": {"type": "array", "items": {
+      "type": "object", "additionalProperties": false, "required": ["name", "levels"],
+      "properties": {"name": {"type": "string"}, "levels": {"type": "array", "minItems": 1}}}},
+    "controlled_variables": {"type": "array", "items": {
+      "type": "object", "additionalProperties": false, "required": ["name", "value"],
+      "properties": {"name": {"type": "string"}, "value": {}, "how_controlled": {"type": "string"}}}},
+    "measured_outcomes": {"type": "array", "minItems": 1, "items": {
+      "type": "object", "additionalProperties": false, "required": ["name", "unit", "observation_methods"],
+      "properties": {"name": {"type": "string"}, "unit": {"type": "string"},
+                     "observation_methods": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^O0[1-8]$"}, "description": "mechanism ids of docs/validation/FEASIBILITY.md section B"},
+                     "tolerance": {"type": ["number", "null"], "description": "agreement tolerance fixed before observing; null = not yet fixed (then no EMPIRICALLY_SUPPORTED classification is possible)"}}}},
+    "repetitions": {"type": "object", "additionalProperties": false, "required": ["required", "deterministic", "basis"],
+      "properties": {"required": {"type": "number", "minimum": 1}, "deterministic": {"type": "boolean"}, "basis": {"type": "string", "description": "why this many; ESTIMATE until a variance is observed"}}},
+    "known_limitations": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "owner_effort": {"type": "object", "additionalProperties": false, "required": ["minutes", "provenance", "manual_steps"],
+      "properties": {"minutes": {"type": "number", "minimum": 0}, "provenance": {"const": "ESTIMATE"}, "manual_steps": {"type": "array", "items": {"type": "string"}}}},
+    "lab_scenario": {"type": "object", "additionalProperties": false, "required": ["lab", "scenario"],
+      "description": "the corresponding laboratory scenario. lab names the module whose validate_scenario checks it; the prediction is computed from this object alone",
+      "properties": {"lab": {"enum": ["land_lab", "air_lab", "naval_lab", "industry_lab", "research_lab", "NONE_YET"]},
+                     "scenario": {"type": "object"},
+                     "gap": {"type": "string", "description": "required when lab is NONE_YET: what the laboratory cannot yet express"}}},
+    "setup": {"type": "object", "additionalProperties": false, "required": ["mechanisms", "interventions"],
+      "properties": {"mechanisms": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^S[0-9]{2}$"}, "description": "setup mechanism ids of FEASIBILITY.md section A"},
+                     "interventions": {"type": "array", "items": {
+                        "type": "object", "additionalProperties": false, "required": ["id", "class", "purpose", "possible_influence"],
+                        "properties": {"id": {"type": "string"}, "class": {"enum": ["INITIAL_CONDITION", "MANIPULATED_VARIABLE", "OBSERVATION", "UNAVOIDABLE_SIDE_EFFECT"]},
+                                       "purpose": {"type": "string"}, "possible_influence": {"type": "string"}}}}}},
+    "observation": {"type": "object", "additionalProperties": false, "required": ["methods", "automatic"],
+      "properties": {"methods": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^O0[1-8]$"}},
+                     "automatic": {"type": "boolean", "description": "true only when no manual transcription or screenshot is needed"},
+                     "fallback": {"type": "string"}}},
+    "prediction": {"type": "object", "additionalProperties": false, "required": ["status", "assumptions"],
+      "properties": {"status": {"enum": ["NOT_REGISTERED", "REGISTERED"]},
+                     "registered_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                     "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                     "assumptions": {"type": "array", "items": {"type": "string"}}},
+      "description": "a REGISTERED prediction fixes its hash and commit before any observation exists; V01a registers none"},
+    "dataset_role": {"enum": ["CALIBRATION", "VALIDATION", "UNASSIGNED"], "description": "calibration and validation observations are never mixed"}
+  }
+}

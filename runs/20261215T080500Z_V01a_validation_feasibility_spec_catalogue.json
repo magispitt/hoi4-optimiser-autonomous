@@ -1,0 +1,58 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-15T08:05:00Z",
+ "run_finished_at": "2026-12-15T08:25:00Z",
+ "starting_commit": "068754cc5081d7377ac1b3cddc0dfabbdc365d41",
+ "precommit_head": "068754cc5081d7377ac1b3cddc0dfabbdc365d41",
+ "topic": "V01a: scripting feasibility study, experiment specification v1 (experiment_spec/1) and validation catalogue (45 entries)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "docs/validation/FEASIBILITY.md",
+  "tools/validation/experiment_schema.json",
+  "tools/validation/experiment_spec.py",
+  "tools/validation/catalogue.json",
+  "tools/validation/examples/IND-001.example.json",
+  "tools/validation/test_experiment_spec.py",
+  ".github/workflows/control-plane.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "PRODUCT_ROADMAP.json",
+  "runs/20261215T080500Z_V01a_validation_feasibility_spec_catalogue.json"
+ ],
+ "tests": [
+  {
+   "name": "tools/validation/test_experiment_spec.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3)",
+   "details": "25 passed: example spec validates including the industry_lab scenario through industry_lab.validate_scenario; 11 mutations fail closed; version guard refuses mixed versions; catalogue holds exactly the 45 directive ids with project, CAPTURE_BACKLOG and feasibility mapping and ranks by estimated gain per owner minute; all six priority questions covered; mechanism ids used exist in FEASIBILITY.md; every archive path:line citation exists in the pinned zip. Now also a step of the required workflow HOI4 repository validation."
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout",
+   "details": "CONTROL_PLANE_OK"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "068754cc5081d7377ac1b3cddc0dfabbdc365d41",
+  "status": "PASS",
+  "details": "HOI4 repository validation completed success at the starting HEAD; approximation tools not triggered (path-filtered). Exact-SHA CI of this commit is recorded by the next receipt or END telemetry."
+ },
+ "evidence_used": [
+  "OWNER_DIRECTIVE_2026-12-15.md sections 2-9",
+  "pinned 1.19.2 archive baseline/v089/project/HOI4 basic information.zip (grep of common/ and history/, on_actions _documentation.md)",
+  "tools/approx lab validate_scenario functions; CAPTURE_BACKLOG.json; PRODUCT_ROADMAP.json"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Cursor 200 is L04a (queued). V01b (mod generator + IND-001) builds on this specification; its smoke test must answer FEASIBILITY.md section E.",
+ "notes": "WORKER run, cursor 199 -> 200. Catalogue verdict counts are in catalogue.json. capacity_stop_reason=chain continues if CI green; substantive_stages=1 | v01_levels: {\"static_validation\": \"done for the feasibility study, schema, catalogue and example (tests above)\", \"installation\": \"not executed\", \"in_game_execution\": \"not executed\", \"evidence_collection\": \"not executed\", \"model_validation\": \"not executed\"} | user_can_now: Read which in-game setup and observation mechanisms exist in the 1.19.2 files (with file:line), write an experiment as one experiment_spec/1 JSON that embeds the lab scenario, validate it, and see which of 45 experiments give most estimated information per owner minute (IND-001, IND-005, AIR-006, IND-002/003, RES-001 first). | example_command: python -m pytest -q tools/validation/test_experiment_spec.py ; python -c \"import sys,json;sys.path[:0]=['.','tools/validation'];import experiment_spec as x;x.validate_experiment(json.load(open('tools/validation/examples/IND-001.example.json')));print('SPEC_OK')\" | remaining_limitations: [\"Every verdict is static; VERIFIED_IN_FILES means the syntax occurs in vanilla files, not that the effect behaves as assumed.\", \"The pinned archive lacks the game's generated effect/trigger reference; readable statistics (production efficiency, research progress, combat state) are NEEDS_IN_GAME_CHECK.\", \"Unit positioning, attack orders and AI freezing are not scriptable as far as found; naval fleet creation unverified.\", \"Information gain and owner minutes are ESTIMATES. No prediction is registered; the example has tolerance null.\", \"Files are 1.19.2; the owner's installed game is newer (V02).\"] | dependent_effects: V01b-V01e consume the schema, catalogue and mechanism ids. V02a's version fields align with game.version/version_basis. No lab, optimizer or certified artefact changed. | known_failures: [] | owner_action: None needed. OA-003/OA-004 remain WAITING_FOR_TOOL.",
+ "automation_execution": {
+  "automation_id": "trig_01Nxo12TXL9z1As9xKnfs1bB",
+  "run_id": "session_015GHZW4D95",
+  "scheduled_for": "2026-12-15T08:00:00Z",
+  "started_at": "2026-12-15T08:05:00Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-15/session_015GHZW4D95.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-15/session_015GHZW4D95.end.json"
+ }
+}

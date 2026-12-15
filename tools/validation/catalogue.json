@@ -1,0 +1,1594 @@
+{
+ "schema": "validation_catalogue/1",
+ "created_by": "V01a 2026-12-15",
+ "purpose": "Persistent catalogue of validation experiments (owner directive 2026-12-15 section 6). Proposed families, not a requirement to implement every entry. Entries are ranked by information gain per owner minute (both numbers are ESTIMATES, not measurements; they are planning inputs only).",
+ "priority_questions": {
+  "1": "Production and construction discrepancies",
+  "2": "Basic land combat outcomes",
+  "3": "CAS damage discrepancy (keep both interpretations of the 40% hit-probability factor)",
+  "4": "Fighter combat outcomes",
+  "5": "Naval combat mechanics",
+  "6": "Research timing"
+ },
+ "feasibility_verdicts": {
+  "SCRIPTABLE_FULL_PENDING_IN_GAME_CHECK": "setup and observation mechanisms found in pinned files; in-game behaviour unconfirmed",
+  "SCRIPTABLE_PARTIAL": "setup mostly scriptable; the trigger of the event or part of the observation is manual or unverified",
+  "MANUAL_ASSISTED": "requires manual steps for the essential part",
+  "UNVERIFIED": "a required mechanism has no example in the pinned files"
+ },
+ "levels_note": "Every verdict is level 1 (static) only. No entry has been installed (2), executed in game (3), collected (4) or validated (5).",
+ "entries": [
+  {
+   "id": "IND-001",
+   "family": "IND",
+   "title": "Military factory output",
+   "projects": [
+    "L05",
+    "O06",
+    "S04"
+   ],
+   "capture_backlog": [
+    "CAP-005",
+    "CAP-007"
+   ],
+   "priority_questions": [
+    1
+   ],
+   "lab": "industry_lab",
+   "feasibility": {
+    "verdict": "SCRIPTABLE_FULL_PENDING_IN_GAME_CHECK",
+    "setup_mechanisms": [
+     "S03",
+     "S11",
+     "S09"
+    ],
+    "observation_mechanisms": [
+     "O02",
+     "O05",
+     "O04"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Single production tick; first target of V01b. Readability of production variables needs the smoke test."
+   },
+   "deterministic_single_tick_possible": true,
+   "information_gain_1_to_5": 5,
+   "owner_minutes_estimate": 10,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.5,
+   "rank": 1
+  },
+  {
+   "id": "IND-005",
+   "family": "IND",
+   "title": "Construction speed and modifier stacking",
+   "projects": [
+    "L05",
+    "O05",
+    "S04"
+   ],
+   "capture_backlog": [
+    "CAP-004"
+   ],
+   "priority_questions": [
+    1
+   ],
+   "lab": "industry_lab",
+   "feasibility": {
+    "verdict": "SCRIPTABLE_FULL_PENDING_IN_GAME_CHECK",
+    "setup_mechanisms": [
+     "S07",
+     "S11",
+     "S09"
+    ],
+    "observation_mechanisms": [
+     "O02",
+     "O05"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Needs an isolated mod-defined modifier (S07) as a MANIPULATED_VARIABLE."
+   },
+   "deterministic_single_tick_possible": true,
+   "information_gain_1_to_5": 5,
+   "owner_minutes_estimate": 10,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.5,
+   "rank": 2
+  },
+  {
+   "id": "AIR-006",
+   "family": "AIR",
+   "title": "Excess-thrust agility",
+   "projects": [
+    "L02",
+    "O03"
+   ],
+   "capture_backlog": [
+    "CAP-010"
+   ],
+   "priority_questions": [
+    4
+   ],
+   "lab": "air_lab",
+   "feasibility": {
+    "verdict": "MANUAL_ASSISTED",
+    "setup_mechanisms": [
+     "S04"
+    ],
+    "observation_mechanisms": [
+     "O07"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Designer arithmetic check from screenshots (CAP-010); no combat needed."
+   },
+   "deterministic_single_tick_possible": true,
+   "information_gain_1_to_5": 4,
+   "owner_minutes_estimate": 10,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.4,
+   "rank": 3
+  },
+  {
+   "id": "IND-002",
+   "family": "IND",
+   "title": "Production efficiency growth",
+   "projects": [
+    "L05",
+    "O06",
+    "S04"
+   ],
+   "capture_backlog": [
+    "CAP-005"
+   ],
+   "priority_questions": [
+    1
+   ],
+   "lab": "industry_lab",
+   "feasibility": {
+    "verdict": "SCRIPTABLE_FULL_PENDING_IN_GAME_CHECK",
+    "setup_mechanisms": [
+     "S03",
+     "S11",
+     "S09"
+    ],
+    "observation_mechanisms": [
+     "O02",
+     "O05"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Daily efficiency log over a few weeks of game time."
+   },
+   "deterministic_single_tick_possible": true,
+   "information_gain_1_to_5": 5,
+   "owner_minutes_estimate": 15,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.3333,
+   "rank": 4
+  },
+  {
+   "id": "IND-003",
+   "family": "IND",
+   "title": "Production efficiency cap",
+   "projects": [
+    "L05",
+    "O06"
+   ],
+   "capture_backlog": [
+    "CAP-005",
+    "CAP-014",
+    "CAP-015"
+   ],
+   "priority_questions": [
+    1
+   ],
+   "lab": "industry_lab",
+   "feasibility": {
+    "verdict": "SCRIPTABLE_FULL_PENDING_IN_GAME_CHECK",
+    "setup_mechanisms": [
+     "S03",
+     "S11",
+     "S09"
+    ],
+    "observation_mechanisms": [
+     "O02",
+     "O05"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Relates to the open v0.90 efficiency-cap provenance blocker; evidence must meet the existing audit standard."
+   },
+   "deterministic_single_tick_possible": true,
+   "information_gain_1_to_5": 5,
+   "owner_minutes_estimate": 15,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.3333,
+   "rank": 5
+  },
+  {
+   "id": "RES-001",
+   "family": "RES",
+   "title": "Base research speed",
+   "projects": [
+    "L06",
+    "O07"
+   ],
+   "capture_backlog": [
+    "CAP-002"
+   ],
+   "priority_questions": [
+    6
+   ],
+   "lab": "research_lab",
+   "feasibility": {
+    "verdict": "SCRIPTABLE_FULL_PENDING_IN_GAME_CHECK",
+    "setup_mechanisms": [
+     "S05",
+     "S11",
+     "S09"
+    ],
+    "observation_mechanisms": [
+     "O02",
+     "O05"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Research progress readability needs the smoke test."
+   },
+   "deterministic_single_tick_possible": true,
+   "information_gain_1_to_5": 5,
+   "owner_minutes_estimate": 15,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.3333,
+   "rank": 6
+  },
+  {
+   "id": "IND-004",
+   "family": "IND",
+   "title": "Production line switching and retention",
+   "projects": [
+    "L05",
+    "O06"
+   ],
+   "capture_backlog": [
+    "CAP-005"
+   ],
+   "priority_questions": [
+    1
+   ],
+   "lab": "industry_lab",
+   "feasibility": {
+    "verdict": "SCRIPTABLE_FULL_PENDING_IN_GAME_CHECK",
+    "setup_mechanisms": [
+     "S03",
+     "S11"
+    ],
+    "observation_mechanisms": [
+     "O02",
+     "O05"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Switch of equipment type on a line; efficiency retention."
+   },
+   "deterministic_single_tick_possible": true,
+   "information_gain_1_to_5": 4,
+   "owner_minutes_estimate": 15,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.2667,
+   "rank": 7
+  },
+  {
+   "id": "RES-002",
+   "family": "RES",
+   "title": "Ahead-of-time penalties",
+   "projects": [
+    "L06",
+    "O07"
+   ],
+   "capture_backlog": [
+    "CAP-002"
+   ],
+   "priority_questions": [
+    6
+   ],
+   "lab": "research_lab",
+   "feasibility": {
+    "verdict": "SCRIPTABLE_FULL_PENDING_IN_GAME_CHECK",
+    "setup_mechanisms": [
+     "S05",
+     "S11",
+     "S09"
+    ],
+    "observation_mechanisms": [
+     "O02",
+     "O05"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Same session as RES-001."
+   },
+   "deterministic_single_tick_possible": true,
+   "information_gain_1_to_5": 4,
+   "owner_minutes_estimate": 15,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.2667,
+   "rank": 8
+  },
+  {
+   "id": "RES-004",
+   "family": "RES",
+   "title": "Research modifier stacking",
+   "projects": [
+    "L06",
+    "O07"
+   ],
+   "capture_backlog": [
+    "CAP-002"
+   ],
+   "priority_questions": [
+    6
+   ],
+   "lab": "research_lab",
+   "feasibility": {
+    "verdict": "SCRIPTABLE_FULL_PENDING_IN_GAME_CHECK",
+    "setup_mechanisms": [
+     "S06",
+     "S07",
+     "S11"
+    ],
+    "observation_mechanisms": [
+     "O02",
+     "O05"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Mod-defined modifiers (S07)."
+   },
+   "deterministic_single_tick_possible": true,
+   "information_gain_1_to_5": 4,
+   "owner_minutes_estimate": 15,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.2667,
+   "rank": 9
+  },
+  {
+   "id": "IND-007",
+   "family": "IND",
+   "title": "Consumer goods and available factories",
+   "projects": [
+    "L05",
+    "O06",
+    "S01"
+   ],
+   "capture_backlog": [
+    "CAP-007"
+   ],
+   "priority_questions": [
+    1
+   ],
+   "lab": "industry_lab",
+   "feasibility": {
+    "verdict": "SCRIPTABLE_FULL_PENDING_IN_GAME_CHECK",
+    "setup_mechanisms": [
+     "S11",
+     "S09"
+    ],
+    "observation_mechanisms": [
+     "O02",
+     "O05"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Usable-capacity question (CAP-007)."
+   },
+   "deterministic_single_tick_possible": true,
+   "information_gain_1_to_5": 4,
+   "owner_minutes_estimate": 20,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.2,
+   "rank": 10
+  },
+  {
+   "id": "RES-003",
+   "family": "RES",
+   "title": "Category-specific research bonuses",
+   "projects": [
+    "L06",
+    "O07"
+   ],
+   "capture_backlog": [
+    "CAP-002"
+   ],
+   "priority_questions": [
+    6
+   ],
+   "lab": "research_lab",
+   "feasibility": {
+    "verdict": "SCRIPTABLE_FULL_PENDING_IN_GAME_CHECK",
+    "setup_mechanisms": [
+     "S05",
+     "S11"
+    ],
+    "observation_mechanisms": [
+     "O02",
+     "O05"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Needs bonus technologies or ideas as MANIPULATED_VARIABLE."
+   },
+   "deterministic_single_tick_possible": true,
+   "information_gain_1_to_5": 3,
+   "owner_minutes_estimate": 15,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.2,
+   "rank": 11
+  },
+  {
+   "id": "IND-006",
+   "family": "IND",
+   "title": "Resource shortages",
+   "projects": [
+    "L05",
+    "O06"
+   ],
+   "capture_backlog": [],
+   "priority_questions": [
+    1
+   ],
+   "lab": "NONE_YET",
+   "feasibility": {
+    "verdict": "SCRIPTABLE_PARTIAL",
+    "setup_mechanisms": [
+     "S11"
+    ],
+    "observation_mechanisms": [
+     "O02",
+     "O05"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Industry lab has no resource-shortage block yet."
+   },
+   "deterministic_single_tick_possible": true,
+   "information_gain_1_to_5": 3,
+   "owner_minutes_estimate": 20,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.15,
+   "rank": 12
+  },
+  {
+   "id": "LAND-001",
+   "family": "LAND",
+   "title": "Basic infantry-versus-infantry combat",
+   "projects": [
+    "L01",
+    "O01",
+    "F01"
+   ],
+   "capture_backlog": [
+    "CAP-012"
+   ],
+   "priority_questions": [
+    2
+   ],
+   "lab": "land_lab",
+   "feasibility": {
+    "verdict": "SCRIPTABLE_PARTIAL",
+    "setup_mechanisms": [
+     "S02",
+     "S03",
+     "S08",
+     "S10"
+    ],
+    "observation_mechanisms": [
+     "O03",
+     "O05",
+     "O07"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Battle start is manual (S14); outcome per-battle losses via before/after saves."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 5,
+   "owner_minutes_estimate": 45,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.1111,
+   "rank": 13
+  },
+  {
+   "id": "LAND-007",
+   "family": "LAND",
+   "title": "Organization and strength damage",
+   "projects": [
+    "L01",
+    "O01"
+   ],
+   "capture_backlog": [
+    "CAP-012"
+   ],
+   "priority_questions": [
+    2
+   ],
+   "lab": "land_lab",
+   "feasibility": {
+    "verdict": "SCRIPTABLE_PARTIAL",
+    "setup_mechanisms": [
+     "S02",
+     "S03",
+     "S08",
+     "S10"
+    ],
+    "observation_mechanisms": [
+     "O03",
+     "O05"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Per-day trajectories are not known to be scriptable (O04); saves at fixed days give samples."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 5,
+   "owner_minutes_estimate": 45,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.1111,
+   "rank": 14
+  },
+  {
+   "id": "CAS-001",
+   "family": "CAS",
+   "title": "CAS ground damage without divisional AA",
+   "projects": [
+    "L04",
+    "L01",
+    "L02",
+    "F04"
+   ],
+   "capture_backlog": [
+    "CAP-011"
+   ],
+   "priority_questions": [
+    3
+   ],
+   "lab": "land_lab",
+   "feasibility": {
+    "verdict": "SCRIPTABLE_PARTIAL",
+    "setup_mechanisms": [
+     "S02",
+     "S13",
+     "S03",
+     "S08"
+    ],
+    "observation_mechanisms": [
+     "O05",
+     "O07"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Both interpretations (hit-probability factor present or absent) preserved; per-day division strength read from saves or screenshots."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 5,
+   "owner_minutes_estimate": 60,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.0833,
+   "rank": 15
+  },
+  {
+   "id": "AIR-001",
+   "family": "AIR",
+   "title": "Identical fighters under symmetric conditions",
+   "projects": [
+    "L02",
+    "O03",
+    "F02"
+   ],
+   "capture_backlog": [
+    "CAP-010"
+   ],
+   "priority_questions": [
+    4
+   ],
+   "lab": "air_lab",
+   "feasibility": {
+    "verdict": "UNVERIFIED",
+    "setup_mechanisms": [
+     "S13",
+     "S08"
+    ],
+    "observation_mechanisms": [
+     "O05",
+     "O07"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Air-wing OOB syntax is present (S13); mission start and air-combat logging are unverified."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 4,
+   "owner_minutes_estimate": 60,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.0667,
+   "rank": 16
+  },
+  {
+   "id": "AIR-003",
+   "family": "AIR",
+   "title": "Speed and agility differences",
+   "projects": [
+    "L02",
+    "O03"
+   ],
+   "capture_backlog": [
+    "CAP-010"
+   ],
+   "priority_questions": [
+    4
+   ],
+   "lab": "air_lab",
+   "feasibility": {
+    "verdict": "UNVERIFIED",
+    "setup_mechanisms": [
+     "S13",
+     "S04",
+     "S08"
+    ],
+    "observation_mechanisms": [
+     "O05",
+     "O07"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Needs equal-IC design pairs from the air designer."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 4,
+   "owner_minutes_estimate": 60,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.0667,
+   "rank": 17
+  },
+  {
+   "id": "CAS-002",
+   "family": "CAS",
+   "title": "CAS damage mitigation by divisional AA",
+   "projects": [
+    "L04",
+    "L01",
+    "F04"
+   ],
+   "capture_backlog": [
+    "CAP-011"
+   ],
+   "priority_questions": [
+    3
+   ],
+   "lab": "land_lab",
+   "feasibility": {
+    "verdict": "SCRIPTABLE_PARTIAL",
+    "setup_mechanisms": [
+     "S02",
+     "S13",
+     "S03",
+     "S08"
+    ],
+    "observation_mechanisms": [
+     "O05",
+     "O07"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Paired with CAS-001; same session."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 4,
+   "owner_minutes_estimate": 60,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.0667,
+   "rank": 18
+  },
+  {
+   "id": "LAND-006",
+   "family": "LAND",
+   "title": "Armor and piercing thresholds",
+   "projects": [
+    "L01",
+    "O02",
+    "O01"
+   ],
+   "capture_backlog": [
+    "CAP-001"
+   ],
+   "priority_questions": [
+    2
+   ],
+   "lab": "land_lab",
+   "feasibility": {
+    "verdict": "SCRIPTABLE_PARTIAL",
+    "setup_mechanisms": [
+     "S02",
+     "S03",
+     "S04",
+     "S08"
+    ],
+    "observation_mechanisms": [
+     "O05",
+     "O07"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Needs tank variants (S04); the piercing effect shows in loss ratios, not directly."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 4,
+   "owner_minutes_estimate": 60,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.0667,
+   "rank": 19
+  },
+  {
+   "id": "LAND-008",
+   "family": "LAND",
+   "title": "Equipment losses and post-combat recovery",
+   "projects": [
+    "L01",
+    "F01"
+   ],
+   "capture_backlog": [
+    "CAP-012"
+   ],
+   "priority_questions": [
+    2
+   ],
+   "lab": "land_lab",
+   "feasibility": {
+    "verdict": "SCRIPTABLE_PARTIAL",
+    "setup_mechanisms": [
+     "S02",
+     "S03",
+     "S08"
+    ],
+    "observation_mechanisms": [
+     "O05"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Stockpile before and after combat from saves."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 4,
+   "owner_minutes_estimate": 60,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.0667,
+   "rank": 20
+  },
+  {
+   "id": "CAS-003",
+   "family": "CAS",
+   "title": "CAS aircraft losses to divisional AA",
+   "projects": [
+    "L04",
+    "L02"
+   ],
+   "capture_backlog": [
+    "CAP-011"
+   ],
+   "priority_questions": [
+    3
+   ],
+   "lab": "land_lab",
+   "feasibility": {
+    "verdict": "SCRIPTABLE_PARTIAL",
+    "setup_mechanisms": [
+     "S02",
+     "S13",
+     "S03",
+     "S08"
+    ],
+    "observation_mechanisms": [
+     "O05"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Aircraft count before and after from saves."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 3,
+   "owner_minutes_estimate": 45,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.0667,
+   "rank": 21
+  },
+  {
+   "id": "CAS-005",
+   "family": "CAS",
+   "title": "Air-support combat bonuses",
+   "projects": [
+    "L04",
+    "L01"
+   ],
+   "capture_backlog": [],
+   "priority_questions": [
+    3
+   ],
+   "lab": "land_lab",
+   "feasibility": {
+    "verdict": "SCRIPTABLE_PARTIAL",
+    "setup_mechanisms": [
+     "S02",
+     "S13",
+     "S08"
+    ],
+    "observation_mechanisms": [
+     "O05",
+     "O07"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Compare with CAS-001 sessions."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 3,
+   "owner_minutes_estimate": 45,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.0667,
+   "rank": 22
+  },
+  {
+   "id": "IND-008",
+   "family": "IND",
+   "title": "MIO production modifiers",
+   "projects": [
+    "L05",
+    "O06"
+   ],
+   "capture_backlog": [
+    "CAP-015"
+   ],
+   "priority_questions": [
+    1
+   ],
+   "lab": "NONE_YET",
+   "feasibility": {
+    "verdict": "SCRIPTABLE_PARTIAL",
+    "setup_mechanisms": [
+     "S11"
+    ],
+    "observation_mechanisms": [
+     "O05"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "MIO policy effects (CAP-015); lab block missing."
+   },
+   "deterministic_single_tick_possible": true,
+   "information_gain_1_to_5": 2,
+   "owner_minutes_estimate": 30,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.0667,
+   "rank": 23
+  },
+  {
+   "id": "NAVAL-007",
+   "family": "NAVAL",
+   "title": "Ship sinking and disengagement",
+   "projects": [
+    "L03",
+    "O04",
+    "F03"
+   ],
+   "capture_backlog": [],
+   "priority_questions": [
+    5
+   ],
+   "lab": "naval_lab",
+   "feasibility": {
+    "verdict": "UNVERIFIED",
+    "setup_mechanisms": [
+     "S13"
+    ],
+    "observation_mechanisms": [
+     "O05",
+     "O07"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Named deficiency of the expected-damage model."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 5,
+   "owner_minutes_estimate": 90,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.0556,
+   "rank": 24
+  },
+  {
+   "id": "AIR-002",
+   "family": "AIR",
+   "title": "Air attack and air defense",
+   "projects": [
+    "L02",
+    "O03"
+   ],
+   "capture_backlog": [
+    "CAP-010"
+   ],
+   "priority_questions": [
+    4
+   ],
+   "lab": "air_lab",
+   "feasibility": {
+    "verdict": "UNVERIFIED",
+    "setup_mechanisms": [
+     "S13",
+     "S04",
+     "S08"
+    ],
+    "observation_mechanisms": [
+     "O05",
+     "O07"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Same gaps as AIR-001."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 3,
+   "owner_minutes_estimate": 60,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.05,
+   "rank": 25
+  },
+  {
+   "id": "AIR-004",
+   "family": "AIR",
+   "title": "Numerical superiority",
+   "projects": [
+    "L02",
+    "F02"
+   ],
+   "capture_backlog": [],
+   "priority_questions": [
+    4
+   ],
+   "lab": "air_lab",
+   "feasibility": {
+    "verdict": "UNVERIFIED",
+    "setup_mechanisms": [
+     "S13",
+     "S08"
+    ],
+    "observation_mechanisms": [
+     "O05",
+     "O07"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Several wing sizes in one session."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 3,
+   "owner_minutes_estimate": 60,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.05,
+   "rank": 26
+  },
+  {
+   "id": "AIR-007",
+   "family": "AIR",
+   "title": "Aircraft attrition and reliability",
+   "projects": [
+    "L02",
+    "F02"
+   ],
+   "capture_backlog": [],
+   "priority_questions": [
+    4
+   ],
+   "lab": "air_lab",
+   "feasibility": {
+    "verdict": "UNVERIFIED",
+    "setup_mechanisms": [
+     "S13",
+     "S03"
+    ],
+    "observation_mechanisms": [
+     "O05"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Attrition over days of sorties; logging unverified."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 3,
+   "owner_minutes_estimate": 60,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.05,
+   "rank": 27
+  },
+  {
+   "id": "LAND-003",
+   "family": "LAND",
+   "title": "Entrenchment effects",
+   "projects": [
+    "L01",
+    "F01"
+   ],
+   "capture_backlog": [
+    "CAP-012"
+   ],
+   "priority_questions": [
+    2
+   ],
+   "lab": "land_lab",
+   "feasibility": {
+    "verdict": "SCRIPTABLE_PARTIAL",
+    "setup_mechanisms": [
+     "S02",
+     "S03",
+     "S08"
+    ],
+    "observation_mechanisms": [
+     "O05",
+     "O07"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Entrenchment level of the defender must be read from the UI or a save."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 3,
+   "owner_minutes_estimate": 60,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.05,
+   "rank": 28
+  },
+  {
+   "id": "LAND-005",
+   "family": "LAND",
+   "title": "Terrain and river-crossing effects",
+   "projects": [
+    "L01",
+    "F01"
+   ],
+   "capture_backlog": [
+    "CAP-012"
+   ],
+   "priority_questions": [
+    2
+   ],
+   "lab": "land_lab",
+   "feasibility": {
+    "verdict": "SCRIPTABLE_PARTIAL",
+    "setup_mechanisms": [
+     "S02",
+     "S03",
+     "S08"
+    ],
+    "observation_mechanisms": [
+     "O05",
+     "O07"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Province choice via OOB location (S02); the attack order is manual."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 3,
+   "owner_minutes_estimate": 60,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.05,
+   "rank": 29
+  },
+  {
+   "id": "LAND-002",
+   "family": "LAND",
+   "title": "Combat width and reserve reinforcement",
+   "projects": [
+    "L01",
+    "O01",
+    "F01"
+   ],
+   "capture_backlog": [
+    "CAP-003"
+   ],
+   "priority_questions": [
+    2
+   ],
+   "lab": "land_lab",
+   "feasibility": {
+    "verdict": "SCRIPTABLE_PARTIAL",
+    "setup_mechanisms": [
+     "S02",
+     "S03",
+     "S08"
+    ],
+    "observation_mechanisms": [
+     "O05",
+     "O07"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Reserve entry order observable only by screenshot or save; stochastic."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 4,
+   "owner_minutes_estimate": 90,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.0444,
+   "rank": 30
+  },
+  {
+   "id": "NAVAL-001",
+   "family": "NAVAL",
+   "title": "Symmetric fleet engagement",
+   "projects": [
+    "L03",
+    "O04",
+    "F03"
+   ],
+   "capture_backlog": [],
+   "priority_questions": [
+    5
+   ],
+   "lab": "naval_lab",
+   "feasibility": {
+    "verdict": "UNVERIFIED",
+    "setup_mechanisms": [
+     "S13"
+    ],
+    "observation_mechanisms": [
+     "O05",
+     "O07"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Fleet creation is NEEDS_IN_GAME_CHECK (S13)."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 4,
+   "owner_minutes_estimate": 90,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.0444,
+   "rank": 31
+  },
+  {
+   "id": "AIR-005",
+   "family": "AIR",
+   "title": "Detection and mission efficiency",
+   "projects": [
+    "L02",
+    "F02"
+   ],
+   "capture_backlog": [],
+   "priority_questions": [
+    4
+   ],
+   "lab": "air_lab",
+   "feasibility": {
+    "verdict": "UNVERIFIED",
+    "setup_mechanisms": [
+     "S13",
+     "S08"
+    ],
+    "observation_mechanisms": [
+     "O07"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Detection depends on radar and region; read from UI."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 2,
+   "owner_minutes_estimate": 45,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.0444,
+   "rank": 32
+  },
+  {
+   "id": "CAS-006",
+   "family": "CAS",
+   "title": "Air superiority effects on land combat",
+   "projects": [
+    "L04",
+    "L01",
+    "L02"
+   ],
+   "capture_backlog": [],
+   "priority_questions": [
+    3,
+    4
+   ],
+   "lab": "land_lab",
+   "feasibility": {
+    "verdict": "UNVERIFIED",
+    "setup_mechanisms": [
+     "S02",
+     "S13",
+     "S08"
+    ],
+    "observation_mechanisms": [
+     "O05",
+     "O07"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Needs a controlled air-superiority state; unverified."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 3,
+   "owner_minutes_estimate": 90,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.0333,
+   "rank": 33
+  },
+  {
+   "id": "NAVAL-002",
+   "family": "NAVAL",
+   "title": "Screening efficiency",
+   "projects": [
+    "L03",
+    "O04",
+    "F03"
+   ],
+   "capture_backlog": [],
+   "priority_questions": [
+    5
+   ],
+   "lab": "naval_lab",
+   "feasibility": {
+    "verdict": "UNVERIFIED",
+    "setup_mechanisms": [
+     "S13"
+    ],
+    "observation_mechanisms": [
+     "O05",
+     "O07"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Same."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 3,
+   "owner_minutes_estimate": 90,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.0333,
+   "rank": 34
+  },
+  {
+   "id": "NAVAL-004",
+   "family": "NAVAL",
+   "title": "Light and heavy attack",
+   "projects": [
+    "L03",
+    "O04"
+   ],
+   "capture_backlog": [],
+   "priority_questions": [
+    5
+   ],
+   "lab": "naval_lab",
+   "feasibility": {
+    "verdict": "UNVERIFIED",
+    "setup_mechanisms": [
+     "S13",
+     "S04"
+    ],
+    "observation_mechanisms": [
+     "O05",
+     "O07"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Same."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 3,
+   "owner_minutes_estimate": 90,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.0333,
+   "rank": 35
+  },
+  {
+   "id": "NAVAL-005",
+   "family": "NAVAL",
+   "title": "Torpedo damage",
+   "projects": [
+    "L03",
+    "O04"
+   ],
+   "capture_backlog": [],
+   "priority_questions": [
+    5
+   ],
+   "lab": "naval_lab",
+   "feasibility": {
+    "verdict": "UNVERIFIED",
+    "setup_mechanisms": [
+     "S13",
+     "S04"
+    ],
+    "observation_mechanisms": [
+     "O05",
+     "O07"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Same."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 3,
+   "owner_minutes_estimate": 90,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.0333,
+   "rank": 36
+  },
+  {
+   "id": "NAVAL-006",
+   "family": "NAVAL",
+   "title": "Armor and piercing",
+   "projects": [
+    "L03",
+    "O04"
+   ],
+   "capture_backlog": [],
+   "priority_questions": [
+    5
+   ],
+   "lab": "naval_lab",
+   "feasibility": {
+    "verdict": "UNVERIFIED",
+    "setup_mechanisms": [
+     "S13",
+     "S04"
+    ],
+    "observation_mechanisms": [
+     "O05",
+     "O07"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Same."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 3,
+   "owner_minutes_estimate": 90,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.0333,
+   "rank": 37
+  },
+  {
+   "id": "CAS-004",
+   "family": "CAS",
+   "title": "Terrain-dependent CAS participation",
+   "projects": [
+    "L04",
+    "L01"
+   ],
+   "capture_backlog": [],
+   "priority_questions": [
+    3
+   ],
+   "lab": "land_lab",
+   "feasibility": {
+    "verdict": "SCRIPTABLE_PARTIAL",
+    "setup_mechanisms": [
+     "S02",
+     "S13",
+     "S08"
+    ],
+    "observation_mechanisms": [
+     "O05",
+     "O07"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Province choice by OOB location."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 2,
+   "owner_minutes_estimate": 60,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.0333,
+   "rank": 38
+  },
+  {
+   "id": "LAND-004",
+   "family": "LAND",
+   "title": "Planning bonuses and decay",
+   "projects": [
+    "L01",
+    "S04"
+   ],
+   "capture_backlog": [],
+   "priority_questions": [
+    2
+   ],
+   "lab": "land_lab",
+   "feasibility": {
+    "verdict": "MANUAL_ASSISTED",
+    "setup_mechanisms": [
+     "S02",
+     "S08"
+    ],
+    "observation_mechanisms": [
+     "O07"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Planning requires an order plan; not scriptable (S14)."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 2,
+   "owner_minutes_estimate": 60,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.0333,
+   "rank": 39
+  },
+  {
+   "id": "LAND-009",
+   "family": "LAND",
+   "title": "Mixed division compositions",
+   "projects": [
+    "L01",
+    "O01",
+    "F01"
+   ],
+   "capture_backlog": [
+    "CAP-003"
+   ],
+   "priority_questions": [
+    2
+   ],
+   "lab": "land_lab",
+   "feasibility": {
+    "verdict": "SCRIPTABLE_PARTIAL",
+    "setup_mechanisms": [
+     "S02",
+     "S03",
+     "S08"
+    ],
+    "observation_mechanisms": [
+     "O05",
+     "O07"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Needs many battles; high owner effort."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 3,
+   "owner_minutes_estimate": 120,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.025,
+   "rank": 40
+  },
+  {
+   "id": "LAND-010",
+   "family": "LAND",
+   "title": "Commander and doctrine modifiers",
+   "projects": [
+    "L01",
+    "O01"
+   ],
+   "capture_backlog": [],
+   "priority_questions": [
+    2
+   ],
+   "lab": "land_lab",
+   "feasibility": {
+    "verdict": "SCRIPTABLE_PARTIAL",
+    "setup_mechanisms": [
+     "S02",
+     "S05",
+     "S10",
+     "S08"
+    ],
+    "observation_mechanisms": [
+     "O03",
+     "O05"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Doctrine bonuses are technologies (S05); commander traits via S10."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 2,
+   "owner_minutes_estimate": 90,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.0222,
+   "rank": 41
+  },
+  {
+   "id": "NAVAL-003",
+   "family": "NAVAL",
+   "title": "Fleet positioning",
+   "projects": [
+    "L03",
+    "F03"
+   ],
+   "capture_backlog": [],
+   "priority_questions": [
+    5
+   ],
+   "lab": "naval_lab",
+   "feasibility": {
+    "verdict": "MANUAL_ASSISTED",
+    "setup_mechanisms": [
+     "S13"
+    ],
+    "observation_mechanisms": [
+     "O07"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Positioning is manual (S14)."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 2,
+   "owner_minutes_estimate": 90,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.0222,
+   "rank": 42
+  },
+  {
+   "id": "AIR-008",
+   "family": "AIR",
+   "title": "Sustained air campaigns",
+   "projects": [
+    "L02",
+    "F02",
+    "S05"
+   ],
+   "capture_backlog": [],
+   "priority_questions": [
+    4
+   ],
+   "lab": "air_lab",
+   "feasibility": {
+    "verdict": "UNVERIFIED",
+    "setup_mechanisms": [
+     "S13",
+     "S03"
+    ],
+    "observation_mechanisms": [
+     "O02",
+     "O05"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Long sessions; weekly saves."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 2,
+   "owner_minutes_estimate": 120,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.0167,
+   "rank": 43
+  },
+  {
+   "id": "NAVAL-008",
+   "family": "NAVAL",
+   "title": "Carrier air wings",
+   "projects": [
+    "L03",
+    "L04",
+    "O03"
+   ],
+   "capture_backlog": [],
+   "priority_questions": [
+    5
+   ],
+   "lab": "NONE_YET",
+   "feasibility": {
+    "verdict": "UNVERIFIED",
+    "setup_mechanisms": [
+     "S13"
+    ],
+    "observation_mechanisms": [
+     "O05"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "No carrier-wing scenario in the labs yet."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 2,
+   "owner_minutes_estimate": 120,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.0167,
+   "rank": 44
+  },
+  {
+   "id": "NAVAL-009",
+   "family": "NAVAL",
+   "title": "Night and weather effects",
+   "projects": [
+    "L03"
+   ],
+   "capture_backlog": [],
+   "priority_questions": [
+    5
+   ],
+   "lab": "naval_lab",
+   "feasibility": {
+    "verdict": "UNVERIFIED",
+    "setup_mechanisms": [
+     "S13"
+    ],
+    "observation_mechanisms": [
+     "O07"
+    ],
+    "basis": "static study only (docs/validation/FEASIBILITY.md); not executed in game",
+    "note": "Weather is not controllable (S15-like gap)."
+   },
+   "deterministic_single_tick_possible": false,
+   "information_gain_1_to_5": 1,
+   "owner_minutes_estimate": 120,
+   "estimate_provenance": "ESTIMATE",
+   "gain_per_owner_minute": 0.0083,
+   "rank": 45
+  }
+ ]
+}
