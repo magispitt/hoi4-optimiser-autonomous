@@ -51,3 +51,16 @@ evidence transfers to the new version.
 `tools/gamedata/read_set.json`: every `common/`, `history/`, `events/` and `map/` path that this repository's tools
 reference in the pinned archive (derived by `derive_read_set.py`, a lower bound), plus labelled chosen extras
 (map logistics files, English localisation) and `documentation/*.md`. Symlinks are skipped.
+
+## 6. Version registry and mismatch guards (V02b)
+`tools/gamedata/registry.json` lists the game-data versions this repository can resolve (1.19.2 baseline, the default;
+nothing is overwritten when a version is added). Static level only: nothing here ran against a real install.
+- `py -3 tools\gamedata\registry.py list` shows versions and whether each archive is present locally.
+- After you publish an export (section 3): `py -3 tools\gamedata\registry.py register gamedata\manifests\hoi4-<version>.manifest.json`
+  adds a `REGISTERED_UNSUPPORTED` entry pointing at the private release asset (repository, tag, asset, SHA-256).
+- `py -3 tools\gamedata\registry.py fetch <version>` downloads it with `gh api` into `%USERPROFILE%\.cache\hoi4-optimiser\gamedata`
+  (or `HOI4_GAMEDATA_CACHE`; a folder inside the repository is refused), verifies the SHA-256 and fails clearly if access is missing (OA-005).
+- Tools take `--game-version <v>` (default 1.19.2: behaviour unchanged). `land_lab` scenarios and experiment specs, predictions and
+  evidence carry the version; combining different versions exits 2 (`VERSION_INCOMPATIBLE`) unless `--allow-version-mismatch`
+  is given, which prints `VERSION_MISMATCH` above and below the text output and adds it to JSON.
+- Registered means resolvable, not supported: only V02c's diff and impact report can say what transfers.

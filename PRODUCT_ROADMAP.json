@@ -852,11 +852,11 @@
         "bootstrap/original_seed_control manifests"
       ],
       "status": "IN_PROGRESS",
-      "coverage": "V02a (2026-12-15, static level only): tools/gamedata/import_hoi4.py (+ .ps1 wrapper, derive_read_set.py, read_set.json) detects version/checksum/DLC, selects the project's read set, hashes, compares with the committed 1.19.2 manifest (gamedata/manifests/hoi4-1.19.2.manifest.json, 5660 files from the pinned archive) and writes a versioned export zip + manifest; exports go to the private repository magispitt/hoi4-gamedata as release assets. Tested only against a synthetic fake install. No registry/mismatch guards, diff/impact or rollback doc yet; nothing run on a real install.",
+      "coverage": "V02a (2026-12-15, static level only): tools/gamedata/import_hoi4.py (+ .ps1 wrapper, derive_read_set.py, read_set.json) detects version/checksum/DLC, selects the project's read set, hashes, compares with the committed 1.19.2 manifest (gamedata/manifests/hoi4-1.19.2.manifest.json, 5660 files from the pinned archive) and writes a versioned export zip + manifest; exports go to the private repository magispitt/hoi4-gamedata as release assets. Tested only against a synthetic fake install. V02b (2026-12-15, static level only): tools/gamedata/registry.json + registry.py register game-data versions (1.19.2 baseline, default, unchanged behaviour; newer versions are private-release entries added by `registry.py register <manifest>`, fetched to a cache outside the git tree with gh api and SHA-256 verified); land_lab and register_prediction accept --game-version and --allow-version-mismatch, scenarios may carry game_version, and a mismatch fails closed (exit 2) or is labelled VERSION_MISMATCH. Not yet wired: air_lab, naval_lab, research_lab, industry_lab, combined_arms_lab, optimizers and the other tools that read the pinned zip directly. No newer version registered (none exported); no diff/impact or rollback doc yet; nothing run on a real install.",
       "validation": "none",
       "gaps": [
         "Windows import utility (version detection, checksums, hashes, DLC list, minimal export).",
-        "Version registry with mismatch guards; multiple versions side by side.",
+        "Version registry with mismatch guards; multiple versions side by side (V02b: registry, land_lab and prediction guards done; remaining laboratories and optimizers still read the pinned zip directly).",
         "Diff (numeric, structural, ids, scripted behaviour) and impact map to tools and tests.",
         "Old-save rollback procedure documentation.",
         "Storage of newer exports: proprietary files must not be published; location is an owner decision (the repository is public)."
@@ -871,7 +871,7 @@
         "note": "A new export alone is not support for a new version."
       },
       "next_work": [
-        "V02b registry + mismatch guards",
+        "V02b follow-up: wire --game-version/--allow-version-mismatch into the remaining laboratories and optimizers",
         "V02c diff + impact",
         "V02d rollback/old-save doc"
       ],

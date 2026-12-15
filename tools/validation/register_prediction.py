@@ -35,12 +35,12 @@ def head_commit() -> str:
     return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
 
 
-def predict(spec: dict, commit: str) -> dict:
+def predict(spec: dict, commit: str, zip_path: Path = ZIP) -> dict:
     lab = spec["lab_scenario"]
     if lab["lab"] != "industry_lab":
         raise es.SpecError("register_prediction supports industry_lab scenarios only (V01b)")
     from tools.approx import industry_lab as il
-    with zipfile.ZipFile(ZIP) as zf:
+    with zipfile.ZipFile(zip_path) as zf:
         rep = il.build_report(zf, lab["scenario"])
     pol = rep["policies"][0]["at_war_date"]["value"]
     equip = next(iter(pol["equipment_units"]))
@@ -52,7 +52,7 @@ def predict(spec: dict, commit: str) -> dict:
         "observations_present": False,
         "dataset_role": "VALIDATION",
         "game": {"version": spec["game"]["version"], "version_basis": spec["game"]["version_basis"],
-                 "archive_sha256": file_sha(ZIP)},
+                 "archive_sha256": file_sha(zip_path)},
         "repository_commit_at_generation": commit,
         "scenario_sha256": canon_sha(lab["scenario"]),
         "lab": {"name": "industry_lab", "report_schema": rep["schema"], "classification": rep["classification"],
@@ -82,6 +82,8 @@ def main(argv=None) -> int:
     ap.add_argument("out")
     ap.add_argument("--commit")
     ap.add_argument("--check", action="store_true", help="verify the committed file's hash against the spec's registration")
+    from tools.gamedata import registry as reg
+    reg.add_cli_arguments(ap)
     a = ap.parse_args(argv)
     spec = es.validate_experiment(json.loads(Path(a.spec).read_text(encoding="utf-8")))
     out = Path(a.out)
@@ -90,7 +92,17 @@ def main(argv=None) -> int:
         ok = reg["status"] == "REGISTERED" and reg["sha256"] == file_sha(out)
         print("PREDICTION_HASH_OK" if ok else "PREDICTION_HASH_MISMATCH")
         return 0 if ok else 1
-    out.write_text(json.dumps(predict(spec, a.commit or head_commit()), indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    try:  # V02b: the data a prediction is computed from must be the version the spec names
+        data_version = a.game_version or reg.default_version()
+        check = reg.check_versions([spec, data_version], a.allow_version_mismatch)
+        zip_path = reg.resolve_zip(data_version)
+    except reg.VersionError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+    pred = predict(spec, a.commit or head_commit(), zip_path)
+    if check["mismatch"]:
+        reg.label_report(pred, check)
+    out.write_text(json.dumps(pred, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     print(f"wrote {out} sha256 {file_sha(out)}")
     return 0
 

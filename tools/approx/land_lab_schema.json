@@ -9,6 +9,7 @@
   "start": {"unit": "YYYY.M.D", "default": "1936.1.1", "description": "research start date for tech_at_date"},
   "dlc": {"unit": "list of DLC names", "default": [], "description": "enabled DLCs for template legality"},
   "stat_context": {"unit": "date|none", "default": "date", "description": "see division_eval"},
+  "game_version": {"unit": "registered game version", "default": "1.19.2", "description": "game-data version this scenario was written for (tools/gamedata/registry.json); a different --game-version fails closed unless --allow-version-mismatch (V02b)"},
   "sides": {"required": true, "unit": "object with keys mine and enemy"},
   "battle": {"unit": "object"},
   "sizing": {"unit": "object"},

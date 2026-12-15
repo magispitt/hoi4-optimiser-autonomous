@@ -103,6 +103,16 @@ def validate_experiment(exp, check_lab=True):
     return exp
 
 
+def check_game_versions(*items, allow_mismatch=False):
+    """Registry-backed variant of ``require_same_game_version`` (V02b): returns the check result, and with
+    ``allow_mismatch`` the labelled mismatch instead of raising. Callers must carry the banner into every output."""
+    from tools.gamedata import registry
+    try:
+        return registry.check_versions(list(items), allow_mismatch)
+    except registry.VersionError as exc:
+        raise SpecError(str(exc)) from exc
+
+
 def require_same_game_version(*items):
     """Guard against silently combining data from different game versions (directive section 11).
 

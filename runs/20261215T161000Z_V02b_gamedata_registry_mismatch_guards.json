@@ -1,0 +1,58 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-15T16:06:06Z",
+ "run_finished_at": "2026-12-15T16:20:00Z",
+ "starting_commit": "4b3d99cbc912352886ed67303c322c426205f648",
+ "precommit_head": "4b3d99cbc912352886ed67303c322c426205f648",
+ "topic": "V02b: game-data version registry, --game-version resolution and fail-closed version-mismatch guards (land_lab, predictions, experiment specs)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/gamedata/registry.json",
+  "tools/gamedata/registry.py",
+  "tools/gamedata/test_registry.py",
+  "tools/approx/land_lab.py",
+  "tools/approx/land_lab_schema.json",
+  "tools/validation/register_prediction.py",
+  "tools/validation/experiment_spec.py",
+  "docs/gamedata/IMPORT_GUIDE.md",
+  "PRODUCT_ROADMAP.json",
+  ".github/workflows/control-plane.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261215T161000Z_V02b_gamedata_registry_mismatch_guards.json"
+ ],
+ "tests": [
+  {
+   "name": "tools/gamedata/test_registry.py + tools/validation + tools/gamedata/test_import_hoi4.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "67 passed (13 new V02b regressions: registry hashes match the committed manifest and pinned zip; default resolution unchanged; unregistered/malformed version rejected; mismatch rejected and override labelled; cache inside the git tree refused; fetch verified, tampered cache and wrong SHA-256 rejected, gh failure explained; register never overwrites and requires storage; land_lab exit 2 on mismatch, labelled output on override, default JSON has no new keys; IND-001 prediction regenerates byte-identically; mismatched prediction rejected with exit 2)"
+  },
+  {
+   "name": "tools/approx/tests land_lab, batch, cas, directive examples, readiness, ci_workflow",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "95 passed; default land_lab JSON output byte-identical before and after the change (cmp on ger_attacks_fra_1939)"
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout",
+   "details": "CONTROL_PLANE_OK"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "4b3d99cbc912352886ed67303c322c426205f648",
+  "status": "PASS",
+  "details": "HOI4 repository validation success at the starting HEAD. Exact-SHA CI of this commit is recorded by END telemetry or the next receipt."
+ },
+ "evidence_used": [
+  "OWNER_DIRECTIVE_2026-12-15.md sections 10-11 and 13",
+  "gamedata/manifests/hoi4-1.19.2.manifest.json",
+  "pinned archive baseline/v089/project/HOI4 basic information.zip (SHA-256 f5cda349e661ab608534f15723ecc591d890873d3221a35092412c8c52cdb845)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Cursor 206 (O02a). Follow-up for V02: wire --game-version/--allow-version-mismatch into air_lab, naval_lab, research_lab, industry_lab, combined_arms_lab and the optimizers; V02c diff and impact report needs an export (OA-002/OA-005) or synthetic changes.",
+ "notes": "WORKER run, cursor 205 -> 206. Project V02. user_can_now: register a newer game-data version from its published export manifest, fetch and SHA-256-verify it into a cache outside the git tree, and run land_lab or register a prediction against a chosen --game-version; a scenario, spec or prediction of a different version is refused (exit 2, VERSION_INCOMPATIBLE) unless --allow-version-mismatch is given, which prints VERSION_MISMATCH above and below text output and adds it to JSON. example_command: python3 -m tools.approx.land_lab ger_attacks_fra_1939 --game-version 1.20.0 (exit 2: not registered) and python3 tools/gamedata/registry.py check 1.19.2 1.20.0 [--allow-version-mismatch]. evidence: 13 new regressions plus byte-identical default land_lab output and IND-001 prediction regeneration. Five levels: static validation EXECUTED (tests above, synthetic registries and fake gh only); installation NOT_EXECUTED; in-game execution NOT_EXECUTED (this environment cannot launch HOI4); evidence collection NOT_EXECUTED; model validation NOT_EXECUTED. remaining_limitations: only land_lab, register_prediction and the spec helper are wired; the other laboratories and optimizers still read the pinned 1.19.2 zip directly and are not guarded; no newer version is registered because none has been exported, so fetch of a real release is untested beyond a faked gh; the registered status REGISTERED_UNSUPPORTED means resolvable, not supported (V02c). effects_on_dependent_projects: V02c can diff registered versions; V01c compare.py can use check_versions/VersionMismatchError for the VERSION_INCOMPATIBLE classification; no certified v0.89 artifact, evidence or exact owner touched; land_lab_schema gained one optional key (game_version), default behaviour unchanged. known_failures: none observed. approximation-tools CI is path-triggered by the land_lab change and takes about 60-70 minutes, so the chain stops after this task. owner_action: none new (OA-002 and OA-005 remain optional)."
+}

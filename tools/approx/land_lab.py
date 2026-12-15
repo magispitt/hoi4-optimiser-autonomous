@@ -809,6 +809,8 @@ def main(argv=None):
     ap.add_argument("--list-batches", action="store_true")
     ap.add_argument("--list-doctrine-sources", action="store_true")
     ap.add_argument("--zip", default=None)
+    from tools.gamedata import registry as _reg
+    _reg.add_cli_arguments(ap)
     a = ap.parse_args(argv)
     try:
         if a.list_batches:
@@ -832,8 +834,16 @@ def main(argv=None):
         if not a.scenario:
             raise LandLabError("give a scenario file or example name")
         scenario, base = load_scenario(a.scenario)
-        with open_pinned(a.zip) as zf:
-            rep = build_report(zf, scenario, base, zip_path=a.zip)
+        zip_arg, vcheck = _reg.resolve_for_tool(a.game_version, scenario.get("game_version"),
+                                                a.allow_version_mismatch, a.zip)
+        with open_pinned(zip_arg) as zf:
+            rep = build_report(zf, scenario, base, zip_path=zip_arg)
+        if vcheck["mismatch"] or a.game_version or scenario.get("game_version"):
+            _reg.label_report(rep, vcheck)  # default runs stay byte-identical to before V02b
+    except _reg.VersionError as exc:
+        print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "result": "UNRESOLVED",
+                          "error": str(exc)}))
+        return 2
     except (dm.MatchupError, de.DivisionEvalError, DesignerBridgeError, TechAtDateError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "result": "UNRESOLVED",
                           "error": str(exc)}))
@@ -847,7 +857,10 @@ def main(argv=None):
             return 2
     render = {"json": lambda r: json.dumps(r, indent=1, default=str), "text": render_text,
               "markdown": render_markdown}
-    print(render[a.format](rep))
+    out = render[a.format](rep)
+    if rep.get("VERSION_MISMATCH") and a.format != "json":
+        out = f"!!! {rep['VERSION_MISMATCH']} !!!\n\n{out}\n\n!!! {rep['VERSION_MISMATCH']} !!!"
+    print(out)
     return 0
 
 

@@ -1,0 +1,23 @@
+{
+ "schema": "hoi4_gamedata_registry/1",
+ "note": "Registry of supported game-data versions (V02b). Versions are added, never overwritten. A registered version is data that can be resolved; it is NOT a claim that any calculator, laboratory or evidence supports that version (V02c). Exports of newer versions live in the private repository magispitt/hoi4-gamedata as release assets (OA-001, OA-005); register them from their published manifest with `python tools/gamedata/registry.py register <manifest>`.",
+ "default_version": "1.19.2",
+ "versions": {
+  "1.19.2": {
+   "status": "SUPPORTED_BASELINE",
+   "manifest": "gamedata/manifests/hoi4-1.19.2.manifest.json",
+   "manifest_sha256": "ed84f97d246dafedbde37b44552cb70419f2e1677c55f2d3ca8a4dc1c60cd1ac",
+   "manifest_id": "hoi4_gamedata_manifest/1:1.19.2:files_digest=6801326c7d75c34c70cfc67024b6ae61497fe4105b96bcce264d84d986dcc1ac",
+   "source": {
+    "kind": "repository_zip",
+    "path": "baseline/v089/project/HOI4 basic information.zip",
+    "sha256": "f5cda349e661ab608534f15723ecc591d890873d3221a35092412c8c52cdb845"
+   },
+   "simulators": {
+    "land_designer": "0.14.0",
+    "air_combat_simulator": "2.7.0",
+    "naval_combat_simulator": "2.2.0"
+   }
+  }
+ }
+}
