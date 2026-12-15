@@ -1,0 +1,68 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-15T02:05:54Z",
+ "run_finished_at": "2026-12-15T02:16:50Z",
+ "starting_commit": "b4b65eb1c56c6e2a815c0bb96632290e821ef8c2",
+ "precommit_head": "b4b65eb1c56c6e2a815c0bb96632290e821ef8c2",
+ "topic": "O03a: rank aircraft designs for a mission by air_lab equal-IC campaigns (air_rank; air_designs --objective campaign); cursor 195 -> 196",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/approx/air_rank.py",
+  "tools/approx/air_rank_schema.json",
+  "tools/approx/air_rank_requests/ger_vs_eng_1939_fighter.json",
+  "tools/approx/air_designs.py",
+  "tools/approx/__main__.py",
+  "tools/approx/project_readiness.py",
+  "tools/approx/README.md",
+  "tools/approx/tests/test_air_rank.py",
+  "tools/approx/tests/ci_shard.py",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261215T021650Z_O03a_aircraft_campaign_ranking.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_air_rank, test_air_designs, test_air_lab, test_air_naval_combat (71 passed; before the front-door registration)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_front_door, test_project_readiness, test_air_lab_examples, test_air_matchup, test_modifier_overlay, test_air_thrust_overlay, test_air_stat_check, test_cache (157 passed, 1 failed: air_rank missing from the front-door list; fixed and re-run below)",
+   "status": "FAIL",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_front_door, test_project_readiness, test_air_rank after registering air_rank (104 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_milestone_a.py test_plan_config.py -k 'readiness or gate' (12 passed, 34 deselected)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "b4b65eb1c56c6e2a815c0bb96632290e821ef8c2",
+  "status": "PASS",
+  "details": "HOI4 repository validation success; HOI4 approximation tools success; source-contract NOT_APPLICABLE."
+ },
+ "evidence_used": [
+  "pinned game files (read-only)",
+  "certified Air Designer v0.8 and Air Combat Simulator v2.7 through designer_bridge, unmodified"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[196] (L01g).",
+ "notes": "project: O03. user can now: rank a country's fighter or heavy-fighter designs against a stated enemy design set by the same equal-IC campaign air_lab runs, and re-run each recommendation in air_lab. example: python -m tools.approx.air_rank ger_vs_eng_1939_fighter --emit-scenarios OUT, then python -m tools.approx.air_lab OUT/air_rank_GER_vs_ENG_1939_9_1_rank1.json. result of that example (PLANNING_APPROXIMATION, technologies typed in as assumptions): 581 Pareto designs, 103 campaign-fought; top design geometric mean IC exchange 4.207 (worst 3.504); the single-stat top air_attack design gets 1.441 (worst 1.000). evidence: emitted scenarios reproduce the reported figures by test; aggregation equals build_equal_ic_matrix rows; a manual run with every Pareto design campaign-fought, and one with a 1-day horizon, kept the same top three, and a 3,500 IC / 180 day / 8 combats run kept the same top two (not a committed test). limitations: fighter kernel only (CAS and naval strike fail closed); enemy design set is assumed; production resources, research cost, MIO and doctrines do not enter; screening uses one combat so a design outside the screen is not campaign-fought; no O03 readiness record (O03b). the default --objective combat ranking and acceptance records are unchanged. effects: O03b can build examples and the readiness record on this; PRODUCT_ROADMAP.json O03 text is left for the planner. flagship advisor and benchmark results unchanged. known failures: none new."
+}

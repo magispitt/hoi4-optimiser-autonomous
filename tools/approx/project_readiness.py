@@ -40,6 +40,7 @@ _GROUPS = {
                           "m008l_cross_benchmark milestone_a_bounds milestone_a_diagnosis milestone_a_feasibility "
                           "milestone_a_remedy_probe milestone_a_width_range",
     ("O02", "optimizer"): "m013_ic_exact_measurement",
+    ("O03", "optimizer"): "air_rank",
     ("O05", "optimizer"): "opening_plan",
     ("S01", "laboratory"): "country_start save_summary start_oob start_stockpile",
     ("S01", "model_validation"): "country_start_check",

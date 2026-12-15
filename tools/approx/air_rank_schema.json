@@ -1,0 +1,28 @@
+{
+ "schema": "air_rank_request/1",
+ "note": "PLANNING_APPROXIMATION. Allowed keys of an air_rank request file, with units, defaults and provenance. air_rank rejects any key not listed here.",
+ "top": {
+  "schema": {"required": true, "unit": "text", "description": "must be air_rank_request/1"},
+  "name": {"unit": "text", "description": "label shown in the report"},
+  "description": {"unit": "text", "description": "free text"},
+  "date": {"required": true, "unit": "YYYY.M.D", "provenance": "APPROXIMATED", "description": "date of the technology sets (both sides)"},
+  "start": {"unit": "YYYY.M.D", "default": "1936.1.1", "provenance": "APPROXIMATED", "description": "research start date for tech_at_date"},
+  "dlc": {"unit": "list of DLC names", "default": ["By Blood Alone"], "provenance": "APPROXIMATED"},
+  "mission": {"unit": "air_superiority|interception", "default": "air_superiority", "provenance": "APPROXIMATED", "description": "other missions have no certified combat kernel and are rejected"},
+  "designer_mission": {"unit": "fighter|heavy", "default": "fighter", "provenance": "APPROXIMATED", "description": "air_designs mission that generates the candidates"},
+  "tag": {"required": true, "unit": "country tag", "provenance": "APPROXIMATED"},
+  "assume_technologies": {"unit": "list of technology ids", "default": [], "provenance": "APPROXIMATED"},
+  "enemy": {"required": true, "unit": "object"},
+  "budget_ic": {"unit": "IC per side per engagement", "default": 35000, "provenance": "APPROXIMATED"},
+  "horizon_days": {"unit": "integer 1..180", "default": 30, "provenance": "APPROXIMATED"},
+  "combats_per_day": {"unit": "integer 1..8", "default": 3, "provenance": "APPROXIMATED"},
+  "candidates": {"unit": "integer 1..2000", "default": 100, "provenance": "APPROXIMATED", "description": "designs fought in campaigns; the rest of the Pareto set is screened out by one equal-IC combat each"},
+  "top": {"unit": "integer 1..20", "default": 3},
+  "limit": {"unit": "integer 1..20000", "default": 20000, "provenance": "APPROXIMATED", "description": "designs generated per airframe (safety bound)"}
+ },
+ "enemy": {
+  "tag": {"required": true, "unit": "country tag", "provenance": "APPROXIMATED"},
+  "assume_technologies": {"unit": "list of technology ids", "default": [], "provenance": "APPROXIMATED"},
+  "designs": {"unit": "list of 1 to 10 air_lab design objects (rank, design_id or airframe_id + modules)", "provenance": "APPROXIMATED", "description": "the enemy design set; default: the enemy's best candidate in each of air_attack, air_defence, agility and maximum_speed"}
+ }
+}

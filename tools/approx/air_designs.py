@@ -27,6 +27,7 @@ CLI:  python -m tools.approx.air_designs --tag <TAG> --date <YYYY.M.D>
           --mission fighter|cas|naval|heavy [--objective STAT[/ic]] [--top N] [--limit K]
           [--research-targets ID ...] [--priority-file F] [--assume-technologies ID ...]
           [--dlc NAME ...] [--start 1936.1.1] [--format json|text]
+      --objective campaign --enemy <TAG> ranks by equal-IC air_lab campaigns (O03a, see ``air_rank``).
 """
 from __future__ import annotations
 
@@ -65,6 +66,7 @@ def parse_objective(obj, mission):
 
 
 COMBAT_OBJECTIVE = "combat"  # R004: build_report/CLI default; designs_for keeps the single-stat default
+CAMPAIGN_OBJECTIVE = "campaign"  # O03a: CLI only; delegated to air_rank
 
 
 def opposing_technologies(zf, enemy, date, start, dlcs=None):
@@ -294,13 +296,38 @@ def render_text(rep):
     return "\n".join(L)
 
 
+def _campaign(a):
+    """``--objective campaign``: the same request air_rank reads from a file."""
+    from tools.approx import air_rank as ar
+    unsupported = [flag for flag, v in (("--modifiers", a.modifiers), ("--modifiers-what-if", a.modifiers_what_if),
+                                        ("--thrust-agility", a.thrust_agility), ("--priority-file", a.priority_file),
+                                        ("--research-targets", a.research_targets)) if v]
+    why = f"--objective campaign does not take {unsupported}" if unsupported else None
+    if a.mission not in ("fighter", "heavy"):
+        why = f"mission {a.mission!r} is UNRESOLVED for --objective campaign: certified fighter kernel only"
+    if not a.enemy:
+        why = why or "--objective campaign needs --enemy"
+    if why:
+        print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": why}))
+        return 2
+    req = {"schema": ar.REQUEST_SCHEMA, "date": a.date, "start": a.start, "tag": a.tag,
+           "designer_mission": a.mission, "assume_technologies": list(a.assume_technologies),
+           "enemy": {"tag": a.enemy, "assume_technologies": list(a.enemy_assume_technologies)},
+           "top": min(a.top, 20), "limit": a.limit}
+    if a.dlc is not None:
+        req["dlc"] = list(a.dlc)
+    return ar.run_cli(req, a.format, a.emit_scenarios, a.zip)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Air designs for a date (PLANNING_APPROXIMATION)")
     ap.add_argument("--tag", required=True)
     ap.add_argument("--date", required=True)
     ap.add_argument("--mission", required=True, help="fighter|cas|naval|heavy")
-    ap.add_argument("--objective", default=None, help="combat (default) or a stat in the mission view, optional /ic suffix")
-    ap.add_argument("--enemy", default=None, help="combat objective: fight this tag's designs at the date")
+    ap.add_argument("--objective", default=None, help="combat (default), campaign (needs --enemy; see air_rank) or a stat in the mission view, optional /ic")
+    ap.add_argument("--enemy", default=None, help="combat/campaign objective: fight this tag's designs at the date")
+    ap.add_argument("--enemy-assume-technologies", nargs="*", default=[], help="campaign objective only")
+    ap.add_argument("--emit-scenarios", default=None, help="campaign objective only: write air_lab scenarios here")
     ap.add_argument("--top", type=int, default=DEFAULT_TOP)
     ap.add_argument("--limit", type=int, default=DEFAULT_LIMIT)
     ap.add_argument("--research-targets", nargs="*", default=[])
@@ -317,7 +344,11 @@ def main(argv=None):
     a = ap.parse_args(argv)
     from tools.approx.designer_bridge import DesignerBridgeError
     from tools.approx.tech_at_date import TechAtDateError, read_priority_file
+    if a.objective == CAMPAIGN_OBJECTIVE:
+        return _campaign(a)
     try:
+        if a.enemy_assume_technologies or a.emit_scenarios:
+            raise AirDesignsError("--enemy-assume-technologies and --emit-scenarios apply to --objective campaign only")
         mods = mo.load_for_run(a.modifiers, a.tag, a.date, a.modifiers_what_if)
         targets = list(a.research_targets)
         if a.priority_file:
