@@ -96,6 +96,10 @@ jobs:
           python -m pip install --disable-pip-version-check pytest
           python -B -m pytest -q -p no:cacheprovider tools/validation/test_experiment_spec.py
 
+      - name: V01b testing-mod generator, static checker and IND-001 pre-registered prediction regressions (static only)
+        run: |
+          python -B -m pytest -q -p no:cacheprovider tools/validation/test_build_mod.py
+
       - name: V02a game-data import utility and 1.19.2 manifest regressions (synthetic install, static only)
         run: |
           python -B -m pytest -q -p no:cacheprovider tools/gamedata/test_import_hoi4.py

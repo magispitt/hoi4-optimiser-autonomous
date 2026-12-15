@@ -1,0 +1,180 @@
+{
+  "schema": "experiment_spec/1",
+  "id": "IND-001",
+  "catalogue_id": "IND-001",
+  "title": "Military factory output over 31 days (ROM, 1936.1.1 to 1936.2.1)",
+  "question": "How many infantry_equipment_1 does ROM produce between 1936.1.1 and 1936.2.1 with its military factories on infantry equipment, compared with the industrial laboratory's low/central/high forecast?",
+  "game": {
+    "version": "1.19.2",
+    "version_basis": "PINNED_FILES",
+    "build_checksum": null,
+    "dlc": [],
+    "mods": []
+  },
+  "countries": [
+    {
+      "tag": "ROM",
+      "role": "PLAYER"
+    }
+  ],
+  "start_date": "1936.1.1",
+  "technologies": {
+    "set": [],
+    "note": "start-of-game technologies of the bookmark; none added"
+  },
+  "designs": [
+    {
+      "name": "infantry_equipment_1",
+      "quantity": 0
+    }
+  ],
+  "compositions": [
+    {
+      "side": "ROM",
+      "kind": "none",
+      "count": 0
+    }
+  ],
+  "modifiers_and_conditions": [],
+  "independent_variables": [
+    {
+      "name": "days_observed",
+      "levels": [
+        31
+      ]
+    }
+  ],
+  "controlled_variables": [
+    {
+      "name": "military_factories_assigned",
+      "value": "requested_factories = 7 on infantry_equipment_1 from the start",
+      "how_controlled": "add_equipment_production at on_startup (S11); vanilla starting lines are NOT removed (NEEDS_IN_GAME_CHECK, see known_limitations)"
+    },
+    {
+      "name": "new_construction",
+      "value": "owner queues none",
+      "how_controlled": "owner instruction; the lab's mil-only policy adds factories during the month, so this is a recorded deviation"
+    },
+    {
+      "name": "consumer_goods_share",
+      "value": "game default",
+      "how_controlled": "recorded, not changed"
+    }
+  ],
+  "measured_outcomes": [
+    {
+      "name": "equipment_stockpile_delta",
+      "unit": "equipment",
+      "observation_methods": [
+        "O02",
+        "O05"
+      ],
+      "tolerance": null
+    },
+    {
+      "name": "production_efficiency",
+      "unit": "fraction",
+      "observation_methods": [
+        "O02",
+        "O05"
+      ],
+      "tolerance": null
+    }
+  ],
+  "repetitions": {
+    "required": 1,
+    "deterministic": true,
+    "basis": "production is a deterministic daily tick in the model; ESTIMATE until a second run confirms identical output"
+  },
+  "known_limitations": [
+    "Whether production variables are readable from script is NEEDS_IN_GAME_CHECK (FEASIBILITY.md E2); the fallback is before/after saves.",
+    "The pinned files are 1.19.2; the owner's installed game is newer, so a prediction from these files is not a prediction of that executable until V02 reports the diff.",
+    "The mod cannot remove ROM's vanilla starting production lines (no verified effect), so total output includes lines the lab does not model; compare only the infantry_equipment_1 line from the save or log.",
+    "The lab's baseline policy builds military factories during January 1936 while the owner is told to queue none: the lab prediction may overstate output by the contribution of factories completed in the month.",
+    "Daily log lines carry only a day counter; stockpile and efficiency are read from before/after saves (O05) unless the smoke test shows script-readable values (FEASIBILITY.md E2).",
+    "The prediction range is the PROVISIONAL M017 low/central/high spread, about a factor of five wide: agreement within it is weak evidence."
+  ],
+  "owner_effort": {
+    "minutes": 10,
+    "provenance": "ESTIMATE",
+    "manual_steps": [
+      "Start the testing playset from the launcher",
+      "Pick the experiment bookmark",
+      "Let the game run the stated days",
+      "Return the evidence archive"
+    ]
+  },
+  "lab_scenario": {
+    "lab": "industry_lab",
+    "scenario": {
+      "schema": "industry_lab_scenario/1",
+      "tag": "ROM",
+      "war_date": "1936.2.1",
+      "policies": [
+        {
+          "name": "baseline",
+          "construction": [
+            "mil-only"
+          ],
+          "allocation": {
+            "infantry_equipment_1": 1.0
+          }
+        }
+      ]
+    }
+  },
+  "setup": {
+    "mechanisms": [
+      "S09",
+      "S11",
+      "S03",
+      "S12"
+    ],
+    "interventions": [
+      {
+        "id": "bookmark_or_new_game",
+        "class": "INITIAL_CONDITION",
+        "purpose": "start as ROM on 1936.1.1 in the testing playset",
+        "possible_influence": "none on production formulas; the testing playset must not enable other mods"
+      },
+      {
+        "id": "production_line",
+        "class": "INITIAL_CONDITION",
+        "purpose": "add one infantry_equipment_1 line with requested_factories = 7 at on_startup",
+        "possible_influence": "line starts at the game's initial efficiency; coexists with ROM's vanilla starting lines, so factory allocation may differ from the lab's 100% assumption"
+      },
+      {
+        "id": "daily_day_counter",
+        "class": "OBSERVATION",
+        "purpose": "increment a ROM variable val_ind001_day each day and log it",
+        "possible_influence": "none expected on production; adds one variable and one log line per day (to be confirmed in game)"
+      },
+      {
+        "id": "start_log",
+        "class": "OBSERVATION",
+        "purpose": "log a start marker",
+        "possible_influence": "none expected"
+      }
+    ]
+  },
+  "observation": {
+    "methods": [
+      "O02",
+      "O01",
+      "O05"
+    ],
+    "automatic": true,
+    "fallback": "before/after saves at 1936.1.1 and 1936.2.1 read with tools/approx/save_summary.py"
+  },
+  "prediction": {
+    "status": "REGISTERED",
+    "assumptions": [
+      "PROVISIONAL M017 industry-lab levels (low = model, high = largest UK 1940.3 calibration observation, central = midpoint)",
+      "pinned 1.19.2 files; the owner's installed game is newer so this is not a prediction of that executable until V02 reports the diff",
+      "lab baseline policy mil-only; 7 military factories on infantry_equipment_1"
+    ],
+    "registered_commit": "8517747aeb3237044aed35fd1276a40c86296754",
+    "sha256": "2d079a58d2c5233d94990b1e4565defb1dfd8fd93aae14d18d5c758a1fc3f748"
+  },
+  "dataset_role": "VALIDATION"
+}

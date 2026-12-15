@@ -798,8 +798,8 @@
         "frozen 1.19.2 evidence (V090_EXISTING_EVIDENCE_FREEZE_1.19.2.json)",
         "cas_check.py (CAS x2.5 alternatives)"
       ],
-      "status": "NOT_STARTED",
-      "coverage": "Evidence backlog and package exist. V01a (2026-12-15, static level only): docs/validation/FEASIBILITY.md, tools/validation/experiment_schema.json (experiment_spec/1, lab scenarios validated by each lab's own validate_scenario), tools/validation/catalogue.json (45 entries ranked by estimated information gain per owner minute). No testing mod, no pre-registered predictions, nothing installed, executed in game, collected or validated.",
+      "status": "IN_PROGRESS",
+      "coverage": "Evidence backlog and package exist. V01a (2026-12-15, static level only): docs/validation/FEASIBILITY.md, tools/validation/experiment_schema.json (experiment_spec/1, lab scenarios validated by each lab's own validate_scenario), tools/validation/catalogue.json (45 entries ranked by estimated information gain per owner minute). No testing mod, no pre-registered predictions, nothing installed, executed in game, collected or validated. V01b (2026-12-15, static level only): tools/validation/build_mod.py generates the IND-001 testing mod folder and .mod descriptor from the registered spec tools/validation/experiments/IND-001.json; check_mod.py statically checks it; install/uninstall_testing_mod.ps1 write only to the user mod folder; the industry-lab prediction is pre-registered (tools/validation/predictions/IND-001.prediction.json, hashed in the spec, commit recorded). Nothing installed, run in HOI4, collected or validated.",
       "validation": "none",
       "gaps": [
         "Feasibility of setup (units, equipment, techs, war, positioning) and observation (log effect, on_actions, variables, saves, console) must be verified against game documentation, then in game by the owner.",
@@ -828,7 +828,16 @@
         "V01d LAND-001",
         "V01e CAS-001 + owner guide"
       ],
-      "environment": "Scheduled cloud sessions have no HOI4 executable, Steam account, graphical environment, owner computer or newest game files. They can generate and statically check mod files, scripts, experiment specs and predictions, parse supplied evidence, and compare. In-game execution and evidence collection happen only when the owner voluntarily runs them."
+      "environment": "Scheduled cloud sessions have no HOI4 executable, Steam account, graphical environment, owner computer or newest game files. They can generate and statically check mod files, scripts, experiment specs and predictions, parse supplied evidence, and compare. In-game execution and evidence collection happen only when the owner voluntarily runs them.",
+      "readiness": {
+        "mod_generation": "STATIC_CHECKED",
+        "installation": "UNTESTED",
+        "in_game_execution": "UNTESTED",
+        "setup_reproducibility": "UNTESTED",
+        "evidence_collection": "UNTESTED",
+        "prediction_comparison": "UNTESTED",
+        "model_validation": "UNTESTED"
+      }
     },
     {
       "id": "V02",

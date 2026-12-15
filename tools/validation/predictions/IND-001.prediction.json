@@ -1,0 +1,53 @@
+{
+ "assumptions": [
+  "PROVISIONAL M017 industry-lab levels (low = model, high = largest UK 1940.3 calibration observation, central = midpoint)",
+  "pinned 1.19.2 files; the owner's installed game is newer so this is not a prediction of that executable until V02 reports the diff",
+  "lab baseline policy mil-only; 7 military factories on infantry_equipment_1"
+ ],
+ "comparison_rule": "Observed equipment_stockpile_delta within [low, high] = consistent with the PROVISIONAL range only (not EMPIRICALLY_SUPPORTED: the range is wide by construction); outside it = candidate EMPIRICALLY_CONTRADICTED after a repeat and a game-version check (V02). Any recalibration from this run makes it CALIBRATION data, never VALIDATION data for the adjusted model.",
+ "dataset_role": "VALIDATION",
+ "experiment_id": "IND-001",
+ "game": {
+  "archive_sha256": "f5cda349e661ab608534f15723ecc591d890873d3221a35092412c8c52cdb845",
+  "version": "1.19.2",
+  "version_basis": "PINNED_FILES"
+ },
+ "lab": {
+  "classification": "PLANNING_APPROXIMATION",
+  "exactness_evidence": false,
+  "name": "industry_lab",
+  "parameter_ranges_note": "PROVISIONAL M017 levels; low = the model's own value, high = largest calibration observation (UK 1940.3, unverified transfer), central = midpoint",
+  "report_schema": "industry_lab/1"
+ },
+ "observations_present": false,
+ "predicted": {
+  "equipment_units_produced": {
+   "central": 512,
+   "equipment": "infantry_equipment_1",
+   "high": 1027,
+   "low": 219,
+   "unit": "equipment"
+  },
+  "military_factories_at_end": {
+   "central": 7,
+   "high": 7,
+   "low": 7,
+   "unit": "factories"
+  },
+  "military_ic_produced": {
+   "central": 256.392727,
+   "high": 513.728982,
+   "low": 109.78254,
+   "unit": "IC"
+  }
+ },
+ "registered_before_observation": true,
+ "repository_commit_at_generation": "8517747aeb3237044aed35fd1276a40c86296754",
+ "scenario_sha256": "11ef6cd7f8fc27f2ea6cffc422bf92372f933388320f43910b702dea29cea83d",
+ "schema": "validation_prediction/1",
+ "span": {
+  "days": 31,
+  "end": "1936.2.1",
+  "start": "1936.1.1"
+ }
+}

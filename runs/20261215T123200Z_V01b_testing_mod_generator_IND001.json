@@ -1,0 +1,60 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-15T12:05:41Z",
+ "run_finished_at": "2026-12-15T12:32:00Z",
+ "starting_commit": "3467b29074a7ebaee29f226fbd65ff4293947f6f",
+ "precommit_head": "8517747aeb3237044aed35fd1276a40c86296754",
+ "topic": "V01b: testing-mod generator, static checker, Windows install/uninstall scripts and the registered IND-001 experiment with pre-registered industry_lab prediction",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/validation/build_mod.py",
+  "tools/validation/check_mod.py",
+  "tools/validation/register_prediction.py",
+  "tools/validation/install_testing_mod.ps1",
+  "tools/validation/uninstall_testing_mod.ps1",
+  "tools/validation/experiments/IND-001.json",
+  "tools/validation/predictions/IND-001.prediction.json",
+  "tools/validation/test_build_mod.py",
+  "docs/validation/TESTING_MOD_GUIDE.md",
+  "docs/OWNER_ACTIONS.md",
+  "PRODUCT_ROADMAP.json",
+  ".github/workflows/control-plane.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261215T123200Z_V01b_testing_mod_generator_IND001.json"
+ ],
+ "tests": [
+  {
+   "name": "tools/validation/test_build_mod.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "13 passed: registered spec validates (including the industry_lab scenario) and its sha256 equals the prediction file's; prediction regenerates from the lab and pinned 1.19.2 files (only the commit field excluded); flags registered_before_observation true and observations_present false; wrong hash detected; generation deterministic; descriptor fields and version mapping; every spec intervention documented; generator refuses unregistered predictions and other experiment ids; checker catches unclosed and stray braces, unknown key, manifest mismatch, missing supported_version, forbidden common/defines; comments and strings do not confuse the checker; every known effect name exists in the pinned files; PowerShell scripts checked as text only (not executed)."
+  },
+  {
+   "name": "tools/validation/test_experiment_spec.py and tools/gamedata/test_import_hoi4.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "41 passed together with the new tests (54 total in the combined run)"
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout",
+   "details": "CONTROL_PLANE_OK"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "8517747aeb3237044aed35fd1276a40c86296754",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 source-contract v2 regression both completed success at the previous commit (A037). Exact-SHA CI of this commit is recorded by END telemetry or the next receipt."
+ },
+ "evidence_used": [
+  "docs/validation/FEASIBILITY.md (S03, S09, S11, O01, O02 verdicts)",
+  "pinned archive baseline/v089/project/HOI4 basic information.zip (syntax of add_equipment_production, on_daily_<TAG>, on_startup, log, add_to_variable)",
+  "tools/approx/industry_lab.py report for the embedded scenario"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Cursor 204. OA-003 (owner smoke test) is optional and unblocks installation/in-game readiness; nothing waits on it.",
+ "notes": "WORKER run, third chain link, cursor 203 -> 204. Project V01. user_can_now: generate and statically check a HOI4 testing mod for experiment IND-001 from one registered spec, preview/install/remove it with opt-in scripts that write only to the user mod folder, and see the lab's pre-registered infantry_equipment_1 forecast for ROM 1936.1.1-1936.2.1 (low 219, central 512, high 1027 units; PROVISIONAL M017 range, about a factor of five wide) with its hash and commit fixed before any observation. example_command: python tools/validation/build_mod.py tools/validation/experiments/IND-001.json hoi4_mod_out && python tools/validation/check_mod.py hoi4_mod_out. five_levels: {static_validation: executed (tests above, CI); installation: NOT executed; in_game_execution: NOT executed; evidence_collection: NOT executed; model_validation: NOT executed}. readiness: mod_generation = STATIC_CHECKED; installation, in_game_execution, setup_reproducibility, evidence_collection, prediction_comparison, model_validation = UNTESTED. limitations: effect syntax is copied from vanilla files but the game has not parsed it; the mod cannot remove ROM's vanilla starting production lines, so only the infantry_equipment_1 line is comparable; the lab baseline builds factories during the month while the owner is told to queue none (recorded deviation); no daily stockpile read-out (before/after saves needed unless the smoke test shows script-readable values); only IND-001 is generated; the prediction is for the pinned 1.19.2 files, not the owner's newer executable (V02); the PowerShell scripts were checked as text only (no PowerShell here). effects_on_dependents: V01c/V01d can reuse build_mod/check_mod and register_prediction; V02 version guard applies via game.version in the spec; no certified artifact or lab changed. known_failures: none. owner_action: OA-003 READY (docs/OWNER_ACTIONS.md). Flagship advisor and benchmark results unchanged."
+}
