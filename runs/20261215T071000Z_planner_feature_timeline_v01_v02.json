@@ -1,0 +1,66 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-15T07:10:00Z",
+ "run_finished_at": "2026-12-15T07:16:09Z",
+ "starting_commit": "d2fb1ef4e2c2538c3f3bfd81080dfbeed673174b",
+ "precommit_head": "d2fb1ef4e2c2538c3f3bfd81080dfbeed673174b",
+ "topic": "Planner option (b): FEATURE_TIMELINE.md third edition: V01/V02 project rows added (owner directive 2026-12-15); cursor 184 -> 199 actuals; L02/L03/L06 laboratory readiness actuals; 25 new queue rows; estimates recomputed",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "FEATURE_TIMELINE.md",
+  "runs/20261215T071000Z_planner_feature_timeline_v01_v02.json"
+ ],
+ "tests": [
+  {
+   "name": "starting-head CI",
+   "status": "PASS",
+   "environment": "GitHub Actions",
+   "details": "Exact SHA d2fb1ef: HOI4 repository validation run 49481980875 success (the only workflow triggered at this SHA; approximation tools is path-filtered to tools/approx/**). Latest approximation-tools run, on bae6f9a (S01a), 49477521956 still in progress; recorded, not counted as a pass."
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "CONTROL_PLANE_OK"
+  },
+  {
+   "name": "timeline integrity (scripted)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "First-estimate cells of every pre-existing queue row unchanged versus HEAD (scripted comparison); queue table has 249 rows = 249 queue tasks; actuals for 14 tasks and L02d from exact-SHA workflow-run lookups (gh api actions/runs?head_sha=...), every triggered workflow success; S01a left without an actual (approximation tools in progress); current estimates recomputed only for the 38 active tasks; DEFERRED/SUPERSEDED rows untouched; changed table rows keep their column counts."
+  },
+  {
+   "name": "receipt JSON Schema validation against RUN_RECEIPT_SCHEMA.json",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "d2fb1ef4e2c2538c3f3bfd81080dfbeed673174b",
+  "status": "PASS",
+  "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/49481980875",
+  "details": "Repository validation 49481980875 success; approximation tools not triggered at this SHA."
+ },
+ "evidence_used": [
+  "OWNER_DIRECTIVE_2026-12-15.md (V01/V02, sections 2-13), OWNER_DIRECTIVE_2026-12-11.md, OWNER_DIRECTIVE_2026-12-07.md; AUTOMATION_PROVIDER.md planner rules and timeline rules",
+  "AUTONOMOUS_ATOMIC_QUEUE.json at d2fb1ef: cursor 199 (V01a), 249 tasks, A013 last; no pending_owner_reprioritization or owner_reorder_request; 49 non-refill entries from the cursor to A013 (38 active, 8 DEFERRED, 3 SUPERSEDED)",
+  "HUMAN_ACTION_REQUEST.json: only HAR-2026-11-30-X014-LAND-GOLDENS, CLOSED_UNRECOVERABLE",
+  "tools/approx/readiness.json at d2fb1ef (L01, L02, L03, L06 laboratory READY); PRODUCT_ROADMAP.json (V01 NOT_STARTED, V02 INFRASTRUCTURE_AVAILABLE); PROJECT_STATE.json primary blocker unchanged",
+  "runs/ receipts 20261214T081151Z_L02b … 20261215T061405Z_S01a; automation-telemetry END records 2026-12-14 08:05Z … 2026-12-15 06:05Z (12 worker slots, all PROGRESS_COMMITTED)",
+  "docs/OWNER_ACTIONS.md (OA-001 DECIDED, OA-005 OPEN, OA-002..OA-004 WAITING_FOR_TOOL)",
+  "GitHub issue #1 (owner account 96706608): no comment newer than 7493968714 (2026-12-07); nothing to disposition"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Worker continues at cursor 199 (V01a). Top-up (a2) due when fewer than 24 active non-refill tasks remain (about 14 more tasks, ESTIMATE 2026-12-16). PROJECT_HEALTH_REPORT.md (edition 2026-12-07, more than three days old, not organised by modular project or V01/V02) is due under (b2) on the next planner run where the timeline is current.",
+ "notes": "Precedence: no pending_owner_reprioritization (a0) or owner_reorder_request (a0b); tasks[199]=V01a not blocked (a1: the only human action request is CLOSED_UNRECOVERABLE; OA-005 is an optional owner action, not a blocking request) and not a refill task (a). Alignment review (a3) of the next ten (V01a, L04a, V02a, A037, V01b, O02b, V02b, O02a, V01c, A038): no change. They are the owner's own interleave from d2e058b, made hours ago; V01a precedes V01b/V01c as their feasibility basis and V02a precedes V02b; L04a builds on L01f and the now-complete L02d; O02b fixes a known template discrepancy before O02a consumes community templates; A037/A038 target open BLOCKER_REMAINDER site classes not covered by A034-A036. No duplicates, no preserved known defect, no stalled optimization. Top-up (a2) not due: 38 active non-refill tasks. (b) applies: FEATURE_TIMELINE.md last updated at a42dbe8 (cursor 184), lacked V01/V02. Changes: header (incl. V01/V02 track note and readiness at d2fb1ef); project table: Delivered/queued/next/current cells for L01-L06, O01-O04, F01, S01, S04 (what each new task lets the user do), Actual for L02, L03, L06 laboratory readiness READY (bd5638c, 6fb2999, b4b65eb, exact-SHA CI success); new rows V01 and V02 with first estimates and explicit no-estimate for owner-dependent levels; exactness paragraph (A034-A036); questions-answered paragraph; throughput bullet (15 tasks in 12 slots, no CI repair); central rate 10 -> 12 tasks/day (range 15-8); 38 active queue rows recomputed from 2026-12-15 08:05Z; L02d row and 25 new rows with first estimates; Milestone A note; A013 row; change-log entry. S01a: committed bae6f9a but approximation-tools CI still in progress, so no Actual. No status label, readiness or milestone changed by the planner; PRODUCT_ROADMAP.json and docs/OWNER_ACTIONS.md not edited (already current from the owner commits d2e058b/1a5f646/d2fb1ef). capacity_stop_reason=planner_single_commit; substantive_stages=1; project_commits=1; ci_cycles=0",
+ "automation_execution": {
+  "automation_id": "trig_01WSGzeErnP3qAhNzpWovbt7",
+  "run_id": "session_015GHZW2VmFLunzQJJHMEMfz",
+  "scheduled_for": "2026-12-15T07:00:00Z",
+  "started_at": "2026-12-15T07:10:00Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-15/session_015GHZW2VmFLunzQJJHMEMfz.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-15/session_015GHZW2VmFLunzQJJHMEMfz.end.json"
+ }
+}
