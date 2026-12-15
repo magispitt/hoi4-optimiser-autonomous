@@ -9,6 +9,7 @@ The Milestone A gate is recorded as O01 optimizer and S04 integrated-planner rea
 benchmark entries as the flagship record). Every other record is kept as committed when the gate is rewritten.
 """
 import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -56,6 +57,65 @@ _GROUPS = {
 TOOL_PROJECT = {tool: key for key, tools in _GROUPS.items() for tool in tools.split()}
 
 
+# V0R (owner directive 2026-12-15): the ten validation/versioning tracks, kept beside (never inside) the four classes.
+TRACKS = {
+    "V01": ("mod_generation", "installation", "in_game_execution", "setup_reproducibility", "evidence_collection",
+            "prediction_comparison", "model_validation"),
+    "V02": ("version_detection", "data_migration", "validation_impact_analysis"),
+}
+STATIC_TRACK_STATUSES = ("UNTESTED", "STATIC_CHECKED", "TESTED_ON_SYNTHETIC", "UNTESTED_IN_GAME")
+# These need something the owner ran; scheduled sessions cannot launch HOI4, so they require recorded owner_evidence.
+OWNER_RUN_TRACK_STATUSES = ("INSTALLED", "EXECUTED_IN_GAME", "EVIDENCE_COLLECTED", "VALIDATED")
+TRACK_STATUSES = STATIC_TRACK_STATUSES + OWNER_RUN_TRACK_STATUSES
+TRACK_EVIDENCE = {
+    ("V01", "mod_generation"): ["tools/validation/build_mod.py, check_mod.py and test_build_mod.py (static checks only; V01b)"],
+    ("V01", "installation"): ["install/uninstall scripts checked as text only; never run (docs/OWNER_ACTIONS.md OA-003)"],
+    ("V01", "in_game_execution"): ["not executed: scheduled sessions cannot launch HOI4"],
+    ("V01", "setup_reproducibility"): ["none: needs an owner-run repeat"],
+    ("V01", "evidence_collection"): ["tools/validation/collect_evidence.py and .ps1, tested on synthetic files only (test_compare.py; V01c)"],
+    ("V01", "prediction_comparison"): ["tools/validation/compare.py, tested on synthetic archives only (test_compare.py; V01c)"],
+    ("V01", "model_validation"): ["none: no real observation exists"],
+    ("V02", "version_detection"): ["tools/gamedata/import_hoi4.py and test_import_hoi4.py on a synthetic install (V02a); real install not executed"],
+    ("V02", "data_migration"): ["none: only the version registry and mismatch guards exist (V02b)"],
+    ("V02", "validation_impact_analysis"): ["none"],
+}
+
+
+def track_records(roadmap_path=ROADMAP, previous=None):
+    """-> {project id: {track: {status, detail, evidence, owner_evidence, failures}}} from the roadmap's ``readiness`` strings.
+
+    The status is the leading token of the roadmap string. A status that needs an owner run is refused unless the
+    previous record carries ``owner_evidence``: a statically checked mod never marks installation or in-game execution."""
+    previous = previous or {}
+    projects = {p["id"]: p for p in json.loads(Path(roadmap_path).read_text(encoding="utf-8"))["projects"]}
+    out = {}
+    for pid, tracks in TRACKS.items():
+        out[pid] = {}
+        given = projects[pid].get("readiness") or {}
+        for track in tracks:
+            detail = given.get(track, "UNTESTED")
+            match = re.match(r"[A-Z_]+", detail)
+            status = match.group(0) if match else ""
+            if status not in TRACK_STATUSES:
+                raise ValueError(f"{pid}.{track}: unknown track status {detail!r}")
+            owner = list(((previous.get(pid) or {}).get(track) or {}).get("owner_evidence") or [])
+            if status in OWNER_RUN_TRACK_STATUSES and not owner:
+                raise ValueError(f"{pid}.{track}: {status} requires owner_evidence (nothing the owner ran is recorded)")
+            out[pid][track] = {"status": status, "detail": detail, "evidence": TRACK_EVIDENCE[(pid, track)],
+                               "owner_evidence": owner, "failures": []}
+    return out
+
+
+def tracks_text(projects):
+    """Front-door lines, one per project with tracks (static levels never read as owner-run)."""
+    lines = []
+    for pid, tracks in TRACKS.items():
+        record = (projects.get(pid) or {}).get("tracks") or {}
+        cells = ", ".join(f"{t}={(record.get(t) or {}).get('status', 'NOT_ASSESSED')}" for t in tracks)
+        lines.append(f"{pid} validation tracks (static levels only unless owner_evidence is recorded): {cells}")
+    return lines
+
+
 def roadmap_ids(path=ROADMAP):
     return [p["id"] for p in json.loads(Path(path).read_text(encoding="utf-8"))["projects"]]
 
@@ -79,6 +139,9 @@ def project_section(entries, failures, ready, previous=None):
     out = {pid: {cls: dict((previous.get(pid) or {}).get(cls) or _blank()) for cls in CLASSES}
            for pid in roadmap_ids()}
     evidence = [f"flagship.benchmarks.{bid} ({e['status']})" for bid, e in entries.items()]
+    kept = track_records(previous=previous)
+    for pid, tracks in kept.items():
+        out[pid]["tracks"] = tracks
     for pid, cls in MILESTONE_A_RECORDS:
         out[pid][cls] = {"status": READY if ready else NOT_READY, "gate": "milestone_a", "evidence": evidence,
                          "failures": [f["id"] for f in failures]}

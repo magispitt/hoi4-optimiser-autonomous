@@ -94,6 +94,7 @@ def list_text():
         flag = f"  NOT READY (acceptance: {'; '.join(blocked[tool])})" if tool in blocked else ""
         lines.append(f"{tool:<{width}}  {statuses.get(tool, NOT_LISTED):<12}  {purpose(tool)}  "
                      f"[{project_readiness.status_text(tool, projects)}]{flag}")
+    lines += project_readiness.tracks_text(projects)
     lines.append("Never exactness evidence. A tool name not in this list exits 2.")
     return "\n".join(lines)
 

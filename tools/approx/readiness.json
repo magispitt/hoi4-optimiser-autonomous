@@ -766,6 +766,71 @@
     "status": "NOT_ASSESSED",
     "evidence": [],
     "failures": []
+   },
+   "tracks": {
+    "mod_generation": {
+     "status": "STATIC_CHECKED",
+     "detail": "STATIC_CHECKED",
+     "evidence": [
+      "tools/validation/build_mod.py, check_mod.py and test_build_mod.py (static checks only; V01b)"
+     ],
+     "owner_evidence": [],
+     "failures": []
+    },
+    "installation": {
+     "status": "UNTESTED",
+     "detail": "UNTESTED",
+     "evidence": [
+      "install/uninstall scripts checked as text only; never run (docs/OWNER_ACTIONS.md OA-003)"
+     ],
+     "owner_evidence": [],
+     "failures": []
+    },
+    "in_game_execution": {
+     "status": "UNTESTED",
+     "detail": "UNTESTED",
+     "evidence": [
+      "not executed: scheduled sessions cannot launch HOI4"
+     ],
+     "owner_evidence": [],
+     "failures": []
+    },
+    "setup_reproducibility": {
+     "status": "UNTESTED",
+     "detail": "UNTESTED",
+     "evidence": [
+      "none: needs an owner-run repeat"
+     ],
+     "owner_evidence": [],
+     "failures": []
+    },
+    "evidence_collection": {
+     "status": "UNTESTED_IN_GAME",
+     "detail": "UNTESTED_IN_GAME (collector statically tested on synthetic files; V01c)",
+     "evidence": [
+      "tools/validation/collect_evidence.py and .ps1, tested on synthetic files only (test_compare.py; V01c)"
+     ],
+     "owner_evidence": [],
+     "failures": []
+    },
+    "prediction_comparison": {
+     "status": "TESTED_ON_SYNTHETIC",
+     "detail": "TESTED_ON_SYNTHETIC (V01c; no real observation)",
+     "evidence": [
+      "tools/validation/compare.py, tested on synthetic archives only (test_compare.py; V01c)"
+     ],
+     "owner_evidence": [],
+     "failures": []
+    },
+    "model_validation": {
+     "status": "UNTESTED",
+     "detail": "UNTESTED",
+     "evidence": [
+      "none: no real observation exists"
+     ],
+     "owner_evidence": [],
+     "failures": []
+    }
    }
   },
   "V02": {
@@ -788,6 +853,35 @@
     "status": "NOT_ASSESSED",
     "evidence": [],
     "failures": []
+   },
+   "tracks": {
+    "version_detection": {
+     "status": "STATIC_CHECKED",
+     "detail": "STATIC_CHECKED (synthetic install; real install NOT_EXECUTED)",
+     "evidence": [
+      "tools/gamedata/import_hoi4.py and test_import_hoi4.py on a synthetic install (V02a); real install not executed"
+     ],
+     "owner_evidence": [],
+     "failures": []
+    },
+    "data_migration": {
+     "status": "UNTESTED",
+     "detail": "UNTESTED",
+     "evidence": [
+      "none: only the version registry and mismatch guards exist (V02b)"
+     ],
+     "owner_evidence": [],
+     "failures": []
+    },
+    "validation_impact_analysis": {
+     "status": "UNTESTED",
+     "detail": "UNTESTED",
+     "evidence": [
+      "none"
+     ],
+     "owner_evidence": [],
+     "failures": []
+    }
    }
   }
  },

@@ -1,0 +1,45 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-15T20:05:30Z",
+ "run_finished_at": "2026-12-15T20:34:00Z",
+ "starting_commit": "f7475c597ce74d5b94cf71cfb4c11980c4f2817f",
+ "precommit_head": "e0dd9fc90f6c33e9412837eed014b6b8d14210d1",
+ "topic": "V0R: ten V01/V02 readiness tracks in readiness.json and on the front door",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/approx/project_readiness.py",
+  "tools/approx/__main__.py",
+  "tools/approx/readiness.json",
+  "tools/approx/tests/test_project_readiness.py",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261215T203400Z_V0R_readiness_tracks.json"
+ ],
+ "tests": [
+  {
+   "name": "tools/approx/tests (readiness/list_text consumers: test_project_readiness, test_milestone_a, test_milestone_a_diagnosis, test_acceptance, test_combined_arms_lab, test_training)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "97 passed, including 5 new V0R regressions: ten tracks present beside (not inside) the four classes; committed tracks equal the roadmap derivation; a STATIC_CHECKED mod leaves installation, in_game_execution, setup_reproducibility and model_validation UNTESTED with no owner_evidence; owner-run statuses are refused without owner_evidence and unknown statuses are refused; front door lists both projects' tracks and a gate rewrite keeps them. The existing four-class test was extended to skip the separate tracks section (not weakened: it still requires exactly the four classes and valid statuses)."
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout",
+   "details": "CONTROL_PLANE_OK"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "e0dd9fc90f6c33e9412837eed014b6b8d14210d1",
+  "status": "PASS",
+  "details": "HOI4 repository validation and source-contract v2 regression both success at the A038 commit. Exact-SHA CI of this commit (tools/approx path filter applies, about 17 minutes) is recorded in END telemetry or the next receipt."
+ },
+ "evidence_used": [
+  "PRODUCT_ROADMAP.json V01/V02 readiness strings (single source for track statuses)",
+  "tools/approx/readiness.json"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Cursor 210 (L04b).",
+ "notes": "WORKER run, link 3, cursor 209 -> 210. Project V01/V02 (cross-cutting). user_can_now: see at a glance, in readiness.json and on the python -m tools.approx front-door list, the ten separate validation/versioning tracks (mod generation, installation, in-game execution, setup reproducibility, evidence collection, prediction comparison, model validation, version detection, data migration, validation impact analysis) each with its own status and evidence; the tool refuses an owner-run status (INSTALLED, EXECUTED_IN_GAME, EVIDENCE_COLLECTED, VALIDATED) unless owner_evidence is recorded. example_command: python -m tools.approx 2>&1 | grep 'validation tracks' (or python -c \"from tools.approx import __main__ as d; print(d.list_text())\"). five_levels: static validation executed (97 tests); installation, in-game execution, real evidence collection and model validation NOT executed. limitations: statuses are derived from the roadmap strings (one source), so they are only as current as PRODUCT_ROADMAP.json; the four classes of V01/V02 stay NOT_ASSESSED; no owner run is recorded. effects_on_dependents: milestone_a gate rewrites keep the tracks; V01d/V01e update the roadmap strings and regenerate; no lab, optimizer or flagship record changed. known_failures: none. owner_action: none new. Flagship advisor and benchmark results unchanged."
+}
