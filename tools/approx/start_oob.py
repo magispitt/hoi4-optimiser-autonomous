@@ -13,6 +13,12 @@ never exactness evidence. Nothing here is specific to a country.
 
 CLI:  python -m tools.approx.start_oob --tag <TAG> [--dlc NAME ... | --dlc none|all] [--date 1936.1.1]
           [--no-evaluate] [--format text|json]
+      ... --land-lab-scenario OUT.json --vs <TAG> [--templates NAME ...] [--vs-template FILE|example [--vs-quantity N]]
+          [--terrain T] [--runs N]
+
+``--land-lab-scenario`` writes a ``land_lab`` scenario whose side ``mine`` is the tag's start divisions (per
+template, with counts) and attacks ``--vs``'s start divisions or a given template. Templates the certified designer
+cannot field are omitted and named in the scenario description, never guessed (S01a).
 """
 from __future__ import annotations
 
@@ -365,6 +371,91 @@ def render_text(rep):
     return "\n".join(L)
 
 
+def _land_lab_side(zf, rep, date, keep, game_rules=None):
+    """(land_lab side, omitted [(template, reason)]) for one start report's divisions."""
+    from tools.approx import division_eval as de
+    from tools.approx import division_matchup as dm
+    from tools.approx import land_lab as ll
+    from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
+    tag, dlcs = rep["tag"], tuple(rep["declared_dlcs"] or ())
+    sim, adapter, _ = dm._combat()
+    land = de._land()
+    try:
+        start = cs.build_summary(zf, tag, date, rep["declared_dlcs"], game_rules)["technologies"]["value"]
+        base = tech_report(zf, tag, date, (), date)["technologies"]["value"]
+    except (cs.CountryStartError, TechAtDateError) as exc:
+        raise StartOobError(str(exc)) from None
+    assumed = sorted(set(start) - set(base))
+    templates = rep["land"]["templates"]
+    unknown = sorted(set(keep or ()) - set(templates))
+    if unknown:
+        raise StartOobError(f"{tag} has no start template {unknown}; templates: {sorted(templates)}")
+    groups, omitted, chassis = [], [], ll.Cache()
+    for name, t in templates.items():
+        count = t["divisions"]["value"]
+        if (keep and name not in keep) or not count:
+            continue
+        data = {"name": name, "line": t["line"], "support": t["support"]}
+        try:
+            ev = de.evaluate(data, sorted(set(start) | set(base)), dlcs, "date", land, raw=True)
+            bare = ll.bare_chassis(ev, land, chassis)
+            if bare:
+                raise ll.LandLabError(f"needs a tank design for {bare}")
+            dm.adapt_side(adapter, sim, ev, name)
+        except (de.DivisionEvalError, dm.MatchupError) as exc:
+            omitted.append((name, count, str(exc)))
+            continue
+        groups.append({"template": data, "quantity": count})
+    if not groups:
+        raise StartOobError(f"{tag}: no start template can be fielded: "
+                            + "; ".join(f"{n}: {why}" for n, _, why in omitted))
+    return {"tag": tag, "assume_technologies": assumed, "groups": groups}, omitted
+
+
+def land_lab_scenario(zf, tag, vs, dlcs=None, date=cs.DEFAULT_DATE, templates=None, vs_template=None,
+                      vs_quantity=None, terrain="plains", runs=20, game_rules=None):
+    """A validated ``land_lab`` scenario: ``tag``'s start divisions attack ``vs``'s (or ``vs_template``)."""
+    from tools.approx import division_eval as de
+    from tools.approx import land_lab as ll
+    if vs_quantity is not None and vs_template is None:
+        raise StartOobError("--vs-quantity needs --vs-template")
+    if runs < 1 or (vs_quantity is not None and vs_quantity < 1):
+        raise StartOobError("--runs and --vs-quantity must be >= 1")
+    sides, notes = {}, []
+    for side, name, keep in (("mine", tag, templates), ("enemy", vs, None)):
+        rep = build_report(zf, name, dlcs, date, evaluate_templates=False, game_rules=game_rules)
+        if side == "enemy" and vs_template is not None:
+            # the opponent's start technologies with a user template instead of its start army
+            try:
+                data = de.load_template_arg(vs_template)
+            except de.DivisionEvalError as exc:
+                raise StartOobError(str(exc)) from None
+            rep["land"]["templates"] = {data["name"]: {"line": data["line"], "support": data.get("support", []),
+                                                       "divisions": {"value": vs_quantity or 1}}}
+        sides[side], omitted = _land_lab_side(zf, rep, date, keep, game_rules)
+        notes += [f"{rep['tag']}: omitted {count} x {n!r}: {why}." for n, count, why in omitted]
+        if side == "mine" or vs_template is None:
+            if rep["land"]["divisions"]["status"] == "UNRESOLVED":
+                notes.append(f"{rep['tag']}: an unevaluated condition could change its land divisions; counts are "
+                             "those read (declare --dlc to evaluate)")
+    scenario = {
+        "schema": ll.SCENARIO_SCHEMA,
+        "name": f"{sides['mine']['tag']} start divisions attack {sides['enemy']['tag']}"
+                + (" start divisions" if vs_template is None else " template"),
+        "description": "PLANNING_APPROXIMATION, exported by start_oob. Divisions and counts from history/units, "
+                       "templates as sub-unit counts with newest equipment unlocked by history start technologies; "
+                       "every division is put into one battle, with no fronts, stockpiles or equipment shortfalls. "
+                       + (" ".join(notes) if notes else "No template was omitted."),
+        "date": date, "start": date, "dlc": list(rep["declared_dlcs"] or ()), "sides": sides,
+        "battle": {"terrain": terrain, "attacker": "mine"},
+        "engine": {"engine": "stochastic", "runs": runs, "seed": 1},
+    }
+    try:
+        return ll.validate_scenario(scenario)
+    except ll.LandLabError as exc:
+        raise StartOobError(str(exc)) from None
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Start order of battle of a tag (PLANNING_APPROXIMATION)")
     ap.add_argument("--tag", required=True)
@@ -375,10 +466,32 @@ def main(argv=None):
     ap.add_argument("--no-evaluate", action="store_true", help="skip the division designer evaluation")
     ap.add_argument("--format", choices=("text", "json"), default="text")
     ap.add_argument("--zip", default=None)
+    ap.add_argument("--land-lab-scenario", default=None, metavar="OUT",
+                    help="write a land_lab scenario of this tag's start divisions instead of the report")
+    ap.add_argument("--vs", default=None, help="opponent tag (needed with --land-lab-scenario)")
+    ap.add_argument("--templates", nargs="+", default=None, help="only these start templates of --tag")
+    ap.add_argument("--vs-template", default=None, help="opponent template file or example instead of its start army")
+    ap.add_argument("--vs-quantity", type=int, default=None, help="divisions of --vs-template (default 1)")
+    ap.add_argument("--terrain", default="plains")
+    ap.add_argument("--runs", type=int, default=20, help="stochastic runs in the exported scenario")
     a = ap.parse_args(cache.consume_no_cache(argv))
     from tools.approx.designer_bridge import DesignerBridgeError
     try:
         with open_pinned(a.zip) as zf:
+            if a.land_lab_scenario is not None:
+                if a.vs is None:
+                    raise StartOobError("--land-lab-scenario needs --vs TAG")
+                sc = land_lab_scenario(zf, a.tag, a.vs, a.dlc, a.date, a.templates, a.vs_template, a.vs_quantity,
+                                       a.terrain, a.runs, a.game_rule)
+                try:
+                    with open(a.land_lab_scenario, "w", encoding="utf-8") as fh:
+                        fh.write(json.dumps(sc, indent=1, ensure_ascii=False) + "\n")
+                except OSError as exc:
+                    raise StartOobError(f"cannot write {a.land_lab_scenario}: {exc}") from None
+                print(f"wrote {a.land_lab_scenario}: {sc['name']}. {sc['description']}")
+                return 0
+            if a.vs or a.templates or a.vs_template or a.vs_quantity is not None:
+                raise StartOobError("--vs, --templates, --vs-template and --vs-quantity need --land-lab-scenario")
             rep = build_report(zf, a.tag, a.dlc, a.date, not a.no_evaluate, a.game_rule)
     except (StartOobError, DesignerBridgeError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))

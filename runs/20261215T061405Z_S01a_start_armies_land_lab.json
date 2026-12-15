@@ -1,0 +1,48 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-15T06:05:47Z",
+ "run_finished_at": "2026-12-15T06:14:05Z",
+ "starting_commit": "47e0cdae52671a3f95b3ac1d82da564a6048eb5c",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "tools/approx/README.md",
+  "tools/approx/start_oob.py",
+  "tools/approx/land_scenarios/start_armies_ger_vs_pol_1939.json",
+  "tools/approx/tests/test_start_oob_land_lab.py",
+  "runs/20261215T061405Z_S01a_start_armies_land_lab.json"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "precommit_head": "cd756c6669a3dd8834c06923a831f0c92423fdbb",
+ "topic": "S01a: export a tag's start divisions as a land_lab scenario; cursor 198 -> 199",
+ "tests": [
+  {
+   "name": "pytest test_start_oob_land_lab, test_start_oob, test_land_lab, test_land_lab_batch, test_project_readiness, test_front_door (150 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "python3 tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "cd756c6669a3dd8834c06923a831f0c92423fdbb",
+  "status": "PASS",
+  "details": "HOI4 repository validation success; HOI4 source-contract v2 regression success; approximation tools NOT_APPLICABLE."
+ },
+ "evidence_used": [
+  "pinned game files (read-only)",
+  "certified Land Designer, Designer Combat Adapter and Land Combat Simulator through existing bridges, unmodified"
+ ],
+ "next_action": "Check this commit's exact-SHA CI (approximation tools included), then tasks[199] (L04a).",
+ "notes": "project: S01 (feeds L01). user can now: fight a country's real start army against another's, or against a template, without typing any template. example: python -m tools.approx.start_oob --tag GER --date 1939.9.1 --dlc none --vs POL --land-lab-scenario ger_vs_pol.json && python -m tools.approx.land_lab ger_vs_pol.json. result (PLANNING_APPROXIMATION, 20 runs): GER 122 divisions attacking POL 64 on plains reaches the 336 h time limit in every run; replacement IC 176 GER / 164 POL, so as one battle the model shows no breakthrough within two weeks. limitations: all divisions in one battle (no fronts), count templates not regiment layouts or named variants, no stockpiles, equipment shortfalls, experience, commanders, planning, air or supply; with --dlc all start tank templates need a tank design and are omitted and named. effects: O01/F01 and S04 can start from the same file. flagship advisor and benchmark results unchanged. known failures: none."
+}

@@ -1,0 +1,269 @@
+{
+ "schema": "land_lab_scenario/1",
+ "name": "GER start divisions attack POL start divisions",
+ "description": "PLANNING_APPROXIMATION, exported by start_oob. Divisions and counts from history/units, templates as sub-unit counts with newest equipment unlocked by history start technologies; every division is put into one battle, with no fronts, stockpiles or equipment shortfalls. No template was omitted.",
+ "date": "1939.9.1",
+ "start": "1939.9.1",
+ "dlc": [],
+ "sides": {
+  "mine": {
+   "tag": "GER",
+   "assume_technologies": [
+    "CAS1",
+    "CAS2",
+    "basic_battleship",
+    "basic_carrier",
+    "basic_destroyer",
+    "basic_heavy_cruiser",
+    "basic_heavy_tank",
+    "basic_light_cruiser",
+    "basic_light_tank",
+    "basic_medium_tank",
+    "basic_submarine",
+    "early_battlecruiser",
+    "early_battleship",
+    "early_bomber",
+    "early_carrier",
+    "early_destroyer",
+    "early_fighter",
+    "early_heavy_cruiser",
+    "early_light_cruiser",
+    "early_submarine",
+    "early_transport_plane",
+    "fighter1",
+    "gwtank",
+    "heavy_fighter1",
+    "improved_battleship",
+    "improved_carrier",
+    "improved_heavy_cruiser",
+    "improved_light_tank",
+    "naval_bomber1",
+    "strategic_bomber1",
+    "tactical_bomber1",
+    "transport"
+   ],
+   "groups": [
+    {
+     "template": {
+      "name": "Infanterie-Division",
+      "line": {
+       "infantry": 9
+      },
+      "support": [
+       "engineer",
+       "artillery"
+      ]
+     },
+     "quantity": 83
+    },
+    {
+     "template": {
+      "name": "Gebirgs-Division",
+      "line": {
+       "mountaineers": 9
+      },
+      "support": [
+       "engineer"
+      ]
+     },
+     "quantity": 3
+    },
+    {
+     "template": {
+      "name": "Fallschirmjäger-Division",
+      "line": {
+       "paratrooper": 5
+      },
+      "support": []
+     },
+     "quantity": 1
+    },
+    {
+     "template": {
+      "name": "Infanterie-Division (mot.)",
+      "line": {
+       "motorized": 9
+      },
+      "support": [
+       "mot_recon",
+       "engineer",
+       "artillery"
+      ]
+     },
+     "quantity": 4
+    },
+    {
+     "template": {
+      "name": "Leichte Division",
+      "line": {
+       "light_armor": 1,
+       "motorized": 4
+      },
+      "support": [
+       "mot_recon",
+       "engineer"
+      ]
+     },
+     "quantity": 4
+    },
+    {
+     "template": {
+      "name": "Panzer-Division",
+      "line": {
+       "light_armor": 4,
+       "motorized": 3
+      },
+      "support": [
+       "mot_recon",
+       "engineer"
+      ]
+     },
+     "quantity": 7
+    },
+    {
+     "template": {
+      "name": "SS-Regiment",
+      "line": {
+       "motorized": 3
+      },
+      "support": [
+       "artillery"
+      ]
+     },
+     "quantity": 3
+    },
+    {
+     "template": {
+      "name": "Kavallerie-Brigade",
+      "line": {
+       "cavalry": 3
+      },
+      "support": [
+       "recon"
+      ]
+     },
+     "quantity": 1
+    },
+    {
+     "template": {
+      "name": "Sicherungs-Division",
+      "line": {
+       "infantry": 9
+      },
+      "support": []
+     },
+     "quantity": 16
+    }
+   ]
+  },
+  "enemy": {
+   "tag": "POL",
+   "assume_technologies": [
+    "CAS1",
+    "basic_destroyer",
+    "basic_light_tank",
+    "basic_submarine",
+    "early_bomber",
+    "early_destroyer",
+    "early_fighter",
+    "early_submarine",
+    "early_transport_plane",
+    "gwtank",
+    "tactical_bomber1"
+   ],
+   "groups": [
+    {
+     "template": {
+      "name": "Dywizja Piechoty",
+      "line": {
+       "infantry": 9
+      },
+      "support": [
+       "recon"
+      ]
+     },
+     "quantity": 37
+    },
+    {
+     "template": {
+      "name": "Dywizja Piechoty Górskiej",
+      "line": {
+       "mountaineers": 9
+      },
+      "support": [
+       "recon"
+      ]
+     },
+     "quantity": 2
+    },
+    {
+     "template": {
+      "name": "Brygada Piechoty Górskiej",
+      "line": {
+       "mountaineers": 3,
+       "infantry": 3
+      },
+      "support": []
+     },
+     "quantity": 3
+    },
+    {
+     "template": {
+      "name": "Brygada Kawalerii",
+      "line": {
+       "cavalry": 3
+      },
+      "support": [
+       "recon"
+      ]
+     },
+     "quantity": 11
+    },
+    {
+     "template": {
+      "name": "Brygada Motorowej",
+      "line": {
+       "motorized": 2
+      },
+      "support": [
+       "recon",
+       "engineer"
+      ]
+     },
+     "quantity": 2
+    },
+    {
+     "template": {
+      "name": "Grupa Pancerna",
+      "line": {
+       "light_armor": 2
+      },
+      "support": [
+       "engineer"
+      ]
+     },
+     "quantity": 1
+    },
+    {
+     "template": {
+      "name": "Brygada Ochrony Pogranicza",
+      "line": {
+       "infantry": 6
+      },
+      "support": []
+     },
+     "quantity": 8
+    }
+   ]
+  }
+ },
+ "battle": {
+  "terrain": "plains",
+  "attacker": "mine"
+ },
+ "engine": {
+  "engine": "stochastic",
+  "runs": 20,
+  "seed": 1
+ }
+}
