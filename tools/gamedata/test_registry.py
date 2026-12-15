@@ -151,48 +151,6 @@ def test_cli_exit_codes(capsys):
     assert R.main(["resolve", "1.99.0"]) == 2
 
 
-def _land_lab(args, env_extra=None, tmp_registry=None):
-    import os
-    env = dict(os.environ)
-    if tmp_registry:
-        env["HOI4_GAMEDATA_REGISTRY"] = str(tmp_registry)
-    return subprocess.run([sys.executable, "-m", "tools.approx.land_lab", *args], cwd=ROOT, env=env,
-                          capture_output=True, text=True)
-
-
-def test_land_lab_default_unchanged_mismatch_rejected_and_override_labelled(tmp_path):
-    path, _ = _registry_with_newer(tmp_path, kind="repository_zip")  # 1.20.0 registered, same synthetic archive
-    ex = json.loads((ROOT / "tools/approx/land_scenarios/ger_attacks_fra_1939.json").read_text(encoding="utf-8"))
-    ex["game_version"] = "1.20.0"
-    sc = tmp_path / "sc.json"
-    sc.write_text(json.dumps(ex), encoding="utf-8")
-    # mismatched scenario version: fail closed, exit 2, nothing run
-    bad = _land_lab([str(sc)], tmp_registry=path)
-    assert bad.returncode == 2 and "VERSION_INCOMPATIBLE" in bad.stdout and "trajectories" not in bad.stdout
-    # unregistered declared version also fails closed
-    ex["game_version"] = "1.18.0"
-    sc.write_text(json.dumps(ex), encoding="utf-8")
-    assert _land_lab([str(sc)], tmp_registry=path).returncode == 2
-    # explicit override: runs and is labelled prominently
-    ex["game_version"] = "1.20.0"
-    sc.write_text(json.dumps(ex), encoding="utf-8")
-    ok = _land_lab([str(sc), "--allow-version-mismatch"], tmp_registry=path)
-    assert ok.returncode == 0, ok.stdout[-500:] + ok.stderr[-500:]
-    lines = ok.stdout.strip().splitlines()
-    assert lines[0].startswith("!!! VERSION_MISMATCH") and lines[-1].startswith("!!! VERSION_MISMATCH")
-    # unregistered --game-version fails closed (default registry)
-    assert _land_lab(["ger_attacks_fra_1939", "--game-version", "1.20.0"]).returncode == 2
-    # same version declared and requested: runs, no mismatch label
-    ex["game_version"] = "1.19.2"
-    sc.write_text(json.dumps(ex), encoding="utf-8")
-    same = _land_lab([str(sc), "--game-version", "1.19.2", "--format", "json"])
-    rep = json.loads(same.stdout)
-    assert same.returncode == 0 and "VERSION_MISMATCH" not in rep and rep["game_version_check"]["mismatch"] is False
-    # default run (no version flags, no scenario version) is unchanged: no version keys added
-    plain = json.loads(_land_lab(["ger_attacks_fra_1939", "--format", "json"]).stdout)
-    assert "game_version_check" not in plain and "VERSION_MISMATCH" not in plain
-
-
 def test_prediction_registration_rejects_version_mismatch_and_labels_override(tmp_path):
     spec = json.loads((ROOT / "tools/validation/experiments/IND-001.json").read_text(encoding="utf-8"))
     spec["game"]["version"] = "1.20.0"

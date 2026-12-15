@@ -1,0 +1,41 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-15T16:06:06Z",
+ "run_finished_at": "2026-12-15T16:30:00Z",
+ "starting_commit": "c78ae70",
+ "precommit_head": "c78ae70",
+ "topic": "V02b CI repair: run the land_lab version regression in the approximation-tools shards instead of repository validation",
+ "status": "CI_REPAIR",
+ "files_changed": [
+  "tools/gamedata/test_registry.py",
+  "tools/approx/tests/test_land_lab_game_version.py",
+  "runs/20261215T163000Z_V02b_ci_repair.json"
+ ],
+ "tests": [
+  {
+   "name": "tools/approx/tests/test_land_lab_game_version.py + tools/gamedata/test_registry.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "13 passed (1 moved test + 12 remaining registry tests)"
+  },
+  {
+   "name": "tools/approx/tests/test_ci_workflow.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "15 passed"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "c78ae70",
+  "status": "FAIL",
+  "details": "HOI4 repository validation failed at c78ae70: the V02b step's land_lab CLI test needs the designer bridge's /mnt/data/HOI4 basic information.zip link, which only the approximation-tools workflow creates (error: /mnt/data ... Permission denied). 12 other tests in that step passed. HOI4 approximation tools was queued at that SHA."
+ },
+ "evidence_used": [
+  "actions job log 152692371656 (run 49586656400)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Cursor stays 206 (O02a): it was advanced in c78ae70 and this repair does not advance it. Continue only after this repair's exact-SHA CI is all PASS.",
+ "notes": "CI repair only: no test weakened; the identical assertions moved to tools/approx/tests (auto-discovered by ci_shard.py) where the /mnt/data link exists. Registry, mismatch, fetch, register, prediction and spec-helper regressions remain in the repository-validation step. Five levels unchanged from the V02b receipt: static validation only."
+}
