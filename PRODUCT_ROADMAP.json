@@ -842,8 +842,8 @@
         "working/v090/source_universe extraction hashes and verifiers",
         "bootstrap/original_seed_control manifests"
       ],
-      "status": "INFRASTRUCTURE_AVAILABLE",
-      "coverage": "Everything is pinned to 1.19.2; no version registry, importer, diff or impact analysis.",
+      "status": "IN_PROGRESS",
+      "coverage": "V02a (2026-12-15, static level only): tools/gamedata/import_hoi4.py (+ .ps1 wrapper, derive_read_set.py, read_set.json) detects version/checksum/DLC, selects the project's read set, hashes, compares with the committed 1.19.2 manifest (gamedata/manifests/hoi4-1.19.2.manifest.json, 5660 files from the pinned archive) and writes a versioned export zip + manifest; exports go to the private repository magispitt/hoi4-gamedata as release assets. Tested only against a synthetic fake install. No registry/mismatch guards, diff/impact or rollback doc yet; nothing run on a real install.",
       "validation": "none",
       "gaps": [
         "Windows import utility (version detection, checksums, hashes, DLC list, minimal export).",
@@ -862,13 +862,17 @@
         "note": "A new export alone is not support for a new version."
       },
       "next_work": [
-        "V02a import utility",
         "V02b registry + mismatch guards",
         "V02c diff + impact",
         "V02d rollback/old-save doc"
       ],
       "environment": "Scheduled cloud sessions have no HOI4 executable, Steam account, graphical environment, owner computer or newest game files. They can generate and statically check mod files, scripts, experiment specs and predictions, parse supplied evidence, and compare. In-game execution and evidence collection happen only when the owner voluntarily runs them.",
-      "latest_known_version": "1.20.2 (patch notes dated 2026-12-10, secondary source patched.gg; 1.20.1 checksum 724a reported 2026-11-26). The importer reads the actual installed version."
+      "latest_known_version": "1.20.2 (patch notes dated 2026-12-10, secondary source patched.gg; 1.20.1 checksum 724a reported 2026-11-26). The importer reads the actual installed version.",
+      "readiness": {
+        "version_detection": "STATIC_CHECKED (synthetic install; real install NOT_EXECUTED)",
+        "data_migration": "UNTESTED",
+        "validation_impact_analysis": "UNTESTED"
+      }
     }
   ]
 }

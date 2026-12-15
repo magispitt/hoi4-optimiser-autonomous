@@ -1,0 +1,59 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-15T12:05:41Z",
+ "run_finished_at": "2026-12-15T12:12:00Z",
+ "starting_commit": "3467b29074a7ebaee29f226fbd65ff4293947f6f",
+ "precommit_head": "3467b29074a7ebaee29f226fbd65ff4293947f6f",
+ "topic": "V02a: Windows game-data import utility with version detection, read-set selection, hashing and manifests; committed 1.19.2 manifest",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/gamedata/import_hoi4.py",
+  "tools/gamedata/import_hoi4.ps1",
+  "tools/gamedata/derive_read_set.py",
+  "tools/gamedata/read_set.json",
+  "tools/gamedata/test_import_hoi4.py",
+  "gamedata/README.md",
+  "gamedata/manifests/hoi4-1.19.2.manifest.json",
+  "docs/gamedata/IMPORT_GUIDE.md",
+  "docs/OWNER_ACTIONS.md",
+  "PRODUCT_ROADMAP.json",
+  ".github/workflows/control-plane.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261215T120541Z_V02a_gamedata_import_utility.json"
+ ],
+ "tests": [
+  {
+   "name": "tools/gamedata/test_import_hoi4.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "16 passed: committed 1.19.2 manifest equals a fresh rebuild from the pinned zip (zip SHA-256 f5cda349...); three entries hand-checked against zip bytes; version/checksum detection with sources; missing checksum stays null; no version fails closed; DLC listing and dlc_load.json; Steam candidate detection (injected); selection excludes gfx, non-md docs, launcher files and symlinks; export leaves the synthetic install byte-unchanged, is deterministic and verifies; output inside install refused; comparison classes (unchanged/changed/missing/added/out-of-scope) derived by hand; tampered zip detected; fetch verifies SHA with stubbed gh; CLI end to end. Now a step of HOI4 repository validation."
+  },
+  {
+   "name": "tools/validation/test_experiment_spec.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "25 passed (V01a regression unchanged)"
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout",
+   "details": "CONTROL_PLANE_OK"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "3467b29074a7ebaee29f226fbd65ff4293947f6f",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools both completed success at the starting HEAD. Exact-SHA CI of this commit is recorded by END telemetry or the next receipt."
+ },
+ "evidence_used": [
+  "OWNER_DIRECTIVE_2026-12-15.md sections 10-14",
+  "pinned archive baseline/v089/project/HOI4 basic information.zip (SHA-256 f5cda349e661ab608534f15723ecc591d890873d3221a35092412c8c52cdb845)",
+  "textual references to game paths in tracked *.py and baseline simulator sources (tools/gamedata/derive_read_set.py)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Cursor 202. OA-002 (owner runs the importer on the real install) and OA-005 (private repository gamedata) are optional and unblock V02b/V02c with a real newer export; nothing waits on them.",
+ "notes": "WORKER run, cursor 201 -> 202. Project V02. user_can_now: run one command on a Windows HOI4 install to get the detected version, checksum (or an explicit 'not found, pass --checksum'), DLC folders, a minimal hashed export zip and manifest, and a byte-level comparison against pinned 1.19.2. example_command: python tools/gamedata/import_hoi4.py import <install folder> --out hoi4_export --checksum <4 chars> ; python -m pytest -q tools/gamedata/test_import_hoi4.py. five_levels: {static_validation: executed on a synthetic fake install and the committed 1.19.2 manifest; installation: not executed; in_game_execution: not executed (not applicable); evidence_collection: not executed (not applicable); model_validation: not executed (not applicable)}. real_install_run: NOT_EXECUTED; launcher-settings.json key names (rawVersion/version) and where the build checksum can be read on disk are UNVERIFIED assumptions: the tool records the source of each value, never guesses the checksum, and asks for --checksum; the .ps1 wrapper was not executed (no PowerShell here). fetch against the private repository (gh api) is tested only with a stub; OA-005 has not been done. limitations: read set is a lower bound from textual references plus labelled chosen extras (map logistics, English localisation); no registry or mismatch guards (V02b), no semantic diff or impact map (V02c); the byte comparison says nothing about changed mechanics. effects_on_dependents: none; certified v0.89 and the pinned zip untouched; V01 specs can later reference manifest identity. known_failures: none. owner_action: OA-002 READY, OA-005 OPEN (docs/OWNER_ACTIONS.md). Flagship advisor and benchmark results unchanged; infrastructure task, necessary for V02b/V02c."
+}
