@@ -104,6 +104,7 @@ WEIGHTS = {
     "test_ship_overlay.py": 8,
     "test_ship_stat_check.py": 1,
     "test_ship_rank.py": 90,
+    "test_army_composition.py": 150,
     "test_stat_modifiers.py": 8,
     "test_state_slots.py": 5,
     "test_training.py": 220,

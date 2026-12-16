@@ -1,0 +1,57 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-16T22:05:39Z",
+ "run_finished_at": "2026-12-16T22:23:33Z",
+ "starting_commit": "97be96148e738f40497e93860667e477280f00d1",
+ "precommit_head": "e3aac2a1256ffd0bdc663b49731817541f0ea28e",
+ "topic": "F01a: army_composition, mixes of role templates under one budget fought in land_lab",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/approx/army_composition.py",
+  "tools/approx/army_composition_schema.json",
+  "tools/approx/army_composition_requests/rom_vs_hun_1939.json",
+  "docs/army_composition_examples/rom_vs_hun_1939.md",
+  "tools/approx/tests/test_army_composition.py",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/__main__.py",
+  "tools/approx/project_readiness.py",
+  "tools/approx/README.md",
+  "PRODUCT_ROADMAP.json",
+  "AUTONOMOUS_ATOMIC_QUEUE.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_army_composition, test_front_door, test_ci_workflow, test_project_readiness, test_land_lab",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "151 passed"
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "CONTROL_PLANE_OK"
+  },
+  {
+   "name": "rest of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": ""
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "e3aac2a1256ffd0bdc663b49731817541f0ea28e",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 source-contract v2 regression success."
+ },
+ "evidence_used": [
+  "land_lab on the certified Land Combat Simulator and Land Designer, unmodified",
+  "division_roles picks from defensive_holding_per_ic and infantry_assault, run locally this session",
+  "pinned game files (read-only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Verify this commit's exact-SHA CI, then cursor 224 (O03b).",
+ "notes": "WORKER run, cursor 223 -> 224, project F01. user_can_now: give two to four role templates, one IC and manpower budget and a frontage, and see which mixes are on the Pareto set over holding, assault and replacement IC, with land_lab scenarios to re-run them. example_command: python -m tools.approx.army_composition rom_vs_hun_1939 --emit-scenarios out. evidence: single-template mix and emitted scenarios reproduce the land_lab result; example report reproduced from its file. result: 15 mixes, 4 on the Pareto set; 16 assault-role divisions alone have the highest assault win rate (0.67); holding is 1.00 for every mix, so this example does not separate mixes on holding (reported as a warning). The example's enemy counts (40 attacking, 6 defending) and count step were adjusted once after a first run separated little; they are inputs, not calibration. remaining_limitations: mix production feasibility UNRESOLVED (production_plan fields one template per run); 30 seeded runs, no held-out seed; one battle per scenario; the other objective-specific O01 picks and an armoured role are supported by tank_designs passthrough but not exercised by a test or example. known_failures: assault win rate is not monotonic in division count (20 assault divisions 0.47 against 16 at 0.67); cause not investigated. effects_on_dependent_projects: F01b can reuse the request format and add the readiness record; land_lab and division_roles unchanged; flagship advisor and benchmarks unchanged. Five levels: static validation EXECUTED; installation, in-game execution, evidence collection, model validation NOT_EXECUTED. owner_action: none."
+}

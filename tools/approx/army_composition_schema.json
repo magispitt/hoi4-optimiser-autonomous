@@ -1,0 +1,29 @@
+{
+ "schema": "army_composition_request/1",
+ "note": "PLANNING_APPROXIMATION. Allowed keys of an army_composition request; any other key is rejected. Scenarios are land_lab scenarios (land_lab_schema.json) without sides.mine.groups.",
+ "top": {
+  "schema": {"required": true, "unit": "text", "description": "must be army_composition_request/1"},
+  "name": {"unit": "text", "description": "report title"},
+  "description": {"unit": "text", "description": "free text"},
+  "roles": {"required": true, "unit": "list of 2 to 4 role templates"},
+  "budget": {"required": true, "unit": "object"},
+  "frontage": {"required": true, "unit": "object with min_divisions and/or min_combat_width"},
+  "count_step": {"unit": "divisions", "default": 1, "description": "each role's count is a multiple of this"},
+  "max_mixes": {"unit": "mixes", "default": 200, "description": "fail closed when more mixes fit (at most 200)"},
+  "holding": {"required": true, "unit": "land_lab scenario with battle.attacker 'enemy'"},
+  "assault": {"required": true, "unit": "land_lab scenario with battle.attacker 'mine'"}
+ },
+ "role": {
+  "id": {"required": true, "unit": "text"},
+  "template": {"required": true, "unit": "bundled example name, JSON file path (relative to the request) or inline template"},
+  "tank_designs": {"unit": "list of tank designs, as on a land_lab group"}
+ },
+ "budget": {
+  "equipment_ic": {"required": true, "unit": "full-strength equipment IC of the whole mix"},
+  "manpower": {"required": true, "unit": "men"}
+ },
+ "frontage": {
+  "min_divisions": {"unit": "divisions"},
+  "min_combat_width": {"unit": "summed combat width"}
+ }
+}

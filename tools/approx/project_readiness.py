@@ -46,6 +46,7 @@ _GROUPS = {
     ("O03", "optimizer"): "air_rank",
     ("O04", "optimizer"): "ship_rank",
     ("O05", "optimizer"): "opening_plan",
+    ("F01", "optimizer"): "army_composition",
     ("S01", "laboratory"): "country_start save_summary start_oob start_stockpile",
     ("S01", "model_validation"): "country_start_check",
     ("S02", "laboratory"): "conflict_dates enemy_force",
