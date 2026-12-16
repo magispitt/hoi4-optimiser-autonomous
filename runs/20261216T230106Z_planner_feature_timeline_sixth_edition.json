@@ -1,0 +1,67 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-16T23:01:06Z",
+ "run_finished_at": "2026-12-16T23:06:37Z",
+ "starting_commit": "9f5c66311a2192ea30c82949cac0ef5300753480",
+ "precommit_head": "9f5c66311a2192ea30c82949cac0ef5300753480",
+ "topic": "Planner option (b): FEATURE_TIMELINE.md sixth edition (incremental) after cursor 210 -> 224 (R016 ... F01a) and top-up 28fd86f: actuals for 13 tasks (R016, L04b, V01d via first fully passing SHA), F01a CI pending, L05 laboratory readiness actual, R016b and 16 top-up rows added, 31 active rows recomputed at 14 tasks/day",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "FEATURE_TIMELINE.md",
+  "runs/20261216T230106Z_planner_feature_timeline_sixth_edition.json"
+ ],
+ "tests": [
+  {
+   "name": "starting-head CI",
+   "status": "PASS",
+   "environment": "GitHub Actions",
+   "details": "Exact SHA 9f5c663 (F01A-VP1 pre-registration, docs/ only): HOI4 repository validation 49922899060 success. Approximation tools and source-contract v2 are path-filtered and not triggered by 9f5c663 (NOT_APPLICABLE per ATOMIC_HOURLY_DEVELOPMENT_POLICY.md); the approximation-tools run at parent b3af852 (49920147860) was still in progress, so F01a gets no actual."
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "CONTROL_PLANE_OK"
+  },
+  {
+   "name": "timeline integrity (scripted)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "First-estimate cells of all 303 existing rows with a First estimate column unchanged versus HEAD; none removed; rows added: R016b and the 16 top-up tasks; every changed table row keeps its table's column count (the only mismatch, flagship stage row 3, predates this edition); actuals only from exact-SHA workflow-run lookups (gh api actions/runs?head_sha=...)."
+  },
+  {
+   "name": "receipt JSON Schema validation against RUN_RECEIPT_SCHEMA.json",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "9f5c66311a2192ea30c82949cac0ef5300753480",
+  "status": "PASS",
+  "workflow_run_url": null,
+  "details": "Repository validation success at the exact starting SHA; path-filtered workflows not applicable."
+ },
+ "evidence_used": [
+  "OWNER_DIRECTIVE_2026-12-15.md, OWNER_DIRECTIVE_2026-12-11.md; PRODUCT_ROADMAP.json; AUTOMATION_PROVIDER.md planner and timeline rules; AUTOMATION_TELEMETRY.md",
+  "AUTONOMOUS_ATOMIC_QUEUE.json at 9f5c663: cursor 224 (O03b), 267 tasks, A013 last; no pending_owner_reprioritization or owner_reorder_request; 42 non-refill entries before A013 (31 active, 8 DEFERRED, 3 SUPERSEDED)",
+  "HUMAN_ACTION_REQUEST.json: only HAR-2026-11-30-X014-LAND-GOLDENS, CLOSED_UNRECOVERABLE",
+  "tools/approx/readiness.json at 9f5c663: L05 laboratory READY and model_validation NOT_READY (L05b 377f114); O01 optimizer NOT_READY with three added role evidence lines (O01b); V01/V02 tracks unchanged (nothing above STATIC_CHECKED / TESTED_ON_SYNTHETIC; no owner evidence); PRODUCT_ROADMAP.json: no status label changed; PROJECT_STATE.json primary blocker unchanged",
+  "runs/ receipts 20261216T002300Z_R016 ... 20261216T222333Z_F01a (14 tasks) and the three CI_REPAIR receipts; automation-telemetry END records for the 12 worker slots 2026-12-16 00:05Z ... 22:05Z (all PROGRESS_COMMITTED) and planner 07:00Z (NO_SAFE_PROGRESS, red starting CI) and 15:00Z (top-up 28fd86f)",
+  "Exact-SHA workflow runs: 58bfa26 49682599890 success + 49682599979 failure; c929032 49698962644 success; 66b4896 49717298630 + 49717298545 success; 16551bc 49734341341 success + 49734341338 failure; 0cf5d26 49750273032 + 49750272991 success; 01c60a2 49772429422 failure; f8fb647 49773619045 success; 377f114 49794884815 + 49794884794 success; 6567753 49816556355 success; 40b24b4 49817692397 + 49817692404 success; 83cc2fb 49819024048 success; 08345ba 49845034227 + 49845034132 success; 724ec6f 49868084748 success; fab33b4 49871063150 + 49871063148 success; 97be961 49894570724 + 49894570479 success; e3aac2a 49917099935 + 49917099668 success; b3af852 49920147902 success + 49920147860 in progress",
+  "docs/OWNER_ACTIONS.md checked: current (OA-006 added by V01d, OA-007 by V02d, OA-004 updated by V01e); no change needed",
+  "GitHub issue #1 (owner account 96706608): no comment newer than 7493968714 (2026-12-07); nothing to disposition"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Worker continues at cursor 224 (O03b) after verifying b3af852's approximation-tools CI. Top-up (a2) due when fewer than 24 active non-refill tasks remain (after about 8 more tasks, ESTIMATE 2026-12-17). PROJECT_HEALTH_REPORT.md (edition 2026-12-07, not organised by modular project or V01/V02) and the L05 readiness change make (b2) due; (b) precedes it and the timeline goes out of date after every worker commit, so (b2) is reached only on a planner run with no worker commit since this update.",
+ "notes": "Precedence: no pending_owner_reprioritization (a0) or owner_reorder_request (a0b); tasks[224]=O03b not blocked (a1: the only human action request is CLOSED_UNRECOVERABLE; owner actions are optional) and not a refill task (a). Alignment review (a3) of the next ten (O03b, L02e, L01h, O02c, A041, L05c, L06d, S01b, O04b, A042): no change; all were set by top-ups of 2026-12-15/16, their prerequisites (O03a, L02d, R016/R016b, O02a/O02b, A040, L05b, L06c, S01a, O04a, A025) are done, none duplicates another, none preserves a known defect, and none continues a stalled optimisation (M008m stays DEFERRED). Top-up (a2) not due: 31 active non-refill tasks. (b) applies: FEATURE_TIMELINE.md last updated at 3d962a1 (cursor 210) and 14 queue tasks completed since. Planner made no code, CI, queue or status change; no readiness or status label upgraded by planner judgement; F01a gets no actual while its approximation-tools CI is pending.",
+ "automation_execution": {
+  "automation_id": "trig_01WSGzeErnP3qAhNzpWovbt7",
+  "run_id": "session_015GHZVxUBsTwYaWQkinw1G3",
+  "scheduled_for": "2026-12-16T23:00:00Z",
+  "started_at": "2026-12-16T23:01:06Z",
+  "telemetry_start_path": "telemetry/attempts/2026-12-16/session_015GHZVxUBsTwYaWQkinw1G3.start.json",
+  "telemetry_end_path": "telemetry/attempts/2026-12-16/session_015GHZVxUBsTwYaWQkinw1G3.end.json"
+ }
+}
