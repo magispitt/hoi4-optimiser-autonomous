@@ -1,0 +1,69 @@
+{
+ "schema": "land_lab_scenario/1",
+ "date": "1939.9.1",
+ "sides": {
+  "mine": {
+   "tag": "ROM",
+   "assume_technologies": [
+    "tech_support",
+    "tech_engineers",
+    "tech_recon",
+    "gw_artillery"
+   ],
+   "modifiers": {
+    "planning": 0.3
+   },
+   "groups": [
+    {
+     "template": {
+      "name": "infantry 4/2",
+      "line": {
+       "infantry": 4,
+       "artillery_brigade": 2
+      },
+      "support": [
+       "engineer",
+       "artillery"
+      ]
+     },
+     "quantity": 16
+    }
+   ]
+  },
+  "enemy": {
+   "tag": "HUN",
+   "assume_technologies": [
+    "tech_support",
+    "tech_engineers",
+    "tech_recon",
+    "gw_artillery"
+   ],
+   "groups": [
+    {
+     "template": {
+      "name": "infantry 9/1",
+      "line": {
+       "infantry": 9,
+       "artillery_brigade": 1
+      },
+      "support": [
+       "engineer",
+       "artillery"
+      ]
+     },
+     "quantity": 6
+    }
+   ]
+  }
+ },
+ "battle": {
+  "attacker": "mine",
+  "terrain": "plains"
+ },
+ "engine": {
+  "engine": "stochastic",
+  "runs": 200,
+  "seed": 20261216
+ },
+ "name": "F01A-VP1 assault retest: 16_assault_4_2"
+}
