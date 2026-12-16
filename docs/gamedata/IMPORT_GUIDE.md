@@ -64,3 +64,22 @@ nothing is overwritten when a version is added). Static level only: nothing here
   evidence carry the version; combining different versions exits 2 (`VERSION_INCOMPATIBLE`) unless `--allow-version-mismatch`
   is given, which prints `VERSION_MISMATCH` above and below the text output and adds it to JSON.
 - Registered means resolvable, not supported: only V02c's diff and impact report can say what transfers.
+
+## 7. Version diff and impact report (V02c)
+
+```
+python3 tools/gamedata/diff_versions.py 1.19.2 path/to/hoi4-gamedata-<version>.zip --out report
+python3 tools/gamedata/diff_versions.py 1.19.2 1.20.2          # once 1.20.2 is registered and fetched
+```
+
+Writes (or prints) a markdown and JSON report: per area the added and removed ids and the numeric, value,
+structural and scripted changes, whether evidence gathered on the old version is `POSSIBLY_TRANSFERABLE` or
+`VERSION_INCOMPATIBLE`, and which tools and tests read the changed files. Exit 2 on unreadable or unregistered input.
+
+- Add `--no-values` to any report on a private export that will be committed to this public repository.
+- Only files in the importer's read set are compared. Unchanged files do not prove unchanged executable behaviour.
+- The impact map is static (paths named in the code); paths built at run time can be missed.
+- Unnamed repeated blocks are matched by position, so an insertion can show as several changes.
+- Save-file structure is not described by game files and is reported as not available.
+- No newer export exists yet. To try it: `python3 tools/gamedata/synthetic_change.py /tmp/synthetic.zip`
+  (not real game data), then diff `1.19.2` against it. Sample: `docs/gamedata/samples/V02c_synthetic_diff.md`.

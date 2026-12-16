@@ -1,0 +1,55 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-16T14:06:49Z",
+ "run_finished_at": "2026-12-16T14:12:14Z",
+ "starting_commit": "377f114ec8636ecffff0b559f21fde44ebd0ac8e",
+ "precommit_head": "377f114ec8636ecffff0b559f21fde44ebd0ac8e",
+ "topic": "V02c: game-data version diff and dependency impact report",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/gamedata/diff_versions.py",
+  "tools/gamedata/synthetic_change.py",
+  "tools/gamedata/test_diff_versions.py",
+  "docs/gamedata/samples/V02c_synthetic_diff.md",
+  "docs/gamedata/samples/V02c_synthetic_diff.json",
+  "docs/gamedata/IMPORT_GUIDE.md",
+  ".github/workflows/control-plane.yml",
+  "PRODUCT_ROADMAP.json",
+  "AUTONOMOUS_ATOMIC_QUEUE.json"
+ ],
+ "tests": [
+  {
+   "name": "tools/gamedata (import, registry, diff)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "35 passed"
+  },
+  {
+   "name": "tools/approx/tests/test_ci_workflow.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "15 passed"
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout",
+   "details": "CONTROL_PLANE_OK"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "377f114ec8636ecffff0b559f21fde44ebd0ac8e",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools success at the starting HEAD."
+ },
+ "evidence_used": [
+  "OWNER_DIRECTIVE_2026-12-15.md section 10",
+  "pinned archive baseline/v089/project/HOI4 basic information.zip",
+  "compiled-data provenance paths in baseline/v089/project/04_HOI4_1.19.2_Compiled_Game_Data_Compact_JSON.txt"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Cursor 216 (A039).",
+ "notes": "WORKER run, cursor 215 -> 216, project V02. user_can_now: compare two game-data versions (registered version, export zip or install-shaped directory) and see per-area numeric, value, structural, scripted and id changes, whether old-version evidence is POSSIBLY_TRANSFERABLE or VERSION_INCOMPATIBLE, and which tools and tests read the changed files. example_command: python3 tools/gamedata/synthetic_change.py /tmp/s.zip && python3 tools/gamedata/diff_versions.py 1.19.2 /tmp/s.zip. evidence: 7 new regressions; committed sample on a synthetic change. Five levels: static validation EXECUTED; installation NOT_EXECUTED; in-game execution NOT_EXECUTED; evidence collection NOT_EXECUTED; model validation NOT_EXECUTED. remaining_limitations: synthetic changes only (no newer export); impact map is static, can miss run-time paths and is broad (a change to a widely read file such as defines marks most tools); only read-set files compared; repeated unnamed blocks matched by position; save structure not available. effects_on_dependent_projects: certified artifacts, evidence and simulators unchanged; V01 comparisons can use the per-area transfer status. known_failures: none observed. owner_action: none new (OA-002, OA-005 optional); use --no-values before committing a report on a private export."
+}

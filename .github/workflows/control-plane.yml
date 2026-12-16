@@ -115,6 +115,10 @@ jobs:
         run: |
           python -B -m pytest -q -p no:cacheprovider tools/gamedata/test_registry.py
 
+      - name: V02c version diff and dependency impact regressions (synthetic changes, static only)
+        run: |
+          python -B -m pytest -q -p no:cacheprovider tools/gamedata/test_diff_versions.py
+
       - name: Detect full seed import
         id: seed
         shell: bash

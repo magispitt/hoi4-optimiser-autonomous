@@ -1,0 +1,4711 @@
+{
+ "areas": {
+  "defines": {
+   "diff": {
+    "comment_or_whitespace_only": [],
+    "files_added": [],
+    "files_changed": [
+     "common/defines/00_defines.lua"
+    ],
+    "files_removed": [],
+    "ids_added": [],
+    "ids_removed": [],
+    "numeric": [
+     {
+      "file": "common/defines/00_defines.lua",
+      "id": "NDefines.NProduction.BASE_FACTORY_SPEED",
+      "key": "NDefines.NProduction.BASE_FACTORY_SPEED",
+      "new": [
+       "99"
+      ],
+      "old": [
+       "4"
+      ]
+     }
+    ],
+    "reordered_or_moved_only": false,
+    "scripted": [],
+    "structural": [],
+    "unparsed_files": [],
+    "value": []
+   },
+   "evidence_from_old_version": "VERSION_INCOMPATIBLE"
+  },
+  "doctrines": {
+   "diff": null,
+   "evidence_from_old_version": "POSSIBLY_TRANSFERABLE"
+  },
+  "equipment_and_battalions": {
+   "diff": {
+    "comment_or_whitespace_only": [],
+    "files_added": [],
+    "files_changed": [
+     "common/units/infantry.txt"
+    ],
+    "files_removed": [],
+    "ids_added": [],
+    "ids_removed": [],
+    "numeric": [
+     {
+      "file": "common/units/infantry.txt",
+      "id": "sub_units.infantry",
+      "key": "sub_units.infantry.combat_width",
+      "new": [
+       "7"
+      ],
+      "old": [
+       "2"
+      ]
+     }
+    ],
+    "reordered_or_moved_only": false,
+    "scripted": [],
+    "structural": [],
+    "unparsed_files": [],
+    "value": []
+   },
+   "evidence_from_old_version": "VERSION_INCOMPATIBLE"
+  },
+  "focuses_and_decisions": {
+   "diff": null,
+   "evidence_from_old_version": "POSSIBLY_TRANSFERABLE"
+  },
+  "history": {
+   "diff": null,
+   "evidence_from_old_version": "POSSIBLY_TRANSFERABLE"
+  },
+  "ideas_laws_modifiers": {
+   "diff": null,
+   "evidence_from_old_version": "POSSIBLY_TRANSFERABLE"
+  },
+  "industry": {
+   "diff": {
+    "comment_or_whitespace_only": [
+     "common/buildings/00_buildings.txt"
+    ],
+    "files_added": [],
+    "files_changed": [
+     "common/buildings/00_buildings.txt"
+    ],
+    "files_removed": [],
+    "ids_added": [],
+    "ids_removed": [],
+    "numeric": [],
+    "reordered_or_moved_only": false,
+    "scripted": [],
+    "structural": [],
+    "unparsed_files": [],
+    "value": []
+   },
+   "evidence_from_old_version": "POSSIBLY_TRANSFERABLE"
+  },
+  "interface": {
+   "diff": null,
+   "evidence_from_old_version": "NOT_COMPARED"
+  },
+  "localisation": {
+   "diff": null,
+   "evidence_from_old_version": "POSSIBLY_TRANSFERABLE"
+  },
+  "map_and_logistics": {
+   "diff": null,
+   "evidence_from_old_version": "POSSIBLY_TRANSFERABLE"
+  },
+  "order_of_battle": {
+   "diff": null,
+   "evidence_from_old_version": "POSSIBLY_TRANSFERABLE"
+  },
+  "other": {
+   "diff": null,
+   "evidence_from_old_version": "POSSIBLY_TRANSFERABLE"
+  },
+  "tactics": {
+   "diff": {
+    "comment_or_whitespace_only": [],
+    "files_added": [],
+    "files_changed": [
+     "common/combat_tactics.txt"
+    ],
+    "files_removed": [],
+    "ids_added": [
+     "synthetic_tactic"
+    ],
+    "ids_removed": [],
+    "numeric": [],
+    "reordered_or_moved_only": false,
+    "scripted": [],
+    "structural": [],
+    "unparsed_files": [],
+    "value": []
+   },
+   "evidence_from_old_version": "VERSION_INCOMPATIBLE"
+  },
+  "tank_air_ship_modules": {
+   "diff": null,
+   "evidence_from_old_version": "POSSIBLY_TRANSFERABLE"
+  },
+  "technologies": {
+   "diff": null,
+   "evidence_from_old_version": "POSSIBLY_TRANSFERABLE"
+  },
+  "terrain": {
+   "diff": null,
+   "evidence_from_old_version": "POSSIBLY_TRANSFERABLE"
+  }
+ },
+ "changed_paths": [
+  "common/buildings/00_buildings.txt",
+  "common/combat_tactics.txt",
+  "common/defines/00_defines.lua",
+  "common/units/infantry.txt"
+ ],
+ "impact": {
+  "affected": {
+   "calculators_and_other_tools": [
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/__main__.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/ai_enemy.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/air_matchup.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/air_naval_combat.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/air_stat_check.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/air_superiority.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/air_thrust_overlay.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 1,
+     "files": [
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/border_front.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/branch_compare.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/cas_check.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "tools/approx/clausewitz.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/community_variants.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/conflict_dates.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/construction_check.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/construction_table.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/country_start_check.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/decision_rewards.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/design_techs.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/division_combat.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/division_eval.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/division_matchup.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/division_roles.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/enemy_air_naval.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/enemy_estimate.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/enemy_force.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/enemy_oob_check.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/examples.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/focus_apply.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/focus_branch.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/focus_check.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 1,
+     "files": [
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/focus_index.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/focus_path.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/focus_rewards.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/generalization_smoke.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/land_cas.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 3,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/land_modifiers.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/land_stat_check.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/law_path.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/law_pp_check.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/m008h_opponent_measurement.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/m008i_scoring_separation.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/m008l_cross_benchmark.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/m012_scoring_measurement.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/m013_ic_exact_measurement.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/manpower_check.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/milestone_a.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/milestone_a_bounds.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/milestone_a_diagnosis.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/milestone_a_economy.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/milestone_a_feasibility.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/milestone_a_remedy_probe.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/milestone_a_width_range.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 3,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/modifier_overlay.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/naval_matchup.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/pipeline_propagation.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/playalong.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/production_check.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/production_table.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 1,
+     "files": [
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/province_map.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/resources.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/resources_check.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 1,
+     "files": [
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/save_lines.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/save_start.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/save_summary.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/ship_overlay.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/ship_stat_check.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/start_oob.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/start_stockpile.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 3,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/stat_modifiers.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/state_slots.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/switch_optimiser.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tank_combat.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/tech_at_date.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/tech_check.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 1,
+     "files": [
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/tech_index.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/tech_path.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/tech_schedule.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/training.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/vs_domains.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/vs_enemy.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/war_date_sweep.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 1,
+     "files": [
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/war_triggers.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/__init__.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/army_experience_templates.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/binary_save_import.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/checkpoint_frontier_artifacts.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/checkpoint_prefix_frontier.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/cli.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/country_policy.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/country_policy_factorized.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/date_turn_v090.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/deferred_mil_history.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/evaluator.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/existing_mil_reassignments.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/faction_policy.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/faction_policy_factorized.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/faction_state.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/factory_capacity_reconciliation.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/factory_capture_v090.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/finished_model_allocations.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/finished_models.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/land_air_candidates.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/land_air_fieldability.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/land_air_terminal_artifacts.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/observed_executable_validation.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/operational_air_readiness.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/ordinary_force_portfolio.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/pending_mil_allocations.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/persistent_optimizer_session.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/playalong_event_boundary.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/playalong_live_session.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/playalong_owner_checkpoint.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/project_packaging.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/rolling_country_continuation.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/rolling_country_coordinator.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/rolling_country_policy.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/rolling_strategic_production.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/save_rooted_playalong.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/save_state_v088.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/shared_bridge.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/strategic.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/strategic_capital.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/streaming_mil_allocations.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/source_test_v067_tombstone.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/checkpoint_frontier.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/checkpoint_prefix.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tools/prepare_project_workspace.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tools/production_profile_smoke.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tools/project_integration_audit.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/uk_1936_rolling_cross_domain_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/uk_1936_rolling_strategic_production_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/uk_candidate_production_full_rescore.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/uk_candidate_production_score.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tools/uk_continuous_force_ledger_acceptance.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tools/uk_exact_buildability_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/uk_exact_daily_force_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/uk_fieldable_force_acceptance.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tools/uk_force_package_acceptance.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tools/uk_land_air_robustness_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/uk_light_armour_portfolio_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/uk_multidomain_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/uk_source_action_smoke.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/uk_war_entry_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/uk_war_entry_candidate_production_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/uk_war_entry_full_rescore.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/uk_war_entry_resource_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/uk_war_entry_resource_full_rescore.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/v075_source_boundary_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/v076_sep2_multiroot_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/v076_sep2_multiroot_probe.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/v077_frontier_artifact_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/v078_pending_mil_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/v078_wider_frontier_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/v079_existing_mil_reassignment_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/v079_reassignment_scaling.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/v080_allocation_baseline.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/v080_deferred_mil_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/v080_streaming_allocation_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/v081_export_terminal.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/v081_land_air_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/v081_six_line_force_benchmark.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/v082_ordinary_force_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/v083_army_xp_template_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/v084_operational_air_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/v085_import_scaling.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/v085_ironman_save_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/v086_save_rooted_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/v088_midnight_decoder_gate.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/v088_save_state_foundation_acceptance.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tools/validate_project_packaging.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 1,
+     "files": [
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/shared/src/hoi4_shared_context/__init__.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/shared/src/hoi4_shared_context/macro.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/shared/src/hoi4_shared_context/macro_factory_owner.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 1,
+     "files": [
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/shared/src/hoi4_shared_context/relationships.py"
+    }
+   ],
+   "certified_kernels_and_bridges": [
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 3,
+     "files": [
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/designer_bridge.py"
+    }
+   ],
+   "laboratories": [
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/air_lab.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/air_lab_batch.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/combined_arms_lab.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/industry_lab.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/land_lab.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/land_lab_batch.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/naval_lab.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/naval_lab_batch.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/research_lab.py"
+    }
+   ],
+   "optimizers": [
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/air_designs.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/air_rank.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/armor_designs.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/construction_plan.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/division_designs.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/land_force_design.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/land_tank_rank.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/production_plan.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/ship_designs.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/strategy_search.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tank_designs.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/checkpoint_conditioned_suffix_search.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/checkpoint_multiroot_replan_search.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/checkpoint_recursive_replan_search.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/conscription_law_country_search.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/faction_research_sharing.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/fieldable_force_country_search.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/force_demand_country_search.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/integrated_playalong_country_search.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/production_aware_country_search.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/production_choice_country_search.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/recursive_country_search.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/search.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/unified_country_search.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/uk_1936_strategic_research_production_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/uk_dated_production_search_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/uk_prewar_armour_search.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tools/v076_widened_search_probe.py"
+    }
+   ],
+   "planners": [
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/campaign_plan.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/coalition.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/force_for_date.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/opening_plan.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/plan_progress.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/checkpoint_conditioned_replan.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/src/hoi4_campaign_orchestrator/integrated_playalong_live_replan.py"
+    }
+   ],
+   "regression_fixtures": [
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_ai_enemy.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_air_designs.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_air_generator.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_air_lab.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_air_lab_examples.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_air_matchup.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_air_naval_combat.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_air_rank.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_air_stat_check.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_air_superiority.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_air_thrust_overlay.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_armor_tank_designs.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_border_enemy_combat.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_border_front.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_branch_compare.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_budget_guard.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_budget_guard_air_naval.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_cache.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_campaign_plan.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "tools/approx/tests/test_ci_workflow.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_coalition.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_combat_parallel.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_combat_scoring.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_combined_arms_lab.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_community_baselines.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_community_variants.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_conflict_dates.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/tests/test_construction_check.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/tests/test_construction_contributors.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/tests/test_construction_plan.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/tests/test_construction_speed.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/tests/test_construction_table.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/tests/test_country_start_check.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_decision_rewards.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_design_techs.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_division_combat.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_division_designs.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_division_eval.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_division_matchup.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_division_roles.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_enemy_air_naval.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_enemy_estimate.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_enemy_force.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_enemy_oob_check.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_enemy_start_technologies_declared_dlcs.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_equipment_availability.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_examples.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_field_force.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_fieldable_objective.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_fill_idle.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_focus_apply.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/tests/test_focus_branch.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/tests/test_focus_check.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 1,
+     "files": [
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/tests/test_focus_index.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/tests/test_focus_path.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/tests/test_focus_rewards.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_force_for_date.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_force_for_date_combat.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_front_door.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_generalization_smoke.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_industry_lab.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_industry_lab_examples.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_infantry_pool_complete.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 3,
+     "files": [
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_land_bridge.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_land_force_design.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_land_lab.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_land_lab_batch.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_land_lab_cas.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_land_lab_directive_examples.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_land_lab_tank_designs.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_land_modifiers.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_land_stat_check.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_land_tank_rank.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_law_path.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_law_pp_check.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_m008h_opponent_measurement.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_m008i_scoring_separation.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_m008l_cross_benchmark.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_milestone_a.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_milestone_a_diagnosis.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_milestone_a_economy.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_milestone_a_feasibility.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_milestone_a_remedy_probe.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_milestone_a_width_range.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_modifier_overlay.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_naval_lab.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_naval_lab_examples.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_naval_matchup.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_objective.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_opening_plan.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_pipeline_propagation.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_plan_config.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_plan_config_replay.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_plan_progress.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_playalong.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_production_check.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_production_land.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_production_modifiers.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_production_plan.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_production_plan_search.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_production_table.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_project_readiness.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 1,
+     "files": [
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/tests/test_province_map.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_report_render.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/tests/test_research_lab.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/tests/test_research_speed.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_resource_trade.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_resources.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_resources_check.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_save_lines.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_save_start.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/tests/test_save_summary.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_ship_designs.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_ship_overlay.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_ship_required_slots.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_ship_stat_check.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_start_oob.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_start_oob_land_lab.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_start_stockpile.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_start_technologies_declared_dlcs.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 3,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_stat_modifiers.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/tests/test_state_slots.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_strategy_search.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_strategy_search_pair.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_switch_optimiser.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_tank_combat.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_tank_designs.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_tank_ic_normalisation.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/tests/test_tech_at_date.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/tests/test_tech_check.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/tests/test_tech_path.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/tests/test_tech_schedule.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_training.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_vs_domains.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_vs_enemy.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/approx/tests/test_war_date_sweep.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 1,
+     "files": [
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/approx/tests/test_war_triggers.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/validation/test_build_mod.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/validation/test_compare.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "tools/validation/test_experiment_spec.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_army_experience_templates_v083.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_army_xp_template_artifacts_v083.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_binary_save_import_v085.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_binary_save_import_v085_source.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_checkpoint_conditioned_replan_v070.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_checkpoint_conditioned_suffix_search_v071.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_checkpoint_frontier_artifacts_v077.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tests/test_checkpoint_frontier_artifacts_v077_source.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_checkpoint_prefix_v078.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_checkpoint_preparation_cache_v074.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tests/test_checkpoint_preparation_cache_v074_source.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_conscription_law_country_search.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tests/test_conscription_law_country_search_acceptance.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tests/test_country_event_bridge.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_country_policy.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tests/test_country_policy_acceptance.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tests/test_country_policy_branching_acceptance.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tests/test_country_policy_event_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_country_policy_factorized.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_country_policy_major_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_deferred_mil_history_v080.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_existing_mil_reassignments_v079.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tests/test_faction_state_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_factory_capacity_reconciliation_v087.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tests/test_fieldability.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tests/test_fieldable_force_country_search_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_finished_models_v081.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tests/test_force_demand_country_search_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_land_air_artifacts_v081.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_multiroot_checkpoint_search_v076.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_observed_executable_validation_v087.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_operational_air_artifacts_v084.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_operational_air_readiness_v084.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_orchestrator.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_ordinary_force_artifacts_v082.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_ordinary_force_portfolio_v082.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_pending_mils_v078.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_persistent_optimizer_session.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_playalong_event_boundary_v068.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_playalong_live_session_v069.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_playalong_owner_checkpoint.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_player_decision_boundaries_v075.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_production_aware_country_search.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tests/test_production_aware_country_search_acceptance.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tests/test_production_choice_country_search_acceptance.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tests/test_project_packaging_v081.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_recursive_checkpoint_replan_v073.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tests/test_recursive_country_search_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_rolling_country_continuation.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_rolling_country_continuation_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_rolling_country_policy.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_rolling_country_policy_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_rolling_strategic_production.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_save_rooted_playalong_v086.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_save_rooted_playalong_v086_source.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_save_state_foundation_v088.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_search.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_strategic_capital.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_strategic_major_boundaries.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_streaming_mil_allocations_v080.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_uk_early_live_alpha_v069.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_unified_country_search.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tests/test_unified_country_search_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_unified_rolling_country.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tests/test_unified_rolling_country_acceptance.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_v067_removed_idea_tombstones.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tests/test_v076_sep2_multiroot_source.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tests/test_v078_source.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tests/test_v079_source.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tests/test_v080_source.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/campaign/tests/test_v081_source.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_v085_acceptance_artifact.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_v087_observed_artifacts.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_v087_source.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_v088_source.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_v090_campaign_factory_integration.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/campaign/tests/test_widened_research_schedules_v076.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/shared/tests/test_macro.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 1,
+     "files": [
+      "common/defines/00_defines.lua"
+     ],
+     "name": "workspace/shared/tests/test_relationships.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/shared/tests/test_v090_hub_factory_import.py"
+    },
+    {
+     "because": "READS_UNKNOWN_ASSUMED_AFFECTED",
+     "file_hits": 0,
+     "files": [],
+     "name": "workspace/shared/tests/test_v090_macro_factory_owner.py"
+    }
+   ],
+   "validation_experiments": [
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/validation/experiments/IND-001.json"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/validation/experiments/LAND-001.json"
+    }
+   ],
+   "validation_tools": [
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/validation/check_mod.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 2,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/defines/00_defines.lua"
+     ],
+     "name": "tools/validation/compare.py"
+    },
+    {
+     "because": "CHANGED_FILE_READ",
+     "file_hits": 4,
+     "files": [
+      "common/buildings/00_buildings.txt",
+      "common/combat_tactics.txt",
+      "common/defines/00_defines.lua",
+      "common/units/infantry.txt"
+     ],
+     "name": "tools/validation/register_prediction.py"
+    }
+   ]
+  },
+  "method": "static: game paths named in string literals, followed through imports; certified bridge inputs from the compiled-data provenance. Paths built at run time can be missed.",
+  "tests_to_repeat": [
+   "tools/approx/tests/test_acceptance.py",
+   "tools/approx/tests/test_ai_enemy.py",
+   "tools/approx/tests/test_air_designs.py",
+   "tools/approx/tests/test_air_generator.py",
+   "tools/approx/tests/test_air_lab.py",
+   "tools/approx/tests/test_air_lab_examples.py",
+   "tools/approx/tests/test_air_matchup.py",
+   "tools/approx/tests/test_air_naval_combat.py",
+   "tools/approx/tests/test_air_rank.py",
+   "tools/approx/tests/test_air_stat_check.py",
+   "tools/approx/tests/test_air_superiority.py",
+   "tools/approx/tests/test_air_thrust_overlay.py",
+   "tools/approx/tests/test_armor_tank_designs.py",
+   "tools/approx/tests/test_border_enemy_combat.py",
+   "tools/approx/tests/test_border_front.py",
+   "tools/approx/tests/test_branch_compare.py",
+   "tools/approx/tests/test_budget_guard.py",
+   "tools/approx/tests/test_budget_guard_air_naval.py",
+   "tools/approx/tests/test_cache.py",
+   "tools/approx/tests/test_campaign_plan.py",
+   "tools/approx/tests/test_ci_workflow.py",
+   "tools/approx/tests/test_coalition.py",
+   "tools/approx/tests/test_combat_parallel.py",
+   "tools/approx/tests/test_combat_scoring.py",
+   "tools/approx/tests/test_combined_arms_lab.py",
+   "tools/approx/tests/test_community_baselines.py",
+   "tools/approx/tests/test_community_variants.py",
+   "tools/approx/tests/test_conflict_dates.py",
+   "tools/approx/tests/test_construction_check.py",
+   "tools/approx/tests/test_construction_contributors.py",
+   "tools/approx/tests/test_construction_plan.py",
+   "tools/approx/tests/test_construction_speed.py",
+   "tools/approx/tests/test_construction_table.py",
+   "tools/approx/tests/test_country_start_check.py",
+   "tools/approx/tests/test_decision_rewards.py",
+   "tools/approx/tests/test_design_techs.py",
+   "tools/approx/tests/test_division_combat.py",
+   "tools/approx/tests/test_division_designs.py",
+   "tools/approx/tests/test_division_eval.py",
+   "tools/approx/tests/test_division_matchup.py",
+   "tools/approx/tests/test_division_roles.py",
+   "tools/approx/tests/test_enemy_air_naval.py",
+   "tools/approx/tests/test_enemy_estimate.py",
+   "tools/approx/tests/test_enemy_force.py",
+   "tools/approx/tests/test_enemy_oob_check.py",
+   "tools/approx/tests/test_enemy_start_technologies_declared_dlcs.py",
+   "tools/approx/tests/test_equipment_availability.py",
+   "tools/approx/tests/test_examples.py",
+   "tools/approx/tests/test_field_force.py",
+   "tools/approx/tests/test_fieldable_objective.py",
+   "tools/approx/tests/test_fill_idle.py",
+   "tools/approx/tests/test_focus_apply.py",
+   "tools/approx/tests/test_focus_branch.py",
+   "tools/approx/tests/test_focus_check.py",
+   "tools/approx/tests/test_focus_index.py",
+   "tools/approx/tests/test_focus_path.py",
+   "tools/approx/tests/test_focus_rewards.py",
+   "tools/approx/tests/test_force_for_date.py",
+   "tools/approx/tests/test_force_for_date_combat.py",
+   "tools/approx/tests/test_front_door.py",
+   "tools/approx/tests/test_generalization_smoke.py",
+   "tools/approx/tests/test_industry_lab.py",
+   "tools/approx/tests/test_industry_lab_examples.py",
+   "tools/approx/tests/test_infantry_pool_complete.py",
+   "tools/approx/tests/test_land_bridge.py",
+   "tools/approx/tests/test_land_force_design.py",
+   "tools/approx/tests/test_land_lab.py",
+   "tools/approx/tests/test_land_lab_batch.py",
+   "tools/approx/tests/test_land_lab_cas.py",
+   "tools/approx/tests/test_land_lab_directive_examples.py",
+   "tools/approx/tests/test_land_lab_tank_designs.py",
+   "tools/approx/tests/test_land_modifiers.py",
+   "tools/approx/tests/test_land_stat_check.py",
+   "tools/approx/tests/test_land_tank_rank.py",
+   "tools/approx/tests/test_law_path.py",
+   "tools/approx/tests/test_law_pp_check.py",
+   "tools/approx/tests/test_m008h_opponent_measurement.py",
+   "tools/approx/tests/test_m008i_scoring_separation.py",
+   "tools/approx/tests/test_m008l_cross_benchmark.py",
+   "tools/approx/tests/test_milestone_a.py",
+   "tools/approx/tests/test_milestone_a_diagnosis.py",
+   "tools/approx/tests/test_milestone_a_economy.py",
+   "tools/approx/tests/test_milestone_a_feasibility.py",
+   "tools/approx/tests/test_milestone_a_remedy_probe.py",
+   "tools/approx/tests/test_milestone_a_width_range.py",
+   "tools/approx/tests/test_modifier_overlay.py",
+   "tools/approx/tests/test_naval_lab.py",
+   "tools/approx/tests/test_naval_lab_examples.py",
+   "tools/approx/tests/test_naval_matchup.py",
+   "tools/approx/tests/test_objective.py",
+   "tools/approx/tests/test_opening_plan.py",
+   "tools/approx/tests/test_pipeline_propagation.py",
+   "tools/approx/tests/test_plan_config.py",
+   "tools/approx/tests/test_plan_config_replay.py",
+   "tools/approx/tests/test_plan_progress.py",
+   "tools/approx/tests/test_playalong.py",
+   "tools/approx/tests/test_production_check.py",
+   "tools/approx/tests/test_production_land.py",
+   "tools/approx/tests/test_production_modifiers.py",
+   "tools/approx/tests/test_production_plan.py",
+   "tools/approx/tests/test_production_plan_search.py",
+   "tools/approx/tests/test_production_table.py",
+   "tools/approx/tests/test_project_readiness.py",
+   "tools/approx/tests/test_province_map.py",
+   "tools/approx/tests/test_report_render.py",
+   "tools/approx/tests/test_research_lab.py",
+   "tools/approx/tests/test_research_speed.py",
+   "tools/approx/tests/test_resource_trade.py",
+   "tools/approx/tests/test_resources.py",
+   "tools/approx/tests/test_resources_check.py",
+   "tools/approx/tests/test_save_lines.py",
+   "tools/approx/tests/test_save_start.py",
+   "tools/approx/tests/test_save_summary.py",
+   "tools/approx/tests/test_ship_designs.py",
+   "tools/approx/tests/test_ship_overlay.py",
+   "tools/approx/tests/test_ship_required_slots.py",
+   "tools/approx/tests/test_ship_stat_check.py",
+   "tools/approx/tests/test_start_oob.py",
+   "tools/approx/tests/test_start_oob_land_lab.py",
+   "tools/approx/tests/test_start_stockpile.py",
+   "tools/approx/tests/test_start_technologies_declared_dlcs.py",
+   "tools/approx/tests/test_stat_modifiers.py",
+   "tools/approx/tests/test_state_slots.py",
+   "tools/approx/tests/test_strategy_search.py",
+   "tools/approx/tests/test_strategy_search_pair.py",
+   "tools/approx/tests/test_switch_optimiser.py",
+   "tools/approx/tests/test_tank_combat.py",
+   "tools/approx/tests/test_tank_designs.py",
+   "tools/approx/tests/test_tank_ic_normalisation.py",
+   "tools/approx/tests/test_tech_at_date.py",
+   "tools/approx/tests/test_tech_check.py",
+   "tools/approx/tests/test_tech_path.py",
+   "tools/approx/tests/test_tech_schedule.py",
+   "tools/approx/tests/test_training.py",
+   "tools/approx/tests/test_vs_domains.py",
+   "tools/approx/tests/test_vs_enemy.py",
+   "tools/approx/tests/test_war_date_sweep.py",
+   "tools/approx/tests/test_war_triggers.py",
+   "tools/validation/test_build_mod.py",
+   "tools/validation/test_compare.py",
+   "tools/validation/test_experiment_spec.py",
+   "workspace/campaign/tests/test_army_experience_templates_v083.py",
+   "workspace/campaign/tests/test_army_xp_template_artifacts_v083.py",
+   "workspace/campaign/tests/test_binary_save_import_v085.py",
+   "workspace/campaign/tests/test_binary_save_import_v085_source.py",
+   "workspace/campaign/tests/test_checkpoint_conditioned_replan_v070.py",
+   "workspace/campaign/tests/test_checkpoint_conditioned_suffix_search_v071.py",
+   "workspace/campaign/tests/test_checkpoint_frontier_artifacts_v077.py",
+   "workspace/campaign/tests/test_checkpoint_frontier_artifacts_v077_source.py",
+   "workspace/campaign/tests/test_checkpoint_prefix_v078.py",
+   "workspace/campaign/tests/test_checkpoint_preparation_cache_v074.py",
+   "workspace/campaign/tests/test_checkpoint_preparation_cache_v074_source.py",
+   "workspace/campaign/tests/test_conscription_law_country_search.py",
+   "workspace/campaign/tests/test_conscription_law_country_search_acceptance.py",
+   "workspace/campaign/tests/test_country_event_bridge.py",
+   "workspace/campaign/tests/test_country_policy.py",
+   "workspace/campaign/tests/test_country_policy_acceptance.py",
+   "workspace/campaign/tests/test_country_policy_branching_acceptance.py",
+   "workspace/campaign/tests/test_country_policy_event_acceptance.py",
+   "workspace/campaign/tests/test_country_policy_factorized.py",
+   "workspace/campaign/tests/test_country_policy_major_acceptance.py",
+   "workspace/campaign/tests/test_deferred_mil_history_v080.py",
+   "workspace/campaign/tests/test_existing_mil_reassignments_v079.py",
+   "workspace/campaign/tests/test_faction_state_acceptance.py",
+   "workspace/campaign/tests/test_factory_capacity_reconciliation_v087.py",
+   "workspace/campaign/tests/test_fieldability.py",
+   "workspace/campaign/tests/test_fieldable_force_country_search_acceptance.py",
+   "workspace/campaign/tests/test_finished_models_v081.py",
+   "workspace/campaign/tests/test_force_demand_country_search_acceptance.py",
+   "workspace/campaign/tests/test_land_air_artifacts_v081.py",
+   "workspace/campaign/tests/test_multiroot_checkpoint_search_v076.py",
+   "workspace/campaign/tests/test_observed_executable_validation_v087.py",
+   "workspace/campaign/tests/test_operational_air_artifacts_v084.py",
+   "workspace/campaign/tests/test_operational_air_readiness_v084.py",
+   "workspace/campaign/tests/test_orchestrator.py",
+   "workspace/campaign/tests/test_ordinary_force_artifacts_v082.py",
+   "workspace/campaign/tests/test_ordinary_force_portfolio_v082.py",
+   "workspace/campaign/tests/test_pending_mils_v078.py",
+   "workspace/campaign/tests/test_persistent_optimizer_session.py",
+   "workspace/campaign/tests/test_playalong_event_boundary_v068.py",
+   "workspace/campaign/tests/test_playalong_live_session_v069.py",
+   "workspace/campaign/tests/test_playalong_owner_checkpoint.py",
+   "workspace/campaign/tests/test_player_decision_boundaries_v075.py",
+   "workspace/campaign/tests/test_production_aware_country_search.py",
+   "workspace/campaign/tests/test_production_aware_country_search_acceptance.py",
+   "workspace/campaign/tests/test_production_choice_country_search_acceptance.py",
+   "workspace/campaign/tests/test_project_packaging_v081.py",
+   "workspace/campaign/tests/test_recursive_checkpoint_replan_v073.py",
+   "workspace/campaign/tests/test_recursive_country_search_acceptance.py",
+   "workspace/campaign/tests/test_rolling_country_continuation.py",
+   "workspace/campaign/tests/test_rolling_country_continuation_acceptance.py",
+   "workspace/campaign/tests/test_rolling_country_policy.py",
+   "workspace/campaign/tests/test_rolling_country_policy_acceptance.py",
+   "workspace/campaign/tests/test_rolling_strategic_production.py",
+   "workspace/campaign/tests/test_save_rooted_playalong_v086.py",
+   "workspace/campaign/tests/test_save_rooted_playalong_v086_source.py",
+   "workspace/campaign/tests/test_save_state_foundation_v088.py",
+   "workspace/campaign/tests/test_search.py",
+   "workspace/campaign/tests/test_strategic_capital.py",
+   "workspace/campaign/tests/test_strategic_major_boundaries.py",
+   "workspace/campaign/tests/test_streaming_mil_allocations_v080.py",
+   "workspace/campaign/tests/test_uk_early_live_alpha_v069.py",
+   "workspace/campaign/tests/test_unified_country_search.py",
+   "workspace/campaign/tests/test_unified_country_search_acceptance.py",
+   "workspace/campaign/tests/test_unified_rolling_country.py",
+   "workspace/campaign/tests/test_unified_rolling_country_acceptance.py",
+   "workspace/campaign/tests/test_v067_removed_idea_tombstones.py",
+   "workspace/campaign/tests/test_v076_sep2_multiroot_source.py",
+   "workspace/campaign/tests/test_v078_source.py",
+   "workspace/campaign/tests/test_v079_source.py",
+   "workspace/campaign/tests/test_v080_source.py",
+   "workspace/campaign/tests/test_v081_source.py",
+   "workspace/campaign/tests/test_v085_acceptance_artifact.py",
+   "workspace/campaign/tests/test_v087_observed_artifacts.py",
+   "workspace/campaign/tests/test_v087_source.py",
+   "workspace/campaign/tests/test_v088_source.py",
+   "workspace/campaign/tests/test_v090_campaign_factory_integration.py",
+   "workspace/campaign/tests/test_widened_research_schedules_v076.py",
+   "workspace/shared/tests/test_macro.py",
+   "workspace/shared/tests/test_relationships.py",
+   "workspace/shared/tests/test_v090_hub_factory_import.py",
+   "workspace/shared/tests/test_v090_macro_factory_owner.py"
+  ]
+ },
+ "new": {
+  "content_digest": "ddec77493df4fb33a8d9fc786a72d1e29d8c8088cce9c64e37fa905e93630565",
+  "file_count": 4030,
+  "input": "synthetic-newer.zip"
+ },
+ "not_covered": {
+  "save_structure": "NOT_AVAILABLE: save layout is not described by game files; compare real saves"
+ },
+ "old": {
+  "content_digest": "63bd5441b86b09bcc594c706720664d43e9d56b0d7c44d299b71d8419c35b12c",
+  "file_count": 4030,
+  "input": "1.19.2",
+  "registered_version": "1.19.2"
+ },
+ "schema": "hoi4_version_diff/1"
+}
