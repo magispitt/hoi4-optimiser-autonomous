@@ -22,6 +22,7 @@ import re
 import sys
 from pathlib import Path
 
+from tools.approx import budget_guard as bg
 from tools.approx import division_designs as dd
 from tools.approx import division_eval as de
 from tools.approx import division_matchup as dm
@@ -236,7 +237,8 @@ def cell_metrics(rep):
     out["ic_per_width"] = mine["equipment_ic"] / mine["combat_width"]
     out["manpower_per_width"] = mine["manpower"] / mine["combat_width"]
     out.update(mine_divisions=mine["divisions"], enemy_divisions=enemy["divisions"],
-               budget_ratio=mine[mode] / enemy[mode], outcome=row["outcome"],
+               budget_ratio=mine[mode] / enemy[mode], manpower_ratio=mine["manpower"] / enemy["manpower"],
+               within_budget_tolerance=rep["sizing"]["value"]["within_budget_tolerance"], outcome=row["outcome"],
                victory_interval=row["probability_intervals"])
     return out
 
@@ -270,6 +272,24 @@ def pareto(scores, objectives):
                    for a in scores if a not in front}
 
 
+def pareto_by_coverage(scores, fair, objectives):
+    """``pareto`` among candidates ranked on the same matchups only: a mean over fewer (budget-fair) matchups is
+    never used to dominate, or be dominated by, a mean over different ones. -> (front, dominated, warnings)."""
+    groups = {}
+    for cid in scores:
+        groups.setdefault(tuple(sorted(fair[cid])), {})[cid] = scores[cid]
+    front, dominated = [], {}
+    for _, group in sorted(groups.items(), key=lambda kv: (-len(kv[0]), kv[0])):
+        f, d = pareto(group, objectives)
+        front += f
+        dominated.update(d)
+    notes = []
+    if len(groups) > 1:
+        notes.append("Coverage differs: candidates are compared only with candidates ranked on the same matchups ("
+                     + "; ".join(f"{', '.join(g)}: {', '.join(k)}" for k, g in groups.items()) + ")")
+    return front, dominated, notes
+
+
 def benchmark_diagnostics(directory=ll.HERE):
     """The committed Milestone A verdicts: diagnostics only, they never enter the ranking."""
     out = {}
@@ -279,10 +299,16 @@ def benchmark_diagnostics(directory=ll.HERE):
     return out
 
 
-def build_report(zf, role, base_dir=ll.HERE, combat=None, land=None, zip_path=None, cache=None):
+def build_report(zf, role, base_dir=ll.HERE, combat=None, land=None, zip_path=None, cache=None,
+                 max_budget_gap=None):
     objectives, conditions, bound = check_role(role)
     combat, land, cache = combat or dm._combat(), land or de._land(), cache or ll.Cache()
     base = copy.deepcopy(role["scenario"])
+    if max_budget_gap is not None:
+        base["sizing"]["max_budget_gap"] = max_budget_gap
+    gap = base["sizing"].get("max_budget_gap", bg.DEFAULT_MAX_BUDGET_GAP)
+    if isinstance(gap, bool) or not isinstance(gap, (int, float)) or not 0 <= gap < 1:
+        raise DivisionRolesError("max budget gap must be at least 0 and below 1")
     for i, g in enumerate(base["sides"]["enemy"].get("groups", [])):
         if isinstance(g, dict) and "template" in g:
             g["template"] = _template(g["template"], base_dir, f"scenario.sides.enemy.groups[{i}]")
@@ -334,15 +360,24 @@ def build_report(zf, role, base_dir=ll.HERE, combat=None, land=None, zip_path=No
             rep = ll.build_report(zf, sc, base_dir, combat=combat, land=land, zip_path=zip_path, cache=cache)
             cells.setdefault(cid, {})[cond["name"]] = cell_metrics(rep)
             scenarios.setdefault(cid, {})[cond["name"]] = sc
-    scores, unranked = {}, []
+    scores, unranked, excluded, fair = {}, [], [], {}
     for cid, _ in legal:
-        values = {o["key"]: aggregate(list(cells[cid].values()), o) for o in objectives}
+        for name, c in cells[cid].items():
+            if c["within_budget_tolerance"] is False:
+                excluded.append({"id": cid, "condition": name, "budget_ratio": c["budget_ratio"],
+                                 "reason": bg.reason(c["budget_ratio"], gap)})
+        fair[cid] = {n: c for n, c in cells[cid].items() if c["within_budget_tolerance"] is not False}
+        if not fair[cid]:
+            unranked.append({"id": cid, "reason": "UNRANKED: every matchup is outside the budget tolerance ("
+                             + ", ".join(f"{n} {c['budget_ratio']:.3f}" for n, c in cells[cid].items()) + ")"})
+            continue
+        values = {o["key"]: aggregate(list(fair[cid].values()), o) for o in objectives}
         missing = sorted(k for k, v in values.items() if v is None)
         if missing:
             unranked.append({"id": cid, "reason": f"{missing} not available (no own losses to divide by)"})
         else:
             scores[cid] = values
-    front, dominated = pareto(scores, objectives)
+    front, dominated, coverage_note = pareto_by_coverage(scores, fair, objectives)
     engine = base.get("engine", {})
     ratios = [c["budget_ratio"] for per in cells.values() for c in per.values()]
     return {
@@ -353,7 +388,8 @@ def build_report(zf, role, base_dir=ll.HERE, combat=None, land=None, zip_path=No
         "bounds": {"candidates": len(candidates), "max_candidates": bound, "legal": len(legal),
                    "conditions": len(conditions), "battles_setups": len(legal) * len(conditions),
                    "runs": engine.get("runs", 100), "seed": engine.get("seed", 1),
-                   "sizing": base["sizing"], "budget_ratio_min": min(ratios), "budget_ratio_max": max(ratios)},
+                   "sizing": base["sizing"], "budget_ratio_min": min(ratios), "budget_ratio_max": max(ratios), "max_budget_gap": gap},
+        "validation": bg.NOT_VALIDATED, "excluded_matchups": excluded, "warnings": coverage_note,
         "pareto": tagged(front, "APPROXIMATED", "non-dominated candidates on the role metrics (point estimates); "
                                                 "no order of preference beyond the first objective"),
         "scores": tagged(scores, "APPROXIMATED", dm.SIM_NOTE),
@@ -394,7 +430,7 @@ def _fmt(value):
 def render_text(rep):
     b, objectives = rep["bounds"], rep["objectives"]["value"]
     scores = rep["scores"]["value"]
-    L = [f"{rep['classification']} division_roles: {rep['name'] or 'role'} ({rep['tag']}, {rep['date']}; not "
+    L = [f"{rep['classification']} ({rep['validation']}) division_roles: {rep['name'] or 'role'} ({rep['tag']}, {rep['date']}; not "
          "exactness evidence)",
          f"  candidates {b['candidates']} (bound {b['max_candidates']}), legal {b['legal']}, conditions "
          f"{', '.join(c['name'] for c in rep['conditions'])}; runs {b['runs']}, seed {b['seed']}; budget ratio "
@@ -406,6 +442,10 @@ def render_text(rep):
     L += [f"  dominated: {cid} (by {other})" for cid, other in rep["dominated"].items()]
     L += [f"  rejected: {r['id']}: {r['reason']}" for r in rep["rejected"]]
     L += [f"  unranked: {r['id']}: {r['reason']}" for r in rep["unranked"]]
+    L += [f"  matchup {cid} | {n}: budget ratio {c['budget_ratio']:.3f}, manpower ratio {c['manpower_ratio']:.3f}"
+          for cid, per in rep["cells"]["value"].items() for n, c in per.items()]
+    L += [f"  excluded matchup {x['id']} | {x['condition']}: {x['reason']}" for x in rep["excluded_matchups"]]
+    L += [f"  WARNING: {w}" for w in rep["warnings"]]
     L.append("  diagnostics only, Milestone A: "
              + ", ".join(f"{k} {v}" for k, v in rep["diagnostics"]["milestone_a"].items()))
     L += [f"  [UNRESOLVED] {u['value']}" for u in rep["unresolved"]]
@@ -417,7 +457,7 @@ def render_markdown(rep):
     scores = rep["scores"]["value"]
     keys = [o["key"] for o in objectives]
     L = [f"# {rep['name'] or 'Division role search'} ({rep['tag']}, {rep['date']})", "",
-         f"{rep['classification']}: not exactness evidence.", "", rep.get("description") or "", "",
+         f"{rep['classification']}, {rep['validation']}: not exactness evidence.", "", rep.get("description") or "", "",
          f"{b['candidates']} candidates (bound {b['max_candidates']}), {b['legal']} legal; conditions: "
          f"{', '.join(c['name'] for c in rep['conditions'])}; {b['runs']} runs, seed {b['seed']}; budget ratio "
          f"{b['budget_ratio_min']:.3f}-{b['budget_ratio_max']:.3f}.", "", "## Pareto set", "",
@@ -431,7 +471,16 @@ def render_markdown(rep):
               for cid, other in rep["dominated"].items()]
     if rep["rejected"] or rep["unranked"]:
         L += ["", "## Not compared", ""] + [f"- {r['id']}: {r['reason']}" for r in rep["rejected"] + rep["unranked"]]
-    L += ["", "## Diagnostics only", ""] + [f"- {k}: {v}" for k, v in rep["diagnostics"]["milestone_a"].items()]
+    L += ["", "## Matchup budgets", "", "| Candidate | Condition | budget ratio | manpower ratio | ranked |",
+          "|---|---|---|---|---|"]
+    L += [f"| {cid} | {n} | {c['budget_ratio']:.3f} | {c['manpower_ratio']:.3f} | "
+          f"{'no' if c['within_budget_tolerance'] is False else 'yes'} |"
+          for cid, per in rep["cells"]["value"].items() for n, c in per.items()]
+    if rep["excluded_matchups"]:
+        L += ["", "## Excluded matchups", ""] + [f"- {x['id']} | {x['condition']}: {x['reason']}"
+                                                 for x in rep["excluded_matchups"]]
+    L += [""] + [f"- {w}" for w in rep["warnings"]]
+    L += ["## Diagnostics only", ""] + [f"- {k}: {v}" for k, v in rep["diagnostics"]["milestone_a"].items()]
     L += ["", "## Not modelled", ""] + [f"- {u['value']}" for u in rep["unresolved"]]
     return "\n".join(L)
 
@@ -443,6 +492,8 @@ def main(argv=None):
     ap.add_argument("--format", choices=("json", "text", "markdown"), default="text")
     ap.add_argument("--out", default=None, help="write the reproduction land_lab scenarios to this directory")
     ap.add_argument("--list-examples", action="store_true")
+    ap.add_argument("--max-budget-gap", type=float, default=None,
+                    help="largest accepted |mine/enemy budget - 1| (default 0.10)")
     ap.add_argument("--zip", default=None)
     a = ap.parse_args(argv)
     try:
@@ -453,7 +504,7 @@ def main(argv=None):
             raise DivisionRolesError("give a role file or example name")
         role, base_dir = load_role(a.role)
         with open_pinned(a.zip) as zf:
-            rep = build_report(zf, role, base_dir, zip_path=a.zip)
+            rep = build_report(zf, role, base_dir, zip_path=a.zip, max_budget_gap=a.max_budget_gap)
         if a.out:
             write_reproductions(rep, a.out)
     except (dm.MatchupError, de.DivisionEvalError, DesignerBridgeError, TechAtDateError, OSError) as exc:

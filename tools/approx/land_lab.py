@@ -41,6 +41,7 @@ import sys
 import zipfile
 from pathlib import Path
 
+from tools.approx import budget_guard as bg
 from tools.approx import division_eval as de
 from tools.approx import division_matchup as dm
 from tools.approx import land_cas
@@ -171,6 +172,8 @@ def validate_scenario(sc):
     mode = sizing.get("mode", "explicit")
     if mode not in SIZING_MODES:
         raise LandLabError(f"sizing.mode must be one of {SIZING_MODES}")
+    if "max_budget_gap" in sizing and not 0 <= _number(sizing["max_budget_gap"], "sizing.max_budget_gap") < 1:
+        raise LandLabError("sizing.max_budget_gap must be at least 0 and below 1")
     given = [k for k in ("reference_side", "budget") if k in sizing]
     if mode == "explicit" and given:
         raise LandLabError(f"sizing.mode 'explicit' takes no {given}")
@@ -337,26 +340,61 @@ def size_counts(weights, unit_values, target):
 
 
 def apply_sizing(groups_by_side, sizing):
-    """Set each group's ``quantity`` in place; return the per-side totals report."""
+    """Set each group's ``quantity`` in place; return the per-side totals report with the actual budget ratio.
+
+    Budget sizing whose ratio is outside 1 +/- ``max_budget_gap`` is retried with both sides scaled up by the smallest
+    whole multiple that fits (at most ``bg.MAX_SCALED_DIVISIONS`` a side); if none fits the sizing is unchanged."""
     mode = sizing.get("mode", "explicit")
     attr = {"equal_ic": "ic_cost", "equal_manpower": "manpower"}.get(mode)
     target = sizing.get("budget")
-    if attr and "reference_side" in sizing:
-        target = sum(g["quantity"] * getattr(g["stats"], attr) for g in groups_by_side[sizing["reference_side"]])
+    ref = sizing.get("reference_side")
+    gap = float(sizing.get("max_budget_gap", bg.DEFAULT_MAX_BUDGET_GAP))
+    scale = 1
     if attr:
+        original = {side: [g["quantity"] for g in groups_by_side[side]] for side in SIDES}
+
+        def sized(k):
+            counts = {}
+            goal = target
+            if ref:
+                goal = k * sum(n * getattr(g["stats"], attr) for n, g in zip(original[ref], groups_by_side[ref]))
+                counts[ref] = [k * n for n in original[ref]]
+            for side in SIDES:
+                if side != ref:
+                    groups = groups_by_side[side]
+                    counts[side] = size_counts(original[side], [getattr(g["stats"], attr) for g in groups],
+                                               goal if ref else k * target)
+            values = {side: sum(n * getattr(g["stats"], attr) for n, g in zip(counts[side], groups_by_side[side]))
+                      for side in SIDES}
+            return counts, bg.ratio(values["mine"], values["enemy"]), goal if ref else k * target
+
+        chosen = sized(1)
+        if not bg.within(chosen[1], gap):
+            for k in range(2, bg.MAX_SCALED_DIVISIONS + 1):
+                try:
+                    option = sized(k)
+                except LandLabError:
+                    break
+                if any(sum(option[0][side]) > bg.MAX_SCALED_DIVISIONS for side in SIDES):
+                    break
+                if bg.within(option[1], gap):
+                    chosen, scale = option, k
+                    break
+        counts, _, target = chosen
         for side in SIDES:
-            if side == sizing.get("reference_side"):
-                continue
-            groups = groups_by_side[side]
-            counts = size_counts([g["quantity"] for g in groups], [getattr(g["stats"], attr) for g in groups], target)
-            for g, n in zip(groups, counts):
+            for g, n in zip(groups_by_side[side], counts[side]):
                 g["quantity"] = n
     totals = {side: {"divisions": sum(g["quantity"] for g in gs),
                      "equipment_ic": sum(g["quantity"] * g["stats"].ic_cost for g in gs),
                      "manpower": sum(g["quantity"] * g["stats"].manpower for g in gs),
                      "combat_width": sum(g["quantity"] * g["stats"].width for g in gs)}
               for side, gs in groups_by_side.items()}
-    return {"mode": mode, "target": target, "reference_side": sizing.get("reference_side"), "totals": totals}
+    ic = bg.ratio(totals["mine"]["equipment_ic"], totals["enemy"]["equipment_ic"])
+    men = bg.ratio(totals["mine"]["manpower"], totals["enemy"]["manpower"])
+    value = men if mode == "equal_manpower" else ic
+    return {"mode": mode, "target": target, "reference_side": ref, "totals": totals, "budget_ratio": value,
+            "ic_ratio": ic, "manpower_ratio": men, "scale": scale, "max_budget_gap": gap,
+            "within_budget_tolerance": bg.within(value, gap) if attr else None}
 
 
 def tactic_catalogue(sim, zip_path=None):
@@ -726,6 +764,7 @@ def render_text(rep):
                          + ", ".join(f"{k} {d['stats'].get(k, 0.0):.6g}" for k in DESIGN_STATS))
         L.append(f"  {side} {s['tag']} ({s['role']}): {mix}; IC {round(t['equipment_ic'], 1)}, manpower "
                  f"{round(t['manpower'])}, width {round(t['combat_width'], 1)}; modifiers {changed or 'defaults'}")
+    L.append("  " + budget_line(rep))
     r = rep["results"]["value"]
     if "expected" in r:
         e = r["expected"]
@@ -745,6 +784,15 @@ def render_text(rep):
     return "\n".join(L)
 
 
+def budget_line(rep):
+    z = rep["sizing"]["value"]
+    state = {None: "explicit counts, not an equal-budget comparison", True: "within tolerance",
+             False: "OUTSIDE tolerance: not a fair equal-budget comparison"}[z["within_budget_tolerance"]]
+    scaled = f", both sides scaled x{z['scale']}" if z["scale"] > 1 else ""
+    return (f"budget ratio mine/enemy: IC {z['ic_ratio']:.3f}, manpower {z['manpower_ratio']:.3f} "
+            f"({state}{scaled})")
+
+
 DESIGN_STATS = ("build_cost_ic", "soft_attack", "hard_attack", "ap_attack", "armor_value", "breakthrough",
                 "defense", "maximum_speed", "reliability")
 
@@ -760,6 +808,7 @@ def render_markdown(rep):
         s = rep["sides"][side]
         L.append(f"| {side} | {s['tag']} | {s['role']} | "
                  + " + ".join(f"{g['quantity']} x {g['template']}" for g in s["groups"]) + " |")
+    L += ["", budget_line(rep)[0].upper() + budget_line(rep)[1:] + "."]
     fielded = [(side, g) for side in SIDES for g in rep["sides"][side]["groups"] if "tank_designs" in g]
     if fielded:
         L += ["", "## Tank designs", "", "| Side | Template | Design | " + " | ".join(DESIGN_STATS) + " |",

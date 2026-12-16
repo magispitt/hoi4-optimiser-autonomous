@@ -4,7 +4,7 @@
   "branch": "autonomous-dev",
   "milestone": "v0.90",
   "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
-  "cursor": 210,
+  "cursor": 211,
   "queue_rules": {
     "one_task_per_scheduled_invocation": false,
     "max_task_commits_per_invocation": 3,
@@ -3242,14 +3242,41 @@
       "project": "L01",
       "track": "approximation (L01/O01/O02/F01 robustness)",
       "title": "Equal-budget guard: show the actual cost ratio on every matchup and keep matchups more than 10% apart out of rankings",
-      "objective": "Equal-IC sizing rounds to whole divisions, so a side can get far more equipment than its opponent: docs/land_lab_examples/tank_rank_medium_vs_armour_and_at.md reports budget ratio 0.941-2.384 with 1-vs-1 and 1-vs-2 divisions, and the per-opponent table does not show the ratio, so a design can look better because it simply had more equipment (owner-relayed external review, 2026-12-15). Fix in every tool that sizes forces by equal IC or equal manpower (land_lab, land_tank_rank, division_roles, army composition, and air_lab/naval_lab where they size by budget): (1) print the actual budget ratio (my IC / opponent IC, and manpower ratio where relevant) on every matchup row in markdown and JSON; (2) by default exclude any matchup whose ratio is outside 1 +/- 0.10 (configurable --max-budget-gap) from rankings, Pareto sets and means, listing excluded matchups with the ratio and reason instead of dropping them silently; (3) before excluding, try a better whole-division sizing: scale both sides up to the smallest division counts (within a stated cap, e.g. 24 per side) that bring the ratio inside the tolerance, reusing the exact-IC enemy scaling from M013c where it applies; (4) label the ranking output NOT VALIDATED IN GAME next to PLANNING_APPROXIMATION; (5) regenerate committed examples that use budget sizing.",
+      "objective": "LAND TOOLS ONLY (land_lab, land_lab_batch, land_tank_rank, division_roles; air_lab, naval_lab and other budget comparisons are R016b). Equal-IC sizing rounds to whole divisions, so a side can get far more equipment than its opponent: docs/land_lab_examples/tank_rank_medium_vs_armour_and_at.md reports budget ratio 0.941-2.384 with 1-vs-1 and 1-vs-2 divisions, and the per-opponent table does not show the ratio, so a design can look better because it simply had more equipment (owner-relayed external review, 2026-12-15). Fix in every tool that sizes forces by equal IC or equal manpower (land_lab, land_tank_rank, division_roles, army composition, and air_lab/naval_lab where they size by budget): (1) print the actual budget ratio (my IC / opponent IC, and manpower ratio where relevant) on every matchup row in markdown and JSON; (2) by default exclude any matchup whose ratio is outside 1 +/- 0.10 (configurable --max-budget-gap) from rankings, Pareto sets and means, listing excluded matchups with the ratio and reason instead of dropping them silently; (3) before excluding, try a better whole-division sizing: scale both sides up to the smallest division counts (within a stated cap, e.g. 24 per side) that bring the ratio inside the tolerance, reusing the exact-IC enemy scaling from M013c where it applies; (4) label the ranking output NOT VALIDATED IN GAME next to PLANNING_APPROXIMATION; (5) regenerate committed examples that use budget sizing.",
       "constraints": [
         "The 10% default tolerance is never widened to make an example pass; a design whose matchups are all excluded is reported as UNRANKED with the cause.",
         "Reuse existing sizing code; no new evaluator.",
         "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects and known failures."
       ],
       "done_when": "Code and regenerated examples committed with approx-tools CI passing. Regressions show: every matchup row carries a budget ratio; a constructed 1-vs-2 case at ratio ~2 is excluded from the ranking and listed; the improved sizing brings a case that was at ~1.4 inside 1 +/- 0.10 with more divisions; the regenerated tank_rank_medium_vs_armour_and_at example shows all ranked matchups within tolerance (or lists the exclusions). Queue cursor advances by one.",
-      "owner_inserted": "owner request 2026-12-15 (external review relayed by the owner); inserted at the cursor by the owner session"
+      "owner_inserted": "owner request 2026-12-15 (external review relayed by the owner); inserted at the cursor by the owner session",
+      "amended": {
+        "date": "2026-12-15",
+        "by": "worker session_015GHZW2bP5VQSb85WCPkRxx",
+        "reason": "R016 spans land, air and naval tools; one worker run (about 50 minutes, CI about 17) covers the land family with its regressions and regenerated examples. The air/naval/combined-arms part moves unchanged to R016b, next at the cursor.",
+        "original": {
+          "objective": "Equal-IC sizing rounds to whole divisions, so a side can get far more equipment than its opponent: docs/land_lab_examples/tank_rank_medium_vs_armour_and_at.md reports budget ratio 0.941-2.384 with 1-vs-1 and 1-vs-2 divisions, and the per-opponent table does not show the ratio, so a design can look better because it simply had more equipment (owner-relayed external review, 2026-12-15). Fix in every tool that sizes forces by equal IC or equal manpower (land_lab, land_tank_rank, division_roles, army composition, and air_lab/naval_lab where they size by budget): (1) print the actual budget ratio (my IC / opponent IC, and manpower ratio where relevant) on every matchup row in markdown and JSON; (2) by default exclude any matchup whose ratio is outside 1 +/- 0.10 (configurable --max-budget-gap) from rankings, Pareto sets and means, listing excluded matchups with the ratio and reason instead of dropping them silently; (3) before excluding, try a better whole-division sizing: scale both sides up to the smallest division counts (within a stated cap, e.g. 24 per side) that bring the ratio inside the tolerance, reusing the exact-IC enemy scaling from M013c where it applies; (4) label the ranking output NOT VALIDATED IN GAME next to PLANNING_APPROXIMATION; (5) regenerate committed examples that use budget sizing.",
+          "done_when": "Code and regenerated examples committed with approx-tools CI passing. Regressions show: every matchup row carries a budget ratio; a constructed 1-vs-2 case at ratio ~2 is excluded from the ranking and listed; the improved sizing brings a case that was at ~1.4 inside 1 +/- 0.10 with more divisions; the regenerated tank_rank_medium_vs_armour_and_at example shows all ranked matchups within tolerance (or lists the exclusions). Queue cursor advances by one."
+        }
+      }
+    },
+    {
+      "id": "R016b",
+      "project": "L01",
+      "track": "approximation (L01/O01/O02/F01 robustness)",
+      "title": "Equal-budget guard for air, naval and combined-arms comparisons (remainder of R016)",
+      "objective": "Apply the R016 guard (tools/approx/budget_guard.py) to the tools R016 did not change: print the actual mine/enemy IC ratio on every matchup row (markdown and JSON) of air_lab, air_lab_batch, naval_lab, naval_lab_batch and air_rank pairings; for budget sizing, exclude matchups outside 1 +/- 0.10 (configurable --max-budget-gap) from rankings, sensitivity leaders and means, listing them with ratio and reason; first try the smallest larger whole-unit sizing (naval rounds each entry down) where the tool's caps allow; label ranking output NOT VALIDATED IN GAME; show in combined_arms_lab the IC each option actually spends against the budget and apply the same tolerance; regenerate committed examples that use budget sizing.",
+      "constraints": [
+        "The 10% default tolerance is never widened to make an example pass; a design whose matchups are all excluded is reported as UNRANKED with the cause.",
+        "Reuse existing sizing code; no new evaluator.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects and known failures."
+      ],
+      "done_when": "Code and regenerated examples committed with approx-tools CI passing; regressions show every air and naval matchup row carries the ratio and an unfair matchup is excluded and listed. Queue cursor advances by one.",
+      "split_from": {
+        "task": "R016",
+        "date": "2026-12-15",
+        "reason": "R016 spans land, air and naval tools; one worker run (about 50 minutes, CI about 17) covers the land family with its regressions and regenerated examples. The air/naval/combined-arms part moves unchanged to R016b, next at the cursor."
+      }
     },
     {
       "id": "L04b",
@@ -4132,6 +4159,12 @@
       "by": "owner session",
       "authority": "OWNER_DIRECTIVE_2026-12-15.md §15, §17",
       "summary": "Inserted V01a-V01e, V02a-V02d and V0R (validation harness, version migration, readiness tracks) interleaved with the existing laboratory/optimizer/exactness tasks from the cursor; nothing deferred or deleted; cursor unchanged."
+    },
+    {
+      "date": "2026-12-15",
+      "by": "worker session_015GHZW2bP5VQSb85WCPkRxx",
+      "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' (Worker: task amendment with recorded justification)",
+      "summary": "R016 amended to the land tools; air/naval/combined-arms part split into new task R016b directly after it. Nothing deleted or weakened. Cursor 210 -> 211 (R016b)."
     }
   ]
 }

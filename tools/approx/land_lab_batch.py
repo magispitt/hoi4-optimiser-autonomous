@@ -24,6 +24,7 @@ import math
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+from tools.approx import budget_guard as bg
 from tools.approx import division_eval as de
 from tools.approx import division_matchup as dm
 from tools.approx import land_lab as ll
@@ -44,7 +45,8 @@ MAX_JOBS = 32
 METRICS = {"ic_exchange": True, "mine_victory_probability": True, "mine_replacement_ic": False,
            "mine_manpower_lost": False, "enemy_replacement_ic": True}
 DEFAULT_METRIC = "ic_exchange"
-COLUMNS = ("mine_divisions", "enemy_divisions", "mine_equipment_ic", "enemy_equipment_ic", "engine", "outcome",
+COLUMNS = ("mine_divisions", "enemy_divisions", "mine_equipment_ic", "enemy_equipment_ic", "budget_ratio",
+           "within_budget_tolerance", "engine", "outcome",
            "mine_victory_probability", "enemy_victory_probability", "time_limit_probability", "hours",
            "mine_manpower_lost", "enemy_manpower_lost", "mine_replacement_ic", "enemy_replacement_ic", "ic_exchange")
 ROW_ERRORS = (dm.MatchupError, de.DivisionEvalError, DesignerBridgeError, TechAtDateError)
@@ -267,6 +269,8 @@ def summarise(rep):
     results, outcomes, losses = rep["results"]["value"], rep["outcomes"]["value"], rep["losses"]["value"]
     engine = "stochastic" if "stochastic" in results else "expected"
     out = {f"{side}_{key}": totals[side][key] for side in ll.SIDES for key in ("divisions", "equipment_ic")}
+    out.update({k: rep["sizing"]["value"][k] for k in ("budget_ratio", "ic_ratio", "manpower_ratio", "scale",
+                                                      "within_budget_tolerance", "max_budget_gap")})
     out.update(engine=engine, mine_victory_probability=None, enemy_victory_probability=None,
                time_limit_probability=None, probability_intervals=None)
     if engine == "stochastic":
@@ -379,8 +383,12 @@ def _compare(values, metric, rows, higher=None):
     compared, excluded = {}, []
     for (_, label), group in by_option.items():
         bad = [r for r in group if r["status"] != "OK" or r.get(metric) is None]
+        unfair = [r for r in group if r.get("within_budget_tolerance") is False]
         if bad:
             excluded.append({"option": label, "reason": bad[0].get("error") or f"{metric} not available"})
+        elif unfair:
+            excluded.append({"option": label,
+                             "reason": bg.reason(unfair[0]["budget_ratio"], unfair[0]["max_budget_gap"])})
         else:
             compared[label] = group
     per_value = []
@@ -499,7 +507,8 @@ def _cell(value):
     return str(value)
 
 
-TABLE = (("mine_divisions", "div"), ("enemy_divisions", "vs div"), ("mine_victory_probability", "P(mine wins)"),
+TABLE = (("mine_divisions", "div"), ("enemy_divisions", "vs div"), ("budget_ratio", "budget ratio"),
+         ("mine_victory_probability", "P(mine wins)"),
          ("enemy_victory_probability", "P(enemy wins)"), ("time_limit_probability", "P(time limit)"),
          ("hours", "hours"), ("mine_manpower_lost", "men lost"), ("enemy_manpower_lost", "enemy men lost"),
          ("mine_replacement_ic", "IC lost"), ("enemy_replacement_ic", "enemy IC lost"),
@@ -537,7 +546,8 @@ def _sensitivity_lines(rep):
         return []
     s = rep["sensitivity"]["value"]
     verdict = {True: "YES - no option is best across the whole range", False: "no", None: "not applicable"}
-    lines = [f"Sensitivity to {s['input']} ({s['metric']}, {s['better']} is better):"]
+    lines = [f"Sensitivity to {s['input']} ({s['metric']}, {s['better']} is better; PLANNING_APPROXIMATION, "
+             f"{bg.NOT_VALIDATED}):"]
     for c in s["contexts"]:
         if c["context"]:
             lines.append(f"In {c['context']}:")

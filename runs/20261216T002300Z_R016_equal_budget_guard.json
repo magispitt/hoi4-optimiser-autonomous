@@ -1,0 +1,49 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-16T00:05:35Z",
+ "run_finished_at": "2026-12-16T00:23:00Z",
+ "starting_commit": "4fa16b48d7f36ff9dee81094ea05fee5690aca5c",
+ "precommit_head": "4fa16b48d7f36ff9dee81094ea05fee5690aca5c",
+ "topic": "R016: equal-budget guard for the land tools (ratio on every matchup, unfair matchups kept out of rankings)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/approx/budget_guard.py",
+  "tools/approx/land_lab.py",
+  "tools/approx/land_lab_batch.py",
+  "tools/approx/land_lab_schema.json",
+  "tools/approx/land_tank_rank.py",
+  "tools/approx/division_roles.py",
+  "tools/approx/tests/test_budget_guard.py",
+  "docs/land_lab_examples/README.md",
+  "docs/land_lab_examples/directive_1_equal_ic.md",
+  "docs/land_lab_examples/directive_2_terrain_and_role.md",
+  "docs/land_lab_examples/directive_3_extra_artillery.md",
+  "docs/land_lab_examples/directive_4_entrenchment.md",
+  "docs/land_lab_examples/directive_5_divisions_needed.md",
+  "docs/land_lab_examples/directive_6_tank_designs.md",
+  "docs/land_lab_examples/tank_rank_medium_vs_armour_and_at.md",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261216T002300Z_R016_equal_budget_guard.json"
+ ],
+ "tests": [
+  {
+   "name": "test_budget_guard, test_land_tank_rank, test_division_roles, test_land_lab*, test_combined_arms_lab, test_start_oob_land_lab, test_air_lab",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "189 passed"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "4fa16b48d7f36ff9dee81094ea05fee5690aca5c",
+  "status": "PASS",
+  "details": "HOI4 repository validation success; approximation tools and source-contract path-filtered (last approximation-tools run c250d4e success)."
+ },
+ "evidence_used": [
+  "regenerated reports from the committed scenario and batch files"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Verify exact-SHA CI of this commit, then R016b (air, naval, combined-arms budget guard).",
+ "notes": "user_can_now: see the actual mine/enemy IC and manpower ratio on every land matchup, and get tank and division-role rankings built only from matchups within 1 +/- 0.10 (--max-budget-gap), labelled NOT VALIDATED IN GAME; budget sizing that misses is first scaled up (at most 24 divisions a side). example_command: python -m tools.approx.land_tank_rank medium_tanks_vs_armour_and_at --format markdown. evidence: tank example ratios were 0.941-2.384, now 0.941-1.071 with nothing excluded; directive 6 equal_ic rows changed (4-5 armoured against 18-24 infantry divisions, no design wins); directive 1-5 numbers unchanged apart from the new column (the explicit rows of 5 and 6 show ratios 1.6-6.1 and are not equal-budget comparisons). Different candidates with different surviving matchups are never compared by dominance. M013c fractional scaling does not apply to whole-division land_lab groups and was not reused. limitations: scaling changes frontage and reserves, so a scaled battle is a larger battle; the NOT VALIDATED label is on ranking outputs only of the land tools; air, naval and combined arms are R016b. effects_on_dependents: land_lab batch and CSV gain budget_ratio and within_budget_tolerance. known_failures: none known locally; full approximation suite left to CI. owner_action: none."
+}

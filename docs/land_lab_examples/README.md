@@ -1,6 +1,6 @@
 # Land Combat Laboratory: directive example scenarios 1-6 (L01d, L01e)
 
-PLANNING_APPROXIMATION, not exactness evidence. Each report is the unedited output of one batch file in
+PLANNING_APPROXIMATION, NOT VALIDATED IN GAME, not exactness evidence. Each report is the unedited output of one batch file in
 `tools/approx/land_batches/`; run it again with
 
     python -m tools.approx.land_lab --batch <name> --jobs 2 --format markdown
@@ -33,8 +33,11 @@ Against this infantry defender the low-velocity howitzer and the second medium c
 welded-armour howitzer (the same combat stats here with slightly more breakthrough and defence, and cheaper per tank)
 loses the least IC. The first medium cannon trades soft attack for piercing that an infantry
 defender does not need. A defender with tanks or anti-tank guns could reverse that order; it was not tested. Sized
-to the defender's equipment IC (about 4,200) only one armoured division can be fielded (3,200-3,640 IC each), and it
-loses every run with every design: at equal IC this template does not beat six entrenched infantry divisions here.
+to the defender's equipment IC, one armoured division is far short of the budget (ratio about 0.8), so both
+sides are scaled up until the ratio is within 1 +/- 0.10 (4 or 5 armoured divisions against 18 or 24 infantry
+divisions, ratios 1.01-1.08). At equal IC no design wins: three lose every run and the second medium cannon loses
+60% and runs to the time limit in the rest. The `explicit` rows give the armoured side 3.0-3.5 times the
+defender's equipment IC (see the budget ratio column), so they are not an equal-budget comparison.
 
 Modelled templates against the community ones: the 20-width template is modelled with the same battalion and company
 counts, and its width is 20 as published. Under the pinned 1.19.2 files the community `community_tank_36w` and
@@ -50,6 +53,12 @@ counts, and its width is 20 as published. Under the pinned 1.19.2 files the comm
   tactics disabled; 720-hour limit; 60 stochastic runs with seed 1.
 - Equal IC sizes the attacker to the defender's full-strength equipment IC in whole divisions, so totals differ by up
   to about one division.
+
+## Budget ratio
+
+Every row shows `budget ratio` (mine / enemy equipment IC, or manpower under equal manpower). Budget sizing that
+misses 1 +/- 0.10 scales both sides up (at most 24 divisions a side); rankings exclude what still misses
+(`sizing.max_budget_gap`, `--max-budget-gap`).
 
 ## Limitations
 

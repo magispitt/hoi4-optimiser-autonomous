@@ -1,37 +1,37 @@
 # Medium tanks vs enemy armour and an anti-tank infantry line (GER, 1941.6.1)
 
-PLANNING_APPROXIMATION: not exactness evidence.
+PLANNING_APPROXIMATION, NOT VALIDATED IN GAME: not exactness evidence.
 
 GER 1941.6.1: which medium tank design is best inside a fixed 4 medium armour + 6 motorized armoured division when it fights (a) a French armoured division fielding its own medium tanks and (b) French 7/2 infantry with anti-tank brigades, at equal equipment IC, plains, entrenchment 5. Chassis and gun technologies are user assumptions.
 
-4 candidate designs (bound 12) fought against 2 opponents (FRA armoured division, FRA infantry with anti-tank); 20 runs, seed 1; sizing equal_ic; budget ratio 0.941-2.384.
+4 candidate designs (bound 12) fought against 2 opponents (FRA armoured division, FRA infantry with anti-tank); 20 runs, seed 1; sizing equal_ic; budget ratio 0.941-1.071.
 
 ## Pareto set (means over the opponents)
 
 | Design | max win_probability | max ic_exchange | min replacement_ic | worst-opponent win |
 |---|---|---|---|---|
-| medium cannon II | 0.025 | 0.509 | 375.5 | 0.000 |
-| cannon II, welded armour | 0.000 | 0.558 | 329.9 | 0.000 |
+| medium cannon II | 0.025 | 0.432 | 570.0 | 0.000 |
+| cannon II, welded armour | 0.000 | 0.480 | 335.6 | 0.000 |
 
 ## Dominated
 
 | Design | win_probability | ic_exchange | replacement_ic | dominated by |
 |---|---|---|---|---|
-| medium howitzer | 0.000 | 0.321 | 379.9 | medium cannon II |
-| medium cannon | 0.000 | 0.387 | 356.9 | cannon II, welded armour |
+| medium howitzer | 0.000 | 0.239 | 575.9 | medium cannon II |
+| medium cannon | 0.000 | 0.343 | 718.3 | medium cannon II |
 
 ## Per opponent
 
-| Design | Opponent | P(win) | IC exchange | own IC lost | divisions (mine/enemy) |
-|---|---|---|---|---|---|
-| medium howitzer | FRA armoured division | 0.000 | 0.433 | 381.0 | 1/1 |
-| medium howitzer | FRA infantry with anti-tank | 0.000 | 0.210 | 378.8 | 1/2 |
-| medium cannon | FRA armoured division | 0.000 | 0.613 | 358.6 | 1/1 |
-| medium cannon | FRA infantry with anti-tank | 0.000 | 0.160 | 355.1 | 1/2 |
-| medium cannon II | FRA armoured division | 0.050 | 0.815 | 377.3 | 1/1 |
-| medium cannon II | FRA infantry with anti-tank | 0.000 | 0.203 | 373.7 | 1/2 |
-| cannon II, welded armour | FRA armoured division | 0.000 | 0.886 | 332.0 | 1/1 |
-| cannon II, welded armour | FRA infantry with anti-tank | 0.000 | 0.230 | 327.7 | 1/2 |
+| Design | Opponent | P(win) | IC exchange | own IC lost | divisions (mine/enemy) | budget ratio | manpower ratio | ranked |
+|---|---|---|---|---|---|---|---|---|
+| medium howitzer | FRA armoured division | 0.000 | 0.433 | 381.0 | 1/1 | 1.071 | 1.000 | yes |
+| medium howitzer | FRA infantry with anti-tank | 0.000 | 0.045 | 770.8 | 2/10 | 0.954 | 0.236 | yes |
+| medium cannon | FRA armoured division | 0.000 | 0.613 | 358.6 | 1/1 | 1.000 | 1.000 | yes |
+| medium cannon | FRA infantry with anti-tank | 0.000 | 0.073 | 1078.0 | 3/14 | 0.954 | 0.253 | yes |
+| medium cannon II | FRA armoured division | 0.050 | 0.815 | 377.3 | 1/1 | 1.071 | 1.000 | yes |
+| medium cannon II | FRA infantry with anti-tank | 0.000 | 0.048 | 762.7 | 2/10 | 0.954 | 0.236 | yes |
+| cannon II, welded armour | FRA armoured division | 0.000 | 0.886 | 332.0 | 1/1 | 0.941 | 1.000 | yes |
+| cannon II, welded armour | FRA infantry with anti-tank | 0.000 | 0.074 | 339.3 | 1/4 | 1.048 | 0.295 | yes |
 
 ## Not modelled
 

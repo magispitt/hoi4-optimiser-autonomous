@@ -37,6 +37,7 @@ from tools.approx import division_eval as de
 from tools.approx import division_matchup as dm
 from tools.approx import division_roles as dr
 from tools.approx import land_lab as ll
+from tools.approx import budget_guard as bg
 from tools.approx import land_lab_batch as lb
 from tools.approx.clausewitz import open_pinned
 from tools.approx.designer_bridge import DesignerBridgeError
@@ -60,7 +61,8 @@ OBJECTIVES = (
     {"key": "replacement_ic", "goal": "min", "metric": "mine_replacement_ic", "aggregate": "mean"},
 )
 ROW_KEYS = ("mine_victory_probability", "enemy_victory_probability", "ic_exchange", "mine_replacement_ic",
-            "enemy_replacement_ic", "mine_manpower_lost", "mine_divisions", "enemy_divisions", "outcome", "hours")
+            "enemy_replacement_ic", "mine_manpower_lost", "mine_divisions", "enemy_divisions", "outcome", "hours",
+            "budget_ratio", "ic_ratio", "manpower_ratio", "scale", "within_budget_tolerance")
 
 
 class TankRankError(dm.MatchupError):
@@ -147,12 +149,11 @@ def scenario_for(base, group, design, fixed, opponent, engine):
 
 def cell(row):
     out = {k: row[k] for k in ROW_KEYS if k in row}
-    out["budget_ratio"] = (row["mine_equipment_ic"] / row["enemy_equipment_ic"]) if row["enemy_equipment_ic"] else None
     out["victory_interval"] = row.get("probability_intervals")
     return out
 
 
-def build_report(zf, rank, base_dir=ll.HERE, combat=None, land=None, zip_path=None, jobs=1):
+def build_report(zf, rank, base_dir=ll.HERE, combat=None, land=None, zip_path=None, jobs=1, max_budget_gap=None):
     check_rank(rank)
     base_dir = Path(base_dir)
     base, scenario_dir = lb._scenario(rank["scenario"], base_dir)
@@ -167,6 +168,13 @@ def build_report(zf, rank, base_dir=ll.HERE, combat=None, land=None, zip_path=No
     if "tank_designs" in groups[group]:
         raise TankRankError("the designs group of the scenario must not name tank_designs: the candidates are "
                             "fielded there")
+    if max_budget_gap is not None:
+        base.setdefault("sizing", copy.deepcopy(DEFAULT_SIZING))["max_budget_gap"] = max_budget_gap
+        try:
+            ll.validate_scenario(base)
+        except ll.LandLabError as exc:
+            raise TankRankError(f"--max-budget-gap: {exc}") from exc
+    gap = base.get("sizing", DEFAULT_SIZING).get("max_budget_gap", bg.DEFAULT_MAX_BUDGET_GAP)
     engine = rank.get("engine", {})
     if {**base.get("engine", {}), **engine}.get("engine") == "expected":
         raise TankRankError("a ranking needs the stochastic engine (win probability); remove engine 'expected'")
@@ -197,18 +205,25 @@ def build_report(zf, rank, base_dir=ll.HERE, combat=None, land=None, zip_path=No
     if not cells:
         raise TankRankError("no candidate could be fought against every opponent: "
                             + "; ".join(f"{f['id']}: {f['reason']}" for f in failed[:3]))
-    scores, unranked = {}, []
+    scores, unranked, excluded, fair = {}, [], [], {}
     for cid, per in cells.items():
-        values = {o["key"]: dr.aggregate(list(per.values()), o) for o in OBJECTIVES}
+        for name, c in per.items():
+            if c["within_budget_tolerance"] is False:
+                excluded.append({"id": cid, "opponent": name, "budget_ratio": c["budget_ratio"],
+                                 "reason": bg.reason(c["budget_ratio"], gap)})
+        fair[cid] = {n: c for n, c in per.items() if c["within_budget_tolerance"] is not False}
+        if not fair[cid]:
+            unranked.append({"id": cid, "reason": "UNRANKED: every matchup is outside the budget tolerance ("
+                             + ", ".join(f"vs {n} {c['budget_ratio']:.3f}" for n, c in per.items()) + ")"})
+            continue
+        values = {o["key"]: dr.aggregate(list(fair[cid].values()), o) for o in OBJECTIVES}
         missing = sorted(k for k, v in values.items() if v is None)
         if missing:
             unranked.append({"id": cid, "reason": f"{missing} not available (no own losses to divide by)"})
         else:
             scores[cid] = values
-    if not scores:
-        raise TankRankError("no candidate has every ranking metric")
-    front, dominated = dr.pareto(scores, list(OBJECTIVES))
-    worst = {cid: min(c["mine_victory_probability"] for c in per.values()) for cid, per in cells.items()}
+    front, dominated, coverage_note = dr.pareto_by_coverage(scores, fair, list(OBJECTIVES))
+    worst = {cid: min(c["mine_victory_probability"] for c in fair[cid].values()) for cid in scores}
     ratios = [c["budget_ratio"] for per in cells.values() for c in per.values() if c["budget_ratio"] is not None]
     eng = {**base.get("engine", {}), **engine}
     mine = base["sides"]["mine"]
@@ -221,7 +236,9 @@ def build_report(zf, rank, base_dir=ll.HERE, combat=None, land=None, zip_path=No
                    "max_opponents": MAX_OPPONENTS, "battle_setups": len(scenarios), "runs": eng.get("runs", 100),
                    "seed": eng.get("seed", 1), "sizing": base.get("sizing", DEFAULT_SIZING),
                    "budget_ratio_min": min(ratios) if ratios else None,
-                   "budget_ratio_max": max(ratios) if ratios else None},
+                   "budget_ratio_max": max(ratios) if ratios else None, "max_budget_gap": gap},
+        "validation": bg.NOT_VALIDATED,
+        "excluded_matchups": excluded,
         "pareto": tagged(front, "APPROXIMATED", "non-dominated candidates on the ranking metrics (point estimates); "
                                                 "no order of preference beyond win probability"),
         "scores": tagged(scores, "APPROXIMATED", dm.SIM_NOTE),
@@ -232,7 +249,7 @@ def build_report(zf, rank, base_dir=ll.HERE, combat=None, land=None, zip_path=No
         "failed": failed, "unranked": unranked,
         "reproduction": {cid: {o["name"]: scenarios[(cid, o["name"])] for o in opponents} for cid in front},
         "cache": breport["cache"],
-        "warnings": breport["warnings"],
+        "warnings": breport["warnings"] + coverage_note,
         "unresolved": [*breport["unresolved"], *[tagged(u, "UNRESOLVED") for u in (
             "only the listed candidate designs were compared; a better design may exist outside the set",
             "only the listed opponents were fought: the ranking is as representative as that set, and the means "
@@ -269,7 +286,7 @@ def _fmt(value):
 def render_text(rep):
     b, keys = rep["bounds"], [o["key"] for o in rep["objectives"]["value"]]
     scores, worst = rep["scores"]["value"], rep["worst_opponent_win_probability"]
-    L = [f"{rep['classification']} land_tank_rank: {rep['name'] or 'tank ranking'} ({rep['tag']}, {rep['date']}; not "
+    L = [f"{rep['classification']} ({rep['validation']}) land_tank_rank: {rep['name'] or 'tank ranking'} ({rep['tag']}, {rep['date']}; not "
          "exactness evidence)",
          f"  candidates {b['candidates']} (bound {b['max_candidates']}), opponents {', '.join(rep['opponents'])}; "
          f"runs {b['runs']}, seed {b['seed']}; sizing {b['sizing']['mode']}; budget ratio "
@@ -282,6 +299,10 @@ def render_text(rep):
                  + f"; worst-opponent win {_fmt(worst[cid])}")
     L += [f"  dominated: {cid} (by {other})" for cid, other in rep["dominated"].items()]
     L += [f"  not ranked: {r['id']}: {r['reason']}" for r in rep["failed"] + rep["unranked"]]
+    L += [f"  matchup {cid} vs {n}: budget ratio {_fmt(c['budget_ratio'])}"
+          for cid, per in rep["cells"]["value"].items() for n, c in per.items()]
+    L += [f"  excluded matchup {x['id']} vs {x['opponent']}: {x['reason']}" for x in rep["excluded_matchups"]]
+    L += [f"  WARNING: {w}" for w in rep["warnings"] if w.startswith("Coverage")]
     L += [f"  [UNRESOLVED] {_unres(u)}" for u in rep["unresolved"]]
     return "\n".join(L)
 
@@ -290,7 +311,7 @@ def render_markdown(rep):
     b, objectives = rep["bounds"], rep["objectives"]["value"]
     scores, worst, keys = rep["scores"]["value"], rep["worst_opponent_win_probability"], [o["key"] for o in objectives]
     L = [f"# {rep['name'] or 'Tank design ranking'} ({rep['tag']}, {rep['date']})", "",
-         f"{rep['classification']}: not exactness evidence.", "", rep.get("description") or "", "",
+         f"{rep['classification']}, {rep['validation']}: not exactness evidence.", "", rep.get("description") or "", "",
          f"{b['candidates']} candidate designs (bound {b['max_candidates']}) fought against "
          f"{b['opponents']} opponents ({', '.join(rep['opponents'])}); {b['runs']} runs, seed {b['seed']}; sizing "
          f"{b['sizing']['mode']}; budget ratio {_fmt(b['budget_ratio_min'])}-{_fmt(b['budget_ratio_max'])}.", "",
@@ -305,16 +326,22 @@ def render_markdown(rep):
         L += [f"| {cid} | " + " | ".join(_fmt(scores[cid][k]) for k in keys) + f" | {other} |"
               for cid, other in rep["dominated"].items()]
     cells = rep["cells"]["value"]
-    L += ["", "## Per opponent", "", "| Design | Opponent | P(win) | IC exchange | own IC lost | divisions (mine/enemy) |",
-          "|---|---|---|---|---|---|"]
+    L += ["", "## Per opponent", "", "| Design | Opponent | P(win) | IC exchange | own IC lost | divisions (mine/enemy) "
+          "| budget ratio | manpower ratio | ranked |", "|---|---|---|---|---|---|---|---|---|"]
     for cid, per in cells.items():
         for name, c in per.items():
             ex = "n/a" if c["ic_exchange"] is None else _fmt(c["ic_exchange"])
             L.append(f"| {cid} | {name} | {_fmt(c['mine_victory_probability'])} | {ex} | "
-                     f"{_fmt(c['mine_replacement_ic'])} | {c['mine_divisions']}/{c['enemy_divisions']} |")
+                     f"{_fmt(c['mine_replacement_ic'])} | {c['mine_divisions']}/{c['enemy_divisions']} "
+                     f"| {_fmt(c['budget_ratio'])} | {_fmt(c['manpower_ratio'])} "
+                     f"| {'no' if c['within_budget_tolerance'] is False else 'yes'} |")
     if rep["failed"] or rep["unranked"]:
         L += ["", "## Not ranked", ""] + [f"- {r['id']}: {r['reason']}" for r in rep["failed"] + rep["unranked"]]
-    L += ["", "## Not modelled", ""] + [f"- {_unres(u)}" for u in rep["unresolved"]]
+    if rep["excluded_matchups"]:
+        L += ["", "## Excluded matchups", ""] + [f"- {x['id']} vs {x['opponent']}: {x['reason']}"
+                                                 for x in rep["excluded_matchups"]]
+    L += [""] + [f"- {w}" for w in rep["warnings"] if w.startswith("Coverage")]
+    L += ["## Not modelled", ""] + [f"- {_unres(u)}" for u in rep["unresolved"]]
     return "\n".join(L)
 
 
@@ -325,6 +352,8 @@ def main(argv=None):
     ap.add_argument("--format", choices=("json", "text", "markdown"), default="text")
     ap.add_argument("--out", default=None, help="write the reproduction land_lab scenarios to this directory")
     ap.add_argument("--jobs", type=int, default=1)
+    ap.add_argument("--max-budget-gap", type=float, default=None,
+                    help="largest accepted |mine/enemy budget - 1| (default 0.10)")
     ap.add_argument("--list-examples", action="store_true")
     ap.add_argument("--zip", default=None)
     a = ap.parse_args(argv)
@@ -336,7 +365,7 @@ def main(argv=None):
             raise TankRankError("give a tank-rank file or example name")
         rank, base_dir = load_rank(a.rank)
         with open_pinned(a.zip) as zf:
-            rep = build_report(zf, rank, base_dir, zip_path=a.zip, jobs=a.jobs)
+            rep = build_report(zf, rank, base_dir, zip_path=a.zip, jobs=a.jobs, max_budget_gap=a.max_budget_gap)
         if a.out:
             write_reproductions(rep, a.out)
     except (dm.MatchupError, de.DivisionEvalError, DesignerBridgeError, TechAtDateError, ll.LandLabError,

@@ -65,7 +65,8 @@
  "sizing": {
   "mode": {"unit": "explicit|equal_ic|equal_manpower", "default": "explicit"},
   "reference_side": {"unit": "mine|enemy", "description": "this side keeps its quantities; the other is sized to its total"},
-  "budget": {"unit": "equipment IC (equal_ic) or manpower (equal_manpower)", "description": "size BOTH sides to this total; exclusive with reference_side"}
+  "budget": {"unit": "equipment IC (equal_ic) or manpower (equal_manpower)", "description": "size BOTH sides to this total; exclusive with reference_side"},
+  "max_budget_gap": {"unit": "0 <= x < 1", "default": 0.1, "description": "largest accepted |mine/enemy budget - 1|; outside it both sides are scaled up (at most 24 divisions a side) and, if still outside, rankings exclude the matchup"}
  },
  "engine": {
   "engine": {"unit": "both|expected|stochastic", "default": "both (stochastic with catalogue tactics or several groups on a side)"},
