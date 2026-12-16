@@ -67,7 +67,7 @@ def test_v2_counts_equal_the_later_inputs_counts(inputs):
     mio, autonomy, reach, tristate = inputs[5:9]
     r = committed()
     t = r["totals"]
-    assert r["report_version"] == 2
+    assert r["report_version"] == 3
     truth = [row["truth"] for row in tristate["rows"]]
     assert t["unresolved_sites_tristate"] == {k: truth.count(k) for k in ("TRUE", "FALSE", "UNKNOWN")}
     assert sum(t["unresolved_sites_tristate"].values()) == t["unresolved"] == tristate["evaluated_instance_count"]
@@ -141,3 +141,59 @@ def test_a034_search_is_reported_and_must_cover_the_unresolved_modifier_sites(in
     bad[10]["rows"].pop()
     with pytest.raises(ValueError, match="does not cover exactly the unresolved modifier"):
         m.build_report(*bad, **cli.snapshot_fingerprints())
+
+
+def test_v3_follow_up_counts_equal_their_inputs(inputs):
+    anchor, difficulty, sites, rule, start, activation = inputs[9:15]
+    r = committed()
+    rows = {f["task"]: f for f in r["follow_ups"]}
+    assert list(rows) == ["A033", "A034", "A035", "A036", "A037", "A038", "A039"]
+    for f in rows.values():
+        assert f["sites"] == f["resolved"] + f["bounded"] + f["unresolved"] and f["unresolved"] >= 0
+    assert rows["A033"]["resolved"] == (anchor["instance_status_counts"]["RESOLVED_INACTIVE"]
+                                        + anchor["instance_status_counts"]["RESOLVED_ACTIVE"])
+    assert rows["A034"]["sites"] == len(difficulty["rows"])
+    assert rows["A035"]["sites"] == sites["instance_count"]
+    assert rows["A035"]["bounded"] == sum(sites["line_scope_counts"].values()) == sites["instance_count"]
+    assert rows["A036"]["sites"] == rule["site_count"]
+    assert rows["A036"]["bounded"] == (rule["outcome_counts"]["SERIALIZED_LINES_OUTSIDE_EQUIPMENT_SCOPE"]
+                                       + rule["outcome_counts"]["REPLACED_BY_INCLUDING_ORGANIZATION_OVERRIDE"])
+    assert rows["A037"]["sites"] == start["site_count"]
+    assert rows["A037"]["bounded"] == start["counts"]["SOURCE_ABSENT_AT_START"]
+    assert rows["A038"]["sites"] == activation["site_count"]
+    assert not r["primary_blocker_closure"]["can_close"]
+    by_domain = r["primary_blocker_closure"]["can_still_change_start_provenance"]["unresolved_sites_by_domain"]
+    assert sum(by_domain.values()) == r["totals"]["unresolved"]
+
+
+def test_capture_routes_name_backlog_entries():
+    backlog = json.loads((cli.PROV.parents[2] / "CAPTURE_BACKLOG.json").read_text(encoding="utf-8"))
+    ids = {e["id"] for e in backlog["entries"]}
+    assert {c["capture_id"] for c in committed()["capture_routes"]} <= ids
+
+
+def test_an_a039_report_that_attests_a_dlc_is_rejected(inputs):
+    bad = copy.deepcopy(inputs)
+    bad[15]["attested_dlc_ids"] = ["x"]
+    with pytest.raises(ValueError, match="attests a DLC identity"):
+        m.build_report(*bad, **cli.snapshot_fingerprints())
+
+
+def test_v3_domain_and_field_rollups_equal_their_inputs(inputs):
+    matrix, sites, rule, start = inputs[0], inputs[11], inputs[12], inputs[13]
+    r = committed()
+    rows = {d["domain"]: d for d in r["follow_ups_by_domain"]}
+    unresolved = [i["source_domain"] for i in matrix["instances"] if i["category"] == "UNRESOLVED"]
+    assert {n: d["matrix_unresolved"] for n, d in rows.items()} == {n: unresolved.count(n) for n in set(unresolved)}
+    for d in rows.values():
+        assert d["matrix_unresolved"] == d["resolved"] + d["bounded"] + d["still_unresolved"]
+    mio = rows["common/military_industrial_organization"]
+    assert mio["bounded"] == (sum(sites["line_scope_counts"].values())
+                              + rule["outcome_counts"]["SERIALIZED_LINES_OUTSIDE_EQUIPMENT_SCOPE"]
+                              + rule["outcome_counts"]["REPLACED_BY_INCLUDING_ORGANIZATION_OVERRIDE"])
+    assert mio["capture_ids"] == ["CAP-015"]
+    assert rows["common/country_leader"]["bounded"] == start["counts"]["SOURCE_ABSENT_AT_START"]
+    assert rows["common/modifiers"]["capture_ids"] == ["CAP-014"]
+    fields = {f["field"]: f for f in r["follow_ups_by_v3_field"]}
+    assert set(fields) == set(r["v3_fields"])
+    assert {n: f["capture_ids"] for n, f in fields.items() if f["capture_ids"]} == {"active_dlc_ids": ["CAP-008"]}

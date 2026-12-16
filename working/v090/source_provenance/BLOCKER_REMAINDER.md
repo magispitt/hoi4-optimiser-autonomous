@@ -1,4 +1,4 @@
-# v0.90 blocker remainder v2 (A027, A032, A033, A034, A035, A036, A037, A038)
+# v0.90 blocker remainder v3 (A027, A032-A040)
 
 Classification: `NON_AUTHORITATIVE_V090_BLOCKER_REMAINDER`. Summary of existing diagnostics: it resolves nothing and authorizes no execution. Primary blocker `FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED` stays **OPEN**.
 
@@ -7,6 +7,57 @@ Classification: `NON_AUTHORITATIVE_V090_BLOCKER_REMAINDER`. Summary of existing 
 For this blocker: 0 v3 fields resolved, 1 bounded to no effect, 6 unresolved. Of the unresolved sites, observed pre-turn state makes 0 TRUE, 3 FALSE and 114 UNKNOWN (matrix categories are not rewritten). Not every contributor is bounded or resolved, so no ledger attempt is in scope.
 
 A033 line anchoring of the unresolved idea sites: 3 inactive and 0 active by presence (counted above as unresolved because the matrix rows are not rewritten).
+
+## Can the primary blocker close?
+
+**No.** FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED cannot be closed: 117 contributor sites and 6 v3 fields are unresolved for it, the 6 active contributors with a TRUE condition have no resolved magnitude or stacking, and no diagnostic attests the contributor domain complete.
+
+## What A033-A039 changed
+
+Sites = resolved (presence only) + bounded (a source condition excludes an effect, diagnostic level) + unresolved. Matrix rows are not rewritten.
+
+| Task | Scope | Sites | Resolved | Bounded | Unresolved | Next evidence |
+|---|---|---|---|---|---|---|
+| A033 | `common/ideas` | 3 | 3 | 0 | 0 | Presence is settled; applicability, magnitude and stacking as for every site. |
+| A034 | `common/modifiers` | 4 | 0 | 0 | 4 | A034 searched 5660 pinned files: the 8 references are definitions and display names only, so no further search of this source helps. Needs a gameplay observation or a source outside the pinned zip saying which container difficulty 'normal' applies and to whom (CAPTURE_BACKLOG CAP-014). |
+| A035 | `common/military_industrial_organization` | 9 | 0 | 9 | 0 | None for identity: A035 maps the 9 sites to 3 policy lines (no traits). 0 sites have a serialized line in the named equipment scope. Needs the selected policy, and a source-defined rule or gameplay observation saying whether a production stat under equipment_bonus applies (CAPTURE_BACKLOG CAP-015). |
+| A036 | `common/military_industrial_organization` | 3 | 0 | 2 | 1 | A036 found the source rule (unlocked from the start; production bonus applies to an assigned line in scope): 1 site meets it, 1 has its line outside the scope, 1 is replaced by an override. Needs magnitude and stacking rules, and an audited promotion of the statuses. |
+| A037 | `common/country_leader` | 49 | 0 | 5 | 44 | Source-backed proof of which serialized fields list every adviser/leader trait in force, so that an absent trait id can be read as inactive. |
+| A038 | `common/military_industrial_organization` | 8 | 0 | 0 | 8 | A038 found the source rule (a trait's production bonus applies when the trait is unlocked and the MIO is assigned to a production line within the equipment scope): 4 site(s) have a serialized assigned line in scope, 0 have every line outside it, 4 stay unresolved (unknown equipment scope word, an including-organisation override or no observed assignment). Needs magnitude and stacking rules, completeness of the unlocked list, and an audited promotion of the statuses. |
+| A039 | `v3 field active_dlc_ids` | 0 | 0 | 0 | 0 | A source-defined bit order for the serialized DLC bitset; A039 found none in the pinned archive (DLC_BIT_ORDER_SEARCH.md), so it must come from outside those files. |
+
+### By domain
+
+Bounds are diagnostic-level. The MIO line-scope bounds (A035, A036) cover serialized pre-turn lines only, and the country-leader bound (A037) covers source reachability at the scenario start.
+
+| Domain | Unresolved in matrix | Tasks | Resolved | Bounded | Still unresolved | Capture entry |
+|---|---|---|---|---|---|---|
+| `common/country_leader` | 49 | A037 | 0 | 5 | 44 | none |
+| `common/decisions` | 7 | — | 0 | 0 | 7 | none |
+| `common/ideas` | 3 | A033 | 3 | 0 | 0 | none |
+| `common/military_industrial_organization` | 53 | A035, A036, A038 | 0 | 11 | 42 | CAP-015 |
+| `common/modifiers` | 4 | A034 | 0 | 0 | 4 | CAP-014 |
+| `common/national_focus` | 1 | — | 0 | 0 | 1 | none |
+
+### By v3 root field
+
+| Field | Blocker status | Task | Resolved by A033-A039 | Capture entry |
+|---|---|---|---|---|
+| `active_dlc_ids` | UNRESOLVED | A039 | no | CAP-008 |
+| `active_identifiers` | UNRESOLVED | — | no | none |
+| `active_persistent_effects` | UNRESOLVED | — | no | none |
+| `active_subjects` | BOUNDED_NO_EFFECT | — | no | none |
+| `country_state` | UNRESOLVED | — | no | none |
+| `mio_instances` | UNRESOLVED | — | no | none |
+| `variable_values` | UNRESOLVED | — | no | none |
+
+## Capture entries (only where a diagnostic found no source route)
+
+Each is in `CAPTURE_BACKLOG.json` and blocks no approximation work. For every other unresolved item a source or decoder route has not been shown exhausted, so no capture entry is added.
+
+- CAP-008 (A039): v3 field active_dlc_ids — the bit order of the serialized DLC bitset.
+- CAP-014 (A034): common/modifiers difficulty sites — which difficulty container is applied and to whom.
+- CAP-015 (A035): common/military_industrial_organization policy sites — whether a production stat under equipment_bonus is applied.
 
 ## Reasons that apply to everything
 

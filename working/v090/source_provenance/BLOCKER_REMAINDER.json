@@ -102,6 +102,12 @@
     },
     "dlc": {
       "active_dlc_ids_status": "UNRESOLVED",
+      "bit_order_search": {
+        "active_dlc_ids_status": "UNRESOLVED",
+        "bitset": 257535,
+        "source_defined_bit_order_found": false,
+        "text_members_scanned": 5584
+      },
       "gated_by_matrix_category": {
         "RESOLVED_ACTIVE": 0,
         "RESOLVED_INACTIVE": 17,
@@ -112,6 +118,29 @@
       "unanchored_instance_count": 29
     }
   },
+  "capture_routes": [
+    {
+      "blocks_approximation_work": false,
+      "capture_id": "CAP-008",
+      "diagnostic": "A039",
+      "item": "v3 field active_dlc_ids",
+      "would_settle": "the bit order of the serialized DLC bitset"
+    },
+    {
+      "blocks_approximation_work": false,
+      "capture_id": "CAP-014",
+      "diagnostic": "A034",
+      "item": "common/modifiers difficulty sites",
+      "would_settle": "which difficulty container is applied and to whom"
+    },
+    {
+      "blocks_approximation_work": false,
+      "capture_id": "CAP-015",
+      "diagnostic": "A035",
+      "item": "common/military_industrial_organization policy sites",
+      "would_settle": "whether a production stat under equipment_bonus is applied"
+    }
+  ],
   "classification": "NON_AUTHORITATIVE_V090_BLOCKER_REMAINDER",
   "cross_cutting_reasons": [
     {
@@ -419,9 +448,216 @@
     }
   },
   "factory_efficiency_execution_authorized": false,
+  "follow_ups": [
+    {
+      "bounded": 0,
+      "next_evidence": "Presence is settled; applicability, magnitude and stacking as for every site.",
+      "resolved": 3,
+      "scope": "common/ideas",
+      "sites": 3,
+      "task": "A033",
+      "unresolved": 0
+    },
+    {
+      "bounded": 0,
+      "next_evidence": "A034 searched 5660 pinned files: the 8 references are definitions and display names only, so no further search of this source helps. Needs a gameplay observation or a source outside the pinned zip saying which container difficulty 'normal' applies and to whom (CAPTURE_BACKLOG CAP-014).",
+      "resolved": 0,
+      "scope": "common/modifiers",
+      "sites": 4,
+      "task": "A034",
+      "unresolved": 4
+    },
+    {
+      "bounded": 9,
+      "next_evidence": "None for identity: A035 maps the 9 sites to 3 policy lines (no traits). 0 sites have a serialized line in the named equipment scope. Needs the selected policy, and a source-defined rule or gameplay observation saying whether a production stat under equipment_bonus applies (CAPTURE_BACKLOG CAP-015).",
+      "resolved": 0,
+      "scope": "common/military_industrial_organization",
+      "sites": 9,
+      "task": "A035",
+      "unresolved": 0
+    },
+    {
+      "bounded": 2,
+      "next_evidence": "A036 found the source rule (unlocked from the start; production bonus applies to an assigned line in scope): 1 site meets it, 1 has its line outside the scope, 1 is replaced by an override. Needs magnitude and stacking rules, and an audited promotion of the statuses.",
+      "resolved": 0,
+      "scope": "common/military_industrial_organization",
+      "sites": 3,
+      "task": "A036",
+      "unresolved": 1
+    },
+    {
+      "bounded": 5,
+      "next_evidence": "Source-backed proof of which serialized fields list every adviser/leader trait in force, so that an absent trait id can be read as inactive.",
+      "resolved": 0,
+      "scope": "common/country_leader",
+      "sites": 49,
+      "task": "A037",
+      "unresolved": 44
+    },
+    {
+      "bounded": 0,
+      "next_evidence": "A038 found the source rule (a trait's production bonus applies when the trait is unlocked and the MIO is assigned to a production line within the equipment scope): 4 site(s) have a serialized assigned line in scope, 0 have every line outside it, 4 stay unresolved (unknown equipment scope word, an including-organisation override or no observed assignment). Needs magnitude and stacking rules, completeness of the unlocked list, and an audited promotion of the statuses.",
+      "resolved": 0,
+      "scope": "common/military_industrial_organization",
+      "sites": 8,
+      "task": "A038",
+      "unresolved": 8
+    },
+    {
+      "bounded": 0,
+      "next_evidence": "A source-defined bit order for the serialized DLC bitset; A039 found none in the pinned archive (DLC_BIT_ORDER_SEARCH.md), so it must come from outside those files.",
+      "resolved": 0,
+      "scope": "v3 field active_dlc_ids",
+      "sites": 0,
+      "task": "A039",
+      "unresolved": 0
+    }
+  ],
+  "follow_ups_by_domain": [
+    {
+      "bounded": 5,
+      "capture_ids": [],
+      "domain": "common/country_leader",
+      "matrix_unresolved": 49,
+      "resolved": 0,
+      "still_unresolved": 44,
+      "tasks": [
+        "A037"
+      ]
+    },
+    {
+      "bounded": 0,
+      "capture_ids": [],
+      "domain": "common/decisions",
+      "matrix_unresolved": 7,
+      "resolved": 0,
+      "still_unresolved": 7,
+      "tasks": []
+    },
+    {
+      "bounded": 0,
+      "capture_ids": [],
+      "domain": "common/ideas",
+      "matrix_unresolved": 3,
+      "resolved": 3,
+      "still_unresolved": 0,
+      "tasks": [
+        "A033"
+      ]
+    },
+    {
+      "bounded": 11,
+      "capture_ids": [
+        "CAP-015"
+      ],
+      "domain": "common/military_industrial_organization",
+      "matrix_unresolved": 53,
+      "resolved": 0,
+      "still_unresolved": 42,
+      "tasks": [
+        "A035",
+        "A036",
+        "A038"
+      ]
+    },
+    {
+      "bounded": 0,
+      "capture_ids": [
+        "CAP-014"
+      ],
+      "domain": "common/modifiers",
+      "matrix_unresolved": 4,
+      "resolved": 0,
+      "still_unresolved": 4,
+      "tasks": [
+        "A034"
+      ]
+    },
+    {
+      "bounded": 0,
+      "capture_ids": [],
+      "domain": "common/national_focus",
+      "matrix_unresolved": 1,
+      "resolved": 0,
+      "still_unresolved": 1,
+      "tasks": []
+    }
+  ],
+  "follow_ups_by_v3_field": [
+    {
+      "blocker_status": "UNRESOLVED",
+      "capture_ids": [
+        "CAP-008"
+      ],
+      "field": "active_dlc_ids",
+      "tasks": [
+        "A039"
+      ]
+    },
+    {
+      "blocker_status": "UNRESOLVED",
+      "capture_ids": [],
+      "field": "active_identifiers",
+      "tasks": []
+    },
+    {
+      "blocker_status": "UNRESOLVED",
+      "capture_ids": [],
+      "field": "active_persistent_effects",
+      "tasks": []
+    },
+    {
+      "blocker_status": "BOUNDED_NO_EFFECT",
+      "capture_ids": [],
+      "field": "active_subjects",
+      "tasks": []
+    },
+    {
+      "blocker_status": "UNRESOLVED",
+      "capture_ids": [],
+      "field": "country_state",
+      "tasks": []
+    },
+    {
+      "blocker_status": "UNRESOLVED",
+      "capture_ids": [],
+      "field": "mio_instances",
+      "tasks": []
+    },
+    {
+      "blocker_status": "UNRESOLVED",
+      "capture_ids": [],
+      "field": "variable_values",
+      "tasks": []
+    }
+  ],
   "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
+  "primary_blocker_closure": {
+    "can_close": false,
+    "can_still_change_start_provenance": {
+      "active_contributors_without_magnitude": 6,
+      "unresolved_sites_by_domain": {
+        "common/country_leader": 49,
+        "common/decisions": 7,
+        "common/ideas": 3,
+        "common/military_industrial_organization": 53,
+        "common/modifiers": 4,
+        "common/national_focus": 1
+      },
+      "unresolved_v3_fields": [
+        "active_dlc_ids",
+        "active_identifiers",
+        "active_persistent_effects",
+        "country_state",
+        "mio_instances",
+        "variable_values"
+      ]
+    },
+    "condition": "Every required contributor is independently source-resolved.",
+    "statement": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED cannot be closed: 117 contributor sites and 6 v3 fields are unresolved for it, the 6 active contributors with a TRUE condition have no resolved magnitude or stacking, and no diagnostic attests the contributor domain complete."
+  },
   "primary_blocker_status": "OPEN",
-  "report_version": 2,
+  "report_version": 3,
   "snapshot_sha256": "6f043919c81deb8446463751d1ff63f07511e6db0379634336622b0110c004e9",
   "source_applicability_proven": false,
   "source_sha256": "f5cda349e661ab608534f15723ecc591d890873d3221a35092412c8c52cdb845",

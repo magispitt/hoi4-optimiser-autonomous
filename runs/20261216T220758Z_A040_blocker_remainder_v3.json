@@ -1,0 +1,58 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-16T22:05:39Z",
+ "run_finished_at": "2026-12-16T22:07:58Z",
+ "starting_commit": "97be96148e738f40497e93860667e477280f00d1",
+ "precommit_head": "97be96148e738f40497e93860667e477280f00d1",
+ "topic": "A040: v0.90 blocker remainder report v3",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "working/v090/source_provenance/source_blocker_remainder.py",
+  "working/v090/source_provenance/source_blocker_remainder_cli.py",
+  "working/v090/source_provenance/test_source_blocker_remainder.py",
+  "working/v090/source_provenance/BLOCKER_REMAINDER.json",
+  "working/v090/source_provenance/BLOCKER_REMAINDER.md",
+  "OPEN_ISSUES.json",
+  "AUTONOMOUS_ATOMIC_QUEUE.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest, every test file named in source-contract-v2.yml",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "588 passed"
+  },
+  {
+   "name": "source_blocker_remainder_cli.py --check",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": ""
+  },
+  {
+   "name": "tools/validate_control_plane.py (before OPEN_ISSUES/queue edit and again before commit)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "CONTROL_PLANE_OK"
+  },
+  {
+   "name": "other source-contract workflow build steps",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": ""
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "97be96148e738f40497e93860667e477280f00d1",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools success."
+ },
+ "evidence_used": [
+  "committed v0.90 diagnostics A022-A039",
+  "CAPTURE_BACKLOG.json (read only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Verify this commit's exact-SHA CI, then cursor 223 (F01a).",
+ "notes": "WORKER run, cursor 222 -> 223, project exact. user_can_now: read, per follow-up task, per contributor domain and per v3 root field, what A033-A039 resolved, bounded or left open, which items have a capture entry, and why the v0.90 primary blocker cannot close. example_command: python working/v090/source_provenance/source_blocker_remainder_cli.py --check. result: of 117 matrix-unresolved sites, A033 resolves 3 by presence and A035-A037 bound 16 at diagnostic level, leaving 98; matrix rows and v3 fields are unchanged; primary blocker stays OPEN. The A035 line-scope bound (9 sites) covers serialized pre-turn lines only, the same limit as A036's. Provenance: started from the unaccepted draft on wip/a040-blocker-remainder-v3 (29f6bd1), reviewed; added the domain and field rollups required by the objective and counted the A035 bound. capture: no new entries; existing CAP-008, CAP-014, CAP-015 are cited and block nothing. remaining_limitations: applicability, magnitude, stacking and contributor-domain completeness unresolved. effects_on_dependent_projects: none on approximation tools; flagship advisor and benchmarks unchanged. known_failures: none. owner_action: none."
+}
