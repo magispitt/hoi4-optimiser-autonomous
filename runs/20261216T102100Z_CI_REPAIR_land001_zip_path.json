@@ -1,0 +1,41 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-16T10:05:30Z",
+ "run_finished_at": "2026-12-16T10:18:54Z",
+ "starting_commit": "0cf5d267d7953523862cbffa92acec40dd1f252c",
+ "precommit_head": "01c60a294274c318abc74d5158202f9252326d3a",
+ "topic": "CI repair: provide the pinned zip at the Land Designer author path for the LAND-001 prediction regression",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  ".github/workflows/control-plane.yml",
+  "runs/20261216T102100Z_CI_REPAIR_land001_zip_path.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest tools/validation/test_build_mod.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "the local checkout already provides the author path, so this does not reproduce the CI failure; exact-SHA CI is the check of the repair"
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "CONTROL_PLANE_OK"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "01c60a294274c318abc74d5158202f9252326d3a",
+  "status": "FAIL",
+  "details": "HOI4 repository validation: test_land_prediction_reproduces_from_the_lab_and_pinned_files raised DesignerBridgeError (/mnt/data not creatable); 17 other tests in that file passed. HOI4 approximation tools not triggered by that commit."
+ },
+ "evidence_used": [
+  "failed job log of 01c60a2",
+  ".github/workflows/approx-tools.yml link step"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Verify exact-SHA CI of this repair, then L05b (cursor 214).",
+ "notes": "project: V01 (repair). user_can_now: nothing new; CI again checks that the LAND-001 prediction reproduces. example_command: python -m pytest -q tools/validation/test_build_mod.py. No test changed or weakened; no cursor advance. remaining limitations and owner actions: as in the V01d receipt. known_failures: none known locally."
+}

@@ -96,8 +96,11 @@ jobs:
           python -m pip install --disable-pip-version-check pytest
           python -B -m pytest -q -p no:cacheprovider tools/validation/test_experiment_spec.py
 
-      - name: V01b testing-mod generator, static checker and IND-001 pre-registered prediction regressions (static only)
+      - name: V01b testing-mod generator, static checker and IND-001 / LAND-001 pre-registered prediction regressions (static only)
         run: |
+          # LAND-001 re-runs land_lab: the Land Designer bundle reads the pinned zip at its author's path (as approx-tools.yml does)
+          sudo mkdir -p /mnt/data
+          sudo ln -sf "$GITHUB_WORKSPACE/baseline/v089/project/HOI4 basic information.zip" "/mnt/data/HOI4 basic information.zip"
           python -B -m pytest -q -p no:cacheprovider tools/validation/test_build_mod.py
 
       - name: V01c evidence collector and prediction comparer regressions (synthetic archives, static only)
