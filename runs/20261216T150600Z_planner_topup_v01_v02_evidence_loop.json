@@ -1,0 +1,63 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-16T15:00:30Z",
+  "run_finished_at": "2026-12-16T15:07:00Z",
+  "starting_commit": "83cc2fbc3bd1c4ace70320bbbb0a150374c8429f",
+  "precommit_head": "83cc2fbc3bd1c4ace70320bbbb0a150374c8429f",
+  "topic": "Planner top-up (a2): 16 tasks - V01 evidence loop (automated LAND-001 comparison, IND-005, IND-002/003, RES-001, CAS setup generator, observation registry with calibration/validation separation, batch session 1), V02 version guard in the remaining laboratories and version-aware experiments, L05d economy-law timing, L03d naval sinking/disengagement, five exactness diagnostics (A045-A049)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "PRODUCT_ROADMAP.json",
+    "runs/20261216T150600Z_planner_topup_v01_v02_evidence_loop.json"
+  ],
+  "tests": [
+    {
+      "name": "python3 tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "CONTROL_PLANE_OK"
+    },
+    {
+      "name": "queue integrity check",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "unique ids; cursor 218 -> L06c unchanged; 16 tasks inserted after A044 before the deferred block; git diff on the queue shows 270 insertions and 0 deletions; final task A013 refill"
+    },
+    {
+      "name": "python3 -m pytest -q tools/approx/tests -k 'readiness or roadmap'",
+      "status": "FAIL",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "15 passed, 1 failed: test_project_readiness::test_committed_tracks_equal_the_roadmap_derivation. PRE-EXISTING: fails identically on the unmodified starting HEAD 83cc2fb (verified with the changes stashed). Cause: V02c (runs/20261216T141214Z) set PRODUCT_ROADMAP.json V02 readiness validation_impact_analysis to STATIC_CHECKED but tools/approx/readiness.json still records UNTESTED; approx-tools CI is path-filtered and did not run on V02c..83cc2fb. This commit does not touch V02 readiness. The planner does not repair it."
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "83cc2fbc3bd1c4ace70320bbbb0a150374c8429f",
+    "status": "PASS",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/49819024048",
+    "details": "Starting HEAD: HOI4 repository validation success (49819024048), the only workflow triggered for 83cc2fb; HOI4 approximation tools is path-filtered, last run at 377f114 success. Latent: the next approx-tools run will fail test_committed_tracks_equal_the_roadmap_derivation (see tests). This queue-only commit's own CI not observed by this run."
+  },
+  "evidence_used": [
+    "runs/20261216T102500Z_V01d_land001_experiment.json (no tool reads combat observations; compare.py refuses them)",
+    "runs/20261216T142353Z_V01e_cas_predictions_owner_guide.json (next action: planner consider a CAS setup-generator task)",
+    "runs/20261216T141214Z_V02c_version_diff_impact.json and PRODUCT_ROADMAP.json V02 next_work (remaining laboratories not wired to the registry)",
+    "runs/20261216T121846Z_L05b_industry_lab_examples.json (economy-law timing not askable)",
+    "tools/validation/catalogue.json ranks (IND-005 2, IND-002 4, IND-003 5, RES-001 6, NAVAL-007 priority 5)",
+    "OWNER_DIRECTIVE_2026-12-15.md sections 1, 5, 7, 8, 9, 10, 14; HUMAN_ESCALATION_POLICY.md validation classifications",
+    "working/v090/source_provenance/BLOCKER_REMAINDER.md v2 next evidence (magnitude/stacking, country_leader 49, decisions 7, MIO selected policy 12)",
+    "GitHub issue #1 owner comments (account 96706608): latest 7493968714 of 2026-12-07; no newer owner comment, nothing new to consider"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker: confirm exact-SHA CI for this commit, then tasks[218] L06c. Expect the first approx-tools run to fail test_committed_tracks_equal_the_roadmap_derivation (pre-existing V02 readiness mismatch between PRODUCT_ROADMAP.json and tools/approx/readiness.json from V02c) and repair it as a CI repair.",
+  "notes": "Precedence: no pending_owner_reprioritization (a0) or owner_reorder_request (a0b); HAR-2026-11-30-X014-LAND-GOLDENS is CLOSED_UNRECOVERABLE and owner actions are optional, so tasks[218]=L06c is not blocked (a1) and is not a refill task (a). Alignment review (a3) of the next ten (L06c, V02d, O01b, O04a, A040, F01a, O03b, L02e, L01h, O02c): no change - prerequisites done (L06b, V02a-c, O01a, R016/R016b budget guard, O04 after L03c/M015, A033-A039, O03a, L02d, L04b, V01e, O02a/b); each maps to an immediate priority, V02 or the exactness track; L01h's CAS checks complement (do not duplicate) V01e's registered in-game predictions; no near-identical screening, no stalled optimization, no known defect preserved. Top-up (a2) due: 21 active non-refill tasks from the cursor to A013 (8 DEFERRED and 3 SUPERSEDED entries not counted, as in earlier top-ups), fewer than 24. Inserted after A044 and before the deferred block, dependency-aware, interleaving V01/V02 by evidence value per owner minute with laboratory and exactness work: V01f (completes the automated evidence loop for the land experiment the owner can already run, OA-006), V01g (IND-005, directive priority 1, rank 2, ~10 owner minutes), A045, V02e (every lab version-guarded before a newer export arrives via OA-002), V01h (IND-002/003 priority 1, deterministic ticks), V01l (calibration/validation separation before any real observation), L05d (L05b gap), A046, V01i (RES-001 priority 6), V01j (CAS setup, V01e's suggestion; priority 3), L03d (naval priority 5; L03 had no queued task), A047, V01k (batch session after V01g/h/i: one install, one launch, one zip), V02f (diff -> experiments/predictions re-run list), A048, A049 (v4 report; states where source-only routes are exhausted). Exactness share: 5 of 16 new (active total 10 of 37); productive independent exactness work is limited to source-only routes (A039 found the DLC bit order is not in the pinned files). 37 active non-refill tasks now remain. PRODUCT_ROADMAP.json next_work updated for V01, V02, L03 and L05 (completed items replaced by their queued successors). docs/OWNER_ACTIONS.md unchanged: no owner action changed status; new experiments add their own entries when generated. Nothing deleted, reordered or amended; no done condition changed; cursor unchanged at 218. The planner implemented no code, repaired no CI and answered no human action request.",
+  "automation_execution": {
+    "automation_id": "trig_01WSGzeErnP3qAhNzpWovbt7",
+    "run_id": "session_015GHZW2JSMHcqnSdL3cTA6G",
+    "scheduled_for": "2026-12-16T15:00:00Z",
+    "started_at": "2026-12-16T15:00:30Z",
+    "telemetry_start_path": "telemetry/attempts/2026-12-16/session_015GHZW2JSMHcqnSdL3cTA6G.start.json",
+    "telemetry_end_path": "telemetry/attempts/2026-12-16/session_015GHZW2JSMHcqnSdL3cTA6G.end.json"
+  }
+}

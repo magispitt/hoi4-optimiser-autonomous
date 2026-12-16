@@ -3767,6 +3767,276 @@
       "project": "exact"
     },
     {
+      "id": "V01f",
+      "project": "V01",
+      "track": "validation/versioning (V01)",
+      "title": "Validation harness 6: automated LAND-001 comparison - combat observation record, reader and distribution comparison",
+      "objective": "V01d registered a LAND-001 outcome/duration/loss distribution but compare.py refuses combat observations because nothing reads them. Define a versioned LAND-001 observation record (per repetition: winner, battle duration in hours, manpower lost per side, equipment lost per side where readable, observation method per field) with two inputs: parsed VAL log lines where the testing mod emits them (O01/O03 hooks; mark which fields the mod can emit as NEEDS_IN_GAME_CHECK) and a small owner-filled CSV template for fields only readable from the UI or saves. Extend compare.py so a set of n repetitions is compared with the pre-registered distribution: per measured outcome the observed values' percentiles within the predicted distribution, the share inside the 5-95% band, a stated statistical check suited to n (e.g. an exact binomial on band coverage), and a classification per HUMAN_ESCALATION_POLICY.md (EMPIRICALLY_SUPPORTED / EMPIRICALLY_CONTRADICTED / INSUFFICIENT_EVIDENCE, VERSION_INCOMPATIBLE when the observation's game version differs from the prediction's without a V02 transfer status). A user who returns three LAND-001 repetitions gets an automatic verdict instead of a manual comparison.",
+      "constraints": [
+        "Report the five levels separately (static validation, installation, in-game execution, evidence collection, model validation) and never claim one that was not executed; scheduled sessions cannot launch HOI4. Generated mod files that pass static checks are only 'generated'.",
+        "No public release, Workshop upload, or distribution of game files/assets; no change to the base game or saves; owner scripts are opt-in, transparent, documented and preview-able (-WhatIfOnly); collectors package only the named experiment's outputs.",
+        "Experimental integrity (OWNER_DIRECTIVE_2026-12-15.md section 3): every mod intervention is listed in the spec's interventions with its purpose and possible influence; vanilla mechanics under test are never changed.",
+        "Predictions are generated from the same experiment_spec/1 file as the mod setup and registered (hash, commit, game version) with register_prediction.py before any observation; calibration and validation data stay separate; no observation is invented or synthesised as evidence (synthetic fixtures are labelled as test data only).",
+        "Reuse tools/validation (experiment_spec, build_mod, check_mod, collect_evidence, compare, register_prediction, package_release) and the laboratories imported unmodified; certified v0.89 artifacts, frozen evidence and exact owners stay byte-unchanged.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects, known failures and any owner action (added to or updated in docs/OWNER_ACTIONS.md, always optional; nothing in the queue waits on it)."
+      ],
+      "done_when": "Committed with repository validation CI passing on the exact SHA (approx-tools CI too if tools/approx changes); regressions on labelled synthetic fixtures: observations drawn inside the band give INSUFFICIENT_EVIDENCE or SUPPORTED as the stated rule says for n=1 and n=3, observations far outside give CONTRADICTED, a version mismatch gives VERSION_INCOMPATIBLE, a malformed CSV fails closed with exit 2; the owner guide's LAND-001 section names the template. Queue cursor advances by one.",
+      "planner_inserted": "planner top-up 2026-12-16 (session_015GHZW2JSMHcqnSdL3cTA6G); OWNER_DIRECTIVE_2026-12-15.md sections 5, 7, 8, 14; PRODUCT_ROADMAP.json V01 gaps/next_work; tools/validation/catalogue.json ranks"
+    },
+    {
+      "id": "V01g",
+      "project": "V01",
+      "track": "validation/versioning (V01)",
+      "title": "Validation harness 7: IND-005 construction-speed experiment (directive priority 1, catalogue rank 2)",
+      "objective": "Directive section 7 priority 1 is the production and construction discrepancy (L05 construction forecast contradicted by frozen UK evidence). Write tools/validation/experiments/IND-005.json from one country/date already used by industry_lab (e.g. ROM 1936.1.1): civilian factories on a fixed construction queue (named states and buildings), one isolated mod-defined dynamic modifier (S07) as the manipulated variable at two or more levels (0 and a stated construction-speed bonus) so stacking can be read, daily construction progress logged (O01/O02) with before/after saves as fallback. Generate the mod with build_mod.py, check it with check_mod.py, and register the industry_lab low/central/high prediction of progress per day and completion dates for each level before any observation. Add the experiment to the owner guide and the release package.",
+      "constraints": [
+        "Report the five levels separately (static validation, installation, in-game execution, evidence collection, model validation) and never claim one that was not executed; scheduled sessions cannot launch HOI4. Generated mod files that pass static checks are only 'generated'.",
+        "No public release, Workshop upload, or distribution of game files/assets; no change to the base game or saves; owner scripts are opt-in, transparent, documented and preview-able (-WhatIfOnly); collectors package only the named experiment's outputs.",
+        "Experimental integrity (OWNER_DIRECTIVE_2026-12-15.md section 3): every mod intervention is listed in the spec's interventions with its purpose and possible influence; vanilla mechanics under test are never changed.",
+        "Predictions are generated from the same experiment_spec/1 file as the mod setup and registered (hash, commit, game version) with register_prediction.py before any observation; calibration and validation data stay separate; no observation is invented or synthesised as evidence (synthetic fixtures are labelled as test data only).",
+        "Reuse tools/validation (experiment_spec, build_mod, check_mod, collect_evidence, compare, register_prediction, package_release) and the laboratories imported unmodified; certified v0.89 artifacts, frozen evidence and exact owners stay byte-unchanged.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects, known failures and any owner action (added to or updated in docs/OWNER_ACTIONS.md, always optional; nothing in the queue waits on it)."
+      ],
+      "done_when": "Committed with repository validation CI passing on the exact SHA (approx-tools CI too if tools/approx changes); the spec validates; the generated mod passes check_mod.py; the prediction file's hash matches the spec and the prediction reproduces from industry_lab in a test; every mod intervention is listed with its possible influence; docs/OWNER_ACTIONS.md lists the experiment with an owner-minute ESTIMATE. Queue cursor advances by one.",
+      "planner_inserted": "planner top-up 2026-12-16 (session_015GHZW2JSMHcqnSdL3cTA6G); OWNER_DIRECTIVE_2026-12-15.md sections 5, 7, 8, 14; PRODUCT_ROADMAP.json V01 gaps/next_work; tools/validation/catalogue.json ranks"
+    },
+    {
+      "id": "A045",
+      "track": "EXACTNESS",
+      "title": "Magnitude and stacking source rules for the six resolved-active factory-efficiency contributors (diagnostics)",
+      "objective": "BLOCKER_REMAINDER: 6 contributors have a TRUE gating condition but none has a resolved magnitude or stacking order (MAGNITUDE_AND_STACKING_NOT_RESOLVED). For each, record the source-stated modifier key and value (file/line), and search the pinned files (common/defines, common/modifier_definitions, modifier documentation and any script that combines efficiency cap, gain or start) for a source-stated rule on how these keys combine (additive, multiplicative, order, clamping, rounding). Report per contributor magnitude SOURCE_STATED or UNRESOLVED and per root key the combination rule found (with file/line) or UNRESOLVED.",
+      "required_semantics": [
+        "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
+        "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
+        "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved; an item with no source route becomes a non-blocking CAPTURE_BACKLOG.json entry ranked by information gain relative to owner effort.",
+        "Only pre-turn observations and pinned source files are inputs; no ledger is emitted.",
+        "A magnitude is reported only where the value is source-stated at the identified site; a define named like a combination rule is not proof of how the engine combines modifiers unless its comment or use states it."
+      ],
+      "done_when": "Diagnostic committed with every contributor's key, value and location listed and the searched locations for the combination rule, and a regression that two magnitudes are re-derived by hand from the pinned files; BLOCKER_REMAINDER regenerated with counts equal to its inputs; exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-16 (session_015GHZW2JSMHcqnSdL3cTA6G); exactness share (OWNER_DIRECTIVE_2026-12-07.md section 13, OWNER_DIRECTIVE_2026-12-11.md section 4); next evidence named in working/v090/source_provenance/BLOCKER_REMAINDER.md",
+      "project": "exact"
+    },
+    {
+      "id": "V02e",
+      "project": "V02",
+      "track": "validation/versioning (V02)",
+      "title": "Version migration 5: game-version guard in the remaining laboratories (air_lab, naval_lab, industry_lab, research_lab, combined_arms_lab)",
+      "objective": "V02b wired --game-version/--allow-version-mismatch and the scenario game_version key only into land_lab and register_prediction; the other laboratories still read the pinned 1.19.2 zip directly. Route each remaining laboratory's game-data read through tools/gamedata/registry.py resolve_for_tool exactly as land_lab does, add the same flags and scenario key, and label every report with the game-data version and manifest identity used, so a user can run any laboratory against a registered newer export and cannot silently mix versions.",
+      "constraints": [
+        "Report the five levels separately (static validation, installation, in-game execution, evidence collection, model validation) and never claim one that was not executed; scheduled sessions cannot launch HOI4. Generated mod files that pass static checks are only 'generated'.",
+        "No public release, Workshop upload, or distribution of game files/assets; no change to the base game or saves; owner scripts are opt-in, transparent, documented and preview-able (-WhatIfOnly); collectors package only the named experiment's outputs.",
+        "Experimental integrity (OWNER_DIRECTIVE_2026-12-15.md section 3): every mod intervention is listed in the spec's interventions with its purpose and possible influence; vanilla mechanics under test are never changed.",
+        "Predictions are generated from the same experiment_spec/1 file as the mod setup and registered (hash, commit, game version) with register_prediction.py before any observation; calibration and validation data stay separate; no observation is invented or synthesised as evidence (synthetic fixtures are labelled as test data only).",
+        "Reuse tools/validation (experiment_spec, build_mod, check_mod, collect_evidence, compare, register_prediction, package_release) and the laboratories imported unmodified; certified v0.89 artifacts, frozen evidence and exact owners stay byte-unchanged.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects, known failures and any owner action (added to or updated in docs/OWNER_ACTIONS.md, always optional; nothing in the queue waits on it).",
+        "Laboratory conventions apply: fail-closed unknown keys, json/text/markdown output; no certified simulator modified; CI cost bounded (no new job)."
+      ],
+      "done_when": "Committed with approx-tools CI passing on the exact SHA; regressions per laboratory: default runs reproduce their committed example reports byte-for-byte apart from the added version line (or exactly, if the line is only added with the flag), a scenario naming an unregistered version fails closed with exit 2, and a mismatch is either refused or labelled VERSION_MISMATCH with --allow-version-mismatch. Queue cursor advances by one.",
+      "planner_inserted": "planner top-up 2026-12-16 (session_015GHZW2JSMHcqnSdL3cTA6G); OWNER_DIRECTIVE_2026-12-15.md sections 5, 7, 8, 14; PRODUCT_ROADMAP.json V02 gaps/next_work; tools/validation/catalogue.json ranks"
+    },
+    {
+      "id": "V01h",
+      "project": "V01",
+      "track": "validation/versioning (V01)",
+      "title": "Validation harness 8: IND-002/IND-003 production efficiency growth and cap in one session",
+      "objective": "Directive section 7 priority 1 and section 8 (deterministic ticks give high information per owner minute). Write one experiment spec covering IND-002 (daily efficiency growth on a new line) and IND-003 (cap reached on a line with a mod-defined start efficiency) for one country and date, logging daily efficiency per line (O01/O02) with before/after saves as fallback; generate and statically check the mod and register industry_lab's daily efficiency trajectory and output prediction at low/central/high. Where the industry_lab efficiency model rests on the open v0.90 cap/gain/start question, register both readings rather than choosing one, and state that an observation is not exactness evidence unless it passes the audit standard (CAPTURE_BACKLOG CAP-005 cross-referenced).",
+      "constraints": [
+        "Report the five levels separately (static validation, installation, in-game execution, evidence collection, model validation) and never claim one that was not executed; scheduled sessions cannot launch HOI4. Generated mod files that pass static checks are only 'generated'.",
+        "No public release, Workshop upload, or distribution of game files/assets; no change to the base game or saves; owner scripts are opt-in, transparent, documented and preview-able (-WhatIfOnly); collectors package only the named experiment's outputs.",
+        "Experimental integrity (OWNER_DIRECTIVE_2026-12-15.md section 3): every mod intervention is listed in the spec's interventions with its purpose and possible influence; vanilla mechanics under test are never changed.",
+        "Predictions are generated from the same experiment_spec/1 file as the mod setup and registered (hash, commit, game version) with register_prediction.py before any observation; calibration and validation data stay separate; no observation is invented or synthesised as evidence (synthetic fixtures are labelled as test data only).",
+        "Reuse tools/validation (experiment_spec, build_mod, check_mod, collect_evidence, compare, register_prediction, package_release) and the laboratories imported unmodified; certified v0.89 artifacts, frozen evidence and exact owners stay byte-unchanged.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects, known failures and any owner action (added to or updated in docs/OWNER_ACTIONS.md, always optional; nothing in the queue waits on it)."
+      ],
+      "done_when": "Committed with repository validation CI passing on the exact SHA (approx-tools CI too if tools/approx changes); the spec validates; the generated mod passes check_mod.py; the registered predictions reproduce from industry_lab in a test; owner guide and OWNER_ACTIONS list it with an owner-minute ESTIMATE. Queue cursor advances by one.",
+      "planner_inserted": "planner top-up 2026-12-16 (session_015GHZW2JSMHcqnSdL3cTA6G); OWNER_DIRECTIVE_2026-12-15.md sections 5, 7, 8, 14; PRODUCT_ROADMAP.json V01 gaps/next_work; tools/validation/catalogue.json ranks"
+    },
+    {
+      "id": "V01l",
+      "project": "V01",
+      "track": "validation/versioning (V01)",
+      "title": "Validation harness 9: observation registry with calibration/validation separation and per-model validation status",
+      "objective": "Directive section 9 requires separate calibration and validation datasets and classifications per mechanic. Add tools/validation/observations/ (registry JSON plus schema) where each returned evidence package is registered with experiment id, game version, build checksum, DLC/mods, collector hash, and a role CALIBRATION or VALIDATION fixed at registration; compare.py records which predictions it was compared with and refuses to report a VALIDATION classification for a model whose parameters cite a CALIBRATION observation of the same mechanic. Add a summary command that lists per laboratory and mechanic the current classification (SOURCE_CONSISTENT ... VERSION_INCOMPATIBLE) and the evidence behind it, readable through project_readiness for each project's model_validation track.",
+      "constraints": [
+        "Report the five levels separately (static validation, installation, in-game execution, evidence collection, model validation) and never claim one that was not executed; scheduled sessions cannot launch HOI4. Generated mod files that pass static checks are only 'generated'.",
+        "No public release, Workshop upload, or distribution of game files/assets; no change to the base game or saves; owner scripts are opt-in, transparent, documented and preview-able (-WhatIfOnly); collectors package only the named experiment's outputs.",
+        "Experimental integrity (OWNER_DIRECTIVE_2026-12-15.md section 3): every mod intervention is listed in the spec's interventions with its purpose and possible influence; vanilla mechanics under test are never changed.",
+        "Predictions are generated from the same experiment_spec/1 file as the mod setup and registered (hash, commit, game version) with register_prediction.py before any observation; calibration and validation data stay separate; no observation is invented or synthesised as evidence (synthetic fixtures are labelled as test data only).",
+        "Reuse tools/validation (experiment_spec, build_mod, check_mod, collect_evidence, compare, register_prediction, package_release) and the laboratories imported unmodified; certified v0.89 artifacts, frozen evidence and exact owners stay byte-unchanged.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects, known failures and any owner action (added to or updated in docs/OWNER_ACTIONS.md, always optional; nothing in the queue waits on it)."
+      ],
+      "done_when": "Committed with repository validation CI passing on the exact SHA (approx-tools CI too if tools/approx changes); regressions on labelled synthetic fixtures: a calibration observation cannot produce a validation verdict for the calibrated model, an unregistered package is refused, the summary lists every catalogue experiment with INSUFFICIENT_EVIDENCE while no real observation exists. Queue cursor advances by one.",
+      "planner_inserted": "planner top-up 2026-12-16 (session_015GHZW2JSMHcqnSdL3cTA6G); OWNER_DIRECTIVE_2026-12-15.md sections 5, 7, 8, 14; PRODUCT_ROADMAP.json V01 gaps/next_work; tools/validation/catalogue.json ranks"
+    },
+    {
+      "id": "L05d",
+      "title": "Industrial Laboratory 4: consumer-goods law and economy-law change dates in a policy file",
+      "project": "L05",
+      "track": "approximation (L05)",
+      "objective": "L05b recorded that a user cannot ask when to change the economy (consumer goods) law in industry_lab. Add a dated law-change entry to the industry_lab policy schema that names a vanilla economy law id, reads its consumer-goods share and its political-power and other costs or requirements from the pinned files (SOURCE_DERIVED, file/line), applies the share from the change date in the existing factory-availability calculation, and reports the military and civilian IC difference by the war date between change dates. Commit one example (e.g. ROM partial mobilisation at three dates before 1939.9.1). Requirements the lab cannot check (political power, war support thresholds) are listed as UNRESOLVED assumptions, not enforced silently.",
+      "constraints": [
+        "Reuse the certified simulators and existing laboratories through tools.approx (designer_bridge, land_lab, air_lab, naval_lab, industry_lab, research_lab), imported unmodified; expose, do not reimplement; nothing here recomputes a certified combat or economic formula.",
+        "Follow the laboratory conventions (scenario JSON with a versioned schema file, fail-closed unknown keys and unsupported inputs with exit 2 and a message naming the limitation, json/text/markdown output, --list-examples); existing committed reports stay byte-identical unless the task's new option is used.",
+        "Output stays PLANNING_APPROXIMATION; every exposed input and default is tagged with its provenance (SOURCE_DERIVED / APPROXIMATED / UNRESOLVED); mechanics the kernel lacks are listed as UNRESOLVED limitations, never approximated silently.",
+        "Read the pinned game files read-only; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never exactness evidence; country-general; no gameplay captures.",
+        "Focused tests in tools/approx/tests; CI cost bounded (mark slow example runs so they run in an existing shard, not a new job).",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects and known failures."
+      ],
+      "done_when": "Committed with approx-tools CI passing on the exact SHA; the example runs from its file; regressions: a policy without a law change reproduces its committed report exactly, the consumer-goods share used equals the pinned law file by hand for one law, an unknown law id fails closed with exit 2. Queue cursor advances by one.",
+      "planner_inserted": "planner top-up 2026-12-16 (session_015GHZW2JSMHcqnSdL3cTA6G); OWNER_DIRECTIVE_2026-12-11.md section 4 immediate priorities; PRODUCT_ROADMAP.json L05"
+    },
+    {
+      "id": "A046",
+      "track": "EXACTNESS",
+      "title": "Country-leader trait sites: source bound by character ownership for the observed country (diagnostics)",
+      "objective": "BLOCKER_REMAINDER: 49 common/country_leader sites stay unresolved because trait serialization completeness is unattested. For each site, find every character (common/characters, history) that can hold the trait, with file/line, and the country that defines that character; where the source defines the only holders for countries other than the observed tag and no source effect transfers or recruits them to the observed tag, report the site as source-bounded unavailable for the observed country; otherwise keep it UNRESOLVED with the reason. Report how many of the 49 sites change class.",
+      "required_semantics": [
+        "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
+        "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
+        "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved; an item with no source route becomes a non-blocking CAPTURE_BACKLOG.json entry ranked by information gain relative to owner effort.",
+        "Only pre-turn observations and pinned source files are inputs; no ledger is emitted.",
+        "Absence of a holder in one file is not proof; the search covers every pinned file that can create, recruit or transfer characters, and the searched patterns are listed."
+      ],
+      "done_when": "Diagnostic committed with all 49 sites listed with holders, countries, transfer/recruit effects searched and classification, and a regression that two classifications are re-derived by hand from the pinned files; BLOCKER_REMAINDER regenerated with counts equal to its inputs; exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-16 (session_015GHZW2JSMHcqnSdL3cTA6G); exactness share (OWNER_DIRECTIVE_2026-12-07.md section 13, OWNER_DIRECTIVE_2026-12-11.md section 4); next evidence named in working/v090/source_provenance/BLOCKER_REMAINDER.md",
+      "project": "exact"
+    },
+    {
+      "id": "V01i",
+      "project": "V01",
+      "track": "validation/versioning (V01)",
+      "title": "Validation harness 10: RES-001 base research speed experiment with research_lab prediction (directive priority 6)",
+      "objective": "Directive section 7 priority 6: modelled and observed research speed disagree substantially. Write tools/validation/experiments/RES-001.json for one country and date: a named technology in one slot with no bonuses beyond the country's recorded start state (laws, ideas, advisers listed as controlled variables), research progress logged daily (O01/O02) with before/after saves as fallback, completion date as the outcome. Generate and statically check the mod; register research_lab's completion date at low/central/high with every bonus it applies listed, before any observation. If research progress is not known to be readable from script, say so and make the completion date (readable from the save or the UI) the primary outcome.",
+      "constraints": [
+        "Report the five levels separately (static validation, installation, in-game execution, evidence collection, model validation) and never claim one that was not executed; scheduled sessions cannot launch HOI4. Generated mod files that pass static checks are only 'generated'.",
+        "No public release, Workshop upload, or distribution of game files/assets; no change to the base game or saves; owner scripts are opt-in, transparent, documented and preview-able (-WhatIfOnly); collectors package only the named experiment's outputs.",
+        "Experimental integrity (OWNER_DIRECTIVE_2026-12-15.md section 3): every mod intervention is listed in the spec's interventions with its purpose and possible influence; vanilla mechanics under test are never changed.",
+        "Predictions are generated from the same experiment_spec/1 file as the mod setup and registered (hash, commit, game version) with register_prediction.py before any observation; calibration and validation data stay separate; no observation is invented or synthesised as evidence (synthetic fixtures are labelled as test data only).",
+        "Reuse tools/validation (experiment_spec, build_mod, check_mod, collect_evidence, compare, register_prediction, package_release) and the laboratories imported unmodified; certified v0.89 artifacts, frozen evidence and exact owners stay byte-unchanged.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects, known failures and any owner action (added to or updated in docs/OWNER_ACTIONS.md, always optional; nothing in the queue waits on it)."
+      ],
+      "done_when": "Committed with repository validation CI passing on the exact SHA (approx-tools CI too if tools/approx changes); the spec validates; the generated mod passes check_mod.py; the registered prediction reproduces from research_lab in a test; owner guide and OWNER_ACTIONS list it with an owner-minute ESTIMATE. Queue cursor advances by one.",
+      "planner_inserted": "planner top-up 2026-12-16 (session_015GHZW2JSMHcqnSdL3cTA6G); OWNER_DIRECTIVE_2026-12-15.md sections 5, 7, 8, 14; PRODUCT_ROADMAP.json V01 gaps/next_work; tools/validation/catalogue.json ranks"
+    },
+    {
+      "id": "V01j",
+      "project": "V01",
+      "track": "validation/versioning (V01)",
+      "title": "Validation harness 11: CAS-001/002 setup generator (air wing with the specified design on a close-air-support mission)",
+      "objective": "V01e registered CAS-001/002 predictions for both hit models but the testing mod cannot place a chosen CAS design on a mission. Extend build_mod.py so a CAS spec generates as far as scripting allows: the CAS equipment variant from the air_lab design (S04), stockpile (S03), the land setup reused from LAND-001's OOB generation, an airbase in range, and, where the air wing and mission cannot be created by script, a short numbered manual procedure in the owner guide (create wing, assign close air support over the named region) with each manual step marked as an owner action and a source of variation. Record per setup element SCRIPTED, MANUAL or NEEDS_IN_GAME_CHECK. Both hit-model readings stay registered; nothing chooses between them.",
+      "constraints": [
+        "Report the five levels separately (static validation, installation, in-game execution, evidence collection, model validation) and never claim one that was not executed; scheduled sessions cannot launch HOI4. Generated mod files that pass static checks are only 'generated'.",
+        "No public release, Workshop upload, or distribution of game files/assets; no change to the base game or saves; owner scripts are opt-in, transparent, documented and preview-able (-WhatIfOnly); collectors package only the named experiment's outputs.",
+        "Experimental integrity (OWNER_DIRECTIVE_2026-12-15.md section 3): every mod intervention is listed in the spec's interventions with its purpose and possible influence; vanilla mechanics under test are never changed.",
+        "Predictions are generated from the same experiment_spec/1 file as the mod setup and registered (hash, commit, game version) with register_prediction.py before any observation; calibration and validation data stay separate; no observation is invented or synthesised as evidence (synthetic fixtures are labelled as test data only).",
+        "Reuse tools/validation (experiment_spec, build_mod, check_mod, collect_evidence, compare, register_prediction, package_release) and the laboratories imported unmodified; certified v0.89 artifacts, frozen evidence and exact owners stay byte-unchanged.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects, known failures and any owner action (added to or updated in docs/OWNER_ACTIONS.md, always optional; nothing in the queue waits on it)."
+      ],
+      "done_when": "Committed with repository validation CI passing on the exact SHA (approx-tools CI too if tools/approx changes); CAS-001 and CAS-002 mods are generated and pass check_mod.py; the generated variant's modules equal the spec's air_lab design by test; the owner guide lists every manual step; OA-004 or a new OA entry includes CAS with an owner-minute ESTIMATE. Queue cursor advances by one.",
+      "planner_inserted": "planner top-up 2026-12-16 (session_015GHZW2JSMHcqnSdL3cTA6G); OWNER_DIRECTIVE_2026-12-15.md sections 5, 7, 8, 14; PRODUCT_ROADMAP.json V01 gaps/next_work; tools/validation/catalogue.json ranks"
+    },
+    {
+      "id": "L03d",
+      "title": "Naval Combat Laboratory 4: sinking and disengagement deficiencies made explicit (directive V01 priority 5)",
+      "project": "L03",
+      "track": "approximation (L03)",
+      "objective": "naval_lab inherits the expected-damage kernel's lack of retreat and its sinking treatment. Locate the pinned defines and rules for ship sinking, critical hits, retreat/disengagement (e.g. NNavy retreat thresholds, positioning and screen penalties) with file/line, and add an approximation-layer option (off by default, APPROXIMATED, named) that stops a side's participation when its fleet strength or organisation falls to the source-stated retreat threshold, reporting ships sunk versus ships that would have retreated. Commit one example comparing the default and the option, and record which naval mechanics remain unmodelled (spotting, positioning, carrier air) as UNRESOLVED limitations feeding NAVAL-007.",
+      "constraints": [
+        "Reuse the certified simulators and existing laboratories through tools.approx (designer_bridge, land_lab, air_lab, naval_lab, industry_lab, research_lab), imported unmodified; expose, do not reimplement; nothing here recomputes a certified combat or economic formula.",
+        "Follow the laboratory conventions (scenario JSON with a versioned schema file, fail-closed unknown keys and unsupported inputs with exit 2 and a message naming the limitation, json/text/markdown output, --list-examples); existing committed reports stay byte-identical unless the task's new option is used.",
+        "Output stays PLANNING_APPROXIMATION; every exposed input and default is tagged with its provenance (SOURCE_DERIVED / APPROXIMATED / UNRESOLVED); mechanics the kernel lacks are listed as UNRESOLVED limitations, never approximated silently.",
+        "Read the pinned game files read-only; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never exactness evidence; country-general; no gameplay captures.",
+        "Focused tests in tools/approx/tests; CI cost bounded (mark slow example runs so they run in an existing shard, not a new job).",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects and known failures.",
+        "The certified naval simulator stays unmodified; the retreat option operates on its per-round outputs in the approximation layer and is labelled as not an engine rule."
+      ],
+      "done_when": "Committed with approx-tools CI passing on the exact SHA; the example runs from its file; regressions: default runs reproduce the committed naval_lab examples exactly, the option's threshold equals the pinned define by hand, an unknown option value fails closed with exit 2; tools/validation/catalogue.json NAVAL-007 cites the new limitation list. Queue cursor advances by one.",
+      "planner_inserted": "planner top-up 2026-12-16 (session_015GHZW2JSMHcqnSdL3cTA6G); OWNER_DIRECTIVE_2026-12-11.md section 4 immediate priorities; PRODUCT_ROADMAP.json L03"
+    },
+    {
+      "id": "A047",
+      "track": "EXACTNESS",
+      "title": "Decision sites: source availability bound against the observed country and date (diagnostics)",
+      "objective": "BLOCKER_REMAINDER: 7 common/decisions sites are unresolved because serialization completeness of active decision modifiers is unattested. For each decision carrying a factory-efficiency key, list its category and decision allowed/visible/available conditions (file/line) and evaluate those that reference only the tag, date or other fields already source-resolved in the accepted pre-turn observation; report the site as source-bounded unavailable where a condition is source-FALSE, else UNRESOLVED with the unresolved condition named.",
+      "required_semantics": [
+        "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
+        "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
+        "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved; an item with no source route becomes a non-blocking CAPTURE_BACKLOG.json entry ranked by information gain relative to owner effort.",
+        "Only pre-turn observations and pinned source files are inputs; no ledger is emitted.",
+        "A condition evaluated FALSE must rest only on pre-turn observed fields already accepted as source-resolved; conditions on unresolved fields stay UNKNOWN."
+      ],
+      "done_when": "Diagnostic committed with all 7 sites listed with conditions, evaluation and classification and a regression that two evaluations are re-derived by hand from the pinned files; BLOCKER_REMAINDER regenerated with counts equal to its inputs; exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-16 (session_015GHZW2JSMHcqnSdL3cTA6G); exactness share (OWNER_DIRECTIVE_2026-12-07.md section 13, OWNER_DIRECTIVE_2026-12-11.md section 4); next evidence named in working/v090/source_provenance/BLOCKER_REMAINDER.md",
+      "project": "exact"
+    },
+    {
+      "id": "V01k",
+      "project": "V01",
+      "track": "validation/versioning (V01)",
+      "title": "Validation harness 12: experiment batch 1 - one testing-mod session collecting IND-001, IND-002/003, IND-005 and RES-001",
+      "objective": "Directive sections 1 and 7 ask for several related observations per game launch. Generate one combined batch mod (one playset, one start) that runs every industry and research experiment that can share a country and date without interfering (state why any must be separated, e.g. a modifier that would change another experiment's outcome), a single collector call that packages every included experiment's VAL lines and saves, and a compare run that produces one report for the whole batch. Update docs/validation/OWNER_GUIDE.md and docs/OWNER_ACTIONS.md so the owner's first optional session is one install, one launch of a stated number of in-game days and one zip, with the total owner-minute ESTIMATE.",
+      "constraints": [
+        "Report the five levels separately (static validation, installation, in-game execution, evidence collection, model validation) and never claim one that was not executed; scheduled sessions cannot launch HOI4. Generated mod files that pass static checks are only 'generated'.",
+        "No public release, Workshop upload, or distribution of game files/assets; no change to the base game or saves; owner scripts are opt-in, transparent, documented and preview-able (-WhatIfOnly); collectors package only the named experiment's outputs.",
+        "Experimental integrity (OWNER_DIRECTIVE_2026-12-15.md section 3): every mod intervention is listed in the spec's interventions with its purpose and possible influence; vanilla mechanics under test are never changed.",
+        "Predictions are generated from the same experiment_spec/1 file as the mod setup and registered (hash, commit, game version) with register_prediction.py before any observation; calibration and validation data stay separate; no observation is invented or synthesised as evidence (synthetic fixtures are labelled as test data only).",
+        "Reuse tools/validation (experiment_spec, build_mod, check_mod, collect_evidence, compare, register_prediction, package_release) and the laboratories imported unmodified; certified v0.89 artifacts, frozen evidence and exact owners stay byte-unchanged.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects, known failures and any owner action (added to or updated in docs/OWNER_ACTIONS.md, always optional; nothing in the queue waits on it).",
+        "Runs after V01g, V01h and V01i; LAND-001 and CAS stay separate sessions unless the test shows no interference."
+      ],
+      "done_when": "Committed with repository validation CI passing on the exact SHA; the batch mod passes check_mod.py; a test shows each included experiment's setup and logging blocks are present and its interventions do not touch another included experiment's controlled variables (or the conflict is reported and the experiment excluded); collector and compare handle the batch on labelled synthetic fixtures; the guide's batch section fits on one page. Queue cursor advances by one.",
+      "planner_inserted": "planner top-up 2026-12-16 (session_015GHZW2JSMHcqnSdL3cTA6G); OWNER_DIRECTIVE_2026-12-15.md sections 5, 7, 8, 14; PRODUCT_ROADMAP.json V01 gaps/next_work; tools/validation/catalogue.json ranks"
+    },
+    {
+      "id": "V02f",
+      "project": "V02",
+      "track": "validation/versioning (V02)",
+      "title": "Version migration 6: version-aware experiments and update re-run list",
+      "objective": "Connect V02 to V01: build_mod.py and register_prediction.py record the registry version and manifest identity of the game data used and refuse (exit 2) a spec whose game.version is not registered unless --allow-version-mismatch is given; diff_versions.py gains a section mapping changed areas to tools/validation/catalogue.json experiments and registered predictions, listing which predictions become VERSION_INCOMPATIBLE and must be regenerated and which experiments and regression fixtures should be re-run after the update. A user who imports a new game version gets one list of what to re-run.",
+      "constraints": [
+        "Report the five levels separately (static validation, installation, in-game execution, evidence collection, model validation) and never claim one that was not executed; scheduled sessions cannot launch HOI4. Generated mod files that pass static checks are only 'generated'.",
+        "No public release, Workshop upload, or distribution of game files/assets; no change to the base game or saves; owner scripts are opt-in, transparent, documented and preview-able (-WhatIfOnly); collectors package only the named experiment's outputs.",
+        "Experimental integrity (OWNER_DIRECTIVE_2026-12-15.md section 3): every mod intervention is listed in the spec's interventions with its purpose and possible influence; vanilla mechanics under test are never changed.",
+        "Predictions are generated from the same experiment_spec/1 file as the mod setup and registered (hash, commit, game version) with register_prediction.py before any observation; calibration and validation data stay separate; no observation is invented or synthesised as evidence (synthetic fixtures are labelled as test data only).",
+        "Reuse tools/validation (experiment_spec, build_mod, check_mod, collect_evidence, compare, register_prediction, package_release) and the laboratories imported unmodified; certified v0.89 artifacts, frozen evidence and exact owners stay byte-unchanged.",
+        "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects, known failures and any owner action (added to or updated in docs/OWNER_ACTIONS.md, always optional; nothing in the queue waits on it)."
+      ],
+      "done_when": "Committed with repository validation CI passing on the exact SHA (approx-tools CI too if tools/approx changes); regressions on the existing synthetic modified copy of 1.19.2: a change to an industry define lists IND experiments and their predictions, a change confined to naval files does not list IND-001, an unregistered spec version fails closed; the committed sample report is regenerated. Queue cursor advances by one.",
+      "planner_inserted": "planner top-up 2026-12-16 (session_015GHZW2JSMHcqnSdL3cTA6G); OWNER_DIRECTIVE_2026-12-15.md sections 5, 7, 8, 14; PRODUCT_ROADMAP.json V02 gaps/next_work; tools/validation/catalogue.json ranks"
+    },
+    {
+      "id": "A048",
+      "track": "EXACTNESS",
+      "title": "MIO selected-policy sites: source-derivable initial policy selection (diagnostics)",
+      "objective": "BLOCKER_REMAINDER: 12 military_industrial_organization sites need a serialized or source-derivable selected-policy value. Search the pinned files for a rule fixing a MIO's initial or default selected policy (organization definitions, policy definitions, history and scripted effects that set or add policies), with file/line; report per site whether the selected policy is source-derivable at the start date, contradicted, or UNRESOLVED, and how the per-site class would change if it were.",
+      "required_semantics": [
+        "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
+        "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
+        "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved; an item with no source route becomes a non-blocking CAPTURE_BACKLOG.json entry ranked by information gain relative to owner effort.",
+        "Only pre-turn observations and pinned source files are inputs; no ledger is emitted.",
+        "An unlocked or available policy list is never treated as selection."
+      ],
+      "done_when": "Diagnostic committed with all 12 sites listed with searched locations and classification and a regression that two classifications are re-derived by hand from the pinned files; BLOCKER_REMAINDER regenerated with counts equal to its inputs; exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-16 (session_015GHZW2JSMHcqnSdL3cTA6G); exactness share (OWNER_DIRECTIVE_2026-12-07.md section 13, OWNER_DIRECTIVE_2026-12-11.md section 4); next evidence named in working/v090/source_provenance/BLOCKER_REMAINDER.md",
+      "project": "exact"
+    },
+    {
+      "id": "A049",
+      "track": "EXACTNESS",
+      "title": "v0.90 blocker remainder report v4 after A041-A048 and closure assessment",
+      "objective": "After A041-A048, regenerate BLOCKER_REMAINDER.md (and JSON) as v4: per domain and root field the sites resolved, bounded or still UNRESOLVED by A040-A048, the remaining next evidence, the remaining items with no source route as non-blocking CAPTURE_BACKLOG.json entries ranked by information gain per owner minute (cross-referencing V01 catalogue experiments IND-002/IND-003 where an in-game observation could supply them, without treating such an observation as exactness evidence unless it meets the audit standard), and an explicit statement whether the primary blocker can now be closed.",
+      "required_semantics": [
+        "Diagnostics only: v1/v2/v3 schemas, the accepted pre-turn snapshot, the frozen evidence and every exact owner stay byte-unchanged; nothing is imported into workspace/ exact owners and no status field is promoted.",
+        "Catalogue entries and lexical matches are never activation, selection or applicability proof; anything not independently source-resolved stays UNRESOLVED.",
+        "No after-state fitting and no new gameplay capture; the v0.90 primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays open unless every required contributor is independently source-resolved; an item with no source route becomes a non-blocking CAPTURE_BACKLOG.json entry ranked by information gain relative to owner effort.",
+        "Only pre-turn observations and pinned source files are inputs; no ledger is emitted.",
+        "If source-only routes are exhausted for a class, say so explicitly so the planner stops queuing further source searches for it (diminishing-returns rule)."
+      ],
+      "done_when": "Report v4 committed with counts equal to its inputs (regression); BLOCKER_REMAINDER regenerated with counts equal to its inputs; exact-SHA repository validation CI (and source-contract regression CI where its path filter applies) passing; queue cursor advances by exactly one.",
+      "planner_inserted": "planner top-up 2026-12-16 (session_015GHZW2JSMHcqnSdL3cTA6G); exactness share (OWNER_DIRECTIVE_2026-12-07.md section 13, OWNER_DIRECTIVE_2026-12-11.md section 4); next evidence named in working/v090/source_provenance/BLOCKER_REMAINDER.md",
+      "project": "exact"
+    },
+    {
       "id": "M008m",
       "track": "approximation (milestone A)",
       "title": "Milestone A: re-screen GER vs FRA support_3_to_5 and width_21_to_30 against the community baselines (the two segments M008l left NOT_RUN)",
