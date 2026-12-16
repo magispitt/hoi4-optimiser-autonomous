@@ -22,6 +22,7 @@
   },
   "tag": {"required": true, "unit": "country tag"},
   "assume_technologies": {"unit": "list of technology ids", "default": [], "description": "user assertion, added to the set at the date"},
+  "research_schedule": {"unit": "research_lab schedule file path (relative to the scenario file) or research_lab example name", "description": "L06c: the technologies this schedule completes by the scenario date (early / central / late estimates) are added to assume_technologies and each estimate is evaluated; report body is the central one (APPROXIMATED); tag must match the side and history_date the scenario start"},
   "groups": {"required": true, "unit": "list of division groups"},
   "modifiers": {"unit": "object", "default": {}},
   "stat_modifiers": {"unit": "object {doctrines: [ids], mio: [ids]} or path to stat_modifiers JSON output", "description": "doctrine / MIO stat bonuses applied to this side's division stats (APPROXIMATED additive stacking); ids as stat_modifiers accepts them; a file must match the side tag and not be dated after the scenario; unknown ids fail closed; availability is not evaluated"},

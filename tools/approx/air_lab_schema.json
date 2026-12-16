@@ -16,6 +16,7 @@
  "side": {
   "tag": {"required": true, "unit": "country tag", "provenance": "APPROXIMATED"},
   "assume_technologies": {"unit": "list of technology ids", "default": [], "provenance": "APPROXIMATED", "description": "user assertion, added to the set at the date"},
+  "research_schedule": {"unit": "research_lab schedule file path (relative to the scenario file) or research_lab example name", "provenance": "APPROXIMATED", "description": "L06c: the technologies this schedule completes by the scenario date (early / central / late estimates) are added to assume_technologies and each estimate is evaluated; report body is the central one; tag must match the side and history_date the scenario start"},
   "wings": {"required": true, "unit": "list of 1 to 10 wings", "description": "every mine wing is fought against every enemy wing as a separate engagement; the certified kernel has no mixed-wing combat"}
  },
  "wing": {

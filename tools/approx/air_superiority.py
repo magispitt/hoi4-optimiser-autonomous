@@ -68,7 +68,8 @@ def resolve(zf, block, tag, base_dir, where):
     side = block.get("side", "mine")
     index = block.get("engagement")
     try:
-        report = air_lab.build_report(zf, air_lab.load_scenario(str(local) if local.is_file() else ref))
+        report = air_lab.build_report(zf, air_lab.load_scenario(str(local) if local.is_file() else ref),
+                                      local.parent if local.is_file() else None)
     except air_lab.am.AirMatchupError as exc:
         raise AirSuperiorityError(f"{where}.air_lab: {exc}") from exc
     other = "enemy" if side == "mine" else "mine"

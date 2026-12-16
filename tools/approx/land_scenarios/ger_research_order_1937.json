@@ -1,0 +1,13 @@
+{
+ "schema": "land_lab_scenario/1",
+ "name": "GER 9/1 attacks FRA 9/1 on plains in 1937.9 with the infantry-first research order",
+ "description": "L06c: side mine takes its researched technologies from the research_lab schedule ger_equipment_infantry_first instead of a typed list. Sizes and engine settings are illustrative.",
+ "date": "1937.9.1",
+ "sides": {
+  "mine": {"tag": "GER", "research_schedule": "ger_equipment_infantry_first",
+           "groups": [{"template": "infantry_9_1", "quantity": 6}]},
+  "enemy": {"tag": "FRA", "groups": [{"template": "infantry_9_1", "quantity": 4}]}
+ },
+ "battle": {"terrain": "plains", "attacker": "mine"},
+ "engine": {"engine": "stochastic", "runs": 40, "seed": 1}
+}

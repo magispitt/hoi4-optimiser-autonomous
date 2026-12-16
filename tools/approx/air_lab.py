@@ -30,6 +30,7 @@ from pathlib import Path
 
 from tools.approx import air_matchup as am
 from tools.approx import budget_guard as bg
+from tools.approx import research_feed as rf
 from tools.approx.clausewitz import open_pinned
 from tools.approx.tech_index import CLASSIFICATION, tagged
 
@@ -215,6 +216,8 @@ def validate_scenario(sc):
         if not isinstance(s["tag"], str):
             raise AirLabError(f"sides.{side}.tag must be a country tag")
         _names(s.get("assume_technologies", []), f"sides.{side}.assume_technologies")
+        if rf.KEY in s and (not isinstance(s[rf.KEY], str) or not s[rf.KEY]):
+            raise AirLabError(f"sides.{side}.{rf.KEY} must be a research_lab schedule file path or example name")
         wings = s["wings"]
         if not isinstance(wings, list) or not 1 <= len(wings) <= MAX_WINGS:
             raise AirLabError(f"sides.{side}.wings must be a list of 1 to {MAX_WINGS} wings")
@@ -411,8 +414,32 @@ def engage(sim, a, b, sizing, engine):
             "result": result, "outcomes": _outcomes(result, planes, costs, campaign), "trajectory": days}
 
 
-def build_report(zf, scenario):
+def outcome_class(rep):
+    """Per engagement, which side the certified IC exchange favours (mine / enemy / even / no_ic_exchange)."""
+    out = []
+    for f in rep["engagements"]["value"]:
+        x = f["outcomes"]["mine"]["ic_exchange_ratio"]
+        out.append("no_ic_exchange" if x is None else "mine_favoured" if x > 1 else
+                   "enemy_favoured" if x < 1 else "even")
+    return out
+
+
+def _research_columns(rep):
+    return {"outcome": ", ".join(outcome_class(rep)),
+            "ic_lost": {side: sum(f["outcomes"][side]["ic_lost"] for f in rep["engagements"]["value"])
+                        for side in SIDES}}
+
+
+RESEARCH_COLUMNS = tuple((f"{side} IC lost", lambda r, side=side: f"{r['ic_lost'][side]:.1f}") for side in SIDES)
+
+
+def build_report(zf, scenario, base_dir=None):
     sc = validate_scenario(scenario)
+    if rf.uses_schedule(sc):  # L06c: one plain run per research completion estimate
+        from tools.approx.designer_bridge import DesignerBridgeError
+        from tools.approx.tech_at_date import TechAtDateError
+        return rf.run(zf, sc, base_dir or EXAMPLES_DIR, lambda v: build_report(zf, v), _research_columns, AirLabError,
+                      (am.AirMatchupError, DesignerBridgeError, TechAtDateError))
     mission = sc.get("mission", "air_superiority")
     sizing = sc.get("sizing", {})
     engine = sc.get("engine", {})
@@ -551,6 +578,7 @@ def render_text(rep):
     if rep["trajectory"]["value"]:
         header, body = _day_table(rep)
         L += ["  Daily trajectory:", "  " + " | ".join(header)] + ["  " + " | ".join(row) for row in body]
+    L += [f"  {x}" for x in rf.lines(rep, RESEARCH_COLUMNS)]
     L += [f"  [UNRESOLVED] {u['value']}" for u in rep["unresolved"]]
     return "\n".join(L)
 
@@ -566,6 +594,8 @@ def render_markdown(rep):
     L += ["", "## Outcome per side", ""] + _md_table(OUTCOME_COLUMNS, _outcome_rows(rep))
     if rep["trajectory"]["value"]:
         L += ["", "## Daily trajectory", ""] + _md_table(*_day_table(rep))
+    if rf.KEY in rep:
+        L += ["", "## Research schedule", ""] + [f"- {x}" for x in rf.lines(rep, RESEARCH_COLUMNS)]
     L += ["", "## Not modelled", ""] + [f"- {u['value']}" for u in rep["unresolved"]]
     return "\n".join(L)
 
@@ -618,7 +648,8 @@ def main(argv=None):
         if a.csv and scenario.get("engine", {}).get("type", "combat") != "campaign":
             raise AirLabError("--csv writes daily trajectories and needs engine.type 'campaign'")
         with open_pinned(a.zip) as zf:
-            rep = build_report(zf, scenario)
+            local = Path(a.scenario)
+            rep = build_report(zf, scenario, local.parent if local.is_file() else EXAMPLES_DIR)
         if a.csv:
             try:
                 write_csv(rep, a.csv)

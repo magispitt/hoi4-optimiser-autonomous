@@ -35,6 +35,7 @@ from tools.approx import budget_guard as bg
 from tools.approx import division_eval as de
 from tools.approx import division_matchup as dm
 from tools.approx import land_cas
+from tools.approx import research_feed as rf
 from tools.approx import land_lab as ll
 from tools.approx import land_lab_batch as lb
 from tools.approx.clausewitz import open_pinned
@@ -108,6 +109,9 @@ def validate(spec):
 
 def _check_base(scenario, group):
     sc = ll.validate_scenario(scenario)
+    if rf.uses_schedule(sc):
+        raise ll.LandLabError("base scenario names a research_schedule, which this comparison does not read: give "
+                              "assume_technologies")
     for side in ll.SIDES:
         if "cas" in sc["sides"][side]:
             raise ll.LandLabError(f"base scenario sides.{side} has a cas block: the comparison adds the wing "

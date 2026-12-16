@@ -89,6 +89,10 @@ def validate_experiment(exp, check_lab=True):
             mod.validate_scenario(lab["scenario"])
         except Exception as exc:  # the lab's own fail-closed error type
             raise SpecError(f"lab_scenario does not satisfy {lab['lab']}: {exc}") from exc
+        sides = lab["scenario"].get("sides") or {}
+        if any(isinstance(s, dict) and "research_schedule" in s for s in sides.values()):
+            raise SpecError("lab_scenario may not name a research_schedule: an experiment pins its technologies "
+                            "(assume_technologies)")
     pred = exp["prediction"]
     if pred["status"] == "REGISTERED" and not (pred.get("sha256") and pred.get("registered_commit")):
         raise SpecError("a REGISTERED prediction needs sha256 and registered_commit")

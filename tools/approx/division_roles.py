@@ -99,6 +99,9 @@ def check_role(role):
     if not isinstance(sc, dict) or not isinstance(sc.get("sides"), dict) \
             or not all(isinstance(sc["sides"].get(s), dict) for s in ll.SIDES):
         raise DivisionRolesError("scenario must be a land_lab scenario with sides 'mine' and 'enemy'")
+    if any("research_schedule" in sc["sides"][s] for s in ll.SIDES):
+        raise DivisionRolesError("a role scenario takes no research_schedule (the search does not read it): give "
+                                 "assume_technologies")
     mine = sc["sides"]["mine"]
     if "groups" in mine:
         raise DivisionRolesError("scenario.sides.mine takes no groups: the candidates are placed there")

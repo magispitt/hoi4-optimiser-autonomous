@@ -1,0 +1,76 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-16T16:05:30Z",
+ "run_finished_at": "2026-12-16T16:21:56Z",
+ "starting_commit": "28fd86f81e861df5e65e852845b1f21af97671dc",
+ "precommit_head": "28fd86f81e861df5e65e852845b1f21af97671dc",
+ "topic": "L06c: research_lab schedule file as the technology input of land_lab and air_lab",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "PRODUCT_ROADMAP.json",
+  "docs/research_lab_examples/README.md",
+  "tools/approx/air_lab.py",
+  "tools/approx/air_lab_schema.json",
+  "tools/approx/air_superiority.py",
+  "tools/approx/combined_arms_lab.py",
+  "tools/approx/division_roles.py",
+  "tools/approx/land_lab.py",
+  "tools/approx/land_lab_schema.json",
+  "tools/approx/project_readiness.py",
+  "tools/approx/readiness.json",
+  "tools/approx/tests/test_air_lab.py",
+  "tools/validation/experiment_spec.py",
+  "tools/approx/air_scenarios/ger_research_order_1939_fighters.json",
+  "tools/approx/land_scenarios/ger_research_order_1937.json",
+  "tools/approx/research_feed.py",
+  "tools/approx/tests/test_research_feed.py",
+  "runs/20261216T163000Z_L06c_research_schedule_in_combat_labs.json"
+ ],
+ "tests": [
+  {
+   "name": "tools/approx/tests/test_research_feed.py + test_air_lab.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "44 passed"
+  },
+  {
+   "name": "test_land_lab, _batch, _cas, _game_version, test_research_lab, test_project_readiness",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "85 passed"
+  },
+  {
+   "name": "test_air_lab_examples, test_air_superiority, test_combined_arms_lab, test_division_roles, tools/validation",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "passed in a 145-test run whose one failure was the first draft of the new air example, fixed and rerun above"
+  },
+  {
+   "name": "tools/gamedata + test_project_readiness",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "46 passed"
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout",
+   "details": "exit 0"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "28fd86f81e861df5e65e852845b1f21af97671dc",
+  "status": "PASS",
+  "details": "HOI4 repository validation success; approximation tools path-filtered (NOT_APPLICABLE) at this head."
+ },
+ "evidence_used": [
+  "tools/approx/research_scenarios/ger_equipment_infantry_first.json",
+  "pinned 1.19.2 archive"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Verify exact-SHA approx-tools CI of this commit, then cursor 219 (V02d).",
+ "notes": "WORKER run, cursor 218 -> 219, project L06 (L01/L02 labs gain the input). user_can_now: ask what a research order buys in combat by a date, at early/central/late completion estimates, without hand-typing technology lists. example_command: python3 -m tools.approx.land_lab ger_research_order_1937 (also: python3 -m tools.approx.air_lab ger_research_order_1939_fighters). evidence: a completed set typed by hand reproduces the schedule-fed results exactly (land and air regressions); unknown schedule exits 2. results: land example outcome class is time_limit in every row; air example design is fieldable only at early and central. limitations: research-speed contradiction carries through; both scheduled sides take the same estimate (no mixed pairs); combined_arms_lab, division_roles and experiment specs refuse the key. effects_on_dependent_projects: air_superiority now resolves an air scenario file's relative schedule path; certified kernels unchanged. Also repaired a latent failure left by V02c (readiness.json V02 validation_impact_analysis did not match PRODUCT_ROADMAP.json; approx-tools CI had not run since); no test weakened. test_air_lab's example list gained the new example. known_failures: none observed locally; the full approx-tools suite was not run locally. benchmark results unchanged; flagship advisor not affected. owner_action: none."
+}

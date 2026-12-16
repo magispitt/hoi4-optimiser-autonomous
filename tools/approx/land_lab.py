@@ -48,6 +48,7 @@ from tools.approx import division_eval as de
 from tools.approx import division_matchup as dm
 from tools.approx import land_cas
 from tools.approx import land_modifiers as lm
+from tools.approx import research_feed as rf
 from tools.approx.clausewitz import PINNED_ZIP, open_pinned
 from tools.approx.tech_index import CLASSIFICATION, tagged
 
@@ -152,6 +153,8 @@ def validate_scenario(sc):
                 land_cas.check_block(s["cas"], f"sides.{side}.cas")
             except land_cas.CasError as exc:
                 raise LandLabError(str(exc)) from exc
+        if rf.KEY in s and (not isinstance(s[rf.KEY], str) or not s[rf.KEY]):
+            raise LandLabError(f"sides.{side}.{rf.KEY} must be a research_lab schedule file path or example name")
         for key, value in (("dlc", sc.get("dlc", [])), ("assume_technologies", s.get("assume_technologies", [])),
                            ("doctrine_sources", s.get("doctrine_sources", []))):
             if not isinstance(value, list) or not all(isinstance(v, str) for v in value):
@@ -595,6 +598,15 @@ def build_report(zf, scenario, base_dir=HERE, combat=None, land=None, zip_path=N
     sim, adapter, creport = combat or dm._combat()
     land = land or de._land()
     cache = cache or Cache()
+    if rf.uses_schedule(sc):  # L06c: one plain run per research completion estimate
+        from tools.approx import land_lab_batch as lb
+        from tools.approx.designer_bridge import DesignerBridgeError
+
+        def plain(variant):
+            return build_report(zf, variant, base_dir, (sim, adapter, creport), land, zip_path, cache, cas_scale)
+
+        return rf.run(zf, sc, base_dir, plain, lb.summarise, LandLabError,
+                      (dm.MatchupError, de.DivisionEvalError, DesignerBridgeError))
     date, start = sc["date"], sc.get("start", "1936.1.1")
     dlcs, context = tuple(sc.get("dlc", ())), sc.get("stat_context", "date")
     battle_in, engine_in = sc.get("battle", {}), sc.get("engine", {})
@@ -834,6 +846,11 @@ def air_superiority_lines(rep):
             + ["  " + " | ".join(r) for r in rows] + ["  - " + n for n in notes])
 
 
+RESEARCH_COLUMNS = (("hours", lambda r: f"{r['hours']:.1f}"),
+                    ("mine repl. IC", lambda r: f"{r['mine_replacement_ic']:.1f}"),
+                    ("enemy repl. IC", lambda r: f"{r['enemy_replacement_ic']:.1f}"))
+
+
 def render_text(rep):
     b = rep["battle"]["value"]
     L = [f"{rep['classification']} land_lab: {rep['name'] or 'scenario'} at {rep['date']} (not exactness evidence)",
@@ -865,6 +882,7 @@ def render_text(rep):
     L += ["  " + x for x in modifier_lines(rep)]
     L += cas_lines(rep)
     L += air_superiority_lines(rep)
+    L += ["  " + x for x in rf.lines(rep, RESEARCH_COLUMNS)]
     L += [f"  WARNING: {w}" for w in rep["warnings"]]
     L += [f"  [UNRESOLVED] {u['value']}" for u in rep["unresolved"]]
     return "\n".join(L)
@@ -931,6 +949,8 @@ def render_markdown(rep):
               f"Share: {shares}. The other sections ignore air superiority.", "",
               "| " + " | ".join(AS_HEAD) + " |", "|" + "---|" * len(AS_HEAD)]
         L += ["| " + " | ".join(r) + " |" for r in rows] + [""] + ["- " + n for n in notes]
+    if rf.KEY in rep:
+        L += ["", "## Research schedule", ""] + ["- " + x for x in rf.lines(rep, RESEARCH_COLUMNS)]
     L += detail + ["", "## Not modelled", ""] + [f"- {u['value']}" for u in rep["unresolved"]]
     L += [f"- WARNING: {w}" for w in rep["warnings"]]
     return "\n".join(L)

@@ -1,0 +1,57 @@
+{
+ "schema": "air_lab_scenario/1",
+ "name": "An ENG fighter wing meets the GER 1936 airframe from the infantry-first research order in 1939",
+ "description": "L06c: side enemy takes basic_small_airframe from the research_lab schedule ger_equipment_infantry_first; gun and engine technologies are typed assumptions. Sizes are illustrative.",
+ "date": "1939.1.1",
+ "mission": "air_superiority",
+ "sides": {
+  "mine": {
+   "tag": "ENG",
+   "assume_technologies": [
+    "basic_small_airframe",
+    "aa_lmg",
+    "engines_1"
+   ],
+   "wings": [
+    {
+     "name": "same design",
+     "design": {
+      "airframe_id": "small_plane_airframe_1",
+      "modules": {
+       "fixed_main_weapon_slot": "light_mg_4x",
+       "fixed_auxiliary_weapon_slot_1": "light_mg_2x"
+      }
+     },
+     "planes": 200
+    }
+   ]
+  },
+  "enemy": {
+   "tag": "GER",
+   "research_schedule": "ger_equipment_infantry_first",
+   "assume_technologies": [
+    "aa_lmg",
+    "engines_1"
+   ],
+   "wings": [
+    {
+     "name": "new airframe fighter",
+     "design": {
+      "airframe_id": "small_plane_airframe_1",
+      "modules": {
+       "fixed_main_weapon_slot": "light_mg_4x",
+       "fixed_auxiliary_weapon_slot_1": "light_mg_2x"
+      }
+     },
+     "planes": 200
+    }
+   ]
+  }
+ },
+ "sizing": {
+  "mode": "explicit"
+ },
+ "engine": {
+  "type": "combat"
+ }
+}

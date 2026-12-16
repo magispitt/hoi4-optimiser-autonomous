@@ -77,7 +77,7 @@ TRACK_EVIDENCE = {
     ("V01", "model_validation"): ["none: no real observation exists"],
     ("V02", "version_detection"): ["tools/gamedata/import_hoi4.py and test_import_hoi4.py on a synthetic install (V02a); real install not executed"],
     ("V02", "data_migration"): ["none: only the version registry and mismatch guards exist (V02b)"],
-    ("V02", "validation_impact_analysis"): ["none"],
+    ("V02", "validation_impact_analysis"): ["tools/gamedata/diff_versions.py and test_diff_versions.py on a synthetic modified copy only; sample in docs/gamedata/samples (V02c)"],
 }
 
 

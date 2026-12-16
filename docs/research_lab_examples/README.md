@@ -60,3 +60,21 @@ certain than their day precision, and compare orders rather than trusting a sing
 - The time measure of the ahead-of-time penalty is not stated in source, so both bounds are reported.
 - `allow` conditions of technologies are not evaluated, and DLC gating of the airframe tree is not checked here.
 - No research outcome has an independent reference.
+
+## What a research order buys in combat (L06c)
+
+A `land_lab` or `air_lab` side may name `research_schedule` (a schedule file or one of the examples above) instead
+of typing `assume_technologies`. The lab runs once per completion estimate (early / central / late) and once without
+the schedule; the report body is the central estimate.
+
+```
+python3 -m tools.approx.land_lab ger_research_order_1937
+python3 -m tools.approx.air_lab ger_research_order_1939_fighters
+```
+
+- Land example (1937.9.1): `infantry_weapons2` is complete at the early and central estimates and not at the late one;
+  the outcome class stays `time_limit` in every row, so the order does not change the result of this battle.
+- Air example (1939.1.1): the typed airframe design can be fielded at the early and central estimates and is
+  `NOT_FIELDABLE` at the late one and without the schedule.
+- Both scheduled sides take the same estimate in a row. The schedule's `tag` must match the side and its
+  `history_date` the scenario `start`. `combined_arms_lab`, `division_roles` and experiment specs refuse the key.
