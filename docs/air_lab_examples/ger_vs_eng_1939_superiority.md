@@ -11,9 +11,9 @@ Setup: mission air_superiority, sizing explicit, one expected-value combat.
 
 ## Engagements (mine / enemy; ratios from your side)
 
-| mine | enemy | planes | losses per combat | kill/loss | IC exchange |
-|---|---|---|---|---|---|
-| GER fighter | ENG fighter | 300 / 150 | 0.667 / 1.333 | 2.000 | 2.000 |
+| mine | enemy | planes | IC ratio | losses per combat | kill/loss | IC exchange |
+|---|---|---|---|---|---|---|
+| GER fighter | ENG fighter | 300 / 150 | 2.000 | 0.667 / 1.333 | 2.000 | 2.000 |
 
 ## Outcome per side
 

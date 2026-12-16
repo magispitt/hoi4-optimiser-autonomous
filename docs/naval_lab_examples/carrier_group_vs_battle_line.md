@@ -2,7 +2,7 @@
 
 PLANNING_APPROXIMATION: not exactness evidence.
 
-Setup: 24 h, explicit ship counts; IC fielded 22680 vs 38250.
+Setup: 24 h, explicit ship counts; IC fielded 22680 vs 38250 (ratio 0.593).
 
 ## Fleets
 

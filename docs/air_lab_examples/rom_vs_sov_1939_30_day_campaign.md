@@ -11,9 +11,9 @@ Setup: mission interception, sizing explicit, campaign of 30 days, 2 combats/day
 
 ## Engagements (mine / enemy; ratios from your side)
 
-| mine | enemy | planes | remaining | IC lost | kill/loss | IC exchange |
-|---|---|---|---|---|---|---|
-| ROM fighter | SOV fighter | 200 / 400 | 155.4 / 533.1 | 2239.3 / 1097.7 | 0.448 | 0.490 |
+| mine | enemy | planes | IC ratio | remaining | IC lost | kill/loss | IC exchange |
+|---|---|---|---|---|---|---|---|
+| ROM fighter | SOV fighter | 200 / 400 | 0.457 | 155.4 / 533.1 | 2239.3 / 1097.7 | 0.448 | 0.490 |
 
 ## Outcome per side
 

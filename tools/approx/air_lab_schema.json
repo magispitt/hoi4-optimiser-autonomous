@@ -48,7 +48,8 @@
   "mode": {"unit": "explicit|equal_planes|equal_ic", "default": "explicit", "provenance": "APPROXIMATED"},
   "planes": {"unit": "integer 1..100000", "provenance": "APPROXIMATED", "description": "equal_planes: planes per side"},
   "budget": {"unit": "IC per side", "provenance": "APPROXIMATED", "description": "equal_ic: give budget or reference_side"},
-  "reference_side": {"unit": "mine|enemy", "provenance": "APPROXIMATED", "description": "equal_ic: budget = planes x IC of that side's only wing (the wing then gives planes)"}
+  "reference_side": {"unit": "mine|enemy", "provenance": "APPROXIMATED", "description": "equal_ic: budget = planes x IC of that side's only wing (the wing then gives planes)"},
+  "max_budget_gap": {"unit": "0 <= x < 1", "default": 0.1, "provenance": "APPROXIMATED", "description": "equal_ic: largest accepted |mine/enemy IC - 1|; a larger whole budget multiple is tried first, else comparisons exclude the pairing"}
  },
  "engine": {
   "type": {"unit": "combat|campaign", "default": "combat", "provenance": "APPROXIMATED"},

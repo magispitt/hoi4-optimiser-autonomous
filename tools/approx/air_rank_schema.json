@@ -14,6 +14,7 @@
   "assume_technologies": {"unit": "list of technology ids", "default": [], "provenance": "APPROXIMATED"},
   "enemy": {"required": true, "unit": "object"},
   "budget_ic": {"unit": "IC per side per engagement", "default": 35000, "provenance": "APPROXIMATED"},
+  "max_budget_gap": {"unit": "0 <= x < 1", "default": 0.1, "provenance": "APPROXIMATED", "description": "pairings whose mine/enemy IC ratio stays outside 1 +/- this are excluded from the ranking"},
   "horizon_days": {"unit": "integer 1..180", "default": 30, "provenance": "APPROXIMATED"},
   "combats_per_day": {"unit": "integer 1..8", "default": 3, "provenance": "APPROXIMATED"},
   "candidates": {"unit": "integer 1..2000", "default": 100, "provenance": "APPROXIMATED", "description": "designs fought in campaigns; the rest of the Pareto set is screened out by one equal-IC combat each"},

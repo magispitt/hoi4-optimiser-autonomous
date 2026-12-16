@@ -2,7 +2,7 @@
 
 PLANNING_APPROXIMATION: not exactness evidence.
 
-Setup: 72 h, equal IC (budget 30000); IC fielded 29396.2 vs 27894.4.
+Setup: 72 h, equal IC (budget 30000); IC fielded 29396.2 vs 27894.4 (ratio 1.054).
 
 ## Fleets
 

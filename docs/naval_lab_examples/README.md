@@ -19,6 +19,12 @@ PLANNING_APPROXIMATION, not exactness evidence. Each report is the unedited outp
 `screened_vs_unscreened_battle_line` is the base of questions 1 and 2 (question 4 uses it too) and
 `carrier_group_vs_battle_line` is the base of question 5.
 
+## Equal budget
+
+"IC ratio" is mine / enemy IC actually fielded. With `equal_ic` sizing, whole ships that miss 1 +/- 0.10
+(`sizing.max_budget_gap`) are retried at the smallest whole budget multiple that fits, else the matchup is marked and
+left out of sensitivity leaders. Explicit or equal-planes rows show the ratio and are not equal-budget comparisons.
+
 ## Assumptions
 
 - Technologies and module fits are typed into each file. They are not the best designs and not what any AI builds.

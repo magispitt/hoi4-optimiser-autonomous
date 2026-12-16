@@ -23,6 +23,7 @@ from pathlib import Path
 
 from tools.approx import land_lab_batch as llb
 from tools.approx import naval_lab as nl
+from tools.approx import budget_guard as bg
 from tools.approx import naval_matchup as nm
 from tools.approx.clausewitz import open_pinned
 from tools.approx.designer_bridge import DesignerBridgeError
@@ -39,7 +40,7 @@ MAX_ROWS = 200
 METRICS = {"ic_exchange": True, "mine_ic_damage": False, "enemy_ic_damage": True, "mine_hp_lost_fraction": False,
            "enemy_hp_lost_fraction": True, "mine_ships_lost_equivalent": False, "enemy_ships_lost_equivalent": True}
 DEFAULT_METRIC = "ic_exchange"
-TABLE = (("mine_ic_fielded", "IC"), ("enemy_ic_fielded", "enemy IC"), ("mine_hp_lost_fraction", "HP lost"),
+TABLE = (("mine_ic_fielded", "IC"), ("enemy_ic_fielded", "enemy IC"), ("budget_ratio", "IC ratio"), ("mine_hp_lost_fraction", "HP lost"),
          ("enemy_hp_lost_fraction", "enemy HP lost"), ("mine_ships_lost_equivalent", "ship eq. lost"),
          ("enemy_ships_lost_equivalent", "enemy ship eq. lost"), ("mine_ic_damage", "IC damage"),
          ("enemy_ic_damage", "enemy IC damage"), ("ic_exchange", "IC exchange"), ("more_hp_at_end", "more HP"),
@@ -158,6 +159,8 @@ def _row(run, zf):
         return {**row, "status": "FAILED_CLOSED", "error": str(exc)}, []
     o = rep["outcomes"]["value"]
     last = rep["timeline"]["value"][-1]
+    row.update(budget_cap=nl.CAP_REASON,
+               **{k: rep[k] for k in ("scale", "budget_ratio", "within_budget_tolerance", "max_budget_gap")})
     row.update(status="OK", ic_exchange=rep["summary"]["value"]["ic_exchange"], more_hp_at_end=o["more_hp_at_end"],
                mine_screen_efficiency=last["a_screen_efficiency"], mine_positioning=last["a_positioning"])
     for side in nl.SIDES:
@@ -217,7 +220,7 @@ def build_batch_report(batch, batch_dir=EXAMPLES_DIR, zip_path=None, zf=None):
 
 def _table(rep):
     header = ["scenario"] + [title for _, title in TABLE]
-    body = [[r["label"]] + [llb._cell(r[k]) for k, _ in TABLE] if r["status"] == "OK"
+    body = [[r["label"]] + [bg.cell(r) if k == "budget_ratio" else llb._cell(r[k]) for k, _ in TABLE] if r["status"] == "OK"
             else [r["label"], f"FAILED: {r['error']}"] + [""] * (len(header) - 2) for r in rep["rows"]]
     return header, body
 

@@ -25,6 +25,7 @@ from pathlib import Path
 
 from tools.approx import air_lab as al
 from tools.approx import air_matchup as am
+from tools.approx import budget_guard as bg
 from tools.approx import air_naval_combat as anc
 from tools.approx.clausewitz import open_pinned
 from tools.approx.tech_index import CLASSIFICATION, tagged
@@ -80,6 +81,8 @@ def validate_request(req):
         al._names(obj.get("assume_technologies", []), f"{who}assume_technologies")
     al._names(r["dlc"], "dlc")
     al._number(r["budget_ic"], "budget_ic", 1.0, 1e9)
+    if not bg.valid_gap(r["max_budget_gap"]):
+        raise AirRankError("max_budget_gap must be a number from 0 to below 1")
     for key, high in (("horizon_days", 180), ("combats_per_day", 8), ("candidates", 2000), ("top", 20),
                       ("limit", al.MAX_LIMIT)):
         al._int(r[key], key, 1, high)
@@ -154,6 +157,7 @@ def reproduction_scenario(req, spec, enemies, design_id):
     """The ``air_lab`` scenario whose engagements are the campaigns behind one recommendation."""
     def side(tag, assume, wings):
         return {"tag": tag, "assume_technologies": list(assume), "wings": wings}
+    gap = req.get("max_budget_gap", bg.DEFAULT_MAX_BUDGET_GAP)
     return {
         "schema": al.SCENARIO_SCHEMA,
         "name": f"{req['tag']} {design_id} vs {req['enemy']['tag']} design set, {req['date']}",
@@ -163,7 +167,8 @@ def reproduction_scenario(req, spec, enemies, design_id):
                          [{"name": "candidate", "design": spec}]),
             "enemy": side(req["enemy"]["tag"], req["enemy"].get("assume_technologies", []),
                           [{"name": f"enemy design {i}", "design": e[1]} for i, e in enumerate(enemies, 1)])},
-        "sizing": {"mode": "equal_ic", "budget": req["budget_ic"]},
+        "sizing": {"mode": "equal_ic", "budget": req["budget_ic"],
+                   **({} if gap == bg.DEFAULT_MAX_BUDGET_GAP else {"max_budget_gap": gap})},
         "engine": {"type": "campaign", "horizon_days": req["horizon_days"],
                    "combats_per_day": req["combats_per_day"]},
     }
@@ -172,7 +177,8 @@ def reproduction_scenario(req, spec, enemies, design_id):
 def build_report(zf, request):
     req = validate_request(request)
     mission, budget = req["mission"], float(req["budget_ic"])
-    sizing = {"mode": "equal_ic", "budget": budget}
+    gap = req["max_budget_gap"]
+    sizing = {"mode": "equal_ic", "budget": budget, "max_budget_gap": gap}
     engine = {"type": "campaign", "horizon_days": req["horizon_days"], "combats_per_day": req["combats_per_day"]}
     sim, sreport = am._sim()
     try:
@@ -186,7 +192,7 @@ def build_report(zf, request):
         opponents = [sim.AircraftStats(**{**{f: getattr(a, f) for f in a.__dataclass_fields__},
                                           "design_id": f"enemy{i}:{a.design_id}"})
                      for i, a in enumerate(opponents, 1)]
-        items, screened = [], []
+        items, screened, unranked = [], [], []
         for row in mine["designs"]:
             try:
                 wing = _wing(sim, row, mission, "mine")
@@ -197,8 +203,22 @@ def build_report(zf, request):
             items.append({"row": row, "wing": wing, "ic": wing["aircraft"].ic_cost, "id": row["design_id"]})
         for x in items:
             matrix, _ = sim.build_equal_ic_matrix([x["wing"]["aircraft"], *opponents], budget_per_side=budget)
-            stats = aggregate([matrix[(x["wing"]["aircraft"].design_id, o.design_id)] for o in opponents])
-            x["screen"] = stats
+            values, ratios = [], []
+            for o in opponents:
+                a, ic_a, ic_b = x["wing"]["aircraft"], x["wing"]["aircraft"].ic_cost, o.ic_cost
+                k = al.equal_ic_scale(ic_a, ic_b, budget, gap)
+                q = bg.ratio(math.floor(k * budget / ic_a + 1e-9) * ic_a, math.floor(k * budget / ic_b + 1e-9) * ic_b)
+                ratios.append(q)
+                if not bg.within(q, gap):
+                    continue
+                m = matrix if k == 1 else sim.build_equal_ic_matrix([a, o], budget_per_side=k * budget)[0]
+                values.append(m[(a.design_id, o.design_id)])
+            x["screen"] = aggregate(values)
+            if not any(bg.within(q, gap) for q in ratios):
+                unranked.append({"design_id": x["id"], "design": _spec(x["row"]["design"]), "reason":
+                                 "UNRANKED: every matchup is excluded; "
+                                 + "; ".join(f"vs enemy design {i}: {bg.reason(q, gap, al.CAP_REASON)}"
+                                             for i, q in enumerate(ratios, 1))})
         order = sorted((x for x in items if x["screen"]), key=lambda x: (
             -x["screen"]["geometric_mean_ic_exchange"], -x["screen"]["worst_matchup"], x["ic"], x["id"]))
         for rank, x in enumerate(order, 1):
@@ -211,14 +231,20 @@ def build_report(zf, request):
             picked.setdefault(x["id"], x)
         for x in picked.values():
             vals = [al.engage(sim, x["wing"], e[0], sizing, engine) for e in enemies]
-            ratios = [v["outcomes"]["mine"]["ic_exchange_ratio"] for v in vals]
+            fair = [v for v in vals if v["within_budget_tolerance"]]
+            ratios = [v["outcomes"]["mine"]["ic_exchange_ratio"] for v in fair]
             stats = aggregate(ratios)
             x["unbounded"] = sum(v["outcomes"]["mine"]["ic_lost"] == 0 and v["outcomes"]["enemy"]["ic_lost"] > 0
-                                 for v in vals)
-            x["pairings"] = [{"enemy_design": i, "planes": v["planes"], "ic_exchange_ratio": q,
+                                 for v in fair)
+            x["excluded"] = len(vals) - len(fair)
+            x["pairings"] = [{"enemy_design": i, "planes": v["planes"], "scale": v["scale"],
+                              **{k: v[k] for k in ("budget_ratio", "within_budget_tolerance", "max_budget_gap")},
+                              **({} if v["within_budget_tolerance"] else
+                                 {"excluded_reason": bg.reason(v["budget_ratio"], gap, al.CAP_REASON)}),
+                              "ic_exchange_ratio": v["outcomes"]["mine"]["ic_exchange_ratio"],
                               "ic_lost": v["outcomes"]["mine"]["ic_lost"],
                               "enemy_ic_lost": v["outcomes"]["enemy"]["ic_lost"]}
-                             for i, (v, q) in enumerate(zip(vals, ratios), 1)]
+                             for i, v in enumerate(vals, 1)]
             if stats:
                 screened.append({**x, "campaign": stats})
     except sim.AirCombatError as exc:
@@ -234,6 +260,7 @@ def build_report(zf, request):
         spec = _spec(x["row"]["design"])
         return {"rank": rank, "design_id": x["id"], "design": spec, "build_cost_ic": x["ic"],
                 **x["campaign"], "screen_rank": x.get("screen_rank"), "unbounded_pairings": x["unbounded"],
+                "excluded_pairings": x["excluded"],
                 "pairings": x["pairings"],
                 "air_lab_scenario": reproduction_scenario(req, spec, enemies, x["id"])}
 
@@ -258,7 +285,12 @@ def build_report(zf, request):
     if any(r["unbounded_pairings"] for r in ranked[:req["top"]]):
         unresolved.append(tagged("a recommendation lost no IC in some pairing: that pairing has no finite exchange "
                                  "and is left out of its mean", "UNRESOLVED"))
+    if any(r["excluded_pairings"] for r in ranked[:req["top"]]):
+        unresolved.append(tagged("a recommendation has pairings outside the budget tolerance: its mean covers only "
+                                 "the other pairings and is not like for like with designs that kept all of them",
+                                 "APPROXIMATED"))
     return {
+        "label": bg.NOT_VALIDATED, "unranked": unranked,
         "schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
         "name": req.get("name"), "tag": req["tag"], "enemy": req["enemy"]["tag"], "date": req["date"],
         "mission": tagged(mission, "APPROXIMATED", "user choice"),
@@ -282,7 +314,7 @@ def build_report(zf, request):
 def _head(rep):
     b, r = rep["bounds"]["value"], rep["request"]["value"]
     return [f"{rep['classification']} {rep['tag']} vs {rep['enemy']} {rep['mission']['value']} at {rep['date']} "
-            f"(not exactness evidence; schema {rep['schema']})",
+            f"(not exactness evidence; {bg.NOT_VALIDATED}; schema {rep['schema']})",
             f"equal IC {r['budget_ic']:g}, {r['horizon_days']} days, {r['combats_per_day']} combats/day; "
             f"{len(rep['enemy_design_set']['value'])} enemy designs",
             f"Pareto designs {b['pareto_size']}; screened {b['screened']}; campaign-fought {b['campaign_fought']} "
@@ -300,7 +332,10 @@ def _lines(rep):
     for r in rep["recommendations"]:
         yield (f"{r['rank']}. exchange {r['geometric_mean_ic_exchange']:.3f} (worst {r['worst_matchup']:.3f}, "
                f"wins {r['win_rate']:.0%}), IC {r['build_cost_ic']:g}: {_design_text(r['design'])}"
+               + "; IC ratio " + " ".join(bg.cell(p) for p in r["pairings"])
                + (f" (+{len(r['equivalent_designs'])} with identical combat stats)" if r["equivalent_designs"] else ""))
+    for u in rep["unranked"]:
+        yield f"{_design_text(u['design'])}: {u['reason']}"
     n = rep["naive_top_air_attack"]
     if n:
         yield (f"single-stat top air_attack design ranks {n['rank']}: exchange "
@@ -349,12 +384,15 @@ def load_request(arg):
         raise AirRankError(f"request {arg!r} is not valid JSON: {exc}") from exc
 
 
-def run_cli(request, fmt, directory=None, zip_path=None):
+def run_cli(request, fmt, directory=None, zip_path=None, max_budget_gap=None):
     """Run one request and print it; returns the exit code. Fail-closed errors exit 2."""
     from tools.approx.designer_bridge import DesignerBridgeError
     from tools.approx.tech_at_date import TechAtDateError
     try:
-        req = validate_request(request() if callable(request) else request)
+        req = request() if callable(request) else request
+        if max_budget_gap is not None and isinstance(req, dict):
+            req = {**req, "max_budget_gap": max_budget_gap}
+        req = validate_request(req)
         with open_pinned(zip_path) as zf:
             rep = build_report(zf, req)
     except (am.AirMatchupError, DesignerBridgeError, TechAtDateError) as exc:
@@ -373,6 +411,7 @@ def main(argv=None):
     ap.add_argument("--format", choices=("json", "text", "markdown"), default="text")
     ap.add_argument("--emit-scenarios", default=None, help="write each recommendation's air_lab scenario here")
     ap.add_argument("--list-examples", action="store_true")
+    ap.add_argument("--max-budget-gap", type=float, default=None)
     ap.add_argument("--zip", default=None)
     a = ap.parse_args(argv)
     if a.list_examples:
@@ -382,7 +421,7 @@ def main(argv=None):
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED",
                           "error": "give a request file or example name"}))
         return 2
-    return run_cli(lambda: load_request(a.request), a.format, a.emit_scenarios, a.zip)
+    return run_cli(lambda: load_request(a.request), a.format, a.emit_scenarios, a.zip, a.max_budget_gap)
 
 
 if __name__ == "__main__":

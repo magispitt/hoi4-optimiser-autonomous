@@ -124,6 +124,12 @@
   "reference_side": {
    "unit": "side",
    "provenance": "APPROXIMATED"
+  },
+  "max_budget_gap": {
+   "unit": "0 <= x < 1",
+   "default": 0.1,
+   "provenance": "APPROXIMATED",
+   "description": "equal_ic: largest accepted |mine/enemy IC - 1|; a larger whole budget multiple is tried first, else comparisons exclude the pairing"
   }
  },
  "battle": {

@@ -29,6 +29,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from tools.approx import air_matchup as am
+from tools.approx import budget_guard as bg
 from tools.approx.clausewitz import open_pinned
 from tools.approx.tech_index import CLASSIFICATION, tagged
 
@@ -184,10 +185,12 @@ def validate_scenario(sc):
     _int(engine.get("horizon_days", 30), "engine.horizon_days", 1, 180)
     _int(engine.get("combats_per_day", 3), "engine.combats_per_day", 0, 8)
 
-    allowed = {"explicit": (), "equal_planes": ("planes",), "equal_ic": ("budget", "reference_side")}[mode]
+    allowed = {"explicit": (), "equal_planes": ("planes",), "equal_ic": ("budget", "reference_side", "max_budget_gap")}[mode]
     extra = [k for k in sizing if k != "mode" and k not in allowed]
     if extra:
         raise AirLabError(f"sizing.mode {mode!r} takes no {extra}")
+    if not bg.valid_gap(sizing.get("max_budget_gap", bg.DEFAULT_MAX_BUDGET_GAP)):
+        raise AirLabError("sizing.max_budget_gap must be a number from 0 to below 1")
     ref = None
     if mode == "equal_planes":
         if "planes" not in sizing:
@@ -344,17 +347,33 @@ def _wings(sim, zf, sc, side, mission):
     return out
 
 
+CAP_REASON = f"no budget multiple up to {bg.MAX_SCALE} within {MAX_PLANES} planes brings it inside"
+
+
+def equal_ic_scale(a_ic, b_ic, budget, gap):
+    """Budget multiple used for an equal-IC pairing (1 unless whole planes leave it unfair at 1)."""
+    def trial(k):
+        n, m = int(math.floor(k * budget / a_ic + 1e-9)), int(math.floor(k * budget / b_ic + 1e-9))
+        if min(n, m) < 1 and k == 1:
+            return None
+        return None if max(n, m) > MAX_PLANES else bg.ratio(n * a_ic, m * b_ic)
+    return bg.smallest_scale(trial, gap)
+
+
 def engage(sim, a, b, sizing, engine):
     """One wing against one wing: a call of the certified simulator, chosen by sizing mode and engine."""
     mode = sizing.get("mode", "explicit")
     pair = dict(mission_efficiency_a=a["mission_efficiency"], mission_efficiency_b=b["mission_efficiency"],
                 detection_a=a["enemy_detection"], detection_b=b["enemy_detection"],
                 modifiers_a=a["modifiers"], modifiers_b=b["modifiers"])
-    budget, combat = None, None
+    budget, combat, scale = None, None, 1
+    gap = sizing.get("max_budget_gap", bg.DEFAULT_MAX_BUDGET_GAP)
     if mode == "equal_ic":
         ref = sizing.get("reference_side")
         w = {"mine": a, "enemy": b}.get(ref)
         budget = float(sizing["budget"]) if ref is None else w["planes"] * w["aircraft"].ic_cost
+        scale = equal_ic_scale(a["aircraft"].ic_cost, b["aircraft"].ic_cost, budget, gap)
+        budget *= scale
         res = sim.compare_equal_ic(a["aircraft"], b["aircraft"], budget_per_side=budget, **pair)
         planes, combat = (res.side_a_planes, res.side_b_planes), res.combat
         if min(planes) < 1:
@@ -387,7 +406,8 @@ def engage(sim, a, b, sizing, engine):
         days = _trajectory(result.pop("days"))
     costs = (a["aircraft"].ic_cost, b["aircraft"].ic_cost)
     return {"planes": {"mine": planes[0], "enemy": planes[1]}, "equal_ic_budget": budget,
-            "ic_fielded": {"mine": planes[0] * costs[0], "enemy": planes[1] * costs[1]},
+            "ic_fielded": {"mine": planes[0] * costs[0], "enemy": planes[1] * costs[1]}, "scale": scale,
+            **bg.fields(planes[0] * costs[0], planes[1] * costs[1], gap, mode == "equal_ic"),
             "result": result, "outcomes": _outcomes(result, planes, costs, campaign), "trajectory": days}
 
 
@@ -452,7 +472,7 @@ def _rows(rep):
     campaign = rep["setup"]["value"]["engine"]["type"] == "campaign"
     for f in rep["engagements"]["value"]:
         r, p = f["result"], f["planes"]
-        head = [f["mine_wing"], f["enemy_wing"], f"{p['mine']} / {p['enemy']}"]
+        head = [f["mine_wing"], f["enemy_wing"], f"{p['mine']} / {p['enemy']}", bg.cell(f)]
         if campaign:
             yield head + [f"{r['a_remaining']:.1f} / {r['b_remaining']:.1f}",
                           f"{r['a_ic_lost']:.1f} / {r['b_ic_lost']:.1f}", _fmt(r["a_kill_loss_ratio"]),
@@ -464,8 +484,8 @@ def _rows(rep):
 
 def _columns(rep):
     if rep["setup"]["value"]["engine"]["type"] == "campaign":
-        return ["mine", "enemy", "planes", "remaining", "IC lost", "kill/loss", "IC exchange"]
-    return ["mine", "enemy", "planes", "losses per combat", "kill/loss", "IC exchange"]
+        return ["mine", "enemy", "planes", "IC ratio", "remaining", "IC lost", "kill/loss", "IC exchange"]
+    return ["mine", "enemy", "planes", "IC ratio", "losses per combat", "kill/loss", "IC exchange"]
 
 
 def _wing_lines(rep):

@@ -1,0 +1,68 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-16T04:05:27Z",
+ "run_finished_at": "2026-12-16T04:19:27Z",
+ "starting_commit": "c9290327c2f006f312623175f458cba718148a8a",
+ "precommit_head": "c9290327c2f006f312623175f458cba718148a8a",
+ "topic": "R016b: equal-budget guard for the air, naval and combined-arms comparisons",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "docs/air_lab_examples/README.md",
+  "docs/air_lab_examples/ger_heavy_or_light_1939.md",
+  "docs/air_lab_examples/ger_vs_eng_1939_by_detection.md",
+  "docs/air_lab_examples/ger_vs_eng_1939_by_mission_efficiency.md",
+  "docs/air_lab_examples/ger_vs_eng_1939_gun_choice.md",
+  "docs/air_lab_examples/ger_vs_eng_1939_superiority.md",
+  "docs/air_lab_examples/rom_vs_sov_1939_30_day_campaign.md",
+  "docs/naval_lab_examples/README.md",
+  "docs/naval_lab_examples/carrier_group_vs_battle_line.md",
+  "docs/naval_lab_examples/destroyers_vs_light_cruisers_equal_ic.md",
+  "docs/naval_lab_examples/eng_battle_line_mix_equal_ic.md",
+  "docs/naval_lab_examples/eng_carriers_screens_and_air.md",
+  "docs/naval_lab_examples/eng_dd_vs_cl_night_and_weather.md",
+  "docs/naval_lab_examples/eng_screen_count_by_weather.md",
+  "docs/naval_lab_examples/eng_screen_saturation.md",
+  "docs/naval_lab_examples/screened_vs_unscreened_battle_line.md",
+  "tools/approx/air_lab.py",
+  "tools/approx/air_lab_batch.py",
+  "tools/approx/air_lab_schema.json",
+  "tools/approx/air_rank.py",
+  "tools/approx/air_rank_schema.json",
+  "tools/approx/budget_guard.py",
+  "tools/approx/combined_arms_lab.py",
+  "tools/approx/land_lab_batch.py",
+  "tools/approx/naval_lab.py",
+  "tools/approx/naval_lab_batch.py",
+  "tools/approx/naval_lab_schema.json",
+  "tools/approx/tests/test_budget_guard_air_naval.py",
+  "runs/20261216T041900Z_R016b_air_naval_budget_guard.json"
+ ],
+ "tests": [
+  {
+   "name": "test_budget_guard*, test_air_lab*, test_naval_lab*, test_air_rank, test_combined_arms_lab",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "first run 117 passed, 2 failed in the new test file (bad sensitivity input in the test); after correcting the test, the new file passed 6/6"
+  },
+  {
+   "name": "test_project_readiness*, test_land_lab_batch*, tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "28 passed; CONTROL_PLANE_OK"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "c9290327c2f006f312623175f458cba718148a8a",
+  "status": "PASS",
+  "details": "HOI4 repository validation success; approximation tools path-filtered for that commit (the c929032 example repair is confirmed only by this commit's run)."
+ },
+ "evidence_used": [
+  "reports regenerated from the committed air and naval scenario and batch files"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Verify exact-SHA approx-tools CI of this commit (repair if it fails), then L04b.",
+ "notes": "user_can_now: see the actual mine/enemy IC ratio on every air_lab, naval_lab, batch and air_rank matchup; equal_ic pairings outside 1 +/- 0.10 (sizing.max_budget_gap; air_rank request key or --max-budget-gap) are retried at the smallest whole budget multiple and otherwise excluded from sensitivity leaders and air_rank means, with ratio and reason; air_rank lists designs with no fair pairing as UNRANKED; combined_arms_lab shows spend/budget and leaves unequal options out of deltas. example_command: python -m tools.approx.combined_arms_lab ger_fra_1940_1500ic. evidence: in regenerated examples no table number changed, only the ratio column/text; all equal_ic example rows are within tolerance; in the 1500 IC comparison the defender anti-air spends 320 of 1500 (0.213), so both anti-air rows are now excluded from deltas_vs_baseline (they stay in the table). limitations: explicit and equal_planes matchups show the ratio and are not judged; scaling makes a larger engagement; an air_rank mean may cover only some enemy designs (excluded_pairings and an unresolved note say so) and is then not like for like; combined_arms options are not rescaled, and its anti-air effect is still visible only by comparing table rows. effects_on_dependents: air/naval batch rows and CSV gain budget_ratio; air_rank and combined_arms reports gain label and excluded lists; L04b builds on combined-arms/land_lab and is unaffected in mechanics. known_failures: none known locally; full approximation suite left to CI. owner_action: none. amendment: none."
+}

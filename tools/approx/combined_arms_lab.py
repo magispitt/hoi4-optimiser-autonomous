@@ -31,6 +31,7 @@ import math
 import sys
 from pathlib import Path
 
+from tools.approx import budget_guard as bg
 from tools.approx import division_eval as de
 from tools.approx import division_matchup as dm
 from tools.approx import land_cas
@@ -45,7 +46,7 @@ SCHEMA = "combined_arms_lab/1"
 COMPARISON_SCHEMA = "combined_arms_comparison/1"
 HERE = Path(__file__).resolve().parent
 EXAMPLES_DIR = HERE / "combined_arms_comparisons"
-KEYS = ("schema", "name", "description", "base", "budget_ic", "extra_division_group", "wing", "hit_models")
+KEYS = ("schema", "name", "description", "base", "budget_ic", "extra_division_group", "wing", "hit_models", "max_budget_gap")
 WING_KEYS = ("design", "night_fraction", "mission_efficiency")
 AA_SUPPORT = "anti_air"
 ERRORS = (ll.LandLabError, land_cas.CasError, dm.MatchupError, de.DivisionEvalError, DesignerBridgeError,
@@ -90,6 +91,8 @@ def validate(spec):
     budget = spec.get("budget_ic")
     if isinstance(budget, bool) or not isinstance(budget, (int, float)) or budget <= 0:
         raise ll.LandLabError("budget_ic must be a number > 0")
+    if not bg.valid_gap(spec.get("max_budget_gap", bg.DEFAULT_MAX_BUDGET_GAP)):
+        raise ll.LandLabError("max_budget_gap must be a number from 0 to below 1")
     group = spec.get("extra_division_group", 0)
     if not isinstance(group, int) or isinstance(group, bool) or group < 0:
         raise ll.LandLabError("extra_division_group must be a non-negative integer")
@@ -226,6 +229,22 @@ def build_report(zf, spec, base_dir=EXAMPLES_DIR, zip_path=None):
         else:
             rows.append({"option": "cas_wing", "hit_model": hit, "label": "unaffordable: budget below one plane",
                          "status": "UNAFFORDABLE", "spent_ic": 0.0})
+    gap = spec.get("max_budget_gap", bg.DEFAULT_MAX_BUDGET_GAP)
+    excluded = []
+    for r in rows[1:]:
+        if r.get("status") == "UNAFFORDABLE":
+            continue
+        mine_spent = planes * plane_ic if r["option"] != "extra_divisions" else r["spent_ic"]
+        r["spend_budget_ratio"] = bg.ratio(mine_spent, budget)
+        ratios = [("attacker", r["spend_budget_ratio"])]
+        if r["option"] == "cas_wing_vs_defender_aa":
+            r["defender_spend_budget_ratio"] = bg.ratio(aa_divisions * aa_delta, budget)
+            ratios.append(("defender anti-air", r["defender_spend_budget_ratio"]))
+        outside = [(who, q) for who, q in ratios if not bg.within(q, gap)]
+        r["within_budget_tolerance"] = not outside
+        if outside:
+            excluded.append({"option": r["option"], "hit_model": r["hit_model"], "reason": "; ".join(
+                f"{who} spend / budget {q:.3f} is outside 1 +/- {gap:.2f}" for who, q in outside)})
     deltas = _deltas(rows)
     return {
         "schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False, "name": spec.get("name"),
@@ -238,7 +257,8 @@ def build_report(zf, spec, base_dir=EXAMPLES_DIR, zip_path=None):
             "defender_divisions": qty, "engine_note": engine_note},
             "SOURCE_DERIVED", "unit IC from the certified Land Designer and the certified air designer; counts are "
                               "floor(budget / unit IC)"),
-        "rows": rows, "deltas_vs_baseline": deltas,
+        "label": bg.NOT_VALIDATED, "max_budget_gap": gap,
+        "rows": rows, "deltas_vs_baseline": deltas, "excluded_from_comparison": excluded,
         "unresolved": [tagged(u, "UNRESOLVED") for u in UNRESOLVED],
     }
 
@@ -247,7 +267,7 @@ def _deltas(rows):
     base = rows[0]
     out = []
     for r in rows[1:]:
-        if r.get("status") == "UNAFFORDABLE":
+        if r.get("status") == "UNAFFORDABLE" or r.get("within_budget_tolerance") is False:
             continue
         d = {"option": r["option"], "hit_model": r["hit_model"] if "hit_model" in r else None}
         for key in ("hours", "mine_replacement_ic", "enemy_replacement_ic", "mine_manpower_lost",
@@ -262,15 +282,29 @@ def _fmt(v):
     return "-" if v is None else (f"{v:.1f}" if isinstance(v, float) else str(v))
 
 
+def _ratios(r):
+    if "spend_budget_ratio" not in r:
+        return "-"
+    text = f"{r['spend_budget_ratio']:.3f}"
+    if "defender_spend_budget_ratio" in r:
+        text += f" (defender {r['defender_spend_budget_ratio']:.3f})"
+    return text + ("" if r["within_budget_tolerance"] else " EXCLUDED")
+
+
+def _excluded_lines(rep):
+    return [f"excluded from comparison: {x['option']}" + (f" ({x['hit_model']})" if x["hit_model"] else "")
+            + f": {x['reason']}" for x in rep["excluded_from_comparison"]]
+
+
 def _table(rep):
-    head = ("option", "hit model", "spent IC", "outcome", "hours", "mine repl. IC", "enemy repl. IC", "mine mp lost",
+    head = ("option", "hit model", "spent IC", "spent / budget", "outcome", "hours", "mine repl. IC", "enemy repl. IC", "mine mp lost",
             "enemy mp lost")
     rows = [head]
     for r in rep["rows"]:
         if r.get("status") == "UNAFFORDABLE":
-            rows.append((r["label"], r.get("hit_model") or "-", "0", "UNAFFORDABLE", "-", "-", "-", "-", "-"))
+            rows.append((r["label"], r.get("hit_model") or "-", "0", "-", "UNAFFORDABLE", "-", "-", "-", "-", "-"))
             continue
-        rows.append((r["label"], r["hit_model"] or "-", _fmt(r["spent_ic"]), r["outcome"], _fmt(r["hours"]),
+        rows.append((r["label"], r["hit_model"] or "-", _fmt(r["spent_ic"]), _ratios(r), r["outcome"], _fmt(r["hours"]),
                      _fmt(r["mine_replacement_ic"]), _fmt(r["enemy_replacement_ic"]),
                      _fmt(r["mine_manpower_lost"]), _fmt(r["enemy_manpower_lost"])))
     return rows
@@ -278,7 +312,7 @@ def _table(rep):
 
 def render_text(rep):
     c = rep["conversions"]["value"]
-    lines = [f"{rep['name']}  [{rep['classification']}; not exactness evidence]",
+    lines = [f"{rep['name']}  [{rep['classification']}; {rep['label']}; not exactness evidence]",
              f"budget {rep['budget_ic']['value']:.0f} IC: {c['extra_divisions']} divisions at {c['division_unit_ic']:.0f} IC, "
              f"{c['planes']} planes at {c['plane_unit_ic']:.1f} IC, defender anti-air on {c['defender_aa_divisions']} "
              f"of {c['defender_divisions']} divisions ({c['defender_aa_company_delta_ic']:.1f} IC each)"]
@@ -286,6 +320,7 @@ def render_text(rep):
         lines.append(c["engine_note"])
     for row in _table(rep):
         lines.append("  " + " | ".join(row))
+    lines += _excluded_lines(rep)
     lines.append("UNRESOLVED:")
     lines += [f"  - {u['value']}" for u in rep["unresolved"]]
     return "\n".join(lines)
@@ -294,12 +329,13 @@ def render_text(rep):
 def render_markdown(rep):
     t = _table(rep)
     c = rep["conversions"]["value"]
-    out = [f"# {rep['name']}", "", f"`{rep['classification']}`; not exactness evidence. Budget "
+    out = [f"# {rep['name']}", "", f"`{rep['classification']}`; {rep['label']}; not exactness evidence. Budget "
            f"{rep['budget_ic']['value']:.0f} IC: {c['extra_divisions']} divisions ({c['division_unit_ic']:.0f} IC each), "
            f"{c['planes']} planes ({c['plane_unit_ic']:.1f} IC each), defender anti-air on "
            f"{c['defender_aa_divisions']} of {c['defender_divisions']} divisions.", "",
            "| " + " | ".join(t[0]) + " |", "|" + "---|" * len(t[0])]
     out += ["| " + " | ".join(r) + " |" for r in t[1:]]
+    out += [""] + [f"- {x}" for x in _excluded_lines(rep)]
     out += ["", "## Unresolved", ""] + [f"- {u['value']}" for u in rep["unresolved"]]
     return "\n".join(out)
 

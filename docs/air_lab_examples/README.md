@@ -16,6 +16,12 @@ PLANNING_APPROXIMATION, not exactness evidence. Each report is the unedited outp
 
 `ger_vs_eng_1939_superiority` is the single scenario behind question 3 and `ger_heavy_vs_light_equal_ic` the one behind question 5.
 
+## Equal budget
+
+"IC ratio" is mine / enemy IC actually fielded. With `equal_ic` sizing, whole planes that miss 1 +/- 0.10
+(`sizing.max_budget_gap`) are retried at the smallest whole budget multiple that fits, else the matchup is marked and
+left out of sensitivity leaders. Explicit or equal-planes rows show the ratio and are not equal-budget comparisons.
+
 ## Assumptions
 
 - Technologies are typed into each file. No 1936 start set of these tags holds an airframe, so the date alone gives no

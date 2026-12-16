@@ -388,7 +388,8 @@ def _compare(values, metric, rows, higher=None):
             excluded.append({"option": label, "reason": bad[0].get("error") or f"{metric} not available"})
         elif unfair:
             excluded.append({"option": label,
-                             "reason": bg.reason(unfair[0]["budget_ratio"], unfair[0]["max_budget_gap"])})
+                             "reason": bg.reason(unfair[0]["budget_ratio"], unfair[0]["max_budget_gap"],
+                                                 unfair[0].get("budget_cap", bg.LAND_CAP))})
         else:
             compared[label] = group
     per_value = []

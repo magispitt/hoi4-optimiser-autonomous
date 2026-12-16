@@ -4,12 +4,12 @@ PLANNING_APPROXIMATION: not exactness evidence.
 
 4 rows (0 failed)
 
-| scenario | IC | enemy IC | HP lost | enemy HP lost | ship eq. lost | enemy ship eq. lost | IC damage | enemy IC damage | IC exchange | more HP | screening | positioning |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1: 4 battleships + 0 destroyers | 38250.0 | 38250.0 | 0.067 | 0.067 | 0.266 | 0.266 | 2545.2 | 2545.2 | 1.000 | equal | 0.000 | 1.000 |
-| 2: 3 battleships + 11 destroyers | 38092.5 | 38250.0 | 0.056 | 0.062 | 0.374 | 0.248 | 2053.9 | 2372.4 | 1.155 | enemy | 0.671 | 0.342 |
-| 3: 2 battleships + 22 destroyers | 37935.0 | 38250.0 | 0.044 | 0.061 | 0.476 | 0.243 | 1547.3 | 2318.9 | 1.499 | enemy | 0.625 | 0.250 |
-| 4: 1 battleships + 33 destroyers | 37777.5 | 38250.0 | 0.030 | 0.065 | 0.561 | 0.260 | 1027.9 | 2482.8 | 2.415 | enemy | 0.625 | 0.250 |
+| scenario | IC | enemy IC | IC ratio | HP lost | enemy HP lost | ship eq. lost | enemy ship eq. lost | IC damage | enemy IC damage | IC exchange | more HP | screening | positioning |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1: 4 battleships + 0 destroyers | 38250.0 | 38250.0 | 1.000 | 0.067 | 0.067 | 0.266 | 0.266 | 2545.2 | 2545.2 | 1.000 | equal | 0.000 | 1.000 |
+| 2: 3 battleships + 11 destroyers | 38092.5 | 38250.0 | 0.996 | 0.056 | 0.062 | 0.374 | 0.248 | 2053.9 | 2372.4 | 1.155 | enemy | 0.671 | 0.342 |
+| 3: 2 battleships + 22 destroyers | 37935.0 | 38250.0 | 0.992 | 0.044 | 0.061 | 0.476 | 0.243 | 1547.3 | 2318.9 | 1.499 | enemy | 0.625 | 0.250 |
+| 4: 1 battleships + 33 destroyers | 37777.5 | 38250.0 | 0.988 | 0.030 | 0.065 | 0.561 | 0.260 | 1027.9 | 2482.8 | 2.415 | enemy | 0.625 | 0.250 |
 
 
 ## Not modelled

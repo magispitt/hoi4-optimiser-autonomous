@@ -24,6 +24,7 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
+from tools.approx import budget_guard as bg
 from tools.approx import naval_matchup as nm
 from tools.approx.clausewitz import open_pinned
 from tools.approx.tech_index import CLASSIFICATION, tagged
@@ -154,11 +155,14 @@ def validate_scenario(sc):
     if mode not in SIZING_MODES:
         raise NavalLabError(f"sizing.mode must be one of {SIZING_MODES}")
     ref = None
-    given = [k for k in ("budget", "reference_side") if k in sizing]
+    gap = sizing.get("max_budget_gap", bg.DEFAULT_MAX_BUDGET_GAP)
+    if not bg.valid_gap(gap):
+        raise NavalLabError("sizing.max_budget_gap must be a number from 0 to below 1")
+    given = [k for k in ("budget", "reference_side", "max_budget_gap") if k in sizing]
     if mode == "explicit" and given:
         raise NavalLabError(f"sizing.mode 'explicit' takes no {given}")
     if mode == "equal_ic":
-        if len(given) != 1:
+        if len([k for k in given if k != "max_budget_gap"]) != 1:
             raise NavalLabError("sizing.mode 'equal_ic' needs exactly one of budget or reference_side")
         if "budget" in sizing:
             b = sizing["budget"]
@@ -283,23 +287,43 @@ def fleet_ic(fleet):
     return sum(e["quantity"] * e["ship"].ic_cost for e in fleet)
 
 
+CAP_REASON = f"no budget multiple up to {bg.MAX_SCALE} within {MAX_SHIPS} ships an entry brings it inside"
+
+
 def size_fleets(fleets, sizing):
-    """Ship counts per side. equal_ic scales a side's quantities by budget / its IC and rounds each down."""
+    """(ship counts per side, IC budget, budget multiple). equal_ic scales a side's quantities by budget / its IC and
+    rounds each down; if that leaves the fielded IC outside tolerance, the smallest fitting budget multiple is used."""
     counts = {side: [e["quantity"] for e in fleets[side]] for side in SIDES}
     if sizing.get("mode", "explicit") == "explicit":
-        return counts, None
+        return counts, None, 1
     ref = sizing.get("reference_side")
-    budget = float(sizing["budget"]) if ref is None else fleet_ic(fleets[ref])
+    base = float(sizing["budget"]) if ref is None else fleet_ic(fleets[ref])
+
+    def sized(k):
+        out = {}
+        for side in SIDES:
+            scale = k * base / fleet_ic(fleets[side])
+            out[side] = [k * e["quantity"] if side == ref else int(math.floor(e["quantity"] * scale + 1e-9))
+                         for e in fleets[side]]
+        return out
+
+    def trial(k):
+        c = sized(k)
+        if any(min(c[s]) < 1 for s in SIDES) or (k > 1 and any(max(c[s]) > MAX_SHIPS for s in SIDES)):
+            return None
+        ic = {s: sum(n * e["ship"].ic_cost for n, e in zip(c[s], fleets[s])) for s in SIDES}
+        return bg.ratio(ic["mine"], ic["enemy"])
+
+    first = sized(1)
     for side in SIDES:
         if side == ref:
             continue
-        scale = budget / fleet_ic(fleets[side])
-        counts[side] = [int(math.floor(e["quantity"] * scale + 1e-9)) for e in fleets[side]]
-        if min(counts[side]) < 1:
-            raise NavalLabError(f"sizing: an IC budget of {budget:g} buys no ship of some {side} entry; raise it")
-        if sum(counts[side]) > MAX_SHIPS * MAX_ENTRIES:
-            raise NavalLabError(f"sizing: an IC budget of {budget:g} buys too many {side} ships; lower it")
-    return counts, budget
+        if min(first[side]) < 1:
+            raise NavalLabError(f"sizing: an IC budget of {base:g} buys no ship of some {side} entry; raise it")
+        if sum(first[side]) > MAX_SHIPS * MAX_ENTRIES:
+            raise NavalLabError(f"sizing: an IC budget of {base:g} buys too many {side} ships; lower it")
+    k = bg.smallest_scale(trial, sizing.get("max_budget_gap", bg.DEFAULT_MAX_BUDGET_GAP))
+    return sized(k), k * base, k
 
 
 def outcomes(summary):
@@ -326,7 +350,7 @@ def build_report(zf, scenario):
     for side in SIDES:
         tags[side], fleets[side] = _fleet(sim, ship, zf, sc, side)
     sizing = {"mode": "explicit", **sc.get("sizing", {})}
-    counts, budget = size_fleets(fleets, sizing)
+    counts, budget, scale = size_fleets(fleets, sizing)
     try:
         result = sim.simulate_battle(*(tuple(sim.FleetEntry(e["ship"], n) for e, n in zip(fleets[s], counts[s]))
                                        for s in SIDES), settings)
@@ -353,7 +377,12 @@ def build_report(zf, scenario):
                        "settings": tagged(used(side_settings[side], s.get("settings", {})), "APPROXIMATED",
                                           "user inputs and certified simulator defaults")}
     res = result.to_dict()
+    ic = {s: sides[s]["ic_fielded"] for s in SIDES}
+    matchup = {"scale": scale, **bg.fields(ic["mine"], ic["enemy"],
+                                           sizing.get("max_budget_gap", bg.DEFAULT_MAX_BUDGET_GAP),
+                                           sizing["mode"] == "equal_ic")}
     return {
+        **matchup,
         "schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
         "name": sc.get("name"), "date": sc["date"],
         "enabled_dlcs": tagged(list(sc.get("dlc", SPEC["top"]["dlc"]["default"])), "APPROXIMATED", "user assumption"),
@@ -431,7 +460,8 @@ def _head(rep):
     sz = rep["sizing"]["value"]
     size = "explicit ship counts" if sz["mode"] == "explicit" else f"equal IC (budget {sz['ic_budget']:g})"
     return (f"{rep['summary']['value']['hours']} h, {size}; "
-            f"IC fielded {rep['sides']['mine']['ic_fielded']:g} vs {rep['sides']['enemy']['ic_fielded']:g}")
+            f"IC fielded {rep['sides']['mine']['ic_fielded']:g} vs {rep['sides']['enemy']['ic_fielded']:g} "
+            f"(ratio {bg.cell(rep)}" + (f", budget x{rep['scale']}" if rep["scale"] > 1 else "") + ")")
 
 
 def render_text(rep):
