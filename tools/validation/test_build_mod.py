@@ -168,3 +168,79 @@ def test_uninstall_script_removes_only_listed_files():
     t = (HERE / "uninstall_testing_mod.ps1").read_text(encoding="utf-8")
     assert "INSTALLED_FILES.txt" in t and "'\\.\\.'" in t and "StartsWith($modRoot)" in t
     assert "steamapps" not in t and "Remove-Item -Recurse" not in t
+
+
+# ---- V01d: LAND-001
+LAND = HERE / "experiments" / "LAND-001.json"
+LAND_PRED = HERE / "predictions" / "LAND-001.prediction.json"
+
+
+def land_spec():
+    return json.loads(LAND.read_text(encoding="utf-8"))
+
+
+def test_land_spec_is_registered_before_observation():
+    s = es.validate_experiment(land_spec())
+    assert s["prediction"]["sha256"] == hashlib.sha256(LAND_PRED.read_bytes()).hexdigest()
+    assert rp.main([str(LAND), str(LAND_PRED), "--check"]) == 0
+    p = json.loads(LAND_PRED.read_text(encoding="utf-8"))
+    assert p["registered_before_observation"] is True and p["observations_present"] is False
+    assert p["repository_commit_at_generation"] == s["prediction"]["registered_commit"]
+    st = p["predicted"]["stochastic"]
+    assert st["outcome_probability"] == {"Attacker wins": 1.0}
+    assert st["hours"]["p05"] <= st["hours"]["median"] <= st["hours"]["p95"] < s["lab_scenario"]["scenario"]["battle"]["max_hours"]
+
+
+def test_land_prediction_reproduces_from_the_lab_and_pinned_files():
+    fresh = rp.predict(land_spec(), "0" * 40)
+    committed = json.loads(LAND_PRED.read_text(encoding="utf-8"))
+    for d in (fresh, committed):
+        d.pop("repository_commit_at_generation")
+    assert fresh == committed
+
+
+def test_land_mod_is_deterministic_checked_and_shares_the_lab_scenario(tmp_path):
+    a, b = tmp_path / "a", tmp_path / "b"
+    bm.build(land_spec(), a)
+    bm.build(land_spec(), b)
+    assert tree(a) == tree(b)
+    assert cm.check_mod(a) == []
+    root = a / bm.MOD_DIR
+    sides = land_spec()["lab_scenario"]["scenario"]["sides"]
+    for tag, side, province in (("ROM", "mine", 6682), ("HUN", "enemy", 9656)):
+        oob = (root / f"history/units/VAL_LAND001_{tag}.txt").read_text(encoding="utf-8")
+        group = sides[side]["groups"][0]
+        assert oob.count("division = {") == group["quantity"]
+        assert oob.count("infantry = {") == group["template"]["line"]["infantry"]
+        assert oob.count(f"location = {province}\n") == group["quantity"]
+    on = (root / "common/on_actions/zz_val_on_actions.txt").read_text(encoding="utf-8")
+    assert "declare_war_on = { target = HUN type = annex_everything }" in on and 'load_oob = "VAL_LAND001_HUN"' in on
+
+
+def test_land_checker_catches_a_missing_order_of_battle_and_unknown_key(tmp_path):
+    bm.build(land_spec(), tmp_path)
+    oob = tmp_path / bm.MOD_DIR / "history/units/VAL_LAND001_HUN.txt"
+    oob.write_text(oob.read_text(encoding="utf-8").replace("location =", "locaton ="), encoding="utf-8")
+    assert any("unknown key 'locaton'" in p for p in cm.check_mod(tmp_path))
+    oob.unlink()
+    assert any("missing history/units/VAL_LAND001_HUN.txt" in p for p in cm.check_mod(tmp_path))
+
+
+def test_land_provinces_owners_and_removed_templates_match_the_pinned_files():
+    controlled = {c["name"]: c["value"] for c in land_spec()["controlled_variables"]}
+    with zipfile.ZipFile(ROOT / "baseline/v089/project/HOI4 basic information.zip") as z:
+        owners = {}
+        for name in z.namelist():
+            if name.startswith("history/states/") and name.endswith(".txt"):
+                text = re.sub(r"#.*", "", z.read(name).decode("utf-8-sig", "replace"))
+                owner, provinces = re.search(r"\bowner\s*=\s*(\w+)", text), re.search(r"\bprovinces\s*=\s*\{([^}]*)\}", text)
+                if owner and provinces:
+                    owners.update({int(p): owner.group(1) for p in provinces.group(1).split()})
+        for tag, province in controlled["provinces"].items():
+            assert owners[province] == tag
+        definition = {l.split(";")[0]: l.split(";") for l in z.read("map/definition.csv").decode("utf-8", "replace").splitlines()}
+        assert all(definition[str(p)][6] == "plains" for p in controlled["provinces"].values())
+        for tag, names in controlled["vanilla_templates_removed"].items():
+            units = "".join(z.read(n).decode("utf-8-sig", "replace") for n in z.namelist()
+                            if re.fullmatch(rf"history/units/{tag}_(1936|1936_nsb|wuw_1936)\.txt", n))
+            assert all(f'"{n}"' in units for n in names), tag

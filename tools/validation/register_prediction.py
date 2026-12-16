@@ -37,8 +37,10 @@ def head_commit() -> str:
 
 def predict(spec: dict, commit: str, zip_path: Path = ZIP) -> dict:
     lab = spec["lab_scenario"]
+    if lab["lab"] == "land_lab":
+        return predict_land(spec, commit, zip_path)
     if lab["lab"] != "industry_lab":
-        raise es.SpecError("register_prediction supports industry_lab scenarios only (V01b)")
+        raise es.SpecError("register_prediction supports industry_lab and land_lab scenarios only")
     from tools.approx import industry_lab as il
     with zipfile.ZipFile(zip_path) as zf:
         rep = il.build_report(zf, lab["scenario"])
@@ -67,6 +69,53 @@ def predict(spec: dict, commit: str, zip_path: Path = ZIP) -> dict:
                             "(not EMPIRICALLY_SUPPORTED: the range is wide by construction); outside it = candidate "
                             "EMPIRICALLY_CONTRADICTED after a repeat and a game-version check (V02). Any recalibration from "
                             "this run makes it CALIBRATION data, never VALIDATION data for the adjusted model."),
+        "assumptions": spec["prediction"]["assumptions"],
+    }
+
+
+def predict_land(spec: dict, commit: str, zip_path: Path = ZIP) -> dict:
+    """The land laboratory's outcome, duration and loss distributions for the spec's scenario (V01d)."""
+    from tools.approx import land_lab as ll
+    scenario = spec["lab_scenario"]["scenario"]
+    with zipfile.ZipFile(zip_path) as zf:
+        rep = ll.build_report(zf, scenario)
+
+    def clean(value):  # six decimals, so the registered hash does not depend on float formatting noise
+        if isinstance(value, float):
+            return round(value, 6)
+        if isinstance(value, dict):
+            return {k: clean(v) for k, v in value.items()}
+        return value
+
+    results = rep["results"]["value"]
+    x, e = results["stochastic"], results["expected"]
+    measures = ("hours", "attacker_manpower_lost", "defender_manpower_lost", "attacker_equipment_ic_lost",
+                "defender_equipment_ic_lost")
+    return {
+        "schema": "validation_prediction/1",
+        "experiment_id": spec["id"],
+        "registered_before_observation": True,
+        "observations_present": False,
+        "dataset_role": "VALIDATION",
+        "game": {"version": spec["game"]["version"], "version_basis": spec["game"]["version_basis"],
+                 "archive_sha256": file_sha(zip_path)},
+        "repository_commit_at_generation": commit,
+        "scenario_sha256": canon_sha(scenario),
+        "lab": {"name": "land_lab", "report_schema": rep["schema"], "classification": rep["classification"],
+                "exactness_evidence": rep["exactness_evidence"]},
+        "predicted": clean({
+            "attacker": "ROM" if scenario["battle"]["attacker"] == "mine" else scenario["sides"]["enemy"]["tag"],
+            "stochastic": {"runs": x["runs"], "seed_start": x["seed_start"],
+                           "outcome_probability": {k: v["probability"] for k, v in x["outcomes"].items()},
+                           **{m: x[m] for m in measures}},
+            "expected": {"outcome": e["outcome"], **{m: e[m] for m in measures},
+                         **{k: e[k] for k in e if k.endswith("_fraction")}},
+        }),
+        "comparison_rule": ("Each observed battle is compared with the stochastic 5-95% ranges and the predicted "
+                            "winner. A different winner, or at least 2 of 3 battles outside a range on the same side, "
+                            "is a candidate EMPIRICALLY_CONTRADICTED after a game-version check (V02); inside the "
+                            "ranges is consistency only, not EMPIRICALLY_SUPPORTED (no tolerance is fixed). Any "
+                            "recalibration from these runs makes them CALIBRATION data."),
         "assumptions": spec["prediction"]["assumptions"],
     }
 

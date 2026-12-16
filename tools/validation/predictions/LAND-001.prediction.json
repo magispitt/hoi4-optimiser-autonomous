@@ -1,0 +1,78 @@
+{
+ "assumptions": [
+  "certified Land Combat Simulator v2.9 and Land Designer v0.14 through land_lab, pinned 1.19.2 files",
+  "no commander, entrenchment, planning, weather, supply or experience modifier; lab default daylight",
+  "battle runs to a break or 1000 hours; organisation and strength start at 100%"
+ ],
+ "comparison_rule": "Each observed battle is compared with the stochastic 5-95% ranges and the predicted winner. A different winner, or at least 2 of 3 battles outside a range on the same side, is a candidate EMPIRICALLY_CONTRADICTED after a game-version check (V02); inside the ranges is consistency only, not EMPIRICALLY_SUPPORTED (no tolerance is fixed). Any recalibration from these runs makes them CALIBRATION data.",
+ "dataset_role": "VALIDATION",
+ "experiment_id": "LAND-001",
+ "game": {
+  "archive_sha256": "f5cda349e661ab608534f15723ecc591d890873d3221a35092412c8c52cdb845",
+  "version": "1.19.2",
+  "version_basis": "PINNED_FILES"
+ },
+ "lab": {
+  "classification": "PLANNING_APPROXIMATION",
+  "exactness_evidence": false,
+  "name": "land_lab",
+  "report_schema": "land_lab/1"
+ },
+ "observations_present": false,
+ "predicted": {
+  "attacker": "ROM",
+  "expected": {
+   "attacker_all_surviving_org_fraction": 0.938777,
+   "attacker_all_surviving_strength_fraction": 0.988911,
+   "attacker_equipment_ic_lost": 13.972694,
+   "attacker_manpower_lost": 399.21984,
+   "defender_all_surviving_org_fraction": 0.0,
+   "defender_all_surviving_strength_fraction": 0.818641,
+   "defender_equipment_ic_lost": 57.128095,
+   "defender_manpower_lost": 1632.231278,
+   "hours": 300,
+   "outcome": "Attacker wins"
+  },
+  "stochastic": {
+   "attacker_equipment_ic_lost": {
+    "mean": 17.56356,
+    "median": 17.514,
+    "p05": 15.34638,
+    "p95": 20.24652
+   },
+   "attacker_manpower_lost": {
+    "mean": 501.816,
+    "median": 500.4,
+    "p05": 438.468,
+    "p95": 578.472
+   },
+   "defender_equipment_ic_lost": {
+    "mean": 57.356922,
+    "median": 57.393,
+    "p05": 54.90912,
+    "p95": 59.58414
+   },
+   "defender_manpower_lost": {
+    "mean": 1638.7692,
+    "median": 1639.8,
+    "p05": 1568.832,
+    "p95": 1702.404
+   },
+   "hours": {
+    "mean": 269.785,
+    "median": 271.5,
+    "p05": 252.95,
+    "p95": 290.0
+   },
+   "outcome_probability": {
+    "Attacker wins": 1.0
+   },
+   "runs": 200,
+   "seed_start": 1
+  }
+ },
+ "registered_before_observation": true,
+ "repository_commit_at_generation": "0cf5d267d7953523862cbffa92acec40dd1f252c",
+ "scenario_sha256": "607465d703f0d5a9ca7ed1f204d8608dfa794f6198cefaa7fe1367f4c0816b34",
+ "schema": "validation_prediction/1"
+}

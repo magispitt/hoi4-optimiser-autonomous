@@ -206,6 +206,9 @@ def compare(spec: dict, prediction_bytes: bytes, archive_paths: list[Path], save
         raise CompareError("the prediction was not registered before observation")
     if pred["experiment_id"] != spec["id"]:
         raise CompareError("prediction and spec name different experiments")
+    if "equipment_units_produced" not in pred.get("predicted", {}):
+        raise CompareError(f"{spec['id']}: only production predictions can be compared; combat observations (duration, "
+                           "organisation, strength, losses) have no automated reader yet, so compare them by hand")
     arcs = [read_archive(p) for p in archive_paths]
     for a in arcs:
         if a["manifest"]["experiment_id"] != spec["id"]:

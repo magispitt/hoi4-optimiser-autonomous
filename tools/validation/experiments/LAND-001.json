@@ -1,0 +1,296 @@
+{
+ "schema": "experiment_spec/1",
+ "id": "LAND-001",
+ "catalogue_id": "LAND-001",
+ "title": "Basic infantry combat: 4 ROM 9-infantry divisions attack 1 HUN 9-infantry division on plains (1936.1.1)",
+ "question": "How long does this battle last, who wins, and what organisation, strength, manpower and equipment does each side lose, compared with the land laboratory's pre-registered distribution?",
+ "game": {
+  "version": "1.19.2",
+  "version_basis": "PINNED_FILES",
+  "build_checksum": null,
+  "dlc": [],
+  "mods": []
+ },
+ "countries": [
+  {
+   "tag": "ROM",
+   "role": "PLAYER"
+  },
+  {
+   "tag": "HUN",
+   "role": "SIDE_B"
+  }
+ ],
+ "start_date": "1936.1.1",
+ "technologies": {
+  "set": [],
+  "note": "each country's vanilla 1936 starting technologies; none added"
+ },
+ "designs": [
+  {
+   "name": "infantry_equipment",
+   "quantity": 0
+  }
+ ],
+ "compositions": [
+  {
+   "side": "mine",
+   "kind": "division",
+   "count": 4,
+   "lab_ref": "/sides/mine/groups/0"
+  },
+  {
+   "side": "enemy",
+   "kind": "division",
+   "count": 1,
+   "lab_ref": "/sides/enemy/groups/0"
+  }
+ ],
+ "modifiers_and_conditions": [
+  {
+   "name": "plains",
+   "kind": "TERRAIN",
+   "value": "plains",
+   "note": "province 9656 (defender), attacked from 6682; no river pixels on the shared border in map/rivers.bmp"
+  },
+  {
+   "name": "january_weather",
+   "kind": "WEATHER",
+   "note": "not controlled and not modelled by the lab; record what the game shows"
+  },
+  {
+   "name": "no_commander",
+   "kind": "COMMANDER",
+   "value": null,
+   "note": "owner assigns no army or general to the test divisions"
+  }
+ ],
+ "independent_variables": [
+  {
+   "name": "battle_instance",
+   "levels": [
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "controlled_variables": [
+  {
+   "name": "provinces",
+   "value": {
+    "ROM": 6682,
+    "HUN": 9656
+   },
+   "how_controlled": "location = in the mod's order of battle"
+  },
+  {
+   "name": "start_fill",
+   "value": {
+    "start_experience_factor": 0.2,
+    "start_equipment_factor": 1.0
+   },
+   "how_controlled": "mod order of battle"
+  },
+  {
+   "name": "vanilla_templates_removed",
+   "value": {
+    "ROM": [
+     "Divizia de Infanterie",
+     "Brigada de Munte",
+     "Brigada de Cavalerie",
+     "Regimentul de Blindate"
+    ],
+    "HUN": [
+     "Gyalogdandár",
+     "Huszár Dandár",
+     "Lovassági Társaság"
+    ]
+   },
+   "how_controlled": "delete_unit_template_and_units at on_startup, so no other division can reinforce"
+  },
+  {
+   "name": "air_support",
+   "value": "none",
+   "how_controlled": "owner deploys no aircraft; the HUN AI is not controlled"
+  },
+  {
+   "name": "entrenchment_and_planning",
+   "value": "none",
+   "how_controlled": "owner orders the attack while paused on 1936.1.1 with no battle plan; in-game values are recorded"
+  }
+ ],
+ "measured_outcomes": [
+  {
+   "name": "battle_duration",
+   "unit": "hours",
+   "observation_methods": [
+    "O07"
+   ],
+   "tolerance": null
+  },
+  {
+   "name": "winner",
+   "unit": "side",
+   "observation_methods": [
+    "O05",
+    "O07"
+   ],
+   "tolerance": null
+  },
+  {
+   "name": "manpower_lost_by_side",
+   "unit": "men",
+   "observation_methods": [
+    "O07",
+    "O05"
+   ],
+   "tolerance": null
+  },
+  {
+   "name": "equipment_lost_by_side",
+   "unit": "equipment",
+   "observation_methods": [
+    "O07",
+    "O05"
+   ],
+   "tolerance": null
+  },
+  {
+   "name": "organisation_and_strength_by_day",
+   "unit": "fraction",
+   "observation_methods": [
+    "O07",
+    "O05"
+   ],
+   "tolerance": null
+  }
+ ],
+ "repetitions": {
+  "required": 3,
+  "deterministic": false,
+  "basis": "ESTIMATE: the predicted battle duration has about 4% coefficient of variation across the lab's 200 runs; 3 battles allow for unmodelled in-game variation (weather, AI) and check repeatability; revise from the observed variance"
+ },
+ "known_limitations": [
+  "Nothing here has been run in HOI4; load_oob from on_startup, template removal and the war declaration need an in-game check.",
+  "The attack order cannot be scripted (FEASIBILITY.md S14); the HUN AI may move or attack first (S15). A run where it does is not this experiment.",
+  "Winter weather, daylight length, supply and the experience-level modifier in game are not controlled; the lab uses its defaults for all of them.",
+  "No automated reader extracts division organisation, strength or losses from saves, and compare.py compares production only: comparison of this experiment is manual until such a reader exists.",
+  "The pinned files are 1.19.2; the owner's installed game is newer, so this is not a prediction of that executable until V02 reports the diff.",
+  "Removing vanilla templates refunds their equipment and manpower to the stockpile, which changes the reinforcement supply available to both sides."
+ ],
+ "owner_effort": {
+  "minutes": 45,
+  "provenance": "ESTIMATE",
+  "manual_steps": [
+   "Start the testing playset, new game as ROM 1936, stay paused",
+   "Save as LAND-001_before_1; order the four test divisions in Crisana (province 6682) to attack the HUN division",
+   "Screenshot the battle view at the start and about once a game day; note the date and hour the battle ends",
+   "Save as LAND-001_after_1; repeat from the before save or a new game for runs 2 and 3",
+   "Return the evidence archive, screenshots and noted end times"
+  ]
+ },
+ "lab_scenario": {
+  "lab": "land_lab",
+  "scenario": {
+   "schema": "land_lab_scenario/1",
+   "name": "LAND-001 ROM 4x9 infantry attack HUN 1x9 infantry",
+   "date": "1936.1.1",
+   "sides": {
+    "mine": {
+     "tag": "ROM",
+     "groups": [
+      {
+       "template": {
+        "name": "VAL LAND001 Infantry",
+        "line": {
+         "infantry": 9
+        },
+        "support": []
+       },
+       "quantity": 4
+      }
+     ]
+    },
+    "enemy": {
+     "tag": "HUN",
+     "groups": [
+      {
+       "template": {
+        "name": "VAL LAND001 Infantry",
+        "line": {
+         "infantry": 9
+        },
+        "support": []
+       },
+       "quantity": 1
+      }
+     ]
+    }
+   },
+   "battle": {
+    "terrain": "plains",
+    "attacker": "mine",
+    "max_hours": 1000
+   },
+   "engine": {
+    "engine": "both",
+    "runs": 200,
+    "seed": 1
+   }
+  }
+ },
+ "setup": {
+  "mechanisms": [
+   "S02",
+   "S08",
+   "S09"
+  ],
+  "interventions": [
+   {
+    "id": "remove_vanilla_divisions",
+    "class": "INITIAL_CONDITION",
+    "purpose": "delete the starting ROM and HUN division templates and units",
+    "possible_influence": "refunds equipment and manpower; alters nothing in the combat formulas"
+   },
+   {
+    "id": "test_order_of_battle",
+    "class": "INITIAL_CONDITION",
+    "purpose": "load_oob places 4 ROM and 1 HUN 9-infantry divisions",
+    "possible_influence": "initial experience, equipment fill and organisation come from the game's OOB rules"
+   },
+   {
+    "id": "declare_war",
+    "class": "UNAVOIDABLE_SIDE_EFFECT",
+    "purpose": "ROM declares war on HUN so the divisions can fight",
+    "possible_influence": "war-time modifiers and AI behaviour apply"
+   },
+   {
+    "id": "daily_day_counter",
+    "class": "OBSERVATION",
+    "purpose": "log one line per day",
+    "possible_influence": "none expected; to be confirmed in game"
+   }
+  ]
+ },
+ "observation": {
+  "methods": [
+   "O01",
+   "O05",
+   "O07"
+  ],
+  "automatic": false,
+  "fallback": "screenshots of the battle view and before/after saves"
+ },
+ "prediction": {
+  "status": "REGISTERED",
+  "assumptions": [
+   "certified Land Combat Simulator v2.9 and Land Designer v0.14 through land_lab, pinned 1.19.2 files",
+   "no commander, entrenchment, planning, weather, supply or experience modifier; lab default daylight",
+   "battle runs to a break or 1000 hours; organisation and strength start at 100%"
+  ],
+  "registered_commit": "0cf5d267d7953523862cbffa92acec40dd1f252c",
+  "sha256": "a01f84806a841402f5303ad04b922174f27a14ab74810167504ccfd11df0a800"
+ },
+ "dataset_role": "VALIDATION"
+}

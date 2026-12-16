@@ -1,0 +1,44 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-16T10:05:30Z",
+ "run_finished_at": "2026-12-16T10:12:31Z",
+ "starting_commit": "0cf5d267d7953523862cbffa92acec40dd1f252c",
+ "precommit_head": "0cf5d267d7953523862cbffa92acec40dd1f252c",
+ "topic": "V01d: LAND-001 basic infantry combat experiment from a land_lab scenario",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "PRODUCT_ROADMAP.json",
+  "docs/OWNER_ACTIONS.md",
+  "docs/validation/TESTING_MOD_GUIDE.md",
+  "tools/validation/build_mod.py",
+  "tools/validation/check_mod.py",
+  "tools/validation/compare.py",
+  "tools/validation/register_prediction.py",
+  "tools/validation/test_build_mod.py",
+  "tools/validation/experiments/LAND-001.json",
+  "tools/validation/predictions/LAND-001.prediction.json",
+  "runs/20261216T102500Z_V01d_land001_experiment.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest tools/validation/ and tools/approx/tests/test_project_readiness*.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "73 passed; run before the PRODUCT_ROADMAP.json coverage sentence and this receipt were added"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "0cf5d267d7953523862cbffa92acec40dd1f252c",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools both success."
+ },
+ "evidence_used": [
+  "pinned 1.19.2 history/units, history/countries, history/states, map/definition.csv, map/provinces.bmp, map/rivers.bmp (province pair 6682/9656: adjacent, plains, no river pixels)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Verify exact-SHA CI, then the next queued task (L05b).",
+ "notes": "project: V01. user_can_now: generate a LAND-001 testing mod (4 ROM vs 1 HUN 9-infantry divisions) and hold its result against a lab distribution registered before any observation. example_command: python tools/validation/build_mod.py tools/validation/experiments/LAND-001.json hoi4_mod_out && python tools/validation/check_mod.py hoi4_mod_out. prediction (200 runs, not validated): ROM wins; 5-95% duration 253-290 h; manpower lost ROM 438-578, HUN 1569-1702. levels: static validation executed; installation, in-game execution, evidence collection and model validation NOT executed. limitations: load_oob from on_startup, template removal and war declaration need an in-game check; attack order manual; HUN AI, weather and experience level uncontrolled; no tool reads combat observations, compare.py now refuses combat predictions. effects_on_dependents: IND-001 generator output path unchanged; V01e (CAS) can reuse the OOB generation. known_failures: none known locally. owner_action: OA-006 (optional, about 45 minutes, estimate) in docs/OWNER_ACTIONS.md. amendment: none."
+}

@@ -34,3 +34,25 @@ reports the version differences this is not a prediction of your executable.
 ## What a smoke test answers (FEASIBILITY.md section E)
 Where `log` writes; whether `[?var]` works from `on_daily_ROM`; whether the mod adds to vanilla hooks; whether the playset leaves
 normal saves untouched. A clean smoke test is *installation and execution* evidence, not model validation.
+
+## LAND-001: basic infantry battle (V01d, optional, about 45 minutes ESTIMATE)
+Status: static validation only. Installation, execution in HOI4, evidence collection and model validation: **not executed**.
+
+Question: how long does it take 4 Romanian 9-infantry divisions to beat 1 Hungarian one on plains on 1936.1.1, and what does it
+cost each side? Pre-registered lab prediction (`tools/validation/predictions/LAND-001.prediction.json`, 200 runs, 5-95%):
+ROM wins; 253-290 hours (median 272); ROM manpower lost 438-578; HUN 1569-1702. No commander, weather, supply or
+experience effects are modelled, and it is a prediction of the 1.19.2 files, not of your newer game.
+
+The mod removes the starting ROM and HUN divisions, places the test divisions (ROM in province 6682, HUN in 9656) and declares
+war. Only one experiment's mod fits in the folder, so building LAND-001 replaces IND-001.
+
+1. `py -3 tools\validation\build_mod.py tools\validation\experiments\LAND-001.json hoi4_mod_out`, then
+   `py -3 tools\validation\check_mod.py hoi4_mod_out` (expect `STATIC_CHECKED`).
+2. If IND-001 is installed, run `uninstall_testing_mod.ps1` first. Install and make the separate playset as above.
+3. New game, Romania, 1936, and **stay paused**. Check there are exactly 4 ROM and 1 HUN divisions; if not, stop and report that.
+4. Save as `LAND-001_before_1`. Select the four divisions (no army, no general, no aircraft) and order them into the Hungarian
+   province next to them. Unpause.
+5. Screenshot the battle view at the start and about once a game day. When the battle ends, note the date, hour and winner and
+   save as `LAND-001_after_1`. If the HUN AI attacks first or moves away, note it; that run does not count.
+6. Repeat twice (`_2`, `_3`), then `collect_evidence.ps1 -ExperimentId LAND-001 -GameVersion <version>`. Return the zip, the
+   screenshots and your notes. Comparison is by hand for now: no tool reads division losses from saves yet.
