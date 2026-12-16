@@ -1,0 +1,58 @@
+{
+ "assumptions": [
+  "certified Land Combat Simulator v2.9, pinned 1.19.2 files, expected-value engine",
+  "both CAS hit models are predicted; neither is selected",
+  "the lab's designer chooses the top ground-attack design within its limit"
+ ],
+ "comparison_rule": "The observed duration and defender losses are compared with both hit models. No tolerance is fixed: the closer model is a lead for CAPTURE_BACKLOG CAP-011, not EMPIRICALLY_SUPPORTED, and the certified kernel is not changed by it.",
+ "dataset_role": "VALIDATION",
+ "experiment_id": "CAS-002",
+ "game": {
+  "archive_sha256": "f5cda349e661ab608534f15723ecc591d890873d3221a35092412c8c52cdb845",
+  "version": "1.19.2",
+  "version_basis": "PINNED_FILES"
+ },
+ "lab": {
+  "classification": "PLANNING_APPROXIMATION",
+  "exactness_evidence": false,
+  "name": "land_lab",
+  "report_schema": "land_lab/1"
+ },
+ "observations_present": false,
+ "predicted": {
+  "hit_models": {
+   "certified_kernel": {
+    "cas_damage_removed_by_aa": 0.162385,
+    "hours": 151,
+    "manpower_lost": {
+     "enemy": 4732.584275,
+     "mine": 1302.362492
+    },
+    "outcome": "Attacker wins",
+    "replacement_ic": {
+     "enemy": 226.030197,
+     "mine": 63.274186
+    },
+    "target_divisional_air_attack": 15.2
+   },
+   "no_hit_factor": {
+    "cas_damage_removed_by_aa": 0.162385,
+    "hours": 73,
+    "manpower_lost": {
+     "enemy": 4567.401533,
+     "mine": 640.944429
+    },
+    "outcome": "Attacker wins",
+    "replacement_ic": {
+     "enemy": 218.141,
+     "mine": 31.139746
+    },
+    "target_divisional_air_attack": 15.2
+   }
+  }
+ },
+ "registered_before_observation": true,
+ "repository_commit_at_generation": "40b24b43076875570f9e596f24937cfd40034a61",
+ "scenario_sha256": "8186ae2ab99c835c8a3e65f8387f06cc123f84e02a25639f1a21997707e54a72",
+ "schema": "validation_prediction/1"
+}

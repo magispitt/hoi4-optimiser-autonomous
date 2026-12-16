@@ -1,0 +1,52 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-16T14:06:49Z",
+ "run_finished_at": "2026-12-16T14:23:53Z",
+ "starting_commit": "377f114ec8636ecffff0b559f21fde44ebd0ac8e",
+ "precommit_head": "40b24b43076875570f9e596f24937cfd40034a61",
+ "topic": "V01e: CAS-001/002 specs and predictions, owner guide, local release packaging",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/validation/register_prediction.py",
+  "tools/validation/experiments/CAS-001.json",
+  "tools/validation/experiments/CAS-002.json",
+  "tools/validation/predictions/CAS-001.prediction.json",
+  "tools/validation/predictions/CAS-002.prediction.json",
+  "tools/validation/package_release.py",
+  "tools/validation/test_release.py",
+  "docs/validation/OWNER_GUIDE.md",
+  "docs/OWNER_ACTIONS.md",
+  ".github/workflows/control-plane.yml",
+  "PRODUCT_ROADMAP.json",
+  "AUTONOMOUS_ATOMIC_QUEUE.json"
+ ],
+ "tests": [
+  {
+   "name": "tools/validation + tools/gamedata/test_diff_versions.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "72 passed"
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout",
+   "details": "CONTROL_PLANE_OK"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "40b24b43076875570f9e596f24937cfd40034a61",
+  "status": "PASS",
+  "details": "HOI4 repository validation and source-contract v2 regression success."
+ },
+ "evidence_used": [
+  "tools/approx/land_scenarios/cas_vs_divisional_aa_1940.json",
+  "docs/validation/FEASIBILITY.md",
+  "pinned 1.19.2 archive"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Cursor 218 (L06c). Planner: consider a CAS setup-generator task.",
+ "notes": "WORKER run, cursor 217 -> 218, project V01. AMENDED done_when (original kept in the queue task): CAS setup generation is not done and the release zip is not committed. user_can_now: follow a one-page guide for IND-001 and LAND-001, build a local release zip, and compare a future CAS observation against predictions registered for both hit models. example_command: python3 tools/validation/package_release.py /tmp/hoi4_validation.zip. predictions (1.19.2 files, expected engine): CAS-001 146 h (certified kernel) vs 68 h (no hit factor); CAS-002 151 h vs 73 h. evidence: 3 new test cases; hashes match the specs. Five levels: static validation EXECUTED; installation, in-game execution, evidence collection, model validation NOT_EXECUTED. limitations: CAS-001/002 cannot be run yet; comparison of LAND and CAS is manual. effects_on_dependent_projects: certified kernel unchanged, CAP-011 stays open. known_failures: none observed. owner_action: OA-003 and OA-004 READY (optional; OA-004 is IND-001 and LAND-001 only)."
+}

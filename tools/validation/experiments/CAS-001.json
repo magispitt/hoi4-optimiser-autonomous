@@ -1,0 +1,217 @@
+{
+ "schema": "experiment_spec/1",
+ "id": "CAS-001",
+ "catalogue_id": "CAS-001",
+ "title": "CAS ground damage without divisional anti-air: 5 GER 9/1 and 200 CAS attack 4 FRA infantry divisions on plains",
+ "question": "Does air-to-ground damage in combat follow the certified kernel (with a 40% hit chance) or the model without it, and how much does divisional anti-air remove?",
+ "game": {
+  "version": "1.19.2",
+  "version_basis": "PINNED_FILES",
+  "build_checksum": null,
+  "dlc": [],
+  "mods": []
+ },
+ "countries": [
+  {
+   "tag": "GER",
+   "role": "PLAYER"
+  },
+  {
+   "tag": "FRA",
+   "role": "SIDE_B"
+  }
+ ],
+ "start_date": "1940.5.10",
+ "technologies": {
+  "set": [
+   "basic_small_airframe",
+   "engines_1",
+   "aa_lmg",
+   "early_bombs",
+   "interwar_antiair",
+   "tech_support",
+   "tech_engineers"
+  ],
+  "note": "assumed by the lab scenario; no setup grants them yet"
+ },
+ "designs": [
+  {
+   "name": "cas_design",
+   "quantity": 200,
+   "lab_ref": "/sides/mine/cas/design"
+  }
+ ],
+ "compositions": [
+  {
+   "side": "mine",
+   "kind": "division",
+   "count": 5,
+   "lab_ref": "/sides/mine/groups/0"
+  },
+  {
+   "side": "mine",
+   "kind": "air_wing",
+   "count": 200,
+   "lab_ref": "/sides/mine/cas"
+  },
+  {
+   "side": "enemy",
+   "kind": "division",
+   "count": 4,
+   "lab_ref": "/sides/enemy/groups/0"
+  }
+ ],
+ "modifiers_and_conditions": [
+  {
+   "name": "plains",
+   "kind": "TERRAIN",
+   "value": "plains"
+  }
+ ],
+ "independent_variables": [
+  {
+   "name": "divisional_anti_air",
+   "levels": [
+    false
+   ]
+  }
+ ],
+ "controlled_variables": [
+  {
+   "name": "cas_planes",
+   "value": 200,
+   "how_controlled": "not yet controlled: no setup generator"
+  }
+ ],
+ "measured_outcomes": [
+  {
+   "name": "battle_duration",
+   "unit": "hours",
+   "observation_methods": [
+    "O07"
+   ],
+   "tolerance": null
+  },
+  {
+   "name": "defender_manpower_lost",
+   "unit": "men",
+   "observation_methods": [
+    "O07",
+    "O05"
+   ],
+   "tolerance": null
+  }
+ ],
+ "repetitions": {
+  "required": 3,
+  "deterministic": false,
+  "basis": "ESTIMATE: same as LAND-001; revise from observed variance"
+ },
+ "known_limitations": [
+  "The testing mod does not generate this setup: no verified script syntax in this repository for giving a chosen CAS design to an air wing and ordering its mission (FEASIBILITY.md S13, S14). It cannot be run yet.",
+  "The lab holds CAS constant for the whole battle: no interception, depletion, weather or air superiority.",
+  "Declaring war adds war-time modifiers."
+ ],
+ "owner_effort": {
+  "minutes": 60,
+  "provenance": "ESTIMATE",
+  "manual_steps": [
+   "None yet: not runnable until a setup generator exists"
+  ]
+ },
+ "lab_scenario": {
+  "lab": "land_lab",
+  "scenario": {
+   "schema": "land_lab_scenario/1",
+   "name": "CAS-001 GER with CAS attacks FRA without divisional anti-air",
+   "date": "1940.5.10",
+   "sides": {
+    "mine": {
+     "tag": "GER",
+     "assume_technologies": [
+      "basic_small_airframe",
+      "engines_1",
+      "aa_lmg",
+      "early_bombs"
+     ],
+     "groups": [
+      {
+       "template": "infantry_9_1",
+       "quantity": 5
+      }
+     ],
+     "cas": {
+      "planes": 200,
+      "design": {
+       "limit": 60
+      },
+      "night_fraction": 0.3333
+     }
+    },
+    "enemy": {
+     "tag": "FRA",
+     "assume_technologies": [
+      "interwar_antiair",
+      "tech_support",
+      "tech_engineers"
+     ],
+     "groups": [
+      {
+       "template": {
+        "name": "infantry_9_no_aa",
+        "line": {
+         "infantry": 9
+        },
+        "support": [
+         "engineer"
+        ]
+       },
+       "quantity": 4
+      }
+     ]
+    }
+   },
+   "battle": {
+    "terrain": "plains",
+    "attacker": "mine"
+   },
+   "engine": {
+    "engine": "expected"
+   }
+  }
+ },
+ "setup": {
+  "mechanisms": [
+   "S02",
+   "S13",
+   "S08"
+  ],
+  "interventions": [
+   {
+    "id": "declare_war",
+    "class": "UNAVOIDABLE_SIDE_EFFECT",
+    "purpose": "allow the divisions to fight",
+    "possible_influence": "war-time modifiers apply"
+   }
+  ]
+ },
+ "observation": {
+  "methods": [
+   "O05",
+   "O07"
+  ],
+  "automatic": false,
+  "fallback": "screenshots of the battle view"
+ },
+ "prediction": {
+  "status": "REGISTERED",
+  "assumptions": [
+   "certified Land Combat Simulator v2.9, pinned 1.19.2 files, expected-value engine",
+   "both CAS hit models are predicted; neither is selected",
+   "the lab's designer chooses the top ground-attack design within its limit"
+  ],
+  "registered_commit": "40b24b43076875570f9e596f24937cfd40034a61",
+  "sha256": "069ff888ef72e4d8b375ab5f7957b58e274321ef2bdae8196816934c01947ae1"
+ },
+ "dataset_role": "VALIDATION"
+}

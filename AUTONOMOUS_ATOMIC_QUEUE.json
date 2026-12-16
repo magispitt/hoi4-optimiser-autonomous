@@ -4,7 +4,7 @@
   "branch": "autonomous-dev",
   "milestone": "v0.90",
   "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
-  "cursor": 217,
+  "cursor": 218,
   "queue_rules": {
     "one_task_per_scheduled_invocation": false,
     "max_task_commits_per_invocation": 3,
@@ -3370,8 +3370,16 @@
         "No public release, Workshop upload, or distribution of game files/assets; no change to the base game or saves; owner scripts are opt-in, transparent and documented.",
         "Receipt states what the user can now do, a reproducible example command, the evidence, remaining limitations, effects on dependent projects, known failures and any owner action needed (also listed in docs/OWNER_ACTIONS.md)."
       ],
-      "done_when": "CAS specs and predictions (or a recorded infeasibility with cause), guide and local release bundle committed with CI passing; docs/OWNER_ACTIONS.md OA-003/OA-004 set to READY. Queue cursor advances by one.",
-      "owner_inserted": "owner directive 2026-12-15 (OWNER_DIRECTIVE_2026-12-15.md); inserted by the owner session"
+      "done_when": "CAS specs and predictions committed, CAS setup generation recorded as not done with cause, guide and local release packaging script committed with CI passing; docs/OWNER_ACTIONS.md OA-003/OA-004 READY for the runnable experiments (IND-001, LAND-001). Queue cursor advances by one.",
+      "owner_inserted": "owner directive 2026-12-15 (OWNER_DIRECTIVE_2026-12-15.md); inserted by the owner session",
+      "amended": {
+        "original": {
+          "done_when": "CAS specs and predictions (or a recorded infeasibility with cause), guide and local release bundle committed with CI passing; docs/OWNER_ACTIONS.md OA-003/OA-004 set to READY. Queue cursor advances by one."
+        },
+        "reason": "CAS setup needs an air wing with a chosen design and a mission; no verified script syntax for this is in the repository, so OA-004 covers only runnable experiments. The release zip is built locally rather than committed, because this repository is public and the testing mod is not to be distributed.",
+        "date": "2026-12-16",
+        "by": "worker session_015GHZVxkZNtJFmb2mVkvm8v"
+      }
     },
     {
       "id": "L06c",

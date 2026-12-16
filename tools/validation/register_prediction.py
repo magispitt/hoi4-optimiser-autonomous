@@ -37,6 +37,8 @@ def head_commit() -> str:
 
 def predict(spec: dict, commit: str, zip_path: Path = ZIP) -> dict:
     lab = spec["lab_scenario"]
+    if lab["lab"] == "land_lab" and any("cas" in x for x in lab["scenario"]["sides"].values()):
+        return predict_cas(spec, commit, zip_path)
     if lab["lab"] == "land_lab":
         return predict_land(spec, commit, zip_path)
     if lab["lab"] != "industry_lab":
@@ -116,6 +118,51 @@ def predict_land(spec: dict, commit: str, zip_path: Path = ZIP) -> dict:
                             "is a candidate EMPIRICALLY_CONTRADICTED after a game-version check (V02); inside the "
                             "ranges is consistency only, not EMPIRICALLY_SUPPORTED (no tolerance is fixed). Any "
                             "recalibration from these runs makes them CALIBRATION data."),
+        "assumptions": spec["prediction"]["assumptions"],
+    }
+
+
+CAS_HIT_MODELS = ("certified_kernel", "no_hit_factor")
+
+
+def predict_cas(spec: dict, commit: str, zip_path: Path = ZIP) -> dict:
+    """V01e: both CAS hit models, expected-value engine, so the observation can decide between them."""
+    import copy
+    from tools.approx import land_lab as ll
+    scenario = spec["lab_scenario"]["scenario"]
+    predicted, rep = {}, None
+    for model in CAS_HIT_MODELS:
+        sc = copy.deepcopy(scenario)
+        for side in sc["sides"].values():
+            if "cas" in side:
+                side["cas"]["hit_model"] = model
+        with zipfile.ZipFile(zip_path) as zf:
+            rep = ll.build_report(zf, sc)
+        result, losses = rep["results"]["value"]["expected"], rep["losses"]["value"]["expected"]
+        wing = rep["cas"]["value"]["mine"]
+        predicted[model] = {
+            "outcome": result["outcome"], "hours": result["hours"],
+            "manpower_lost": {s: round(losses[s]["manpower"], 6) for s in ("mine", "enemy")},
+            "replacement_ic": {s: round(losses[s]["replacement_ic"], 6) for s in ("mine", "enemy")},
+            "target_divisional_air_attack": round(wing["target_divisional_air_attack"], 6),
+            "cas_damage_removed_by_aa": round(wing["kernel_result"]["target_aa_damage_reduction"], 6),
+        }
+    return {
+        "schema": "validation_prediction/1",
+        "experiment_id": spec["id"],
+        "registered_before_observation": True,
+        "observations_present": False,
+        "dataset_role": "VALIDATION",
+        "game": {"version": spec["game"]["version"], "version_basis": spec["game"]["version_basis"],
+                 "archive_sha256": file_sha(zip_path)},
+        "repository_commit_at_generation": commit,
+        "scenario_sha256": canon_sha(scenario),
+        "lab": {"name": "land_lab", "report_schema": rep["schema"], "classification": rep["classification"],
+                "exactness_evidence": rep["exactness_evidence"]},
+        "predicted": {"hit_models": predicted},
+        "comparison_rule": ("The observed duration and defender losses are compared with both hit models. No tolerance "
+                            "is fixed: the closer model is a lead for CAPTURE_BACKLOG CAP-011, not "
+                            "EMPIRICALLY_SUPPORTED, and the certified kernel is not changed by it."),
         "assumptions": spec["prediction"]["assumptions"],
     }
 
