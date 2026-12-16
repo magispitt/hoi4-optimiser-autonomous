@@ -1,0 +1,34 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-16T08:05:43Z",
+ "run_finished_at": "2026-12-16T08:08:20Z",
+ "starting_commit": "16551bca771b34ae7b922a9a4891ad666ea740c4",
+ "precommit_head": "16551bca771b34ae7b922a9a4891ad666ea740c4",
+ "topic": "CI repair: air_lab example-list test did not include the L04b scenario ger_vs_fra_1940_cover",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/approx/tests/test_air_lab.py",
+  "runs/20261216T082500Z_CI_REPAIR_air_lab_example_list.json"
+ ],
+ "tests": [
+  {
+   "name": "tools/approx/tests/test_air_lab.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "35 passed"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "16551bca771b34ae7b922a9a4891ad666ea740c4",
+  "status": "FAIL",
+  "details": "HOI4 repository validation success; approximation tools run 49734341338 failed: tests (shard 19 of 20), 1 failed / 143 passed, plus the aggregate approx-tools job; no other job failed."
+ },
+ "evidence_used": [
+  "failed job log 153207683382"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Verify exact-SHA CI, then V01d (cursor 213, not advanced).",
+ "notes": "user_can_now: no new capability; restores a passing test suite for the L04b commit, so the ger_vs_fra_1940_cover air_lab example is now covered by the list, run and one-point-batch tests. example_command: python -m pytest tools/approx/tests/test_air_lab.py. cause: L04b added the scenario but the pinned EXAMPLES list was not updated and its local test selection omitted test_air_lab. The expectation is extended, not weakened. limitations: none added. effects_on_dependents: none. known_failures: none known. owner_action: none."
+}

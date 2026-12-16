@@ -17,7 +17,8 @@ from tools.approx import air_matchup as am
 from tools.approx.clausewitz import open_pinned
 
 EXAMPLES = ["eng_two_wings_30_day_campaign", "eng_vs_ger_fighters_equal_ic", "ger_heavy_vs_light_equal_ic",
-            "ger_vs_eng_1939_fighters", "ger_vs_eng_1939_superiority", "rom_vs_sov_1939_30_day_campaign"]
+            "ger_vs_eng_1939_fighters", "ger_vs_eng_1939_superiority",
+            "ger_vs_fra_1940_cover", "rom_vs_sov_1939_30_day_campaign"]
 
 
 @pytest.fixture(scope="module")
