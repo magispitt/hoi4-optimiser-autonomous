@@ -12,6 +12,8 @@ outside the game folder. Exported game files stay out of the public repository (
 Installation / real-install run: **NOT_EXECUTED** (needs you). In-game execution, evidence collection, model
 validation: not applicable to this tool. A new export is not support for the new version (see V02b/V02c).
 
+Old saves and rolling the game back: [OLD_SAVES.md](OLD_SAVES.md).
+
 ## 1. Prerequisites
 - Python 3.9+ (python.org). The script uses only the standard library and does not install anything.
 - A copy of this repository (download the ZIP from GitHub, branch `autonomous-dev`, or `git clone`).

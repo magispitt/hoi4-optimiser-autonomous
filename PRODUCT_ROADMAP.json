@@ -851,12 +851,12 @@
         "bootstrap/original_seed_control manifests"
       ],
       "status": "IN_PROGRESS",
-      "coverage": "V02a (2026-12-15, static level only): tools/gamedata/import_hoi4.py (+ .ps1 wrapper, derive_read_set.py, read_set.json) detects version/checksum/DLC, selects the project's read set, hashes, compares with the committed 1.19.2 manifest (gamedata/manifests/hoi4-1.19.2.manifest.json, 5660 files from the pinned archive) and writes a versioned export zip + manifest; exports go to the private repository magispitt/hoi4-gamedata as release assets. Tested only against a synthetic fake install. V02b (2026-12-15, static level only): tools/gamedata/registry.json + registry.py register game-data versions (1.19.2 baseline, default, unchanged behaviour; newer versions are private-release entries added by `registry.py register <manifest>`, fetched to a cache outside the git tree with gh api and SHA-256 verified); land_lab and register_prediction accept --game-version and --allow-version-mismatch, scenarios may carry game_version, and a mismatch fails closed (exit 2) or is labelled VERSION_MISMATCH. Not yet wired: air_lab, naval_lab, research_lab, industry_lab, combined_arms_lab, optimizers and the other tools that read the pinned zip directly. No newer version registered (none exported); no diff/impact or rollback doc yet; nothing run on a real install. V02c (2026-12-16, static level only): tools/gamedata/diff_versions.py reports per-area numeric/value/structural/scripted and id changes between two versions, old-evidence transfer status and a static impact map of tools and tests; tested on a synthetic modified copy of 1.19.2 only (sample in docs/gamedata/samples).",
+      "coverage": "V02a (2026-12-15, static level only): tools/gamedata/import_hoi4.py (+ .ps1 wrapper, derive_read_set.py, read_set.json) detects version/checksum/DLC, selects the project's read set, hashes, compares with the committed 1.19.2 manifest (gamedata/manifests/hoi4-1.19.2.manifest.json, 5660 files from the pinned archive) and writes a versioned export zip + manifest; exports go to the private repository magispitt/hoi4-gamedata as release assets. Tested only against a synthetic fake install. V02b (2026-12-15, static level only): tools/gamedata/registry.json + registry.py register game-data versions (1.19.2 baseline, default, unchanged behaviour; newer versions are private-release entries added by `registry.py register <manifest>`, fetched to a cache outside the git tree with gh api and SHA-256 verified); land_lab and register_prediction accept --game-version and --allow-version-mismatch, scenarios may carry game_version, and a mismatch fails closed (exit 2) or is labelled VERSION_MISMATCH. Not yet wired: air_lab, naval_lab, research_lab, industry_lab, combined_arms_lab, optimizers and the other tools that read the pinned zip directly. No newer version registered (none exported); no diff/impact or rollback doc yet; nothing run on a real install. V02c (2026-12-16, static level only): tools/gamedata/diff_versions.py reports per-area numeric/value/structural/scripted and id changes between two versions, old-evidence transfer status and a static impact map of tools and tests; tested on a synthetic modified copy of 1.19.2 only (sample in docs/gamedata/samples). V02d (2026-12-16, docs only): docs/gamedata/OLD_SAVES.md records the seven 1.19.2 saves as preserved historical evidence with SHA-256 and gives the cited Steam rollback procedure; nothing executed, and whether Steam still offers 1.19.2 is UNVERIFIED (OA-007).",
       "validation": "none",
       "gaps": [
         "Windows import utility (version detection, checksums, hashes, DLC list, minimal export).",
         "Version registry with mismatch guards; multiple versions side by side (V02b: registry, land_lab and prediction guards done; remaining laboratories and optimizers still read the pinned zip directly).",
-        "Old-save rollback procedure documentation.",
+        "Old-save reopening is documented (V02d) but unexecuted; availability of a 1.19.2 Steam branch is unverified.",
         "Storage of newer exports: proprietary files must not be published; location is an owner decision (the repository is public)."
       ],
       "initial_deliverable": "Import utility + manifests; registry with 1.19.2 preserved; diff and impact report (tested on synthetic changes until a newer export exists).",
@@ -869,12 +869,12 @@
         "note": "A new export alone is not support for a new version."
       },
       "next_work": [
-        "V02d rollback/old-save doc",
+        "OA-007 owner check of the Steam Betas list (optional)",
         "V02e version guard in air_lab, naval_lab, industry_lab, research_lab, combined_arms_lab",
         "V02f version-aware experiments and post-update re-run list (diff -> catalogue experiments and predictions)"
       ],
       "environment": "Scheduled cloud sessions have no HOI4 executable, Steam account, graphical environment, owner computer or newest game files. They can generate and statically check mod files, scripts, experiment specs and predictions, parse supplied evidence, and compare. In-game execution and evidence collection happen only when the owner voluntarily runs them.",
-      "latest_known_version": "1.20.2 (patch notes dated 2026-12-10, secondary source patched.gg; 1.20.1 checksum 724a reported 2026-11-26). The importer reads the actual installed version.",
+      "latest_known_version": "1.20.2 (10 December 2026, checksum 1ca0, HOI4 wiki Patches retrieved 2026-12-16; 1.20.1 checksum 724a reported 2026-11-26). The importer reads the actual installed version.",
       "readiness": {
         "version_detection": "STATIC_CHECKED (synthetic install; real install NOT_EXECUTED)",
         "data_migration": "UNTESTED",

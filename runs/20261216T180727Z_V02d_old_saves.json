@@ -1,0 +1,56 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-16T18:05:35Z",
+ "run_finished_at": "2026-12-16T18:07:27Z",
+ "starting_commit": "08345ba2a6e3c3370e4f2cc7fbf6ea0a58f08993",
+ "precommit_head": "08345ba2a6e3c3370e4f2cc7fbf6ea0a58f08993",
+ "topic": "V02d: old-save compatibility and Steam rollback procedure",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "docs/gamedata/OLD_SAVES.md",
+  "docs/gamedata/IMPORT_GUIDE.md",
+  "docs/OWNER_ACTIONS.md",
+  "PRODUCT_ROADMAP.json",
+  "AUTONOMOUS_ATOMIC_QUEUE.json"
+ ],
+ "tests": [
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "CONTROL_PLANE_OK"
+  },
+  {
+   "name": "tools/approx/tests/test_ci_workflow.py and tools/gamedata",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "50 passed"
+  },
+  {
+   "name": "tools/approx/tests/*readiness*",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "11 passed"
+  },
+  {
+   "name": "SHA-256 table in OLD_SAVES.md against evidence/raw_saves",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "7 of 7 OK"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "08345ba2a6e3c3370e4f2cc7fbf6ea0a58f08993",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools success (61 check runs, all success)."
+ },
+ "evidence_used": [
+  "headers and SHA-256 of evidence/raw_saves/*.hoi4",
+  "HOI4 wiki Patches, Paradox support rollback article, gamepatchlab downgrade page, Paradox forum thread (URLs and dates in OLD_SAVES.md)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Cursor 220 (O01b).",
+ "notes": "WORKER run, cursor 219 -> 220, project V02. user_can_now: identify which saves are preserved 1.19.2 evidence and follow a cited, cautious procedure to try reopening one. example_command: sha256sum evidence/raw_saves/*.hoi4 (compare with docs/gamedata/OLD_SAVES.md). evidence: all seven headers read v1.19.2.0 (d245). Five levels: static validation EXECUTED (headers, hashes); installation, in-game execution, evidence collection, model validation NOT_EXECUTED. remaining_limitations: 1.19.2 Steam branch availability UNVERIFIED (a third-party list omits it); no official side-by-side install method found; precautions untested. effects_on_dependent_projects: none; saves and certified artifacts unchanged. known_failures: none observed. owner_action: OA-007 (optional)."
+}
