@@ -119,14 +119,28 @@
   },
   "L05": {
    "laboratory": {
-    "status": "NOT_ASSESSED",
-    "evidence": [],
-    "failures": []
+    "status": "READY",
+    "evidence": [
+     "docs/industry_lab_examples/README.md: example questions computed from tools/approx/industry_scenarios (L05b)",
+     "tools/approx/tests/test_industry_lab_examples.py (each example runs from its file and reproduces its report byte for byte)",
+     "tools/approx/tests/test_industry_lab.py (a single-policy file equals the direct construction_plan / production_plan outputs)",
+     "readiness means consistent evaluation of specified policies by the documented model, not model validation and not policy search"
+    ],
+    "failures": [
+     "consumer-goods law change timing is not a policy input",
+     "no focuses, trade, start production lines or stockpile; start 1936.1.1 only"
+    ]
    },
    "model_validation": {
-    "status": "NOT_ASSESSED",
-    "evidence": [],
-    "failures": []
+    "status": "NOT_READY",
+    "evidence": [
+     "tools/approx/README.md trust rows for construction_plan, production_plan, resources"
+    ],
+    "failures": [
+     "construction speed CONTRADICTED by frozen UK midnight-tick saves (construction_check)",
+     "production speed, efficiency cap and efficiency-growth magnitude CONTRADICTED (production_check)",
+     "resource totals NOT_COMPARABLE with the accepted snapshot (resources_check)"
+    ]
    },
    "optimizer": {
     "status": "NOT_ASSESSED",

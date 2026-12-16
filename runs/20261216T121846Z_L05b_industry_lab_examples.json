@@ -1,0 +1,53 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-16T12:05:44Z",
+ "run_finished_at": "2026-12-16T12:18:46Z",
+ "starting_commit": "f8fb647512b1d80b46a81d0833e4943b30fd4e1b",
+ "precommit_head": "f8fb647512b1d80b46a81d0833e4943b30fd4e1b",
+ "topic": "L05b: Industrial Laboratory example policy questions, committed reports and L05 laboratory readiness",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "PRODUCT_ROADMAP.json",
+  "docs/industry_lab_examples/README.md",
+  "docs/industry_lab_examples/ger_allocation_war_1939.json",
+  "docs/industry_lab_examples/ger_allocation_war_1939.md",
+  "docs/industry_lab_examples/ger_switch_dates_war_1939.json",
+  "docs/industry_lab_examples/ger_switch_dates_war_1939.md",
+  "docs/industry_lab_examples/ger_switch_dates_war_1942.json",
+  "docs/industry_lab_examples/ger_switch_dates_war_1942.md",
+  "docs/industry_lab_examples/rom_switch_dates_war_1941.json",
+  "docs/industry_lab_examples/rom_switch_dates_war_1941.md",
+  "evidence/external_claims/stratemgames.json",
+  "runs/20261216T121846Z_L05b_industry_lab_examples.json",
+  "tools/approx/README.md",
+  "tools/approx/industry_scenarios/ger_allocation_war_1939.json",
+  "tools/approx/industry_scenarios/rom_switch_dates_war_1941.json",
+  "tools/approx/readiness.json",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/tests/test_industry_lab.py",
+  "tools/approx/tests/test_industry_lab_examples.py"
+ ],
+ "tests": [
+  {
+   "name": "pytest tools/approx/tests: test_industry_lab_examples, test_industry_lab, test_project_readiness, test_community_variants, test_community_baselines",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "45 passed in 348 s"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "f8fb647512b1d80b46a81d0833e4943b30fd4e1b",
+  "status": "PASS",
+  "details": "HOI4 repository validation success; approximation tools not triggered (path filter)."
+ },
+ "evidence_used": [
+  "pinned 1.19.2 game files through construction_plan / production_plan / resources",
+  "evidence/external_claims/stratemgames.json I06"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Verify exact-SHA CI, then the next queued task (V02c).",
+ "notes": "project: L05. user_can_now: read four computed answers to two industry questions (switch date against GER and ROM war dates; infantry-heavy vs artillery-heavy lines) and rerun or edit them. example_command: python -m tools.approx.industry_lab rom_switch_dates_war_1941 --format markdown. results: mil-only gives most military IC by the war date in all three switch-date files at all levels; model result only. readiness: L05 laboratory READY, model_validation NOT_READY (construction and production forecasts contradicted). claim I06: UNRESOLVED, not adopted. limitations: consumer-goods law change timing is not askable in industry_lab; no focuses, trade, start lines or stockpile; war dates are chosen inputs. effects_on_dependents: L05c and O05 can cite the committed reports; no tool code changed. regression change: test_industry_lab inventory now lists the two added examples. known_failures: none seen locally. owner_action: none. amendment: none (the objective's questions were examples; the law-timing one is recorded as unsupported)."
+}

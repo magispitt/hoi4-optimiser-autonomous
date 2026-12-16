@@ -15,7 +15,8 @@ from tools.approx import milestone_a_economy as eco
 from tools.approx import production_plan as pp
 from tools.approx.clausewitz import open_pinned
 
-EXAMPLES = ["ger_switch_dates_war_1939", "ger_switch_dates_war_1942"]
+EXAMPLES = ["ger_allocation_war_1939", "ger_switch_dates_war_1939", "ger_switch_dates_war_1942",
+            "rom_switch_dates_war_1941"]
 ALLOC = {"infantry_equipment_1": 0.6, "artillery_equipment_1": 0.4}
 WAR = "1938.3.15"
 
@@ -109,7 +110,7 @@ def test_committed_switch_date_example_runs_from_its_file():
     assert il.example_names() == EXAMPLES
     for name in EXAMPLES:
         il.validate_scenario(il.load_scenario(name))
-    code, out = _cli(il.main, [EXAMPLES[0], "--format", "markdown"])
+    code, out = _cli(il.main, ["ger_switch_dates_war_1939", "--format", "markdown"])
     assert code == 0, out
     for text in ("switch 1937.1", "switch 1938.1", "most military ic", "Factories by month", "## Not modelled"):
         assert text in out

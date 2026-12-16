@@ -1,0 +1,2899 @@
+{
+ "schema": "industry_lab/1",
+ "classification": "PLANNING_APPROXIMATION",
+ "exactness_evidence": false,
+ "name": "GER: when to switch from civilian to military construction, war on 1939.9.1",
+ "tag": "GER",
+ "start": "1936.1.1",
+ "war_date": "1939.9.1",
+ "levels": [
+  "low",
+  "central",
+  "high"
+ ],
+ "parameter_ranges": {
+  "value": {
+   "military_output_multiplier": {
+    "low": 1.05,
+    "central": 1.61785,
+    "high": 2.1857
+   },
+   "efficiency_cap": {
+    "low": 0.5,
+    "central": 0.75,
+    "high": 1.0
+   },
+   "efficiency_growth_multiplier": {
+    "low": 1.0,
+    "central": 2.024,
+    "high": 3.048
+   },
+   "construction_speed_multiplier": {
+    "low": 1.15,
+    "central": 2.7,
+    "high": 4.25
+   }
+  },
+  "status": "APPROXIMATED",
+  "note": "PROVISIONAL M017 levels; low = the model's own value, high = largest calibration observation (UK 1940.3, unverified transfer), central = midpoint"
+ },
+ "available_resources": {
+  "value": {
+   "oil": 2.0,
+   "aluminium": 87.0,
+   "rubber": 0.0,
+   "tungsten": 3.0,
+   "steel": 160.0,
+   "chromium": 3.0
+  },
+  "status": "APPROXIMATED",
+  "note": "domestic supply from start modifiers"
+ },
+ "policies": [
+  {
+   "name": "mil-only",
+   "inputs": {
+    "construction": {
+     "value": [
+      "mil-only"
+     ],
+     "status": "APPROXIMATED",
+     "note": "policy file input"
+    },
+    "consumer_goods_fraction": {
+     "value": 0.25,
+     "status": "APPROXIMATED",
+     "note": "common/ideas/_economic.txt:305 partial_economic_mobilisation.modifier.consumer_goods_expected_value read as the fraction of civilian factories on consumer goods; economy law partial_economic_mobilisation [SOURCE_DERIVED]"
+    },
+    "allocation": {
+     "value": {
+      "infantry_equipment_1": 0.6,
+      "artillery_equipment_1": 0.4
+     },
+     "status": "APPROXIMATED",
+     "note": "policy file input"
+    },
+    "naval_allocation": {
+     "value": {},
+     "status": "APPROXIMATED",
+     "note": "policy file input"
+    }
+   },
+   "at_war_date": {
+    "value": {
+     "civilian_factories": {
+      "low": 35,
+      "central": 35,
+      "high": 35
+     },
+     "military_factories": {
+      "low": 49,
+      "central": 79,
+      "high": 108
+     },
+     "military_ic": {
+      "low": 84202.027737,
+      "central": 287464.492898,
+      "high": 675118.661592
+     },
+     "naval_ic": {
+      "low": 0,
+      "central": 0,
+      "high": 0
+     },
+     "equipment_units": {
+      "infantry_equipment_1": {
+       "low": 101042,
+       "central": 344957,
+       "high": 810142
+      },
+      "artillery_equipment_1": {
+       "low": 9623,
+       "central": 32853,
+       "high": 77156
+      }
+     },
+     "resource_demand": {
+      "oil": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      },
+      "aluminium": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      },
+      "rubber": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      },
+      "tungsten": {
+       "low": 19.6,
+       "central": 31.6,
+       "high": 43.2
+      },
+      "steel": {
+       "low": 98.0,
+       "central": 158.0,
+       "high": 216.0
+      },
+      "chromium": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      }
+     },
+     "resource_shortfall": {
+      "oil": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      },
+      "aluminium": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      },
+      "rubber": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      },
+      "tungsten": {
+       "low": 16.6,
+       "central": 28.6,
+       "high": 40.2
+      },
+      "steel": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 56.0
+      },
+      "chromium": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      }
+     }
+    },
+    "status": "APPROXIMATED",
+    "note": "construction_plan / production_plan / resources outputs"
+   },
+   "monthly": {
+    "value": [
+     {
+      "date": "1936.2.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 29
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1936.3.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 30,
+       "high": 30
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1936.4.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 30,
+       "high": 32
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1936.5.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 29,
+       "central": 32,
+       "high": 34
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1936.6.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 30,
+       "central": 33,
+       "high": 36
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1936.7.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 30,
+       "central": 34,
+       "high": 38
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1936.8.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 30,
+       "central": 35,
+       "high": 40
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1936.9.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 31,
+       "central": 36,
+       "high": 42
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1936.10.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 32,
+       "central": 38,
+       "high": 44
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1936.11.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 32,
+       "central": 39,
+       "high": 45
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1936.12.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 33,
+       "central": 40,
+       "high": 47
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1937.1.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 33,
+       "central": 41,
+       "high": 49
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1937.2.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 34,
+       "central": 42,
+       "high": 51
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1937.3.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 34,
+       "central": 43,
+       "high": 53
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1937.4.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 35,
+       "central": 45,
+       "high": 55
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1937.5.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 35,
+       "central": 46,
+       "high": 56
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1937.6.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 36,
+       "central": 47,
+       "high": 58
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1937.7.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 36,
+       "central": 48,
+       "high": 60
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1937.8.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 37,
+       "central": 49,
+       "high": 62
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1937.9.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 37,
+       "central": 50,
+       "high": 64
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1937.10.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 38,
+       "central": 52,
+       "high": 66
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1937.11.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 38,
+       "central": 53,
+       "high": 68
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1937.12.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 39,
+       "central": 54,
+       "high": 69
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1938.1.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 39,
+       "central": 55,
+       "high": 71
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1938.2.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 40,
+       "central": 56,
+       "high": 73
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1938.3.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 40,
+       "central": 57,
+       "high": 75
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1938.4.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 41,
+       "central": 59,
+       "high": 77
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1938.5.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 41,
+       "central": 60,
+       "high": 79
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1938.6.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 42,
+       "central": 61,
+       "high": 80
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1938.7.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 42,
+       "central": 62,
+       "high": 82
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1938.8.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 43,
+       "central": 63,
+       "high": 84
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1938.9.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 43,
+       "central": 65,
+       "high": 86
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1938.10.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 44,
+       "central": 66,
+       "high": 88
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1938.11.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 44,
+       "central": 67,
+       "high": 90
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1938.12.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 45,
+       "central": 68,
+       "high": 92
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1939.1.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 45,
+       "central": 69,
+       "high": 93
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1939.2.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 46,
+       "central": 70,
+       "high": 95
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1939.3.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 46,
+       "central": 72,
+       "high": 97
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1939.4.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 47,
+       "central": 73,
+       "high": 99
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1939.5.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 47,
+       "central": 74,
+       "high": 101
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1939.6.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 48,
+       "central": 75,
+       "high": 103
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1939.7.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 48,
+       "central": 76,
+       "high": 104
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1939.8.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 49,
+       "central": 77,
+       "high": 106
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1939.9.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 49,
+       "central": 79,
+       "high": 108
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     }
+    ],
+    "status": "APPROXIMATED",
+    "note": "construction_plan monthly rows up to the war date"
+   },
+   "slots_exhausted_on": {
+    "low": null,
+    "central": null,
+    "high": null
+   }
+  },
+  {
+   "name": "switch 1937.1",
+   "inputs": {
+    "construction": {
+     "value": [
+      "civ-first-until",
+      "1937.1.1"
+     ],
+     "status": "APPROXIMATED",
+     "note": "policy file input"
+    },
+    "consumer_goods_fraction": {
+     "value": 0.25,
+     "status": "APPROXIMATED",
+     "note": "common/ideas/_economic.txt:305 partial_economic_mobilisation.modifier.consumer_goods_expected_value read as the fraction of civilian factories on consumer goods; economy law partial_economic_mobilisation [SOURCE_DERIVED]"
+    },
+    "allocation": {
+     "value": {
+      "infantry_equipment_1": 0.6,
+      "artillery_equipment_1": 0.4
+     },
+     "status": "APPROXIMATED",
+     "note": "policy file input"
+    },
+    "naval_allocation": {
+     "value": {},
+     "status": "APPROXIMATED",
+     "note": "policy file input"
+    }
+   },
+   "at_war_date": {
+    "value": {
+     "civilian_factories": {
+      "low": 40,
+      "central": 47,
+      "high": 54
+     },
+     "military_factories": {
+      "low": 43,
+      "central": 74,
+      "high": 102
+     },
+     "military_ic": {
+      "low": 72168.950596,
+      "central": 235392.546887,
+      "high": 574239.835923
+     },
+     "naval_ic": {
+      "low": 0,
+      "central": 0,
+      "high": 0
+     },
+     "equipment_units": {
+      "infantry_equipment_1": {
+       "low": 86602,
+       "central": 282471,
+       "high": 689087
+      },
+      "artillery_equipment_1": {
+       "low": 8247,
+       "central": 26902,
+       "high": 65627
+      }
+     },
+     "resource_demand": {
+      "oil": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      },
+      "aluminium": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      },
+      "rubber": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      },
+      "tungsten": {
+       "low": 17.2,
+       "central": 29.6,
+       "high": 40.8
+      },
+      "steel": {
+       "low": 86.0,
+       "central": 148.0,
+       "high": 204.0
+      },
+      "chromium": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      }
+     },
+     "resource_shortfall": {
+      "oil": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      },
+      "aluminium": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      },
+      "rubber": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      },
+      "tungsten": {
+       "low": 14.2,
+       "central": 26.6,
+       "high": 37.8
+      },
+      "steel": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 44.0
+      },
+      "chromium": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      }
+     }
+    },
+    "status": "APPROXIMATED",
+    "note": "construction_plan / production_plan / resources outputs"
+   },
+   "monthly": {
+    "value": [
+     {
+      "date": "1936.2.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1936.3.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 37
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 10
+      }
+     },
+     {
+      "date": "1936.4.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 37,
+       "high": 38
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 10,
+       "high": 10
+      }
+     },
+     {
+      "date": "1936.5.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 37,
+       "high": 39
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 10,
+       "high": 10
+      }
+     },
+     {
+      "date": "1936.6.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 38,
+       "high": 40
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 10,
+       "high": 10
+      }
+     },
+     {
+      "date": "1936.7.1",
+      "civilian_factories": {
+       "low": 36,
+       "central": 39,
+       "high": 42
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 10,
+       "high": 11
+      }
+     },
+     {
+      "date": "1936.8.1",
+      "civilian_factories": {
+       "low": 36,
+       "central": 39,
+       "high": 43
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 10,
+       "high": 11
+      }
+     },
+     {
+      "date": "1936.9.1",
+      "civilian_factories": {
+       "low": 37,
+       "central": 41,
+       "high": 45
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 11,
+       "high": 12
+      }
+     },
+     {
+      "date": "1936.10.1",
+      "civilian_factories": {
+       "low": 37,
+       "central": 41,
+       "high": 46
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 11,
+       "high": 12
+      }
+     },
+     {
+      "date": "1936.11.1",
+      "civilian_factories": {
+       "low": 37,
+       "central": 42,
+       "high": 48
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 11,
+       "high": 12
+      }
+     },
+     {
+      "date": "1936.12.1",
+      "civilian_factories": {
+       "low": 37,
+       "central": 43,
+       "high": 49
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 11,
+       "high": 13
+      }
+     },
+     {
+      "date": "1937.1.1",
+      "civilian_factories": {
+       "low": 38,
+       "central": 44,
+       "high": 51
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 11,
+       "high": 13
+      }
+     },
+     {
+      "date": "1937.2.1",
+      "civilian_factories": {
+       "low": 38,
+       "central": 45,
+       "high": 53
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1937.3.1",
+      "civilian_factories": {
+       "low": 39,
+       "central": 46,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 29
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1937.4.1",
+      "civilian_factories": {
+       "low": 39,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 32
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1937.5.1",
+      "civilian_factories": {
+       "low": 39,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 30,
+       "high": 35
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1937.6.1",
+      "civilian_factories": {
+       "low": 39,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 31,
+       "high": 38
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1937.7.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 29,
+       "central": 33,
+       "high": 41
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1937.8.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 29,
+       "central": 35,
+       "high": 43
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1937.9.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 29,
+       "central": 36,
+       "high": 46
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1937.10.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 31,
+       "central": 38,
+       "high": 49
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1937.11.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 31,
+       "central": 39,
+       "high": 52
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1937.12.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 31,
+       "central": 41,
+       "high": 55
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1938.1.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 31,
+       "central": 42,
+       "high": 58
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1938.2.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 33,
+       "central": 44,
+       "high": 61
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1938.3.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 33,
+       "central": 46,
+       "high": 63
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1938.4.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 33,
+       "central": 47,
+       "high": 66
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1938.5.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 35,
+       "central": 49,
+       "high": 69
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1938.6.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 35,
+       "central": 50,
+       "high": 72
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1938.7.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 35,
+       "central": 52,
+       "high": 75
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1938.8.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 35,
+       "central": 53,
+       "high": 78
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1938.9.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 37,
+       "central": 55,
+       "high": 81
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1938.10.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 37,
+       "central": 57,
+       "high": 83
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1938.11.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 37,
+       "central": 58,
+       "high": 86
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1938.12.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 39,
+       "central": 60,
+       "high": 89
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1939.1.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 39,
+       "central": 61,
+       "high": 92
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1939.2.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 39,
+       "central": 63,
+       "high": 95
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1939.3.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 39,
+       "central": 64,
+       "high": 98
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1939.4.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 41,
+       "central": 66,
+       "high": 100
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1939.5.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 41,
+       "central": 68,
+       "high": 102
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1939.6.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 41,
+       "central": 69,
+       "high": 102
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1939.7.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 43,
+       "central": 71,
+       "high": 102
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1939.8.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 43,
+       "central": 72,
+       "high": 102
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1939.9.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 47,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 43,
+       "central": 74,
+       "high": 102
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     }
+    ],
+    "status": "APPROXIMATED",
+    "note": "construction_plan monthly rows up to the war date"
+   },
+   "slots_exhausted_on": {
+    "low": null,
+    "central": null,
+    "high": "1939.3.22"
+   }
+  },
+  {
+   "name": "switch 1938.1",
+   "inputs": {
+    "construction": {
+     "value": [
+      "civ-first-until",
+      "1938.1.1"
+     ],
+     "status": "APPROXIMATED",
+     "note": "policy file input"
+    },
+    "consumer_goods_fraction": {
+     "value": 0.25,
+     "status": "APPROXIMATED",
+     "note": "common/ideas/_economic.txt:305 partial_economic_mobilisation.modifier.consumer_goods_expected_value read as the fraction of civilian factories on consumer goods; economy law partial_economic_mobilisation [SOURCE_DERIVED]"
+    },
+    "allocation": {
+     "value": {
+      "infantry_equipment_1": 0.6,
+      "artillery_equipment_1": 0.4
+     },
+     "status": "APPROXIMATED",
+     "note": "policy file input"
+    },
+    "naval_allocation": {
+     "value": {},
+     "status": "APPROXIMATED",
+     "note": "policy file input"
+    }
+   },
+   "at_war_date": {
+    "value": {
+     "civilian_factories": {
+      "low": 45,
+      "central": 60,
+      "high": 80
+     },
+     "military_factories": {
+      "low": 36,
+      "central": 63,
+      "high": 76
+     },
+     "military_ic": {
+      "low": 63891.362998,
+      "central": 189381.039872,
+      "high": 419183.06461
+     },
+     "naval_ic": {
+      "low": 0,
+      "central": 0,
+      "high": 0
+     },
+     "equipment_units": {
+      "infantry_equipment_1": {
+       "low": 76669,
+       "central": 227257,
+       "high": 503019
+      },
+      "artillery_equipment_1": {
+       "low": 7301,
+       "central": 21643,
+       "high": 47906
+      }
+     },
+     "resource_demand": {
+      "oil": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      },
+      "aluminium": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      },
+      "rubber": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      },
+      "tungsten": {
+       "low": 14.4,
+       "central": 25.2,
+       "high": 30.4
+      },
+      "steel": {
+       "low": 72.0,
+       "central": 126.0,
+       "high": 152.0
+      },
+      "chromium": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      }
+     },
+     "resource_shortfall": {
+      "oil": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      },
+      "aluminium": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      },
+      "rubber": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      },
+      "tungsten": {
+       "low": 11.4,
+       "central": 22.2,
+       "high": 27.4
+      },
+      "steel": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      },
+      "chromium": {
+       "low": 0.0,
+       "central": 0.0,
+       "high": 0.0
+      }
+     }
+    },
+    "status": "APPROXIMATED",
+    "note": "construction_plan / production_plan / resources outputs"
+   },
+   "monthly": {
+    "value": [
+     {
+      "date": "1936.2.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 35
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 9
+      }
+     },
+     {
+      "date": "1936.3.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 35,
+       "high": 37
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 9,
+       "high": 10
+      }
+     },
+     {
+      "date": "1936.4.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 37,
+       "high": 38
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 10,
+       "high": 10
+      }
+     },
+     {
+      "date": "1936.5.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 37,
+       "high": 39
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 10,
+       "high": 10
+      }
+     },
+     {
+      "date": "1936.6.1",
+      "civilian_factories": {
+       "low": 35,
+       "central": 38,
+       "high": 40
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 10,
+       "high": 10
+      }
+     },
+     {
+      "date": "1936.7.1",
+      "civilian_factories": {
+       "low": 36,
+       "central": 39,
+       "high": 42
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 10,
+       "high": 11
+      }
+     },
+     {
+      "date": "1936.8.1",
+      "civilian_factories": {
+       "low": 36,
+       "central": 39,
+       "high": 43
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 9,
+       "central": 10,
+       "high": 11
+      }
+     },
+     {
+      "date": "1936.9.1",
+      "civilian_factories": {
+       "low": 37,
+       "central": 41,
+       "high": 45
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 11,
+       "high": 12
+      }
+     },
+     {
+      "date": "1936.10.1",
+      "civilian_factories": {
+       "low": 37,
+       "central": 41,
+       "high": 46
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 11,
+       "high": 12
+      }
+     },
+     {
+      "date": "1936.11.1",
+      "civilian_factories": {
+       "low": 37,
+       "central": 42,
+       "high": 48
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 11,
+       "high": 12
+      }
+     },
+     {
+      "date": "1936.12.1",
+      "civilian_factories": {
+       "low": 37,
+       "central": 43,
+       "high": 49
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 11,
+       "high": 13
+      }
+     },
+     {
+      "date": "1937.1.1",
+      "civilian_factories": {
+       "low": 38,
+       "central": 44,
+       "high": 51
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 11,
+       "high": 13
+      }
+     },
+     {
+      "date": "1937.2.1",
+      "civilian_factories": {
+       "low": 38,
+       "central": 45,
+       "high": 53
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1937.3.1",
+      "civilian_factories": {
+       "low": 39,
+       "central": 46,
+       "high": 54
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1937.4.1",
+      "civilian_factories": {
+       "low": 39,
+       "central": 47,
+       "high": 56
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 14
+      }
+     },
+     {
+      "date": "1937.5.1",
+      "civilian_factories": {
+       "low": 39,
+       "central": 48,
+       "high": 58
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 12,
+       "high": 15
+      }
+     },
+     {
+      "date": "1937.6.1",
+      "civilian_factories": {
+       "low": 39,
+       "central": 49,
+       "high": 60
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 13,
+       "high": 15
+      }
+     },
+     {
+      "date": "1937.7.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 50,
+       "high": 62
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 13,
+       "high": 16
+      }
+     },
+     {
+      "date": "1937.8.1",
+      "civilian_factories": {
+       "low": 40,
+       "central": 51,
+       "high": 64
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 10,
+       "central": 13,
+       "high": 16
+      }
+     },
+     {
+      "date": "1937.9.1",
+      "civilian_factories": {
+       "low": 41,
+       "central": 52,
+       "high": 67
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 11,
+       "central": 13,
+       "high": 17
+      }
+     },
+     {
+      "date": "1937.10.1",
+      "civilian_factories": {
+       "low": 41,
+       "central": 53,
+       "high": 69
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 11,
+       "central": 14,
+       "high": 18
+      }
+     },
+     {
+      "date": "1937.11.1",
+      "civilian_factories": {
+       "low": 41,
+       "central": 54,
+       "high": 71
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 11,
+       "central": 14,
+       "high": 18
+      }
+     },
+     {
+      "date": "1937.12.1",
+      "civilian_factories": {
+       "low": 41,
+       "central": 55,
+       "high": 74
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 11,
+       "central": 14,
+       "high": 19
+      }
+     },
+     {
+      "date": "1938.1.1",
+      "civilian_factories": {
+       "low": 42,
+       "central": 57,
+       "high": 76
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 11,
+       "central": 15,
+       "high": 19
+      }
+     },
+     {
+      "date": "1938.2.1",
+      "civilian_factories": {
+       "low": 42,
+       "central": 58,
+       "high": 79
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 28
+      },
+      "consumer_goods_factories": {
+       "low": 11,
+       "central": 15,
+       "high": 20
+      }
+     },
+     {
+      "date": "1938.3.1",
+      "civilian_factories": {
+       "low": 43,
+       "central": 59,
+       "high": 80
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 28,
+       "high": 31
+      },
+      "consumer_goods_factories": {
+       "low": 11,
+       "central": 15,
+       "high": 20
+      }
+     },
+     {
+      "date": "1938.4.1",
+      "civilian_factories": {
+       "low": 43,
+       "central": 60,
+       "high": 80
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 29,
+       "high": 35
+      },
+      "consumer_goods_factories": {
+       "low": 11,
+       "central": 15,
+       "high": 20
+      }
+     },
+     {
+      "date": "1938.5.1",
+      "civilian_factories": {
+       "low": 43,
+       "central": 60,
+       "high": 80
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 32,
+       "high": 39
+      },
+      "consumer_goods_factories": {
+       "low": 11,
+       "central": 15,
+       "high": 20
+      }
+     },
+     {
+      "date": "1938.6.1",
+      "civilian_factories": {
+       "low": 44,
+       "central": 60,
+       "high": 80
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 33,
+       "high": 43
+      },
+      "consumer_goods_factories": {
+       "low": 11,
+       "central": 15,
+       "high": 20
+      }
+     },
+     {
+      "date": "1938.7.1",
+      "civilian_factories": {
+       "low": 44,
+       "central": 60,
+       "high": 80
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 35,
+       "high": 48
+      },
+      "consumer_goods_factories": {
+       "low": 11,
+       "central": 15,
+       "high": 20
+      }
+     },
+     {
+      "date": "1938.8.1",
+      "civilian_factories": {
+       "low": 45,
+       "central": 60,
+       "high": 80
+      },
+      "military_factories": {
+       "low": 28,
+       "central": 38,
+       "high": 53
+      },
+      "consumer_goods_factories": {
+       "low": 12,
+       "central": 15,
+       "high": 20
+      }
+     },
+     {
+      "date": "1938.9.1",
+      "civilian_factories": {
+       "low": 45,
+       "central": 60,
+       "high": 80
+      },
+      "military_factories": {
+       "low": 29,
+       "central": 39,
+       "high": 57
+      },
+      "consumer_goods_factories": {
+       "low": 12,
+       "central": 15,
+       "high": 20
+      }
+     },
+     {
+      "date": "1938.10.1",
+      "civilian_factories": {
+       "low": 45,
+       "central": 60,
+       "high": 80
+      },
+      "military_factories": {
+       "low": 29,
+       "central": 41,
+       "high": 61
+      },
+      "consumer_goods_factories": {
+       "low": 12,
+       "central": 15,
+       "high": 20
+      }
+     },
+     {
+      "date": "1938.11.1",
+      "civilian_factories": {
+       "low": 45,
+       "central": 60,
+       "high": 80
+      },
+      "military_factories": {
+       "low": 30,
+       "central": 44,
+       "high": 65
+      },
+      "consumer_goods_factories": {
+       "low": 12,
+       "central": 15,
+       "high": 20
+      }
+     },
+     {
+      "date": "1938.12.1",
+      "civilian_factories": {
+       "low": 45,
+       "central": 60,
+       "high": 80
+      },
+      "military_factories": {
+       "low": 30,
+       "central": 45,
+       "high": 69
+      },
+      "consumer_goods_factories": {
+       "low": 12,
+       "central": 15,
+       "high": 20
+      }
+     },
+     {
+      "date": "1939.1.1",
+      "civilian_factories": {
+       "low": 45,
+       "central": 60,
+       "high": 80
+      },
+      "military_factories": {
+       "low": 31,
+       "central": 48,
+       "high": 74
+      },
+      "consumer_goods_factories": {
+       "low": 12,
+       "central": 15,
+       "high": 20
+      }
+     },
+     {
+      "date": "1939.2.1",
+      "civilian_factories": {
+       "low": 45,
+       "central": 60,
+       "high": 80
+      },
+      "military_factories": {
+       "low": 32,
+       "central": 50,
+       "high": 76
+      },
+      "consumer_goods_factories": {
+       "low": 12,
+       "central": 15,
+       "high": 20
+      }
+     },
+     {
+      "date": "1939.3.1",
+      "civilian_factories": {
+       "low": 45,
+       "central": 60,
+       "high": 80
+      },
+      "military_factories": {
+       "low": 32,
+       "central": 51,
+       "high": 76
+      },
+      "consumer_goods_factories": {
+       "low": 12,
+       "central": 15,
+       "high": 20
+      }
+     },
+     {
+      "date": "1939.4.1",
+      "civilian_factories": {
+       "low": 45,
+       "central": 60,
+       "high": 80
+      },
+      "military_factories": {
+       "low": 33,
+       "central": 54,
+       "high": 76
+      },
+      "consumer_goods_factories": {
+       "low": 12,
+       "central": 15,
+       "high": 20
+      }
+     },
+     {
+      "date": "1939.5.1",
+      "civilian_factories": {
+       "low": 45,
+       "central": 60,
+       "high": 80
+      },
+      "military_factories": {
+       "low": 33,
+       "central": 56,
+       "high": 76
+      },
+      "consumer_goods_factories": {
+       "low": 12,
+       "central": 15,
+       "high": 20
+      }
+     },
+     {
+      "date": "1939.6.1",
+      "civilian_factories": {
+       "low": 45,
+       "central": 60,
+       "high": 80
+      },
+      "military_factories": {
+       "low": 34,
+       "central": 57,
+       "high": 76
+      },
+      "consumer_goods_factories": {
+       "low": 12,
+       "central": 15,
+       "high": 20
+      }
+     },
+     {
+      "date": "1939.7.1",
+      "civilian_factories": {
+       "low": 45,
+       "central": 60,
+       "high": 80
+      },
+      "military_factories": {
+       "low": 35,
+       "central": 60,
+       "high": 76
+      },
+      "consumer_goods_factories": {
+       "low": 12,
+       "central": 15,
+       "high": 20
+      }
+     },
+     {
+      "date": "1939.8.1",
+      "civilian_factories": {
+       "low": 45,
+       "central": 60,
+       "high": 80
+      },
+      "military_factories": {
+       "low": 35,
+       "central": 62,
+       "high": 76
+      },
+      "consumer_goods_factories": {
+       "low": 12,
+       "central": 15,
+       "high": 20
+      }
+     },
+     {
+      "date": "1939.9.1",
+      "civilian_factories": {
+       "low": 45,
+       "central": 60,
+       "high": 80
+      },
+      "military_factories": {
+       "low": 36,
+       "central": 63,
+       "high": 76
+      },
+      "consumer_goods_factories": {
+       "low": 12,
+       "central": 15,
+       "high": 20
+      }
+     }
+    ],
+    "status": "APPROXIMATED",
+    "note": "construction_plan monthly rows up to the war date"
+   },
+   "slots_exhausted_on": {
+    "low": null,
+    "central": null,
+    "high": "1938.12.24"
+   }
+  }
+ ],
+ "ranking": {
+  "value": {
+   "military_ic": {
+    "best": {
+     "low": [
+      "mil-only"
+     ],
+     "central": [
+      "mil-only"
+     ],
+     "high": [
+      "mil-only"
+     ]
+    },
+    "holds_across_levels": true
+   }
+  },
+  "status": "APPROXIMATED",
+  "note": "military IC produced by the war date; it is not a combat verdict and ignores what the civilian factories left at the war date are worth"
+ },
+ "unresolved": [
+  {
+   "value": "construction and production forecasts are contradicted by the frozen save evidence (construction_check, production_check); the range brackets four named parameters only",
+   "status": "UNRESOLVED"
+  },
+  {
+   "value": "the effect of a resource shortfall on output is not modelled: equipment counts assume every line is supplied, and trade is not simulated",
+   "status": "UNRESOLVED"
+  },
+  {
+   "value": "modifiers gained after the start (laws, focuses, research, advisors, MIOs) are not applied",
+   "status": "UNRESOLVED"
+  },
+  {
+   "value": "the start production lines and stockpile are not included: counts are output from new lines only",
+   "status": "UNRESOLVED"
+  }
+ ]
+}

@@ -2003,6 +2003,8 @@ The report puts the policies side by side at the war date: civilian and military
 
 The two bundled GER examples compare switch dates against a 1939.9.1 and a 1942.1.1 war date. In this model `mil-only` produces the most military IC at both horizons and all three levels; the gap to a 1937.1 switch narrows with the later horizon (central level: about 18% to 8%). That is a result of this contradicted model for one country and one allocation, not a general rule. PLANNING_APPROXIMATION, never exactness evidence.
 
+Worked example questions with committed reports (L05b): `docs/industry_lab_examples/README.md`.
+
 ## Research Laboratory (`research_lab.py`, L06a)
 
 ```

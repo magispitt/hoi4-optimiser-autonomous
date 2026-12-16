@@ -1,0 +1,28 @@
+{
+ "schema": "industry_lab_scenario/1",
+ "name": "GER: infantry-heavy or artillery-heavy production, war on 1939.9.1",
+ "tag": "GER",
+ "war_date": "1939.9.1",
+ "policies": [
+  {
+   "name": "infantry-heavy 80/20",
+   "construction": [
+    "mil-only"
+   ],
+   "allocation": {
+    "infantry_equipment_1": 0.8,
+    "artillery_equipment_1": 0.2
+   }
+  },
+  {
+   "name": "artillery-heavy 40/60",
+   "construction": [
+    "mil-only"
+   ],
+   "allocation": {
+    "infantry_equipment_1": 0.4,
+    "artillery_equipment_1": 0.6
+   }
+  }
+ ]
+}
