@@ -16,7 +16,7 @@ PLANNING_APPROXIMATION: not exactness evidence.
 | mine quantity=16, weather_naval_hit_factor=0.75 | 51930.0 | 38250.0 | 0.030 | 0.066 | 0.284 | 0.265 | 1503.0 | 2534.5 | 1.686 | mine | 0.625 | 0.250 |
 | mine quantity=16, weather_naval_hit_factor=1.0 | 51930.0 | 38250.0 | 0.038 | 0.082 | 0.352 | 0.328 | 1865.9 | 3133.4 | 1.679 | mine | 0.625 | 0.250 |
 
-Sensitivity to battle.weather_naval_hit_factor (ic_exchange, higher is better):
+Sensitivity to battle.weather_naval_hit_factor (ic_exchange, higher is better; PLANNING_APPROXIMATION, NOT VALIDATED IN GAME):
 - 0.500: best mine quantity=16 by 14.2% [mine quantity=4 1.344; mine quantity=8 1.519; mine quantity=16 1.771]
 - 0.750: best mine quantity=16 by 15.4% [mine quantity=4 1.286; mine quantity=8 1.426; mine quantity=16 1.686]
 - 1.000: best mine quantity=16 by 16.9% [mine quantity=4 1.268; mine quantity=8 1.395; mine quantity=16 1.679]

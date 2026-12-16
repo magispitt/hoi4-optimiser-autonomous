@@ -1,0 +1,37 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-16T02:05:38Z",
+ "run_finished_at": "2026-12-16T02:09:10Z",
+ "starting_commit": "58bfa265be6e71a2b7b0bbd4ca7272260fc4305b",
+ "precommit_head": "58bfa265be6e71a2b7b0bbd4ca7272260fc4305b",
+ "topic": "CI repair: air and naval batch examples stale after R016 changed the shared sensitivity header",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "docs/air_lab_examples/ger_vs_eng_1939_by_detection.md",
+  "docs/air_lab_examples/ger_vs_eng_1939_by_mission_efficiency.md",
+  "docs/naval_lab_examples/eng_screen_count_by_weather.md",
+  "runs/20261216T021000Z_CI_REPAIR_air_naval_sensitivity_header.json"
+ ],
+ "tests": [
+  {
+   "name": "test_air_lab_examples.py, test_budget_guard.py, test_naval_lab_examples.py::test_batch_report_is_reproduced_from_its_file[eng_screen_count_by_weather]",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "18 passed"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "58bfa265be6e71a2b7b0bbd4ca7272260fc4305b",
+  "status": "FAIL",
+  "details": "HOI4 repository validation success; approximation tools run 49682599979 failed: shard 11 (2 air batch examples) and shard 12 (1 naval batch example)."
+ },
+ "evidence_used": [
+  "failed job logs 153035584364 and 153035584975",
+  "regenerated reports from the committed batch files"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Verify exact-SHA CI, then R016b (cursor 211, not advanced).",
+ "notes": "user_can_now: the three committed air/naval batch examples again match what the tools print, including the NOT VALIDATED IN GAME label on their sensitivity verdicts. example_command: python -m pytest tools/approx/tests/test_air_lab_examples.py. cause: land_lab_batch._sensitivity_lines is shared with air_lab_batch and naval_lab_batch; R016 added the label there but its local tests did not include the air and naval example tests. evidence: regenerated diff is the header line only in three files; no number or ranking changed; no test changed. limitations: air/naval budget guard remains R016b. effects_on_dependents: none. known_failures: none known. owner_action: none."
+}
