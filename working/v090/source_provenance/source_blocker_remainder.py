@@ -65,7 +65,8 @@ INSTANCE_EVIDENCE = {
 
 # v3 root field -> next evidence needed.
 FIELD_EVIDENCE = {
-    "active_dlc_ids": "A source-defined bit order for the serialized DLC bitset.",
+    "active_dlc_ids": ("A source-defined bit order for the serialized DLC bitset; A039 found none in the pinned "
+                       "archive (DLC_BIT_ORDER_SEARCH.md), so it must come from outside those files."),
     "active_identifiers": "A source-backed active-leader pointer rule and complete decision/conditional identities.",
     "active_persistent_effects": "Source binding of each observed flag, decision, focus and timed idea to its effect.",
     "active_subjects": "Per-subject military and civilian factory counts from an accepted pre-turn source.",

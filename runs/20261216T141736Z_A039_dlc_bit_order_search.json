@@ -1,0 +1,50 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-16T14:06:49Z",
+ "run_finished_at": "2026-12-16T14:17:36Z",
+ "starting_commit": "377f114ec8636ecffff0b559f21fde44ebd0ac8e",
+ "precommit_head": "6567753bdfcadbefe61229c1a9186ba9105b5868",
+ "topic": "A039: search the pinned files for a source-defined DLC bit order (diagnostics)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "working/v090/source_provenance/source_dlc_bit_order_search.py",
+  "working/v090/source_provenance/source_dlc_bit_order_search_cli.py",
+  "working/v090/source_provenance/test_source_dlc_bit_order_search.py",
+  "working/v090/source_provenance/DLC_BIT_ORDER_SEARCH.json",
+  "working/v090/source_provenance/DLC_BIT_ORDER_SEARCH.md",
+  "working/v090/source_provenance/source_blocker_remainder.py",
+  "working/v090/source_provenance/BLOCKER_REMAINDER.json",
+  "working/v090/source_provenance/BLOCKER_REMAINDER.md",
+  ".github/workflows/control-plane.yml",
+  ".github/workflows/source-contract-v2.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json"
+ ],
+ "tests": [
+  {
+   "name": "working/v090/source_provenance/test_source_*.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "548 passed"
+  },
+  {
+   "name": "source_dlc_bit_order_search_cli.py and source_blocker_remainder_cli.py --check",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "current"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "6567753bdfcadbefe61229c1a9186ba9105b5868",
+  "status": "PASS",
+  "details": "HOI4 repository validation success; no other workflow applied."
+ },
+ "evidence_used": [
+  "baseline/v089/project/HOI4 basic information.zip",
+  "working/v090/source_provenance/DLC_GATED_CONTRIBUTORS.json"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Cursor 217 (V01e).",
+ "notes": "WORKER run, cursor 216 -> 217, project exact. user_can_now: see every numbered or ordered DLC list the pinned archive contains, with file and line, and that none is stated to be the serialized bit order. example_command: python3 -B working/v090/source_provenance/source_dlc_bit_order_search_cli.py --check. finding: no dlc/ descriptors and no line naming a DLC bit, mask, signature, index or id; dlcNNN numbers and required_dlc names are candidates only; active_dlc_ids stays UNRESOLVED; bits set in 257535: 0-8, 10, 11, 13-17. Five levels: static validation EXECUTED; installation, in-game execution, evidence collection, model validation NOT_EXECUTED. limitations: the install's dlc/ folder and the executable were not searched; an owner game-data export (OA-002) records installed DLC folders but would not by itself define a bit order. effects_on_dependent_projects: no schema, snapshot, exact owner or certified artifact changed; primary blocker stays OPEN. known_failures: none. owner_action: none new."
+}

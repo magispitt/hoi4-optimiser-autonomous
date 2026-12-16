@@ -81,6 +81,9 @@ jobs:
       - name: Country-leader start-date trait diagnostic is current (A037, diagnostics only)
         run: python -B working/v090/source_provenance/source_leader_start_traits_cli.py --check
 
+      - name: DLC bit-order search report is current (A039)
+        run: python -B working/v090/source_provenance/source_dlc_bit_order_search_cli.py --check
+
       - name: Blocker remainder report is current (it also reads source_universe reports)
         run: python -B working/v090/source_provenance/source_blocker_remainder_cli.py --check
 
