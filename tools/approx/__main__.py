@@ -23,7 +23,7 @@ TOOLS = (
     "generalization_smoke",
     "industry_lab",
     "land_force_design", "land_lab", "land_stat_check", "land_tank_rank", "law_path", "law_pp_check", "m008h_opponent_measurement", "m008i_scoring_separation", "m008l_cross_benchmark", "m013_ic_exact_measurement", "manpower_check", "milestone_a", "milestone_a_bounds", "milestone_a_diagnosis", "milestone_a_economy", "milestone_a_remedy_probe", "milestone_a_feasibility", "milestone_a_width_range", "naval_lab", "naval_matchup", "research_lab", "opening_plan", "plan_progress", "production_check",
-    "production_plan", "production_table", "province_map", "resources", "resources_check", "save_summary", "ship_designs", "ship_stat_check", "start_oob", "start_stockpile", "stat_modifiers", "strategy_search", "tank_designs",
+    "production_plan", "production_table", "province_map", "resources", "resources_check", "save_summary", "ship_designs", "ship_rank", "ship_stat_check", "start_oob", "start_stockpile", "stat_modifiers", "strategy_search", "tank_designs",
     "tech_at_date", "tech_check", "tech_index", "tech_path", "war_triggers",
 )
 STATUSES = ("TRUSTED", "EXPERIMENTAL")

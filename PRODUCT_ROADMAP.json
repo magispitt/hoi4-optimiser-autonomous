@@ -118,7 +118,6 @@
       "initial_deliverable": "naval_lab with scenario files.",
       "readiness_criteria": "As L01, for naval.",
       "next_work": [
-        "O04a ship ranking inside a fixed fleet with the naval_lab evaluator",
         "L03d sinking and disengagement deficiencies made explicit (approximation-layer retreat option, limitation list feeding NAVAL-007)"
       ]
     },
@@ -353,7 +352,7 @@
         "ship_designs --objective combat (M007)"
       ],
       "status": "EXPERIMENTAL_STANDALONE",
-      "coverage": "Combat-ranked destroyer and light cruiser; M015 fixed the missing cruiser for ROM at 1939.9.1 (required fire-control slot).",
+      "coverage": "Combat-ranked destroyer and light cruiser; M015 fixed the missing cruiser for ROM at 1939.9.1 (required fire-control slot). O04a: ship_rank ranks one hull's designs inside a user-fixed fleet against a user-given enemy fleet in naval_lab (Pareto over damage dealt, replacement IC, HP lost).",
       "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
       "gaps": [
         "Fleet context; heavy cruiser and capital hulls not in acceptance."
@@ -361,7 +360,6 @@
       "initial_deliverable": "",
       "readiness_criteria": "As O01.",
       "next_work": [
-        "O04a ship ranking inside a fixed fleet with the naval_lab evaluator (after L03c)",
         "O04b fleet-context examples, naval_lab reproduction and O04 optimizer readiness record"
       ]
     },

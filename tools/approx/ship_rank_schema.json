@@ -1,0 +1,92 @@
+{
+ "schema_note": "ship_rank request keys (ship_rank_request/1). Unknown keys fail closed. enemy, fleet entries, battle and settings follow naval_lab_schema.json. Provenance: SOURCE_DERIVED, APPROXIMATED or UNRESOLVED.",
+ "top": {
+  "schema": {
+   "required": true,
+   "unit": "text",
+   "note": "ship_rank_request/1"
+  },
+  "name": {
+   "unit": "text"
+  },
+  "date": {
+   "required": true,
+   "unit": "date"
+  },
+  "start": {
+   "unit": "date",
+   "default": "1936.1.1",
+   "provenance": "SOURCE_DERIVED"
+  },
+  "dlc": {
+   "unit": "list",
+   "default": [
+    "Man the Guns"
+   ],
+   "provenance": "APPROXIMATED"
+  },
+  "tag": {
+   "required": true,
+   "unit": "tag"
+  },
+  "assume_technologies": {
+   "unit": "list",
+   "default": [],
+   "provenance": "APPROXIMATED"
+  },
+  "hull": {
+   "required": true,
+   "unit": "name",
+   "note": "ship_designs hull whose design is optimised"
+  },
+  "budget": {
+   "required": true,
+   "unit": "IC",
+   "provenance": "APPROXIMATED",
+   "note": "IC spent on the candidate ships only"
+  },
+  "fleet": {
+   "unit": "list",
+   "default": [],
+   "note": "the fixed other ships, naval_lab fleet entries"
+  },
+  "settings": {
+   "unit": "object",
+   "default": {},
+   "provenance": "APPROXIMATED"
+  },
+  "enemy": {
+   "required": true,
+   "unit": "object",
+   "note": "naval_lab side: tag, assume_technologies, fleet, settings"
+  },
+  "battle": {
+   "unit": "object",
+   "default": {},
+   "provenance": "APPROXIMATED"
+  },
+  "candidates": {
+   "unit": "integer",
+   "default": 8,
+   "provenance": "APPROXIMATED",
+   "note": "designs fought, at most 24"
+  },
+  "limit": {
+   "unit": "integer",
+   "default": 50,
+   "provenance": "APPROXIMATED",
+   "note": "designer generation bound per hull"
+  },
+  "max_hulls": {
+   "unit": "integer",
+   "default": 1,
+   "provenance": "APPROXIMATED"
+  },
+  "max_budget_gap": {
+   "unit": "0 <= x < 1",
+   "default": 0.1,
+   "provenance": "APPROXIMATED",
+   "note": "a candidate whose whole ships spend outside budget * (1 +/- gap) is UNRANKED"
+  }
+ }
+}

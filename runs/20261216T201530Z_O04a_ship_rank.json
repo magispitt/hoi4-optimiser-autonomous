@@ -1,0 +1,56 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-16T20:05:34Z",
+ "run_finished_at": "2026-12-16T20:15:30Z",
+ "starting_commit": "fab33b437a3569636beccad437d77a76c525e829",
+ "precommit_head": "fab33b437a3569636beccad437d77a76c525e829",
+ "topic": "O04a: ship_rank, one hull's designs ranked inside a fixed fleet by naval_lab",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/approx/ship_rank.py",
+  "tools/approx/ship_rank_schema.json",
+  "tools/approx/ship_rank_requests/eng_cl_screen_vs_ger_1939.json",
+  "docs/ship_rank_examples/eng_cl_screen_vs_ger_1939.md",
+  "tools/approx/tests/test_ship_rank.py",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/__main__.py",
+  "tools/approx/project_readiness.py",
+  "tools/approx/README.md",
+  "PRODUCT_ROADMAP.json",
+  "AUTONOMOUS_ATOMIC_QUEUE.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_ship_rank, test_front_door, test_ci_workflow, test_project_readiness, test_naval_lab, test_ship_designs",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "168 passed"
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "CONTROL_PLANE_OK"
+  },
+  {
+   "name": "rest of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": ""
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "fab33b437a3569636beccad437d77a76c525e829",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools success."
+ },
+ "evidence_used": [
+  "certified Naval Combat Simulator v2.2 and Ship Designer v0.5 through naval_lab/ship_designs",
+  "pinned game files (read-only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Verify this commit's exact-SHA CI, then cursor 222 (A040).",
+ "notes": "WORKER run, cursor 221 -> 222, project O04. user_can_now: rank the designs of one hull by how the user's whole fleet fares against a chosen enemy fleet at an equal IC budget for those ships, and re-run any ranked battle in naval_lab. example_command: python -m tools.approx.ship_rank eng_cl_screen_vs_ger_1939 --emit-scenarios out. evidence: emitted scenarios re-run through naval_lab give the ranked metrics exactly; committed report reproduced from its file. result: 3 Pareto designs of 8 fought (more damage dealt costs more replacement IC); the ship_designs default top has the best IC exchange (0.982, below 1) and stays the default. remaining_limitations: screened candidates only; generation limit 50 reached; one deterministic battle, one enemy fleet; whole ships only, leftover budget unspent; HP lost barely moves in this example. effects_on_dependent_projects: O04b can reuse the request format; L03 and ship_designs unchanged. O04 readiness stays NOT_ASSESSED (O04b). Flagship advisor and benchmarks unchanged. Five levels: static validation EXECUTED; installation, in-game execution, evidence collection, model validation NOT_EXECUTED. known_failures: none observed. owner_action: none."
+}
