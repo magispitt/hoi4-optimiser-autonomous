@@ -15,6 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROADMAP = HERE.parents[1] / "PRODUCT_ROADMAP.json"
 READINESS = HERE / "readiness.json"
+ROLE_READINESS = HERE / "role_readiness.json"
 
 CLASSES = ("laboratory", "model_validation", "optimizer", "integrated_planner")
 READY, NOT_READY, NOT_ASSESSED = "READY", "NOT_READY", "NOT_ASSESSED"
@@ -116,6 +117,15 @@ def tracks_text(projects):
     return lines
 
 
+def role_evidence(path=ROLE_READINESS):
+    """O01b: one evidence line per committed role example, added to the O01 optimizer record only."""
+    lines = []
+    for name, r in json.loads(Path(path).read_text(encoding="utf-8"))["roles"].items():
+        note = "; hold probability saturated" if r["hold_probability_saturated"] else ""
+        lines.append(f"role_readiness.roles.{name} ({r['verdict']}{note})")
+    return lines
+
+
 def roadmap_ids(path=ROADMAP):
     return [p["id"] for p in json.loads(Path(path).read_text(encoding="utf-8"))["projects"]]
 
@@ -145,6 +155,7 @@ def project_section(entries, failures, ready, previous=None):
     for pid, cls in MILESTONE_A_RECORDS:
         out[pid][cls] = {"status": READY if ready else NOT_READY, "gate": "milestone_a", "evidence": evidence,
                          "failures": [f["id"] for f in failures]}
+    out["O01"]["optimizer"]["evidence"] = evidence + role_evidence()
     return out
 
 

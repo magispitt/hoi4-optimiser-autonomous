@@ -1158,6 +1158,23 @@ python -m tools.approx.division_roles defensive_holding_per_ic --out roles_out  
 python -m tools.approx.division_roles infantry_assault --format markdown
 python -m tools.approx.division_roles my_role.json
 python -m tools.approx.division_roles --list-examples
+```
+
+O01b role examples, each against the community 15-width template and start-OOB templates (`role_files/`; optional
+role key `baselines` lists candidate ids and adds `baseline_comparison`):
+
+```bash
+python -m tools.approx.division_roles manpower_efficient_defence   # ROM, equal manpower: EVERY_BASELINE_DOMINATED
+python -m tools.approx.division_roles mountain_warfare            # ROM, mountains, equal IC: TRADE_OFF
+python -m tools.approx.division_roles port_defence                # ENG vs GER, urban, equal IC: TRADE_OFF
+```
+
+Verdicts are recorded in `role_readiness.json` (O01 optimizer record, separate from L01). Limits: point estimates of 30
+seeded runs with no held-out seed; every Pareto member holds in every run, so holding does not separate them;
+amphibious-invasion penalties are not modelled (port defence is an overland urban attack); none of this is validated in
+game and the Milestone A verdict is unchanged.
+
+```bash
 python -m tools.approx.land_lab roles_out/community_inf_15w__plains.json          # reproduce one reported cell
 ```
 

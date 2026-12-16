@@ -1,0 +1,59 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-16T18:05:35Z",
+ "run_finished_at": "2026-12-16T18:22:54Z",
+ "starting_commit": "08345ba2a6e3c3370e4f2cc7fbf6ea0a58f08993",
+ "precommit_head": "724ec6f2c83a6abb31d644d2e99559c35d65cdff",
+ "topic": "O01b: three division role examples and the O01 role readiness record",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/approx/division_roles.py",
+  "tools/approx/project_readiness.py",
+  "tools/approx/readiness.json",
+  "tools/approx/role_readiness.json",
+  "tools/approx/role_files/manpower_efficient_defence.json",
+  "tools/approx/role_files/mountain_warfare.json",
+  "tools/approx/role_files/port_defence.json",
+  "tools/approx/tests/test_division_role_examples.py",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/README.md",
+  "PRODUCT_ROADMAP.json",
+  "AUTONOMOUS_ATOMIC_QUEUE.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_division_role_examples, test_division_roles, test_project_readiness, test_milestone_a, test_front_door, test_ci_workflow",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "155 passed"
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "CONTROL_PLANE_OK"
+  },
+  {
+   "name": "rest of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": ""
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "724ec6f2c83a6abb31d644d2e99559c35d65cdff",
+  "status": "PASS",
+  "details": "HOI4 repository validation success (only workflow triggered)."
+ },
+ "evidence_used": [
+  "land_lab / division_roles on the certified simulator",
+  "community_templates.json (SPECULATIVE baselines)",
+  "start_oob templates of ROM and ENG at 1939.9.1",
+  "pinned game files (read-only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Verify this commit's exact-SHA CI, then cursor 221 (O04a).",
+ "notes": "WORKER run, cursor 220 -> 221, project O01. user_can_now: compare templates for manpower-efficient defence, mountain warfare and port defence against community 15-width and historical start templates. example_command: python -m tools.approx.division_roles mountain_warfare --out roles_out. evidence: each file runs; one emitted scenario per role re-run through land_lab equals the search metrics. results: manpower defence EVERY_BASELINE_DOMINATED (9 Pareto templates); mountain TRADE_OFF (community 15-width and ROM infantry stay on the Pareto set, mountaineer+artillery mixes destroy more but exchange worse); port TRADE_OFF (Colonial Garrison stays as the cheapest per width). Added an optional role key 'baselines'. remaining_limitations: 30 seeded runs, no held-out seed; every Pareto member holds in every run; no amphibious penalty; templates inlined from start_oob, not re-exported at run time. effects_on_dependent_projects: O01 optimizer record gains three evidence lines, status and Milestone A verdict unchanged; L01 unchanged. Five levels: static validation EXECUTED; installation, in-game execution, evidence collection, model validation NOT_EXECUTED. known_failures: none observed. owner_action: none."
+}

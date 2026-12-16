@@ -276,7 +276,7 @@
         "milestone_a* measurement tools (M008b-M008l)"
       ],
       "status": "EXPERIMENTAL_STANDALONE",
-      "coverage": "Combat-ranked search; Milestone A benchmarks NOT_MET (narrow margins; community 15-width template is a strong baseline; 99-100% of equal-budget duels reach the time limit). O01a: division_roles searches a bounded candidate set for an explicit role on the land_lab evaluator, gives the Pareto set and reproduction scenarios (two bundled roles).",
+      "coverage": "Combat-ranked search; Milestone A benchmarks NOT_MET (narrow margins; community 15-width template is a strong baseline; 99-100% of equal-budget duels reach the time limit). O01a: division_roles searches a bounded candidate set for an explicit role on the land_lab evaluator, gives the Pareto set and reproduction scenarios (two bundled roles). O01b: three further role examples (manpower-efficient defence, mountain warfare, port defence) compared with the community 15-width and start-OOB templates; verdicts in tools/approx/role_readiness.json (manpower defence: every baseline dominated; mountain and port: trade-off; point estimates, no held-out seed).",
       "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
       "gaps": [
         "Must use the L01 evaluator (same scoring as the lab); role-specific objectives and Pareto output; no universal winner."
@@ -284,8 +284,8 @@
       "initial_deliverable": "Role-objective search on land_lab with Pareto output.",
       "readiness_criteria": "Competitive with meaningful baselines per role, reproducible in the lab.",
       "next_work": [
-        "O01a role-objective search on the land_lab evaluator with Pareto output",
-        "O01b role examples, land_lab reproduction and O01 optimizer readiness record"
+        
+        "Held-out-seed check of the role verdicts and conditions where holding is not certain (not queued)"
       ]
     },
     {

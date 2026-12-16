@@ -1,0 +1,136 @@
+{
+ "schema": "division_roles/1",
+ "name": "Mountain warfare (ROM against HUN 9/1 in mountains, 1939)",
+ "description": "Which template fights best in mountains for the same equipment IC, attacking with planning and defending entrenched (both typed modifiers, APPROXIMATED)?",
+ "scenario": {
+  "schema": "land_lab_scenario/1",
+  "date": "1939.9.1",
+  "sides": {
+   "mine": {
+    "tag": "ROM",
+    "assume_technologies": [
+     "tech_support",
+     "tech_engineers",
+     "tech_recon",
+     "gw_artillery",
+     "tech_mountaineers"
+    ]
+   },
+   "enemy": {
+    "tag": "HUN",
+    "assume_technologies": [
+     "tech_support",
+     "tech_engineers",
+     "tech_recon",
+     "gw_artillery"
+    ],
+    "groups": [
+     {
+      "template": {
+       "name": "infantry 9/1",
+       "line": {
+        "infantry": 9,
+        "artillery_brigade": 1
+       },
+       "support": [
+        "engineer",
+        "artillery"
+       ]
+      },
+      "quantity": 8
+     }
+    ]
+   }
+  },
+  "battle": {
+   "attacker": "mine"
+  },
+  "sizing": {
+   "mode": "equal_ic",
+   "reference_side": "enemy"
+  },
+  "engine": {
+   "engine": "stochastic",
+   "runs": 30,
+   "seed": 1
+  }
+ },
+ "conditions": [
+  {
+   "name": "mountain attack",
+   "set": {
+    "battle.terrain": "mountain",
+    "battle.attacker": "mine",
+    "sides.mine.modifiers.planning": 0.3
+   }
+  },
+  {
+   "name": "mountain defence",
+   "set": {
+    "battle.terrain": "mountain",
+    "battle.attacker": "enemy",
+    "sides.mine.modifiers.entrenchment": 5
+   }
+  }
+ ],
+ "candidates": {
+  "community": [
+   "community_inf_15w"
+  ],
+  "templates": [
+   {
+    "name": "ROM start Divizia de Infanterie",
+    "line": {
+     "infantry": 9
+    },
+    "support": [
+     "artillery",
+     "engineer"
+    ]
+   },
+   {
+    "name": "ROM start Brigada de Munte",
+    "line": {
+     "mountaineers": 6
+    },
+    "support": [
+     "engineer"
+    ]
+   }
+  ],
+  "compositions": {
+   "line_units": [
+    "mountaineers",
+    "artillery_brigade"
+   ],
+   "min_width": 12,
+   "max_width": 16,
+   "support_sets": [
+    [
+     "engineer"
+    ],
+    [
+     "engineer",
+     "artillery"
+    ]
+   ]
+  }
+ },
+ "objectives": [
+  {
+   "metric": "enemy_replacement_ic"
+  },
+  {
+   "metric": "ic_exchange"
+  },
+  {
+   "metric": "hold_probability",
+   "aggregate": "worst"
+  }
+ ],
+ "baselines": [
+  "community_inf_15w",
+  "ROM start Divizia de Infanterie",
+  "ROM start Brigada de Munte"
+ ]
+}

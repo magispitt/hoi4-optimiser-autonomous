@@ -1,0 +1,134 @@
+{
+ "schema": "division_roles/1",
+ "name": "Port defence (ENG holds an urban province against GER 9/1, 1939)",
+ "description": "Which garrison holds an urban port province for the same equipment IC, both with a land connection and cut off (defender_encircled)? Amphibious-invasion penalties are NOT modelled: the attacker comes overland.",
+ "scenario": {
+  "schema": "land_lab_scenario/1",
+  "date": "1939.9.1",
+  "sides": {
+   "mine": {
+    "tag": "ENG",
+    "assume_technologies": [
+     "tech_support",
+     "tech_engineers",
+     "tech_recon",
+     "gw_artillery"
+    ]
+   },
+   "enemy": {
+    "tag": "GER",
+    "assume_technologies": [
+     "tech_support",
+     "tech_engineers",
+     "tech_recon",
+     "gw_artillery"
+    ],
+    "groups": [
+     {
+      "template": {
+       "name": "infantry 9/1",
+       "line": {
+        "infantry": 9,
+        "artillery_brigade": 1
+       },
+       "support": [
+        "engineer",
+        "artillery"
+       ]
+      },
+      "quantity": 8
+     }
+    ]
+   }
+  },
+  "battle": {
+   "attacker": "enemy"
+  },
+  "sizing": {
+   "mode": "equal_ic",
+   "reference_side": "enemy"
+  },
+  "engine": {
+   "engine": "stochastic",
+   "runs": 30,
+   "seed": 1
+  }
+ },
+ "conditions": [
+  {
+   "name": "urban",
+   "set": {
+    "battle.terrain": "urban",
+    "sides.mine.modifiers.entrenchment": 5
+   }
+  },
+  {
+   "name": "urban cut off",
+   "set": {
+    "battle.terrain": "urban",
+    "battle.defender_encircled": true,
+    "sides.mine.modifiers.entrenchment": 5
+   }
+  }
+ ],
+ "candidates": {
+  "community": [
+   "community_inf_10w",
+   "community_inf_15w"
+  ],
+  "templates": [
+   {
+    "name": "ENG start Infantry Division",
+    "line": {
+     "infantry": 9
+    },
+    "support": [
+     "engineer",
+     "recon",
+     "artillery"
+    ]
+   },
+   {
+    "name": "ENG start Colonial Garrison",
+    "line": {
+     "infantry": 6
+    },
+    "support": []
+   }
+  ],
+  "compositions": {
+   "line_units": [
+    "infantry",
+    "artillery_brigade"
+   ],
+   "min_width": 14,
+   "max_width": 16,
+   "support_sets": [
+    [
+     "engineer"
+    ],
+    [
+     "engineer",
+     "artillery"
+    ]
+   ]
+  }
+ },
+ "objectives": [
+  {
+   "metric": "hold_probability",
+   "aggregate": "worst"
+  },
+  {
+   "metric": "ic_exchange"
+  },
+  {
+   "metric": "ic_per_width"
+  }
+ ],
+ "baselines": [
+  "community_inf_15w",
+  "ENG start Infantry Division",
+  "ENG start Colonial Garrison"
+ ]
+}

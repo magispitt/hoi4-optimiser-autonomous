@@ -1,0 +1,30 @@
+{
+ "schema": "role_readiness/1",
+ "project": "O01",
+ "note": "O01b role examples (PLANNING_APPROXIMATION, point estimates of 30 seeded runs, no held-out seed, not validated in game). Separate from L01 laboratory readiness; does not change the Milestone A optimizer verdict.",
+ "roles": {
+  "manpower_efficient_defence": {
+   "verdict": "EVERY_BASELINE_DOMINATED",
+   "baselines_on_pareto": [],
+   "pareto_size": 9,
+   "hold_probability_saturated": false
+  },
+  "mountain_warfare": {
+   "verdict": "TRADE_OFF",
+   "baselines_on_pareto": [
+    "community_inf_15w",
+    "ROM start Divizia de Infanterie"
+   ],
+   "pareto_size": 5,
+   "hold_probability_saturated": false
+  },
+  "port_defence": {
+   "verdict": "TRADE_OFF",
+   "baselines_on_pareto": [
+    "ENG start Colonial Garrison"
+   ],
+   "pareto_size": 5,
+   "hold_probability_saturated": false
+  }
+ }
+}

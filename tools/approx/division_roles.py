@@ -37,7 +37,7 @@ from tools.approx.tech_index import CLASSIFICATION, tagged
 SCHEMA = "division_roles_report/1"
 ROLE_SCHEMA = "division_roles/1"
 EXAMPLES_DIR = ll.HERE / "role_files"
-ROLE_KEYS = ("schema", "name", "description", "scenario", "conditions", "candidates", "objectives", "max_candidates")
+ROLE_KEYS = ("schema", "name", "description", "scenario", "conditions", "candidates", "objectives", "max_candidates", "baselines")
 CANDIDATE_KEYS = ("community", "templates", "compositions")
 COMPOSITION_KEYS = ("line_units", "min_width", "max_width", "support_sets")
 CONDITION_PREFIXES = ("battle.", "sides.mine.modifiers.", "sides.enemy.modifiers.", "sides.enemy.groups.")
@@ -293,6 +293,28 @@ def pareto_by_coverage(scores, fair, objectives):
     return front, dominated, notes
 
 
+def baseline_comparison(baselines, front, scores, objectives):
+    """O01b: the Pareto set against the role's named baselines. BASELINE_WINS: every Pareto member is a baseline.
+    EVERY_BASELINE_DOMINATED: no baseline is on the Pareto set.
+    BEATS_ALL_BASELINES: one non-baseline Pareto member dominates every baseline. Otherwise TRADE_OFF."""
+    ranked = [b for b in baselines if b in scores]
+    others = [c for c in front if c not in baselines]
+    beats = {c: [b for b in ranked if dominates(scores[c], scores[b], objectives)] for c in others}
+    if not ranked:
+        verdict = "UNRESOLVED"
+    elif not others:
+        verdict = "BASELINE_WINS"
+    elif any(len(v) == len(ranked) for v in beats.values()):
+        verdict = "BEATS_ALL_BASELINES"
+    elif not any(b in front for b in ranked):
+        verdict = "EVERY_BASELINE_DOMINATED"
+    else:
+        verdict = "TRADE_OFF"
+    return {"verdict": verdict, "baselines_on_pareto": [b for b in ranked if b in front],
+            "baselines_not_ranked": [b for b in baselines if b not in scores],
+            "pareto_not_baseline": others, "dominates_baselines": beats}
+
+
 def benchmark_diagnostics(directory=ll.HERE):
     """The committed Milestone A verdicts: diagnostics only, they never enter the ranking."""
     out = {}
@@ -382,6 +404,10 @@ def build_report(zf, role, base_dir=ll.HERE, combat=None, land=None, zip_path=No
             scores[cid] = values
     front, dominated, coverage_note = pareto_by_coverage(scores, fair, objectives)
     engine = base.get("engine", {})
+    baselines = role.get("baselines", [])
+    unknown = sorted(set(baselines) - {cid for cid, _ in candidates})
+    if unknown:
+        raise DivisionRolesError(f"baselines {unknown} are not candidates of this role")
     ratios = [c["budget_ratio"] for per in cells.values() for c in per.values()]
     return {
         "schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False, "name": role.get("name"),
@@ -397,6 +423,7 @@ def build_report(zf, role, base_dir=ll.HERE, combat=None, land=None, zip_path=No
                                                 "no order of preference beyond the first objective"),
         "scores": tagged(scores, "APPROXIMATED", dm.SIM_NOTE),
         "dominated": dominated,
+        **({"baseline_comparison": baseline_comparison(baselines, front, scores, objectives)} if baselines else {}),
         "cells": tagged(cells, "APPROXIMATED", dm.SIM_NOTE),
         "templates": dict(candidates),
         "rejected": rejected, "unranked": unranked,
@@ -430,6 +457,11 @@ def _fmt(value):
     return f"{value:.3f}" if abs(value) < 10 else f"{value:.1f}"
 
 
+def _verdict(c):
+    return (f"{c['verdict']}; baselines on the Pareto set: {', '.join(c['baselines_on_pareto']) or 'none'}; "
+            f"baselines not ranked: {', '.join(c['baselines_not_ranked']) or 'none'}")
+
+
 def render_text(rep):
     b, objectives = rep["bounds"], rep["objectives"]["value"]
     scores = rep["scores"]["value"]
@@ -442,6 +474,8 @@ def render_text(rep):
          f"  Pareto set ({len(rep['pareto']['value'])}; no universal winner):"]
     for cid in rep["pareto"]["value"]:
         L.append(f"    {cid}: " + ", ".join(f"{o['key']} {_fmt(scores[cid][o['key']])}" for o in objectives))
+    if "baseline_comparison" in rep:
+        L.append(f"  baselines: {_verdict(rep['baseline_comparison'])}")
     L += [f"  dominated: {cid} (by {other})" for cid, other in rep["dominated"].items()]
     L += [f"  rejected: {r['id']}: {r['reason']}" for r in rep["rejected"]]
     L += [f"  unranked: {r['id']}: {r['reason']}" for r in rep["unranked"]]
@@ -467,6 +501,8 @@ def render_markdown(rep):
          "| Candidate | " + " | ".join(f"{o['goal']} {o['key']}" for o in objectives) + " |",
          "|---|" + "---|" * len(keys)]
     L += [f"| {cid} | " + " | ".join(_fmt(scores[cid][k]) for k in keys) + " |" for cid in rep["pareto"]["value"]]
+    if "baseline_comparison" in rep:
+        L += ["", "## Against the baselines", "", _verdict(rep["baseline_comparison"])]
     if rep["dominated"]:
         L += ["", "## Dominated", "", "| Candidate | " + " | ".join(keys) + " | dominated by |",
               "|---|" + "---|" * (len(keys) + 1)]
