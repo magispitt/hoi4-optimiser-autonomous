@@ -1,0 +1,60 @@
+{
+ "schema": "land_lab_scenario/1",
+ "name": "GER attacks FRA 1940: a CAS wing under contested air (provisional air-superiority alternatives)",
+ "description": "The L04 base battle plus 200 German CAS planes (typed ground attack 16). The friendly superiority share comes from the air_lab example ger_vs_fra_1940_cover (PROVISIONAL).",
+ "date": "1940.5.10",
+ "sides": {
+  "mine": {
+   "tag": "GER",
+   "assume_technologies": [
+    "basic_small_airframe",
+    "engines_1",
+    "aa_lmg",
+    "early_bombs"
+   ],
+   "groups": [
+    {
+     "template": "infantry_9_1",
+     "quantity": 5
+    }
+   ],
+   "cas": {
+    "planes": 200,
+    "ground_attack": 16,
+    "night_fraction": 0.3333,
+    "air_superiority": {
+     "air_lab": "ger_vs_fra_1940_cover"
+    }
+   }
+  },
+  "enemy": {
+   "tag": "FRA",
+   "assume_technologies": [
+    "tech_support",
+    "tech_engineers",
+    "interwar_antiair"
+   ],
+   "groups": [
+    {
+     "template": {
+      "name": "infantry_9_0",
+      "line": {
+       "infantry": 9
+      },
+      "support": [
+       "engineer"
+      ]
+     },
+     "quantity": 4
+    }
+   ]
+  }
+ },
+ "battle": {
+  "terrain": "plains",
+  "attacker": "mine"
+ },
+ "engine": {
+  "engine": "expected"
+ }
+}

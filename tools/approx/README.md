@@ -2016,6 +2016,14 @@ Copy a file from `tools/approx/research_scenarios/`, edit it and run it. Keys ar
 Each technology gets a start date and these completion dates: **central** under both ahead-of-time penalty bounds (the `tech_schedule` model), and **early**, which adds the largest research-speed residual `tech_check` observed (+1.27745, one ENG 1940.3.8 snapshot) to the model speed. The latest date reported is the central upper bound; no slower speed was observed, which does not rule one out. Penalty days and the prerequisite chain are listed per technology. Each report also states the disagreement with that snapshot as a range: how many days earlier than central each date falls with the smallest and largest observed residual added (a range, not a correction). Worked example questions (two research orders, ahead-of-time cost, an extra slot, a speed bonus) are in `docs/research_lab_examples/`. PLANNING_APPROXIMATION, never exactness evidence.
 
 
+## Air superiority over a CAS wing (`land_lab`, L04b)
+
+```
+python -m tools.approx.land_lab ger_fra_1940_cas_contested_air --format markdown
+```
+
+A side's `cas` block may add `air_superiority`: either `{"share": 0.6}` or `{"air_lab": "<scenario file or name>", "side": "mine", "engagement": 0}` (the share is that side's surviving aircraft / both sides' survivors in one engagement), with an optional `alternatives` list. The report adds a side-by-side table: CAS unaffected, `planes_by_share` (fewer planes fly, before the planes-per-width cap) and `effect_by_share` (CAS damage and air support scaled after the cap). Share 1 equals the plain CAS result and share 0 the battle without the wing. Both alternatives are PROVISIONAL; the rest of the report ignores air superiority; the engine's rule, including the defence penalty on the outnumbered army, is UNRESOLVED (CAP-016). `land_lab --batch` and `combined_arms_lab` do not read the new table.
+
 ## Combined Arms Laboratory (`combined_arms_lab.py`, L04a)
 
 ```

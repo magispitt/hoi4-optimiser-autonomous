@@ -34,6 +34,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import copy
 import csv
 import json
 import math
@@ -41,6 +42,7 @@ import sys
 import zipfile
 from pathlib import Path
 
+from tools.approx import air_superiority as asup
 from tools.approx import budget_guard as bg
 from tools.approx import division_eval as de
 from tools.approx import division_matchup as dm
@@ -537,7 +539,57 @@ class Cache:
         return self.store[full]
 
 
-def build_report(zf, scenario, base_dir=HERE, combat=None, land=None, zip_path=None, cache=None):
+def air_superiority_section(zf, scenario, sides, base_dir, base_report, kw):
+    """L04b: the battle rerun under each provisional air-superiority alternative, beside the run without it."""
+    from tools.approx import land_lab_batch as lb
+    inputs, names = {}, []
+    for side in SIDES:
+        block = scenario["sides"][side].get("cas", {}).get("air_superiority")
+        if block is None:
+            continue
+        where = f"sides.{side}.cas.air_superiority"
+        try:
+            share, source = asup.resolve(zf, block, sides[side]["tag"], base_dir, where)
+        except asup.AirSuperiorityError as exc:
+            raise LandLabError(str(exc)) from exc
+        inputs[side] = {"share": share, **source}
+        names += [n for n in block.get("alternatives", list(asup.ALTERNATIVES)) if n not in names]
+    if not inputs:
+        return None
+    if len(inputs) == 2 and sum(x["share"] for x in inputs.values()) > 1 + 1e-9:
+        raise LandLabError("air_superiority shares of the two sides add up to more than 1")
+    rows = [{"alternative": "no_air_superiority_input", "assumption": "the CAS wings are unaffected (L01f)",
+             "planes": {s: scenario["sides"][s]["cas"]["planes"] for s in inputs},
+             **lb.summarise(base_report)}]
+    for name in names:
+        sc, scale, planes = copy.deepcopy(scenario), {}, {}
+        for side in SIDES:
+            cas = sc["sides"][side].get("cas")
+            if cas is None:
+                continue
+            block = cas.pop("air_superiority", None)
+            if block is None:
+                continue
+            share = inputs[side]["share"]
+            chosen = name in block.get("alternatives", list(asup.ALTERNATIVES))
+            if not chosen:
+                planes[side] = cas["planes"]
+                continue
+            planes[side] = math.floor(cas["planes"] * share + 1e-9) if name == "planes_by_share" else cas["planes"]
+            if planes[side] < 1 or share == 0:
+                planes[side] = 0
+                del sc["sides"][side]["cas"]
+            elif name == "planes_by_share":
+                cas["planes"] = planes[side]
+            else:
+                scale[side] = share
+        rep = build_report(zf, sc, cas_scale=scale, **kw)
+        rows.append({"alternative": name, "assumption": asup.ALTERNATIVES[name], "planes": planes,
+                     **lb.summarise(rep)})
+    return {"inputs": inputs, "rows": rows}
+
+
+def build_report(zf, scenario, base_dir=HERE, combat=None, land=None, zip_path=None, cache=None, cas_scale=None):
     from tools.approx.tech_at_date import TechAtDateError, build_report as tech_report
     sc = validate_scenario(scenario)
     sim, adapter, creport = combat or dm._combat()
@@ -643,6 +695,8 @@ def build_report(zf, scenario, base_dir=HERE, combat=None, land=None, zip_path=N
             air_attack = sum(g["quantity"] * g["air_attack"] for g in target) / divisions
             width = min(sum(g["quantity"] * g["stats"].width for g in target), sim.battle_width(battle))
             result = land_cas.mission(aircraft, block, width, air_attack)
+            if side in (cas_scale or {}):
+                result = asup.scale_result(result, cas_scale[side])
             land_cas.apply(battle, result, "attacker" if side == attacker else "defender")
             cas_report[side] = {"inputs": block, "wing": source, "target_divisional_air_attack": air_attack,
                                 "target_engaged_width": width, "kernel_result": result}
@@ -708,7 +762,7 @@ def build_report(zf, scenario, base_dir=HERE, combat=None, land=None, zip_path=N
              ("terrain", "river", "fort_level", "attack_directions", "defender_encircled", "daylight_fraction",
               "daylight_start_hour", "max_hours", "targeting")}
     setup.update(attacker=attacker, tactics=tactics)
-    return {
+    report = {
         "schema": SCHEMA, "classification": CLASSIFICATION, "exactness_evidence": False,
         "name": sc.get("name"), "date": date, "enabled_dlcs": list(dlcs), "sources": creport,
         "sides": side_out,
@@ -733,6 +787,15 @@ def build_report(zf, scenario, base_dir=HERE, combat=None, land=None, zip_path=N
             "Land division golden corpus unrecoverable: designer stats are not golden-verified",
             *((lm.LIMITS,) if overlays else ()))],
     }
+    section = air_superiority_section(zf, sc, side_out, base_dir, report,
+                                      dict(base_dir=base_dir, combat=(sim, adapter, creport), land=land,
+                                           zip_path=zip_path, cache=cache))
+    if section:
+        report["air_superiority"] = tagged(section, "APPROXIMATED", "PROVISIONAL alternatives; the engine's rule "
+                                           "is UNRESOLVED; every other section of this report ignores air "
+                                           "superiority")
+        report["unresolved"].append(tagged(asup.UNRESOLVED, "UNRESOLVED"))
+    return report
 
 
 def modifier_lines(rep):
@@ -747,6 +810,28 @@ def cas_lines(rep):
             f"{c['kernel_result']['pre_aa_str_damage_per_hour']:.3f}; divisional air attack "
             f"{c['target_divisional_air_attack']:.1f} removes {c['kernel_result']['target_aa_damage_reduction']:.0%}"
             for side, c in rep.get("cas", {}).get("value", {}).items()]
+
+
+AS_HEAD = ("alternative", "CAS planes", "outcome", "hours", "mine repl. IC", "enemy repl. IC", "mine mp lost",
+           "enemy mp lost")
+
+
+def air_superiority_table(rep):
+    s = rep["air_superiority"]["value"]
+    shares = ", ".join(f"{side} {x['share']:.3f} ({x['source']})" for side, x in s["inputs"].items())
+    rows = [(r["alternative"], ", ".join(f"{k} {v}" for k, v in r["planes"].items()), r["outcome"],
+             f"{r['hours']:.1f}", f"{r['mine_replacement_ic']:.1f}", f"{r['enemy_replacement_ic']:.1f}",
+             f"{r['mine_manpower_lost']:.0f}", f"{r['enemy_manpower_lost']:.0f}") for r in s["rows"]]
+    notes = [f"{r['alternative']}: {r['assumption']}" for r in s["rows"]]
+    return shares, rows, notes
+
+
+def air_superiority_lines(rep):
+    if "air_superiority" not in rep:
+        return []
+    shares, rows, notes = air_superiority_table(rep)
+    return ([f"  air superiority share: {shares}; results above ignore it", "  " + " | ".join(AS_HEAD)]
+            + ["  " + " | ".join(r) for r in rows] + ["  - " + n for n in notes])
 
 
 def render_text(rep):
@@ -779,6 +864,7 @@ def render_text(rep):
                  f"{sides['enemy']['replacement_ic']:.1f}")
     L += ["  " + x for x in modifier_lines(rep)]
     L += cas_lines(rep)
+    L += air_superiority_lines(rep)
     L += [f"  WARNING: {w}" for w in rep["warnings"]]
     L += [f"  [UNRESOLVED] {u['value']}" for u in rep["unresolved"]]
     return "\n".join(L)
@@ -839,6 +925,12 @@ def render_markdown(rep):
         L += ["", "## Stat modifiers", ""] + ["- " + x.strip() for x in modifier_lines(rep)]
     if "cas" in rep:
         L += ["", "## Close air support", ""] + ["- " + line.strip() for line in cas_lines(rep)]
+    if "air_superiority" in rep:
+        shares, rows, notes = air_superiority_table(rep)
+        L += ["", "## Air superiority (provisional alternatives)", "",
+              f"Share: {shares}. The other sections ignore air superiority.", "",
+              "| " + " | ".join(AS_HEAD) + " |", "|" + "---|" * len(AS_HEAD)]
+        L += ["| " + " | ".join(r) + " |" for r in rows] + [""] + ["- " + n for n in notes]
     L += detail + ["", "## Not modelled", ""] + [f"- {u['value']}" for u in rep["unresolved"]]
     L += [f"- WARNING: {w}" for w in rep["warnings"]]
     return "\n".join(L)

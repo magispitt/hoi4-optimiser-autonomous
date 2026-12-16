@@ -17,13 +17,14 @@ import importlib.util
 import sys
 from pathlib import Path
 
+from tools.approx import air_superiority
 from tools.approx.designer_bridge import load_simulator, reconstruct
 
 ROOT = Path(__file__).resolve().parents[2]
 CAS_LAND = ROOT / "workspace" / "campaign" / "src" / "hoi4_campaign_orchestrator" / "cas_land.py"
 HIT_MODELS = {"certified_kernel": None, "no_hit_factor": 1.0}
 DEFAULTS = {"mission_efficiency": 1.0, "night_fraction": 0.0, "hit_model": "certified_kernel"}
-KEYS = ("planes", "ground_attack", "design", *DEFAULTS)
+KEYS = ("planes", "ground_attack", "design", "air_superiority", *DEFAULTS)
 DESIGN_KEYS = ("rank", "limit")
 _CACHE = {}
 
@@ -66,6 +67,11 @@ def check_block(block, where):
         raise CasError(f"{where}.planes must be an integer >= 1")
     if ("ground_attack" in block) == ("design" in block):
         raise CasError(f"{where} needs exactly one of ground_attack (typed) or design (generated)")
+    if "air_superiority" in block:
+        try:
+            air_superiority.check(block["air_superiority"], f"{where}.air_superiority")
+        except air_superiority.AirSuperiorityError as exc:
+            raise CasError(str(exc)) from exc
     out = {**DEFAULTS, **block}
     for key in ("mission_efficiency", "night_fraction"):
         v = out[key]

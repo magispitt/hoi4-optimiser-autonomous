@@ -275,6 +275,24 @@
       "effect_on_usefulness": "Exactness of 9 contributor instances; a small production-planning effect for heavy tanks and trains.",
       "dependencies_and_affected_tools": "v0.90 exactness track; production_plan if MIO policies are modelled",
       "priority": "15: added after the 1-13 ranking and not re-ranked"
+    },
+    {
+      "id": "CAP-016",
+      "added": "2026-12-16",
+      "mechanic": "How air superiority over a land battle changes the friendly CAS wing's effect and the outnumbered army's defence.",
+      "competing_hypotheses": [
+        "fewer CAS planes fly, in proportion to the superiority share (planes_by_share)",
+        "all CAS planes fly but their damage and air-support bonus scale with the share (effect_by_share)",
+        "CAS is unaffected and only the defines ENEMY_AIR_SUPERIORITY_* penalties apply to the outnumbered army"
+      ],
+      "existing_evidence": "Pinned 00_defines.lua: ENEMY_AIR_SUPERIORITY_IMPACT = -0.35, ENEMY_AIR_SUPERIORITY_DEFENSE = 0.75, ENEMY_AIR_SUPERIORITY_DEFENSE_STEEPNESS = 625. No in-game observation; L04b (tools/approx/air_superiority.py) offers the first two as PROVISIONAL alternatives.",
+      "proposed_procedure": "In one land battle with CAS present, read the combat tooltips with no enemy fighters and again after enemy fighters arrive over the region.",
+      "required_observations": "Both sides' combat modifier tooltips, the CAS damage tooltip, plane counts on mission and the region's air superiority values.",
+      "expected_information_gain": "MEDIUM: decides which alternative (if any) a combined-arms recommendation should use.",
+      "estimated_owner_effort": "MEDIUM (ESTIMATE 15 minutes).",
+      "effect_on_usefulness": "Air-superiority value in combined-arms planning.",
+      "dependencies_and_affected_tools": "land_lab, combined_arms_lab, L04",
+      "priority": "16: added after the 1-13 ranking and not re-ranked"
     }
   ],
   "owner_directive_2026_12_07": "OWNER_DIRECTIVE_2026-12-07.md sections 10-12; HUMAN_ESCALATION_POLICY.md 'Non-blocking empirical evidence'.",

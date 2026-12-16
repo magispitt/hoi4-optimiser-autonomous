@@ -1,0 +1,53 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-16T06:05:44Z",
+ "run_finished_at": "2026-12-16T06:25:00Z",
+ "starting_commit": "66b48962d74e14fc301d98a00d0826d08a0e5d6d",
+ "precommit_head": "66b48962d74e14fc301d98a00d0826d08a0e5d6d",
+ "topic": "L04b: provisional air-superiority input for a CAS wing in land_lab",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "CAPTURE_BACKLOG.json",
+  "PRODUCT_ROADMAP.json",
+  "tools/approx/README.md",
+  "tools/approx/air_superiority.py",
+  "tools/approx/air_scenarios/ger_vs_fra_1940_cover.json",
+  "tools/approx/land_cas.py",
+  "tools/approx/land_lab.py",
+  "tools/approx/land_lab_schema.json",
+  "tools/approx/land_scenarios/ger_fra_1940_cas_contested_air.json",
+  "tools/approx/tests/test_air_superiority.py",
+  "tools/approx/tests/test_land_lab_cas.py",
+  "runs/20261216T062500Z_L04b_air_superiority_input.json"
+ ],
+ "tests": [
+  {
+   "name": "land_lab, land CAS, combined arms, readiness, budget guard and air-superiority test files (15 file patterns)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "first run 203 passed, 1 failed (test_land_lab_cas pinned air_superiority as an unsupported key); after updating that case, test_land_lab_cas and test_air_superiority rerun and passed"
+  },
+  {
+   "name": "tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "CONTROL_PLANE_OK"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "66b48962d74e14fc301d98a00d0826d08a0e5d6d",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools both success."
+ },
+ "evidence_used": [
+  "pinned 00_defines.lua ENEMY_AIR_SUPERIORITY_* (named as unmodelled, recorded in CAP-016)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [
+  "CAP-016"
+ ],
+ "blockers": [],
+ "next_action": "Verify exact-SHA CI of this commit, then V01d.",
+ "notes": "user_can_now: give a land_lab CAS wing a typed or air_lab-derived air-superiority share and compare the battle under two PROVISIONAL alternatives beside the uncontested CAS result. example_command: python -m tools.approx.land_lab ger_fra_1940_cas_contested_air --format markdown. evidence: share 1 equals the L01f CAS result and share 0 the no-CAS result under each alternative (tests); in the example (share 0.581) the expected-engine attack takes 146 h uncontested, 221 h planes_by_share, 220 h effect_by_share. limitations: neither alternative is evidence of the engine's rule; the share is a surviving-aircraft proxy from one engagement; the defence/speed penalty on the outnumbered army is not modelled; land_lab --batch and combined_arms_lab do not read the new table; L04 model validation unchanged (not assessed). effects_on_dependents: land_lab reports without cas.air_superiority are unchanged. regression_change: test_land_lab_cas rejected the air_superiority key as unsupported; it is now supported, so that case uses another unknown key and a second case checks a non-object air_superiority still fails closed. known_failures: none known locally; full approximation suite left to CI. owner_action: none required (CAP-016 is optional). amendment: none."
+}

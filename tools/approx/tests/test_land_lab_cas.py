@@ -57,7 +57,8 @@ def test_cas_block_reaches_the_battle_and_divisional_aa_reduces_it(zf):
     ({"planes": 10, "ground_attack": 16, "design": {}}, "exactly one"),
     ({"planes": 10, "ground_attack": 16, "hit_model": "other"}, "hit_model"),
     ({"planes": 10, "ground_attack": 16, "night_fraction": 2}, "night_fraction"),
-    ({"planes": 10, "ground_attack": 16, "air_superiority": 1}, "unsupported key"),
+    ({"planes": 10, "ground_attack": 16, "interception": 1}, "unsupported key"),
+    ({"planes": 10, "ground_attack": 16, "air_superiority": 1}, "must be an object"),  # L04b
 ])
 def test_bad_cas_blocks_fail_closed(block, message):
     with pytest.raises(land_cas.CasError, match=message):
