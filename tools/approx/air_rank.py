@@ -38,6 +38,9 @@ EXAMPLES_DIR = HERE / "air_rank_requests"
 METRIC = ("geometric mean over the enemy design set of the campaign IC exchange ratio (enemy IC lost / own IC lost), "
           "then the worst matchup; the aggregation of the certified build_equal_ic_matrix")
 NOT_ASKED = object()
+TIE_TOLERANCE = 0.02  # a mean exchange within 2% of the baseline's is a tie (APPROXIMATED choice)
+NO_HISTORICAL = ("best-by-static-stat design (highest air_attack): the Country and Save Inspector (start_oob) lists start "
+                 "aircraft counts by equipment, not module designs")
 
 
 class AirRankError(al.AirLabError):
@@ -174,6 +177,49 @@ def reproduction_scenario(req, spec, enemies, design_id):
     }
 
 
+def verdict(mine, base, tolerance=TIE_TOLERANCE):
+    """BEATS / TIES / LOSES on the geometric mean IC exchange; NOT_COMPARABLE when either has none."""
+    if mine is None or base is None or base <= 0:
+        return "NOT_COMPARABLE"
+    q = mine / base
+    return "TIES" if abs(q - 1.0) <= tolerance else "BEATS" if q > 1.0 else "LOSES"
+
+
+def engine_settings(engine):
+    """Alternative campaign settings the verdict is re-checked under (half/double horizon, 1 and 8 combats a day)."""
+    days, combats = engine["horizon_days"], engine["combats_per_day"]
+    out = [{**engine, "horizon_days": d} for d in (max(1, days // 2), min(180, days * 2)) if d != days]
+    return out + [{**engine, "combats_per_day": c} for c in (1, 8) if c != combats]
+
+
+def _compare_baseline(sim, best, base, enemies, sizing, engine):
+    """Verdict of the recommendation against the baseline, with its spread over pairings and engine settings."""
+    def mean(x, eng):
+        fights = [al.engage(sim, x["wing"], e[0], sizing, eng) for e in enemies]
+        if not all(v["within_budget_tolerance"] for v in fights):
+            return None  # not like for like
+        stats = aggregate([v["outcomes"]["mine"]["ic_exchange_ratio"] for v in fights])
+        return None if stats is None else stats["geometric_mean_ic_exchange"]
+
+    rows = []
+    for eng in [engine, *engine_settings(engine)]:
+        a, b = mean(best, eng), mean(base, eng)
+        rows.append({"horizon_days": eng["horizon_days"], "combats_per_day": eng["combats_per_day"],
+                     "recommendation": a, "baseline": b, "verdict": verdict(a, b)})
+    by_enemy = [None if not (p["ic_exchange_ratio"] is not None and q["ic_exchange_ratio"]) else
+                p["ic_exchange_ratio"] / q["ic_exchange_ratio"]
+                for p, q in zip(best["pairings"], base["pairings"])]
+    first = rows[0]
+    return {"verdict": first["verdict"],
+            "mean_exchange_ratio_to_baseline": None if first["verdict"] == "NOT_COMPARABLE"
+            else first["recommendation"] / first["baseline"],
+            "tie_tolerance": TIE_TOLERANCE,
+            "holds_under_all_settings": len({r["verdict"] for r in rows}) == 1,
+            "exchange_ratio_to_baseline_by_enemy_design": by_enemy,
+            "run_to_run_spread": "none: the campaign kernel is deterministic, a repeated run gives the same figures",
+            "settings": rows}
+
+
 def build_report(zf, request):
     req = validate_request(request)
     mission, budget = req["mission"], float(req["budget_ic"])
@@ -245,8 +291,9 @@ def build_report(zf, request):
                               "ic_lost": v["outcomes"]["mine"]["ic_lost"],
                               "enemy_ic_lost": v["outcomes"]["enemy"]["ic_lost"]}
                              for i, v in enumerate(vals, 1)]
+            x["campaign"] = stats
             if stats:
-                screened.append({**x, "campaign": stats})
+                screened.append(x)
     except sim.AirCombatError as exc:
         raise AirRankError(f"rejected by the certified simulator: {exc}") from exc
     if not screened:
@@ -273,6 +320,16 @@ def build_report(zf, request):
               for i, g in enumerate(groups.values(), 1)]
     naive = next((r for r, g in zip(ranked, groups.values()) if any(x["id"] == naive_id for x in g)), None)
     truncated = mine["search_bounds"]["value"]["truncated_airframes"]
+    base = next(x for x in items if x["id"] == naive_id)
+    try:
+        if "pairings" not in base:  # the baseline was not among the campaign candidates
+            vals = [al.engage(sim, base["wing"], e[0], sizing, engine) for e in enemies]
+            base["pairings"] = [{"ic_exchange_ratio": v["outcomes"]["mine"]["ic_exchange_ratio"]} for v in vals]
+        compared = _compare_baseline(sim, screened[0], base, enemies, sizing, engine)
+    except sim.AirCombatError as exc:
+        raise AirRankError(f"rejected by the certified simulator: {exc}") from exc
+    baseline = {"kind": NO_HISTORICAL, "design_id": naive_id, "design": _spec(base["row"]["design"]),
+                "build_cost_ic": base["ic"], "recommendation_design_id": screened[0]["id"], **compared}
     unresolved = [tagged(u, "UNRESOLVED") for u in al.UNRESOLVED_ALWAYS]
     unresolved.append(tagged("which designs the enemy actually builds is unknown; the enemy design set is an "
                              "assumption", "UNRESOLVED"))
@@ -306,6 +363,7 @@ def build_report(zf, request):
         "naive_top_air_attack": None if naive is None else {
             "design_id": naive_id, **{k: naive[k] for k in ("rank", "geometric_mean_ic_exchange", "worst_matchup")}},
         "naive_design_id": naive_id,
+        "baseline": tagged(baseline, "APPROXIMATED", "comparison of two designs under the documented model only"),
         "recommendations": ranked[:req["top"]],
         "simulator": sreport, "unresolved": unresolved,
     }
@@ -340,6 +398,19 @@ def _lines(rep):
     if n:
         yield (f"single-stat top air_attack design ranks {n['rank']}: exchange "
                f"{n['geometric_mean_ic_exchange']:.3f} (worst {n['worst_matchup']:.3f})")
+    b = rep["baseline"]["value"]
+    ratio = b["mean_exchange_ratio_to_baseline"]
+    yield (f"baseline: {b['kind']}: {_design_text(b['design'])}")
+    yield (f"verdict: recommendation {b['verdict']} the baseline"
+           + ("" if ratio is None else f" (mean exchange x{ratio:.3f}, tie within {b['tie_tolerance']:.0%})")
+           + ("; same verdict under every setting below" if b["holds_under_all_settings"]
+              else "; the verdict CHANGES across the settings below"))
+    yield ("spread by enemy design (recommendation / baseline): "
+           + " ".join("n/a" if q is None else f"{q:.3f}" for q in b["exchange_ratio_to_baseline_by_enemy_design"]))
+    for s in b["settings"]:
+        cell = " vs ".join("n/a" if s[k] is None else f"{s[k]:.3f}" for k in ("recommendation", "baseline"))
+        yield f"  {s['horizon_days']} days, {s['combats_per_day']} combats/day: {cell} {s['verdict']}"
+    yield f"run-to-run spread: {b['run_to_run_spread']}"
 
 
 def render_text(rep):

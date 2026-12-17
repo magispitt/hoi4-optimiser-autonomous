@@ -1,0 +1,24 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-17T00:05:33Z",
+ "run_finished_at": "2026-12-17T00:21:00Z",
+ "starting_commit": "2ed0c2899697daa22be30e0f8c59968025a56170",
+ "precommit_head": "2ed0c2899697daa22be30e0f8c59968025a56170",
+ "topic": "O03b: fighter mission examples with baseline verdict and O03 optimizer readiness record; CAS/naval split to O03c; cursor 224 -> 225",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": ["tools/approx/air_rank.py", "tools/approx/air_rank_requests/eng_vs_ger_1940_fighter.json", "tools/approx/tests/test_air_rank.py", "tools/approx/README.md", "tools/approx/readiness.json", "PRODUCT_ROADMAP.json", "AUTONOMOUS_ATOMIC_QUEUE.json", "runs/20261217T001200Z_O03b_aircraft_mission_examples.json"],
+ "tests": [
+  {"name": "pytest test_air_rank, test_project_readiness, test_front_door (117 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "pytest test_air_lab_examples, test_air_designs (24 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "python tools/validate_control_plane.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "pytest tools/approx/tests -k 'readiness or roadmap or readme or ci_shard' (stopped at the 10 minute command limit; no result)", "status": "NOT_RUN", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "rest of the approximation-tools workflow", "status": "NOT_RUN", "environment": "local Claude Code checkout (Python 3.13)"}
+ ],
+ "ci_observation": {"checked_head": "2ed0c2899697daa22be30e0f8c59968025a56170", "status": "PASS", "details": "HOI4 repository validation success; approximation tools path-filtered (its run 49920147860 at b3af852 success)."},
+ "evidence_used": ["pinned game files (read-only)", "certified Air Designer v0.8 and Air Combat Simulator v2.7 through designer_bridge, unmodified"],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[225] (O03c).",
+ "notes": "project: O03. user can now: run a fighter mission file and read whether the ranked design beats, ties or loses to the best-by-static-stat design, per enemy design and under four other horizon/combat settings. example: python -m tools.approx.air_rank eng_vs_ger_1940_fighter. evidence (PLANNING_APPROXIMATION, documented model only): GER 1939.9.1 vs ENG recommendation 4.207 vs baseline 1.441 (x2.92, all settings BEATS); ENG 1940.7.10 vs GER 2.993 vs 2.586 (x1.16, weakest enemy design x1.06, all settings BEATS). limitations: CAS and naval bomber not ranked (task amended, split to O03c); technologies and enemy set are assumptions; no independent reference; O03 optimizer record NOT_READY. effects: O03c adds CAS; laboratory records unchanged; flagship advisor and benchmark results unchanged. No owner action. known failures: none new."
+}

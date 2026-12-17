@@ -37,7 +37,7 @@ def _cli(main, argv):
 
 
 def test_example_is_listed_and_prints_its_bounds(report):
-    assert ar.example_names() == [EXAMPLE]
+    assert ar.example_names() == ["eng_vs_ger_1940_fighter", EXAMPLE]
     b = report["bounds"]["value"]
     assert b["pareto_size"] >= b["screened"] > b["campaign_fought"] >= b["campaign_candidates_bound"] == 100
     assert b["not_campaign_fought"] == b["screened"] - b["campaign_fought"]
@@ -132,3 +132,30 @@ def test_bad_requests_fail_closed(change, message, tmp_path):
 def test_air_designs_campaign_objective_fails_closed(extra):
     code, out = _cli(ad.main, ["--tag", "GER", "--date", "1939.9.1", "--objective", "campaign", *extra])
     assert code == 2 and json.loads(out)["status"] == "FAILED_CLOSED"
+
+
+@pytest.mark.parametrize("name", ["eng_vs_ger_1940_fighter", EXAMPLE])
+def test_every_mission_example_states_baseline_verdict_and_spread(zf, name, tmp_path):
+    rep = ar.build_report(zf, ar.load_request(name))
+    b, best = rep["baseline"]["value"], rep["recommendations"][0]
+    assert b["design_id"] == rep["naive_design_id"] and b["recommendation_design_id"] == best["design_id"]
+    first = b["settings"][0]
+    assert first["recommendation"] == best["geometric_mean_ic_exchange"]
+    assert b["verdict"] == ar.verdict(first["recommendation"], first["baseline"])
+    assert b["holds_under_all_settings"] == (len({s["verdict"] for s in b["settings"]}) == 1)
+    assert len(b["settings"]) == 5 and len(b["exchange_ratio_to_baseline_by_enemy_design"]) == len(best["pairings"])
+    # an emitted scenario with the baseline's design gives the baseline figure in air_lab
+    sc = copy.deepcopy(best["air_lab_scenario"])
+    sc["sides"]["mine"]["wings"][0]["design"] = b["design"]
+    path = tmp_path / "base.json"
+    path.write_text(json.dumps(sc), encoding="utf-8")
+    fights = al.build_report(zf, al.load_scenario(str(path)))["engagements"]["value"]
+    assert ar.aggregate([f["outcomes"]["mine"]["ic_exchange_ratio"] for f in fights])[
+        "geometric_mean_ic_exchange"] == first["baseline"]
+    text = ar.render_text(rep)
+    assert f"verdict: recommendation {b['verdict']} the baseline" in text and "run-to-run spread: none" in text
+
+
+def test_verdict_thresholds():
+    assert [ar.verdict(*p) for p in ((1.03, 1.0), (1.01, 1.0), (0.97, 1.0))] == ["BEATS", "TIES", "LOSES"]
+    assert ar.verdict(None, 1.0) == ar.verdict(1.0, None) == ar.verdict(1.0, 0.0) == "NOT_COMPARABLE"

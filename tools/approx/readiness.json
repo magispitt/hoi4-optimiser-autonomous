@@ -299,9 +299,18 @@
     "failures": []
    },
    "optimizer": {
-    "status": "NOT_ASSESSED",
-    "evidence": [],
-    "failures": []
+    "status": "NOT_READY",
+    "evidence": [
+     "tools/approx/air_rank_requests/ger_vs_eng_1939_fighter.json: recommendation BEATS best-by-static-stat air_attack design under all five engine settings (O03b)",
+     "tools/approx/air_rank_requests/eng_vs_ger_1940_fighter.json: same verdict, smaller margin (O03b)",
+     "tools/approx/tests/test_air_rank.py (emitted scenarios reproduce ranked metrics in air_lab)"
+    ],
+    "failures": [
+     "CAS designs are not ranked: the air_lab kernel covers air superiority and interception only (O03c)",
+     "naval bomber designs are not ranked: no certified air-to-ship evaluator exposed",
+     "no independent reference for any air outcome; the enemy design set is an assumption",
+     "heavy airframes that reach the per-airframe generation bound are incompletely searched"
+    ]
    },
    "integrated_planner": {
     "status": "NOT_ASSESSED",

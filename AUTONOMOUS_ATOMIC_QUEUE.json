@@ -4,7 +4,7 @@
   "branch": "autonomous-dev",
   "milestone": "v0.90",
   "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
-  "cursor": 224,
+  "cursor": 225,
   "queue_rules": {
     "one_task_per_scheduled_invocation": false,
     "max_task_commits_per_invocation": 3,
@@ -3492,7 +3492,7 @@
       "title": "Aircraft Optimizer 2: mission examples, air_lab reproduction and the O03 optimizer readiness record",
       "project": "O03",
       "track": "approximation (O03)",
-      "objective": "After O03a, commit mission files for fighter (air superiority), CAS and naval bomber roles for at least two countries and dates, each ranked by air_lab equal-IC campaign results over the complete L02d design list, with a meaningful baseline per mission (the country's start-date or historical design where the inspector provides one, else the best-by-static-stat design) and per mission whether the recommendation beats, ties or loses to it with run-to-run spread. Heavy airframes that reach the per-airframe generation bound are reported as incompletely searched. Write the O03 optimizer readiness record separately from L02 laboratory readiness.",
+      "objective": "After O03a, commit fighter (air superiority) mission files for two countries and dates ranked by air_lab equal-IC campaigns over the L02d design list, each with a best-by-static-stat baseline, a beats/ties/loses verdict and spread; write the O03 optimizer readiness record recording CAS and naval bomber as not ranked (split into O03c).",
       "constraints": [
         "Reuse the certified simulators and existing laboratories through tools.approx (designer_bridge, land_lab, air_lab, naval_lab, industry_lab, research_lab), imported unmodified; expose, do not reimplement; nothing here recomputes a combat or economic formula.",
         "Follow the laboratory conventions (scenario JSON with a versioned schema file, fail-closed unknown keys and unsupported inputs with exit 2 and a message naming the limitation, json/text/markdown output, --list-examples) so the tools share one interoperable scenario style.",
@@ -3504,7 +3504,33 @@
         "Runs after O03a in queue order."
       ],
       "done_when": "Committed with approx-tools CI passing on the exact SHA; each mission file runs from its file and its report states the baseline, the verdict and the spread; the O03 optimizer readiness record is readable through project_readiness and PRODUCT_ROADMAP.json; regression: one emitted reproduction scenario re-run through air_lab equals the ranked metrics. Queue cursor advances by one.",
-      "planner_inserted": "planner top-up 2026-12-14 (session_015GHZVxgczXCe1ttaAkFznc); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §7 evaluate before optimizing, §8 readiness classes; PRODUCT_ROADMAP.json"
+      "planner_inserted": "planner top-up 2026-12-14 (session_015GHZVxgczXCe1ttaAkFznc); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §7 evaluate before optimizing, §8 readiness classes; PRODUCT_ROADMAP.json",
+      "amended": {
+        "by": "worker session_015GHZVyMYZHNZe9ZoQCXVaZ",
+        "date": "2026-12-17",
+        "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' (Worker: no blind execution; task amendment)",
+        "reason": "air_lab (certified fighter kernel) covers only air superiority and interception; CAS and naval bomber missions cannot be ranked by air_lab campaigns. Fighter part done here; CAS/naval split into O03c. Nothing weakened.",
+        "original": {
+          "objective": "After O03a, commit mission files for fighter (air superiority), CAS and naval bomber roles for at least two countries and dates, each ranked by air_lab equal-IC campaign results over the complete L02d design list, with a meaningful baseline per mission (the country's start-date or historical design where the inspector provides one, else the best-by-static-stat design) and per mission whether the recommendation beats, ties or loses to it with run-to-run spread. Heavy airframes that reach the per-airframe generation bound are reported as incompletely searched. Write the O03 optimizer readiness record separately from L02 laboratory readiness.",
+          "done_when": "Committed with approx-tools CI passing on the exact SHA; each mission file runs from its file and its report states the baseline, the verdict and the spread; the O03 optimizer readiness record is readable through project_readiness and PRODUCT_ROADMAP.json; regression: one emitted reproduction scenario re-run through air_lab equals the ranked metrics. Queue cursor advances by one."
+        }
+      }
+    },
+    {
+      "id": "O03c",
+      "project": "O03",
+      "track": "approximation (O03)",
+      "title": "Aircraft Optimizer 3: rank CAS designs by land_lab CAS battles; record what naval bomber ranking needs",
+      "objective": "Split from O03b. Rank a tag's CAS designs (air_designs) by equal-IC land_lab battles using the committed cas block and both committed CAS hit models (no new CAS formula), for two countries and dates, each with the best-by-static-stat air_ground_attack baseline, a beats/ties/loses verdict per hit model and spread across seeds. Naval bomber: rank only if an existing certified evaluator accepts air strikes on ships; otherwise record UNRESOLVED with the missing mechanic.",
+      "constraints": [
+        "Reuse the certified simulators and existing laboratories through tools.approx (designer_bridge, land_lab, air_lab, naval_lab, industry_lab, research_lab), imported unmodified; expose, do not reimplement; nothing here recomputes a combat or economic formula.",
+        "Follow the laboratory conventions (scenario JSON with a versioned schema file, fail-closed unknown keys and unsupported inputs with exit 2 and a message naming the limitation, json/text/markdown output, --list-examples) so the tools share one interoperable scenario style.",
+        "Output stays PLANNING_APPROXIMATION; every exposed input and default is tagged with its provenance (SOURCE_DERIVED / APPROXIMATED / UNRESOLVED); mechanics the kernel lacks are listed as UNRESOLVED limitations, never approximated silently.",
+        "Read the pinned game files read-only; never write to or feed back into certified v0.89, frozen designers/simulators, exact owners, evidence or audits; never exactness evidence; country-general; no gameplay captures.",
+        "Focused tests in tools/approx/tests; no repeated screening of near-identical scenarios; CI cost bounded (mark slow example runs so they run in an existing shard, not a new job)."
+      ],
+      "done_when": "Committed with approx-tools CI passing on the exact SHA; each CAS mission file runs from its file and states baseline, verdict under both hit models and spread; an emitted scenario re-run through land_lab equals the ranked metrics; naval bomber status recorded; O03 readiness record updated. Queue cursor advances by one.",
+      "planner_inserted": "worker split of O03b (session_015GHZVyMYZHNZe9ZoQCXVaZ, 2026-12-17)"
     },
     {
       "id": "L02e",
@@ -4443,6 +4469,12 @@
       "by": "worker session_015GHZW2bP5VQSb85WCPkRxx",
       "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' (Worker: task amendment with recorded justification)",
       "summary": "R016 amended to the land tools; air/naval/combined-arms part split into new task R016b directly after it. Nothing deleted or weakened. Cursor 210 -> 211 (R016b)."
+    },
+    {
+      "date": "2026-12-17",
+      "by": "worker session_015GHZVyMYZHNZe9ZoQCXVaZ",
+      "authority": "AUTOMATION_PROVIDER.md 'Owner directive 2026-12-07' (Worker: task amendment with recorded justification)",
+      "summary": "O03b amended to fighter missions; CAS/naval bomber ranking split into O03c directly after it. Nothing deleted or weakened. Cursor 224 -> 225 (O03c)."
     }
   ]
 }
