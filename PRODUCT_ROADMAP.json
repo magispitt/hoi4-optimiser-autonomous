@@ -332,12 +332,12 @@
       "gaps": [
         "Use L02 evaluator; mission context.",
         "Heavy airframes that reach the per-airframe bound are reported as incompletely searched.",
-        "O03b: fighter mission examples beat the best-by-static-stat baseline; CAS and naval bomber designs are not ranked; O03 optimizer readiness NOT_READY (tools/approx/readiness.json)."
+        "O03b: fighter mission examples beat the best-by-static-stat baseline. O03c: CAS designs ranked by land_lab battles (cas_rank); the best design is the static-stat baseline in both examples. Naval bomber designs are not ranked (no air-to-ship evaluator). O03 optimizer readiness NOT_READY (tools/approx/readiness.json)."
       ],
       "initial_deliverable": "",
       "readiness_criteria": "As O01.",
       "next_work": [
-        "O03c CAS design ranking through land_lab CAS battles; naval bomber stays UNRESOLVED without an evaluator"
+        "Naval-strike mission kernel before any naval bomber ranking; CAS aircraft losses before CAS ranking can weigh survivability"
       ]
     },
     {

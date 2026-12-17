@@ -1,0 +1,55 @@
+{
+ "schema": "cas_rank_request/1",
+ "name": "GER CAS against FRA, 1940.5.10",
+ "description": "Airframe, engine and weapon technologies are assumptions typed into the file; 3000 IC of CAS planes per design.",
+ "budget_ic": 3000,
+ "night_fraction": 0.3333,
+ "scenario": {
+  "schema": "land_lab_scenario/1",
+  "name": "GER CAS against FRA, 1940.5.10",
+  "date": "1940.5.10",
+  "sides": {
+   "mine": {
+    "tag": "GER",
+    "assume_technologies": [
+     "basic_small_airframe",
+     "engines_1",
+     "aa_lmg",
+     "early_bombs"
+    ],
+    "groups": [
+     {
+      "template": "infantry_9_1",
+      "quantity": 5
+     }
+    ]
+   },
+   "enemy": {
+    "tag": "FRA",
+    "assume_technologies": [
+     "tech_support",
+     "tech_engineers",
+     "interwar_antiair"
+    ],
+    "groups": [
+     {
+      "template": {
+       "name": "infantry_9_0",
+       "line": {
+        "infantry": 9
+       },
+       "support": [
+        "engineer"
+       ]
+      },
+      "quantity": 4
+     }
+    ]
+   }
+  },
+  "battle": {
+   "terrain": "plains",
+   "attacker": "mine"
+  }
+ }
+}

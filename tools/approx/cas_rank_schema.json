@@ -1,0 +1,14 @@
+{
+ "schema": "cas_rank_request/1",
+ "top": {
+  "schema": {"required": true},
+  "name": {},
+  "description": {},
+  "scenario": {"required": true, "doc": "inline land_lab_scenario/1 battle: sides.mine names the CAS owner (tag, assume_technologies); no side may hold a cas block"},
+  "budget_ic": {"required": true, "doc": "IC spent on CAS planes, the same for every design (planes = floor(budget_ic / design IC))"},
+  "night_fraction": {"default": 0.0},
+  "mission_efficiency": {"default": 1.0},
+  "runs": {"default": 100, "doc": "stochastic battles per seed (1..500)"},
+  "seeds": {"default": [1, 2, 3], "doc": "1 to 5 distinct seeds"}
+ }
+}

@@ -303,10 +303,12 @@
     "evidence": [
      "tools/approx/air_rank_requests/ger_vs_eng_1939_fighter.json: recommendation BEATS best-by-static-stat air_attack design under all five engine settings (O03b)",
      "tools/approx/air_rank_requests/eng_vs_ger_1940_fighter.json: same verdict, smaller margin (O03b)",
+     "tools/approx/cas_rank_requests/ger_vs_fra_1940_cas.json and eng_vs_ger_1940_cas.json: the recommendation is the highest-ground-attack design under both CAS hit models (O03c)",
+     "tools/approx/tests/test_cas_rank.py (emitted scenarios reproduce ranked metrics in land_lab)",
      "tools/approx/tests/test_air_rank.py (emitted scenarios reproduce ranked metrics in air_lab)"
     ],
     "failures": [
-     "CAS designs are not ranked: the air_lab kernel covers air superiority and interception only (O03c)",
+     "CAS ranking (cas_rank) sees only ground attack and plane count: aircraft losses, air defence and agility do not count, and both examples only TIE the static-stat baseline (same design)",
      "naval bomber designs are not ranked: no certified air-to-ship evaluator exposed",
      "no independent reference for any air outcome; the enemy design set is an assumption",
      "heavy airframes that reach the per-airframe generation bound are incompletely searched"

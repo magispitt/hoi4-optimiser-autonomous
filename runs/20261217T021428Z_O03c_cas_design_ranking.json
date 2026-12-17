@@ -1,0 +1,23 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-17T02:05:49Z",
+ "run_finished_at": "2026-12-17T02:14:28Z",
+ "starting_commit": "64381476b04e39c392b9f00cfbeb98b7c9267905",
+ "precommit_head": "64381476b04e39c392b9f00cfbeb98b7c9267905",
+ "topic": "O03c: CAS design ranking by equal-IC land_lab battles under both committed CAS hit models; naval bomber ranking recorded UNRESOLVED; cursor 225 -> 226",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": ["tools/approx/cas_rank.py", "tools/approx/cas_rank_schema.json", "tools/approx/cas_rank_requests/ger_vs_fra_1940_cas.json", "tools/approx/cas_rank_requests/eng_vs_ger_1940_cas.json", "tools/approx/tests/test_cas_rank.py", "tools/approx/__main__.py", "tools/approx/project_readiness.py", "tools/approx/README.md", "tools/approx/readiness.json", "PRODUCT_ROADMAP.json", "AUTONOMOUS_ATOMIC_QUEUE.json", "runs/20261217T021428Z_O03c_cas_design_ranking.json"],
+ "tests": [
+  {"name": "pytest test_cas_rank, test_project_readiness, test_front_door (112 passed)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "both committed request files run in full through the cas_rank CLI (100 runs x 3 seeds, about 2 min each)", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "python tools/validate_control_plane.py", "status": "PASS", "environment": "local Claude Code checkout (Python 3.13)"},
+  {"name": "rest of the approximation-tools workflow", "status": "NOT_RUN", "environment": "local Claude Code checkout (Python 3.13)"}
+ ],
+ "ci_observation": {"checked_head": "64381476b04e39c392b9f00cfbeb98b7c9267905", "status": "PASS", "details": "HOI4 repository validation and HOI4 approximation tools success."},
+ "evidence_used": ["pinned game files (read-only)", "certified Air Designer v0.8, CAS kernel v2.7 and land simulator through the existing laboratories, unmodified"],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[226] (L02e).",
+ "notes": "project: O03. user can now: run one file and read which CAS design gives the ground battle the best IC exchange, how much each cheaper design loses, and whether it beats the highest-ground-attack design. example: python -m tools.approx.cas_rank ger_vs_fra_1940_cas. evidence (PLANNING_APPROXIMATION): GER vs FRA 1940.5.10 and ENG vs GER 1940.7.10: best design is the static-stat baseline (TIES) under both hit models, at 1500/3000/6000 IC; seed spread 0.003 or less. limitations: only ground attack and plane count act; no aircraft losses, fighters or aircraft resources; technologies typed in; naval bomber UNRESOLVED (no air-to-ship damage kernel; naval simulator takes only a typed carrier_air_pre_aa_str_damage). effects: O03 optimizer stays NOT_READY; laboratory records, flagship advisor and benchmarks unchanged. No owner action. known failures: none new."
+}
