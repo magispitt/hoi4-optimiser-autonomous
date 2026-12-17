@@ -44,9 +44,16 @@
     ]
    },
    "model_validation": {
-    "status": "NOT_ASSESSED",
-    "evidence": [],
-    "failures": []
+    "status": "NOT_READY",
+    "evidence": [
+     "tools/approx/air_validation.py: external claim R06 comparison, verdict PARTIAL (only the detection 0.2 alternative fits, loss quotient reading only)",
+     "tools/approx/tests/test_air_validation.py: R01 multiplane cap and R02 speed/agility terms hand-checked against the pinned defines"
+    ],
+    "failures": [
+     "R06 PARTIAL: under full or 0.5 detection the model's loss quotient (3.0 or 1.5 at 3:1 and 6:1) and the percentages do not match the published 30-day test within 20%",
+     "R03: the certified fighter kernel applies no INTERCEPTION_DAMAGE_SCALE (0.3); interception damage against bombers is not modelled",
+     "no in-game observation; R06 states no units, designs or settings"
+    ]
    },
    "optimizer": {
     "status": "NOT_ASSESSED",

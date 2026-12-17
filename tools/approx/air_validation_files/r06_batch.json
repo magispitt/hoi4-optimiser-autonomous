@@ -1,0 +1,32 @@
+{
+ "schema": "air_lab_batch/1",
+ "name": "External claim R06: identical fighters at 1:1, 3:1 and 6:1 over 30 days",
+ "description": "Claim R06 gives no plane counts, designs, detection, efficiency, reinforcement or combat frequency. Assumed here: identical basic-airframe fighters, 100 planes on side mine, side enemy at 1x, 3x and 6x, full detection and efficiency, no reinforcements, 3 combats a day. air_validation varies the assumptions.",
+ "base": {
+  "schema": "air_lab_scenario/1",
+  "name": "R06 30-day identical-fighter test",
+  "date": "1940.6.1",
+  "mission": "air_superiority",
+  "sides": {
+   "mine": {
+    "tag": "ENG",
+    "assume_technologies": ["basic_small_airframe", "aa_lmg", "engines_1"],
+    "wings": [{"name": "small side", "planes": 100, "enemy_detection": 1.0,
+               "design": {"airframe_id": "small_plane_airframe_1",
+                          "modules": {"fixed_main_weapon_slot": "light_mg_4x",
+                                      "fixed_auxiliary_weapon_slot_1": "light_mg_4x"}}}]
+   },
+   "enemy": {
+    "tag": "ENG",
+    "assume_technologies": ["basic_small_airframe", "aa_lmg", "engines_1"],
+    "wings": [{"name": "large side", "planes": 100, "enemy_detection": 1.0,
+               "design": {"airframe_id": "small_plane_airframe_1",
+                          "modules": {"fixed_main_weapon_slot": "light_mg_4x",
+                                      "fixed_auxiliary_weapon_slot_1": "light_mg_4x"}}}]
+   }
+  },
+  "sizing": {"mode": "explicit"},
+  "engine": {"type": "campaign", "horizon_days": 30, "combats_per_day": 3}
+ },
+ "grid": {"sides.enemy.wings.0.planes": [100, 300, 600]}
+}

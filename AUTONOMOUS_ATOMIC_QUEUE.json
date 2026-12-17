@@ -4,7 +4,7 @@
   "branch": "autonomous-dev",
   "milestone": "v0.90",
   "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
-  "cursor": 226,
+  "cursor": 227,
   "queue_rules": {
     "one_task_per_scheduled_invocation": false,
     "max_task_commits_per_invocation": 3,
@@ -3550,8 +3550,16 @@
         "Readiness records keep laboratory, model_validation, optimizer and integrated_planner separate (tools/approx/readiness.json via project_readiness); a validation failure never lowers laboratory readiness.",
         "Runs after L02d in queue order (complete design list)."
       ],
-      "done_when": "Committed with approx-tools CI passing on the exact SHA; the R06 comparison runs from its committed batch file and its report gives both values and the verdict; three hand-checked mechanic regressions pass; L02 model_validation readable through project_readiness; claim R06 register entry updated with the result. Queue cursor advances by one.",
-      "planner_inserted": "planner top-up 2026-12-14 (session_015GHZVxgczXCe1ttaAkFznc); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §7 evaluate before optimizing, §8 readiness classes; PRODUCT_ROADMAP.json"
+      "done_when": "Committed with approx-tools CI passing on the exact SHA; the R06 comparison runs from its committed batch file and its report gives both values and the verdict; three hand-checked mechanic regressions pass (R01 and R02 as the defines state; R03 pinned as not applied by the fighter kernel); L02 model_validation readable through project_readiness; claim R06 register entry updated with the result. Queue cursor advances by one.",
+      "planner_inserted": "planner top-up 2026-12-14 (session_015GHZVxgczXCe1ttaAkFznc); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §7 evaluate before optimizing, §8 readiness classes; PRODUCT_ROADMAP.json",
+      "amended": {
+        "original": {
+          "done_when": "Committed with approx-tools CI passing on the exact SHA; the R06 comparison runs from its committed batch file and its report gives both values and the verdict; three hand-checked mechanic regressions pass; L02 model_validation readable through project_readiness; claim R06 register entry updated with the result. Queue cursor advances by one."
+        },
+        "reason": "The certified fighter kernel applies no INTERCEPTION_DAMAGE_SCALE (the define concerns interception damage and is not a fighter-combat term in the kernel), so R03's scale cannot be shown as applied; the hand-checked regression pins that it is not applied and it is recorded as an L02 model_validation failure. No acceptance test changed.",
+        "date": "2026-12-16",
+        "by": "worker session_015GHZVzTX1K1xSzLSb3HDCf"
+      }
     },
     {
       "id": "L01h",

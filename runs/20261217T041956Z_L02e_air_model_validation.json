@@ -1,0 +1,60 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-17T04:05:26Z",
+ "run_finished_at": "2026-12-17T04:19:57Z",
+ "starting_commit": "aaed580b93804830dfedbbfb673e0fcb2ade2259",
+ "precommit_head": "aaed580b93804830dfedbbfb673e0fcb2ade2259",
+ "topic": "L02e: air_lab model validation against external claim R06 (PARTIAL) and R01-R03 mechanic checks; cursor 226 -> 227",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "PRODUCT_ROADMAP.json",
+  "evidence/external_claims/stratemgames.json",
+  "tools/approx/README.md",
+  "tools/approx/__main__.py",
+  "tools/approx/project_readiness.py",
+  "tools/approx/readiness.json",
+  "tools/approx/air_validation.py",
+  "tools/approx/air_validation_files/r06_batch.json",
+  "tools/approx/air_validation_files/r06_claim.json",
+  "tools/approx/tests/test_air_validation.py",
+  "runs/20261217T041956Z_L02e_air_model_validation.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_air_validation, test_front_door, test_project_readiness, test_combined_arms_lab, test_ci_workflow, test_examples, test_air_lab (first run 180 passed, 1 failed: missing-zip did not fail closed; fixed; test_air_validation and test_front_door rerun 97 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "pytest test_industry_lab_examples, test_air_thrust_overlay, test_community_variants, test_air_stat_check, test_community_baselines, test_experiment_spec (64 passed)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "air_validation and air_lab --batch r06_batch.json CLIs; tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "aaed580b93804830dfedbbfb673e0fcb2ade2259",
+  "status": "PASS",
+  "details": "HOI4 repository validation and HOI4 approximation tools success."
+ },
+ "evidence_used": [
+  "pinned game files (read-only)",
+  "certified Air Combat Simulator v2.7 and Air Designer v0.8, unmodified",
+  "external claims R01-R03 and R06 (EXTERNAL_UNVERIFIED; R06 observed_gameplay); the page was not re-opened"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[227] (L01h).",
+ "notes": "project: L02. user can now: see how far air_lab is from a published 30-day fighter test, per assumption set, and read L02 model_validation through project_readiness. example: python -m tools.approx.air_validation. evidence (PLANNING_APPROXIMATION, model comparison, not calibration): published 18.8/18.8, 19.0/32.5, 19.3/36.4; verdict PARTIAL: of five assumption sets fixed before the run only detection 0.2 fits, on the loss quotient (1.67 vs 1.71 and 1.89); no set fits the figures as percentages. Observed after the run and not counted in the verdict: in the detection 0.2 set the absolute plane losses at the assumed 100 v 100/300/600 planes (21.4; 21.4 and 35.6) are also within 20% of all six figures; the 100-plane size is our assumption. R01 and R02 hand-checked; R03: the fighter kernel applies no interception damage scale (recorded failure; done_when amended, original kept). limitations: one external test, no units/designs/settings, no in-game observation; disruption and escort factors not exercised. effects: L02 model_validation NOT_ASSESSED -> NOT_READY; laboratory READY unchanged; optimizers, flagship advisor and benchmarks unchanged. No owner action. known failures: none new beyond those recorded."
+}

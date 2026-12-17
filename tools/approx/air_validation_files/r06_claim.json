@@ -1,0 +1,15 @@
+{
+ "schema": "air_validation_claim/1",
+ "claim_id": "R06",
+ "batch": "r06_batch.json",
+ "published": {"1:1": [18.8, 18.8], "3:1": [19.0, 32.5], "6:1": [19.3, 36.4]},
+ "published_note": "Paraphrase recorded in evidence/external_claims/stratemgames.json; the page states no unit and the record does not say which side each figure belongs to.",
+ "relative_tolerance": 0.2,
+ "alternatives": [
+  {"name": "base", "set": {}},
+  {"name": "1 combat a day", "set": {"engine.combats_per_day": 1}},
+  {"name": "detection 0.5", "set": {"sides.mine.wings.0.enemy_detection": 0.5, "sides.enemy.wings.0.enemy_detection": 0.5}},
+  {"name": "detection 0.2", "set": {"sides.mine.wings.0.enemy_detection": 0.2, "sides.enemy.wings.0.enemy_detection": 0.2}},
+  {"name": "1 combat a day, detection 0.5", "set": {"engine.combats_per_day": 1, "sides.mine.wings.0.enemy_detection": 0.5, "sides.enemy.wings.0.enemy_detection": 0.5}}
+ ]
+}
