@@ -1,0 +1,67 @@
+{
+ "schema": "land_lab_scenario/1",
+ "name": "Claim T04: armoured SP anti-air infantry division (width 10) against infantry, 1940",
+ "description": "L01h: the community 4 infantry + 1 SP anti-air width-10 template defends against infantry; the report's division stats give armour and the attackers' piercing for the T04 piercing-ratio check.",
+ "date": "1940.1.1",
+ "sides": {
+  "mine": {
+   "tag": "GER",
+   "groups": [
+    {
+     "template": {
+      "name": "community 4 infantry + 1 SP anti-air (width 10)",
+      "line": {
+       "infantry": 4,
+       "medium_sp_anti_air_brigade": 1
+      },
+      "support": [
+       "engineer"
+      ]
+     },
+     "quantity": 4,
+     "tank_designs": [
+      {
+       "name": "SP AA (tank_designs --role spaa --chassis-class medium --objective armor)",
+       "chassis": "medium_tank_chassis_1",
+       "role": "anti_air",
+       "modules": {
+        "armor_type_slot": "tank_cast_armor",
+        "engine_type_slot": "tank_diesel_engine",
+        "main_armament_slot": "tank_anti_air_cannon",
+        "special_type_slot_1": "empty",
+        "special_type_slot_2": "extra_ammo_storage",
+        "special_type_slot_3": "sloped_armor",
+        "special_type_slot_4": "extra_ammo_storage",
+        "suspension_type_slot": "tank_bogie_suspension",
+        "turret_type_slot": "tank_light_one_man_tank_turret"
+       }
+      }
+     ]
+    }
+   ],
+   "assume_technologies": [
+    "gwtank_chassis",
+    "basic_medium_tank_chassis"
+   ]
+  },
+  "enemy": {
+   "tag": "FRA",
+   "groups": [
+    {
+     "template": "infantry_10",
+     "quantity": 4
+    }
+   ]
+  }
+ },
+ "battle": {
+  "terrain": "plains",
+  "attacker": "enemy"
+ },
+ "engine": {
+  "engine": "expected"
+ },
+ "dlc": [
+  "No Step Back"
+ ]
+}

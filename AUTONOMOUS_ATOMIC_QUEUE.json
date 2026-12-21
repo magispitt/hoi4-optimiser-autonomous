@@ -4,7 +4,7 @@
   "branch": "autonomous-dev",
   "milestone": "v0.90",
   "primary_blocker": "FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED",
-  "cursor": 227,
+  "cursor": 228,
   "queue_rules": {
     "one_task_per_scheduled_invocation": false,
     "max_task_commits_per_invocation": 3,
@@ -3579,8 +3579,16 @@
         "Readiness records keep laboratory, model_validation, optimizer and integrated_planner separate (tools/approx/readiness.json via project_readiness); a validation failure never lowers laboratory readiness.",
         "Uses land_lab's committed hit models for CAS; no new CAS model."
       ],
-      "done_when": "Committed with approx-tools CI passing on the exact SHA; each mechanic scenario runs from its file and its report states claimed versus measured effect and verdict; regressions pin the measured effects; L01 and L04 model_validation readable through project_readiness; claim register entries T04, A02 (pending) and A07 updated where the check resolves them. Queue cursor advances by one.",
-      "planner_inserted": "planner top-up 2026-12-14 (session_015GHZVxgczXCe1ttaAkFznc); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §7 evaluate before optimizing, §8 readiness classes; PRODUCT_ROADMAP.json"
+      "done_when": "Committed with approx-tools CI passing on the exact SHA; the T04 scenario runs from its committed land_lab file; the piercing and CAS checks run from the land_validation report, which states claimed versus measured effect and verdict per probe; regressions pin the measured effects; L01 and L04 model_validation readable through project_readiness; claim register entries T04, A02 (pending) and A07 updated where the check resolves them. Queue cursor advances by one.",
+      "planner_inserted": "planner top-up 2026-12-14 (session_015GHZVxgczXCe1ttaAkFznc); OWNER_DIRECTIVE_2026-12-11.md §4 immediate priorities, §7 evaluate before optimizing, §8 readiness classes; PRODUCT_ROADMAP.json",
+      "amended": {
+        "original": {
+          "done_when": "Committed with approx-tools CI passing on the exact SHA; each mechanic scenario runs from its file and its report states claimed versus measured effect and verdict; regressions pin the measured effects; L01 and L04 model_validation readable through project_readiness; claim register entries T04, A02 (pending) and A07 updated where the check resolves them. Queue cursor advances by one."
+        },
+        "reason": "land_lab scenarios take division templates, not raw piercing/armour or CAS inputs, so only T04 is a land_lab scenario file; C01/C02 vary the attacker piercing of that scenario's divisions in the certified simulator, and A01/A05/A07 call land_cas.mission, the function land_lab itself calls. A02 cannot be tested (the CAS kernel has no terrain input) and stays PENDING; T04 was reclassified external_model. No acceptance test weakened.",
+        "date": "2026-12-21",
+        "by": "worker fallback-20261221T232200Z"
+      }
     },
     {
       "id": "O02c",

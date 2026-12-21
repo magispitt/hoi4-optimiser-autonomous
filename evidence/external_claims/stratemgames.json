@@ -121,12 +121,13 @@
    "project": "L01",
    "claim": "The width 10 and 20 SP anti-air variants (armoured) halve damage from enemy infantry that cannot pierce them.",
    "assumptions": "enemy cannot pierce",
-   "classification": "PENDING",
+   "classification": "external_model",
    "game_file_evidence": [
     "mitigation factor 0.5 itself: see C02"
    ],
    "testable_with": "python3 -m tools.approx.division_matchup / land_lab scenario; community_templates.json",
-   "note": "The factor agrees with the defines; whether these templates keep armour above real enemy piercing is untested."
+   "note": "The factor agrees with the defines; the halving is a property of the piercing/armour ratio of the pairing, not of the template alone. Reclassified from PENDING by L01h: comparable with the certified kernel only.",
+   "model_validation": "L01h (tools/approx/land_validation.py): AGREES for one generated medium SP anti-air template (4 infantry + 1 SP AA + engineers, width 10, GER 1940) against FRA generic infantry: division armour 23.25 against piercing 4 (ratio 0.17) gives 50% of strength and organisation damage in the certified simulator. The halving holds only while enemy piercing stays below half the division armour (11.6 here); other widths and pairings untested."
   },
   {
    "id": "T05",
@@ -226,7 +227,8 @@
    "game_file_evidence": [
     "common/defines/00_defines.lua: PIERCING_THRESHOLDS 1.00/0.75/0.50/0.00, PIERCING_THRESHOLD_DAMAGE_VALUES 1.00/0.80/0.65/0.50"
    ],
-   "note": "Wording differs: the page calls this the damage taken by the armoured side; the define is the share dealt by the attacker's piercing."
+   "note": "Wording differs: the page calls this the damage taken by the armoured side; the define is the share dealt by the attacker's piercing.",
+   "model_validation": "L01h: AGREES at all eight probes (1.5, 1.0, 0.99, 0.75, 0.74, 0.5, 0.49, 0.1) for strength and organisation."
   },
   {
    "id": "C02",
@@ -238,7 +240,8 @@
    "game_file_evidence": [
     "common/defines/00_defines.lua: LAND_COMBAT_STR_ARMOR_DEFLECTION_FACTOR 0.5, LAND_COMBAT_ORG_ARMOR_DEFLECTION_FACTOR 0.5"
    ],
-   "testable_with": "land_lab"
+   "testable_with": "land_lab",
+   "model_validation": "L01h: PARTIAL. The kernel gives 50% only below piercing/armour 0.50 (80% from 0.75 to 0.99, 65% from 0.50 to 0.74); it has no separate deflection factor, so whether the two ARMOR_DEFLECTION defines are that floor or an extra factor is UNRESOLVED."
   },
   {
    "id": "C03",
@@ -258,7 +261,8 @@
    "game_file_evidence": [
     "common/defines/00_defines.lua: LAND_AIR_COMBAT_MAX_PLANES_PER_ENEMY_WIDTH 3"
    ],
-   "testable_with": "land_lab CAS inputs (L01f)"
+   "testable_with": "land_lab CAS inputs (L01f)",
+   "model_validation": "L01h: AGREES (participating planes 60, 120, 180 and 50 for 400/400/400/50 planes at enemy widths 20/40/60/40)."
   },
   {
    "id": "A02",
@@ -267,7 +271,9 @@
    "claim": "That cap is multiplied by a terrain share: plains/marsh 100%, hills 95%, forest/mountain 90%, jungle 75%, urban 50%.",
    "assumptions": "none stated",
    "classification": "PENDING",
-   "testable_with": "not covered by L01f; common/terrain/00_terrain.txt and the air CAS kernel"
+   "testable_with": "not covered by L01f; common/terrain/00_terrain.txt and the air CAS kernel",
+   "model_validation": "L01h: NOT_ISOLATED. The certified CAS kernel input (CASMissionInput) has no terrain field, so the terrain shares of the plane cap cannot be tested in land_lab and are UNRESOLVED there, not approximated.",
+   "note": "L01h: the kernel cannot test this; still PENDING."
   },
   {
    "id": "A03",
@@ -299,7 +305,8 @@
    "classification": "agrees_with_game_files",
    "game_file_evidence": [
     "common/defines/00_defines.lua: CAS_NIGHT_ATTACK_FACTOR 0.1"
-   ]
+   ],
+   "model_validation": "L01h: AGREES (kernel damage share 1, 0.55, 0.1 at night fractions 0, 0.5, 1)."
   },
   {
    "id": "A06",
@@ -325,7 +332,8 @@
     "common/defines/00_defines.lua: ENEMY_AIR_SUPERIORITY_DEFENSE 0.75, _STEEPNESS 625, ANTI_AIR_ATTACK_TO_DAMAGE_REDUCTION_FACTOR 2.5, ANTI_AIR_MAXIMUM_DAMAGE_REDUCTION_FACTOR 0.75"
    ],
    "testable_with": "tools.approx.cas_check; land_lab cas block",
-   "note": "Corrected by L01f: the certified air CAS kernel's curve 2.5 x 0.75 x AA^1.5/(AA^1.5+625), capped at 0.75, gives 16%, 31.25%, 42% and about 75% at these values. How the engine combines the constants is the kernel's reading, not stated in the files."
+   "note": "Corrected by L01f: the certified air CAS kernel's curve 2.5 x 0.75 x AA^1.5/(AA^1.5+625), capped at 0.75, gives 16%, 31.25%, 42% and about 75% at these values. How the engine combines the constants is the kernel's reading, not stated in the files.",
+   "model_validation": "L01h: AGREES with the certified kernel curve at 15, 25, 32 and 55.77 air attack (0.1595, 0.3125, 0.4211, 0.7498 against 0.16, 0.3125, 0.42, 0.75, tolerance 0.01). Agreement with the kernel's reading of the constants, not an engine observation."
   },
   {
    "id": "A08",

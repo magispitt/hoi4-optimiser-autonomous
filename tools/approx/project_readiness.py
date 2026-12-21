@@ -26,7 +26,7 @@ MILESTONE_A_RECORDS = (("O01", "optimizer"), ("S04", "integrated_planner"))
 _GROUPS = {
     ("L01", "laboratory"): "community_variants designer_bridge division_eval division_matchup land_lab manpower_check stat_modifiers "
                            "tank_designs",
-    ("L01", "model_validation"): "land_stat_check",
+    ("L01", "model_validation"): "land_stat_check land_validation",
     ("L02", "laboratory"): "air_designs air_lab air_matchup",
     ("L02", "model_validation"): "air_stat_check air_validation",
     ("L03", "laboratory"): "naval_lab naval_matchup ship_designs",

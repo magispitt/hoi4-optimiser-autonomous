@@ -1,0 +1,55 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-21T23:22:00Z",
+ "run_finished_at": "2026-12-21T23:34:14Z",
+ "starting_commit": "9464d4379cbf3b3f03980dc0f0ae4d48bfe5ed20",
+ "precommit_head": "9464d4379cbf3b3f03980dc0f0ae4d48bfe5ed20",
+ "topic": "L01h: land model validation against external claims C01, C02, T04, A01, A02, A05, A07; cursor 227 -> 228",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "PRODUCT_ROADMAP.json",
+  "evidence/external_claims/stratemgames.json",
+  "tools/approx/README.md",
+  "tools/approx/__main__.py",
+  "tools/approx/project_readiness.py",
+  "tools/approx/readiness.json",
+  "tools/approx/land_validation.py",
+  "tools/approx/land_validation_files/t04_spaa_vs_infantry.json",
+  "tools/approx/tests/test_land_validation.py",
+  "tools/approx/tests/test_combined_arms_lab.py",
+  "runs/20261221T233408Z_L01h_land_model_validation.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_land_validation (9 passed); with test_front_door, test_project_readiness, test_ci_workflow, test_examples (139 passed); test_combined_arms_lab, test_land_stat_check, test_land_lab_cas, test_project_readiness, test_front_door (131 passed; first run 1 failed: the L04 regression pinning model_validation NOT_ASSESSED, updated, see notes)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "land_validation CLI and land_lab t04 scenario CLI; tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  },
+  {
+   "name": "rest of the approximation-tools workflow (all other shards)",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "9464d4379cbf3b3f03980dc0f0ae4d48bfe5ed20",
+  "status": "PASS",
+  "details": "HOI4 repository validation run 50921567120 success; approximation tools path-filtered (docs-only commit), NOT_APPLICABLE."
+ },
+ "evidence_used": [
+  "pinned game files common/defines/00_defines.lua (read-only)",
+  "certified Land Combat Simulator and Designer Combat Adapter, certified air CAS kernel, unmodified",
+  "external claims C01, C02, T04, A01-A07 (EXTERNAL_UNVERIFIED); the page was not re-opened"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI, then tasks[228] (O02c).",
+ "notes": "project: L01 and L04. user can now: see, per external claim, the claimed and the certified-model effect side by side with a verdict, and read L01 and L04 model_validation (NOT_READY with listed failures) through project_readiness. example: python -m tools.approx.land_validation (and python -m tools.approx.land_lab tools/approx/land_validation_files/t04_spaa_vs_infantry.json). evidence (PLANNING_APPROXIMATION, model comparison, not calibration; claimed values fixed in the module before measurement): C01 AGREES at eight probes (1.5..0.1 piercing/armour -> 1.0/0.8/0.65/0.5 for strength and organisation); C02 PARTIAL: 50% only below ratio 0.50, 80% and 65% between 0.50 and 0.99, and the kernel has no separate deflection factor (whether the two ARMOR_DEFLECTION defines are that floor or an extra factor is UNRESOLVED); T04 AGREES for one generated medium SP AA template (division armour 23.25 vs infantry piercing 4, ratio 0.17, share 0.5); A01 AGREES (60/120/180/50 participating planes); A05 AGREES (0.55 at night fraction 0.5, 0.1 at 1); A07 AGREES with the kernel curve (0.1595, 0.3125, 0.4211, 0.7498 vs 0.16, 0.3125, 0.42, 0.75, tolerance 0.01); A02 NOT_ISOLATED (the CAS kernel input has no terrain), stays PENDING; A03, A04, A06 cited not re-derived (A04: cas_check, 2.5x, CAP-011). register: T04 PENDING -> external_model; model_validation notes added to C01, C02, T04, A01, A02, A05, A07. existing regression updated: test_combined_arms_lab asserted L04 model_validation NOT_ASSESSED, which this task is required to change; it now asserts NOT_READY with failures; no acceptance test weakened. done_when amended with original kept: only T04 is a land_lab scenario file (land_lab takes templates, not raw piercing or CAS inputs); other checks call the certified simulator and land_cas.mission. effects on dependent projects: O02 and O03 rankings use the same land_lab kernel and keep their provisional status; L04 CAS hit chance stays unverified. limitations: one template and pairing for T04; external claims; no in-game observation; owner action: none. known failures: none in executed tests; C02 PARTIAL and A02 NOT_ISOLATED recorded as validation failures."
+}

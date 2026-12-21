@@ -142,5 +142,7 @@ def test_front_door_and_l04_readiness_record():
     projects = pr.committed_projects()
     lab = projects["L04"]["laboratory"]
     assert lab["status"] == pr.READY and lab["failures"]
-    assert projects["L04"]["model_validation"]["status"] == pr.NOT_ASSESSED
+    # L01h recorded the CAS mechanic checks: model validation is assessed (NOT_READY), no longer NOT_ASSESSED
+    assert projects["L04"]["model_validation"]["status"] == pr.NOT_READY
+    assert projects["L04"]["model_validation"]["failures"]
     assert pr.status_text("combined_arms_lab", projects) == "L04 laboratory=READY"

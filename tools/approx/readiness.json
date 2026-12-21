@@ -15,9 +15,17 @@
     "failures": []
    },
    "model_validation": {
-    "status": "NOT_ASSESSED",
-    "evidence": [],
-    "failures": []
+    "status": "NOT_READY",
+    "evidence": [
+     "tools/approx/land_validation.py: mechanic checks of the certified land simulator against external claims C01 (AGREES), C02 (PARTIAL) and T04 (AGREES for one template and pairing); same 4-v-4 battle, only the attacker's piercing varied",
+     "tools/approx/tests/test_land_validation.py: the measured damage shares are pinned and the C01 tiers hand-checked against the pinned defines",
+     "land_stat_check (existing) compares division stats with the pinned files; this record adds mechanic effects, not calibration"
+    ],
+    "failures": [
+     "C02 PARTIAL: the kernel halves damage only below piercing/armour 0.50 (80% and 65% retained between 0.50 and 0.99); whether the two ARMOR_DEFLECTION defines (0.5) are that floor or a further factor is UNRESOLVED",
+     "T04 holds for one generated SP anti-air template against one infantry template (ratio 0.17); other pairings, widths and technologies are untested",
+     "no in-game observation; claims are external and unverified against the game"
+    ]
    },
    "optimizer": {
     "status": "NOT_ASSESSED",
@@ -109,9 +117,16 @@
     ]
    },
    "model_validation": {
-    "status": "NOT_ASSESSED",
-    "evidence": [],
-    "failures": []
+    "status": "NOT_READY",
+    "evidence": [
+     "tools/approx/land_validation.py: A01 (3 planes per point of enemy width), A05 (night factor 0.1) and A07 (divisional AA curve) AGREE with the certified CAS kernel as land_lab calls it; A04 cited from cas_check (x2.5 hit chance, CAP-011)",
+     "tools/approx/tests/test_land_validation.py pins the measured values"
+    ],
+    "failures": [
+     "A02 NOT_ISOLATED: the kernel has no terrain input, so the terrain shares of the plane cap are not modelled in land_lab",
+     "A04: the page's damage per day is 2.5 times the kernel's; whether the engine applies the 0.40 hit chance to CAS is unresolved (CAP-011)",
+     "A03 and A06 not exercised; A07 agrees with the kernel's reading of the constants, not an engine observation; no in-game observation"
+    ]
    },
    "optimizer": {
     "status": "NOT_ASSESSED",
