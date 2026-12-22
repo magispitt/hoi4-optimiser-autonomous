@@ -33,7 +33,7 @@ def committed(name):
 
 def test_inventory_matches_the_shipped_files():
     assert nb.batch_names() == sorted(BATCHES)
-    assert nl.example_names() == sorted(SCENARIOS)
+    assert nl.example_names() == sorted(SCENARIOS + ("start_fleets_eng_vs_ger_1939",))  # S01b export, own test file
 
 
 @pytest.mark.parametrize("name", BATCHES)

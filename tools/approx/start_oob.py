@@ -293,9 +293,12 @@ def build_report(zf, tag, dlcs=None, date=cs.DEFAULT_DATE, evaluate_templates=Tr
             unknown_location.append(div)
         key = "UNRESOLVED" if sid is None else str(sid)
         t["by_state"][key] = t["by_state"].get(key, 0) + 1
-    fleets, by_hull = {}, {}
+    fleets, by_hull, classes = {}, {}, {}
     for s in acc["ships"]:
         hull = s["hull"] or "UNRESOLVED"
+        row = classes.setdefault(s["fleet"] or "UNNAMED", {})
+        ck = f"{hull}|{s['definition'] or 'UNRESOLVED'}"  # S01b: the history file's own class (definition) per hull type
+        row[ck] = row.get(ck, 0) + 1
         fleets.setdefault(s["fleet"] or "UNNAMED", {})
         fleets[s["fleet"] or "UNNAMED"][hull] = fleets[s["fleet"] or "UNNAMED"].get(hull, 0) + 1
         by_hull[hull] = by_hull.get(hull, 0) + 1
@@ -328,7 +331,7 @@ def build_report(zf, tag, dlcs=None, date=cs.DEFAULT_DATE, evaluate_templates=Tr
         "land": {"divisions": total("land", len(acc["divisions"])),
                  "read_divisions": len(acc["divisions"]), "templates": templates},
         "naval": {"ships": total("naval", len(acc["ships"])), "read_ships": len(acc["ships"]),
-                  "by_hull": by_hull, "fleets": fleets,
+                  "by_hull": by_hull, "fleets": fleets, "fleet_classes": classes,
                   "foreign_owned_ships": [s for s in acc["ships"] if s["owner"] not in (None, tag)]},
         "air": {"aircraft": total("air", sum(w["amount"] for w in acc["wings"])),
                 "wings": total("air", len(acc["wings"])), "by_equipment": air,
@@ -472,12 +475,51 @@ def main(argv=None):
     ap.add_argument("--templates", nargs="+", default=None, help="only these start templates of --tag")
     ap.add_argument("--vs-template", default=None, help="opponent template file or example instead of its start army")
     ap.add_argument("--vs-quantity", type=int, default=None, help="divisions of --vs-template (default 1)")
+    ap.add_argument("--air-lab-scenario", default=None, metavar="OUT",
+                    help="write an air_lab scenario of the start fighter wings of --tag against --vs (S01b)")
+    ap.add_argument("--naval-lab-scenario", default=None, metavar="OUT",
+                    help="write a naval_lab scenario of the start fleets of --tag against --vs (S01b)")
+    ap.add_argument("--fleets", nargs="+", default=None, help="only these start fleets of --tag (naval export)")
+    ap.add_argument("--vs-fleets", nargs="+", default=None, help="only these start fleets of --vs (naval export)")
+    ap.add_argument("--design-limit", type=int, default=None,
+                    help="designs generated per airframe when choosing an air wing's modules (default 20000)")
     ap.add_argument("--terrain", default="plains")
     ap.add_argument("--runs", type=int, default=20, help="stochastic runs in the exported scenario")
     a = ap.parse_args(cache.consume_no_cache(argv))
     from tools.approx.designer_bridge import DesignerBridgeError
     try:
         with open_pinned(a.zip) as zf:
+            if a.air_lab_scenario is not None or a.naval_lab_scenario is not None:
+                if a.land_lab_scenario is not None or (a.air_lab_scenario is not None
+                                                       and a.naval_lab_scenario is not None):
+                    raise StartOobError("write one scenario kind at a time: --land-lab-scenario, "
+                                        "--air-lab-scenario or --naval-lab-scenario")
+                if a.vs is None:
+                    raise StartOobError("--air-lab-scenario / --naval-lab-scenario need --vs TAG")
+                if a.templates or a.vs_template or a.vs_quantity is not None:
+                    raise StartOobError("--templates, --vs-template and --vs-quantity apply to --land-lab-scenario")
+                from tools.approx import start_air_naval as san
+                if a.air_lab_scenario is not None:
+                    if a.fleets or a.vs_fleets:
+                        raise StartOobError("--fleets and --vs-fleets apply to --naval-lab-scenario")
+                    out = a.air_lab_scenario
+                    sc = san.air_lab_scenario(zf, a.tag, a.vs, a.dlc, a.date, game_rules=a.game_rule,
+                                              limit=san.DEFAULT_DESIGN_LIMIT if a.design_limit is None else a.design_limit)
+                else:
+                    if a.design_limit is not None:
+                        raise StartOobError("--design-limit applies to --air-lab-scenario")
+                    out = a.naval_lab_scenario
+                    sc = san.naval_lab_scenario(zf, a.tag, a.vs, a.dlc, a.date, a.fleets, a.vs_fleets, a.game_rule)
+                try:
+                    with open(out, "w", encoding="utf-8") as fh:
+                        fh.write(json.dumps(sc, indent=1, ensure_ascii=False) + "\n")
+                except OSError as exc:
+                    raise StartOobError(f"cannot write {out}: {exc}") from None
+                print(f"wrote {out}: {sc['name']}" + (f". {sc['description']}" if "description" in sc else ""))
+                return 0
+            if a.fleets or a.vs_fleets or a.design_limit is not None:
+                raise StartOobError("--fleets, --vs-fleets and --design-limit need "
+                                    "--air-lab-scenario or --naval-lab-scenario")
             if a.land_lab_scenario is not None:
                 if a.vs is None:
                     raise StartOobError("--land-lab-scenario needs --vs TAG")
@@ -491,7 +533,7 @@ def main(argv=None):
                 print(f"wrote {a.land_lab_scenario}: {sc['name']}. {sc['description']}")
                 return 0
             if a.vs or a.templates or a.vs_template or a.vs_quantity is not None:
-                raise StartOobError("--vs, --templates, --vs-template and --vs-quantity need --land-lab-scenario")
+                raise StartOobError("--vs, --templates, --vs-template and --vs-quantity need --land-lab-scenario (--vs also takes --air-lab-scenario / --naval-lab-scenario)")
             rep = build_report(zf, a.tag, a.dlc, a.date, not a.no_evaluate, a.game_rule)
     except (StartOobError, DesignerBridgeError) as exc:
         print(json.dumps({"classification": CLASSIFICATION, "status": "FAILED_CLOSED", "error": str(exc)}))

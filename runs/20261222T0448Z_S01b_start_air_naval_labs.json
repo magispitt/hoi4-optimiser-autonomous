@@ -1,0 +1,81 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-22T04:20:50Z",
+ "run_finished_at": "2026-12-22T04:48:00Z",
+ "starting_commit": "3a14540ad4658c88665da06e8ea41781115f08de",
+ "precommit_head": "3a14540ad4658c88665da06e8ea41781115f08de",
+ "topic": "S01b: export a tag's start air wings and fleets as air_lab and naval_lab scenarios; cursor 232 -> 233",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "tools/approx/start_air_naval.py",
+  "tools/approx/start_oob.py",
+  "tools/approx/air_scenarios/start_wings_eng_vs_ger_1939.json",
+  "tools/approx/naval_scenarios/start_fleets_eng_vs_ger_1939.json",
+  "tools/approx/tests/test_start_air_naval.py",
+  "tools/approx/tests/test_air_lab.py",
+  "tools/approx/tests/test_naval_lab.py",
+  "tools/approx/tests/test_naval_lab_examples.py",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/README.md",
+  "runs/20261222T0448Z_S01b_start_air_naval_labs.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_start_air_naval (20 tests)",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "20 passed in 52 s"
+  },
+  {
+   "name": "pytest test_start_oob, test_start_oob_land_lab, test_project_readiness, test_front_door",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "all passed (one first-run failure, test_every_tool_maps_to_a_roadmap_project, was my own mapping of the helper module as a front-door tool; reverted and re-run: 105 passed for readiness+front door)"
+  },
+  {
+   "name": "pytest test_air_lab.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "37 passed (inventory now lists the new example)"
+  },
+  {
+   "name": "pytest test_naval_lab.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "27 passed (inventory now lists the new example)"
+  },
+  {
+   "name": "pytest test_naval_lab_examples.py -k 'inventory or readme'; test_air_lab_examples.py -k readme",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "3 passed; the batch/scenario report reproductions of those files were not re-run (they do not touch the new files)"
+  },
+  {
+   "name": "python3 tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "CONTROL_PLANE_OK"
+  },
+  {
+   "name": "rest of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "left to exact-SHA CI"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "3a14540ad4658c88665da06e8ea41781115f08de",
+  "status": "PASS",
+  "details": "HOI4 repository validation success and HOI4 approximation tools success on the starting HEAD (runs 50956850957, 50956850953); source-contract v2 regression NOT_APPLICABLE."
+ },
+ "evidence_used": [
+  "pinned game files (read-only): history/units/ENG_1939_air_bba.txt, GER_1939_air_bba.txt, ENG_1939_Naval.txt, GER_1939_naval_legacy.txt, history/countries, common/units/equipment/plane_airframes.txt (derived_variant_name)",
+  "certified Air Designer v0.8 and Ship Designer v0.5, Air Combat Simulator and Naval Combat Simulator through air_lab and naval_lab, unmodified"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Check this commit's exact-SHA CI (approximation tools included), then tasks[233].",
+ "notes": "project: S01 (feeds L02, L03, O03, O04). user can now: fight a country's real start air wings and fleets against another's without typing any design or count. examples: python -m tools.approx.start_oob --tag ENG --date 1939.9.1 --dlc 'By Blood Alone' --vs GER --air-lab-scenario w.json && python -m tools.approx.air_lab w.json; python -m tools.approx.start_oob --tag ENG --date 1939.9.1 --dlc 'By Blood Alone' 'Man the Guns' --vs GER --fleets 'Home Command' --vs-fleets Kriegsmarine --naval-lab-scenario f.json && python -m tools.approx.naval_lab f.json (bundled: start_wings_eng_vs_ger_1939, start_fleets_eng_vs_ger_1939). results (PLANNING_APPROXIMATION, assumptions as stated): ENG's three fighter groups (96/394/264 planes) against GER's 1278 airframe_1 planes, one combat each, lose 11.8/23.9/9.7 planes against 1.7/7.7/3.2 (kill/loss 0.15/0.32/0.33); ENG Home Command (9 BB, 24 CL, 110 DD, 1 CV, 30 SS) against Kriegsmarine surface ships (2 BB, 8 CL, 32 DD) over 72 h: HP lost 2% vs 19%, strength damage only. design choices: ship class comes from each ship block's own definition (so no cruiser class is guessed); legacy fighter_equipment_N resolves to its airframe through derived_variant_name; the history files give neither modules nor hull generation, so air wings use the highest air_attack legal design of the airframe among the first --design-limit generated (the committed example used 2000, a stated prefix) and ships the rank-1 design of the hull. omitted and named, never guessed: bombers, CAS, naval bombers, transports, carrier air groups, medium_plane_fighter_airframe_1 (the designer has no such airframe), battle cruisers, carrier conversions, coastal defence ships, panzerschiffe, pre-dreadnoughts, and heavy cruisers that have no buildable design at the start technologies. fixed in this task: --design-limit 0 would have silently used the default (caught by the fail-closed CLI test). build_report gained an additive naval.fleet_classes key (hull type and definition per fleet); existing keys unchanged. evidence: counts re-derived by hand from the raw files (ENG airframe_1 394, GER 1278, ENG Home Command 9/110/30 battleships/destroyers/submarines after stripping a commented-out ship that the first hand count wrongly included), committed files equal the current export, every example runs from its file. limitations: all selected wings and ships in one engagement set; no airbases, range, supply, stockpiles, experience, carrier air wings, regions or doctrines; naval export needs Man the Guns; a design-limit prefix is not every legal design; air-lab and naval-lab results are force comparisons, not campaign forecasts. effects: O03/O04 and S04 can start from the same files; L02/L03 laboratory readiness unchanged; certified v0.89, evidence and audits untouched. known failures: none in the tests run; this commit's exact-SHA CI is not yet observed. owner_action: none."
+}

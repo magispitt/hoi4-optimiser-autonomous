@@ -1,0 +1,162 @@
+{
+ "schema": "air_lab_scenario/1",
+ "name": "ENG start fighter wings vs GER start fighter wings, 1939.9.1",
+ "description": "PLANNING_APPROXIMATION, exported by start_oob (S01b). Wings and plane counts from history/units grouped by airframe; each mine wing meets each enemy wing as a separate engagement (the certified kernel has no mixed-wing combat); no airbases, range, stockpiles, experience or replacement. ENG: small_plane_airframe_0: 96 planes in 2 wing(s); modules are not in the history file - highest air_attack design among 2000 generated (generator stopped at the limit: a prefix, not every legal design) [aircraft-a02e814981c3db09]. ENG: small_plane_airframe_1: 394 planes in 5 wing(s); modules are not in the history file - highest air_attack design among 2000 generated (generator stopped at the limit: a prefix, not every legal design) [aircraft-850ce4c7bdd410c2]. ENG: small_plane_airframe_2: 264 planes in 3 wing(s); modules are not in the history file - highest air_attack design among 2000 generated (generator stopped at the limit: a prefix, not every legal design) [aircraft-0ba0b75304c29da8]. ENG: omitted 1 wing(s) / 96 aircraft of medium_plane_airframe_0 (medium_plane_airframe_0): role is not fought by air_lab (air_superiority / interception only: CAS, naval strike, tactical and strategic bombing and transport are not simulated). ENG: omitted 2 wing(s) / 60 aircraft of small_plane_naval_bomber_airframe_0 (small_plane_naval_bomber_airframe_0): role is not fought by air_lab (air_superiority / interception only: CAS, naval strike, tactical and strategic bombing and transport are not simulated). ENG: omitted 2 wing(s) / 192 aircraft of small_plane_cas_airframe_1 (small_plane_cas_airframe_1): role is not fought by air_lab (air_superiority / interception only: CAS, naval strike, tactical and strategic bombing and transport are not simulated). ENG: omitted 9 wing(s) / 544 aircraft of medium_plane_airframe_1 (medium_plane_airframe_1): role is not fought by air_lab (air_superiority / interception only: CAS, naval strike, tactical and strategic bombing and transport are not simulated). ENG: omitted 2 wing(s) / 72 aircraft of large_plane_airframe_1 (large_plane_airframe_1): role is not fought by air_lab (air_superiority / interception only: CAS, naval strike, tactical and strategic bombing and transport are not simulated). ENG: omitted 10 wing(s) / 60 aircraft of cv_small_plane_airframe_0 (cv_small_plane_airframe_0): carrier air group: carrier combat is UNRESOLVED in air_lab (land-based wings only). ENG: omitted 10 wing(s) / 66 aircraft of cv_small_plane_naval_bomber_airframe_1 (cv_small_plane_naval_bomber_airframe_1): carrier air group: carrier combat is UNRESOLVED in air_lab (land-based wings only). ENG: omitted 10 wing(s) / 66 aircraft of cv_small_plane_cas_airframe_1 (cv_small_plane_cas_airframe_1): carrier air group: carrier combat is UNRESOLVED in air_lab (land-based wings only). ENG: omitted 3 wing(s) / 168 aircraft of medium_plane_fighter_airframe_1 (medium_plane_fighter_airframe_1): the certified Air Designer has no designable airframe 'medium_plane_fighter_airframe_1'. GER: small_plane_airframe_1: 1278 planes in 21 wing(s); modules are not in the history file - highest air_attack design among 2000 generated (generator stopped at the limit: a prefix, not every legal design) [aircraft-0bf8988ed3c4ec97]. GER: omitted 2 wing(s) / 132 aircraft of transport_plane_equipment_1 (transport_plane_equipment_1): role is not fought by air_lab (air_superiority / interception only: CAS, naval strike, tactical and strategic bombing and transport are not simulated). GER: omitted 13 wing(s) / 1056 aircraft of medium_plane_airframe_1 (medium_plane_airframe_1): role is not fought by air_lab (air_superiority / interception only: CAS, naval strike, tactical and strategic bombing and transport are not simulated). GER: omitted 6 wing(s) / 318 aircraft of small_plane_cas_airframe_1 (small_plane_cas_airframe_1): role is not fought by air_lab (air_superiority / interception only: CAS, naval strike, tactical and strategic bombing and transport are not simulated). GER: omitted 1 wing(s) / 72 aircraft of small_plane_cas_airframe_0 (small_plane_cas_airframe_0): role is not fought by air_lab (air_superiority / interception only: CAS, naval strike, tactical and strategic bombing and transport are not simulated). GER: omitted 3 wing(s) / 162 aircraft of small_plane_naval_bomber_airframe_1 (small_plane_naval_bomber_airframe_1): role is not fought by air_lab (air_superiority / interception only: CAS, naval strike, tactical and strategic bombing and transport are not simulated).",
+ "date": "1939.9.1",
+ "start": "1939.9.1",
+ "dlc": [
+  "By Blood Alone"
+ ],
+ "mission": "air_superiority",
+ "sides": {
+  "mine": {
+   "tag": "ENG",
+   "assume_technologies": [
+    "aa_cannon_1",
+    "aa_lmg",
+    "air_torpedoe_1",
+    "aircraft_construction",
+    "basic_battleship",
+    "basic_carrier",
+    "basic_destroyer",
+    "basic_heavy_tank",
+    "basic_large_airframe",
+    "basic_light_cruiser",
+    "basic_light_tank",
+    "basic_medium_airframe",
+    "basic_medium_tank",
+    "basic_small_airframe",
+    "basic_submarine",
+    "bba_early_transport_plane",
+    "early_battlecruiser",
+    "early_battleship",
+    "early_bombs",
+    "early_carrier",
+    "early_destroyer",
+    "early_heavy_cruiser",
+    "early_light_cruiser",
+    "early_submarine",
+    "engines_1",
+    "engines_2",
+    "engines_3",
+    "gwtank",
+    "improved_carrier",
+    "improved_destroyer",
+    "improved_light_cruiser",
+    "improved_light_tank",
+    "improved_small_airframe",
+    "improved_submarine",
+    "iw_large_airframe",
+    "iw_medium_airframe",
+    "iw_small_airframe",
+    "range_improvements",
+    "transport"
+   ],
+   "wings": [
+    {
+     "name": "small_plane_airframe_0 (2 wing(s))",
+     "planes": 96,
+     "design": {
+      "airframe_id": "small_plane_airframe_0",
+      "modules": {
+       "engine_type_slot": "engine_2_1x",
+       "fixed_auxiliary_weapon_slot_1": "aircraft_cannon_1_2x",
+       "fixed_main_weapon_slot": "aircraft_cannon_1_1x",
+       "special_type_slot_1": "lmg_defense_turret",
+       "special_type_slot_2": "non_strategic_materials_small"
+      }
+     }
+    },
+    {
+     "name": "small_plane_airframe_1 (5 wing(s))",
+     "planes": 394,
+     "design": {
+      "airframe_id": "small_plane_airframe_1",
+      "modules": {
+       "engine_type_slot": "engine_2_1x",
+       "fixed_auxiliary_weapon_slot_1": "aircraft_cannon_1_2x",
+       "fixed_main_weapon_slot": "aircraft_cannon_1_1x",
+       "special_type_slot_1": "lmg_defense_turret",
+       "special_type_slot_2": "non_strategic_materials_small"
+      }
+     }
+    },
+    {
+     "name": "small_plane_airframe_2 (3 wing(s))",
+     "planes": 264,
+     "design": {
+      "airframe_id": "small_plane_airframe_2",
+      "modules": {
+       "fixed_auxiliary_weapon_slot_2": "light_mg_4x",
+       "fixed_main_weapon_slot": "aircraft_cannon_1_1x",
+       "special_type_slot_1": "lmg_defense_turret",
+       "special_type_slot_2": "non_strategic_materials_small"
+      }
+     }
+    }
+   ]
+  },
+  "enemy": {
+   "tag": "GER",
+   "assume_technologies": [
+    "aa_cannon_1",
+    "aa_lmg",
+    "air_torpedoe_1",
+    "aircraft_construction",
+    "basic_battleship",
+    "basic_carrier",
+    "basic_destroyer",
+    "basic_heavy_cruiser",
+    "basic_heavy_tank",
+    "basic_light_cruiser",
+    "basic_light_tank",
+    "basic_medium_airframe",
+    "basic_medium_tank",
+    "basic_small_airframe",
+    "basic_submarine",
+    "bba_early_transport_plane",
+    "early_battlecruiser",
+    "early_battleship",
+    "early_bombs",
+    "early_carrier",
+    "early_destroyer",
+    "early_heavy_cruiser",
+    "early_light_cruiser",
+    "early_submarine",
+    "engines_1",
+    "engines_2",
+    "gwtank",
+    "improved_battleship",
+    "improved_carrier",
+    "improved_heavy_cruiser",
+    "improved_light_tank",
+    "iw_large_airframe",
+    "iw_medium_airframe",
+    "iw_small_airframe",
+    "transport"
+   ],
+   "wings": [
+    {
+     "name": "small_plane_airframe_1 (21 wing(s))",
+     "planes": 1278,
+     "design": {
+      "airframe_id": "small_plane_airframe_1",
+      "modules": {
+       "engine_type_slot": "engine_1_2x",
+       "fixed_auxiliary_weapon_slot_1": "aircraft_cannon_1_2x",
+       "fixed_main_weapon_slot": "aircraft_cannon_1_2x",
+       "special_type_slot_1": "non_strategic_materials_small",
+       "special_type_slot_2": "lmg_defense_turret"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "sizing": {
+  "mode": "explicit"
+ },
+ "engine": {
+  "type": "combat"
+ }
+}

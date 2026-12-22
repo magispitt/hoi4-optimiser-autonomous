@@ -1,0 +1,182 @@
+{
+ "schema": "naval_lab_scenario/1",
+ "name": "ENG start fleet vs GER start fleet, 1939.9.1 [PLANNING_APPROXIMATION, exported by start_oob (S01b); ship counts per hull from history/units; hull generation and modules are not in the history file, so each entry is the rank-1 design of its hull under the start technologies; every selected ship is in one battle with no carrier air wings, regions, supremacy or doctrine] ENG: fleets ['Home Command']; 9 battleship, 24 light_cruiser, 110 destroyer, 1 carrier, 30 submarine. ENG: omitted 6 x heavy_cruiser / hull: no buildable rank-1 design at the start technologies (heavy_cruiser x6 (ENG): no heavy_cruiser design at rank 1 (0 buildable at 1939.9.1; assume_technologies may be needed) no buildable CA design for this technology/DLC set; generation stopped at --limit 50 for at least one hull: the Pareto set covers only the generated prefix; older hulls not searched (--max-hulls 1): ['ship_hull_cruiser_2', 'ship_hull_cruiser_coastal_defense_ship', 'ship_hull_cruiser_1']). ENG: omitted 2 x ship_hull_carrier_conversion_bb / carrier: class 'carrier' on hull type ship_hull_carrier_conversion_bb has no certified Ship Designer hull (UNRESOLVED; never mapped to another hull). ENG: omitted 1 x ship_hull_carrier_conversion_ca / carrier: class 'carrier' on hull type ship_hull_carrier_conversion_ca has no certified Ship Designer hull (UNRESOLVED; never mapped to another hull). ENG: omitted 2 x ship_hull_cruiser_coastal_defense_ship / heavy_cruiser: class 'heavy_cruiser' on hull type ship_hull_cruiser_coastal_defense_ship has no certified Ship Designer hull (UNRESOLVED; never mapped to another hull). ENG: omitted 3 x ship_hull_heavy_1 / battle_cruiser: class 'battle_cruiser' on hull type ship_hull_heavy_1 has no certified Ship Designer hull (UNRESOLVED; never mapped to another hull). GER: fleets ['Kriegsmarine']; 2 battleship, 8 light_cruiser, 32 destroyer. GER: omitted 1 x heavy_cruiser / hull: no buildable rank-1 design at the start technologies (heavy_cruiser x1 (GER): no heavy_cruiser design at rank 1 (0 buildable at 1939.9.1; assume_technologies may be needed) no buildable CA design for this technology/DLC set; generation stopped at --limit 50 for at least one hull: the Pareto set covers only the generated prefix; older hulls not searched (--max-hulls 1): ['ship_hull_cruiser_2', 'ship_hull_cruiser_panzerschiff', 'ship_hull_cruiser_1']). GER: omitted 3 x ship_hull_cruiser_panzerschiff / heavy_cruiser: class 'heavy_cruiser' on hull type ship_hull_cruiser_panzerschiff has no certified Ship Designer hull (UNRESOLVED; never mapped to another hull). GER: omitted 2 x ship_hull_pre_dreadnought / battleship: class 'battleship' on hull type ship_hull_pre_dreadnought has no certified Ship Designer hull (UNRESOLVED; never mapped to another hull).",
+ "date": "1939.9.1",
+ "start": "1939.9.1",
+ "dlc": [
+  "By Blood Alone",
+  "Man the Guns"
+ ],
+ "sides": {
+  "mine": {
+   "tag": "ENG",
+   "assume_technologies": [
+    "aa_cannon_1",
+    "aa_lmg",
+    "advanced_dp_light_battery",
+    "air_torpedoe_1",
+    "aircraft_construction",
+    "basic_battery",
+    "basic_cruiser_armor_scheme",
+    "basic_depth_charges",
+    "basic_dp_light_battery",
+    "basic_fire_control_system",
+    "basic_heavy_armor_scheme",
+    "basic_heavy_battery",
+    "basic_heavy_tank",
+    "basic_large_airframe",
+    "basic_light_battery",
+    "basic_light_tank",
+    "basic_medium_airframe",
+    "basic_medium_tank",
+    "basic_naval_mines",
+    "basic_ship_hull_carrier",
+    "basic_ship_hull_cruiser",
+    "basic_ship_hull_heavy",
+    "basic_ship_hull_light",
+    "basic_ship_hull_submarine",
+    "basic_small_airframe",
+    "basic_torpedo",
+    "bba_early_transport_plane",
+    "coastal_defense_ships",
+    "early_bombs",
+    "early_ship_hull_carrier",
+    "early_ship_hull_cruiser",
+    "early_ship_hull_heavy",
+    "early_ship_hull_light",
+    "early_ship_hull_submarine",
+    "engines_1",
+    "engines_2",
+    "engines_3",
+    "gwtank",
+    "improved_light_tank",
+    "improved_ship_hull_carrier",
+    "improved_ship_hull_cruiser",
+    "improved_ship_hull_light",
+    "improved_ship_hull_submarine",
+    "improved_small_airframe",
+    "improved_sonar",
+    "iw_large_airframe",
+    "iw_medium_airframe",
+    "iw_small_airframe",
+    "mtg_transport",
+    "range_improvements",
+    "smoke_generator",
+    "sonar",
+    "submarine_mine_laying"
+   ],
+   "fleet": [
+    {
+     "name": "battleship x9",
+     "quantity": 9,
+     "design": {
+      "hull": "battleship"
+     }
+    },
+    {
+     "name": "light_cruiser x24",
+     "quantity": 24,
+     "design": {
+      "hull": "light_cruiser"
+     }
+    },
+    {
+     "name": "destroyer x110",
+     "quantity": 110,
+     "design": {
+      "hull": "destroyer"
+     }
+    },
+    {
+     "name": "carrier x1",
+     "quantity": 1,
+     "design": {
+      "hull": "carrier"
+     }
+    },
+    {
+     "name": "submarine x30",
+     "quantity": 30,
+     "design": {
+      "hull": "submarine"
+     }
+    }
+   ]
+  },
+  "enemy": {
+   "tag": "GER",
+   "assume_technologies": [
+    "aa_cannon_1",
+    "aa_lmg",
+    "air_torpedoe_1",
+    "aircraft_construction",
+    "basic_battery",
+    "basic_cruiser_armor_scheme",
+    "basic_depth_charges",
+    "basic_heavy_armor_scheme",
+    "basic_heavy_battery",
+    "basic_heavy_tank",
+    "basic_light_battery",
+    "basic_light_tank",
+    "basic_medium_airframe",
+    "basic_medium_tank",
+    "basic_naval_mines",
+    "basic_ship_hull_carrier",
+    "basic_ship_hull_cruiser",
+    "basic_ship_hull_heavy",
+    "basic_ship_hull_light",
+    "basic_ship_hull_submarine",
+    "basic_small_airframe",
+    "basic_torpedo",
+    "bba_early_transport_plane",
+    "early_bombs",
+    "early_ship_hull_carrier",
+    "early_ship_hull_cruiser",
+    "early_ship_hull_heavy",
+    "early_ship_hull_light",
+    "early_ship_hull_submarine",
+    "engines_1",
+    "engines_2",
+    "gwtank",
+    "improved_heavy_battery",
+    "improved_light_tank",
+    "improved_ship_hull_cruiser",
+    "improved_ship_torpedo_launcher",
+    "iw_large_airframe",
+    "iw_medium_airframe",
+    "iw_small_airframe",
+    "mtg_transport",
+    "panzerschiffe",
+    "pre_dreadnoughts",
+    "sonar",
+    "submarine_mine_laying"
+   ],
+   "fleet": [
+    {
+     "name": "battleship x2",
+     "quantity": 2,
+     "design": {
+      "hull": "battleship"
+     }
+    },
+    {
+     "name": "light_cruiser x8",
+     "quantity": 8,
+     "design": {
+      "hull": "light_cruiser"
+     }
+    },
+    {
+     "name": "destroyer x32",
+     "quantity": 32,
+     "design": {
+      "hull": "destroyer"
+     }
+    }
+   ]
+  }
+ },
+ "sizing": {
+  "mode": "explicit"
+ }
+}

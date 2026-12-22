@@ -46,7 +46,7 @@ def _entries(sim, rep, side):
 
 
 def test_examples_are_listed_and_run():
-    assert nl.example_names() == ["carrier_group_vs_battle_line", IC, LINE]
+    assert nl.example_names() == ["carrier_group_vs_battle_line", IC, LINE, "start_fleets_eng_vs_ger_1939"]
     for name in (IC, LINE):
         for fmt in ("text", "markdown"):
             code, out = _cli([name, "--format", fmt])

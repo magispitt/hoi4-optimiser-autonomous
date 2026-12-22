@@ -18,7 +18,7 @@ from tools.approx.clausewitz import open_pinned
 
 EXAMPLES = ["eng_two_wings_30_day_campaign", "eng_vs_ger_fighters_equal_ic", "ger_heavy_vs_light_equal_ic",
             "ger_research_order_1939_fighters", "ger_vs_eng_1939_fighters", "ger_vs_eng_1939_superiority",
-            "ger_vs_fra_1940_cover", "rom_vs_sov_1939_30_day_campaign"]
+            "ger_vs_fra_1940_cover", "rom_vs_sov_1939_30_day_campaign", "start_wings_eng_vs_ger_1939"]
 
 
 @pytest.fixture(scope="module")

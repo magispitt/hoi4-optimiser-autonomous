@@ -20,6 +20,7 @@ WEIGHTS = {
     "test_land_modifiers.py": 40,
     "test_research_lab.py": 25,
     "test_research_lab_bonuses.py": 40,
+    "test_start_air_naval.py": 55,
     "test_equipment_availability.py": 120,
     "test_coalition.py": 540,
     "test_report_render.py": 770,
