@@ -299,9 +299,21 @@
     "failures": []
    },
    "optimizer": {
-    "status": "NOT_ASSESSED",
-    "evidence": [],
-    "failures": []
+    "status": "NOT_READY",
+    "evidence": [
+     "tools/approx/tank_verdict_files/ (four examples: GER 1941.6.1 and ENG 1940.6.1, each as armoured breakthrough against anti-tank infantry and as tank against tank), run by tools/approx/tank_verdict.py inside the width-consistent community_tank_36w_8bn template, with the as-listed community_tank_36w as sensitivity (O02c)",
+     "docs/tank_verdict_examples/: in all four examples and both template variants the recommendation (medium cannon II for breakthrough, cannon II with welded armour for tank against tank) BEATS the naive top-soft-attack-per-IC design on IC exchange in every one of 3 seeds; the spread over seeds is under 0.002 (breakthrough) and 0.005 (tank against tank) of exchange",
+     "tools/approx/tests/test_tank_verdict.py (the recommended design's emitted scenario re-run through land_lab equals the ranked metrics; verdict rule hand-checked; committed report equals the tool)",
+     "tools/approx/land_tank_rank.py and tests/test_land_tank_rank.py (O02a): Pareto ranking against enemy armour and anti-tank at equal IC"
+    ],
+    "failures": [
+     "win probability is 0.000 for every design in every committed example (a hard attack by one equal-IC division on a prepared enemy), so the BEATS verdicts rest on IC exchange alone and win probability cannot separate designs",
+     "the ENG 1940.6.1 and GER 1941.6.1 examples give identical numbers: with the technology lists assumed in the scenario the model's inputs do not differ by country or date, so the two countries are not independent evidence",
+     "tank_combat acceptance still FAILS for ROM medium at both dates (M013c); O02a and O02c did not change the acceptance thresholds or the default ranking",
+     "light and heavy classes are not covered (the examples rank medium armour only); no mixed tank classes",
+     "no community tank design exists (the page names no modules), so the community-template baseline is the template itself fixed for every candidate; whether the page's author meant 9 or 8 armoured battalions is UNRESOLVED (both reported)",
+     "no independent reference for any outcome; reliability, fuel, air support and weather are not modelled"
+    ]
    },
    "integrated_planner": {
     "status": "NOT_ASSESSED",

@@ -301,7 +301,7 @@
         "M011 (queued)"
       ],
       "status": "EXPERIMENTAL_STANDALONE",
-      "coverage": "Armor-role division candidates carry a combat-ranked tank design by default (M011c, K=1 per tank class); production plans it. Designs are compared at exactly equal equipment IC by default (M013c); --ic-rounded keeps the previous comparison. Tank acceptance (M013c): ENG and GER PASS at both dates, ROM FAIL (medium) at both dates. O02a (2026-12-15): land_tank_rank ranks user-listed tank designs inside a fixed armoured template against enemy armour with its own designs and anti-tank infantry at equal IC and reports the Pareto set with land_lab reproduction scenarios; tank_combat's default ranking is unchanged until an acceptance task changes it.",
+      "coverage": "Armor-role division candidates carry a combat-ranked tank design by default (M011c, K=1 per tank class); production plans it. Designs are compared at exactly equal equipment IC by default (M013c); --ic-rounded keeps the previous comparison. Tank acceptance (M013c): ENG and GER PASS at both dates, ROM FAIL (medium) at both dates. O02a (2026-12-15): land_tank_rank ranks user-listed tank designs inside a fixed armoured template against enemy armour with its own designs and anti-tank infantry at equal IC and reports the Pareto set with land_lab reproduction scenarios; tank_combat's default ranking is unchanged until an acceptance task changes it. O02b: the 36-width community template is kept as an as-listed 9-battalion and a width-consistent 8-battalion variant. O02c (2026-12-22): tank_verdict runs four armoured-role examples (GER 1941.6.1 and ENG 1940.6.1; breakthrough against anti-tank infantry and tank against tank) in the named width-consistent template with the as-listed variant as sensitivity; the recommendation BEATS the naive top-soft-attack-per-IC design on IC exchange in all 3 seeds in every example (win probability is 0.000 everywhere, and the ENG and GER examples give identical numbers). O02 optimizer readiness NOT_READY (tools/approx/readiness.json): ROM medium acceptance FAIL persists.",
       "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
       "gaps": [
         "Acceptance judges against infantry templates only (no enemy tanks or anti-tank specialists); light and heavy pass by construction (recommendation equals the naive design), so only medium is a real head-to-head test, at exchange 0.494-0.504; ranking against infantry does not pick the best tank-against-tank design; no mixed tank classes; reliability and fuel not modelled; published armoured template width/equipment discrepancies to treat explicitly."
@@ -309,9 +309,8 @@
       "initial_deliverable": "Tank designs evaluated inside fixed armoured templates in land_lab.",
       "readiness_criteria": "As O01.",
       "next_work": [
-        "O02a-first: ROM medium FAIL and the by-construction light/heavy passes need tank/AT opponents in ranking and a naive baseline that differs from the recommendation",
-        "O02b community 36-width armored template 9-vs-8 battalion treatment",
-        "O02c armored-role examples, land_lab reproduction and O02 optimizer readiness record"
+        "Light and heavy tank classes in armoured templates (tank_verdict covers medium only); an acceptance task using tank/AT opponents to resolve the ROM medium FAIL (thresholds unchanged by O02a-O02c)",
+        "A scenario family where win probability is not 0.000 so verdicts do not rest on IC exchange alone"
       ]
     },
     {

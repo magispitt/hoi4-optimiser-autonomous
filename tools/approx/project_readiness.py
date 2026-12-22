@@ -42,7 +42,7 @@ _GROUPS = {
     ("O01", "optimizer"): "division_designs division_roles land_force_design m008h_opponent_measurement m008i_scoring_separation "
                           "m008l_cross_benchmark milestone_a_bounds milestone_a_diagnosis milestone_a_feasibility "
                           "milestone_a_remedy_probe milestone_a_width_range",
-    ("O02", "optimizer"): "land_tank_rank m013_ic_exact_measurement",
+    ("O02", "optimizer"): "land_tank_rank tank_verdict m013_ic_exact_measurement",
     ("O03", "optimizer"): "air_rank cas_rank",
     ("O04", "optimizer"): "ship_rank",
     ("O05", "optimizer"): "opening_plan",

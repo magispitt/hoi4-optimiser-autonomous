@@ -1,0 +1,60 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-22T00:21:30Z",
+ "run_finished_at": "2026-12-22T00:45:00Z",
+ "starting_commit": "4d91f49066347f79524dfc1474e54648448ec2e0",
+ "precommit_head": "4d91f49066347f79524dfc1474e54648448ec2e0",
+ "topic": "O02c: Tank Optimizer 2 - armoured-role verdicts against the naive and community-template baselines, land_lab reproduction and the O02 optimizer readiness record",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/approx/tank_verdict.py",
+  "tools/approx/tank_verdict_files/ger_1941_breakthrough_vs_at_infantry.json",
+  "tools/approx/tank_verdict_files/ger_1941_tank_vs_tank.json",
+  "tools/approx/tank_verdict_files/eng_1940_breakthrough_vs_at_infantry.json",
+  "tools/approx/tank_verdict_files/eng_1940_tank_vs_tank.json",
+  "docs/tank_verdict_examples/ (4 reports)",
+  "tools/approx/tests/test_tank_verdict.py",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/__main__.py",
+  "tools/approx/project_readiness.py",
+  "tools/approx/readiness.json",
+  "tools/approx/README.md",
+  "PRODUCT_ROADMAP.json",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261222T004500Z_O02c_tank_verdict_examples.json"
+ ],
+ "tests": [
+  {
+   "name": "tools/approx/tests/test_tank_verdict.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "16 passed (four examples cover two countries/dates and both roles with the width-consistent variant named; report states baselines, verdict and spread; verdict rule hand-checked; recommended design's emitted scenario re-run through land_lab equals the ranked metrics in both template variants; committed report equals the tool; invalid files, unregistered or duplicate variants and CLI fail closed)"
+  },
+  {
+   "name": "tools/approx/tests/test_front_door.py + test_project_readiness.py + test_ci_workflow.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "119 passed after registering the tool, the O02 readiness mapping and the shard weight"
+  },
+  {
+   "name": "python tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "CONTROL_PLANE_OK"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "4d91f49066347f79524dfc1474e54648448ec2e0",
+  "status": "PASS",
+  "details": "Starting HEAD: HOI4 repository validation 50926362651 success; HOI4 approximation tools 50926362510 success (completed after about 62 minutes of queueing). Exact-SHA CI of this commit is recorded by END telemetry or the next receipt."
+ },
+ "evidence_used": [
+  "tools/approx/land_tank_rank.py, land_lab, tank_designs (default soft_attack_per_ic ranking) and community_variants (registered 36-width ids) reused unmodified",
+  "pinned 1.19.2 files via the certified Land Designer, tank designer and Land Combat Simulator through designer_bridge"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Cursor 229 (A041). Chain stopped after one commit: starting-HEAD approximation-tools CI took about 62 minutes to finish, leaving no time for a CI-gated second task within the 50-minute limit.",
+ "notes": "WORKER run, cursor 228 -> 229. Project O02 (optimizer); alignment: aligned with OWNER_DIRECTIVE_2026-12-11 sections 4, 7 and 8; no amendment. user_can_now: run an armoured-role question from a file (an inline land_tank_rank object, seeds, a named community 36-width variant) and read whether the combat-ranked design BEATS, LOSES to, MIXES with or TIES the naive top-soft-attack-per-IC design, with min-max spread over seeds and the verdict repeated under the other 9-versus-8-battalion reading. Example: python -m tools.approx.tank_verdict ger_1941_tank_vs_tank --format markdown ; python -m tools.approx.tank_verdict ger_1941_tank_vs_tank --out v_out ; python -m tools.approx.land_lab v_out/community_tank_36w_8bn__seed1__opp0.json. Evidence (4 examples, 3 seeds, 20 runs, equal IC): in every example and both template variants the recommendation (medium cannon II for breakthrough against anti-tank infantry; cannon II with welded armour for tank against tank) BEATS the naive design on IC exchange in all 3 seeds (breakthrough 0.097-0.098 vs 0.014-0.015 in the 8-battalion template; tank against tank 0.643-0.647 vs 0.072-0.073); budget ratio 0.91-1.10. Remaining limitations: win probability is 0.000 for every design in every example (hard attack), so verdicts rest on IC exchange alone; the ENG 1940.6.1 and GER 1941.6.1 examples give identical numbers because the scenario technology lists are assumed and do not differ by country or date, so they are not independent evidence; medium armour only (light and heavy classes not covered, so the by-construction pass of light and heavy in tank_combat acceptance is not addressed here); no community tank design exists (page names no modules), so the community-template baseline is the template fixed for every candidate and the report says NOT_APPLICABLE for a community-design verdict; the 9 vs 8 battalion reading stays UNRESOLVED and both are reported; support companies needing designs omitted from the template; 3 seeds are point estimates. The examples and the naive-baseline definition were chosen before looking at results except that GER/FRA candidate designs reuse O02a's set; no held-out seed. O02 optimizer readiness recorded NOT_READY in tools/approx/readiness.json (readable through project_readiness and PRODUCT_ROADMAP.json), separate from L01 laboratory readiness: ROM medium acceptance FAIL (M013c) persists because acceptance thresholds and tank_combat's default ranking are unchanged. Effects on dependents: none; O01-O04 records untouched. Known failures: first run failed closed because the community template needs tech_logistics_company (assumed in the examples); one hand-check assertion in the new test was wrong and was corrected in the test (the code's LOSES was right). Owner action: none. Task amendment: none. Reported levels: static/model computation only; nothing run in HOI4; no gameplay capture."
+}
