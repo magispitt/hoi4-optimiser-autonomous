@@ -1,0 +1,25 @@
+{
+ "claim_id": "I07",
+ "related_claim": "I06",
+ "claim_classification": "observed_gameplay (external, not reproduced)",
+ "scenario": "i06_policy.json",
+ "policy_following_the_guide": "I06 order: civilian until 1938.1.1, then military",
+ "policy_without_the_guide": "military only from 1936.1.1",
+ "war_date": "1939.9.1",
+ "rate_window_start": "1939.8.1",
+ "rate_days": 31,
+ "published": {"civilian_factories": 116, "military_factories": 160, "rifles_per_day": 2200},
+ "published_without_guide": {"civilian_factories": 96, "military_factories": 124, "rifles_per_day": 1300},
+ "published_note": "I07: following the guide, Germany reaches 116 civilian / 160 military factories and 2,200 rifles per day on 1 September 1939, against 96 / 124 / 1,300 without it. Save and focus order are not published.",
+ "relative_tolerance": 0.2,
+ "rifle_equipment": "infantry_equipment_1",
+ "unrepresented": [
+  "infrastructure construction (the claim's first step): construction_plan has no infrastructure projects",
+  "the early-1939 refinery or supply pause",
+  "national focuses and their factory, construction and production rewards (industry_lab: focuses)",
+  "law changes, including the economy law path (industry_lab: laws)",
+  "trade and resource imports (industry_lab: resources); shortfalls are reported, not applied",
+  "start production lines and stockpile (output is from new lines only)",
+  "the owner of the 'without the guide' run is unknown; 'military only' is one possible reading"
+ ]
+}

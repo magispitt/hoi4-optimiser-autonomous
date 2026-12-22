@@ -1,0 +1,108 @@
+{
+ "schema": "industry_validation_report/1",
+ "classification": "PLANNING_APPROXIMATION",
+ "exactness_evidence": false,
+ "claim_id": "I07",
+ "related_claim": "I06",
+ "claim_classification": "observed_gameplay (external, not reproduced)",
+ "tag": "GER",
+ "war_date": "1939.9.1",
+ "published_note": "I07: following the guide, Germany reaches 116 civilian / 160 military factories and 2,200 rifles per day on 1 September 1939, against 96 / 124 / 1,300 without it. Save and focus order are not published.",
+ "relative_tolerance": 0.2,
+ "rifle_equipment": "infantry_equipment_1",
+ "rate_method": "(infantry_equipment_1 units by 1939.9.1 - by 1939.8.1) / 31 days, from two industry_lab runs",
+ "runs": {
+  "guide": {
+   "policy": "I06 order: civilian until 1938.1.1, then military",
+   "comparison": {
+    "civilian_factories": {
+     "published": 116,
+     "model": {
+      "low": 45,
+      "central": 60,
+      "high": 80
+     },
+     "central_over_published": 0.5172,
+     "within_bracket": false,
+     "central_within_tolerance": false
+    },
+    "military_factories": {
+     "published": 160,
+     "model": {
+      "low": 36,
+      "central": 63,
+      "high": 76
+     },
+     "central_over_published": 0.3937,
+     "within_bracket": false,
+     "central_within_tolerance": false
+    },
+    "rifles_per_day": {
+     "published": 2200,
+     "model": {
+      "low": 130.839,
+      "central": 530.323,
+      "high": 1162.806
+     },
+     "central_over_published": 0.2411,
+     "within_bracket": false,
+     "central_within_tolerance": false
+    }
+   },
+   "verdict": "DISAGREES"
+  },
+  "without_guide": {
+   "policy": "military only from 1936.1.1",
+   "comparison": {
+    "civilian_factories": {
+     "published": 96,
+     "model": {
+      "low": 35,
+      "central": 35,
+      "high": 35
+     },
+     "central_over_published": 0.3646,
+     "within_bracket": false,
+     "central_within_tolerance": false
+    },
+    "military_factories": {
+     "published": 124,
+     "model": {
+      "low": 49,
+      "central": 79,
+      "high": 108
+     },
+     "central_over_published": 0.6371,
+     "within_bracket": false,
+     "central_within_tolerance": false
+    },
+    "rifles_per_day": {
+     "published": 1300,
+     "model": {
+      "low": 180.0,
+      "central": 660.935,
+      "high": 1637.871
+     },
+     "central_over_published": 0.5084,
+     "within_bracket": true,
+     "central_within_tolerance": false
+    }
+   },
+   "verdict": "PARTIAL"
+  }
+ },
+ "verdict": "DISAGREES",
+ "unrepresented": [
+  "infrastructure construction (the claim's first step): construction_plan has no infrastructure projects",
+  "the early-1939 refinery or supply pause",
+  "national focuses and their factory, construction and production rewards (industry_lab: focuses)",
+  "law changes, including the economy law path (industry_lab: laws)",
+  "trade and resource imports (industry_lab: resources); shortfalls are reported, not applied",
+  "start production lines and stockpile (output is from new lines only)",
+  "the owner of the 'without the guide' run is unknown; 'military only' is one possible reading"
+ ],
+ "frozen_evidence_bearing": [
+  "construction and production forecasts are contradicted by the frozen save evidence (construction_check, production_check); the range brackets four named parameters only",
+  "the frozen UK midnight-tick saves contradict construction speed and the production speed, efficiency cap and growth magnitudes, so factory and rifle counts are sensitivity brackets of a contradicted forecast; an agreement would not validate them and a disagreement is not by itself a refutation of the claim"
+ ]
+}

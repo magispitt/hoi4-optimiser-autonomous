@@ -1,0 +1,63 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-22T01:21:04Z",
+ "run_finished_at": "2026-12-22T01:52:00Z",
+ "starting_commit": "0996bb7ba64e5f1bb7ea103e1e578f4cf509fa7e",
+ "precommit_head": "0996bb7ba64e5f1bb7ea103e1e578f4cf509fa7e",
+ "topic": "L05c: compare industry_lab with the external German build-order outcome I06/I07 (model validation, verdict DISAGREES)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/approx/industry_validation.py",
+  "tools/approx/industry_validation_files/i06_policy.json",
+  "tools/approx/industry_validation_files/i07_claim.json",
+  "tools/approx/industry_validation_files/i07_report.json",
+  "tools/approx/tests/test_industry_validation.py",
+  "tools/approx/project_readiness.py",
+  "tools/approx/readiness.json",
+  "tools/approx/__main__.py",
+  "tools/approx/README.md",
+  "evidence/external_claims/stratemgames.json",
+  "AUTONOMOUS_ATOMIC_QUEUE.json"
+ ],
+ "tests": [
+  {
+   "name": "tools/approx/tests/test_industry_validation.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "6 tests: 5 passed in one 214 s run, the sixth (hand-computed compare/verdict, wrongly hand-derived on first run) fixed and re-run with the registers test, 2 passed; the report-dependent tests were not re-run after that test-only fix"
+  },
+  {
+   "name": "tools/approx/tests/test_project_readiness.py, test_community_baselines.py, test_community_variants.py, test_front_door.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "26 passed and 94 passed"
+  },
+  {
+   "name": "tools/approx/tests/test_industry_lab_examples.py -k horizon_claim",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "1 passed (I06 lab_test verdict pin unchanged)"
+  },
+  {
+   "name": "python tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "CONTROL_PLANE_OK"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "0996bb7ba64e5f1bb7ea103e1e578f4cf509fa7e",
+  "status": "PASS",
+  "details": "A041 commit: HOI4 repository validation success; HOI4 source-contract v2 regression success."
+ },
+ "evidence_used": [
+  "evidence/external_claims/stratemgames.json claims I06 (community_advice) and I07 (observed_gameplay)",
+  "tools/approx/industry_lab.py (unmodified)",
+  "baseline pinned game archive via open_pinned"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Cursor 231 (L06d). Exact-SHA approx-tools CI for this commit must be checked before stacking further work.",
+ "notes": "WORKER run, cursor 230 -> 231, project L05. user_can_now: run python3 -m tools.approx.industry_validation to see industry_lab's German civilian and military factory counts and rifles per day at 1939.9.1 (low/central/high, following the I06 order and military-only) beside the I07 published 116/160/2200 and 96/124/1300, with a verdict. finding: DISAGREES. Guide run central 60 civilian / 63 military / 530 rifles per day (brackets 45-80, 36-76, 131-1163), none of the published figures bracketed; military-only run central 35/79/661, only the 1300 rifle figure bracketed (PARTIAL). Rifles per day is the difference of two industry_lab runs (1939.8.1 and 1939.9.1) divided by 31; allocation 100% infantry_equipment_1 is a chosen assumption. Unrepresented: infrastructure, pause, focuses, laws, trade, start lines and stockpile; the frozen UK saves contradict construction and production speed so the result is a discrepancy, not a refutation of the claim and not calibration. L05 model_validation stays NOT_READY (failure line added), L05 laboratory unchanged READY; I06 lab_test verdict unchanged UNRESOLVED, I06 and I07 register entries gained a model_validation note. Five levels: not a V01/V02 task. limitations: the test module takes about 3 minutes (one shared report run); no tolerance beyond the stated 20 percent (a chosen parameter). effects_on_dependent_projects: O05 opening_plan and C02 campaign_plan inherit an L05 model that disagrees with this external outcome by a large factor; no simulator, define or certified artifact changed. known_failures: none in tests run; approx-tools CI on this SHA not yet observed. owner_action: none."
+}

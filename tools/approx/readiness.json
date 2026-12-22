@@ -156,12 +156,14 @@
    "model_validation": {
     "status": "NOT_READY",
     "evidence": [
-     "tools/approx/README.md trust rows for construction_plan, production_plan, resources"
+     "tools/approx/README.md trust rows for construction_plan, production_plan, resources",
+     "tools/approx/industry_validation.py: external claims I06/I07 (German build order, 1939.9.1) compared in industry_lab at low/central/high, verdict DISAGREES (L05c); tools/approx/tests/test_industry_validation.py"
     ],
     "failures": [
      "construction speed CONTRADICTED by frozen UK midnight-tick saves (construction_check)",
      "production speed, efficiency cap and efficiency-growth magnitude CONTRADICTED (production_check)",
-     "resource totals NOT_COMPARABLE with the accepted snapshot (resources_check)"
+     "resource totals NOT_COMPARABLE with the accepted snapshot (resources_check)",
+     "I07 DISAGREES: GER 1939.9.1 following the I06 order gives civilian 45/60/80 against 116, military 36/63/76 against 160 and rifles per day 131/530/1163 against 2200; infrastructure, pauses, focuses, laws, trade, start lines and stockpile are not modelled and the claim's save and focus order are unpublished"
     ]
    },
    "optimizer": {

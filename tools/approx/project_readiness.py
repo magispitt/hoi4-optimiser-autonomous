@@ -34,7 +34,7 @@ _GROUPS = {
     ("L04", "laboratory"): "combined_arms_lab",
     ("L04", "model_validation"): "cas_check",
     ("L05", "laboratory"): "construction_plan construction_table industry_lab milestone_a_economy production_plan production_table resources",
-    ("L05", "model_validation"): "construction_check production_check resources_check",
+    ("L05", "model_validation"): "construction_check industry_validation production_check resources_check",
     ("L06", "laboratory"): "design_techs research_lab tech_at_date tech_index tech_path",
     ("L06", "model_validation"): "tech_check",
     ("L08", "laboratory"): "decision_rewards focus_branch focus_index focus_path focus_rewards law_path war_triggers",
