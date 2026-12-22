@@ -364,6 +364,7 @@ def schedule(index, route_ids, granted, slots, start_date, speed=None, rewards=N
     r_slots = rewards["research_slots"] if rewards else []
     r_bonus = rewards["tech_bonuses"] if rewards else []
     r_ideas = rewards["idea_changes"] if rewards else []
+    r_cat = rewards.get("category_bonuses", []) if rewards else []  # dated category speed (research_lab, L06d)
     bonus_log = {}
     cat_bonuses = speed.get("category_bonuses", []) if speed else []
     speed_changes = {}
@@ -402,7 +403,9 @@ def schedule(index, route_ids, granted, slots, start_date, speed=None, rewards=N
             sy = t["start_year"]["value"]
             s_now = _speed_at(s, r_ideas, earliest, floor) if r_ideas else s
             gained = (sum(c["value"] for c in speed_changes[bound] if c["day"] <= earliest + 1e-9)
-                      + sum(b["value"] for b in cat_bonuses if b["category"] in t.get("categories", [])))
+                      + sum(b["value"] for b in cat_bonuses if b["category"] in t.get("categories", []))
+                      + sum(b["value"] for b in r_cat
+                            if b["day"] <= earliest + 1e-9 and b["category"] in t.get("categories", [])))
             if gained:
                 s_now += gained
                 if floor is not None:
@@ -445,7 +448,9 @@ def schedule(index, route_ids, granted, slots, start_date, speed=None, rewards=N
             def speed_at(t, day):
                 s_now = _speed_at(s, r_ideas, day, floor) if r_ideas else s
                 gained = (sum(c["value"] for c in speed_changes[bound] if c["day"] <= day + 1e-9)
-                          + sum(b["value"] for b in cat_bonuses if b["category"] in t.get("categories", [])))
+                          + sum(b["value"] for b in cat_bonuses if b["category"] in t.get("categories", []))
+                          + sum(b["value"] for b in r_cat
+                                if b["day"] <= day + 1e-9 and b["category"] in t.get("categories", [])))
                 if gained:
                     s_now += gained
                     if floor is not None:

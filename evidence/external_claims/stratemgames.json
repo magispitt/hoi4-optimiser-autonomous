@@ -536,7 +536,18 @@
    "claim": "Leaving the fourth research slot empty for 30 days and then filling it saves 30 days.",
    "assumptions": "none stated",
    "classification": "PENDING",
-   "testable_with": "tech_schedule once research bonus-day accumulation is checked against the defines"
+   "testable_with": "tech_schedule once research bonus-day accumulation is checked against the defines",
+   "game_file_evidence": [
+    "common/defines/00_defines.lua: NTechnology.BASE_RESEARCH_POINTS_SAVED = 30.0 (\"Base amount of research points a country can save per slot\")"
+   ],
+   "note": "The define bounds saved research points per slot at 30 points. Whether 30 points equal 30 days of progress at a given research speed, and how saved points are spent, is not stated in the pinned files (UNRESOLVED), so the claim is neither confirmed nor refuted.",
+   "lab_test": {
+    "date": "2026-12-22",
+    "by": "worker L06d",
+    "verdict": "UNRESOLVED",
+    "evidence": "docs/research_lab_examples/i08_fourth_slot_empty_30_days.md against docs/research_lab_examples/i08_fourth_slot_filled_at_once.md",
+    "note": "research_lab does not model saved research points: with the fourth slot arriving 1936.1.31 instead of 1936.1.1 the fourth of four independent technologies completes exactly 30 days later (1936.9.6 against 1936.8.7 central) and no other completion moves, so the model reproduces a 30-day cost and no saving. This shows the missing mechanic, not that the claim is false."
+   }
   },
   {
    "id": "P01",

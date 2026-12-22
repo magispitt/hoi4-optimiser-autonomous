@@ -78,3 +78,14 @@ python3 -m tools.approx.air_lab ger_research_order_1939_fighters
   `NOT_FIELDABLE` at the late one and without the schedule.
 - Both scheduled sides take the same estimate in a row. The schedule's `tag` must match the side and its
   `history_date` the scenario `start`. `combined_arms_lab`, `division_roles` and experiment specs refuse the key.
+
+## Category research bonuses and claim I08 (L06d)
+
+Reports reproduced from `tools/approx/research_scenarios/` by `tests/test_research_lab_bonuses.py`:
+
+| example | what it asks | report |
+|---|---|---|
+| `ger_focus_industry_bonus` | what the Industrial Expansion focus's one-use industry bonus (read from the focus file, taken 1936.2.1) does to `improved_machine_tools` | [ger_focus_industry_bonus.md](ger_focus_industry_bonus.md) |
+| `i08_fourth_slot_filled_at_once` / `i08_fourth_slot_empty_30_days` | claim I08: the fourth slot empty for 30 days, then filled | [filled](i08_fourth_slot_filled_at_once.md) / [empty](i08_fourth_slot_empty_30_days.md) |
+
+The focus example moves `improved_machine_tools` 90 days earlier (penalty lower bound) and 119 (upper); the last scheduled technology does not move. For I08 the model completes the fourth technology exactly 30 days later and nothing earlier, because saved research points (`NTechnology.BASE_RESEARCH_POINTS_SAVED = 30.0` per slot) are not modelled; the claim stays UNRESOLVED, neither confirmed nor refuted.

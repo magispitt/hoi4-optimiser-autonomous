@@ -1,0 +1,62 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-22T02:20:47Z",
+ "run_finished_at": null,
+ "starting_commit": "f0eba44437f779ac7fbf653229d8d96d5ef9a7b7",
+ "precommit_head": "f0eba44437f779ac7fbf653229d8d96d5ef9a7b7",
+ "topic": "L06d: category research bonuses (focus, idea, typed-in) in research_lab schedule files; claim I08 example",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/approx/research_lab.py",
+  "tools/approx/research_lab_schema.json",
+  "tools/approx/tech_schedule.py",
+  "tools/approx/research_scenarios/ger_focus_industry_bonus.json",
+  "tools/approx/research_scenarios/i08_fourth_slot_filled_at_once.json",
+  "tools/approx/research_scenarios/i08_fourth_slot_empty_30_days.json",
+  "docs/research_lab_examples/ger_focus_industry_bonus.md",
+  "docs/research_lab_examples/i08_fourth_slot_filled_at_once.md",
+  "docs/research_lab_examples/i08_fourth_slot_empty_30_days.md",
+  "docs/research_lab_examples/README.md",
+  "tools/approx/tests/test_research_lab_bonuses.py",
+  "tools/approx/tests/test_research_lab.py",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/README.md",
+  "tools/approx/readiness.json",
+  "evidence/external_claims/stratemgames.json",
+  "AUTONOMOUS_ATOMIC_QUEUE.json"
+ ],
+ "tests": [
+  {
+   "name": "tools/approx/tests/test_research_lab_bonuses.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "26 passed"
+  },
+  {
+   "name": "test_research_lab, test_tech_schedule, test_research_feed, test_research_speed, test_land_validation, test_community_variants, test_project_readiness, test_front_door",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "168 passed in 99 s"
+  },
+  {
+   "name": "python tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "CONTROL_PLANE_OK"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "f0eba44437f779ac7fbf653229d8d96d5ef9a7b7",
+  "status": "PARTIAL",
+  "details": "HOI4 repository validation success on the starting HEAD; HOI4 approximation tools still in_progress (shards 1 and 16 of 20) when this commit was prepared; it is a path-filtered workflow and not a required starting gate."
+ },
+ "evidence_used": [
+  "pinned game archive via open_pinned: common/national_focus/germany.txt (GER_industrial_expansion add_tech_bonus), common/ideas/GER.txt (porsche research_bonus), common/defines/00_defines.lua (BASE_RESEARCH_POINTS_SAVED)",
+  "tools/approx/focus_rewards.py, focus_index.py, tech_schedule.py (X050 add_tech_bonus rule) reused"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Cursor 232 (S01b). Exact-SHA approx-tools CI of this commit must pass first.",
+ "notes": "WORKER run, cursor 231 -> 232, project L06. user_can_now: add research_tech_bonuses to a research_lab schedule file: a national focus id (its unconditional add_tech_bonus read from the pinned files, SOURCE_DERIVED), an idea id (research_bonus category speed, SOURCE_DERIVED) or a typed-in bonus with required uses (APPROXIMATED); the report lists uses spent, which completions moved and by how many days against the same schedule without the bonuses. example: python3 -m tools.approx.research_lab ger_focus_industry_bonus (Industrial Expansion taken 1936.2.1 moves improved_machine_tools 90 days earlier at the penalty lower bound, 119 at the upper; last completion unchanged). I08: python3 -m tools.approx.research_lab i08_fourth_slot_empty_30_days vs i08_fourth_slot_filled_at_once: fourth technology completes exactly 30 days later, nothing earlier; the lab does not model saved research points (define BASE_RESEARCH_POINTS_SAVED = 30.0 per slot), register verdict UNRESOLVED, claim neither confirmed nor refuted. evidence: hand-computed one-use test, focus-source equals typed-in equivalent, schedules without bonuses byte-identical, 14 fail-closed cases. tech_schedule gained an optional dated category_bonuses reward (no effect when absent). limitations: no adviser in the pinned files carries a research_bonus so adviser fails closed; idea bonuses never expire; use-regret timer and player choice of use target not modelled; the existing generic UNRESOLVED line about focus bonuses is kept for byte-identity and superseded by a note when bonuses are used. effects_on_dependent_projects: land_lab/air_lab research feeds unchanged (research_feed tests pass); L06 laboratory stays READY, model_validation NOT_ASSESSED. known_failures: none in tests run; approx-tools CI of the starting HEAD f0eba44 was still in progress when this commit was made, and this commit's own CI is not yet observed. owner_action: none."
+}

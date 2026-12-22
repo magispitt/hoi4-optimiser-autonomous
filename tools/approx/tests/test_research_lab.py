@@ -17,7 +17,8 @@ from tools.approx.clausewitz import open_pinned
 from tools.approx.tech_index import build_index
 
 GER_EQUIPMENT = [f"ger_equipment_{n}" for n in ("infantry_first", "speed_bonus", "tank_first", "third_slot")]
-EXAMPLES = ["ger_1936_slot_orders", *GER_EQUIPMENT, "rom_1936_priority_targets"]
+BONUS_EXAMPLES = ["ger_focus_industry_bonus", "i08_fourth_slot_empty_30_days", "i08_fourth_slot_filled_at_once"]
+EXAMPLES = ["ger_1936_slot_orders", *GER_EQUIPMENT, *BONUS_EXAMPLES, "rom_1936_priority_targets"]
 REPORTS = rl.HERE.parents[1] / "docs" / "research_lab_examples"
 
 

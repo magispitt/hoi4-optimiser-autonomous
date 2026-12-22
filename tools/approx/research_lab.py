@@ -9,7 +9,10 @@ Dates per technology:
   * central: the ``tech_schedule`` model, under both ahead-of-time penalty bounds (lower / upper);
   * early: the model speed plus the largest research-speed residual observed by ``tech_check``, lower penalty bound;
   * late: the central upper-bound date. No slower speed than the model was observed, which does not rule one out.
-``snapshot_disagreement`` (L06b) states how many days earlier than central (lower bound) each date falls when the
+Category research bonuses (L06d): ``research_tech_bonuses`` names a national focus (its unconditional add_tech_bonus
+rewards, SOURCE_DERIVED), an idea or adviser id (its ``research_bonus`` category speed, SOURCE_DERIVED) or a typed-in
+bonus (APPROXIMATED); the report states which completions moved and by how many days against the same schedule
+without them. ``snapshot_disagreement`` (L06b) states how many days earlier than central (lower bound) each date falls when the
 smallest and the largest observed residual are added: a range of disagreement, never a fitted correction.
 The range comes from one snapshot of one country (see ``speed_range`` in the schema). Never exactness evidence.
 
@@ -24,9 +27,11 @@ import math
 import sys
 from pathlib import Path
 
+from tools.approx import focus_index as fx
+from tools.approx import focus_rewards as fr
 from tools.approx import tech_path as tp
 from tools.approx import tech_schedule as ts
-from tools.approx.clausewitz import open_pinned
+from tools.approx.clausewitz import entries, open_pinned, parse_text, read_member
 from tools.approx.tech_index import CLASSIFICATION, build_index, tagged
 
 SCHEMA = "research_lab/1"
@@ -37,7 +42,7 @@ SPEC = json.loads((HERE / "research_lab_schema.json").read_text(encoding="utf-8"
 ORDERS = ("listed", "source")
 MAX_SLOTS = 20
 NOT_SUPPORTED = {
-    "tech_bonuses": "category research bonuses (add_tech_bonus) are not an input here (UNRESOLVED)",
+    "tech_bonuses": "give category research bonuses as research_tech_bonuses (a focus, idea or adviser id, or typed in)",
     "design_teams": "design teams and MIOs are UNRESOLVED; give the effect as research_speed_bonuses",
     "advisors": "advisors are UNRESOLVED; give the effect as research_speed_bonuses",
     "focuses": "focus rewards are not applied here; give slot_changes and research_speed_bonuses",
@@ -130,7 +135,45 @@ def validate_scenario(sc):
             raise ResearchLabError(f"research_speed_bonuses[{i}].value must be a factor from -1 to 5")
         if "from" in b:
             _date(b["from"], f"research_speed_bonuses[{i}].from")
+    for i, b in enumerate(_list(sc, "research_tech_bonuses")):
+        validate_tech_bonus(b, f"research_tech_bonuses[{i}]")
     return sc
+
+
+SOURCE_KEYS = ("focus", "idea", "adviser")
+TYPED_KEYS = ("categories", "technologies", "bonus", "ahead_reduction", "uses")
+
+
+def validate_tech_bonus(b, where):
+    """Shape check of one research_tech_bonuses entry; -> its kind (focus, idea, adviser or typed)."""
+    _section(b, "tech_bonus", where)
+    _date(b["from"], f"{where}.from")
+    named = [k for k in SOURCE_KEYS if k in b]
+    if len(named) > 1:
+        raise ResearchLabError(f"{where}: give one source of {SOURCE_KEYS}, not {named}")
+    for k in named:
+        if not isinstance(b[k], str) or not b[k]:
+            raise ResearchLabError(f"{where}.{k} must be an id")
+    if named:
+        typed = [k for k in TYPED_KEYS if k in b]
+        if typed:
+            raise ResearchLabError(f"{where}: {typed} are typed-in values and cannot be combined with source "
+                                   f"{named[0]!r}; the source file supplies category, amount and uses")
+        return named[0]
+    for k in ("categories", "technologies"):
+        if k in b and (not isinstance(b[k], list) or not b[k] or not all(isinstance(v, str) for v in b[k])):
+            raise ResearchLabError(f"{where}.{k} must be a non-empty list of ids")
+    if "categories" not in b and "technologies" not in b:
+        raise ResearchLabError(f"{where}: name a source ({'/'.join(SOURCE_KEYS)}) or give categories or technologies")
+    for k in ("bonus", "ahead_reduction"):
+        if k in b and (isinstance(b[k], bool) or not isinstance(b[k], (int, float)) or not 0 <= b[k] <= 10):
+            raise ResearchLabError(f"{where}.{k} must be a number from 0 to 10")
+    if not (b.get("bonus") or b.get("ahead_reduction")):
+        raise ResearchLabError(f"{where}: give a bonus or an ahead_reduction above 0")
+    uses = b.get("uses")
+    if isinstance(uses, bool) or not isinstance(uses, int) or not 1 <= uses <= 50:
+        raise ResearchLabError(f"{where}.uses is required: an integer from 1 to 50 (no default is assumed)")
+    return "typed"
 
 
 def _list(sc, key):
@@ -138,6 +181,104 @@ def _list(sc, key):
     if not isinstance(value, list):
         raise ResearchLabError(f"{key} must be a list")
     return value
+
+
+IDEAS_DIR = "common/ideas/"
+ADVISER_KEYS = ("slot", "ledger", "character")
+
+
+def _idea_row(zf, iid):
+    """-> {category (idea group), adviser (bool), bonuses [(category, value, ref)]} for the first definition, or None."""
+    for name in sorted(n for n in zf.namelist() if n.startswith(IDEAS_DIR) and n.endswith(".txt")):
+        text = read_member(zf, name)
+        if iid not in text:
+            continue
+        block, _ = parse_text(text)
+        for top in entries(block, "ideas"):
+            for group in top["value"] if isinstance(top["value"], list) else []:
+                for idea in group["value"] if isinstance(group["value"], list) else []:
+                    if idea["key"] != iid or not isinstance(idea["value"], list):
+                        continue
+                    found = []
+                    for rb in entries(idea["value"], "research_bonus"):
+                        for e in rb["value"] if isinstance(rb["value"], list) else []:
+                            try:
+                                found.append((e["key"], float(e["value"]), f"{name}:{e['line']}"))
+                            except (TypeError, ValueError):
+                                continue
+                    return {"group": group["key"], "adviser": any(entries(idea["value"], k) for k in ADVISER_KEYS),
+                            "bonuses": found}
+    return None
+
+
+def _resolve_focus(zf, tag, fid, day, label):
+    """Unconditional add_tech_bonus rewards of one focus -> (bonuses for tech_schedule, skipped rows)."""
+    try:
+        rep = fr.focus_rewards(fx.build_index(zf, keep_raw=True), zf, tag, [fid])
+    except fr.RouteError as exc:
+        raise ResearchLabError(f"{label}: {exc}") from exc
+    rewards = [r for r in rep["focuses"][0]["rewards"] if r["kind"] == "add_tech_bonus"]
+    if not rewards:
+        raise ResearchLabError(f"{label}: focus {fid!r} has no add_tech_bonus reward in the pinned files")
+    used, skipped = [], []
+    for r in rewards:
+        v, ref = r["values"], f"{r['file']}:{r['line']} focus {fid}"
+        reasons = list(r["reasons"])
+        if r["status"] != "SOURCE_DERIVED":
+            reasons = reasons or ["NOT_UNCONDITIONAL"]
+        elif not (v.get("bonus") or v.get("ahead_reduction")):
+            reasons = ["UNSUPPORTED_BONUS_FORM"]
+        if reasons:
+            skipped.append({"focus": fid, "name": v.get("name"), "ref": ref, "reasons": reasons})
+            continue
+        used.append({"day": day, "name": v["name"], "bonus": v.get("bonus", 0),
+                     "ahead_reduction": v.get("ahead_reduction", 0), "uses": v["uses"],
+                     "categories": v["categories"], "technologies": v["technologies"], "ref": ref,
+                     "source": "SOURCE_DERIVED"})
+    return used, skipped
+
+
+def resolve_tech_bonuses(zf, index, tag, sc):
+    """-> (tech_bonuses, category_bonuses, skipped) for tech_schedule rewards. Fail closed on anything unresolved."""
+    techs = index["technologies"]
+    known_categories = {c for t in techs.values() for c in t.get("categories", [])}
+    bonuses, categories, skipped = [], [], []
+    for i, b in enumerate(sc.get("research_tech_bonuses", [])):
+        label, day = f"research_tech_bonuses[{i}]", ts.date_to_day(b["from"])
+        kind = validate_tech_bonus(b, label)
+        if kind == "focus":
+            got, skip = _resolve_focus(zf, tag, b["focus"], day, label)
+            skipped += skip
+            if not got:
+                raise ResearchLabError(f"{label}: no unconditional add_tech_bonus of focus {b['focus']!r} can be "
+                                       f"applied ({skip[0]['reasons']}); UNRESOLVED")
+            bonuses += got
+        elif kind in ("idea", "adviser"):
+            row = _idea_row(zf, b[kind])
+            if row is None:
+                raise ResearchLabError(f"{label}: {kind} {b[kind]!r} not found in {IDEAS_DIR} of the pinned files")
+            if kind == "adviser" and not row["adviser"]:
+                raise ResearchLabError(f"{label}: {b[kind]!r} is defined without slot, ledger or character, so it is "
+                                       "not an adviser in the pinned files; give it as idea")
+            if not row["bonuses"]:
+                raise ResearchLabError(f"{label}: {kind} {b[kind]!r} has no research_bonus in the pinned files "
+                                       "(an adviser's research effect is not a research_bonus there and its traits "
+                                       "and modifiers are not read: UNRESOLVED; type it in as research_tech_bonuses "
+                                       "or research_speed_bonuses)")
+            for cat, value, ref in row["bonuses"]:
+                categories.append({"day": day, "category": cat, "value": value, "name": b.get("name", b[kind]),
+                                   "ref": f"{ref} {kind} {b[kind]}", "source": "SOURCE_DERIVED"})
+        else:
+            bad = [t for t in b.get("technologies", []) if t not in techs]
+            bad += [c for c in b.get("categories", []) if c not in known_categories]
+            if bad:
+                raise ResearchLabError(f"{label}: unknown technology or category {bad}")
+            bonuses.append({"day": day, "name": b.get("name", f"typed bonus {i + 1}"),
+                            "bonus": b.get("bonus", 0), "ahead_reduction": b.get("ahead_reduction", 0),
+                            "uses": b["uses"], "categories": b.get("categories", []),
+                            "technologies": b.get("technologies", []), "ref": f"scenario research_tech_bonuses[{i}]",
+                            "source": "APPROXIMATED"})
+    return bonuses, categories, skipped
 
 
 def _route(index, sc, granted):
@@ -206,14 +347,18 @@ def build_report(zf, sc, index=None):
     always = sum(b["value"] for b in bonuses if "from" not in b)
     speed = ts.resolve_research_speed(zf, index, tp.start_ideas(zf, tag, history), always or None, granted)
     slots, grants = _slots(index, sc, cslots, cond_slots)
-    rewards = {"research_slots": grants, "tech_bonuses": [], "idea_changes": [
+    tech_bonuses, cat_bonuses, bonus_skipped = resolve_tech_bonuses(zf, index, tag, sc)
+    rewards = {"research_slots": grants, "tech_bonuses": tech_bonuses, "idea_changes": [
         {"day": ts.date_to_day(b["from"]), "sign": 1, "modifiers": {ts.SPEED_KEY: b["value"]}}
         for b in bonuses if "from" in b]}
 
-    def run(extra):
+    if cat_bonuses:
+        rewards["category_bonuses"] = cat_bonuses
+
+    def run(extra, rw=None):
         m = speed["multiplier"]
         fast = {**speed, "multiplier": tagged(round(m["value"] + extra, 10), m["status"], m.get("note"))}
-        return ts.schedule(index, route, granted, slots["value"], sc["start"], fast, rewards=rewards,
+        return ts.schedule(index, route, granted, slots["value"], sc["start"], fast, rewards=rw or rewards,
                            slot_orders=orders)
 
     band = SPEC["speed_range"]
@@ -243,7 +388,18 @@ def build_report(zf, sc, index=None):
                      "prerequisites": _chain(techs, tid, set(granted), done)})
     finish = {"early": early["lower"]["completion_date"], "central_lower": central["lower"]["completion_date"],
               "central_upper": central["upper"]["completion_date"], "late": central["upper"]["completion_date"]}
+    extra_report, extra_unresolved = {}, []
+    if tech_bonuses or cat_bonuses:
+        plain = run(0.0, {k: v for k, v in rewards.items() if k not in ("tech_bonuses", "category_bonuses")}
+                    | {"tech_bonuses": []})
+        extra_report = {"research_tech_bonuses": _bonus_section(
+            central, plain, tech_bonuses, cat_bonuses, bonus_skipped)}
+        extra_unresolved = [tagged(u, "UNRESOLVED") for u in UNRESOLVED_BONUSES]
+        moved = extra_report["research_tech_bonuses"]["value"]["moved"]
+        for row in rows:
+            row["bonus_days_earlier"] = moved.get(row["id"], {"central_lower": 0, "central_upper": 0})
     return {
+        **extra_report,
         "schema": SCHEMA, "classification": CLASSIFICATION, "name": sc.get("name"), "tag": tag,
         "start": sc["start"], "history_date": history,
         "research_slots": slots,
@@ -263,8 +419,55 @@ def build_report(zf, sc, index=None):
         "already_researched_at_start": held,
         "conditions_not_evaluated": [t for t in route if techs[t]["conditions_present"]["status"] == "UNRESOLVED"],
         "unresolved_grants": cond,
-        "unresolved": [tagged(u, "UNRESOLVED") for u in UNRESOLVED_ALWAYS],
+        "unresolved": [tagged(u, "UNRESOLVED") for u in UNRESOLVED_ALWAYS] + extra_unresolved,
     }
+
+
+UNRESOLVED_BONUSES = (
+    "a tech bonus is spent on the first matching technology that starts on or after its date and adds its bonus to "
+    "that technology's speed multiplier (X050 simplification); stacking with ahead-of-time and other bonuses beyond "
+    "that follows the defines only as far as tech_schedule models it, and the use-regret timer "
+    "(NTechnology.USE_BONUS_REGRET_TIMER) and player choice of which technology takes a use are not modelled",
+    "an idea or adviser research_bonus is applied to every technology of its category from its date until the end of "
+    "the schedule; removal, expiry, traits and activation conditions are not evaluated",
+    "research points saved by an empty slot (NTechnology.BASE_RESEARCH_POINTS_SAVED) are not modelled",
+    "the earlier note that focus tech bonuses and ideas are not applied is superseded only for the bonuses listed "
+    "above; every other focus reward, idea, law change and adviser is still not applied",
+)
+
+
+def _bonus_section(central, plain, tech_bonuses, cat_bonuses, skipped):
+    """Which completions the category bonuses moved and by how many days (central bounds), the uses spent."""
+    moved = {}
+    for lo, hi, base_lo, base_hi in zip(central["lower"]["rows"], central["upper"]["rows"],
+                                        plain["lower"]["rows"], plain["upper"]["rows"]):
+        assert lo["id"] == base_lo["id"] == hi["id"] == base_hi["id"]
+        d = {"central_lower": ts.date_to_day(base_lo["complete"]) - ts.date_to_day(lo["complete"]),
+             "central_upper": ts.date_to_day(base_hi["complete"]) - ts.date_to_day(hi["complete"])}
+        if any(d.values()):
+            moved[lo["id"]] = d
+    uses = central["focus_reward_uses"]["value"]
+    spent = {b: {} for b in uses}
+    for b, log in uses.items():
+        for u in log:
+            spent[b].setdefault(u["bonus"], []).append(u["technology"])
+    given = [{"name": b["name"], "from": ts.day_to_date(b["day"]), "source": b["source"], "ref": b["ref"],
+              "categories": b["categories"], "technologies": b["technologies"], "bonus": b["bonus"],
+              "ahead_reduction": b["ahead_reduction"], "uses": b["uses"]} for b in tech_bonuses]
+    cats = [{"name": b["name"], "from": ts.day_to_date(b["day"]), "source": b["source"], "ref": b["ref"],
+             "category": b["category"], "value": b["value"], "uses": "not consumed (every technology of the category)"}
+            for b in cat_bonuses]
+    last = {k: max([ts.date_to_day(r["complete"]) for r in c["rows"]], default=0)
+            for k, c in (("lower", plain["lower"]), ("upper", plain["upper"]))}
+    last_with = {k: max([ts.date_to_day(r["complete"]) for r in c["rows"]], default=0)
+                 for k, c in (("lower", central["lower"]), ("upper", central["upper"]))}
+    return tagged({
+        "granted": given, "category_speed": cats, "uses_spent": spent, "moved": moved,
+        "last_completion_days_earlier": {"central_lower": last["lower"] - last_with["lower"],
+                                         "central_upper": last["upper"] - last_with["upper"]},
+        "skipped": skipped,
+    }, "APPROXIMATED", "difference to the same schedule without these bonuses (central bounds); each bonus's own "
+       "provenance is in its source field")
 
 
 COLUMNS = ("technology", "slot", "start (penalty lower / upper)", "early", "central (penalty lower)", "central (penalty upper)",
@@ -300,9 +503,37 @@ def _head(rep):
                 *gap["added_speed"], *gap["last_completion_days_earlier"])]
 
 
+def _bonus_facts(rep):
+    sec = rep.get("research_tech_bonuses")
+    if not sec:
+        return []
+    v = sec["value"]
+    out = []
+    for b in v["granted"]:
+        what = ", ".join(b["categories"] + b["technologies"])
+        out.append(f"tech bonus {b['name']} from {b['from']} ({b['source']}, {b['ref']}): {what}, bonus {b['bonus']}, "
+                   f"ahead_reduction {b['ahead_reduction']}, uses {b['uses']}")
+    for b in v["category_speed"]:
+        out.append(f"category speed {b['name']} from {b['from']} ({b['source']}, {b['ref']}): {b['category']} "
+                   f"+{b['value']} on every technology of the category")
+    for bound in ("lower", "upper"):
+        for name, techs in v["uses_spent"][bound].items():
+            out.append(f"uses spent (penalty {bound}): {name} on {', '.join(techs)}")
+    if v["moved"]:
+        out.append("completions moved (days earlier, penalty lower / upper): " + "; ".join(
+            f"{t} {d['central_lower']} / {d['central_upper']}" for t, d in v["moved"].items()))
+    else:
+        out.append("no completion moved: no bonus use reached a technology of its category in time")
+    e = v["last_completion_days_earlier"]
+    out.append(f"all scheduled research done {e['central_lower']} / {e['central_upper']} days earlier "
+               "(penalty lower / upper) than without these bonuses")
+    out += [f"skipped (not applied): {k['name']} {k['ref']}: {', '.join(k['reasons'])}" for k in v["skipped"]]
+    return out
+
+
 def _facts(rep):
     held = rep["already_researched_at_start"]
-    return ["already researched at the start: " + ", ".join(held)] if held else []
+    return (["already researched at the start: " + ", ".join(held)] if held else []) + _bonus_facts(rep)
 
 
 def _notes(rep):

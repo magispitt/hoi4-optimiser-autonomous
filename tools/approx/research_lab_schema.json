@@ -11,7 +11,20 @@
   "slot_orders": {"unit": "list", "note": "one list of technology ids per research slot, researched in that order; prerequisites are not added"},
   "slots": {"unit": "count", "note": "initial research slots; default: country history, else NCountry.BASE_RESEARCH_SLOTS"},
   "slot_changes": {"unit": "list", "note": "objects {date, slots}: total slots from that date; slots can only increase"},
-  "research_speed_bonuses": {"unit": "list", "note": "objects {value, from, name}: additive research-speed factor (0.1 = +10%), optionally only from a date (APPROXIMATED)"}
+  "research_speed_bonuses": {"unit": "list", "note": "objects {value, from, name}: additive research-speed factor (0.1 = +10%), optionally only from a date (APPROXIMATED)"},
+  "research_tech_bonuses": {"unit": "list", "note": "category or technology research bonuses, each from a date (L06d); see tech_bonus"}
+ },
+ "tech_bonus": {
+  "from": {"required": true, "unit": "date", "note": "date the bonus is granted (the date the focus completes, the idea or adviser is taken)"},
+  "name": {"unit": "text"},
+  "focus": {"unit": "id", "provenance": "SOURCE_DERIVED", "note": "national focus of the tag whose unconditional add_tech_bonus rewards (category, bonus, ahead_reduction, uses) are read from the pinned files; conditional or random ones are listed as skipped"},
+  "idea": {"unit": "id", "provenance": "SOURCE_DERIVED", "note": "idea or law id whose research_bonus categories are read from the pinned files and applied to every technology of the category from the date (no uses)"},
+  "adviser": {"unit": "id", "provenance": "SOURCE_DERIVED", "note": "like idea, but the definition must have slot, ledger or character (an adviser); no adviser in the pinned files carries a research_bonus, so this fails closed there (UNRESOLVED)"},
+  "categories": {"unit": "list", "provenance": "APPROXIMATED", "note": "typed in: technology categories the bonus applies to"},
+  "technologies": {"unit": "list", "provenance": "APPROXIMATED", "note": "typed in: technology ids the bonus applies to"},
+  "bonus": {"unit": "factor", "provenance": "APPROXIMATED", "note": "typed in: added to the speed multiplier of the technology that takes a use (1 = +100%)"},
+  "ahead_reduction": {"unit": "years", "provenance": "APPROXIMATED", "note": "typed in: years taken off the technology's start year for the ahead-of-time penalty"},
+  "uses": {"unit": "count", "provenance": "APPROXIMATED", "note": "typed in: technologies the bonus can be spent on; required, no default"}
  },
  "slot_change": {
   "date": {"required": true, "unit": "date"},
