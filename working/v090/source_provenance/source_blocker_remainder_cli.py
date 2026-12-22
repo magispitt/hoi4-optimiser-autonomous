@@ -25,7 +25,8 @@ INPUTS = tuple(PROV / name for name in (
                                                     PROV / "MIO_INITIAL_TRAIT_RULE.json",
                                                     PROV / "COUNTRY_LEADER_START_TRAITS.json",
                                                     PROV / "MIO_TRAIT_ACTIVATION.json",
-                                                    PROV / "DLC_BIT_ORDER_SEARCH.json")
+                                                    PROV / "DLC_BIT_ORDER_SEARCH.json",
+                                                    PROV / "ORIGINAL_TAG_RULE_SEARCH.json")
 SNAPSHOT = PROV.parent / "preturn_modifier_state" / "V090_ENG_1940_03_08_24_PRETURN_MODIFIER_STATE.json"
 OUT_JSON = PROV / "BLOCKER_REMAINDER.json"
 OUT_MD = PROV / "BLOCKER_REMAINDER.md"

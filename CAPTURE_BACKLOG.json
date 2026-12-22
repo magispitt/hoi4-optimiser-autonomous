@@ -293,6 +293,24 @@
       "effect_on_usefulness": "Air-superiority value in combined-arms planning.",
       "dependencies_and_affected_tools": "land_lab, combined_arms_lab, L04",
       "priority": "16: added after the 1-13 ranking and not re-ranked"
+    },
+    {
+      "id": "CAP-017",
+      "added": "2026-12-22",
+      "mechanic": "The observed country's original_tag at the accepted start-date save (ENG), which gates 14 unresolved factory-efficiency contributor sites.",
+      "competing_hypotheses": [
+        "original_tag equals the country's own tag (ENG), as for any country present from the start",
+        "original_tag differs from the tag (a country created or released by a script)",
+        "UNKNOWN: no pinned file states which"
+      ],
+      "existing_evidence": "ORIGINAL_TAG_RULE_SEARCH.md (A041): no pinned line fixes original_tag for a static start-date country; the only assignment form is original_tag inside create_dynamic_country; tag lists and history/countries/ENG carry none. Under the candidates ENG, each tested tag and OTHER, 10 of the 14 sites change with the value and 4 are UNKNOWN for every value.",
+      "proposed_procedure": "In the accepted save, open the British MIO screen and note whether the traits whose visibility tests original_tag = ENG (generic compulsory tank designer, off the board designs, lms logistical expertise, class 5 black five) are listed; or read any original_tag-gated tooltip for the country.",
+      "required_observations": "Whether each listed original_tag = ENG-gated entry is visible to the observed country.",
+      "expected_information_gain": "LOW-MEDIUM: settles the value for the 4 ENG MIO sites only if the FROM scope there is the observed country; the other 10 sites test other tags and are FALSE for any ENG-origin country.",
+      "estimated_owner_effort": "LOW (ESTIMATE 3 minutes).",
+      "effect_on_usefulness": "Exactness of the country_state v3 field; approximation tools do not use it.",
+      "dependencies_and_affected_tools": "v0.90 exactness track (country_state)",
+      "priority": "17: added after the 1-13 ranking and not re-ranked"
     }
   ],
   "owner_directive_2026_12_07": "OWNER_DIRECTIVE_2026-12-07.md sections 10-12; HUMAN_ESCALATION_POLICY.md 'Non-blocking empirical evidence'.",

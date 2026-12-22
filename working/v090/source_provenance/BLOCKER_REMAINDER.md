@@ -12,7 +12,7 @@ A033 line anchoring of the unresolved idea sites: 3 inactive and 0 active by pre
 
 **No.** FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED cannot be closed: 117 contributor sites and 6 v3 fields are unresolved for it, the 6 active contributors with a TRUE condition have no resolved magnitude or stacking, and no diagnostic attests the contributor domain complete.
 
-## What A033-A039 changed
+## What A033-A041 changed
 
 Sites = resolved (presence only) + bounded (a source condition excludes an effect, diagnostic level) + unresolved. Matrix rows are not rewritten.
 
@@ -25,6 +25,7 @@ Sites = resolved (presence only) + bounded (a source condition excludes an effec
 | A037 | `common/country_leader` | 49 | 0 | 5 | 44 | Source-backed proof of which serialized fields list every adviser/leader trait in force, so that an absent trait id can be read as inactive. |
 | A038 | `common/military_industrial_organization` | 8 | 0 | 0 | 8 | A038 found the source rule (a trait's production bonus applies when the trait is unlocked and the MIO is assigned to a production line within the equipment scope): 4 site(s) have a serialized assigned line in scope, 0 have every line outside it, 4 stay unresolved (unknown equipment scope word, an including-organisation override or no observed assignment). Needs magnitude and stacking rules, completeness of the unlocked list, and an audited promotion of the statuses. |
 | A039 | `v3 field active_dlc_ids` | 0 | 0 | 0 | 0 | A source-defined bit order for the serialized DLC bitset; A039 found none in the pinned archive (DLC_BIT_ORDER_SEARCH.md), so it must come from outside those files. |
+| A041 | `v3 field country_state` | 14 | 0 | 0 | 14 | An attested original_tag value for the observed country; A041 found no source line fixing original_tag for a static start-date country (ORIGINAL_TAG_RULE_SEARCH.md). |
 
 ### By domain
 
@@ -41,13 +42,13 @@ Bounds are diagnostic-level. The MIO line-scope bounds (A035, A036) cover serial
 
 ### By v3 root field
 
-| Field | Blocker status | Task | Resolved by A033-A039 | Capture entry |
+| Field | Blocker status | Task | Resolved by A033-A041 | Capture entry |
 |---|---|---|---|---|
 | `active_dlc_ids` | UNRESOLVED | A039 | no | CAP-008 |
 | `active_identifiers` | UNRESOLVED | — | no | none |
 | `active_persistent_effects` | UNRESOLVED | — | no | none |
 | `active_subjects` | BOUNDED_NO_EFFECT | — | no | none |
-| `country_state` | UNRESOLVED | — | no | none |
+| `country_state` | UNRESOLVED | A041 | no | CAP-017 |
 | `mio_instances` | UNRESOLVED | — | no | none |
 | `variable_values` | UNRESOLVED | — | no | none |
 
@@ -56,6 +57,7 @@ Bounds are diagnostic-level. The MIO line-scope bounds (A035, A036) cover serial
 Each is in `CAPTURE_BACKLOG.json` and blocks no approximation work. For every other unresolved item a source or decoder route has not been shown exhausted, so no capture entry is added.
 
 - CAP-008 (A039): v3 field active_dlc_ids — the bit order of the serialized DLC bitset.
+- CAP-017 (A041): v3 field country_state — the observed country's original_tag.
 - CAP-014 (A034): common/modifiers difficulty sites — which difficulty container is applied and to whom.
 - CAP-015 (A035): common/military_industrial_organization policy sites — whether a production stat under equipment_bonus is applied.
 
@@ -93,7 +95,7 @@ All are still UNRESOLVED in the v3 contract. The status column is about this blo
 | `active_identifiers` | **UNRESOLVED** | A026: BOUNDED_NO_CAP_GAIN_START_KEY_FOR_ANY_SERIALIZED_LEADER (active country-leader traits only). | The leader pointer and decision/conditional identities stay unresolved. | A source-backed active-leader pointer rule and complete decision/conditional identities. |
 | `active_persistent_effects` | **UNRESOLVED** | A031: of 117 unresolved sites 0 are TRUE, 3 FALSE and 114 UNKNOWN against observed flags, decisions, focuses and ideas. | FALSE uses the matrix's reading that the observed idea list is complete. | Source binding of each observed flag, decision, focus and timed idea to its effect. |
 | `active_subjects` | **BOUNDED_NO_EFFECT** | A029: BOUNDED_NONE for 11 observed relations; 21 autonomy states scanned, 0 with any efficiency key. | Autonomy state definitions only: content merely conditional on having subjects is not examined, and the field itself stays UNRESOLVED in v3. | None for factory efficiency within the stated limit. |
-| `country_state` | **UNRESOLVED** | A030: original_tag is gating for 82 sites, 14 of them unresolved. | Conditions are not evaluated. | An attested original_tag value for the observed country. |
+| `country_state` | **UNRESOLVED** | A030: original_tag is gating for 82 sites, 14 of them unresolved. | Conditions are not evaluated. | An attested original_tag value for the observed country; A041 found no source line fixing original_tag for a static start-date country (ORIGINAL_TAG_RULE_SEARCH.md). |
 | `mio_instances` | **UNRESOLVED** | A028: 4 of 16 serialized organisations are bounded to none; 12 keep efficiency alternatives. | Selected traits and policies are not serialized; allowed_policies completeness is not attested. | Serialized or source-derivable selected policies and selected traits per MIO. |
 | `variable_values` | **UNRESOLVED** | A030: country variables are gating for 76 sites, 5 of them unresolved. | Conditions are not evaluated. | A representation or source rule for the serialized array-valued country variables. |
 

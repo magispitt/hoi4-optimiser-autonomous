@@ -147,7 +147,7 @@ def test_v3_follow_up_counts_equal_their_inputs(inputs):
     anchor, difficulty, sites, rule, start, activation = inputs[9:15]
     r = committed()
     rows = {f["task"]: f for f in r["follow_ups"]}
-    assert list(rows) == ["A033", "A034", "A035", "A036", "A037", "A038", "A039"]
+    assert list(rows) == ["A033", "A034", "A035", "A036", "A037", "A038", "A039", "A041"]
     for f in rows.values():
         assert f["sites"] == f["resolved"] + f["bounded"] + f["unresolved"] and f["unresolved"] >= 0
     assert rows["A033"]["resolved"] == (anchor["instance_status_counts"]["RESOLVED_INACTIVE"]
@@ -196,4 +196,5 @@ def test_v3_domain_and_field_rollups_equal_their_inputs(inputs):
     assert rows["common/modifiers"]["capture_ids"] == ["CAP-014"]
     fields = {f["field"]: f for f in r["follow_ups_by_v3_field"]}
     assert set(fields) == set(r["v3_fields"])
-    assert {n: f["capture_ids"] for n, f in fields.items() if f["capture_ids"]} == {"active_dlc_ids": ["CAP-008"]}
+    assert {n: f["capture_ids"] for n, f in fields.items() if f["capture_ids"]} == {"active_dlc_ids": ["CAP-008"],
+                                                                                          "country_state": ["CAP-017"]}

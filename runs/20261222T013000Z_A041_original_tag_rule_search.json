@@ -1,0 +1,53 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-22T01:21:04Z",
+ "run_finished_at": "2026-12-22T01:30:00Z",
+ "starting_commit": "519cd89a643768e9b94f788aa9692d8b3f5d1363",
+ "precommit_head": "519cd89a643768e9b94f788aa9692d8b3f5d1363",
+ "topic": "A041: search the pinned files for a source-defined original_tag rule and bound the 14 sites it gates (diagnostics)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "working/v090/source_provenance/source_original_tag_rule_search.py",
+  "working/v090/source_provenance/source_original_tag_rule_search_cli.py",
+  "working/v090/source_provenance/test_source_original_tag_rule_search.py",
+  "working/v090/source_provenance/ORIGINAL_TAG_RULE_SEARCH.json",
+  "working/v090/source_provenance/ORIGINAL_TAG_RULE_SEARCH.md",
+  "working/v090/source_provenance/source_blocker_remainder.py",
+  "working/v090/source_provenance/source_blocker_remainder_cli.py",
+  "working/v090/source_provenance/test_source_blocker_remainder.py",
+  "working/v090/source_provenance/BLOCKER_REMAINDER.json",
+  "working/v090/source_provenance/BLOCKER_REMAINDER.md",
+  "CAPTURE_BACKLOG.json",
+  ".github/workflows/control-plane.yml",
+  ".github/workflows/source-contract-v2.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json"
+ ],
+ "tests": [
+  {
+   "name": "working/v090/source_provenance/test_*.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "599 passed"
+  },
+  {
+   "name": "source_original_tag_rule_search_cli.py, source_blocker_remainder_cli.py and country_state_variable_reach.py --check",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "current"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "519cd89a643768e9b94f788aa9692d8b3f5d1363",
+  "status": "PASS",
+  "details": "HOI4 repository validation success. HOI4 approximation tools (path-filtered to tools/approx, not a required gate here) was still in_progress at start and for the whole run."
+ },
+ "evidence_used": [
+  "baseline/v089/project/HOI4 basic information.zip",
+  "working/v090/source_universe/COUNTRY_STATE_VARIABLE_REACH_REPORT.json"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Cursor 230 (L05c).",
+ "notes": "WORKER run, cursor 229 -> 230, project exact. user_can_now: see every pinned location searched for an original_tag rule, and the gate tri-state of each of the 14 unresolved original_tag-gated contributor sites under the candidates ENG, each tested tag and OTHER. example_command: python3 -B working/v090/source_provenance/source_original_tag_rule_search_cli.py --check. finding: no pinned line fixes original_tag for a static start-date country (tag lists, history/countries/ENG and the interface text carry none); the only assignment form is original_tag inside create_dynamic_country (37 blocks, 36 assign a value) and it names the created dynamic country's value; 1653 scripted trigger/effect test lines in 55 files are consumers. Of the 14 sites 10 change with the candidate value and 4 (the ENG MIO traits, tested under FROM) are UNKNOWN under every candidate: identical, 0 determinate, so 0 bounded. No original_tag attested; country_state stays UNRESOLVED; new non-blocking CAP-017 in CAPTURE_BACKLOG.json; BLOCKER_REMAINDER regenerated (117 unresolved sites unchanged, A041 row 14 sites 0 resolved 0 bounded). Five levels: static validation EXECUTED; installation, in-game execution, evidence collection, model validation NOT_EXECUTED. limitations: scope of FROM at the ENG MIO sites not source-established; other conditions are UNKNOWN so a TRUE is never activation; magnitude and stacking untouched. effects_on_dependent_projects: no schema, snapshot, exact owner or certified artifact changed; primary blocker stays OPEN. known_failures: none. owner_action: none required (CAP-017 optional, about 3 minutes)."
+}

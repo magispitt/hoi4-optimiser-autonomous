@@ -115,6 +115,17 @@
       },
       "gated_instance_count": 17,
       "limit": "A lexical has_dlc is not proof that the DLC condition gates the factory-efficiency modifier. The unresolved DLC bitset can change the applicability of exactly the listed instances and no others reached by this scan; RESOLVED_INACTIVE instances stay inactive for their other, independently resolved reasons.",
+      "original_tag_search": {
+        "counts": {
+          "bounded_determinate": 0,
+          "identical_but_unknown": 4,
+          "identical_under_every_candidate": 4,
+          "sites": 14,
+          "value_dependent": 10
+        },
+        "original_tag_status": "UNRESOLVED",
+        "source_defined_rule_found": false
+      },
       "unanchored_instance_count": 29
     }
   },
@@ -125,6 +136,13 @@
       "diagnostic": "A039",
       "item": "v3 field active_dlc_ids",
       "would_settle": "the bit order of the serialized DLC bitset"
+    },
+    {
+      "blocks_approximation_work": false,
+      "capture_id": "CAP-017",
+      "diagnostic": "A041",
+      "item": "v3 field country_state",
+      "would_settle": "the observed country's original_tag"
     },
     {
       "blocks_approximation_work": false,
@@ -511,6 +529,15 @@
       "sites": 0,
       "task": "A039",
       "unresolved": 0
+    },
+    {
+      "bounded": 0,
+      "next_evidence": "An attested original_tag value for the observed country; A041 found no source line fixing original_tag for a static start-date country (ORIGINAL_TAG_RULE_SEARCH.md).",
+      "resolved": 0,
+      "scope": "v3 field country_state",
+      "sites": 14,
+      "task": "A041",
+      "unresolved": 14
     }
   ],
   "follow_ups_by_domain": [
@@ -614,9 +641,13 @@
     },
     {
       "blocker_status": "UNRESOLVED",
-      "capture_ids": [],
+      "capture_ids": [
+        "CAP-017"
+      ],
       "field": "country_state",
-      "tasks": []
+      "tasks": [
+        "A041"
+      ]
     },
     {
       "blocker_status": "UNRESOLVED",
@@ -720,7 +751,7 @@
       "blocker_status": "UNRESOLVED",
       "bound_evidence": "A030: original_tag is gating for 82 sites, 14 of them unresolved.",
       "bound_limit": "Conditions are not evaluated.",
-      "next_evidence": "An attested original_tag value for the observed country.",
+      "next_evidence": "An attested original_tag value for the observed country; A041 found no source line fixing original_tag for a static start-date country (ORIGINAL_TAG_RULE_SEARCH.md).",
       "reason": "v2 requires original_tag as a string. The accepted Chat 1 snapshot does not serialize or attest original_tag; ENG target context cannot be promoted to an observed original_tag.",
       "v3_presence_state": "UNRESOLVED"
     },
