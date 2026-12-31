@@ -198,3 +198,21 @@ def test_v3_domain_and_field_rollups_equal_their_inputs(inputs):
     assert set(fields) == set(r["v3_fields"])
     assert {n: f["capture_ids"] for n, f in fields.items() if f["capture_ids"]} == {"active_dlc_ids": ["CAP-008"],
                                                                                           "country_state": ["CAP-017"]}
+
+
+def test_a042_unanchored_classification_is_checked_against_a025(inputs):
+    a042 = inputs[-1]
+    assert a042["classification"] == "NON_AUTHORITATIVE_DLC_UNANCHORED_SITE_CLASSIFICATION"
+    r = committed()
+    got = r["bounds"]["dlc"]["a042_unanchored_sites"]
+    assert got["site_count"] == a042["site_count"] == r["bounds"]["dlc"]["unanchored_instance_count"]
+    assert got["classification_counts"] == a042["classification_counts"]
+    assert r["v3_fields"]["active_dlc_ids"]["blocker_status"] == "UNRESOLVED"
+    bad = copy.deepcopy(inputs)
+    bad[-1]["rows"].pop()
+    with pytest.raises(ValueError, match="A042 sites do not match"):
+        m.build_report(*bad, **cli.snapshot_fingerprints())
+    bad = copy.deepcopy(inputs)
+    bad[-1]["classification_counts"]["GATED"] += 1
+    with pytest.raises(ValueError, match="A042 counts disagree"):
+        m.build_report(*bad, **cli.snapshot_fingerprints())

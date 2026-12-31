@@ -226,6 +226,25 @@ def _dlc_search(search):
             "source_defined_bit_order_found": False, "active_dlc_ids_status": UNRESOLVED}
 
 
+def _dlc_unanchored(dlc, report):
+    """A042 classification of the sites A025 could not anchor, checked against A025's own list. Resolves nothing."""
+    _require(report["classification"] == "NON_AUTHORITATIVE_DLC_UNANCHORED_SITE_CLASSIFICATION", "wrong A042 report")
+    _require(report["source_applicability_proven"] is False and report["factory_efficiency_execution_authorized"] is False,
+             "A042 report is not fail-closed")
+    _require(report["source_sha256"] == dlc["source_sha256"] and report["snapshot_sha256"] == dlc["snapshot_sha256"],
+             "A042 report identity differs from A025")
+    mine = sorted((r["path"], tuple(r["matrix_brace_path"])) for r in report["rows"])
+    theirs = sorted((u["path"], tuple(u["brace_path"])) for u in dlc["unanchored_instances"])
+    _require(mine == theirs and report["site_count"] == len(mine) == dlc["unanchored_instance_count"],
+             "A042 sites do not match the A025 unanchored instances")
+    counts = report["classification_counts"]
+    _require(sum(counts.values()) == report["site_count"]
+             and all(counts[c] == sum(1 for r in report["rows"] if r["classification"] == c) for c in counts),
+             "A042 counts disagree with its rows")
+    return {"site_count": report["site_count"], "classification_counts": dict(counts),
+            "distinct_has_dlc_names_enclosing": list(report["distinct_has_dlc_names_enclosing"])}
+
+
 def _original_tag_search(search, reach):
     """A041 original_tag rule search, checked against the A030 sites it describes. Resolves nothing."""
     _require(search["classification"] == "NON_AUTHORITATIVE_ORIGINAL_TAG_RULE_SEARCH", "wrong A041 report")
@@ -357,10 +376,10 @@ def _field_statuses(dlc, leader, mio, autonomy, reach, tristate):
 
 def build_report(matrix, condition_eval, dlc, leader, reconciliation, mio, autonomy, reach, tristate,
                  anchor, difficulty, policy_sites, initial_trait, start_traits, trait_activation, dlc_search,
-                 original_tag_search, *,
+                 original_tag_search, dlc_unanchored, *,
                  snapshot_file_sha256,
                  snapshot_canonical_sha256):
-    """Combine the fifteen parsed input reports. Pure; raises ValueError on inconsistency."""
+    """Combine the parsed input reports (A042 classification last). Pure; raises ValueError on inconsistency."""
     for key in ("source_sha256", "snapshot_sha256"):
         values = {r[key] for r in (matrix, condition_eval, dlc, leader, tristate)}
         _require(len(values) == 1, f"inputs disagree on {key}: {sorted(values)}")
@@ -376,6 +395,7 @@ def build_report(matrix, condition_eval, dlc, leader, reconciliation, mio, auton
     starts = _start_traits(matrix, start_traits, snapshot_canonical_sha256)
     activated = _trait_activation(matrix, trait_activation)
     dlc_searched = _dlc_search(dlc_search)
+    unanchored = _dlc_unanchored(dlc, dlc_unanchored)
     tagged = _original_tag_search(original_tag_search, reach)
     instances = matrix["instances"]
     by_category = Counter(i["category"] for i in instances)
@@ -514,6 +534,7 @@ def build_report(matrix, condition_eval, dlc, leader, reconciliation, mio, auton
             "gated_instance_count": dlc["gated_instance_count"],
             "gated_by_matrix_category": dlc["gated_by_matrix_category"],
             "unanchored_instance_count": dlc["unanchored_instance_count"],
+            "a042_unanchored_sites": unanchored,
             "limit": dlc["bound"]["statement"],
             "bit_order_search": dlc_searched,
             "original_tag_search": tagged,
@@ -674,7 +695,8 @@ def render_markdown(r):
     out += ["", "## What is already bounded", "",
             f"- DLC: {dlc['gated_instance_count']} sites reference `has_dlc` "
             f"({dlc['gated_by_matrix_category']}); {dlc['unanchored_instance_count']} sites could not be "
-            f"anchored by the scan. {dlc['limit']}",
+            f"anchored by the scan (A042 classified them lexically: {dlc['a042_unanchored_sites']['classification_counts']}; "
+            f"structure only, active_dlc_ids stays unresolved). {dlc['limit']}",
             f"- Active leader: `{lead['bound_status']}`; {lead['matrix_instances_on_a_serialized_leader_trait']} "
             f"matrix sites sit on a serialized leader trait. {lead['premise']} {lead['scope']}",
             f"- Start-date traits (A037): of {lead['start_traits']['site_count']} country_leader sites, "
