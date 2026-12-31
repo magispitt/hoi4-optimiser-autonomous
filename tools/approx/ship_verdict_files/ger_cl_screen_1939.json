@@ -1,0 +1,133 @@
+{
+ "schema": "ship_verdict/1",
+ "name": "GER light cruisers screening a smaller battle line, 1939",
+ "description": "Illustrative assumed fleets (not historical orders of battle): the same question for a German force of 2 battleships and 10 destroyers against a British line of 6 battleships, 16 destroyers and 6 light cruisers, at an equal 24000 IC for the cruisers.",
+ "role": "screen for a battle line",
+ "rank": {
+  "schema": "ship_rank_request/1",
+  "name": "GER light cruisers screening a smaller battle line, 1939",
+  "date": "1939.9.1",
+  "tag": "GER",
+  "hull": "light_cruiser",
+  "budget": 24000,
+  "assume_technologies": [
+   "early_ship_hull_heavy",
+   "basic_heavy_battery",
+   "basic_heavy_armor_scheme",
+   "basic_medium_battery",
+   "early_ship_hull_light",
+   "basic_battery",
+   "basic_torpedo",
+   "basic_depth_charges",
+   "early_ship_hull_cruiser",
+   "basic_cruiser_armor_scheme",
+   "basic_light_battery",
+   "basic_fire_control_system"
+  ],
+  "fleet": [
+   {
+    "name": "battle line",
+    "quantity": 2,
+    "design": {
+     "hull_id": "ship_hull_heavy_1",
+     "modules": {
+      "fixed_ship_battery_slot": "ship_heavy_battery_1",
+      "front_1_custom_slot": "ship_heavy_battery_2",
+      "rear_1_custom_slot": "ship_heavy_battery_2"
+     }
+    }
+   },
+   {
+    "name": "destroyer screen",
+    "quantity": 10,
+    "design": {
+     "hull_id": "ship_hull_light_1",
+     "modules": {
+      "fixed_ship_battery_slot": "ship_light_battery_1",
+      "fixed_ship_torpedo_slot": "ship_torpedo_1",
+      "mid_1_custom_slot": "ship_torpedo_1",
+      "rear_1_custom_slot": "ship_torpedo_1"
+     }
+    }
+   }
+  ],
+  "enemy": {
+   "tag": "ENG",
+   "assume_technologies": [
+    "early_ship_hull_heavy",
+    "basic_heavy_battery",
+    "basic_heavy_armor_scheme",
+    "basic_medium_battery",
+    "early_ship_hull_light",
+    "basic_battery",
+    "basic_torpedo",
+    "basic_depth_charges",
+    "early_ship_hull_cruiser",
+    "basic_cruiser_armor_scheme",
+    "basic_light_battery",
+    "basic_fire_control_system"
+   ],
+   "fleet": [
+    {
+     "name": "battle line",
+     "quantity": 6,
+     "design": {
+      "hull_id": "ship_hull_heavy_1",
+      "modules": {
+       "fixed_ship_battery_slot": "ship_heavy_battery_1",
+       "front_1_custom_slot": "ship_heavy_battery_2",
+       "rear_1_custom_slot": "ship_heavy_battery_2"
+      }
+     }
+    },
+    {
+     "name": "destroyers",
+     "quantity": 16,
+     "design": {
+      "hull_id": "ship_hull_light_1",
+      "modules": {
+       "fixed_ship_battery_slot": "ship_light_battery_1",
+       "fixed_ship_torpedo_slot": "ship_torpedo_1",
+       "mid_1_custom_slot": "ship_torpedo_1",
+       "rear_1_custom_slot": "ship_torpedo_1"
+      }
+     }
+    },
+    {
+     "name": "light cruisers",
+     "quantity": 6,
+     "design": {
+      "hull": "light_cruiser"
+     }
+    }
+   ]
+  },
+  "battle": {
+   "duration_hours": 24,
+   "night_combat_fraction": 0.3
+  }
+ },
+ "baseline": {
+  "kind": "best_static_stat"
+ },
+ "sensitivity": [
+  {
+   "name": "no night",
+   "battle": {
+    "night_combat_fraction": 0.0
+   }
+  },
+  {
+   "name": "long action",
+   "battle": {
+    "duration_hours": 48
+   }
+  },
+  {
+   "name": "smaller enemy line",
+   "enemy_quantities": {
+    "battle line": 4
+   }
+  }
+ ]
+}

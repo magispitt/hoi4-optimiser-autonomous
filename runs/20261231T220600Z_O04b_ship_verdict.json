@@ -1,0 +1,57 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-31T21:55:40Z",
+ "run_finished_at": "2026-12-31T22:06:00Z",
+ "starting_commit": "3bc1c596c84c3c06a56509639286b79301ab6396",
+ "precommit_head": "3bc1c596c84c3c06a56509639286b79301ab6396",
+ "topic": "O04b: Ship Optimizer 2 - fleet-context verdicts against the best-static-stat baseline, naval_lab reproduction and the O04 optimizer readiness record",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "tools/approx/ship_verdict.py",
+  "tools/approx/ship_verdict_files/ (4 examples)",
+  "docs/ship_verdict_examples/ (4 reports)",
+  "tools/approx/tests/test_ship_verdict.py",
+  "tools/approx/tests/ci_shard.py",
+  "tools/approx/__main__.py",
+  "tools/approx/project_readiness.py",
+  "tools/approx/readiness.json",
+  "tools/approx/README.md",
+  "PRODUCT_ROADMAP.json",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20261231T220600Z_O04b_ship_verdict.json"
+ ],
+ "tests": [
+  {
+   "name": "tools/approx/tests/test_ship_verdict.py + test_front_door.py + test_project_readiness.py + test_ci_workflow.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "140 passed"
+  },
+  {
+   "name": "python tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": "CONTROL_PLANE_OK"
+  },
+  {
+   "name": "rest of the approximation-tools workflow",
+   "status": "NOT_RUN",
+   "environment": "local Claude Code checkout (Python 3.13)",
+   "details": ""
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "3bc1c596c84c3c06a56509639286b79301ab6396",
+  "status": "PASS",
+  "details": "HOI4 repository validation 53043850236 success; approximation tools path-filtered (no tools/approx change in the starting commit). Exact-SHA CI of this commit is recorded by END telemetry."
+ },
+ "evidence_used": [
+  "tools/approx/ship_rank.py and naval_lab reused unmodified; ship_designs default ranking as baseline",
+  "certified Naval Combat Simulator v2.2 and Ship Designer v0.5 via naval_lab (pinned game files, read-only)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Cursor 234 (A042) after exact-SHA CI of this commit is green.",
+ "notes": "WORKER run, cursor 233 -> 234, project O04; aligned with OWNER_DIRECTIVE_2026-12-11 sections 4, 7, 8; no amendment. user_can_now: run a ship-role question from a file (hull, fixed fleet, enemy fleet, IC budget, declared sensitivity cases) and read whether the combat-ranked design BEATS, LOSES to, TIES or MIXES with the best-static-stat default design, with the min-max IC-exchange spread over the primary battle and three declared cases. example_command: python -m tools.approx.ship_verdict eng_dd_night_action_1939 --format markdown ; python -m tools.approx.ship_verdict eng_dd_night_action_1939 --out v_out ; python -m tools.approx.naval_lab v_out/recommended__primary.json. evidence: 4 examples (ENG and GER, light cruiser screen for a battle line, destroyer night action, 1939.9.1; illustrative assumed fleets, not historical OOBs); emitted scenarios of both designs re-run through naval_lab equal the reported metrics in every case; verdict rule hand-checked; one committed report reproduced. result: in all four examples the recommendation equals the ship_designs default top, so every verdict is TIES (IC exchange 0.982/0.888 etc. ENG screen; 0.36-0.55 GER screen; 0.667-0.682 ENG night; GER night about 0.435-0.437 over cases). remaining_limitations: no example where search beats the default, so the optimizer's added value is untested; no start-date design baseline (history files hold hulls not modules; start_date_design fails closed); spread is over author-declared cases of a deterministic kernel, not statistical; screened candidates only; heavy cruiser, battleship, carrier, submarine listed as not searched (outside combat acceptance); ENG and GER candidate designs identical under identical assumed technologies. effects_on_dependent_projects: none; L03, ship_rank and ship_designs unchanged; O04 optimizer readiness recorded NOT_READY in readiness.json, separate from L03 laboratory readiness. Flagship advisor and benchmarks unchanged. Five levels: static validation EXECUTED; installation, in-game execution, evidence collection, model validation NOT_EXECUTED. known_failures: none observed; first invalid-battle test case needed a broader exception type (naval_lab error class), fixed in the test. owner_action: none."
+}

@@ -369,9 +369,21 @@
     "failures": []
    },
    "optimizer": {
-    "status": "NOT_ASSESSED",
-    "evidence": [],
-    "failures": []
+    "status": "NOT_READY",
+    "evidence": [
+     "tools/approx/ship_verdict_files/ (four examples: ENG and GER, each as light cruisers screening a battle line and as destroyers in a night action, 1939.9.1), run by tools/approx/ship_verdict.py: recommendation versus the ship_designs default top (best static stat) over the primary battle and three declared sensitivity cases each (O04b)",
+     "docs/ship_verdict_examples/: in all four examples the combat-ranked first design IS the ship_designs default top, so every verdict is TIES (the optimizer found no better design than the baseline among the screened candidates); IC exchange spread over the cases is reported per example",
+     "tools/approx/tests/test_ship_verdict.py (emitted recommended and baseline scenarios re-run through naval_lab equal the reported metrics in every case; verdict rule hand-checked; committed report equals the tool)",
+     "tools/approx/ship_rank.py and tests/test_ship_rank.py (O04a): Pareto ranking inside a fixed fleet at equal IC"
+    ],
+    "failures": [
+     "every verdict is TIES because the recommendation equals the baseline: the examples show no case where the search improves on the default, so the optimizer's added value is untested (a TIES is not evidence of correctness)",
+     "no start-date design baseline: history files give hulls but not modules (start_air_naval), so the comparison with what a country already fields is UNRESOLVED",
+     "the spread is over author-declared sensitivity cases (battle settings, enemy counts) of a deterministic expected-value kernel, not statistical variation; fleets are illustrative assumptions, not historical orders of battle",
+     "heavy cruiser, battleship, carrier and submarine hulls are not searched (outside ship_designs combat acceptance); only screened candidates (at most 8 of 49 Pareto designs in the screen examples) were fought",
+     "with the same assumed technologies candidate designs do not differ by country, so ENG and GER examples differ only in fleet context",
+     "no independent reference for any outcome; no retreat, spotting, doctrines or air wings"
+    ]
    },
    "integrated_planner": {
     "status": "NOT_ASSESSED",

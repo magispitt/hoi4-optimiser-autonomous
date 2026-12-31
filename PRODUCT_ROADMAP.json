@@ -287,7 +287,6 @@
       "initial_deliverable": "Role-objective search on land_lab with Pareto output.",
       "readiness_criteria": "Competitive with meaningful baselines per role, reproducible in the lab.",
       "next_work": [
-        
         "Held-out-seed check of the role verdicts and conditions where holding is not certain (not queued)",
         "O01c held-out-seed check of the role verdicts (2026-12-31 top-up) - queued"
       ]
@@ -358,15 +357,15 @@
         "ship_designs --objective combat (M007)"
       ],
       "status": "EXPERIMENTAL_STANDALONE",
-      "coverage": "Combat-ranked destroyer and light cruiser; M015 fixed the missing cruiser for ROM at 1939.9.1 (required fire-control slot). O04a: ship_rank ranks one hull's designs inside a user-fixed fleet against a user-given enemy fleet in naval_lab (Pareto over damage dealt, replacement IC, HP lost).",
+      "coverage": "Combat-ranked destroyer and light cruiser; M015 fixed the missing cruiser for ROM at 1939.9.1 (required fire-control slot). O04a: ship_rank ranks one hull's designs inside a user-fixed fleet against a user-given enemy fleet in naval_lab (Pareto over damage dealt, replacement IC, HP lost). O04b: ship_verdict compares the recommendation with the best-static-stat baseline over declared sensitivity cases for ENG and GER screen and night-action examples (destroyer, light cruiser); every verdict is TIES (recommendation equals the default top).",
       "validation": "All approximation-track tools are PLANNING_APPROXIMATION; certified kernels named in reuse keep their own certification. No project is INDEPENDENTLY_VALIDATED yet.",
       "gaps": [
-        "Fleet context; heavy cruiser and capital hulls not in acceptance."
+        "Heavy cruiser and capital hulls not in acceptance; no start-date design baseline (history files hold no modules); examples never beat the default."
       ],
       "initial_deliverable": "",
       "readiness_criteria": "As O01.",
       "next_work": [
-        "O04b fleet-context examples, naval_lab reproduction and O04 optimizer readiness record"
+        "O04 optimizer readiness NOT_READY: find a fleet context where the search differs from the default, or record that none exists; heavy cruiser and capital hulls not searched"
       ]
     },
     {
