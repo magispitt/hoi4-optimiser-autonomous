@@ -69,7 +69,8 @@
         "L01a-L01f committed (scenario files, outcome/loss/trajectory reports, batch/sensitivity, directive examples and lab readiness, tank designs, CAS/AA)",
         "L01g doctrine and MIO stat modifiers on a land_lab side",
         "S01a start-OOB export as land_lab scenarios",
-        "L01h model validation 1 committed: land_validation (C01 AGREES, C02 PARTIAL, T04 AGREES for one pairing); remaining: C02 deflection factor, other T04 pairings"
+        "L01h model validation 1 committed: land_validation (C01 AGREES, C02 PARTIAL, T04 AGREES for one pairing); remaining: C02 deflection factor, other T04 pairings",
+        "L01i model validation 2 (C02 deflection reading as alternatives, further T04 pairings); L01j bounded terrain/frontage comparison with the external v1.19 terrain index (owner research note, priority 2) - queued"
       ]
     },
     {
@@ -117,7 +118,8 @@
       "initial_deliverable": "naval_lab with scenario files.",
       "readiness_criteria": "As L01, for naval.",
       "next_work": [
-        "L03d sinking and disengagement deficiencies made explicit (approximation-layer retreat option, limitation list feeding NAVAL-007)"
+        "L03d sinking and disengagement deficiencies made explicit (approximation-layer retreat option, limitation list feeding NAVAL-007)",
+        "L03e model validation 1 (naval_validation) and first L03 model-validation record - queued"
       ]
     },
     {
@@ -145,7 +147,8 @@
         "L01f CAS/AA scenario (provisional) - committed",
         "L04a equal-IC comparison: extra divisions vs CAS wing vs divisional AA, first L04 readiness record - committed",
         "L04b provisional air-superiority input from air_lab results, with alternatives - committed",
-        "L01h records L04 model_validation for the CAS/AA mechanic checks"
+        "L01h records L04 model_validation for the CAS/AA mechanic checks",
+        "L04c provisional air-superiority effect on land combat from the pinned defines - queued"
       ]
     },
     {
@@ -177,7 +180,8 @@
       "readiness_criteria": "Forecasts within stated error against frozen evidence, or contradictions disclosed with ranges.",
       "next_work": [
         "L05c model validation 1: external German build-order outcome (I06/I07) in industry_lab",
-        "L05d consumer-goods/economy-law change dates in industry_lab policy files"
+        "L05d consumer-goods/economy-law change dates in industry_lab policy files",
+        "L05e bounded comparison with the external dispersed/concentrated industry model (owner research note 2026-12-28, priority 1) - queued"
       ]
     },
     {
@@ -205,7 +209,8 @@
       "readiness_criteria": "As L05.",
       "next_work": [
         "L06b example schedules and laboratory readiness",
-        "L06d category research bonuses (focus/idea/adviser) in research_lab schedules; claim I08 example"
+        "L06d category research bonuses (focus/idea/adviser) in research_lab schedules; claim I08 example",
+        "L06e model validation 1 (research_validation) and first L06 model-validation record - queued"
       ]
     },
     {
@@ -283,7 +288,8 @@
       "readiness_criteria": "Competitive with meaningful baselines per role, reproducible in the lab.",
       "next_work": [
         
-        "Held-out-seed check of the role verdicts and conditions where holding is not certain (not queued)"
+        "Held-out-seed check of the role verdicts and conditions where holding is not certain (not queued)",
+        "O01c held-out-seed check of the role verdicts (2026-12-31 top-up) - queued"
       ]
     },
     {
@@ -310,7 +316,8 @@
       "readiness_criteria": "As O01.",
       "next_work": [
         "Light and heavy tank classes in armoured templates (tank_verdict covers medium only); an acceptance task using tank/AT opponents to resolve the ROM medium FAIL (thresholds unchanged by O02a-O02c)",
-        "A scenario family where win probability is not 0.000 so verdicts do not rest on IC exchange alone"
+        "A scenario family where win probability is not 0.000 so verdicts do not rest on IC exchange alone",
+        "O02d light and heavy classes in tank_verdict; O02e scenario family with non-zero win probability - queued"
       ]
     },
     {
@@ -335,7 +342,8 @@
       "initial_deliverable": "",
       "readiness_criteria": "As O01.",
       "next_work": [
-        "Naval-strike mission kernel before any naval bomber ranking; CAS aircraft losses before CAS ranking can weigh survivability"
+        "Naval-strike mission kernel before any naval bomber ranking; CAS aircraft losses before CAS ranking can weigh survivability",
+        "O03d CAS ranking weighs the kernel's provisional CAS losses and aircraft IC (survivability) - queued"
       ]
     },
     {
@@ -490,7 +498,8 @@
       "initial_deliverable": "",
       "readiness_criteria": "",
       "next_work": [
-        "F01b composition examples, land_lab reproduction and F01 optimizer readiness record"
+        "F01b composition examples, land_lab reproduction and F01 optimizer readiness record",
+        "F01c mobile/armour composition acceptance with combat-ranked tank designs - queued"
       ]
     },
     {
@@ -649,7 +658,8 @@
       "initial_deliverable": "",
       "readiness_criteria": "Integrated planner readiness (directive §8).",
       "next_work": [
-        "S04a force_for_date emits laboratory reproduction scenarios and a scorer-consistency report"
+        "S04a force_for_date emits laboratory reproduction scenarios and a scorer-consistency report",
+        "S04b force_for_date takes a research_lab schedule for design availability - queued"
       ]
     },
     {
@@ -866,7 +876,8 @@
       "next_work": [
         "OA-007 owner check of the Steam Betas list (optional)",
         "V02e version guard in air_lab, naval_lab, industry_lab, research_lab, combined_arms_lab",
-        "V02f version-aware experiments and post-update re-run list (diff -> catalogue experiments and predictions)"
+        "V02f version-aware experiments and post-update re-run list (diff -> catalogue experiments and predictions)",
+        "V02g version guard in the optimizers - queued"
       ],
       "environment": "Scheduled cloud sessions have no HOI4 executable, Steam account, graphical environment, owner computer or newest game files. They can generate and statically check mod files, scripts, experiment specs and predictions, parse supplied evidence, and compare. In-game execution and evidence collection happen only when the owner voluntarily runs them.",
       "latest_known_version": "1.20.2 (10 December 2026, checksum 1ca0, HOI4 wiki Patches retrieved 2026-12-16; 1.20.1 checksum 724a reported 2026-11-26). The importer reads the actual installed version.",

@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "run_started_at": "2026-12-31T21:43:48Z",
+  "run_finished_at": "2026-12-31T21:51:00Z",
+  "starting_commit": "d63c354c654433679cabef7a50d4127627eb521f",
+  "precommit_head": "d63c354c654433679cabef7a50d4127627eb521f",
+  "topic": "Planner top-up (a2): 18 tasks - L05e/L01j bounded comparisons from the owner's 2026-12-28 external research note (priorities 1 and 2), L01i/L06e/L03e laboratory model validation, O02d/O02e tank classes and non-zero-win scenarios, O01c held-out seeds, O03d CAS survivability, L04c air-superiority effect, S04b research-schedule-aware force plan, V02g optimizer version guard, F01c armour composition acceptance, five exactness diagnostics (A050-A054)",
+  "status": "PROGRESS_COMMITTED",
+  "files_changed": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json",
+    "PRODUCT_ROADMAP.json",
+    "runs/20261231T214348Z_planner_topup_lab_validation_and_external_comparisons.json"
+  ],
+  "tests": [
+    {
+      "name": "python3 tools/validate_control_plane.py",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "CONTROL_PLANE_OK"
+    },
+    {
+      "name": "queue integrity check",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "unique ids (286 tasks); cursor 233 -> O04b unchanged; 18 tasks inserted after A049 before the deferred/superseded block (deferred tasks stay just before the refill task); git diff on the queue 334 insertions, 0 deletions; final task A013 refill; 41 active non-refill tasks from the cursor (was 23)"
+    },
+    {
+      "name": "python3 -m pytest -q tools/approx/tests -k 'readiness or roadmap or queue'",
+      "status": "PASS",
+      "environment": "local Claude Code checkout (Python 3.13)",
+      "details": "18 passed; PRODUCT_ROADMAP.json change appends next_work entries only (no readiness fields)"
+    }
+  ],
+  "ci_observation": {
+    "checked_head": "d63c354c654433679cabef7a50d4127627eb521f",
+    "status": "PASS",
+    "workflow_run_url": "https://github.com/magispitt/hoi4-optimiser-autonomous/actions/runs/52250907214",
+    "details": "Starting HEAD d63c354 (owner docs-only commit adding docs/research/EXTERNAL_OPTIMISATION_REFERENCES_2026-12-28.md): HOI4 repository validation 52250907214 success, the only workflow triggered; HOI4 approximation tools is path-filtered (tools/approx/**) and its tree is unchanged from parent a97a5a4, whose approximation tools run 50975068649 and repository validation 50975068628 both succeeded."
+  },
+  "evidence_used": [
+    "AUTONOMOUS_ATOMIC_QUEUE.json (cursor 233)",
+    "PRODUCT_ROADMAP.json next_work and gaps",
+    "tools/approx/readiness.json (L03 and L06 model_validation NOT_ASSESSED; O01/O02/O03 optimizer NOT_READY)",
+    "working/v090/source_provenance/BLOCKER_REMAINDER.md v3 (variable_values, dynamic_modifiers, bop and ideas applicability not covered by A042-A049)",
+    "docs/research/EXTERNAL_OPTIMISATION_REFERENCES_2026-12-28.md",
+    "tools/approx/cas_check.py and cas_rank.py (provisional CAS losses exist but are not used in ranking)",
+    "tools/approx/force_for_date.py (no research_lab schedule input)",
+    "HUMAN_ACTION_REQUEST.json (CLOSED_UNRECOVERABLE)",
+    "issue #1 owner comments"
+  ],
+  "issues_closed": [],
+  "issues_opened": [],
+  "blockers": [],
+  "next_action": "Worker executes tasks[233] O04b. Next planner: alignment review / timeline (FEATURE_TIMELINE.md out of date since cursor 227 per the 2026-12-22 planner note) and PROJECT_HEALTH_REPORT.md (2026-12-07 edition, more than three days old).",
+  "notes": "Gates: START telemetry written (overlap_at_start null: no attempts recorded today or yesterday; latest prior attempt fallback-20261222T042050Z ended 2026-12-22T04:49Z). No pending_owner_reprioritization or owner_reorder_request; HAR closed, so (a0)/(a0b)/(a1) do not apply; tasks[233] O04b is not a refill task. Alignment review (a3) of 233-242 (O04b, A042, S04a, F01b, A043, L02f, A044, V01f, V01g, A045): no misaligned, duplicate or defect-preserving task; the owner's research note says not to change current ordering for it, so nothing was reordered. Top-up (a2): 23 active non-refill tasks remained (< 24). Selection: immediate priorities with no queued work (L01, L04, L06, O01, O02, O03) plus model-validation gaps (L03/L06 NOT_ASSESSED), the owner note's first two bounded comparisons appended (not reordered; each with the note's stopping rule and SOURCE_UNAVAILABLE fallback), S04/F01/V02 follow-ons ordered after their prerequisites (S04b after S04a, F01c after F01b and O02d, V02g after V02e). Exactness share: 5 of 18 (A050-A054) because only the four families named in BLOCKER_REMAINDER v3 without queued work have identifiable source routes; A054 states per family whether source routes are exhausted so further searches stop where nothing remains; with A042-A049 still queued, 13 of 41 active tasks are exactness. No V01 task added: seven V01 tasks are already queued and the next owner-minute evidence step (OA-003/OA-004) does not depend on new code. docs/OWNER_ACTIONS.md unchanged (no owner action added or changed). Issue #1: no owner comment newer than 7493968714 (already covered). Observation: no worker telemetry on automation-telemetry since 2026-12-22, so the queue has not advanced for 9 days; this run does not change the cadence."
+}
