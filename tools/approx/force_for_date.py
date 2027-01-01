@@ -1016,6 +1016,12 @@ def main(argv=None):
                     help="add the land border with --enemy: provinces, terrain mix and divisions to cover it (X075)")
     ap.add_argument("--divisions-per-border-province", type=float, default=None,
                     help="with --border: divisions per land province on your side of the border (default 1)")
+    ap.add_argument("--reproduce", default=None, metavar="DIR",
+                    help="S04a: write land_lab / air_lab / naval_lab reproduction scenarios for every recommended "
+                         "template and design into DIR (single war date; the report itself is unchanged)")
+    ap.add_argument("--reproduce-check", action="store_true",
+                    help="with --reproduce: also run each vs_alternative scenario in its laboratory and list where "
+                         "the laboratory ordering differs from the advisor's")
     from tools.approx import start_stockpile
     start_stockpile.add_cli(ap)
     plan_config.add_cli(ap)
@@ -1072,6 +1078,10 @@ def main(argv=None):
                          {"armor_tank_designs": a.armor_tank_designs,
                           "armor_design_templates": a.armor_design_templates}),
                       **({"fill_idle": a.fill_idle} if a.fill_idle != "none" else {}))
+        if a.reproduce_check and not a.reproduce:
+            raise ForceForDateError("--reproduce-check needs --reproduce DIR")
+        if a.reproduce and dates is not None:
+            raise ForceForDateError("--reproduce applies to a single war date, not a sweep")
         if dates is not None and a.target_law:
             raise ForceForDateError("--target-law is not supported with a war-date sweep")
         if dates is not None and a.decisions:
@@ -1113,6 +1123,17 @@ def main(argv=None):
                     if est is not None:  # M005: the X066 estimate is the combat opponent set
                         kwargs["enemy_tag"] = [est]
                 rep = build_report(zf, a.tag, war_date, war_date_auto=auto, **kwargs)
+                if a.reproduce:  # S04a: reproduction scenarios; recommendations are unchanged
+                    from tools.approx import reproduction as repro
+                    try:
+                        rs = repro.build(rep, a.tag, war_date, enemy=enemies[0] if enemies else None,
+                                         dlcs=a.declared_dlcs, assume=a.assume_technologies, seed=a.seed)
+                    except repro.ReproductionError as exc:
+                        raise ForceForDateError(str(exc)) from exc
+                    idx = repro.write(rs, a.reproduce)
+                    cons = repro.consistency(zf, rs) if a.reproduce_check else None
+                    rep["reproduction"] = {"index": idx, "scorer_consistency": cons,
+                                           "markdown": repro.render_markdown(rs, cons)}
                 if border_sec is not None:
                     rep["border"] = border_sec
                 if model == "ai-files":
@@ -1138,6 +1159,8 @@ def main(argv=None):
         sys.stdout.write(report_render.render(rep, a.format))
     elif a.format == "markdown":
         print(render_markdown(rep))
+        if "reproduction" in rep:
+            print(rep["reproduction"]["markdown"])
     else:
         print(render_text(rep))
     if a.format != "json":
