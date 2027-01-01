@@ -87,6 +87,9 @@ jobs:
       - name: original_tag rule search report is current (A041)
         run: python -B working/v090/source_provenance/source_original_tag_rule_search_cli.py --check
 
+      - name: Unanchored has_dlc site anchoring is current (A042)
+        run: python -B working/v090/source_provenance/source_dlc_unanchored_sites_cli.py --check
+
       - name: Blocker remainder report is current (it also reads source_universe reports)
         run: python -B working/v090/source_provenance/source_blocker_remainder_cli.py --check
 

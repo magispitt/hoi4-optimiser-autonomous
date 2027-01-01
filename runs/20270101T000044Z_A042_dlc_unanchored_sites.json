@@ -1,0 +1,64 @@
+{
+ "schema_version": 2,
+ "run_started_at": "2026-12-31T23:56:16Z",
+ "run_finished_at": "2027-01-01T00:00:44Z",
+ "starting_commit": "5a2709868b76fa8bacab7e32b89df21853374a8b",
+ "precommit_head": "5a2709868b76fa8bacab7e32b89df21853374a8b",
+ "topic": "A042: anchor the 29 has_dlc sites A025 could not anchor and classify each against its factory-efficiency modifier (diagnostics)",
+ "status": "PROGRESS_COMMITTED",
+ "files_changed": [
+  "working/v090/source_provenance/source_dlc_unanchored_sites.py",
+  "working/v090/source_provenance/source_dlc_unanchored_sites_cli.py",
+  "working/v090/source_provenance/DLC_UNANCHORED_SITES.json",
+  "working/v090/source_provenance/DLC_UNANCHORED_SITES.md",
+  "working/v090/source_provenance/test_source_dlc_unanchored_sites.py",
+  "working/v090/source_provenance/source_blocker_remainder.py",
+  "working/v090/source_provenance/source_blocker_remainder_cli.py",
+  "working/v090/source_provenance/BLOCKER_REMAINDER.json",
+  "working/v090/source_provenance/BLOCKER_REMAINDER.md",
+  "working/v090/source_provenance/test_source_blocker_remainder.py",
+  ".github/workflows/source-contract-v2.yml",
+  ".github/workflows/control-plane.yml",
+  "AUTONOMOUS_ATOMIC_QUEUE.json",
+  "runs/20270101T000044Z_A042_dlc_unanchored_sites.json"
+ ],
+ "tests": [
+  {
+   "name": "pytest test_source_dlc_unanchored_sites.py test_source_blocker_remainder.py test_source_dlc_gated_contributors.py test_source_idea_brace_anchor.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout",
+   "details": "49 passed"
+  },
+  {
+   "name": "python tools/validate_control_plane.py",
+   "status": "PASS",
+   "environment": "local Claude Code checkout",
+   "details": "CONTROL_PLANE_OK"
+  },
+  {
+   "name": "source_dlc_unanchored_sites_cli.py --check; source_blocker_remainder_cli.py --check",
+   "status": "PASS",
+   "environment": "local Claude Code checkout",
+   "details": "reports current"
+  },
+  {
+   "name": "full source-contract-v2 workflow",
+   "status": "NOT_RUN",
+   "environment": "local",
+   "details": "left to exact-SHA CI"
+  }
+ ],
+ "ci_observation": {
+  "checked_head": "5a2709868b76fa8bacab7e32b89df21853374a8b",
+  "status": "PASS",
+  "details": "HOI4 repository validation 53045617799 and HOI4 approximation tools 53045617861 success at the starting HEAD."
+ },
+ "evidence_used": [
+  "pinned HOI4 basic information.zip (read-only), COVERAGE_MATRIX_V2.json, DLC_GATED_CONTRIBUTORS.json (A025), IDEA_BRACE_ANCHOR.json (A033)"
+ ],
+ "issues_closed": [],
+ "issues_opened": [],
+ "blockers": [],
+ "next_action": "Cursor 235 (S04a) after exact-SHA CI of this commit is green.",
+ "notes": "WORKER run, cursor 234 -> 235, project exact; diagnostics only. user_can_now: read, for each of the 29 previously unanchored has_dlc sites, its file, anchoring block, factory-efficiency modifier lines and whether a has_dlc lexically encloses them. example_command: python working/v090/source_provenance/source_dlc_unanchored_sites_cli.py --check. result: 0 GATED, 29 NOT_GATED, 0 UNANCHORED (3 idea instances via A033 lines, 5 ENG MIO add_trait blocks, 21 MIO policy/equipment blocks); has_dlc exists elsewhere in persia.txt (lines 1576-1691) and switzerland.txt (248) but outside every modifier-bearing idea block (hand-derived in regression). A025 failure cause: brace_path used save-identity words (trait/policy) instead of file keys (add_trait, policy id). limitations: lexical structure only, not activation; DLC bit order unresolved (A039); no matrix category rewritten; magnitude/stacking unresolved; primary blocker FACTORY_EFFICIENCY_CAP_GAIN_START_PROVENANCE_UNRESOLVED stays OPEN (117 unresolved sites). effects_on_dependent_projects: BLOCKER_REMAINDER regenerated with an A042 section whose counts are validated against A025; no other change. Five levels: static validation EXECUTED locally; installation, in-game execution, evidence collection, model validation NOT_EXECUTED. known_failures: none. owner_action: none."
+}

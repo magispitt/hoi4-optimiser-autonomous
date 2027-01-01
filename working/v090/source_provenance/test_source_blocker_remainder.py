@@ -198,3 +198,16 @@ def test_v3_domain_and_field_rollups_equal_their_inputs(inputs):
     assert set(fields) == set(r["v3_fields"])
     assert {n: f["capture_ids"] for n, f in fields.items() if f["capture_ids"]} == {"active_dlc_ids": ["CAP-008"],
                                                                                           "country_state": ["CAP-017"]}
+
+
+def test_a042_unanchored_counts_equal_inputs(inputs):
+    r = m.build_report(*inputs, **cli.snapshot_fingerprints())
+    a042 = r["bounds"]["dlc"]["unanchored_site_anchoring"]
+    dlc = next(i for i in inputs if i.get("classification") == "NON_AUTHORITATIVE_DLC_GATED_CONTRIBUTOR_BOUND")
+    assert a042["site_count"] == dlc["unanchored_instance_count"] == sum(a042["counts"].values()) == 29
+    assert r["primary_blocker_status"] == "OPEN"
+    bad = list(inputs)
+    i = next(k for k, x in enumerate(bad) if x.get("classification") == "NON_AUTHORITATIVE_DLC_UNANCHORED_SITE_ANCHORING")
+    bad[i] = dict(bad[i], counts={"GATED": 1, "NOT_GATED": 28, "UNANCHORED": 0})
+    with pytest.raises(ValueError):
+        m.build_report(*bad, **cli.snapshot_fingerprints())

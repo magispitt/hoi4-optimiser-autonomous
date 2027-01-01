@@ -13,7 +13,7 @@ contributor domain and by v3 root field, with the next evidence each needs:
   country-variable reach (A030),
 * tri-state evaluation of UNRESOLVED instances (A031),
 * idea line anchoring (A033), the difficulty-modifier rule search (A034), the MIO policy site mapping (A035) and the MIO initial_trait rule (A036),
-* country-leader start-date traits (A037), MIO trait activation (A038) the DLC bit-order search (A039) and the original_tag rule search (A041).
+* country-leader start-date traits (A037), MIO trait activation (A038) the DLC bit-order search (A039), the original_tag rule search (A041) and the unanchored has_dlc site anchoring (A042).
 
 v3 also tallies, per follow-up diagnostic, the sites it resolved, bounded or left unresolved, names the backlog
 capture entry where the diagnostic found no source route, and states whether the primary blocker can close.
@@ -241,6 +241,21 @@ def _original_tag_search(search, reach):
     return {"counts": counts, "source_defined_rule_found": False, "original_tag_status": UNRESOLVED}
 
 
+def _dlc_unanchored(report, dlc):
+    """A042 anchoring of the sites A025 could not anchor. Structure only; resolves nothing."""
+    _require(report["classification"] == "NON_AUTHORITATIVE_DLC_UNANCHORED_SITE_ANCHORING", "wrong A042 report")
+    _require(report["active_dlc_ids_status"] == UNRESOLVED and report["source_applicability_proven"] is False,
+             "A042 report resolves something; update this report")
+    counts = report["counts"]
+    _require(report["site_count"] == len(report["sites"]) == dlc["unanchored_instance_count"]
+             == report["a025_unanchored_instance_count"] == sum(counts.values()),
+             "A042 site count disagrees with A025's unanchored count")
+    _require({k: sum(1 for x in report["sites"] if x["classification"] == k) for k in counts} == counts,
+             "A042 counts disagree with its sites")
+    return {"site_count": report["site_count"], "counts": counts, "by_domain": report["by_domain"],
+            "lexical_enclosure_is_structure_only": True}
+
+
 def _follow_ups(anchored, searched, mapped, ruled, starts, activated, domains, v3_fields, tagged):
     """Per diagnostic A033-A041: sites = resolved + bounded + unresolved. "Resolved" is presence only; "bounded" is a
     source condition that excludes an effect at diagnostic level. No matrix row is rewritten."""
@@ -357,7 +372,7 @@ def _field_statuses(dlc, leader, mio, autonomy, reach, tristate):
 
 def build_report(matrix, condition_eval, dlc, leader, reconciliation, mio, autonomy, reach, tristate,
                  anchor, difficulty, policy_sites, initial_trait, start_traits, trait_activation, dlc_search,
-                 original_tag_search, *,
+                 original_tag_search, dlc_unanchored, *,
                  snapshot_file_sha256,
                  snapshot_canonical_sha256):
     """Combine the fifteen parsed input reports. Pure; raises ValueError on inconsistency."""
@@ -377,6 +392,7 @@ def build_report(matrix, condition_eval, dlc, leader, reconciliation, mio, auton
     activated = _trait_activation(matrix, trait_activation)
     dlc_searched = _dlc_search(dlc_search)
     tagged = _original_tag_search(original_tag_search, reach)
+    unanchored = _dlc_unanchored(dlc_unanchored, dlc)
     instances = matrix["instances"]
     by_category = Counter(i["category"] for i in instances)
     _require(dict(by_category) == {k: v for k, v in matrix["category_counts"].items() if v},
@@ -517,6 +533,7 @@ def build_report(matrix, condition_eval, dlc, leader, reconciliation, mio, auton
             "limit": dlc["bound"]["statement"],
             "bit_order_search": dlc_searched,
             "original_tag_search": tagged,
+            "unanchored_site_anchoring": unanchored,
         },
         "country_leader": {
             "bound_status": leader["bound_status"],
@@ -674,7 +691,11 @@ def render_markdown(r):
     out += ["", "## What is already bounded", "",
             f"- DLC: {dlc['gated_instance_count']} sites reference `has_dlc` "
             f"({dlc['gated_by_matrix_category']}); {dlc['unanchored_instance_count']} sites could not be "
-            f"anchored by the scan. {dlc['limit']}",
+            f"anchored by the scan; A042 anchored them by line: "
+            f"{dlc['unanchored_site_anchoring']['counts']['GATED']} GATED, "
+            f"{dlc['unanchored_site_anchoring']['counts']['NOT_GATED']} NOT_GATED and "
+            f"{dlc['unanchored_site_anchoring']['counts']['UNANCHORED']} UNANCHORED (lexical enclosure only, not activation). "
+            f"{dlc['limit']}",
             f"- Active leader: `{lead['bound_status']}`; {lead['matrix_instances_on_a_serialized_leader_trait']} "
             f"matrix sites sit on a serialized leader trait. {lead['premise']} {lead['scope']}",
             f"- Start-date traits (A037): of {lead['start_traits']['site_count']} country_leader sites, "
